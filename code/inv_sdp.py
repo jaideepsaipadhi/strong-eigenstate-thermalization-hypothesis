@@ -22,6 +22,9 @@ def run(n,h,O):
     p=cp.Problem(cp.Maximize(cp.real(cp.trace(Ob@R))),c); p.solve(solver='SCS',eps=1e-6,max_iters=20000)
     return p.value
 ZZ=np.kron(Z,Z)
-for h in [0.0,0.3]:
-    for n in map(int,sys.argv[1:] or [2,3]):
-        print(f"h={h} n={n}  max<Z1Z2>={run(n,h,ZZ):.4f}  max<Z1>={run(n,h,Z):.4f}  max<X1>={run(n,h,X):.4f}",flush=True)
+if __name__=='__main__':
+    import argparse,warnings; warnings.filterwarnings('ignore')
+    ap=argparse.ArgumentParser(); ap.add_argument('n',type=int,nargs='+'); ap.add_argument('--h',type=float,default=0.3)
+    ap.add_argument('--obs',default='ZZ',choices=['ZZ','Z','X']); a=ap.parse_args()
+    O={'ZZ':ZZ,'Z':Z,'X':X}[a.obs]
+    for n in a.n: print(f"h={a.h} n={n} max<{a.obs}>={run(n,a.h,O):.4f}",flush=True)
