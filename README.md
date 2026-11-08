@@ -116,3 +116,7 @@ Run scripts from `code/` (they import each other), e.g. `cd code && python3 comm
 This repository records exploratory work carried out with substantial assistance from Claude (Anthropic), which
 wrote the code, ran the computations, and drafted the arguments summarized here. All claims are provisional until
 independently checked and written up by the author.
+
+### Dead end: Anantharaman–Nonnenmacher half-entropy via Z-histories (2026-11-08)
+Dispersion is EXACT for every h and L: ||Π_{a_n} U ⋯ U Π_{a_0}|| = 2^{-n/2} (site-0 factor <a|e^{-iπ/4 X}|b> has modulus 1/√2; D_h is diagonal). Verified numerically (code/dispersion.py).
+But the resulting entropy bound is vacuous: after each kick, the Z outcome is exactly uniform for ANY state, since D_h is diagonal. So Z-history entropies are maximal for every state and say nothing about eigenstates. The AN partition has to carry state information that survives a step (spatial blocks of the state itself, not measurement histories).
