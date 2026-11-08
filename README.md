@@ -58,6 +58,18 @@ Strong ETH
   extra pair of total-spin-1 towers (non-thermal, but absent at L = 10) (`schurweyl.py`, `bexc.py`, `bexc2.py`).
   A ⊆ B always (U_0 is a function of ΣX, ΣZZ); A = B except in sectors holding exact h-independent eigenstates.
 
+
+### Lemma A reduction (session 2)
+- **Schur–Weyl (proved):** B' = { y ∈ π(C[S_L]) : [y, ΣZZ] = [y, T] = 0 }.
+- **Faithful case (proved):** with qudits d ≥ L and generic diagonal D, solutions are exactly C[D_L].
+- y commutes with every rotated Ising sum ⇒ with magnon hopping Σ(XX+YY), the domain-wall diagonal, and pair
+  creation Π = Σ σ⁺_jσ⁺_{j+1}; also with the global spin flip (layers k and L−k mirror).
+- **Two-magnon rigidity:** pair layer (with hopping) gives exactly the dihedral count for odd L = 7, 9, 11
+  (`pairlayer.py`); even L has extras at this layer (13/9, 15/11, 29/13 for L = 8, 10, 12).
+- **Induction step:** generation from below (`generation.py`, `gen_top.py`) misses a few highest-weight vectors;
+  adding in-layer commutation leaves ≤ 2 free dims (L = 7, 8; `induct.py`). Remaining: constraints from above via
+  spin-flip folding.
+
 ### Dead ends (do not revisit)
 - Dual-unitarity alone: exact scars embed in DU circuits (Logarić–Dooley–Pappalardi–Goold 2023).
 - SFF / time-averaged methods: fixed-time only; eigenstates need Heisenberg-time control.
