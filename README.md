@@ -120,3 +120,8 @@ independently checked and written up by the author.
 ### Dead end: Anantharaman–Nonnenmacher half-entropy via Z-histories (2026-11-08)
 Dispersion is EXACT for every h and L: ||Π_{a_n} U ⋯ U Π_{a_0}|| = 2^{-n/2} (site-0 factor <a|e^{-iπ/4 X}|b> has modulus 1/√2; D_h is diagonal). Verified numerically (code/dispersion.py).
 But the resulting entropy bound is vacuous: after each kick, the Z outcome is exactly uniform for ANY state, since D_h is diagonal. So Z-history entropies are maximal for every state and say nothing about eigenstates. The AN partition has to carry state information that survives a step (spatial blocks of the state itself, not measurement histories).
+
+### Invariant-state bootstrap (2026-11-08), code/inv_sdp.py
+For a Floquet chain with no conservation laws, every limit of momentum-eigenstate marginals is a translation-invariant, tau_h-invariant state. So "the tracial state is the unique TI invariant state" implies strong ETH (to infinite temperature). Stage 5 (purity) is not needed for this route.
+The SDP outer relaxation: an (n+2)-site marginal with TI consistency plus one-step invariance of the middle n-site marginal. It gives a rigorous upper bound on |<O>| in EVERY momentum eigenstate for all L >= n+2 (modulo solver accuracy; dual certificates are still to be extracted).
+max<Z1Z2>: h=0: 0.5 (n=2,3; likely a genuine invariant state at the integrable point). h=0.3: 0.495 (n=3) -> 0.358 (n=4).
