@@ -22,8 +22,9 @@ def solve(L,k):
     for Bd in (pi_op(L,k).T, c1_op(L,k).T): rows.append(np.kron(Bd,np.eye(n))@K)
     M=np.vstack(rows); sv=np.linalg.svd(M,compute_uv=False)
     return d*d-(sv>1e-9*sv[0]).sum(), Wp.shape[1], n
-for L in [int(a) for a in sys.argv[1:]]:
-    res=[]
-    for k in range(3,L//2+1):
-        f,g,n=solve(L,k); res.append(f"k={k}: free(w)={f} (generated {g}/{n})")
-    print(f"L={L}: "+"  ".join(res),flush=True)
+if __name__=='__main__':
+  for L in [int(a) for a in sys.argv[1:]]:
+      res=[]
+      for k in range(3,L//2+1):
+          f,g,n=solve(L,k); res.append(f"k={k}: free(w)={f} (generated {g}/{n})")
+      print(f"L={L}: "+"  ".join(res),flush=True)

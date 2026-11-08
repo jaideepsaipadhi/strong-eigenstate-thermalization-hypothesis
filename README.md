@@ -72,7 +72,10 @@ Strong ETH
 - Adding single-magnon mixed terms (Σ X Z + Z X) and mirror-layer (spin-flip) constraints, the one remaining
   free direction at L = 7 (k = 3) is **Σ_m T^m − Σ_m R_m**, the dihedral sign-character idempotent, which vanishes on
   the lower Specht modules (`induct2-4.py`, `leftover.py`). Hence Lemma A′ holds at L = 7 by layer-wise
-  induction; L = 8 joint layers 3,4 leave 1 free direction (presumably the same element; to confirm).
+  induction.
+- **Joint layer solve** (`joint.py`; lower isotypic copies transported by the S_L-equivariant raising map, mirror layers
+  via spin flip): free dims vs dihedral leftovers = 1/1 (L=7), 2/1 (L=8: the extra is the known L=8 spin-1 tower),
+  1/1 (L=9). So Lemma A′ holds at L = 7 and 9 given the two-magnon base case; reproduces the L = 8 exception.
 
 ### Dead ends (do not revisit)
 - Dual-unitarity alone: exact scars embed in DU circuits (Logarić–Dooley–Pappalardi–Goold 2023).

@@ -24,5 +24,6 @@ def solve(L,k,use_above=True):
             rows.append((A1-A2)@K)
     M=np.vstack(rows); sv=np.linalg.svd(M,compute_uv=False)
     return d*d-(sv>1e-9*sv[0]).sum()
-for L in [int(a) for a in sys.argv[1:]]:
-    print(f"L={L}: "+"  ".join(f"k={k}: free(w)={solve(L,k)}" for k in range(3,L//2+1)),flush=True)
+if __name__=='__main__':
+  for L in [int(a) for a in sys.argv[1:]]:
+      print(f"L={L}: "+"  ".join(f"k={k}: free(w)={solve(L,k)}" for k in range(3,L//2+1)),flush=True)
