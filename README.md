@@ -69,6 +69,10 @@ Strong ETH
 - **Induction step:** generation from below (`generation.py`, `gen_top.py`) misses a few highest-weight vectors;
   adding in-layer commutation leaves ≤ 2 free dims (L = 7, 8; `induct.py`). Remaining: constraints from above via
   spin-flip folding.
+- Adding single-magnon mixed terms (Σ X Z + Z X) and mirror-layer (spin-flip) constraints, the one remaining
+  free direction at L = 7 (k = 3) is **Σ_m T^m − Σ_m R_m**, the dihedral sign-character idempotent, which vanishes on
+  the lower Specht modules (`induct2-4.py`, `leftover.py`). Hence Lemma A′ holds at L = 7 by layer-wise
+  induction; L = 8 joint layers 3,4 leave 1 free direction (presumably the same element; to confirm).
 
 ### Dead ends (do not revisit)
 - Dual-unitarity alone: exact scars embed in DU circuits (Logarić–Dooley–Pappalardi–Goold 2023).
