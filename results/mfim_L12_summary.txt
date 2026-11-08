@@ -1,0 +1,99 @@
+l=1: bulk dS median 0.0037, MAD 0.0046, max D 0.3439; 54 bulk outliers (|z|>6); bulk states with nnull>0: 0
+    n= 1240 E/L=-0.2471 beta=+0.113 dS=0.0747 z=+8.1 D=0.1461 lam=6.85e-01 nnull=0
+    n= 1649 E/L=-0.1305 beta=+0.057 dS=0.0465 z=+7.6 D=0.1283 lam=7.39e-01 nnull=0
+    n= 1650 E/L=-0.1305 beta=+0.057 dS=0.0507 z=+8.2 D=0.1340 lam=7.26e-01 nnull=0
+    n= 1751 E/L=-0.1027 beta=+0.044 dS=0.0438 z=+6.9 D=0.1750 lam=7.40e-01 nnull=0
+    n= 1983 E/L=-0.0393 beta=+0.017 dS=0.0301 z=+6.3 D=0.1127 lam=7.70e-01 nnull=0
+    n= 1994 E/L=-0.0366 beta=+0.016 dS=0.0314 z=+6.7 D=0.1342 lam=7.64e-01 nnull=0
+    n= 2080 E/L=-0.0121 beta=+0.005 dS=0.0312 z=+6.3 D=0.1217 lam=7.56e-01 nnull=0
+    n= 2188 E/L=+0.0184 beta=-0.008 dS=0.1199 z=+24.1 D=0.2352 lam=5.25e-01 nnull=0
+    n= 2189 E/L=+0.0189 beta=-0.008 dS=0.0425 z=+7.8 D=0.1399 lam=7.17e-01 nnull=0
+    n= 2223 E/L=+0.0280 beta=-0.012 dS=0.0575 z=+12.5 D=0.1610 lam=6.73e-01 nnull=0
+    n= 2235 E/L=+0.0317 beta=-0.013 dS=0.0954 z=+24.2 D=0.2071 lam=5.79e-01 nnull=0
+    n= 2264 E/L=+0.0399 beta=-0.016 dS=0.0879 z=+24.5 D=0.1966 lam=5.99e-01 nnull=0
+    n= 2268 E/L=+0.0402 beta=-0.017 dS=0.0484 z=+12.5 D=0.1647 lam=7.05e-01 nnull=0
+    n= 2270 E/L=+0.0405 beta=-0.017 dS=0.0703 z=+18.6 D=0.1956 lam=6.42e-01 nnull=0
+    n= 2304 E/L=+0.0504 beta=-0.021 dS=0.2194 z=+52.6 D=0.3059 lam=3.72e-01 nnull=0
+l=2: bulk dS median 0.0182, MAD 0.0148, max D 0.5142; 46 bulk outliers (|z|>6); bulk states with nnull>0: 0
+    n= 1240 E/L=-0.2471 beta=+0.113 dS=0.2409 z=+8.9 D=0.2303 lam=3.36e-01 nnull=0
+    n= 1649 E/L=-0.1305 beta=+0.057 dS=0.1809 z=+7.9 D=0.2355 lam=4.13e-01 nnull=0
+    n= 1650 E/L=-0.1305 beta=+0.057 dS=0.1825 z=+7.9 D=0.2335 lam=4.04e-01 nnull=0
+    n= 1798 E/L=-0.0899 beta=+0.039 dS=0.1150 z=+6.2 D=0.1848 lam=4.04e-01 nnull=0
+    n= 1975 E/L=-0.0412 beta=+0.017 dS=0.0891 z=+6.2 D=0.1776 lam=5.51e-01 nnull=0
+    n= 1983 E/L=-0.0393 beta=+0.017 dS=0.0909 z=+6.2 D=0.1745 lam=4.61e-01 nnull=0
+    n= 2188 E/L=+0.0184 beta=-0.008 dS=0.2765 z=+15.4 D=0.3393 lam=3.90e-01 nnull=0
+    n= 2189 E/L=+0.0189 beta=-0.008 dS=0.1197 z=+6.2 D=0.2157 lam=5.74e-01 nnull=0
+    n= 2223 E/L=+0.0280 beta=-0.012 dS=0.1319 z=+8.1 D=0.2160 lam=4.90e-01 nnull=0
+    n= 2235 E/L=+0.0317 beta=-0.013 dS=0.2111 z=+14.5 D=0.2867 lam=4.31e-01 nnull=0
+    n= 2264 E/L=+0.0399 beta=-0.016 dS=0.2011 z=+14.1 D=0.2782 lam=4.58e-01 nnull=0
+    n= 2268 E/L=+0.0402 beta=-0.017 dS=0.1230 z=+8.1 D=0.2165 lam=4.76e-01 nnull=0
+    n= 2270 E/L=+0.0405 beta=-0.017 dS=0.1866 z=+13.0 D=0.2813 lam=3.43e-01 nnull=0
+    n= 2304 E/L=+0.0504 beta=-0.021 dS=0.4739 z=+33.0 D=0.4408 lam=2.39e-01 nnull=0
+    n= 2305 E/L=+0.0505 beta=-0.021 dS=0.3491 z=+24.0 D=0.3737 lam=3.31e-01 nnull=0
+l=3: bulk dS median 0.0517, MAD 0.0215, max D 0.5546; 40 bulk outliers (|z|>6); bulk states with nnull>0: 0
+    n=  909 E/L=-0.3519 beta=+0.168 dS=0.3361 z=+6.8 D=0.2529 lam=3.61e-01 nnull=0
+    n= 1240 E/L=-0.2471 beta=+0.113 dS=0.3714 z=+9.2 D=0.2851 lam=1.92e-01 nnull=0
+    n= 1649 E/L=-0.1305 beta=+0.057 dS=0.3484 z=+10.4 D=0.3332 lam=2.99e-01 nnull=0
+    n= 1650 E/L=-0.1305 beta=+0.057 dS=0.3645 z=+10.9 D=0.3367 lam=2.57e-01 nnull=0
+    n= 1798 E/L=-0.0899 beta=+0.039 dS=0.2072 z=+6.5 D=0.2427 lam=2.53e-01 nnull=0
+    n= 1879 E/L=-0.0672 beta=+0.029 dS=0.1935 z=+6.4 D=0.2571 lam=2.28e-01 nnull=0
+    n= 1901 E/L=-0.0619 beta=+0.026 dS=0.2045 z=+6.9 D=0.2370 lam=1.40e-01 nnull=0
+    n= 2080 E/L=-0.0121 beta=+0.005 dS=0.2158 z=+7.7 D=0.2762 lam=1.93e-01 nnull=0
+    n= 2118 E/L=-0.0014 beta=+0.001 dS=0.2117 z=+7.7 D=0.2778 lam=1.95e-01 nnull=0
+    n= 2188 E/L=+0.0184 beta=-0.008 dS=0.3319 z=+13.0 D=0.3628 lam=2.15e-01 nnull=0
+    n= 2223 E/L=+0.0280 beta=-0.012 dS=0.1897 z=+6.8 D=0.2422 lam=2.88e-01 nnull=0
+    n= 2235 E/L=+0.0317 beta=-0.013 dS=0.2871 z=+11.3 D=0.3015 lam=2.92e-01 nnull=0
+    n= 2264 E/L=+0.0399 beta=-0.016 dS=0.2575 z=+9.9 D=0.3065 lam=2.86e-01 nnull=0
+    n= 2268 E/L=+0.0402 beta=-0.017 dS=0.1958 z=+7.2 D=0.2662 lam=2.93e-01 nnull=0
+    n= 2270 E/L=+0.0405 beta=-0.017 dS=0.2661 z=+10.6 D=0.3307 lam=2.23e-01 nnull=0
+l=4: bulk dS median 0.1336, MAD 0.0327, max D 0.6951; 37 bulk outliers (|z|>6); bulk states with nnull>0: 0
+    n=  909 E/L=-0.3519 beta=+0.168 dS=0.5209 z=+7.6 D=0.3160 lam=5.34e-02 nnull=0
+    n= 1120 E/L=-0.2833 beta=+0.131 dS=0.4775 z=+7.9 D=0.3346 lam=2.24e-01 nnull=0
+    n= 1240 E/L=-0.2471 beta=+0.113 dS=0.5249 z=+8.8 D=0.3427 lam=4.91e-02 nnull=0
+    n= 1649 E/L=-0.1305 beta=+0.057 dS=0.5787 z=+10.8 D=0.3854 lam=6.57e-02 nnull=0
+    n= 1650 E/L=-0.1305 beta=+0.057 dS=0.6021 z=+11.4 D=0.3961 lam=8.45e-02 nnull=0
+    n= 1751 E/L=-0.1027 beta=+0.044 dS=0.3119 z=+6.4 D=0.3510 lam=2.52e-01 nnull=0
+    n= 1798 E/L=-0.0899 beta=+0.039 dS=0.3584 z=+6.5 D=0.3023 lam=3.41e-02 nnull=0
+    n= 1879 E/L=-0.0672 beta=+0.029 dS=0.4013 z=+7.3 D=0.3539 lam=7.43e-02 nnull=0
+    n= 1901 E/L=-0.0619 beta=+0.026 dS=0.4424 z=+8.3 D=0.3494 lam=3.78e-02 nnull=0
+    n= 2080 E/L=-0.0121 beta=+0.005 dS=0.3865 z=+6.6 D=0.3665 lam=3.81e-02 nnull=0
+    n= 2118 E/L=-0.0014 beta=+0.001 dS=0.4357 z=+7.8 D=0.3807 lam=1.27e-01 nnull=0
+    n= 2188 E/L=+0.0184 beta=-0.008 dS=0.5736 z=+11.3 D=0.4213 lam=1.32e-01 nnull=0
+    n= 2235 E/L=+0.0317 beta=-0.013 dS=0.3913 z=+7.0 D=0.3453 lam=1.24e-01 nnull=0
+    n= 2264 E/L=+0.0399 beta=-0.016 dS=0.4836 z=+9.4 D=0.3765 lam=8.69e-02 nnull=0
+    n= 2268 E/L=+0.0402 beta=-0.017 dS=0.3592 z=+6.1 D=0.3304 lam=6.28e-02 nnull=0
+l=5: bulk dS median 0.3061, MAD 0.0438, max D 0.7506; 36 bulk outliers (|z|>6); bulk states with nnull>0: 361
+    n=  909 E/L=-0.3519 beta=+0.168 dS=0.7496 z=+8.5 D=0.3971 lam=9.82e-04 nnull=1
+    n=  928 E/L=-0.3461 beta=+0.165 dS=0.6355 z=+6.9 D=0.3580 lam=7.72e-04 nnull=1
+    n= 1120 E/L=-0.2833 beta=+0.131 dS=0.7571 z=+9.2 D=0.4174 lam=6.65e-03 nnull=0
+    n= 1240 E/L=-0.2471 beta=+0.113 dS=0.7867 z=+9.7 D=0.4380 lam=3.08e-03 nnull=0
+    n= 1649 E/L=-0.1305 beta=+0.057 dS=0.8716 z=+11.7 D=0.4652 lam=1.37e-02 nnull=0
+    n= 1650 E/L=-0.1305 beta=+0.057 dS=0.8830 z=+12.0 D=0.4765 lam=2.31e-02 nnull=0
+    n= 1798 E/L=-0.0899 beta=+0.039 dS=0.5617 z=+6.2 D=0.3885 lam=1.27e-02 nnull=0
+    n= 1879 E/L=-0.0672 beta=+0.029 dS=0.6471 z=+8.3 D=0.4356 lam=1.94e-02 nnull=0
+    n= 1901 E/L=-0.0619 beta=+0.026 dS=0.6989 z=+9.0 D=0.4353 lam=6.29e-03 nnull=0
+    n= 2079 E/L=-0.0124 beta=+0.005 dS=0.6476 z=+6.9 D=0.4324 lam=1.26e-02 nnull=0
+    n= 2080 E/L=-0.0121 beta=+0.005 dS=0.7406 z=+8.8 D=0.4648 lam=4.78e-03 nnull=0
+    n= 2118 E/L=-0.0014 beta=+0.001 dS=0.7351 z=+9.1 D=0.4997 lam=5.17e-02 nnull=0
+    n= 2188 E/L=+0.0184 beta=-0.008 dS=0.7785 z=+9.1 D=0.4595 lam=3.64e-02 nnull=0
+    n= 2264 E/L=+0.0399 beta=-0.016 dS=0.6851 z=+7.2 D=0.4346 lam=4.29e-02 nnull=0
+    n= 2268 E/L=+0.0402 beta=-0.017 dS=0.6187 z=+6.1 D=0.4223 lam=7.13e-03 nnull=0
+l=6: bulk dS median 0.7675, MAD 0.0580, max D 0.8115; 33 bulk outliers (|z|>6); bulk states with nnull>0: 2457
+    n=  909 E/L=-0.3519 beta=+0.168 dS=1.1586 z=+6.3 D=0.5069 lam=3.45e-13 nnull=16
+    n= 1092 E/L=-0.2919 beta=+0.136 dS=1.1660 z=+6.8 D=0.6007 lam=0.00e+00 nnull=14
+    n= 1120 E/L=-0.2833 beta=+0.131 dS=1.2060 z=+7.5 D=0.5517 lam=0.00e+00 nnull=14
+    n= 1240 E/L=-0.2471 beta=+0.113 dS=1.3188 z=+9.7 D=0.5902 lam=0.00e+00 nnull=13
+    n= 1649 E/L=-0.1305 beta=+0.057 dS=1.4034 z=+11.0 D=0.5982 lam=0.00e+00 nnull=9
+    n= 1650 E/L=-0.1305 beta=+0.057 dS=1.3916 z=+11.1 D=0.5859 lam=4.51e-10 nnull=5
+    n= 1901 E/L=-0.0619 beta=+0.026 dS=1.2841 z=+7.8 D=0.5904 lam=1.47e-08 nnull=5
+    n= 2079 E/L=-0.0124 beta=+0.005 dS=1.2901 z=+8.8 D=0.6054 lam=2.73e-04 nnull=4
+    n= 2080 E/L=-0.0121 beta=+0.005 dS=1.3683 z=+10.2 D=0.6057 lam=0.00e+00 nnull=8
+    n= 2118 E/L=-0.0014 beta=+0.001 dS=1.2951 z=+8.7 D=0.6181 lam=0.00e+00 nnull=8
+    n= 2188 E/L=+0.0184 beta=-0.008 dS=1.1868 z=+6.3 D=0.5712 lam=6.76e-05 nnull=4
+    n= 2268 E/L=+0.0402 beta=-0.017 dS=1.1760 z=+6.4 D=0.5909 lam=0.00e+00 nnull=8
+    n= 2270 E/L=+0.0405 beta=-0.017 dS=1.3066 z=+8.5 D=0.6206 lam=0.00e+00 nnull=10
+    n= 2304 E/L=+0.0504 beta=-0.021 dS=1.8124 z=+14.4 D=0.6865 lam=2.87e-05 nnull=5
+    n= 2305 E/L=+0.0505 beta=-0.021 dS=1.6208 z=+12.5 D=0.6229 lam=0.00e+00 nnull=8
+(A)-test: deficit at l=6, certificate at l=4
+    bulk median log10 lam = -0.71;  top-1% deficit states median log10 lam = -1.19
+    top-1% states with log10 lam < -3 : 0/24;  bulk: 0/2457

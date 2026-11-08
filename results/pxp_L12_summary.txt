@@ -1,0 +1,23 @@
+l=1: bulk dS median -0.0031, MAD 0.0205, max D 0.2031; 4 bulk outliers (|z|>6); bulk states with nnull>0: 0
+    n=   78 E/L=-0.1888 beta=+0.338 dS=0.2034 z=+6.8 D=0.1829 lam=4.65e-01 nnull=0
+    n=  139 E/L=-0.0784 beta=+0.136 dS=0.1878 z=+6.3 D=0.2031 lam=5.00e-01 nnull=0
+    n=  237 E/L=+0.0784 beta=-0.136 dS=0.1878 z=+6.3 D=0.2031 lam=5.00e-01 nnull=0
+    n=  298 E/L=+0.1888 beta=-0.338 dS=0.2034 z=+6.8 D=0.1829 lam=4.65e-01 nnull=0
+l=2: bulk dS median 0.0121, MAD 0.0254, max D 0.3519; 4 bulk outliers (|z|>6); bulk states with nnull>0: 226
+    n=   78 E/L=-0.1888 beta=+0.338 dS=0.4721 z=+12.2 D=0.3108 lam=0.00e+00 nnull=1
+    n=  139 E/L=-0.0784 beta=+0.136 dS=0.4026 z=+10.4 D=0.3519 lam=0.00e+00 nnull=1
+    n=  237 E/L=+0.0784 beta=-0.136 dS=0.4026 z=+10.4 D=0.3519 lam=0.00e+00 nnull=1
+    n=  298 E/L=+0.1888 beta=-0.338 dS=0.4721 z=+12.2 D=0.3108 lam=0.00e+00 nnull=1
+l=3: bulk dS median 0.0769, MAD 0.0437, max D 0.3928; 6 bulk outliers (|z|>6); bulk states with nnull>0: 226
+    n=   78 E/L=-0.1888 beta=+0.338 dS=0.7052 z=+9.7 D=0.3772 lam=0.00e+00 nnull=3
+    n=  128 E/L=-0.0948 beta=+0.165 dS=0.4895 z=+6.4 D=0.3928 lam=0.00e+00 nnull=3
+    n=  139 E/L=-0.0784 beta=+0.136 dS=0.5741 z=+7.7 D=0.3810 lam=0.00e+00 nnull=3
+    n=  237 E/L=+0.0784 beta=-0.136 dS=0.5741 z=+7.7 D=0.3810 lam=0.00e+00 nnull=3
+    n=  248 E/L=+0.0948 beta=-0.165 dS=0.4895 z=+6.4 D=0.3928 lam=0.00e+00 nnull=3
+    n=  298 E/L=+0.1888 beta=-0.338 dS=0.7052 z=+9.7 D=0.3772 lam=0.00e+00 nnull=3
+l=4: bulk dS median 0.1870, MAD 0.0749, max D 0.5270; 2 bulk outliers (|z|>6); bulk states with nnull>0: 226
+    n=   78 E/L=-0.1888 beta=+0.338 dS=0.9454 z=+6.8 D=0.4431 lam=0.00e+00 nnull=8
+    n=  298 E/L=+0.1888 beta=-0.338 dS=0.9454 z=+6.8 D=0.4431 lam=0.00e+00 nnull=8
+l=5: bulk dS median 0.4181, MAD 0.1146, max D 0.6063; 0 bulk outliers (|z|>6); bulk states with nnull>0: 226
+l=6: bulk dS median 0.7887, MAD 0.1452, max D 0.6881; 0 bulk outliers (|z|>6); bulk states with nnull>0: 226
+(A)-test, l=6: Spearman(dS, -log lam) over bulk = +0.006

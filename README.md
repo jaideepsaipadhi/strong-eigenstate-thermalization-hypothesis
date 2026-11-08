@@ -1,0 +1,99 @@
+# Strong Eigenstate Thermalization Hypothesis — working repository
+
+Research log and code for an attack on **strong ETH** (every eigenstate thermal), using the
+**self-dual kicked Ising chain** (J = b = π/4, uniform longitudinal field h) as the model case.
+Status: exploratory. Nothing here is a proof of strong ETH.
+
+Model: `U_h = K · exp(-i(π/4 Σ Z_j Z_{j+1} + h Σ Z_j))`, `K = exp(-i π/4 Σ X_j)`.
+Since the field commutes with the Ising layer, the Heisenberg step factors as `τ_h = D_h ∘ α_0`
+(Clifford map α_0 at h = 0, followed by on-site Z-rotations D_h).
+
+## Architecture (mirrors quantum unique ergodicity)
+
+```
+Strong ETH
+  ⇐ R1:  ETH ⇔ every eigenstate limit has full mean entropy
+  ⇐ (I)  entropy positivity of eigenstate limits          (Anantharaman-type step)
+     + (II) rigidity: positive-entropy states invariant under shift + U_h are ω_∞   (Rudolph/Lindenstrauss-type step)
+```
+
+## Results — status ledger
+
+### Proved (in session; needs careful write-up)
+- **R1 (outline).** In 1D, strong ETH ⇔ all eigenstate limits have mean entropy s(e); uses the Gibbs variational
+  principle, Araki uniqueness, and affinity of mean entropy (mixtures of temperatures excluded automatically).
+- **Moment reduction (Floquet).** With x_n = d_B Tr ρ_{B,n}^2 − 1 ≥ 0: max_n x_n ≤ (Σ_n x_n^k)^{1/k}; the moments
+  are long-time averages of 2k-replica partial spectral form factors. Obstruction: needs Heisenberg-time control.
+- **Theorem M.** An eigenstate limit with entropy deficit D > 0 yields an ℓ-block projection of Gibbs weight
+  ≤ e^{-ℓ(D-δ)} whose repeated-measurement survival decays at most at the light-cone rate 2vτ·D_max per step.
+  (Inputs to double-check: quantum Stein lemma with 1D Gibbs reference; Sen's non-commutative union bound.)
+- **X-content lemma.** For any Pauli string σ, every site of its support carries X content in σ or in α_0(σ).
+- **Mover structure at h = 0.** α_0 acts on Paulis (over F2[u^±]) as M = [[1,1],[s,s+1]], s = u+u^{-1},
+  char. poly (λ+u)(λ+u^{-1}). Right-movers R_j = Y_j Z_{j+1}, left-movers L_j = Z_{j-1} Y_j; [R_j, L_k] = 0;
+  α_0: R_j → R_{j+1}, L_j → L_{j-1}. Local conserved charges at h = 0 are chiral mover polynomials; a monomial
+  with |A| movers has X content |A| ≥ 1.
+- **Rigidity fails at h = 0.** Products of arbitrary TI states on the chiral algebras A_R ⊗ A_L are shift- and
+  α_0-invariant with any entropy (extension to the full algebra across the finite-index glue sector: to check).
+- **Second-order relaxation theorem.** For any α_0-invariant full-rank ρ_0 (Q_0 = −log ρ_0):
+  D(ρ_N ‖ ρ_0) = (h²/2) Σ_ab |(K_N)_ab|² |ρ_a−ρ_b| |q_a−q_b| + O(h³) ≥ 0, K_N = Σ_{k≤N} α_0^{-k}(Z_tot);
+  equality ∀N iff log ρ_0 lies in the commutant of {U_0, Z_tot, T}. (Excursion terms cancel exactly because
+  ω_0([A, Q_0]) = 0.)
+
+### Verified numerically
+- Perfect-dephaser reduction: survival on the infinite chain = iterating the block channel
+  Φ_h(ρ) = K · D_∂(V_h ρ V_h†) · K† (complete Z-dephasing of the two boundary spins); exact to 1e-16
+  (`code/dephaser.py`).
+- Two-time block correlations vanish exactly for t ≳ ℓ/2; multi-time survival factorizes exactly (p^k) for generic
+  projections at spacing τ = 2, at h = 0 and h = 0.6 (`mt_norm.py`, `surv.py`).
+- Right-mover stabilizer trap at h = 0 (survival 2× independent at ℓ = 4); field destroys it with excess factor
+  exactly cos²(2h) (`trap.py`).
+- Chiral Gibbs states Gibbs(β Σ R-monomials): first-order secular terms bounded; second-order drift
+  d⟨q⟩/dN = −2h²|A|⟨q⟩ for |A| = 1, 2 (`secular.py`).
+- Commutant of {U_0, Z_tot, T} = momentum projectors + reflections on k = 0, π sectors + projectors onto a few exact
+  h-independent eigenstates, for L ≤ 8 (`commutant.py`, `commutant_k.py`, `extra.py`).
+- Exact h-independent eigenstates (genuine invariant subspaces of U_0 inside Z_tot = 0; residual ~1e-15): one per
+  even L with all local marginals exactly maximally mixed; a second for L ≡ 2 mod 4 whose marginals approach
+  maximally mixed (3-site distance 0.50 at L=6, 0.10 at L=10) (`invsub.py`).
+- Commutant of the TI-sum algebra B = alg{ΣX, ΣZ, ΣZZ, T}: dihedral only for L = 4–7 and L = 10; at L = 8 one
+  extra pair of total-spin-1 towers (non-thermal, but absent at L = 10) (`schurweyl.py`, `bexc.py`, `bexc2.py`).
+  A ⊆ B always (U_0 is a function of ΣX, ΣZZ); A = B except in sectors holding exact h-independent eigenstates.
+
+### Dead ends (do not revisit)
+- Dual-unitarity alone: exact scars embed in DU circuits (Logarić–Dooley–Pappalardi–Goold 2023).
+- SFF / time-averaged methods: fixed-time only; eigenstates need Heisenberg-time control.
+- **No-Trap property is false in every model**: spectral projectors of the block Floquet operator lose ≤ 3/4 of weight
+  per step independent of ℓ (`spectrap.py`). Theorem M is therefore true but vacuous as a route.
+- Rigidity at h = 0 (chiral product states).
+
+### Retracted
+- The "Catalan-many h-independent eigenstates" (`hindep.py`, `scarblock.py`): bug — only one-step no-leakage was
+  imposed; the eigen-equation residuals at h = 0.6 were 2.9–9.7. Kept for the record; use `invsub.py` instead.
+
+## Open, in order
+1. **Commutant lemma** = Lemma A (cyclic Schur–Weyl: B' = dihedral for large L) + Lemma B (A = B away from exact
+   h-independent eigenstates). Planned route: super-Hamiltonian formulation (Moudgalya–Motrunich, PRX 14, 041069).
+   Pending check: `python3 code/bexc2.py 12` (expect "B' dim 2" in k = 0 and k = 6).
+2. All-orders perturbative rigidity (Stage 3).
+3. Non-perturbative quantum Rudolph rigidity at fixed generic h (Stage 4) — needs a new idea.
+4. Entropy positivity (I) for eigenstate limits (Stage 5) — must use purity + eigen-equation.
+
+## Code map
+| file | purpose |
+|---|---|
+| `eth_probe.py` | ED probe: per-eigenstate entropy deficit vs Gibbs, local-certificate test (MFIM, PXP) |
+| `mt_norm.py` | KIM Floquet operator; block correlation-map norms |
+| `surv.py`, `trap.py` | multi-time survival; right-mover trap and its breaking |
+| `dephaser.py` | exact perfect-dephaser block-channel reduction |
+| `spectrap.py` | block-Floquet spectral-window traps (No-Trap counterexample) |
+| `secular.py` | chiral conserved charges; first/second-order survival conditions |
+| `commutant.py`, `commutant_k.py`, `extra.py` | commutant of {U_0, Z_tot, T}, per momentum sector |
+| `invsub.py` | genuine U_0-invariant subspaces in fixed magnetization; local thermality |
+| `schurweyl.py`, `bexc.py`, `bexc2.py` | TI-sum algebra B, double-commutant tests, exceptional blocks |
+| `hindep.py`, `scarblock.py` | **retracted** (see above) |
+
+Run scripts from `code/` (they import each other), e.g. `cd code && python3 commutant_k.py 4 5 6 7 8`.
+
+## Statement on the use of AI
+This repository records exploratory work carried out with substantial assistance from Claude (Anthropic), which
+wrote the code, ran the computations, and drafted the arguments summarized here. All claims are provisional until
+independently checked and written up by the author.
