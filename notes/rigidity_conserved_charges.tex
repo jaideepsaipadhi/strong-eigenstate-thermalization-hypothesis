@@ -1,0 +1,277 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\HTI}{\mathcal{H}_{\mathrm{TI}}}
+\newcommand{\id}{\mathrm{id}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\diam}{\mathrm{diam}}
+
+\title{Perturbative and Fixed-Field Rigidity of Conserved Charges in the Self-Dual Kicked Ising Chain}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Setting and Notation}
+
+Let $\A = \bigotimes_{j \in \Z} M_2(\C)$ be the quasi-local $C^*$-algebra of a one-dimensional spin-$1/2$ chain with right-shift automorphism $T$, and let $\omega_\infty$ denote the unique tracial state on $\A$. For $h \in \R$, the self-dual kicked Ising quantum cellular automaton (QCA) is the $*$-automorphism $\tau_h = D_h \circ \alpha_0$ of $\A$, where
+\begin{equation}\label{eq:alpha0}
+\alpha_0(X_j) = -Z_{j-1} X_j Z_{j+1}, \qquad
+\alpha_0(Y_j) = -Z_j, \qquad
+\alpha_0(Z_j) = -Z_{j-1} Y_j Z_{j+1},
+\end{equation}
+and $D_h = \mathrm{Ad}(\exp(i h \sum_{j \in \Z} Z_j))$ acts on-site by
+\begin{equation}\label{eq:Dh}
+D_h(Z_j) = Z_j, \qquad
+D_h(X_j) = \cos(2h) X_j - \sin(2h) Y_j, \qquad
+D_h(Y_j) = \cos(2h) Y_j + \sin(2h) X_j.
+\end{equation}
+The inverse $\alpha_0^{-1}$ is given on generators by
+\begin{equation}\label{eq:alpha0inv}
+\alpha_0^{-1}(X_j) = -Y_{j-1} X_j Y_{j+1}, \qquad
+\alpha_0^{-1}(Y_j) = -Y_{j-1} Z_j Y_{j+1}, \qquad
+\alpha_0^{-1}(Z_j) = -Y_j.
+\end{equation}
+Define the chiral movers $R_j = Y_j Z_{j+1}$ and $L_j = Z_{j-1} Y_j$. Direct substitution into~\eqref{eq:alpha0} yields $\alpha_0(R_j) = R_{j+1}$, $\alpha_0(L_j) = L_{j-1}$, and $[R_j, L_k] = 0$ for all $j, k \in \Z$. For any finite non-empty subset $A \subset \Z$, let $R_A$ (respectively $L_A$) denote the unique Hermitian Pauli string (with coefficient $+1$) proportional to $\prod_{j \in A} R_j$ (respectively $\prod_{j \in A} L_j$).
+
+Let $\mathcal{P}_{\mathrm{TI}}$ be the set of translation-equivalence classes $[\sigma]$ of finite Pauli strings $\sigma$ on $\Z$, and let $\HTI = \ell^2(\mathcal{P}_{\mathrm{TI}})$ be the Hilbert space of formal translation-invariant Hermitian sums
+\[
+Q = c_{[I]} I + \sum_{[\sigma] \neq [I]} c_{[\sigma]} \sum_{j \in \Z} T^j(\sigma), \qquad
+\|Q\|_{\mathrm{TI}}^2 = \sum_{[\sigma] \in \mathcal{P}_{\mathrm{TI}}} |c_{[\sigma]}|^2 < \infty.
+\]
+Every finite-range or exponentially decaying quasi-local translation-invariant Hermitian interaction defines an element of $\HTI$. On $\HTI$, $\alpha_0$ acts as a signed permutation of the orthonormal basis $\mathcal{P}_{\mathrm{TI}}$, and the on-site derivation $\ad_{Z_{\mathrm{tot}}}(\sigma) = \sum_{j \in \Z} [Z_j, \sigma]$ is well-defined coordinatewise on Pauli strings.
+
+\section{Infinite-Chain Commutant Rigidity}
+
+In the symplectic representation over $\F_2[u, u^{-1}]^2$, identify a Pauli string $\sigma = \prod_j X_j^{x_j} Z_j^{z_j}$ (modulo phases) with $(x(u), z(u))^T \in \F_2[u, u^{-1}]^2$, where $x(u) = \sum_j x_j u^j$ and $z(u) = \sum_j z_j u^j$, so that $T$ acts as multiplication by $u$. By~\eqref{eq:alpha0}, $\alpha_0$ acts as multiplication by
+\[
+M(u) = \begin{pmatrix} 1 & 1 \\ s & s+1 \end{pmatrix}, \qquad s = u + u^{-1}.
+\]
+Over $\F_2(u)$, $\det M(u) = 1$ and $\Tr\, M(u) = u + u^{-1}$, so the characteristic polynomial is $(\lambda + u)(\lambda + u^{-1})$. The eigenvectors are
+\[
+v_R = \begin{pmatrix} 1 \\ 1 + u \end{pmatrix} \quad (\lambda = u), \qquad
+v_L = \begin{pmatrix} 1 \\ 1 + u^{-1} \end{pmatrix} \quad (\lambda = u^{-1}),
+\]
+corresponding to $R_0 = Y_0 Z_1$ and $L_0 = Z_{-1} Y_0$, with $\det(v_R, v_L) = u + u^{-1} \neq 0$.
+
+\begin{lemma}\label{lem:chiral}
+Every $Q_0 \in \HTI$ satisfying $\alpha_0(Q_0) = Q_0$ has the form
+\[
+Q_0 = c_0 I + \sum_{[A] \neq \emptyset} c_A \sum_{j \in \Z} T^j(R_A) + \sum_{[B] \neq \emptyset} d_B \sum_{j \in \Z} T^j(L_B).
+\]
+\end{lemma}
+
+\begin{proof}
+Write the symplectic vector of a non-identity Pauli string $\sigma$ over $\F_2(u)$ as $v = f_R(u) v_R + f_L(u) v_L$. Then $M(u)^n v = u^n f_R(u) v_R + u^{-n} f_L(u) v_L$. If both $f_R \neq 0$ and $f_L \neq 0$, then $M(u)^n v = u^k v$ forces $u^n = u^k = u^{-n}$, hence $n = 0$; thus $[\sigma]$ has an infinite $\alpha_0$-orbit in $\mathcal{P}_{\mathrm{TI}}$. Since $\alpha_0(Q_0) = Q_0$ implies $|c_{\alpha_0^n([\sigma])}| = |c_{[\sigma]}|$ for all $n \in \Z$, square-summability forces $c_{[\sigma]} = 0$. If $f_L = 0$, the first coordinate of $v = f_R(u) v_R \in \F_2[u,u^{-1}]^2$ is $f_R(u)$, so $f_R(u) \in \F_2[u, u^{-1}]$ and $\sigma = R_A$ for a finite non-empty $A \subset \Z$. Similarly, $f_R = 0$ yields $\sigma = L_B$.
+\end{proof}
+
+\begin{theorem}[Infinite-chain commutant rigidity]\label{thm:commutant}
+If $Q_0 \in \HTI$ satisfies $\alpha_0(Q_0) = Q_0$ and $[Z_{\mathrm{tot}}, Q_0] = 0$, then $Q_0 \in \C \cdot I$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:chiral}, $Q_0 = c_0 I + \sum_{[A]\neq\emptyset} c_A \sum_j T^j(R_A) + \sum_{[B]\neq\emptyset} d_B \sum_j T^j(L_B)$. For any finite non-empty $S \subset \Z$, the set of sites carrying $X$ or $Y$ in $R_S$ (and likewise in $L_S$) is precisely $S$. The derivation $\ad_{Z_{\mathrm{tot}}}$ preserves this $X/Y$-support and leaves all sites outside $S$ unchanged. However, $R_S$ carries $Z_{\max(S)+1}$ and $I_{\min(S)-1}$, whereas $L_S$ carries $I_{\max(S)+1}$ and $Z_{\min(S)-1}$. Hence $[Z_{\mathrm{tot}}, R_S]$ and $[Z_{\mathrm{tot}}, L_S]$ have disjoint Pauli-string supports, and each is a sum of $|S| \ge 1$ distinct nonzero Pauli strings. Therefore $[Z_{\mathrm{tot}}, Q_0] = 0$ forces $c_A = d_B = 0$ for all $A, B \neq \emptyset$.
+\end{proof}
+
+\begin{remark}
+In the order-$h^2$ perturbative setting (where vanishing relative-entropy production forces the modular Hamiltonian $Q_0 = -\log \rho_0$ to commute with $\alpha_0$ and $Z_{\mathrm{tot}}$), Theorem~\ref{thm:commutant} establishes directly on the infinite chain that $Q_0 \in \C \cdot I$ for all quasi-local $Q_0 \in \HTI$, without finite-range restrictions or finite-ring commutant lemmas.
+\end{remark}
+
+\section{All-Orders Perturbative Rigidity}
+
+We now consider formal power series $Q_h = \sum_{n=0}^\infty h^n Q_n$ with $Q_n \in \HTI$ satisfying $\tau_h(Q_h) = Q_h$ order by order in $h$, i.e.,
+\begin{equation}\label{eq:formal_inv}
+\sum_{m=0}^{n} \frac{i^m}{m!} \ad_{Z_{\mathrm{tot}}}^m(\alpha_0(Q_{n-m})) = Q_n \qquad (n \ge 0).
+\end{equation}
+
+\begin{lemma}[Symplectic orbit classification]\label{lem:orbits}
+For finite non-empty subsets $A, A', B \subset \Z$ with $j \in A$, $j' \in A'$, and $k \in B$:
+\begin{enumerate}
+\item The Pauli strings $Z_j R_A$ and $Z_k L_B$ never lie on the same $\alpha_0$-orbit modulo $T$.
+\item Normalize $A, A'$ so that $\min(A) = \min(A') = 0$. Then $Z_j R_A$ and $Z_{j'} R_{A'}$ lie on the same $\alpha_0$-orbit modulo $T$ if and only if $j \equiv j' \pmod 2$, $j' \in A$, and
+\[
+A' = A \triangle g(j, j'), \qquad g(j, j') := \{x \in \Z : x \not\equiv j \pmod 2,\ \min(j, j') < x < \max(j, j')\}.
+\]
+In particular, $\min(A') = \min(A) = 0$ and $\max(A') = \max(A)$ are invariant along every $\alpha_0$-orbit.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Since $v_R + v_L = (0, u + u^{-1})^T = (u + u^{-1}) Z_0$, we have $Z_j = \frac{u^j}{u+u^{-1}}(v_R + v_L)$ in $\F_2(u)^2$. Writing $p_A(u) = \sum_{a \in A} u^a$, the symplectic vector of $Z_j R_A$ is
+\[
+\frac{u^j + (u + u^{-1}) p_A(u)}{u + u^{-1}} v_R + \frac{u^j}{u + u^{-1}} v_L,
+\]
+and applying $T^s \alpha_0^m$ multiplies the $v_R$ and $v_L$ coefficients by $u^{s+m}$ and $u^{s-m}$, respectively.
+
+For (1), the $v_R$ numerator of $Z_k L_B$ is the single monomial $u^k$. If $Z_j R_A$ lies on the same orbit as $Z_k L_B$, then $u^j + (u + u^{-1}) p_A(u) = u^r$ for some $r \in \Z$. Since $A \neq \emptyset$, $r \neq j$, and divisibility by $u + u^{-1} = u^{-1}(u+1)^2$ forces $r \equiv j \pmod 2$ and
+\[
+p_A(u) = \frac{u^j + u^r}{u + u^{-1}} = \sum_{t=0}^{|j-r|/2 - 1} u^{\min(j,r) + 1 + 2t}.
+\]
+Every exponent in $p_A(u)$ has parity $j - 1 \pmod 2$, contradicting $j \in A$.
+
+For (2), suppose $T^s \alpha_0^m(Z_j R_A) = \pm Z_{j'} R_{A'}$. Matching the $v_L$ coefficients gives $j - m + s = j'$, so $s = j' - j + m$. Matching the $v_R$ coefficients gives
+\[
+u^{s+m}\bigl(u^j + (u + u^{-1}) p_A(u)\bigr) = u^{j'} + (u + u^{-1}) p_{A'}(u).
+\]
+For $m = 0$, this gives $A = A'$ and $j = j'$. For $m > 0$ (the case $m < 0$ being symmetric via $A \leftrightarrow A'$), substituting $s + m = j' - j + 2m$ and dividing by $u + u^{-1}$ yields
+\[
+p_A(u) + u^d p_{A'}(u) = u^{j-1} + u^{j-3} + \dots + u^{j - 2m + 1}, \qquad d := j - j' - 2m.
+\]
+Since $j' \in A'$, the exponent $j' + d = j - 2m$ appears in $u^d p_{A'}(u)$ and has the same parity as $j$, so it does not appear on the right-hand side; hence $j - 2m \in A$. Consequently $\min(A) \le j - 2m < j - 2m + 1 \le \dots \le j - 1 < j \le \max(A)$, so taking the symmetric difference with $\{j-1, j-3, \dots, j-2m+1\}$ preserves both $\min(A)$ and $\max(A)$. Because $\min(A) = \min(A') = 0$, we obtain $d = 0$, hence $j' = j - 2m \in A$ and $A' = A \triangle g(j, j')$. Conversely, if $j' = j - 2m \in A$ and $A' = A \triangle g(j, j')$, the above identity holds with $d = 0$ and $s = -m$.
+\end{proof}
+
+\begin{theorem}[All-orders perturbative rigidity]\label{thm:all_orders}
+Let $Q_h = \sum_{n=0}^\infty h^n Q_n$ be a formal power series with $Q_n \in \HTI$ satisfying~\eqref{eq:formal_inv} for all $n \ge 0$. Then $Q_n \in \C \cdot I$ for all $n \ge 0$.
+\end{theorem}
+
+\begin{proof}
+Suppose to the contrary that $r \ge 0$ is minimal such that $Q_r \notin \C \cdot I$. Subtracting scalars from $Q_0, \dots, Q_r$ does not affect~\eqref{eq:formal_inv}, so we may assume $Q_0 = \dots = Q_{r-1} = 0$ and $Q_r \neq 0$ is traceless. Order $h^r$ of~\eqref{eq:formal_inv} gives $\alpha_0(Q_r) = Q_r$, so Lemma~\ref{lem:chiral} yields
+\[
+Q_r = \sum_{[A]\neq\emptyset} c_A \sum_{j\in\Z} T^j(R_A) + \sum_{[B]\neq\emptyset} d_B \sum_{j\in\Z} T^j(L_B),
+\]
+where each $A, B$ is normalized to $\min(A) = \min(B) = 0$. Order $h^{r+1}$ gives
+\begin{equation}\label{eq:cohom}
+(\alpha_0 - \id)(Q_{r+1}) = -i [Z_{\mathrm{tot}}, Q_r].
+\end{equation}
+Every Pauli string in $[Z_{\mathrm{tot}}, Q_r]$ has the form $Z_j R_A$ ($j \in A$) or $Z_k L_B$ ($k \in B$) and has an infinite $\alpha_0$-orbit modulo $T$. By Lemma~\ref{lem:orbits}, each such orbit intersects only finitely many terms of $[Z_{\mathrm{tot}}, Q_r]$ (all of the same span $\max(A)$). Let $\{\sigma_m\}_{m \in \Z}$ be an orbit with $\alpha_0(\sigma_m) = \epsilon_m \sigma_{m+1}$ ($\epsilon_m \in \{\pm 1\}$), and let $w_m$ and $v_m$ denote the coordinates of $Q_{r+1}$ and $-i[Z_{\mathrm{tot}}, Q_r]$ along $\sigma_m$. Summing the telescoped relation from~\eqref{eq:cohom} over $|m| \le M$ and letting $M \to \infty$ (using $w_m \to 0$ since $Q_{r+1} \in \HTI$) forces the signed orbit sum of $-i[Z_{\mathrm{tot}}, Q_r]$ to vanish on every orbit.
+
+By Lemma~\ref{lem:orbits}(1), the $R$- and $L$-coefficients decouple. We prove by induction on $k \ge 1$ that $c_A = 0$ unless $|A \cap (2^k\Z + s)|$ is even for all $s \in \{0, \dots, 2^k - 1\}$.
+
+For the base step $k = 1$, suppose $m = |A \cap (2\Z + s)|$ is odd ($s \in \{0,1\}$), with $A \cap (2\Z + s) = \{x_1 < \dots < x_m\}$. Let $G_i = g(x_i, x_{i+1})$ ($1 \le i \le m-1$). Since the $G_i$ are non-empty, pairwise disjoint, and of opposite parity to $s$, the $2^{m-1}$ sets $A_v = A \triangle \bigtriangleup_{i: v_i = 1} G_i$ ($v \in \F_2^{m-1}$) are distinct and share the same $(2\Z+s)$-part. For each $v \in \F_2^{m-1}$, by Lemma~\ref{lem:orbits}(2) the orbit of $(A_v, x_1)$ intersects $[Z_{\mathrm{tot}}, Q_r]$ at precisely the $m$ pairs $(A_{v \oplus p_a}, x_a)$ ($1 \le a \le m$), where $p_1 = 0$ and $p_a = e_1 + \dots + e_{a-1}$ for $a \ge 2$, each entering with coefficient $\pm 2$. Thus the $2^{m-1}$ orbit-sum equations for $v \in \F_2^{m-1}$ give $M c = 0$, where $M \in \{0, \pm 2\}^{2^{m-1} \times 2^{m-1}}$ has mod-$2$ reduction $\overline{M} = (M/2) \bmod 2$ given by $(\overline{M} u)_v = \sum_{a=1}^m u_{v \oplus p_a}$ on $\F_2^{m-1}$. Since every element of $\F_2^{m-1}$ has order $2$,
+\[
+(\overline{M}^2 u)_v = \sum_{a=1}^m \sum_{b=1}^m u_{v \oplus p_a \oplus p_b} \equiv m\, u_v \equiv u_v \pmod 2
+\]
+as $m$ is odd. Hence $\det(M/2)$ is odd, so $\det(M) \neq 0$ and $c_A = 0$.
+
+For the inductive step $k \to k+1$, assume $c_B = 0$ whenever $|B \cap (2^k\Z + t)|$ is odd for some $t$ (which also implies $c_B = 0$ whenever $|B \cap (2^j\Z + t')|$ is odd for any $1 \le j \le k$). Fix $A$ and $s \pmod{2^{k+1}}$ with $m = |A \cap (2^{k+1}\Z + s)|$ odd. If $|A \cap (2^k\Z + t)|$ is odd for any $t$, then $c_A = 0$ by the induction hypothesis; we may therefore assume $|A \cap (2^j\Z + t')|$ is even for all $1 \le j \le k$ and all $t'$. Write $A \cap (2^{k+1}\Z + s) = \{x_1 < \dots < x_m\}$ and $G_i = g(x_i, x_{i+1})$ ($1 \le i \le m-1$). Because $2^{k+1} \mid (x_{i+1} - x_i)$, each gap $G_i$ contains an even number $(x_{i+1} - x_i)/2^j$ of integers in every opposite-parity residue class $2^j\Z + t'$ ($1 \le j \le k$), so every set $A_v = A \triangle \bigtriangleup_{i: v_i = 1} G_i$ ($v \in \F_2^{m-1}$) retains even $|A_v \cap (2^j\Z + t')|$ for all $1 \le j \le k$. Now for any $v \in \F_2^{m-1}$ and any $y \in A_v$ of the same parity as $s$ with $y \not\equiv s \pmod{2^{k+1}}$, let $j = v_2(y - x_1) \in \{1, \dots, k\}$, so $|y - x_1| = q \cdot 2^j$ with $q$ odd. For any $t'$ of opposite parity to $s$, $g(x_1, y)$ contains exactly $q$ integers congruent to $t' \pmod{2^j}$, so $A' = A_v \triangle g(x_1, y)$ has odd $|A' \cap (2^j\Z + t')|$ and therefore $c_{A'} = 0$ by the induction hypothesis. Thus, on the surviving support, the $2^{m-1}$ orbits of $(A_v, x_1)$ close on $\{A_v : v \in \F_2^{m-1}\}$, yielding again a matrix $M$ with $\overline{M}^2 \equiv I \pmod 2$, so $\det(M) \neq 0$ and $c_A = 0$.
+
+Finally, for any finite non-empty $A$ normalized to $\min(A) = 0$, choose $k$ with $2^k > \max(A)$. Then $|A \cap 2^k\Z| = 1$ is odd, forcing $c_A = 0$. By spatial reflection symmetry, $d_B = 0$ for all $B$. Hence $Q_r = 0$, a contradiction.
+\end{proof}
+
+\section{Fixed-Field Rigidity of Finite-Range Conserved Charges}
+
+For a finite Pauli string $\sigma$ with minimal bounding interval $[\min\supp(\sigma), \max\supp(\sigma)]$, define its diameter by $\diam(\sigma) = \max\supp(\sigma) - \min\supp(\sigma) + 1$. A finite-range TI operator $Q = \sum_{[\sigma]} c_{[\sigma]} \sum_j T^j(\sigma)$ has diameter $W = \max\{\diam(\sigma) : c_{[\sigma]} \neq 0\}$.
+
+For $W \ge 1$ and $h \in \R$, define the $W$-site right-mover channel $\mathcal{E}_W(h) : M_{2^W}(\C) \to M_{2^W}(\C)$ on $\A_{[0, W-1]}$ by
+\[
+\mathcal{E}_W(h)(O) = T^{-1}\bigl(\mathbb{E}_{[1, W]}(\tau_h(O))\bigr) = D_h\bigl(\mathcal{E}_W^{(0)}(O)\bigr),
+\]
+where $\mathbb{E}_{[1,W]}$ is the $\omega_\infty$-preserving conditional expectation onto $\A_{[1,W]}$, and $\mathcal{E}_W^{(0)}$ denotes the $h = 0$ map $\mathcal{E}_W^{(0)}(O) = T^{-1}(\mathbb{E}_{[1,W]}(\alpha_0(O)))$.
+
+\begin{lemma}[Glider reduction]\label{lem:glider}
+Let $h \in \R$ with $\sin(2h) \neq 0$, and let $Q$ be a nonzero traceless finite-range TI operator of maximum diameter $W \ge 1$ satisfying $\tau_h(Q) = Q$. Let $Q^{(W)}$ be the sum of all terms of $Q$ supported on $[0, W-1]$ of diameter $W$. Then $W \ge 2$ and $Q^{(W)} = Q_R^{(W)} + Q_L^{(W)}$, where $Q_R^{(W)}$ has endpoints $(Y_0, Z_{W-1})$, $Q_L^{(W)}$ has endpoints $(Z_0, Y_{W-1})$, and
+\[
+\tau_h(Q_R^{(W)}) = T(Q_R^{(W)}), \qquad \tau_h(Q_L^{(W)}) = T^{-1}(Q_L^{(W)}).
+\]
+In particular, $\mathcal{E}_W(h)(Q_R^{(W)}) = Q_R^{(W)}$.
+\end{lemma}
+
+\begin{proof}
+Under $\alpha_0$, a Pauli string $\sigma$ on $[0, W-1]$ produces $Z_{-1}$ iff $\sigma_0 \in \{X, Z\}$, and $Z_W$ iff $\sigma_{W-1} \in \{X, Z\}$; $D_h$ fixes $Z_{-1}$ and $Z_W$ and is unitary on $[0, W-1]$. Since no string of diameter $< W$ can reach diameter $W+2$ under $\tau_h$, vanishing of diameter $W+2$ in $\tau_h(Q) = Q$ forces $Q^{(W)}$ to have zero component with endpoints in $\{X, Z\} \times \{X, Z\}$. Applying the same argument to $\tau_h^{-1} = \alpha_0^{-1} \circ D_{-h}$ using~\eqref{eq:alpha0inv}, $D_{-h}(Q^{(W)})$ has zero component with endpoints in $\{X, Y\} \times \{X, Y\}$. Because $D_{-h}$ is invertible on $\mathrm{span}\{X, Y\}$ and fixes $Z$, every term of $Q^{(W)}$ must have endpoints $(Y_0, Z_{W-1})$ or $(Z_0, Y_{W-1})$. Thus $W \ge 2$ and $Q^{(W)} = Q_R^{(W)} + Q_L^{(W)}$.
+
+Consider the orthogonal projection $P_{[1,W]}$ onto Pauli strings with bounding interval $[1, W]$, left endpoint in $\{X_1, Y_1\}$, and right endpoint $Z_W$. Since $P_{[1,W]}(Q) = T(Q_R^{(W)})$, we check that no term of $Q$ other than $Q_R^{(W)}$ on $[0, W-1]$ contributes to $P_{[1,W]}\tau_h(Q)$:
+\begin{itemize}
+\item For any Pauli string $\sigma$ of diameter $\le W-1$ with bounding interval $[\ell, r]$ ($r - \ell + 1 \le W-1$): if $r \le W-2$, then $\alpha_0(\sigma)$ cannot reach site $W$; if $r = W-1$, then $\ell \ge 1$ and avoiding site $0$ requires $\sigma_1 \in \{I_1, Y_1\}$, so $\alpha_0(\sigma)$ puts only $I_1$ or $Z_1$ at site $1$ (fixed by $D_h$); if $r = W$, then $\ell \ge 2$, so $\sigma_0 = \sigma_1 = I$ and $\alpha_0(\sigma)$ puts at most $Z_1$ at site $1$; if $r \ge W+1$, vanishing beyond site $W$ requires $r = W+1$, $\sigma_{W+1} = Y_{W+1}$, and $\sigma_W \in \{X_W, Z_W\}$, which puts $X_W$ or $Y_W$ (never $Z_W$) at site $W$, and $D_h$ maps $\{X_W, Y_W\}$ into itself.
+\item For translates $T^a(Q_L^{(W)})$ (endpoints $Z_a, Y_{a+W-1}$): if $a \le 0$, site $W$ is unreachable; if $a = 1$, $Z_1$ expands left to $Z_0$; if $a = 2$, $\sigma_2 = Z_2$ puts only $Z_1$ at site $1$; if $a \ge 3$, site $1$ is $I_1$.
+\item For translates $T^a(Q_R^{(W)})$ ($a \neq 0$): if $a \le -1$, site $W$ is unreachable; if $a \ge 1$, the right endpoint $Z_{a+W-1}$ expands right to $Z_{a+W}$ beyond site $W$.
+\end{itemize}
+Hence $P_{[1,W]} \tau_h(Q_R^{(W)}) = T(Q_R^{(W)})$. By Hilbert--Schmidt norm conservation,
+\[
+\|T(Q_R^{(W)})\|_2^2 = \|P_{[1,W]} \tau_h(Q_R^{(W)})\|_2^2 \le \|\tau_h(Q_R^{(W)})\|_2^2 = \|Q_R^{(W)}\|_2^2 = \|T(Q_R^{(W)})\|_2^2,
+\]
+so equality holds and $\tau_h(Q_R^{(W)}) = T(Q_R^{(W)})$. The claim for $Q_L^{(W)}$ follows by spatial reflection.
+\end{proof}
+
+\begin{proposition}[Fractal Clifford point $h = \pi/4$]\label{prop:pi4}
+At $h \equiv \pm\pi/4 \pmod\pi$, $\tau_h$ has no nontrivial conserved charge in $\HTI$, and for every $W \ge 1$ the map $\mathcal{E}_W(\pi/4)$ restricted to traceless operators on $M_{2^W}(\C)$ is nilpotent.
+\end{proposition}
+
+\begin{proof}
+At $h = \pi/4$, $\tau_{\pi/4} = D_{\pi/4} \circ \alpha_0$ is a Clifford QCA with symplectic matrix
+\[
+M_{\pi/4}(u) = \begin{pmatrix} 1 & 1 \\ s+1 & s \end{pmatrix}, \qquad s = u + u^{-1},
+\]
+satisfying $\det M_{\pi/4}(u) = 1$ and $\Tr\, M_{\pi/4}(u) = 1 + u + u^{-1}$ over $\F_2[u, u^{-1}]$. Any periodic or glider Pauli string with $\tau_{\pi/4}^k(\sigma) = \pm T^r(\sigma)$ ($k \ge 1$) would yield an eigenvalue $\lambda$ of $M_{\pi/4}(u)$ in $\overline{\F_2(u)}$ with $\lambda^k = u^r$, hence $\lambda = \zeta u^{r/k}$ ($\zeta \in \overline{\F_2}^\times$). Then $\lambda + \lambda^{-1} = \zeta u^{r/k} + \zeta^{-1} u^{-r/k}$ cannot equal $1 + u + u^{-1}$ (which has a nonzero constant term $1$ in characteristic $2$, unless $r = 0$, in which case $\lambda + \lambda^{-1}$ is constant). Thus every non-identity Pauli string has an infinite $\tau_{\pi/4}$-orbit modulo $T$, so $\HTI$ contains no nontrivial $\tau_{\pi/4}$-invariant element. Likewise, $\mathcal{E}_W(\pi/4)$ acts as a signed partial permutation on the $4^W - 1$ non-identity Pauli strings on $[0, W-1]$ with no cycles, hence is nilpotent.
+\end{proof}
+
+\begin{theorem}[Fixed-field rigidity]\label{thm:fixed_h}
+There exists a countable set $E \subset \R$ such that every $h \in E$ has $e^{2ih}$ algebraic over $\Q$ (in particular, $\pi/4 \notin E$, $(\Q \setminus \{0\}) \cap E = \emptyset$, and $E$ has Lebesgue measure zero) and such that for every $h \in \R \setminus E$:
+\begin{enumerate}
+\item $\tau_h$ admits no nontrivial finite-range TI conserved charge of any diameter $W \ge 1$;
+\item $\omega_\infty$ is the unique TI, $\tau_h$-invariant faithful finite-range KMS state on $\A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For each $W \ge 1$, the matrix of $\mathcal{E}_W(h) = D_h \circ \mathcal{E}_W^{(0)}$ in the traceless Pauli basis of $M_{2^W}(\C)$ has entries in $\Z[\cos(2h), \sin(2h)]$, so
+\[
+p_W(h) := \det\!\bigl(I - \mathcal{E}_W(h)\big|_{\text{traceless}}\bigr) \in \Z[\cos(2h), \sin(2h)].
+\]
+By Proposition~\ref{prop:pi4}, $\mathcal{E}_W(\pi/4)|_{\text{traceless}}$ is nilpotent, so $p_W(\pi/4) = 1 \neq 0$. Writing $\cos(2h) = \frac{1}{2}(z + z^{-1})$ and $\sin(2h) = \frac{1}{2i}(z - z^{-1})$ with $z = e^{2ih}$, the equation $p_W(h) = 0$ is a nontrivial polynomial equation over $\Q(i)$ for $z = e^{2ih}$. Set $E = (\frac{\pi}{2}\Z) \cup \bigcup_{W \ge 1} \{h \in \R : p_W(h) = 0\}$. Then $E$ is countable, $\pi/4 \notin E$, and by the Lindemann--Weierstrass theorem every nonzero algebraic $h$ has transcendental $e^{2ih}$ and hence lies outside $E$. For $h \in \R \setminus E$, Lemma~\ref{lem:glider} implies $Q_R^{(W)} = 0$, and spatial reflection symmetry gives $Q_L^{(W)} = 0$, forcing $Q \in \C \cdot I$. Part~(2) follows immediately since the modular Hamiltonian of a faithful finite-range TI $\tau_h$-invariant KMS state is a finite-range TI conserved charge.
+\end{proof}
+
+\section{Product-State Rigidity and Finite-Ring Commutant Structure}
+
+\begin{proposition}[Product-state rigidity]\label{prop:product}
+For every $h \in \R$, the tracial state $\omega_\infty$ is the unique TI, $\tau_h$-invariant product state on $\A$.
+\end{proposition}
+
+\begin{proof}
+Let $\omega = \rho_1^{\otimes \Z}$ with $\rho_1 = \frac{1}{2}(I + r_x X + r_y Y + r_z Z)$ and $r_x^2 + r_y^2 + r_z^2 \le 1$. Applying $\omega \circ \tau_h = \omega$ to $Y_1, Z_1, X_1$ via~\eqref{eq:alpha0}--\eqref{eq:Dh} gives
+\[
+r_y = -r_z, \qquad
+r_z = -r_z^2\bigl(\cos(2h)\, r_y + \sin(2h)\, r_x\bigr), \qquad
+r_x = -r_z^2\bigl(\cos(2h)\, r_x - \sin(2h)\, r_y\bigr).
+\]
+Squaring and adding the last two equations yields $r_z^2 + r_x^2 = r_z^4(r_y^2 + r_x^2) = r_z^4(r_z^2 + r_x^2)$. Since $2r_z^2 + r_x^2 = r_x^2 + r_y^2 + r_z^2 \le 1$, we have $r_z^2 \le 1/2$, so $r_z^4 \le 1/4 < 1$. Hence $r_z^2 + r_x^2 = 0$, giving $r_x = r_y = r_z = 0$.
+\end{proof}
+
+Finally, on a finite periodic ring of length $L \ge 3$, let $U_0 = K \exp(-i\frac{\pi}{4}\sum_{j=0}^{L-1} Z_j Z_{j+1})$ with $K = \exp(-i\frac{\pi}{4}\sum_{j=0}^{L-1} X_j)$, let $S_\alpha = \sum_{j=0}^{L-1} \sigma_j^\alpha$ ($\alpha \in \{x, y, z\}$), $Z_{\mathrm{tot}} = S_z$, and $S_- = \sum_{j=0}^{L-1} \sigma_j^-$ where $\sigma_j^- = |1\rangle\langle 0|_j$. For each $Z$-basis configuration $s \in \{0, 1\}^L$ (with $Z_j |s\rangle = (1 - 2s_j)|s\rangle$), define the $01$-domain-wall count
+\[
+c(s) := \#\{j \in \Z/L\Z : s_{j-1} = 0,\ s_j = 1\}, \qquad Q |s\rangle := (-1)^{c(s)} |s\rangle.
+\]
+Since $\sum_{j=0}^{L-1} Z_j Z_{j+1} = L - 4 c(s)$ on every $s \in \{0,1\}^L$ (including $0^L$ and $1^L$, where $c = 0$), we have $U_0 = e^{-i\frac{\pi}{4}L} K Q$. Consequently $U_0 Z_{\mathrm{tot}} U_0^\dagger = K Z_{\mathrm{tot}} K^\dagger = S_y$ and $[Z_{\mathrm{tot}}, S_y] = -2i S_x$, so $\mathrm{alg}\{U_0, Z_{\mathrm{tot}}, T\} = \mathrm{alg}\{S_x, S_y, S_z, Q, T\}$.
+
+\begin{proposition}[Finite-ring odd-weight obstruction and diagonal of ${[E_+, E_-]}$]\label{prop:finite_ring}
+On $(\C^2)^{\otimes L}$ ($L \ge 3$):
+\begin{enumerate}
+\item Every element of the Lie algebra generated by $\{S_x, S_y, S_z, \sum_j Z_{j-1} X_j Z_{j+1}, \sum_j Z_{j-1} Y_j Z_{j+1}\}$ is a linear combination of odd-weight Pauli strings; in particular, $\sum_j Z_j Z_{j+1}$ does not lie in this Lie algebra.
+\item With $E_- = \frac{1}{2}(S_- + Q S_- Q) = \sum_{j=0}^{L-1} \sigma_j^- \frac{1 - Z_{j-1} Z_{j+1}}{2}$ and $E_+ = E_-^\dagger$, the $Z$-basis diagonal part of $[E_+, E_-]$ satisfies
+\[
+\mathrm{diag}\bigl([E_+, E_-]\bigr) = \frac{1}{2}\Bigl(Z_{\mathrm{tot}} - \sum_{j=0}^{L-1} Z_{j-1} Z_j Z_{j+1}\Bigr).
+\]
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+For (1), if two Pauli strings of odd weights $w_1, w_2$ overlap on $m = s + a$ sites with $s$ matching and $a$ anticommuting sites (so $a$ is odd), their product has weight $w_1 + w_2 - 2s - a \equiv 1 \pmod 2$. Since all generators have odd weight ($1$ or $3$), the entire Lie closure lies in the odd-weight subspace.
+
+For (2), flipping bit $j$ changes $c(s)$ by $\pm 1$ if $s_{j-1} = s_{j+1}$ and by $0$ if $s_{j-1} \neq s_{j+1}$, so $Q X_j Q = -Z_{j-1} X_j Z_{j+1}$ on all of $(\C^2)^{\otimes L}$, giving $E_- = \sum_j \sigma_j^- P_j$ with $P_j = \frac{1}{2}(1 - Z_{j-1} Z_{j+1})$. Since $[P_j, \sigma_j^\pm] = 0$ and $P_j^2 = P_j$, the diagonal part of $[E_+, E_-] = \sum_{j,k} [P_j \sigma_j^+, \sigma_k^- P_k]$ comes exclusively from $j = k$:
+\[
+\mathrm{diag}\bigl([E_+, E_-]\bigr)
+= \sum_{j=0}^{L-1} P_j [\sigma_j^+, \sigma_j^-] P_j
+= \sum_{j=0}^{L-1} P_j Z_j
+= \frac{1}{2}\Bigl(Z_{\mathrm{tot}} - \sum_{j=0}^{L-1} Z_{j-1} Z_j Z_{j+1}\Bigr). \qedhere
+\]
+\end{proof}
+
+\end{document}
