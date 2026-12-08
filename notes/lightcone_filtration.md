@@ -50,3 +50,9 @@ I computed C_0 exactly. R = 2: β(A_{[0,∞)}) ⊇ A_{[2,∞)}, and the commutan
 - h = 0: n=3: .99 on every site of [0, 8) except the last (0.77).
 So C_n is spread over the whole window [0, 2n+2), **even at h = 0**. At h = 0 the reason is free-fermion structure: the light-cone chain factors are Jordan–Wigner Majoranas, i.e. left-movers carrying Z-strings back to the edge. "C_n sits near site 2n" is therefore false. It holds only modulo strings.
 Consequence for P3: the missing inequality δ_β ≤ h_{β^{-1}} cannot come from support bounds. It needs either (a) an algebraic commutation argument between the β- and β^{-1}-chains that does not use supports, or (b) the space–time self-duality of the KIM (it swaps the two light-cone filtrations), turned into an entropy identity.
+
+## The two light-cone chains commute exactly on a triangle (2026-12-08, `code/comm.py`)
+Window [0, K) with K = 2 + 2N. C_n = β^n(C_0) and C'_m = β^{-m}(C'_0), where C'_0 = A_{(-∞,K)} ∩ β^{-1}(A_{(-∞,K)})' (both M_2, computed exactly).
+**Proved:** [C_n, C'_m] = 0 whenever n + m < N. *Proof.* [β^n c, β^{-m} c'] = β^n[c, β^{-(n+m)} c']. c commutes with β(𝔅), and β^{-(n+m)}c' ∈ β(𝔅) iff β^{-(n+m+1)}c' ∈ A_{[0,∞)}, which holds iff n+m+1 ≤ N (β^{-1} keeps the right edge and moves the left edge by 2). ∎
+**Numerics (N = 3, h = 0 and h = 0.7):** ‖[C_n, C'_m]‖ ≤ 6·10⁻¹⁴ for every n+m < N, and ≈ 30 (i.e. O(1)) for every n+m ≥ N, at both fields.
+So the triangle is sharp, even at h = 0. The two chains are not complementary blocks of the window: they behave like the two null boundaries of a causal diamond, and they stop commuting once they "meet". P3 as stated (δ_β ≤ h_{β^{-1}}) therefore cannot come from a tensor decomposition into the two chains. The correct geometric object is the space-time diamond: a window at time 0 versus the two null edges. What survives unconditionally is 2s ≤ h_β + δ_β, hence h_β ≥ 2s − log 2.
