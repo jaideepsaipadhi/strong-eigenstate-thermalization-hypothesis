@@ -41,3 +41,28 @@
 1. An entropy floor for every eigenstate cannot come from an uncertainty relation between quasi-orthogonal *factors* plus purity alone. It is vacuous by dimension counting.
 2. The AN mechanism transfers to *measured* (Shannon) entropies along MASAs inside the legs. That would give: every eigenstate has measured leg entropy ≥ c·L in suitable bases. By itself that is not ETH-level (product states have large measured entropy in a rotated basis), so it is useful only if paired with a Stage II that works with classical (measured) leg processes.
 3. A genuine vN floor needs a dynamical input beyond counting. The candidate is the DU ray structure: for M > L/2 the blocks fail quasi-orthogonality only along light rays, and at generic h ray correlations decay like λ^t (edge gap). Whether that defect can be made smaller than the 4^M dimension loss is the open quantitative question. It is exactly where the Heisenberg-time difficulty reappears.
+
+## Core-step literature: beating dimension counting with dynamics (2026-12-08)
+The core step: an *approximate* uncertainty principle whose defect (light-ray correlations, decaying like λ^t at generic h) beats the 4^M dimension loss, giving a von Neumann entropy floor for every eigenstate.
+
+**E. Approximate commuting squares and quasi-factorization (the tool for "uncertainty with a defect").**
+- Gao–Junge–LaRacuente, arXiv:1710.10038: commuting squares ⇒ generalized SSA ⇒ Maassen–Uffink with memory.
+- LaRacuente, arXiv:1912.00983 (quasi-factorization / multiplicative comparison of subalgebra-relative entropy): replaces the commuting-square equality by D(ρ‖E_S ρ) + D(ρ‖E_T ρ) ≥ c·D(ρ‖E_{S∩T}ρ) for non-commuting conditional expectations, with constants controlled by ‖E_S E_T − E_{S∩T}‖ and by the index (logarithmic scaling). **This is exactly the inequality needed with the ray defect as the non-commutativity.**
+- Petz, arXiv:quant-ph/0610189 (complementarity, quasi-orthogonal subalgebras); Ohno–Petz; Coles–Berta–Tomamichel–Wehner, RMP 2017 (entropic uncertainty review); Frank–Lieb (Maassen–Uffink with S(ρ)); arXiv:2001.00799 (time–energy entropic uncertainty via commuting squares).
+- Related: approximate tensorization / MLSI literature (Bardet, Capel, Gao, Lucia, Pérez-García, Rouzé).
+
+**F. Fractal uncertainty principle (FUP): the only known way to beat the "1/2" counting barrier.**
+- Bourgain–Dyatlov Ann. Math. 2018; Dyatlov–Zahl GAFA 2016; Dyatlov survey (2019); Dyatlov–Jin arXiv:1608.02238 (open quantum baker's maps, spectral gap strictly beyond max(0, ½ − δ)); Dyatlov–Jin arXiv:1702.03619 (Dolgopyat's method + FUP); Cohen arXiv:2206.14131 (APDE 2025; 2D discrete Cantor sets: FUP iff no pair of orthogonal lines); Kangabire arXiv:2406.06815 (exponent bounds); random alphabets arXiv:2107.08276; Nonnenmacher–Zworski (Walsh open bakers).
+- **Demeter arXiv:2002.09529: the FUP *fails* for the Walsh–Fourier transform** (δ-regular sets with δ ≥ ½). Walsh = tensor-product / characteristic-2 Fourier analysis, i.e. qubit chains with Clifford-like structure. **This is the harmonic-analysis twin of our π/4 counterexample:** tensor/char-2 structure kills the uncertainty gain. The gain requires genuinely "irrational" mixing between scales, which for us must come from D_h at generic h.
+- ⇒ **Precise form of the core step (FUP for the kicked Ising chain):** at generic h, the light-cone leg algebras of a block and its τ^t-image satisfy an operator-norm FUP: ‖P_X · τ^t(P_Y)‖ ≤ 2^{-βL} for projections supported on "porous" sets of leg configurations, with β > 0 beyond the counting exponent. At π/4 it fails (Walsh-type), and at h = 0 it fails (gliders).
+
+**G. Eigenstate-entanglement results (what a floor must be consistent with).**
+- Huang arXiv:1708.08607 (average eigenstate entanglement; rigorous upper bound m ln 2 − Θ(1/n) for any local H); Huang arXiv:2202.01173 (mid-spectrum eigenstates deviate from maximal entanglement by a constant).
+- Vidmar–Hackl–Bianchi–Rigol arXiv:1703.02979 (free fermions: non-maximal volume law).
+- **Chen–Yan–Wu arXiv:2510.27511: a Floquet Rydberg-blockade system with Wigner–Dyson statistics and local thermalization in which *every* eigenstate has entanglement ≤ ln 2 (area law).** ⇒ Spectral chaos does *not* imply an entropy floor. Any floor must use the tensor-product (unconstrained) Hilbert space, not just spectral statistics. A strong constraint: the SFF route alone cannot give Stage I.
+- arXiv:2509.04410, Appendix A: volume law for "many-handed clock" eigenstates via S₂ of U_{t:0}|φ⟩. Technique: build eigenstates from time-shifted orbits and inherit Rényi-2 bounds. Possibly adaptable (eigenstate = time-average of a translated product state).
+
+**Verdict on the core step.** The strategy now has two concrete halves, each with direct literature precedent:
+1. **Analytic half (FUP):** an operator-norm fractal uncertainty principle for the self-dual KIM leg algebras at generic h. Precedent: Dyatlov–Jin open bakers; obstruction: Demeter (Walsh) ↔ our π/4.
+2. **Entropic half (quasi-factorization):** convert the FUP overlap bound into a von Neumann entropy floor with an additive error. Precedent: LaRacuente quasi-factorization; AN's use of Maassen–Uffink.
+Neither exists for many-body QCA. Half 1 is the genuinely new mathematics; it is where "non-Clifford ⇒ irrational mixing of scales" must be made quantitative.
