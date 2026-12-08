@@ -72,3 +72,21 @@ Numerics agree: ‖[C_n, C^γ_m]‖ ≤ 2·10⁻¹⁴ for all n, m < 3 at h = 0 
 *Proof.* 𝒞_N = ∨_{n<N} C_n ⊆ A_{[0,R+2N)} and 𝒞^γ_N = ∨_{m<N} C^γ_m ⊆ A_{[0,K)} (because K − R − 2m ≥ 0). These are commuting M_{2^N} factors (Lemma 4), so A_{[0,K)} = 𝒞_N ⊗ 𝒞^γ_N ⊗ ℛ with ℛ ≅ M_{2^R}. Subadditivity gives (2N+R)s + o(N) ≤ N h_β + N h_γ + R log 2 + o(N). Divide by N. ∎
 **Corollary.** s(ω) > 0 ⇒ h_β(ω) > 0 or h_γ(ω) > 0: positive entropy is always carried by a light-cone chain. (Supersedes the β^{-1} formulation and the h_β ≥ 2s − log 2 corollary.)
 Note: P3 holds for all h, including h = 0. There the tail of the β-filtration is nontrivial, but h_β, h_γ are defined on the chains themselves, so nothing breaks. The tail matters only in P2 (generation).
+
+## P1: reduction to edge channels (2026-12-08, `code/edge.py`)
+P2 needs the light-cone chain to *generate* the half-line: ∪_N 𝒞_N dense in 𝔅 = A_{[0,∞)}. Since 𝒞_N = 𝔅 ∩ β^N(𝔅)', this is the statement that β^N(𝔅) asymptotically commutes with each local x ∈ A_{[0,L)}. β preserves left edges, so what matters is how much of β^N(y) stays on the left boundary region [0,L).
+**Edge channel.** E_W(x) := Φ_W(β(x)) on A_{[0,W)}, where Φ_W is the normalized partial trace over sites ≥ W. It is unital and completely positive, so its spectrum lies in the closed unit disc, and 1 is an eigenvalue (on the identity). This is the dual-unitary "light-cone channel" (Bertini–Kos–Prosen), and essentially the collaborator's E_W(h).
+**Numerics, second-largest |eigenvalue| of E_W:**
+| h | W=1 | W=2 | W=3 | W=4 |
+|---|---|---|---|---|
+| 0 | 0 | 1.000 | 1.000 | 1.000 |  (gliders)
+| 0.3 | 0 | 0.825 | 0.825 | 0.917 |
+| 0.7 | 0 | 0.170 | 0.170 | 0.417 |
+| π/4 | 0 | 0 | 0 | 0 |  (nilpotent)
+| 1.1 | 0 | 0.589 | 0.589 | 0.589 |
+**Proposition (edge mixing off a countable set; proof sketch, rigorous modulo writing).** For each W, the set of h at which E_W(h) has a unimodular eigenvalue on the traceless operators is finite.
+*Proof.* Let P_W(z, λ) be the characteristic polynomial of E_W(h) restricted to traceless operators, with z = e^{2ih} (the entries are polynomials in z^{±1}). Its zero set is an algebraic curve. Suppose some branch λ(z) had |λ| = 1 on an arc of |z| = 1. The real-analytic function |λ|² − 1 vanishes on that arc, so it vanishes along the analytic continuation around the whole circle. That continuation reaches z = e^{iπ/2}, where E_W is nilpotent and every eigenvalue is 0. Contradiction. So each branch meets the torus |z| = |λ| = 1 in finitely many points. ∎
+Hence, for h outside the countable set E' = ∪_W {bad h}, every edge channel is mixing: E_W^N → (projection onto ℂ·1) exponentially fast, for each fixed W.
+**Gaps left in P1.**
+(a) *Edge factorization:* a norm estimate showing that ‖[x, β^N y]‖ for x ∈ A_{[0,L)} and ‖y‖ ≤ 1 is controlled by E_{W(L)}^N. The subtlety is that β(p ⊗ q), with p on [0,W) and q on [W,∞), leaks into [W, W+2).
+(b) The rates are *not* uniform in W (0.825 → 0.917 at h = 0.3). That is harmless for P1, since each x has fixed L, but it will matter for P4.
