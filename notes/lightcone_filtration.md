@@ -56,3 +56,19 @@ Window [0, K) with K = 2 + 2N. C_n = β^n(C_0) and C'_m = β^{-m}(C'_0), where C
 **Proved:** [C_n, C'_m] = 0 whenever n + m < N. *Proof.* [β^n c, β^{-m} c'] = β^n[c, β^{-(n+m)} c']. c commutes with β(𝔅), and β^{-(n+m)}c' ∈ β(𝔅) iff β^{-(n+m+1)}c' ∈ A_{[0,∞)}, which holds iff n+m+1 ≤ N (β^{-1} keeps the right edge and moves the left edge by 2). ∎
 **Numerics (N = 3, h = 0 and h = 0.7):** ‖[C_n, C'_m]‖ ≤ 6·10⁻¹⁴ for every n+m < N, and ≈ 30 (i.e. O(1)) for every n+m ≥ N, at both fields.
 So the triangle is sharp, even at h = 0. The two chains are not complementary blocks of the window: they behave like the two null boundaries of a causal diamond, and they stop commuting once they "meet". P3 as stated (δ_β ≤ h_{β^{-1}}) therefore cannot come from a tensor decomposition into the two chains. The correct geometric object is the space-time diamond: a window at time 0 versus the two null edges. What survives unconditionally is 2s ≤ h_β + δ_β, hence h_β ≥ 2s − log 2.
+
+## P3 PROVED with the correct mirror γ = τ^{-1} T^{-1} (2026-12-08, `code/comm2.py`)
+The mirror filtration must also point into the **past**: γ := τ^{-1}∘T^{-1}, not β^{-1} = T^{-1}∘τ (which points into the future, and that is why its chain only commuted with the β-chain on a triangle). γ maps A_{[a,b]} into A_{[a-2,b]}, so it preserves left half-lines A_{(-∞,K)}. Its relative commutant C^γ_0 ⊆ A_{[K-R,K)} is M_2, and C^γ_m := γ^m(C^γ_0). TI + τ-invariance gives ω∘γ = ω, so h_γ(ω) is defined exactly like h_β.
+
+**Lemma 4 (the two past light-cone chains commute).** For K = R + 2N and all n, m < N: [C_n, C^γ_m] = 0.
+*Proof.* β^n = τ^{-n}T^n and γ^m = τ^{-m}T^{-m}, since τ and T commute. Say n ≥ m and apply the automorphism τ^m:
+τ^m[β^n c, γ^m c'] = [τ^{-(n-m)}T^n c, T^{-m} c'].
+Here T^n c ⊆ A_{[n,n+R)}, so τ^{-(n-m)}T^n c ⊆ A_{[m, 2n-m+R)}, while T^{-m}c' ⊆ A_{[K-R-m, K-m)}. These supports are disjoint iff 2n + 2R ≤ K = R + 2N, i.e. n ≤ N − R/2 = N − 1. The case m ≥ n is symmetric. ∎
+Numerics agree: ‖[C_n, C^γ_m]‖ ≤ 2·10⁻¹⁴ for all n, m < 3 at h = 0 and h = 0.7.
+(Geometry: the two chains are the two legs of the past causal triangle under the window. Dual-unitarity makes that triangle a unitary from its legs to its top.)
+
+**Theorem P3 (proved).** For every TI, τ_h-invariant state ω and every h:
+  s(ω) ≤ ½ (h_β(ω) + h_γ(ω)).
+*Proof.* 𝒞_N = ∨_{n<N} C_n ⊆ A_{[0,R+2N)} and 𝒞^γ_N = ∨_{m<N} C^γ_m ⊆ A_{[0,K)} (because K − R − 2m ≥ 0). These are commuting M_{2^N} factors (Lemma 4), so A_{[0,K)} = 𝒞_N ⊗ 𝒞^γ_N ⊗ ℛ with ℛ ≅ M_{2^R}. Subadditivity gives (2N+R)s + o(N) ≤ N h_β + N h_γ + R log 2 + o(N). Divide by N. ∎
+**Corollary.** s(ω) > 0 ⇒ h_β(ω) > 0 or h_γ(ω) > 0: positive entropy is always carried by a light-cone chain. (Supersedes the β^{-1} formulation and the h_β ≥ 2s − log 2 corollary.)
+Note: P3 holds for all h, including h = 0. There the tail of the β-filtration is nontrivial, but h_β, h_γ are defined on the chains themselves, so nothing breaks. The tail matters only in P2 (generation).
