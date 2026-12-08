@@ -29,3 +29,17 @@ Define h_β(ω) := lim_N (1/N) S(ω|_{C_0 ∨ … ∨ C_{N-1}}) ∈ [0, log 2] (
 - (P4) *Rigidity, the real step.* With h generic, h_β(ω) > 0 ⇒ h_β(ω) = log 2, using invariance under the commuting element T (which acts on the C-chain non-trivially) and the non-Clifford rotation D_h. This must fail at π/4 (char-2 pathologies), so it needs an ε-dependent input.
 
 Stage II = P1 + P3 + P4 (P2 is done). P4 is now a statement about shift-invariant states on a qubit chain carrying a second commuting automorphism.
+
+## P3: what is proved (2026-12-08)
+Fix the window W_N = [0, K) with K = R + 2N, and set 𝒞_N := C_0 ∨ … ∨ C_{N-1} (N qubits).
+
+**Lemma 3 (window splitting).** 𝒞_N ⊆ A_{W_N}, and A_{W_N} = 𝒞_N ⊗ 𝒟_N with 𝒟_N := β^N(𝔅) ∩ A_{W_N} ≅ M_{2^{N+R}}.
+*Proof.* C_n ⊆ β^n(A_{[0,R)}) ⊆ A_{[0,R+2n)} by Lemma 1, so 𝒞_N ⊆ A_{W_N}. Since 𝔅 = 𝒞_N ⊗ β^N(𝔅) with 𝒞_N a finite type I factor, the subalgebra A_{W_N} ⊇ 𝒞_N splits as 𝒞_N ⊗ (A_{W_N} ∩ 𝒞_N') = 𝒞_N ⊗ (A_{W_N} ∩ β^N(𝔅)). Counting dimensions gives 2^K = 2^N · 2^{N+R}. ∎
+
+**Theorem P3' (proved).** For every TI, τ-invariant ω,
+  2 s(ω) ≤ h_β(ω) + δ_β(ω),  where δ_β(ω) := limsup_N (1/N) S(ω|_{𝒟_N}) ∈ [0, log 2].
+*Proof.* Subadditivity gives S(ω|A_{W_N}) ≤ S(ω|𝒞_N) + S(ω|𝒟_N). The left side is (2N+R)s + o(N) and the first term is N h_β + o(N). Divide by N. ∎
+
+**Corollary (proved, unconditional).** h_β(ω) ≥ 2s(ω) − log 2, and the same holds for the mirror filtration. So every invariant state with s > ½ log 2 has positive directional entropy along both light cones.
+
+**What remains of P3.** To show δ_β ≤ h_{β^{-1}}, i.e. that 𝒟_N (β^N-images of the half-line that still fit in the window) is, up to O(R) qubits, a block of the mirror chain C'_m = β^{-m}(C'_0). At h = 0 this is exact: the 𝒞-chain consists of left-movers (β moves them by 2), while 𝒟_N is the right-mover content, which β fixes. Obstacle: the crude support bounds only show that 𝒞_{N_1} and 𝒞'_{N_2} commute when N_1 + N_2 ≤ N, which is half of what is needed. Closing it needs a localization statement for C_n (C_n sits near site 2n rather than spreading over all of [0, 2n]). For DU circuits that is plausible because the C_n are left-movers dressed by D_h. δ_β is also exactly where tail/glider entropy lives (at h = 0, δ_β = entropy of the right-mover chain), which ties P3 to P1.
