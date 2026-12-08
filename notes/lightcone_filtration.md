@@ -90,3 +90,11 @@ Hence, for h outside the countable set E' = ∪_W {bad h}, every edge channel is
 **Gaps left in P1.**
 (a) *Edge factorization:* a norm estimate showing that ‖[x, β^N y]‖ for x ∈ A_{[0,L)} and ‖y‖ ≤ 1 is controlled by E_{W(L)}^N. The subtlety is that β(p ⊗ q), with p on [0,W) and q on [W,∞), leaks into [W, W+2).
 (b) The rates are *not* uniform in W (0.825 → 0.917 at h = 0.3). That is harmless for P1, since each x has fixed L, but it will matter for P4.
+
+## CORRECTION: P1/P2 are false as stated. The β-chain does not generate the half-line (2026-12-08)
+`code/dist2.py`: window K = 8 (N = 3), h = 0.7. For every single-site Pauli X_a, Z_a (a = 0…7), the trace-preserving conditional expectation onto 𝒞_N is **0**, so ‖x − E(x)‖ = 1 and dist(x, 𝒞_N) ≥ ½. It is the same at h = 0. `code/maj.py`: the norm majorant of the right-edge coefficients of β^{-k}(P) has spectral radius exactly 1 for k = 1..4 at h = 0.3, 0.7, 1.1, so the edge content never decays in operator norm (the dual-unitary front never broadens). The edge-channel gap (P1 section) controls only the *identity component*, i.e. Hilbert–Schmidt quantities, not operator norm.
+**Meaning.** The light-cone chain 𝒞^β consists of string-dressed "left-mover" degrees of freedom (Majorana-like at h = 0). Local operators are built from *both* chains: by Lemma 4, A_{[0,K)} = 𝒞^β_N ⊗ 𝒞^γ_N ⊗ ℛ with ℛ ≅ M_4. So ∪𝒞^β_N is never dense in A_{[0,∞)}, for any h. P2 ("h_β = log 2 ⇒ ω = ω_∞") is **false as stated**: a state can be maximally mixed on the β-chain while being correlated with, or non-tracial on, the γ-chain.
+**Repaired endgame.** By Lemma 4 and subadditivity, (2N+R)s = N h_β + N h_γ − I_N + O(1), where I_N is the mutual information between the two leg blocks 𝒞^β_N and 𝒞^γ_N. Hence
+  s(ω) = ½(h_β + h_γ) − ι(ω),  ι(ω) := lim I_N / (2N) ≥ 0,
+and ω = ω_∞ ⇔ s = log 2 ⇔ h_β = h_γ = log 2 and ι = 0.
+So Stage II now needs **P4** (positive directional entropy ⇒ maximal) together with **P5** (the two past legs are asymptotically independent in any invariant state with maximal directional entropies: ι = 0). P3 stands.
