@@ -1409,3 +1409,37 @@ Available constraints on μ_Ỹ:
  (i) positive entropy (R2.4);
  (ii) the law of Ỹ equals the law of R_h = sX̃ + cỸ under T² (so mixed X̃/Ỹ strings are constrained);
  (iii) the odd-n_XZ witness theorem (9fe7e11) for the X̃ parts.
+
+## R2.11 Attacking the Ỹ-block target: the system does not close on μ_Ỹ alone (gkc)
+
+Write B_k := ω(Ỹ₀⋯Ỹ_{k−1}).
+
+**1. T²-relation on strings.** B_k = ω(R₀⋯R_{k−1}) = Σ_{S⊂[k]} s^{|S|}c^{k−|S|}·ω(X̃_S Ỹ_{[k]∖S}).
+- The |S| = 0 term gives (1 − c^k)B_k = Σ_{|S|≥1}(…).
+- New unknowns appear: the mixed X̃/Ỹ strings. Their own T²-relations bring in T²(X̃₁) = −σ⁰W, which carries the anti-chiral tags W^{(j)}.
+- So the closed system is the joint (chiral, tag) process. That is exactly the skew product of R2.6.
+- **Kill:** closing on μ_Ỹ alone.
+
+**2. Norm bound on ½(Ỹ_{[k]} + R_{[k]}).** Here ỸR = c − isZ̃ on each qubit, so the product of the two strings is ⊗_j e^{−iφZ̃_j}, with φ = 2h. Then
+ ‖Ỹ_{[k]} + R_{[k]}‖² = 2 + 2·max_m |cos(φ(k − 2m))| = 4 for k even (take m = k/2).
+- Kill: the bound is trivial.
+
+**3. Under the factoriality hypothesis (9fe7e11, Cor. 1),** strings with an odd number of X̃ factors vanish, so only even |S| survive in item 1:
+ (1 − c^k)B_k = Σ_{|S| even, ≥2} s^{|S|}c^{k−|S|}·ω(X̃_S Ỹ_{S^c}).
+- This is still not closed. It is consistent with B_k ≠ 0 unless further even-string control is added.
+
+**4. Glider form.** T²(Q₋) = −Cesàro-lim Z̃_t W^{(t)}, with W^{(t)} = Φ^t(W). If the tags W^{(t)} have a Cesàro tail value w that is independent of Z̃_t (this is leg independence), then T²(Q₋) = −w·Q₋.
+- Since ⟨T²Q₋⟩ = ⟨Q₋⟩ = z, either w = −1 or z = 0.
+- Now w is the Cesàro tail of W = (cY₁ + sX₁)Z₂, a non-chiral two-site observable, with ω(W) = −b·cot h. And w = −1 would mean ⟨W⟩ = −1 in the tail, i.e. b·cot h = 1.
+- But T1 gives |b| ≤ (2/π)|sin h|, so |b·cot h| ≤ (2/π)|cos h| < 1. **So w ≠ −1.**
+- **Hence: leg independence (tail form) together with T1 implies z = 0, for every h.** At the Clifford point h = 0, leg independence must therefore fail for the scar.
+
+**Conditional theorem (R2.11).** Suppose that for an invariant ω the Cesàro tail of the tag process W^{(t)} is a scalar w that factorizes against the Z-glider: Cesàro Z̃_tW^{(t)} → w·Q₋ (WOT). Then ω(Z₀) = 0.
+*Proof.*
+- ⟨Ω, T²(Q₋)Ω⟩ = z by T-invariance.
+- The left side equals −wz.
+- ⟨W^{(t)}⟩ = ⟨W⟩ = −b·cot h by Φ-invariance, so w = −b·cot h.
+- T1 gives |w| ≤ (2/π)|cos h| < 1, so w ≠ −1.
+- Hence z(1 + w) = 0 forces z = 0. ∎
+
+This is the sharpest form of route 2 so far. **ι(ω) = 0, in the specific sense "the tag tail factorizes against the Z-glider", implies strong ETH for Z₀.** The hypothesis is one WOT-factorization statement about the pair (Z̃_t, W^{(t)}).
