@@ -1669,3 +1669,24 @@ Setup:
 **Caveat (why this is not yet (E)).** These are Hilbert–Schmidt (tracial) compressions. (E) needs contraction of Φ on the odd sector in the GNS space of an arbitrary invariant ω. Turning an HS gap into an ω-gap is exactly the "upgrade HS to ω using h_β > 0" step identified in lightcone_filtration.md.
 - A uniform HS gap is necessary for the mechanism but not sufficient.
 - The upgrade would need the edge channels to be **completely** contractive in a norm that controls every state. The HS spectral radius is not such a norm.
+
+## R2.20 Finite-ring diagnostic for (E) (code/edge_weight_finite.py, L = 8, 10, under 2 min)
+
+**Quantity.** For a joint (U, T) eigenstate ψ, Φ-Cesàro means of Z₀ψ converge to the projection of Z₀ψ onto the Φ-phase eigenspace of ψ. The finite-L stand-in for "no fluctuating glider" is therefore the **off-diagonal weight of Z₀ψ near ψ's Φ-phase**:
+ W_ψ(δ) = Σ_{n ≠ ψ, |φ_n − φ_ψ| < δ} |⟨n|Z₀|ψ⟩|².
+(E) predicts that W_ψ(δ) is comparable to the uniform share δ/π·(1 − z²), with no eigenstate concentrating weight near its own Φ-phase.
+
+| L | h | δ | max_ψ W | mean W | max_ψ \|z_ψ\| |
+|---|---|---|---|---|---|
+| 8 | 0.3 | 0.196 | 0.283 | 0.073 | 0.343 |
+| 10 | 0.3 | 0.061 | 0.175 | 0.027 | 0.282 |
+| 8 | 1.1 | 0.196 | 0.119 | 0.056 | 0.166 |
+| 10 | 1.1 | 0.061 | 0.042 | 0.019 | 0.133 |
+
+**Reading.**
+- The mean weight tracks the uniform share, as ETH predicts.
+- At h = 1.1 the maximum is within about 2× of the mean, consistent with (E).
+- At h = 0.3 some eigenstates carry 5–6× excess weight near their own Φ-phase, matching the slower HS edge gap seen in R2.19 (ρ(M_n) → 0.94).
+- max|z_ψ| decreases with L in both cases.
+- Only two sizes, so this is weak evidence. The small-h regime is where (E) is most delicate, consistent with β_K → 0 near the glider fields.
+- No proof progress from this round. It identifies small h as the regime where any proof of (E) has to be quantitatively sharp.
