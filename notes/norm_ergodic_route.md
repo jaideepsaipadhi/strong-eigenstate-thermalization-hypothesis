@@ -891,3 +891,21 @@ No exact identity we have implies (UE). It is a genuinely new ergodic theorem fo
   - factor-on-wedge ⇒ ω(Z₀) = 0.
 - Certified at one h only: |ω(Z₀)| < 0.2395 near h = 1.1 (W=8, from the collaborator).
 - Open: (UE); multi-site observables outside the rays.
+
+## (UE) head-on, round 1: literature constraint + scar-mechanism exclusion
+
+**Constraint L1.** Logarić et al., arXiv:2307.06755, build dual-unitary circuits that are "maximally chaotic", ergodic and mixing in the Kos–Prosen sense, and still carry exact many-body scars.
+So dual-unitarity together with infinite-temperature mixing does **not** imply (UE) or strong ETH. Any proof of (UE) for SD-KIM has to use more than dual-unitarity and light-cone mixing. It needs gate-specific input. The only gate-specific inputs we hold are:
+- the h-rotation, through Lemma O and the gauge lemma;
+- the countable exceptional set E, through analytic rigidity.
+
+**Lemma P (no product-type scar subspace, every h).** No single-site state |v⟩ makes |v⟩^{⊗L} invariant under τ_h, even up to phase.
+- e^{-i(π/4)ΣZZ} keeps a product state a product state only if v is a Z-eigenstate.
+- The kick then sends a Z-eigenstate to a Y-eigenstate, (|↑⟩ − i|↓⟩)/√2.
+- That Y-eigenstate is not a Z-eigenstate, so the next ZZ layer entangles it.
+
+A period-p product orbit fails at the same step. So the embedding mechanism of L1, which uses a local product subspace invariant under the gate, is absent in SD-KIM at every h, Clifford included. Hence the Clifford scars are of a different, F₂-linear (stabilizer) type. This matches the Borsi–Pozsgay finite-field revival mechanism (arXiv:2201.07768).
+
+**Refined target.** The only scar mechanism that can exist is F₂-linear/stabilizer. So (UE) at generic h would follow from:
+ (UE') every non-tracial (T,τ_h)-invariant state is "stabilizer-supported", i.e. it lives on the F₂-structure that exists only at Clifford h.
+Approach: show that the analytic rigidity theorem for charges, which forces h ∈ E, extends from finite-range charges to the commutant data that an invariant non-tracial state generates. The candidate object is the support projection of Q₋ in the central decomposition (Theorem: glider is central). That projection is a generalized charge for (T,τ_h) in the GNS representation.
