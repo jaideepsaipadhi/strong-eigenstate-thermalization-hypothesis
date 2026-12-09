@@ -2396,3 +2396,22 @@ Numerically (code/twisted_trace_xx.py, h = 1.1), for A = X_jX_{j′} across a fo
 - What survives: all unconditional theorems (rays, bounds, reduction R2.33 as an implication), and possibly strong ETH for Z₀ and for odd L / non-degenerate eigenvectors.
 
 **Next (constructive disproof).** The outlier is area-law, so it should be an exact finitely-correlated state. Extract its MPS (bond dimension from the Schmidt spectrum, which shows degenerate pairs/quadruplets), identify the closed form — the natural guess is a deformation of the h = π/4 stabilizer scar (⟨X₀X₁⟩ = −¼) protected by Σ — and prove U_h-invariance analytically.
+
+## R2.52 Anatomy of the generic-h scar (L = 12; code/chiral_scar_structure.py)
+
+**Four-dimensional scar multiplet.** The outliers in (k = 0, π) × (λ₊, λ₋) span a 4-dimensional space. Diagonalising the single-bond X₀X₁ inside it gives states that are (automatically) T²- and U_h²-invariant but not T- or U_h-invariant:
+
+| h | ⟨X₀X₁⟩ eigenvalues in the span | cos 2h |
+|---|---|---|
+| 1.10 | −0.575, −0.570, −0.045, −0.026 | −0.589 |
+| 1.25 | −0.796, −0.794, −0.015, −0.007 | −0.801 |
+| 1.40 | −0.932, −0.927, −0.030, −0.016 | −0.942 |
+
+- **Dimerised, period 2:** ⟨X_jX_{j+1}⟩ ≈ cos 2h on every other bond and ≈ 0 on the rest; T exchanges the two patterns. Hence the translation-averaged value ω(X₀X₁) ≈ ½cos 2h (−0.294 at h = 1.1, matching the L = 16 outliers −0.297/−0.301).
+- **Entanglement:** ≈ 1 bit across a weak bond (two nearly equal Schmidt weights 0.49, 0.49), ≈ 3 bits across a strong bond (eight nearly equal weights ≈ 0.125). Block entropies S(1 site) = 1.000, S(strong dimer) = 1.06, S(two dimers) = 1.21, S(three dimers) = 1.26: close to a two-component cat of products of dimers, with small dressing (dimer density-matrix tail ≈ 0.006 at h = 1.1, 0.0016 at h = 1.25).
+- Strong-bond two-site Paulis (h = 1.1): XX = −0.575, XY = YX = −0.396, XZ = ZX = 0.396, YZ = ZY = 0.201; single-site expectations vanish.
+- For h between π/4 and ≈ 1 the picture at L = 12 is less clean (several competing outliers; a second family attached to the π/4 stabilizer scar is likely), so the clean identification is for h ∈ [1.1, 1.4]; the family connects to h = π/2 as cos 2h → −1.
+
+**Exact product-of-dimers ansatz: fails, but shows the mechanism.** Write a dimer as e^{+iπ/4 ZZ}(u ⊗ v). One Floquet step maps a product of such dimers on even bonds to a product on odd bonds iff the two-site gate SWAP·e^{iπ/4 XX}·(k ⊗ k) (k = e^{−iπ/4 X}) acting on (e^{−ihZ}v) ⊗ (e^{−ihZ}u) gives a product, i.e. iff one input is an X-eigenstate. Choosing v = e^{ihZ}|+⟩, u = e^{2ihZ}|−⟩ keeps the state a product of dimers for exactly three steps and then fails (the required X-eigenstate condition would need a further e^{ihZ}). So no exact dimer-product state is U_h²-invariant at generic h; the true scar is a dressed version (finite but larger bond dimension), consistent with the small non-zero tails above.
+
+**Status.** Numerically established (L ≤ 16): an area-law, period-2 dimerised scar multiplet at generic h in [1.1, 1.4] with ω(X₀X₁) ≈ ½cos 2h. Not yet in closed form. Next: extract the MPS tensors of one T²-invariant member at L = 14/16 and fit the exact bond dimension.
