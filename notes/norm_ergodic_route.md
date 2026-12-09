@@ -781,3 +781,24 @@ The h-dependent input is the only place T couples chiral sites:
  T(Z̃₁) = −(sin2h X̃₀ + cos2h Ỹ₀), T²(Ỹ₁) = sin2h X̃₀ + cos2h Ỹ₀ (both ∈ C₀).
 At the Clifford points (sin2h·cos2h = 0) this coupling becomes a Pauli permutation, and nontrivial tails survive (the scars). For generic h it is an irrational rotation inside C₀.
 Target: show that this rotation, combined with T-invariance of ω, forces a trivial tail.
+
+## Lemma O (the h-rotation pins the shifted glider's C₀-component)
+
+Setup: in the GNS representation, π(C₀)'' ≅ M₂, so H = ℂ² ⊗ K, and every operator splits as Σ_a σ̃_a ⊗ A_a with A_a ∈ π(C₀)'.
+Notation: c = cos2h, s = sin2h, and R_h = sX̃₀ + cỸ₀ = −T(Φ(Z₀)).
+
+**Claims about T(Q₋):**
+- T(Q₋) commutes with R_h. Reason: Q₋ commutes with Φ(Z₀) ∈ Φ²(A_{≥1}), and T is applied to both.
+- T(Q₋) anticommutes with Z̃₀ = Z₀ = T(Z₋₁). Reason: f2d927c Thm 2(2) with k = 0.
+
+**Lemma O.** The unique Pauli direction that commutes with r = (s, c, 0) and anticommutes with ẑ is r⊥ = (c, −s, 0). Hence
+  T(Q₋) = (cX̃₀ − sỸ₀) ⊗ A₁, with A₁ = A₁* ∈ π(C₀)' and ‖A₁‖ ≤ 1.
+- Note cX̃₀ − sỸ₀ = −Φ(X₁)Z₁ (f2d927c).
+- Q₋ is central in π(B₊)'' ⊃ π(C₀)'', so Q₋ = 1 ⊗ Q.
+- Q₋·T(Q₋) = 0 then gives Q·A₁ = 0.
+- Consequence: ω(Z₀) = ω(Z₁) = ⟨Ω, (cX̃₀ − sỸ₀) A₁ Ω⟩.
+
+**How h now enters:** the C₀-direction of the shifted glider is rotated by 2h. Applying T⁻¹ gives Q₋'s own component on T⁻¹C₀ = alg(Z₋₂X₋₁, Z₋₂Y₋₁, Z₋₁). On that algebra it carries the same direction r⊥, while Q₋ commutes with all of C₀.
+At Clifford points r⊥ is a Pauli axis (X̃₀ or Ỹ₀), compatible with the scars. At generic h it is an irrational direction.
+
+**Next step:** iterate Lemma O along T^k. The goal is to show that the C₀-components of T^kQ₋ (k ≥ 1) have to rotate by 2hk while staying consistent with centrality, and that an irrational rotation forces A_k → 0 in ω-L².
