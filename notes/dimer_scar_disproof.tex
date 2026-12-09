@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=1in]{geometry}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\ket}[1]{|#1\rangle}
+\newcommand{\bra}[1]{\langle #1|}
+\title{An exact period-two dimer scar of the self-dual kicked Ising model at every field:\\ failure of unique ergodicity and of strong ETH}
+\author{}
+\date{9 December 2026}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+For every longitudinal field $h\in\mathbb{R}$ we exhibit an explicit product-of-dimers state $\Psi_h$ of the self-dual kicked Ising chain with $U_h^2\Psi_h=c\,\Psi_h$. On the infinite chain this gives a translation- and Floquet-invariant state $\omega_h$ with $\omega_h(X_0X_1)=\tfrac12\cos 2h$ and $\omega_h(X_0Y_1)=-\tfrac14\sin 2h$, so the tracial state is never the unique $(T,\tau_h)$-invariant state. On every ring of even length there is a joint eigenvector of $U_h$ and the shift with $|\langle X_0X_1\rangle|\ge\tfrac12|\cos 2h|$ and one with $|\langle X_0Y_1\rangle|\ge\tfrac14|\sin 2h|$. Hence strong eigenstate thermalization, in the form ``every eigenvector thermalizes every local observable'', fails at every $h$ on even rings.
+\end{abstract}
+
+\section{Setting}
+Sites carry qubits with Pauli matrices $X_j,Y_j,Z_j$. Put
+\[
+k:=e^{-i\frac{\pi}{4}X},\qquad F:=e^{-ihZ},\qquad D:=e^{-i\frac{\pi}{4}Z\otimes Z},
+\]
+and let $\ket{-}$ be the unit vector with $X\ket{-}=-\ket{-}$. On a ring $\mathbb{Z}/L$ with $L$ even,
+\[
+U_h=\Big(\prod_j k_j\Big)\Big(\prod_j D_{j,j+1}\Big)\Big(\prod_j F_j\Big),
+\]
+and $\tau_h(A)=U_h^{*}AU_h$; on the infinite chain $\tau_h$ is the corresponding automorphism of the quasi-local algebra and $T$ is the shift $T(A_j)=A_{j+1}$. For single-site vectors $u,v$ write $A(u,v):=D^{*}(u\otimes v)$ and
+\[
+\Psi_{\mathrm{e}}(u,v):=\bigotimes_m A(u,v)_{(2m,2m+1)},\qquad
+\Psi_{\mathrm{o}}(u,v):=\bigotimes_m A(u,v)_{(2m+1,2m+2)} .
+\]
+
+\section{The scar}
+\begin{lemma}[two-site identity]\label{lem:two}
+$D\,(k\otimes k)\,D=e^{-i\pi/4}\,\mathrm{SWAP}\;e^{i\frac{\pi}{4}X\otimes X}\,(k\otimes k)$.
+\end{lemma}
+\begin{proof}
+Conjugation by $k$ sends $Z$ to $\pm Y$ with the same sign on both sites, so $(k\otimes k)D(k\otimes k)^{*}=e^{-i\frac{\pi}{4}Y\otimes Y}$ and $D(k\otimes k)D=e^{-i\frac{\pi}{4}(ZZ+YY)}(k\otimes k)$. Since $\mathrm{SWAP}=\tfrac12(1+XX+YY+ZZ)=e^{-i\pi/4}e^{i\frac{\pi}{4}(XX+YY+ZZ)}$ is an involution and the three terms commute, $e^{-i\frac{\pi}{4}(YY+ZZ)}=e^{-i\pi/4}\,\mathrm{SWAP}\,e^{i\frac{\pi}{4}XX}$.
+\end{proof}
+
+\begin{lemma}[one step]\label{lem:step}
+If $e^{i\frac{\pi}{4}X\otimes X}(kFv\otimes kFu)=a\otimes b$, then $U_h\Psi_{\mathrm{e}}(u,v)=\theta\,\Psi_{\mathrm{o}}(b,a)$ and $U_h\Psi_{\mathrm{o}}(u,v)=\theta'\,\Psi_{\mathrm{e}}(b,a)$ with $|\theta|=|\theta'|=1$.
+\end{lemma}
+\begin{proof}
+All $D$'s and $F$'s commute. Acting on $\Psi_{\mathrm{e}}(u,v)$, the factors $D_{2m,2m+1}$ cancel the $D^{*}$ inside each dimer, leaving the product vector $\bigotimes_m(Fu)_{2m}(Fv)_{2m+1}$ acted on by $\prod_m D_{2m+1,2m+2}$ and then by $\prod_j k_j$. On the pair of sites $(2m+1,2m+2)$ this is $(k\otimes k)D(Fv\otimes Fu)=D^{*}\,[D(k\otimes k)D]\,(Fv\otimes Fu)$, which by Lemma~\ref{lem:two} is a phase times $D^{*}\,\mathrm{SWAP}\,(a\otimes b)=D^{*}(b\otimes a)$. The odd case is identical.
+\end{proof}
+
+\begin{theorem}\label{thm:scar}
+Let $\Psi_h:=\Psi_{\mathrm{e}}(\ket{-},F^{*}\ket{-})$. For every $h\in\mathbb{R}$ and every even $L\ge 2$,
+\[
+U_h\Psi_h=\theta\,\Psi_{\mathrm{o}}(F^{*}\ket{-},\ket{-}),\qquad U_h^{2}\Psi_h=c\,\Psi_h,\qquad |\theta|=|c|=1 .
+\]
+\end{theorem}
+\begin{proof}
+We use $e^{i\frac{\pi}{4}XX}(\ket{-}\otimes w)=\ket{-}\otimes e^{-i\frac{\pi}{4}X}w$, its mirror image, $k\ket{-}=e^{i\pi/4}\ket{-}$, $e^{-i\frac{\pi}{4}X}k=-iX$ and $XF=F^{*}X$.
+\emph{First step.} Here $u=\ket{-}$, $v=F^{*}\ket{-}$, so $kFv\propto\ket{-}$ and
+$e^{i\frac{\pi}{4}XX}(kFv\otimes kFu)\propto\ket{-}\otimes(-iX)F\ket{-}\propto\ket{-}\otimes F^{*}\ket{-}$. By Lemma~\ref{lem:step}, $U_h\Psi_h\propto\Psi_{\mathrm{o}}(F^{*}\ket{-},\ket{-})$.
+\emph{Second step.} Now $u=F^{*}\ket{-}$, $v=\ket{-}$, so $kFu\propto\ket{-}$ and
+$e^{i\frac{\pi}{4}XX}(kFv\otimes kFu)\propto(-iX)F\ket{-}\otimes\ket{-}\propto F^{*}\ket{-}\otimes\ket{-}$, whence $U_h\Psi_{\mathrm{o}}(F^{*}\ket{-},\ket{-})\propto\Psi_{\mathrm{e}}(\ket{-},F^{*}\ket{-})=\Psi_h$.
+\end{proof}
+
+\begin{lemma}[expectations]\label{lem:exp}
+In $\Psi_h$: $\langle X_{2m}X_{2m+1}\rangle=\cos 2h$, $\langle X_{2m}Y_{2m+1}\rangle=-\sin 2h$, every single-site Pauli has expectation $0$, and $\langle P_{2m+1}Q_{2m+2}\rangle=0$ for all single-site Paulis $P,Q$. In $\Psi_{\mathrm{o}}(F^{*}\ket{-},\ket{-})$: $\langle X_{2m+1}X_{2m+2}\rangle=\cos 2h$, $\langle X_{2m+1}Y_{2m+2}\rangle=0$, and expectations across even bonds vanish.
+\end{lemma}
+\begin{proof}
+$X\otimes X$ and $X\otimes Y$ commute with $Z\otimes Z$, so their expectations in $D^{*}(u\otimes v)$ equal those in $u\otimes v$. With $v=F^{*}\ket{-}$: $\bra{v}X\ket{v}=\bra{-}(X\cos 2h+Y\sin 2h)\ket{-}=-\cos 2h$ and $\bra{v}Y\ket{v}=\bra{-}(Y\cos 2h-X\sin 2h)\ket{-}=\sin 2h$, while $\bra{-}X\ket{-}=-1$, $\bra{-}Y\ket{-}=0$. For a single-site Pauli $P$ on one site of a dimer, $DPD^{*}=P$ if $P=Z$, and $DPD^{*}=\pm i\,(PZ)\otimes Z$ (with $PZ$ on the site of $P$ and $Z$ on the other site) if $P\in\{X,Y\}$. In either case the expectation in $u\otimes v$ contains a factor $\bra{-}Z\ket{-}=0$ or $\bra{v}Z\ket{v}=0$. Different dimers are in a product state, so correlations across them factor into single-site expectations.
+\end{proof}
+
+\section{Consequences}
+\begin{corollary}[unique ergodicity fails at every $h$]\label{cor:ue}
+Let $\psi_h$ be the product state on the infinite chain whose restriction to each pair $(2m,2m+1)$ is the vector state of $A(\ket{-},F^{*}\ket{-})$. Then $\psi_h\circ T^{2}=\psi_h$, $\psi_h\circ\tau_h^{2}=\psi_h$, and
+\[
+\omega_h:=\tfrac14\big(\psi_h+\psi_h\circ T+\psi_h\circ\tau_h+\psi_h\circ T\tau_h\big)
+\]
+is $(T,\tau_h)$-invariant with
+$\ \omega_h(X_0X_1)=\tfrac12\cos 2h,\quad \omega_h(X_0Y_1)=-\tfrac14\sin 2h .$
+In particular $\omega_h$ is not the tracial state for any $h$.
+\end{corollary}
+\begin{proof}
+$T^{2}$-invariance is clear. For a local observable $B$, $\tau_h^{2}(B)$ is supported in a fixed neighbourhood of $\mathrm{supp}\,B$ and coincides with $U_h^{-2}BU_h^{2}$ on any sufficiently long even ring, on which $\psi_h$ agrees with the vector state of $\Psi_h$; Theorem~\ref{thm:scar} gives $\psi_h(\tau_h^{2}B)=\psi_h(B)$. Since $T$ and $\tau_h$ commute, $\omega_h$ is invariant. By Lemma~\ref{lem:exp} and Theorem~\ref{thm:scar}, the four summands give $X_0X_1$ the values $\cos 2h,0$ (for $\psi_h,\psi_h\circ T$) and $0,\cos 2h$ (for $\psi_h\circ\tau_h$, which has its dimers on odd bonds, and its translate), and give $X_0Y_1$ the values $-\sin 2h,0,0,0$.
+\end{proof}
+
+\begin{corollary}[eigenvectors on even rings]\label{cor:eig}
+For every $h$ and every even $L\ge 4$ there is a joint eigenvector $\varphi$ of $U_h$ and the ring shift with $|\bra{\varphi}X_0X_1\ket{\varphi}|\ge\tfrac12|\cos 2h|$, and one with $|\bra{\varphi}X_0Y_1\ket{\varphi}|\ge\tfrac14|\sin 2h|$.
+\end{corollary}
+\begin{proof}
+Let $\lambda$ be a square root of $c$ and $\Psi_\pm:=\tfrac12(\Psi_h\pm\lambda^{-1}U_h\Psi_h)$, so $U_h\Psi_\pm=\pm\lambda\Psi_\pm$, $\Psi_h=\Psi_++\Psi_-$, $\Psi_+\perp\Psi_-$. Let $S$ be the ring shift; $S^{2}\Psi_h=\Psi_h$ and $[S,U_h]=0$, so $\Psi_{\pm,\epsilon}:=\tfrac12(1+\epsilon S)\Psi_\pm$ ($\epsilon=\pm1$) are four mutually orthogonal joint eigenvectors (possibly zero) summing to $\Psi_h$. Let $A:=L^{-1}\sum_jX_jX_{j+1}$ and $\bar A:=\tfrac12(A+U_h^{*}AU_h)$. $A$ commutes with $S$, and $\bra{\Psi_+}\bar A\ket{\Psi_-}=\tfrac12(1+\overline{\lambda}(-\lambda))\bra{\Psi_+}A\ket{\Psi_-}=0$; hence $\bar A$ has no matrix elements between distinct $\Psi_{\pm,\epsilon}$, and on each of them $\langle\bar A\rangle=\langle A\rangle$. Therefore
+\[
+\sum_{\pm,\epsilon}\bra{\Psi_{\pm,\epsilon}}A\ket{\Psi_{\pm,\epsilon}}=\bra{\Psi_h}\bar A\ket{\Psi_h}=\tfrac12\Big(\tfrac12\cos 2h+\tfrac12\cos 2h\Big)=\tfrac12\cos 2h
+\]
+by Lemma~\ref{lem:exp} (half the bonds contribute $\cos 2h$ in $\Psi_h$ and in $U_h\Psi_h$). As $\sum\|\Psi_{\pm,\epsilon}\|^{2}=1$, some normalized $\varphi=\Psi_{\pm,\epsilon}/\|\Psi_{\pm,\epsilon}\|$ has $|\bra{\varphi}A\ket{\varphi}|\ge\tfrac12|\cos 2h|$, and $\bra{\varphi}A\ket{\varphi}=\bra{\varphi}X_0X_1\ket{\varphi}$ by shift invariance. The same argument with $A':=L^{-1}\sum_jX_jY_{j+1}$ gives total $\tfrac12(-\tfrac12\sin 2h+0)$.
+\end{proof}
+
+\begin{remark}
+(i) $\max(\tfrac12|\cos 2h|,\tfrac14|\sin 2h|)\ge 1/(2\sqrt5)$ for all $h$. (ii) The vectors $\varphi$ are superpositions of at most four products of dimers, so their entanglement entropy across any cut is bounded independently of $L$. (iii) The dimer is the joint $+1$ eigenvector of $Y_{2m}Z_{2m+1}$ and $Z_{2m}(\sin 2h\,X+\cos 2h\,Y)_{2m+1}$. (iv) $\omega_h(Z_0)=\omega_h(X_0)=\omega_h(Z_0Z_1)=\omega_h(Y_0Y_1)=0$, consistent with the exact all-$h$ zeros proved elsewhere in this repository. (v) Numerical check of Theorem~\ref{thm:scar}: \texttt{code/exact\_dimer\_scar\_all\_h.py}.
+\end{remark}
+\end{document}
