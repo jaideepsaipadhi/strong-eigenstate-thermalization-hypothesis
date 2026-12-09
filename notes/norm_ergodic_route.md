@@ -2121,3 +2121,18 @@ So: E_gen = "positive scatterer entropy (have) + dissipative scattering (sin 4h 
 **4. Proof route this suggests.** Show a state-independent contraction: for extremal invariant ω and B in the Z₀ sector,
  ‖P_F π(B)Ω‖² ≤ θ(h)·‖P_F π(B′)Ω‖² for some B′ of the same type, with θ(h) < 1 when sin 4h ≠ 0,
 by generalising the collaborator's support-overlap identity (P_R G_{4h}² = P_R G_Y²) from one T²-step to all, using B = S on F to transport it. Then F ⊖ ℂΩ = 0. The single missing estimate is the uniformity of θ over the glider field — equivalently, that conditioning on the tags does not undo the 4h rotation (the W = +1 sector of R2.5).
+
+## R2.36 Iterating the support-overlap identity: what the second step is, and why it does not contract
+
+**Step 1 (collaborator, aa09b9c).** T(Q₋) = (−R⁰)Φ(G_R)Z₁, where Φ(G_R) is a Cesàro limit of *products* ∏(−R^{(j)}). A product of R's is a unitary, so it conjugates the chiral chain by the automorphism θ_R (reflection of ŷ across R_h, a 4h rotation). Commuting it past G_Y² gives P_R G_Y² = P_R G_{4h}², and Maassen–Uffink gives β(h) < 1.
+
+**Step 2.** T²(Q₋) = A_W·W + B_W·W̃ (O(2) cocycle), with
+ (A_W, B_W) = Cesàro_k [ −Z̃_{k−1}·(a_k(R), b_k(R)) ],
+where (a_k, b_k) = (1 0)·M(R^{(k−2)})⋯M(R^{(0)}) is a **unit vector** depending on the R-configuration: each R^{(j)} = ±1 applies a rotation or a reflection by 2h (det M(ε) = −ε). This is the angle walk of R2.7 in exact form.
+- New exact identities: the glider algebra is abelian and W, W̃ are independent over π(𝒞)'', so [G_Y², A_W] = [G_Y², B_W] = 0. Also T²(Q₋)² = A_W² + B_W² − K·Z₁ with K = i[A_W, B_W].
+- **Why it does not contract.** A_W and B_W are Cesàro limits of *sums* (functions a_k(R), b_k(R) of the commuting R's), not of unitary products. They do not implement an automorphism of the chain, so commuting them past G_Y² yields no rotated copy G_{θ} of the glider and no second uncertainty pair. The 4h rotation of step 1 is replaced by multiplication by the walk coordinates.
+- What step 2 does give: T²(Q₋) is the Z̃-glider weighted by the angle-walk vector. If the walk equidistributes on the circle in the ω-law of the R-process (true for an i.i.d. fair R-process when 2h/π ∉ ℚ), then Cesàro Z̃_{k−1}a_k and Z̃_{k−1}b_k see a glider multiplied by an asymptotically independent, mean-zero phase, and A_W = B_W = 0, hence T²(Q₋) = 0 and z = 0.
+
+**The missing estimate, in final form.** Decorrelation of the Z̃-glider from the angle walk driven by the R-process:
+ Cesàro_k ω( X · Z̃_{k−1} · e^{iθ_k(R)} ) → 0 for X in the glider algebra,
+where θ_k is the ±2h walk with rotation/reflection steps set by R^{(j)}. This fails at the Clifford points (walk on a 4-point orbit) and is a statement about one explicit classical cocycle over the chiral shift. Positive entropy of the R-process (Stage I) makes the walk non-degenerate but does not by itself give equidistribution relative to the Z̃-glider, since Z̃ and R do not commute on the same qubit.
