@@ -2021,3 +2021,52 @@ The exact relations τ⁻¹(Z_j) = −Y_j and τ⁻¹(X_j), τ⁻¹(Y_j) ∈ Y_{
 **Conclusion.** Modulo the general-width induction, **strong ETH for the self-dual KIM is equivalent in strength to (E_gen)**: edge-ray ergodicity, no Φ- or Φ₊-invariant vectors beyond Ω, in factor invariant states. **Correction to the hypothesis.** The proof uses only P_Φ = P_{Φ₊} = |Ω⟩⟨Ω|, not factoriality. The right formulation of (E_gen) is therefore: for every **extremal** (T,τ_h)-invariant state, U_Φ and U_{Φ₊} have no invariant vectors beyond ℂΩ.
 - Every invariant state is a barycentre of extremal ones (ergodic decomposition for the amenable ℤ²-action on a separable C*-algebra), and ω(A) = 0 is preserved under barycentres.
 - Factor components of the central decomposition are not needed, and need not be invariant (they can be permuted by T).
+
+## R2.33 THEOREM: (E_gen) ⇒ every invariant state is tracial (full strong ETH). General-width induction done.
+
+**Notation.** For a Pauli string A = σ₀σ₁⋯σ_{w−1} (σ₀, σ_{w−1} ≠ I), write f = σ₀, f₂ = σ₁, l = σ_{w−1}, l₂ = σ_{w−2}.
+
+**Kill criterion (R2.31 lemma).** Assume (E_gen) holds for ω. Then ω(A) = 0 whenever
+ (Φ-leg) f ∈ {X,Y} and [l ∈ {X,Z}, or (l = Y and l₂ ∈ {I,Y})], or
+ (Φ₊-leg) l ∈ {X,Y} and [f ∈ {X,Z}, or (f = Y and f₂ ∈ {I,Y})].
+For w = 1 this covers X and Y. Witnesses: B = X₀, and B = T(Y₀) = Y₁ with Φ(Y₁) = −Z₀.
+
+**Missed strings.** A string fails both legs iff it is in one of two families:
+ (a) f = l = Z;
+ (b) f = l = Y with f₂, l₂ ∈ {X, Z}.
+
+**Theorem R2.33.** Let ω be an extremal (T,τ_h)-invariant state satisfying (E_gen). Then ω(A) = 0 for every non-identity Pauli string A. Hence ω is the tracial state ω_∞.
+
+*Proof (strong induction on the width w).* Assume ω(P) = 0 for all P of width < w, and let A have width w. If A satisfies the kill criterion, we are done. Otherwise A is in family (a) or (b).
+
+**Family (a): apply τ⁻¹.** We use τ⁻¹(Z_j) = −Y_j (no spreading) and τ⁻¹(X_j), τ⁻¹(Y_j) ∈ Y_{j−1}·span{X_j, Z_j}·Y_{j+1}. So τ⁻¹ never enlarges the support of a Z⋯Z string, and it acts on the ends as follows.
+- If f₂ ∈ {I, Z}: site 0 becomes Y. Site 1 becomes I or Y, possibly times the Y spread from site 2, so it is I or Y.
+- If f₂ ∈ {X, Y}: the Y spread onto site 0 cancels −Y₀, so the string starts at site 1. There the Pauli lies in span{X, Z}, possibly multiplied by a spread Y, which keeps it in span{X, Z}.
+- The right end behaves symmetrically.
+
+Hence every Pauli term of τ⁻¹(A) is of one of these types:
+ - (Y, …, Y) with f₂, l₂ ∈ {I,Y}: killed (Φ₊-leg with f = Y, f₂ ∈ {I,Y});
+ - (Y, …, X|Z): killed (Φ-leg);
+ - (X|Z, …, Y): killed (Φ₊-leg);
+ - (X, …, X|Z) or (X|Z, …, X): killed (Φ-leg or Φ₊-leg);
+ - (Z, …, Z): both ends moved inward, so the width is < w and it vanishes by induction.
+Since ω(A) = ω(τ⁻¹A), we get ω(A) = 0.
+
+**Family (b): apply τ.** We use τ(Y_j) = −Z_j (no spreading) and τ(X_j), τ(Z_j) ∈ Z_{j−1}·span{X_j, Y_j}·Z_{j+1}.
+- σ₁ ∈ {X, Z} spreads Z₀, which cancels τ(Y₀) = −Z₀, so site 0 becomes I.
+- At site 1 the Pauli lies in span{X, Y}, possibly times the Z spread from site 2, which keeps it in span{X, Y}.
+- Nothing reaches site −1. The right end is symmetric.
+So every term of τ(A) has width ≤ w − 2 and vanishes by induction. Hence ω(A) = ω(τA) = 0.
+
+**Base case.** Width 1: X and Y are killed, and Z is family (a) with τ⁻¹(Z₀) = −Y₀. ∎
+
+This proof is consistent with the closure computations of R2.32 (no free directions up to width 5).
+
+**Corollary (the main reduction).** For the self-dual KIM at field h:
+ every (T,τ_h)-invariant state is tracial (strong ETH, in the uniquely ergodic form)
+ ⇔ (E_gen): for every extremal (T,τ_h)-invariant state, U_Φ and U_{Φ₊} have no invariant vectors beyond ℂΩ.
+- (⇐) is Theorem R2.33 together with the ergodic decomposition.
+- (⇒) holds because in the tracial GNS space the Φ-invariant vectors are the constants (Φ is a QCA with nonzero index; the tracial edge correlations vanish).
+
+So the entire strong-ETH problem for the self-dual KIM is **exactly** edge-ray ergodicity on both light-cone legs.
+The exceptional set E is precisely where (E_gen) fails. It contains (π/4)ℤ, where the explicit scars live.
