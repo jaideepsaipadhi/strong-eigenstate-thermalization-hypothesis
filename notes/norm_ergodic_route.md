@@ -2372,3 +2372,27 @@ At these sizes 𝒦 fills 18–47% of its momentum sectors; the observed values 
 Numerically (code/twisted_trace_xx.py, h = 1.1), for A = X_jX_{j′} across a fold bond, K(t) := Tr(Σ′V^{−2t}A)/2^{L/2} is −1 at t = 0, **exactly 0 for 1 ≤ t < L/2** (dual-unitary light cone), and small and erratic after wrap-around; its Cesàro mean over t ≤ 40 is −0.14 (L = 8), −0.06 (L = 10), dominated by the t = 0 term. So the Σ′-twisted trace of X₀X₁ on 𝒦 is not bounded away from zero; no index-type lower bound exists by this route.
 
 **Status of the disproof attempt.** No analytic or numerical support for a generic-h counterexample. R2.49's "WARNING" is withdrawn; what remains true is only that 𝒦 is an exactly degenerate eigenspace of dimension ≳ 2^{L/2} at every h, in which "every eigenvector" strong ETH must be read as a statement about ‖P_𝒦AP_𝒦‖, expected to decay like 2^{−L/4}. Deciding it numerically needs L ≥ 16.
+
+## R2.51 REINSTATED, with stronger evidence: an area-law scar at generic h inside the chiral-index eigenspace
+
+**Retraction of R2.50 item 1.** My "corrected scale" there was itself wrong: restricted to a momentum sector, X₀X₁ *is* the translation average and has normalised Hilbert–Schmidt size L^{−1/2}; the structureless-subspace scale is 2√(d_k/2^L) with d_k the eigenspace dimension **in that sector** (= 2^{L/2−2} exactly for k = 0, π and each λ±). R2.50 item 2 (twisted trace not protected) stands but does not bear on a single outlier vector.
+
+**Momentum-resolved computation** (code/chiral_scar_momentum_sector.py; exact diagonalisation of U_h in the k = 0 sector, h = 1.1). Spectrum of P_𝒦 X₀X₁ P_𝒦 in each (k = 0, λ±) eigenspace:
+
+| L | d_k | lowest three eigenvalues (λ₊ / λ₋) | highest | random scale |
+|---|---|---|---|---|
+| 12 | 16 | −0.275, −0.13, −0.09 / −0.304, −0.13, −0.10 | 0.15 | 0.124 |
+| 14 | 32 | −0.291, −0.10, −0.08 / −0.300, −0.17, −0.10 | 0.11–0.14 | 0.088 |
+| 16 | 64 | **−0.301**, −0.08, −0.08 / **−0.297**, −0.09, −0.09 | 0.08–0.10 | 0.062 |
+
+- There is **one isolated outlier per sector at ⟨X₀X₁⟩ ≈ −0.30**, stable from L = 12 to 16, while the rest of the spectrum shrinks with the random scale. (k = π at L = 12, 14 shows the same.)
+- **Entanglement** (code/chiral_scar_entanglement.py): the outlier's half-chain entropy is 3.07–3.14 bits at L = 12 and 3.10–3.18 bits at L = 14 — not growing — versus 5.1–5.2 and 6.1–6.3 bits (near Page) for a typical vector of the same eigenspace. It is an **area-law eigenvector**.
+- Consistency with proven results: in the outlier ⟨Z₀Z₁⟩ = ⟨Y₀Y₁⟩ ≈ 0 (rays) and ⟨Z₀⟩ = ⟨X₀⟩ = 0.
+- h-scan at L = 12 (k = 0): an isolated negative outlier is present at h = 0.2, 0.5, 0.9, 1.0, 1.1, 1.3 and at π/4 (values −0.19 to −0.43, finite-size scatter ≈ 0.05).
+
+**Conclusion (numerical, L ≤ 16).** At h = 1.1 the self-dual KIM on even rings has exact joint (U_h, T) eigenvectors with ⟨X₀X₁⟩ ≈ −0.30 and area-law entanglement, located in the index-protected eigenspace ker(U_h − λ±). If this persists — and the stability plus area law make that likely — then:
+- strong ETH in the "every eigenvector" form is false for X₀X₁ at generic h on even rings;
+- the weak limit is a non-tracial (T,τ_h)-invariant state, so unique ergodicity and (E_gen) fail at generic h. The search for a rigidity proof (R2.35–R2.48) was aimed at a false statement.
+- What survives: all unconditional theorems (rays, bounds, reduction R2.33 as an implication), and possibly strong ETH for Z₀ and for odd L / non-degenerate eigenvectors.
+
+**Next (constructive disproof).** The outlier is area-law, so it should be an exact finitely-correlated state. Extract its MPS (bond dimension from the Schmidt spectrum, which shows degenerate pairs/quadruplets), identify the closed form — the natural guess is a deformation of the h = π/4 stabilizer scar (⟨X₀X₁⟩ = −¼) protected by Σ — and prove U_h-invariance analytically.
