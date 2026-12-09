@@ -802,3 +802,26 @@ Notation: c = cos2h, s = sin2h, and R_h = sX̃₀ + cỸ₀ = −T(Φ(Z₀)).
 At Clifford points r⊥ is a Pauli axis (X̃₀ or Ỹ₀), compatible with the scars. At generic h it is an irrational direction.
 
 **Next step:** iterate Lemma O along T^k. The goal is to show that the C₀-components of T^kQ₋ (k ≥ 1) have to rotate by 2hk while staying consistent with centrality, and that an irrational rotation forces A_k → 0 in ω-L².
+
+## Iterating Lemma O: what it gives and what it doesn't (gkc)
+
+Notation: σ^k := Φ^k(cX̃₀ − sỸ₀) = cX̃_k − sỸ_k ∈ C_k. These commute pairwise.
+
+**Propagation (proved).** Φ fixes T(Q₋), so applying Φ^k to Lemma O gives
+ T(Q₋) = σ^k ⊗ Φ^k(A₁) for every k ≥ 0, with Φ^k(A₁) ∈ π(C_k)'.
+It follows that:
+- A₁ = σ⁰σ^k Φ^k(A₁) for all k;
+- T(Q₋) commutes with every Φ^k(R_h);
+- T(Q₋) anticommutes with every Z̃_k = Φ^k(Z₀).
+
+**Killed: "the rotation accumulates as 2hk."**
+- Averaging the anticommutation over k only gives back {T(Q₋), Q₋} = 0, which we already had.
+- The direction is the same r⊥ in every C_k. Φ carries C_k to C_{k+1} with no rotation, and the rotation happens only between C_k and its T-image.
+- So iterating along Φ is pure consistency. It cannot shrink A₁.
+- Constraint: the contraction has to come from T⁻¹, i.e. by comparing Q₋ = T⁻¹(σ⁰)·T⁻¹(A₁) against the centrality of Q₋ on C₀, A_{≥1} and every C_k.
+- T⁻¹(C_k) for k ≥ 1 does not lie in B₊, since T⁻¹Φ(A_{≥1}) ∋ X₀. So the comparison has to pass through the opposite wedge.
+
+**Remaining handle (H6).** Find the opposite-chirality wedge B₋. It is built from Φ₊ = Tτ, presumably with algebras C⁻_k and directions σ_-^k. Then:
+1. show that Q₋ restricted to B₋ has a forced direction, rotated by 2h relative to σ;
+2. combine that with centrality in B₊.
+Two non-parallel direction constraints on one qubit would force A = 0 at generic h. At the Clifford points the two directions can coincide, which is where the scars live.
