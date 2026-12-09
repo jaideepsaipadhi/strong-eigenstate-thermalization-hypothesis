@@ -398,3 +398,22 @@ M = Z + τB − B for the w = 2 optimum (upper side), h = 1.1:
 - ‖M² − c·1‖_op / c = 3.95 with c = Tr M²/dim = .295.
 **Reading.** M is far from a sum of anticommuting pieces (that would make M² ≈ scalar). The "approximate anticommuting clique" picture from the previous section is **not** what the optimum does. The mechanism is **water-filling**: the coboundary shifts spectral weight so that a large plateau (≈ 1/4 of the space) sits exactly at the top value, and the excess goes into a heavy negative tail. By complementary slackness, the dual optimal "window state" is supported on that ≈ 26% top eigenspace. So the bound is limited by the **largest subspace on which every local invariance constraint can be satisfied while keeping ⟨Z⟩ high**.
 **Consequence for the wall (dual form).** b_w ↓ 0 ⟺ for large windows, no window state that satisfies all local τ-invariance constraints can keep ⟨Z⟩ ≥ δ. The obstruction states are those supported on top plateaus, and their dimension fraction (≈ .27 at 7 sites) is the quantity to track. Whether it shrinks with w is the cleanest next numerical question. It needs only the w = 3 optimum's spectrum (≈ 8 min) and no new code.
+
+## 9-site optimum vs 7-site: nesting and growth (2026-12-09)
+w = 3 optimum at h = 1.1: **b₃ = .5488** (7904 Pauli terms). Comparison with w = 2:
+| | w = 2 (7 sites) | w = 3 (9 sites) |
+|---|---|---|
+| bound | .6054 | .5488 |
+| (Y+Z)₀ coefficient | .4687 | .4683 |
+| YXY/−ZXZ | .2675 | .3117 |
+| ZYZ+YZY | .2089 | .2147 |
+| 5-site strings (YZZZY…, ZXZXZ…) | .05–.10 | .06–.11 |
+| ‖B‖_op | 1.404 | 1.644 |
+| ‖B‖_HS | .905 | .997 |
+| top plateau fraction (e ≥ .95λ_max) | .070 | .166 |
+| HS² of M | .295 | .239 |
+**Readings.**
+1. **Nesting.** The optimal B at 9 sites contains the 7-site optimum's strings with nearly the same coefficients (single-site identical to 3 digits, 3-site within ~15%), plus a new outer layer of 7-site strings. The certificates look like truncations of a single limiting object B_∞, which is the spatial recursion anticipated earlier.
+2. **‖B‖ grows** (1.40 → 1.64 op, .905 → .997 HS). For unique ergodicity the coboundary solving Z ≈ B − τB must be unbounded (a bounded exact solution would make Z an exact coboundary, which fails for a non-trivial invariant mean). Growth is the expected signature of b_w → 0, not of a plateau.
+3. **The plateau thickens** (7% → 17% of the spectrum at the top) and the HS² of M falls (.295 → .239). The optimizer is flattening the top more effectively with more room, i.e. the water-filling continues.
+**Two-point extrapolation** (crude): b drops .056 per added pair of sites, with ‖B‖ growing ~.24 per pair. Linear extrapolation is meaningless with two points. Both fits b ∝ w^{−1/2} and b → b_∞ ≈ .3–.4 are compatible. The next data point (11 sites) needs an SDP/structured solver (the dense run did not finish in 28 min).
