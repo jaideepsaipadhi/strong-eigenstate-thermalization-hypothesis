@@ -1434,11 +1434,13 @@ Write B_k := ω(Ỹ₀⋯Ỹ_{k−1}).
 - But T1 gives |b| ≤ (2/π)|sin h|, so |b·cot h| ≤ (2/π)|cos h| < 1. **So w ≠ −1.**
 - **Hence: leg independence (tail form) together with T1 implies z = 0, for every h.** At the Clifford point h = 0, leg independence must therefore fail for the scar.
 
-**Conditional theorem (R2.11).** Suppose that for an invariant ω the Cesàro tail of the tag process W^{(t)} is a scalar w that factorizes against the Z-glider: Cesàro Z̃_tW^{(t)} → w·Q₋ (WOT). Then ω(Z₀) = 0.
+**Conditional theorem (R2.11).** Suppose that for an invariant ω and h ∉ (π/2)ℤ two things hold:
+ (a) Cesàro W^{(t)} → w·1 (WOT), i.e. the tag tail is scalar;
+ (b) Cesàro Z̃_tW^{(t)} → w·Q₋ (WOT), i.e. it factorizes against the Z-glider. Then ω(Z₀) = 0.
 *Proof.*
 - ⟨Ω, T²(Q₋)Ω⟩ = z by T-invariance.
 - The left side equals −wz.
-- ⟨W^{(t)}⟩ = ⟨W⟩ = −b·cot h by Φ-invariance, so w = −b·cot h.
+- By (a) and Φ-invariance, w = Cesàro ⟨W^{(t)}⟩ = ⟨W⟩ = −b·cot h. (Hypothesis (a) is needed for this step; (b) alone does not identify w.)
 - T1 gives |w| ≤ (2/π)|cos h| < 1, so w ≠ −1.
 - Hence z(1 + w) = 0 forces z = 0. ∎
 
