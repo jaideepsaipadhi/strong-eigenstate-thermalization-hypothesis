@@ -1,0 +1,290 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Alg}{\mathrm{Alg}}
+\newcommand{\Ad}{\mathrm{Ad}}
+
+\title{Exact Rotated Kramers--Wannier Reduction, $O(2)$ Glider Cocycles, and Unconditional Sub-$\tfrac{1}{2}$ Glider Variance Bounds in the Self-Dual Kicked Ising Model}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish four structural theorems for $(T,\tau_h)$-invariant states of the 1D self-dual kicked Ising model (KIM) on $\A = \overline{\bigotimes_{j \in \Z} M_2(\CC)}^{C^*}$, together with a chiral-chain semidefinite hierarchy. First, we prove that the spatial right shift $T$ maps the $\Pi_Y$-even subalgebra of the two-sided chiral qubit chain $\C_{\Z} = \bigotimes_{k \in \Z} \C_k$ ($\C_k = \Phi^k(\C_0)$, $\Phi := T^{-1}\tau_h$) strictly inside $\C_{\Z}$ with no external boundary tags, acting as the exact rotated Kramers--Wannier $*$-isomorphism $\Psi_h = \mathrm{Rot}_Z(2h) \circ \mathrm{KW} : \C_{\Z}^{\Pi_Y=+1} \xrightarrow{\sim} \C_{\Z}^{\Pi_{R_h}=+1}$. As an immediate corollary, the classical Kolmogorov--Sinai entropy rates of the three commuting chiral bases $\tilde{Y}$, $\tilde{Z}$, and $R_h = \sin(2h)\tilde{X} + \cos(2h)\tilde{Y}$ are identically equal and satisfy the quantum-memory bound $h(\mu_{\tilde{Y}}) = h(\mu_{\tilde{Z}}) = h(\mu_{R_h}) \ge \tfrac{1}{2}\log_2\!\big(\tfrac{2}{1+|\cos 2h|}\big) + \tfrac{1}{2} s(\omega|_{\C})$. Second, using $\Psi_h$, we prove unique ergodicity ($\rho = \tau$) for all exchangeable separable chiral states $\rho = \int \sigma_\lambda^{\otimes \Z}\,d\nu(\lambda)$ whenever $\sin(2h) \neq 0$, vanishing $\tilde{X}$-correlation tails $\lim_{n\to\infty}\rho(\tilde{X}_0\tilde{X}_n) = 0$ for all general $\Phi$-invariant separable chiral states, and exact Strong ETH ($\omega(Z_0) = 0$) for every $(T,\tau_h)$-invariant state whose chiral restriction $\omega|_{\C}$ is $\Phi$-ergodic (in particular every $\Phi$-primitive finitely correlated state or pure injective translation-invariant MPS of arbitrary finite bond dimension $\chi \ge 1$). Third, we derive an exact $O(2)$ matrix-product cocycle for $\Phi^k(Z_2)$ and $T^2(Q_-) = A_W W + B_W \tilde{W}$ together with the exact commutator cocycle $K := i[A_W, B_W] = (-R_h^{(0)})\Phi(K)$. Fourth, we prove the exact support-overlap operator identity $P_R G_{4h}^2 = P_R G_Y^2$ on $\overline{\pi_\omega(\C_{\ge 1})\Omega}$, yielding via a $\Z_2$ skew-product entropy bound and Maassen--Uffink (for $\sin 4h \neq 0$) and an exact period-$2$ identity (for $h = \pi/4 \pmod{\pi/2}$) the first unconditional all-$\sin(2h)\neq 0$ strict sub-$\tfrac{1}{2}$ upper bound on the glider second moment: $\omega(Q_-^2) \le \max\!\big(\tfrac{1}{3}, \tfrac{1}{2}\beta(h)^2\big) < \tfrac{1}{2}$ and $|\omega(Z_0)| \le \max\!\big(\tfrac{1}{3}, \tfrac{1}{2}\beta(h)\big) < \tfrac{1}{2}$, reaching $\omega(Q_-^2) \le \tfrac{1}{3}$ at $h = \pi/4 \pmod{\pi/2}$ and across the band $|\cos(4h)| \le 0.083290$ (including $h = \pi/8$).
+\end{abstract}
+
+\section{Setup and Chiral Factorization}
+
+Let $\A = \overline{\bigotimes_{j \in \Z} M_2(\CC)}^{C^*}$, $T(A_j) = A_{j+1}$, $c := \cos(2h)$, $s := \sin(2h)$, and
+\[
+\tau_h(X_j) = -Z_{j-1}(c X_j - s Y_j)Z_{j+1}, \qquad \tau_h(Y_j) = -Z_j, \qquad \tau_h(Z_j) = -Z_{j-1}(s X_j + c Y_j)Z_{j+1}.
+\]
+Set $\Phi := T^{-1}\tau_h$. The chiral qubit algebra $\C_0 := \Alg(\tilde{X}_0, \tilde{Y}_0, \tilde{Z}_0)$ with $\tilde{X}_0 := Z_{-1}X_0$, $\tilde{Y}_0 := Z_{-1}Y_0$, $\tilde{Z}_0 := Z_0$ generates mutually commuting copies $\C_k := \Phi^k(\C_0) = \Alg(\tilde{X}_k, \tilde{Y}_k, \tilde{Z}_k)$ ($k \in \Z$), forming the two-sided chiral chain $\C_{\Z} := \overline{\bigotimes_{k \in \Z} \C_k}^{C^*}$ and one-sided chain $\C := \C_{\ge 0} = \overline{\bigotimes_{k \ge 0} \C_k}^{C^*}$, with wedge $\B_+ := \C \otimes \A_{\ge 1}$ satisfying $\Phi(\B_+) \subseteq \B_+$. Define on each chiral site $k \in \Z$ the rotated Pauli pair
+\[
+R_h^{(k)} := s \tilde{X}_k + c \tilde{Y}_k, \qquad A_h^{(k)} := c \tilde{X}_k - s \tilde{Y}_k,
+\]
+and the global spin-flip automorphisms $\theta_Y := \bigotimes_k \Ad(\tilde{Y}_k)$ and $\theta_{R_h} := \bigotimes_k \Ad(R_h^{(k)})$, with fixed-point subalgebras $\C_{\Z}^{\Pi_Y=+1} := \{A \in \C_{\Z} : \theta_Y(A) = A\}$ and $\C_{\Z}^{\Pi_{R_h}=+1} := \{A \in \C_{\Z} : \theta_{R_h}(A) = A\}$.
+
+For any $(T,\tau_h)$-invariant state $\omega$ with GNS triple $(\mathcal{H}_\omega, \pi_\omega, \Omega)$, let $Q_-$ be the SOT/WOT Ces\`aro limit of $\frac{1}{N}\sum_{k=0}^{N-1} \pi_\omega(\tilde{Z}_k)$ (the $\Phi$-glider of $Z_0$), with support projection $P_Z := \supp(Q_-)$.
+
+\section{Exact 1D Rotated Kramers--Wannier Reduction and Equal-Entropy Triple}
+
+\begin{theorem}[Exact Rotated Kramers--Wannier Reduction $\Psi_h$]\label{thm:rot-kw}
+For every $h \in \R$, the spatial shift $T$ restricts to a $*$-isomorphism
+\[
+\Psi_h := T\big|_{\C_{\Z}^{\Pi_Y=+1}} : \C_{\Z}^{\Pi_Y=+1} \xrightarrow{\;\sim\;} \C_{\Z}^{\Pi_{R_h}=+1}, \qquad \Psi_h = \mathrm{Rot}_Z(2h) \circ \mathrm{KW},
+\]
+mapping $\C_{\Z}^{\Pi_Y=+1}$ strictly inside $\C_{\Z}$ with no external boundary tags. On generators, for all $k \in \Z$:
+\begin{align*}
+\Psi_h(\tilde{Y}_k) &= -\tilde{Z}_{k-1}\tilde{Z}_k, &
+\Psi_h(\tilde{Z}_k \tilde{Z}_{k+1}) &= -R_h^{(k)}, \\
+\Psi_h(\tilde{X}_k \tilde{Z}_{k+1}) &= -\tilde{Z}_{k-1} A_h^{(k)}, &
+\Psi_h(\tilde{Z}_k \tilde{X}_{k+1}) &= -A_h^{(k)} \tilde{Z}_{k+1}, &
+\Psi_h(\tilde{X}_k \tilde{X}_{k+1}) &= \tilde{Z}_{k-1} R_h^{(k)} \tilde{Z}_{k+1}.
+\end{align*}
+Consequently, the chiral restriction $\rho := \omega|_{\C_{\Z}}$ of any $(T,\tau_h)$-invariant state $\omega$ satisfies $\rho \circ \Phi = \rho$ and $\rho \circ \Psi_h = \rho$ on $\C_{\Z}^{\Pi_Y=+1}$.
+\end{theorem}
+\begin{proof}
+Since $\Phi$ commutes with $T$ and shifts $k \mapsto k+1$, it suffices to check the two generating relations at $k = 1$ and $k = 0$:
+\begin{enumerate}
+\item From $\tau_h(Z_{-1} Y_0) = (-Z_{-2}(sX_{-1}+cY_{-1})Z_0)(-Z_0) = Z_{-2}(sX_{-1}+cY_{-1})$, shifting by $T^{-1}$ gives $\tilde{Y}_1 = Z_{-3}(sX_{-2}+cY_{-2})$, while $\tilde{Z}_1 = \Phi(Z_0) = -Z_{-2}(sX_{-1}+cY_{-1})Z_0$. Applying $T$ to $\tilde{Y}_1$ gives $T(\tilde{Y}_1) = Z_{-2}(sX_{-1}+cY_{-1}) = -\tilde{Z}_0 \tilde{Z}_1$.
+\item Applying $T$ to $\tilde{Z}_0 \tilde{Z}_1 = Z_0 \big(-Z_{-2}(sX_{-1}+cY_{-1})Z_0\big) = -Z_{-2}(sX_{-1}+cY_{-1})$ gives $T(\tilde{Z}_0 \tilde{Z}_1) = -Z_{-1}(sX_0+cY_0) = -R_h^{(0)}$.
+\end{enumerate}
+Since $\{\tilde{Y}_k, \tilde{Z}_k \tilde{Z}_{k+1} : k \in \Z\}$ generate $\C_{\Z}^{\Pi_Y=+1}$ and $\{-\tilde{Z}_{k-1}\tilde{Z}_k, -R_h^{(k)} : k \in \Z\}$ generate $\C_{\Z}^{\Pi_{R_h}=+1}$, $T$ maps $\C_{\Z}^{\Pi_Y=+1}$ isomorphically onto $\C_{\Z}^{\Pi_{R_h}=+1}$ as $\mathrm{Rot}_Z(2h) \circ \mathrm{KW}$. The remaining three identities follow by multiplying the two generator formulas using $\tilde{X}_k = -i \tilde{Y}_k \tilde{Z}_k = i \tilde{Z}_k \tilde{Y}_k$ and $R_h^{(k)} \tilde{Z}_k = i A_h^{(k)}$.
+\end{proof}
+
+\begin{corollary}[Equal-Entropy Triple and Quantum-Memory Lower Bound]\label{cor:entropy-triple}
+For every $(T,\tau_h)$-invariant state $\omega$ and every $h \in \R$, the classical Kolmogorov--Sinai entropy rates of the commuting chiral spin bases $\tilde{Y}$, $\tilde{Z}$, and $R_h$ are identically equal and satisfy
+\[
+h(\mu_{\tilde{Y}}) = h(\mu_{\tilde{Z}}) = h(\mu_{R_h}) \ge \frac{1}{2}\log_2\!\left(\frac{2}{1 + |\cos(2h)|}\right) + \frac{1}{2}\, s(\omega|_{\C}),
+\]
+where $s(\omega|_{\C}) := \lim_{N\to\infty}\frac{1}{N} S(\omega|_{\C_{[0,N-1]}})$ is the mean von Neumann entropy rate of $\omega|_{\C}$.
+\end{corollary}
+\begin{proof}
+Let $\M_{\tilde{Y}} := \{\tilde{Y}_k\}''$, $\M_{\tilde{Z}}^{\mathrm{even}} := \{\tilde{Z}_k\tilde{Z}_{k+1}\}''$, and $\M_{R_h} := \{R_h^{(k)}\}''$. By Theorem~\ref{thm:rot-kw}, $\Psi_h(\M_{\tilde{Y}}) = \M_{\tilde{Z}}^{\mathrm{even}}$ and $\Psi_h(\M_{\tilde{Z}}^{\mathrm{even}}) = \M_{R_h}$. Since $(z_1,\dots,z_N) \mapsto (z_1z_2,\dots,z_{N-1}z_N)$ is $2$-to-$1$, $H(z_1,\dots,z_N)-1 \le H(z_1z_2,\dots,z_{N-1}z_N) \le H(z_1,\dots,z_N)$, giving $h(\mu_{\tilde{Z}}^{\mathrm{even}}) = h(\mu_{\tilde{Z}})$ and hence $h(\mu_{\tilde{Y}}) = h(\mu_{\tilde{Z}}) = h(\mu_{R_h})$. By the single-party mixed-state entropic uncertainty relation (Berta--Christandl--Colbeck--Renes--Renner / Frank--Lieb) applied to $\rho_N := \omega|_{\C_{[0,N-1]}}$ in the product bases $\tilde{Y}^{\otimes N}$ and $R_h^{\otimes N}$ (whose single-qubit maximum overlap squared is $\frac{1+|\cos 2h|}{2}$),
+\[
+H(\tilde{Y}^{\otimes N}) + H(R_h^{\otimes N}) \ge N\log_2\!\left(\frac{2}{1 + |\cos(2h)|}\right) + S(\rho_N).
+\]
+Dividing by $2N$ and taking $N \to \infty$ yields the inequality.
+\end{proof}
+
+\section{Separable Chiral Rigidity and All-Bond-Dimension $\Phi$-Ergodic Strong ETH}
+
+\begin{theorem}[Separable Chiral Rigidity and $\Phi$-Ergodic / Injective MPS Strong ETH]\label{thm:sep-mps}
+\begin{enumerate}
+\item \emph{(Exchangeable Separable Chiral Unique Ergodicity.)} Fix $h \in \R$ with $\sin(2h) \neq 0$. Every $(\Phi,\Psi_h)$-invariant exchangeable separable state $\rho = \int \sigma_\lambda^{\otimes \Z}\,d\nu(\lambda)$ on $\C_{\Z}$ (a mixture of translation-invariant product states) is the unique tracial state $\tau$.
+\item \emph{(General Separable $\tilde{X}$-Correlation Decay.)} Fix $h \in \R$ with $\sin(2h) \neq 0$. Every $(\Phi,\Psi_h)$-invariant separable state $\rho = \int \bigotimes_{k \in \Z} \sigma_k(\lambda)\,d\nu(\lambda)$ on $\C_{\Z}$ satisfies $\lim_{n\to\infty} \rho(\tilde{X}_0 \tilde{X}_n) = 0$ and $\rho(\tilde{X}_0) = 0$.
+\item \emph{(All-Bond-Dimension $\Phi$-Ergodic / Injective MPS Strong ETH.)} For every $h \in \R$ and every $(T,\tau_h)$-invariant state $\omega$ whose chiral restriction $\omega|_{\C}$ is $\Phi$-ergodic---in particular, every $\Phi$-primitive finitely correlated state (and hence every pure injective translation-invariant MPS of arbitrary finite bond dimension $\chi \ge 1$)---we have $\omega(Z_0) = 0$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Write each single-qubit state $\sigma_\lambda$ with Bloch vector $(x(\lambda), y(\lambda), z(\lambda)) \in \mathbb{B}^3$ and set $r(\lambda) := s x(\lambda) + c y(\lambda) \in [-1,1]$. By Theorem~\ref{thm:rot-kw}, for every $n \ge 1$,
+\[
+\Psi_h(\tilde{Z}_0 \tilde{Z}_n) = \prod_{k=0}^{n-1} (-R_h^{(k)}), \qquad
+\Psi_h\!\left(\prod_{k=1}^{n} (-\tilde{Y}_k)\right) = \tilde{Z}_0 \tilde{Z}_n, \qquad
+\Psi_h(\tilde{X}_0 \tilde{X}_n) = -\tilde{Z}_{-1}\!\left(\prod_{k=0}^{n-1} R_h^{(k)}\right)\!\tilde{Z}_n.
+\]
+Taking expectations in $\rho$ on the third identity gives
+\[
+\int x(\lambda)^2\,d\nu(\lambda) = -\int z(\lambda)^2 r(\lambda)^n\,d\nu(\lambda) \qquad \forall n \ge 1.
+\]
+Since $z(\lambda)^2 + r(\lambda)^2 \le x(\lambda)^2 + y(\lambda)^2 + z(\lambda)^2 \le 1$, $|r(\lambda)| = 1$ forces $z(\lambda) = 0$; hence $z(\lambda)^2 r(\lambda)^n \to 0$ pointwise for every $\lambda$. By dominated convergence, $\int x(\lambda)^2\,d\nu(\lambda) = 0$, so $x(\lambda) = 0$ $\nu$-a.e. Consequently, $|r(\lambda)| = |c||y(\lambda)| \le |\cos(2h)| < 1$ $\nu$-a.e. Evaluating the first identity at even $n = 2m \to \infty$ gives
+\[
+\int z(\lambda)^2\,d\nu(\lambda) = \lim_{m\to\infty}\int r(\lambda)^{2m}\,d\nu(\lambda) = 0,
+\]
+so $z(\lambda) = 0$ $\nu$-a.e. Evaluating the second identity at $n = 2$ gives $\int y(\lambda)^2\,d\nu(\lambda) = \int z(\lambda)^2\,d\nu(\lambda) = 0$, so $y(\lambda) = 0$ $\nu$-a.e. Hence $\sigma_\lambda = I/2$ $\nu$-a.e. and $\rho = \tau$.
+
+(2) For a general $\Phi$-invariant separable state $\rho = \int \bigotimes_{k \in \Z} \sigma_k(\lambda)\,d\nu(\lambda)$, the third identity gives $\rho(\tilde{X}_0\tilde{X}_n) = -\int z_{-1}(\lambda) z_n(\lambda)\prod_{k=0}^{n-1} r_k(\lambda)\,d\nu(\lambda)$. By the Birkhoff ergodic theorem applied to $\log|r_k(\lambda)| \le 0$, for $\nu$-a.e.\ $\lambda$ either $|r_k(\lambda)| = 1$ for all $k \in \Z$ (which forces $z_k(\lambda) = 0$ for all $k \in \Z$, hence $z_{-1}z_n = 0$) or $\prod_{k=0}^{n-1}|r_k(\lambda)| \to 0$. Dominated convergence gives $\lim_{n\to\infty}\rho(\tilde{X}_0\tilde{X}_n) = 0$; taking Ces\`aro averages yields $\int \bar{x}(\lambda)^2\,d\nu(\lambda) = 0$, hence $\rho(\tilde{X}_0) = 0$.
+
+(3) If $\omega|_{\C}$ is $\Phi$-ergodic, the $\Phi$-invariant operator $Q_- = \lim_{N\to\infty}\frac{1}{N}\sum_{k=0}^{N-1} \pi_\omega(\tilde{Z}_k) \in \pi_\omega(\C)''$ satisfies $Q_-\Omega = \omega(Z_0)\Omega \in \CC\Omega$. By nearest-neighbor glider orthogonality $Q_- T(Q_-) = 0$, we obtain
+\[
+0 = \langle \Omega, Q_- T(Q_-)\Omega\rangle = \langle Q_-\Omega, U_T Q_-\Omega\rangle = \omega(Z_0)^2,
+\]
+so $\omega(Z_0) = 0$. Every $\Phi$-primitive finitely correlated state (in particular every pure injective TI MPS of arbitrary bond dimension $\chi \ge 1$) is $\Phi$-mixing and hence $\Phi$-ergodic.
+\end{proof}
+
+\section{Exact $O(2)$ Matrix-Product Cocycle for $T^2(Q_-)$}
+
+Define the two anticommuting self-adjoint unitaries $W, \tilde{W} \in \A_{[1,2]}$ by
+\[
+W := (s X_1 + c Y_1) Z_2, \qquad \tilde{W} := (c X_1 - s Y_1) Z_2, \qquad W^2 = \tilde{W}^2 = I, \quad W\tilde{W} = -\tilde{W}W = -i Z_1,
+\]
+and the $O(2)$-valued matrix function
+\[
+M(\varepsilon) := \begin{pmatrix} c & -\varepsilon s \\ -s & -\varepsilon c \end{pmatrix}, \qquad M(\varepsilon)^T M(\varepsilon) = I_2, \quad \det M(\varepsilon) = -\varepsilon \qquad (\varepsilon \in \{\pm 1\}).
+\]
+
+\begin{theorem}[Exact $O(2)$ Cocycle and Commutator Cocycle for $T^2(Q_-)$]\label{thm:o2-cocycle}
+For every $h \in \R$:
+\begin{enumerate}
+\item $\Phi(Z_2) = -\tilde{Z}_0 W$, and the pair $(W, \tilde{W})$ obeys the exact $O(2)$ recursion
+\[
+\Phi\begin{pmatrix} W \\ \tilde{W} \end{pmatrix} = M(R_h^{(0)}) \begin{pmatrix} W \\ \tilde{W} \end{pmatrix},
+\qquad \text{i.e.,} \qquad
+\Phi(W) = c W - s R_h^{(0)} \tilde{W}, \quad \Phi(\tilde{W}) = -s W - c R_h^{(0)} \tilde{W}.
+\]
+Consequently, for all $k \ge 1$,
+\[
+\Phi^k(Z_2) = -\tilde{Z}_{k-1} \begin{pmatrix} 1 & 0 \end{pmatrix} M(R_h^{(k-2)})\cdots M(R_h^{(0)}) \begin{pmatrix} W \\ \tilde{W} \end{pmatrix}.
+\]
+\item For any $(T,\tau_h)$-invariant state $\omega$, $T^2(Q_-) = A_W W + B_W \tilde{W}$ with self-adjoint $A_W, B_W \in \pi_\omega(\C)''$ satisfying
+\[
+\begin{pmatrix} A_W \\ B_W \end{pmatrix} = M(R_h^{(0)})^T \Phi\begin{pmatrix} A_W \\ B_W \end{pmatrix},
+\qquad A_W = c\,\Phi(A_W) - s\,\Phi(B_W) \in \pi_\omega(\C_{\ge 1})'',
+\qquad B_W = -R_h^{(0)}\big(s\,\Phi(A_W) + c\,\Phi(B_W)\big).
+\]
+\item The self-adjoint commutator $K := i[A_W, B_W] \in \pi_\omega(\C)''$ satisfies the exact scalar cocycle equation $K = (-R_h^{(0)})\Phi(K)$, so $K Z_1$ is $\Phi$-invariant.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Direct evaluation gives $\Phi(Z_2) = T^{-1}(-Z_1(sX_2+cY_2)Z_3) = -Z_0(sX_1+cY_1)Z_2 = -\tilde{Z}_0 W$. For $W$ and $\tilde{W}$, writing $A_j := cX_j - sY_j$ and $B_j := sX_j + cY_j$:
+\begin{align*}
+\Phi(W) &= T^{-1}\big((-Z_0(s A_1 + c Z_1)Z_2)(-Z_1 B_2 Z_3)\big) = \big(Z_{-1}(s A_0 + c Z_0)Z_1\big)(Z_0 B_1 Z_2) \\
+&= c W + s Z_{-1} (A_0 Z_0)(Z_1 B_1) Z_2 = c W - s (Z_{-1} B_0)(A_1 Z_2) = c W - s R_h^{(0)} \tilde{W},
+\end{align*}
+using $A_0 Z_0 = -i B_0$ and $Z_1 B_1 = -i A_1$. Similarly, $\Phi(\tilde{W}) = -s W - c R_h^{(0)} \tilde{W}$. Iterating $\Phi$ yields the matrix-product formula for $\Phi^k(Z_2)$.
+
+(2) Taking the Ces\`aro average of $\Phi^k(Z_2)$ (noting that the $k=0$ term $Z_2/N \to 0$ and $W, \tilde{W}$ commute with $\C$) yields $T^2(Q_-) = A_W W + B_W \tilde{W}$ with $A_W, B_W \in \pi_\omega(\C)''$ self-adjoint. Applying $\Phi(T^2(Q_-)) = T^2(Q_-)$ and equating coefficients of the linearly independent operators $W, \tilde{W} \in \A_{[1,2]}$ (over $\pi_\omega(\C)''$) gives $\begin{pmatrix}A_W\\B_W\end{pmatrix} = M(R_h^{(0)})^T \Phi\begin{pmatrix}A_W\\B_W\end{pmatrix}$.
+
+(3) Since $A_W, \Phi(A_W), \Phi(B_W) \in \pi_\omega(\C_{\ge 1})''$ all commute with $R_h^{(0)} \in \C_0$,
+\[
+[A_W, B_W] = -R_h^{(0)}\big[c\,\Phi(A_W) - s\,\Phi(B_W), \, s\,\Phi(A_W) + c\,\Phi(B_W)\big] = -R_h^{(0)}(c^2+s^2)\,\Phi([A_W,B_W]) = (-R_h^{(0)})\Phi([A_W,B_W]).
+\]
+Multiplying by $i$ gives $K = (-R_h^{(0)})\Phi(K)$; since $\Phi(Z_1) = (-R_h^{(0)})Z_1$, $\Phi(K Z_1) = K Z_1$.
+\end{proof}
+
+\section{Exact $G_Y$--$G_{4h}$ Support-Overlap Rigidity and Sub-$\tfrac{1}{2}$ Glider Variance Bounds}
+
+\begin{lemma}[Exact $\Ad(Z_{-1})$ Action and Chiral String Representation of $T^{\pm 1}(Q_-)$]\label{lem:strings}
+For every $h \in \R$:
+\begin{enumerate}
+\item $\Ad(Z_{-1})|_{\C} = \mathrm{id}_{\C_0} \otimes \theta_Y|_{\C_{\ge 1}}$, while $[Z_1, \C] = 0$.
+\item For every $k \ge 0$,
+\[
+T^{-1}(\tilde{Z}_k) = \left(\prod_{j=1}^{k} (-\tilde{Y}_j)\right) Z_{-1}, \qquad
+T^{+1}(\tilde{Z}_k) = \left(\prod_{j=0}^{k-1} (-R_h^{(j)})\right) Z_1.
+\]
+Consequently, in the GNS representation of any $(T,\tau_h)$-invariant state $\omega$,
+\[
+T^{-1}(Q_-) = G_Y Z_{-1}, \qquad T^{+1}(Q_-) = G_R Z_1 = (-R_h^{(0)})\,\Phi(G_R)\,Z_1,
+\]
+where $G_Y := \lim_{N\to\infty}\frac{1}{N}\sum_{k=0}^{N-1}\prod_{j=1}^{k}(-\tilde{Y}_j) \in \pi_\omega(\C_{\ge 1})''$ and $G_R := \lim_{N\to\infty}\frac{1}{N}\sum_{k=0}^{N-1}\prod_{j=0}^{k-1}(-R_h^{(j)}) \in \pi_\omega(\C)''$ converge in the strong operator topology on $\mathcal{H}_{\C} := \overline{\pi_\omega(\C_{\ge 1})\Omega}$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Clearly $Z_{-1}$ commutes with $\C_0 = \Alg(Z_{-1}X_0, Z_{-1}Y_0, Z_0)$ and $Z_1$ commutes with $\C$. Since $Z_{-1} = -\Phi(Y_0)$, for all $k \ge 1$ we have $\Ad(Z_{-1})(\C_k) = \Phi(\Ad(Y_0)(\C_{k-1}))$. On $\C_0$, $\Ad(Y_0) = \Ad(\tilde{Y}_0)$; by induction using $\Phi(Y_0) = -Z_{-1}$ and the fact that $\tilde{Y}_1 = Z_{-3}(sX_{-2}+cY_{-2})$ commutes with $Y_0$ and $Z_{-1}$, $\Ad(Z_{-1})|_{\C_{\ge 1}} = \theta_Y|_{\C_{\ge 1}}$.
+
+(2) At $k=0$, $T^{-1}(Z_0) = Z_{-1}$ and $T(Z_0) = Z_1$. Since $\Phi(Z_{-1}) = -\tilde{Y}_1 Z_{-1}$ (because $\tau_h(Z_{-1}) = -Z_{-2}(sX_{-1}+cY_{-1})Z_0$ and $T^{-1}(\tau_h(Z_{-1})) = -\tilde{Y}_1 Z_{-1}$) and $\Phi(Z_1) = -R_h^{(0)} Z_1$, induction on $k$ gives both string formulas. For any local $B \in \C_{\ge 1,\mathrm{loc}}$, once $k$ exceeds the support of $B$, $\big(\prod_{j=1}^k (-\tilde{Y}_j)\big) B = \theta_Y(B)\prod_{j=1}^k (-\tilde{Y}_j)$, so the Ces\`aro averages $S_N := \frac{1}{N}\sum_{k=0}^{N-1}\prod_{j=1}^k(-\tilde{Y}_j)$ satisfy $S_N\pi_\omega(B)\Omega = \pi_\omega(\theta_Y(B)) S_N\Omega + O(1/N)$, which converges in norm by von Neumann's mean ergodic theorem; the same holds for $\Phi(G_R)$.
+\end{proof}
+
+\begin{theorem}[$G_Y$--$G_{4h}$ Support-Overlap Rigidity and Unconditional Sub-$\tfrac{1}{2}$ Glider Variance Bounds]\label{thm:glider-variance}
+Let $\omega$ be any $(T,\tau_h)$-invariant state on $\A$, let $P_Y := \supp(G_Y) = T^{-1}(P_Z)$, $P_R := \supp(\Phi(G_R)) = T^{+1}(P_Z)$, $P_{YR} := P_Y P_R = T^{-1}(P_Z T^2(P_Z))$, and let $G_{4h} := \theta_{R_h}(G_Y)$ be the parity Ces\`aro average in the rotated basis $\mathrm{Rot}_Z(4h)(\tilde{Y}_k) = \cos(4h)\tilde{Y}_k + \sin(4h)\tilde{X}_k$.
+\begin{enumerate}
+\item \emph{(Exact Operator Identity.)} On $\mathcal{H}_{\C} = \overline{\pi_\omega(\C_{\ge 1})\Omega}$,
+\[
+P_R\, G_{4h}^2 = P_R\, G_Y^2.
+\]
+\item \emph{(Glider-Norm Cap on $P_Z T^2(P_Z)$.)} Let $\beta_* := \mathrm{ess\,sup}_\omega(|Q_-|\,T^2(P_Z)) = \mathrm{ess\,sup}_\omega(|G_Y|\,P_{YR}) \in [0,1]$. Then:
+\begin{itemize}
+\item For every $h \in \R$ with $\sin(4h) \neq 0$, $\beta_* \le \beta(h) < 1$, where $\beta(h) \in (0,1)$ is the unique solution of
+\[
+H_2\!\left(\frac{1 + \beta(h)}{2}\right) = \frac{1}{2}\log_2\!\left(\frac{2}{1 + |\cos(4h)|}\right),
+\]
+with $H_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$. In particular, $\beta(\pi/8) \le 0.779944$.
+\item For $h = \pi/4 \pmod{\pi/2}$ ($\cos 4h = -1$), $\beta_* \le \beta(\pi/4) := \tfrac{1}{2}$.
+\end{itemize}
+\item \emph{(Unconditional Sub-$\tfrac{1}{2}$ Glider Variance and Magnetization Bounds.)} For every $h \in \R$ with $\sin(2h) \neq 0$ and every $(T,\tau_h)$-invariant state $\omega$,
+\[
+\omega(Q_-^2) \le \max\!\left(\frac{1}{3}, \, \frac{\beta(h)^2}{2}\right) < \frac{1}{2}, \qquad
+|\omega(Z_0)| \le \max\!\left(\frac{1}{3}, \, \frac{\beta(h)}{2}\right) < \frac{1}{2}.
+\]
+In particular, $\omega(Q_-^2) \le \tfrac{1}{3}$ holds unconditionally at $h = \pi/4 \pmod{\pi/2}$ and across the continuous band $|\cos(4h)| \le 0.083290$ (including $h = \pi/8$).
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Since $[Q_-, T^2(Q_-)] = 0$, applying $T^{-1}$ gives $[T^{-1}(Q_-)^2, T^{+1}(Q_-)] = 0$. By Lemma~\ref{lem:strings}, $T^{-1}(Q_-)^2 = G_Y^2 \in \pi_\omega(\C_{\ge 1})''$ commutes with $-R_h^{(0)} \in \C_0$ and $Z_1$, so $[G_Y^2, \Phi(G_R)] = 0$. Let $\Phi(G_R) = U_R^{(1)} |\Phi(G_R)|$ be the polar decomposition, where $U_R^{(1)} = \mathrm{sgn}(\Phi(G_R)) \in \pi_\omega(\C_{\ge 1})''$ is a self-adjoint partial isometry with $(U_R^{(1)})^2 = P_R$. By functional calculus, $[G_Y^2, U_R^{(1)}] = 0$. Moreover, for every $a \in \C_{\ge 1}$, $\Phi(G_R) a = \theta_{R_h}(a)\Phi(G_R)$, which gives $\Phi(G_R)^2 a = a \Phi(G_R)^2$ (since $\theta_{R_h}^2 = \mathrm{id}$) and hence $U_R^{(1)} a U_R^{(1)} = P_R \theta_{R_h}(a)$. Applying this to the finite Ces\`aro averages $S_N \to G_Y$ (SOT on $\mathcal{H}_{\C}$) and using joint SOT-continuity of multiplication on bounded sets yields
+\[
+P_R G_Y^2 = U_R^{(1)} G_Y^2 U_R^{(1)} = P_R\, \theta_{R_h}(G_Y)^2 = P_R G_{4h}^2.
+\]
+
+(2) Note that $G_Y^2$ and $\Phi(G_R)^2$ both commute with $\C_{\ge 1}$ and are $\Phi$-invariant, so every spectral projection $E_\epsilon := \mathbf{1}_{[\beta_*-\epsilon, \beta_*]}(|G_Y|) P_{YR}$ ($\epsilon > 0$) lies in $\mathcal{Z}(\pi_\omega(\C_{\ge 1})'')$ with $\Phi(E_\epsilon) = E_\epsilon$ and $\omega(E_\epsilon) > 0$ (assuming $\beta_* > 0$). Thus $\rho_\epsilon(A) := \omega(E_\epsilon A)/\omega(E_\epsilon)$ is a $\Phi$-invariant state on $\C_{\ge 1}$ under which $|G_Y| \ge \beta_* - \epsilon$ and (by part (1)) $|G_{4h}| = |G_Y| \ge \beta_* - \epsilon$ a.s.
+
+\emph{Case $\sin(4h) \neq 0$:} Let $\mu_Y$ be the shift-invariant law of $(y_1, y_2, \dots) \in \{\pm 1\}^{\N}$ under $\rho_\epsilon$ in the $\tilde{Y}$-basis, and set $s_k := \prod_{j=1}^k (-y_j)$. On any ergodic component $\nu$ of $\mu_Y$, $|G_Y(y)| = m(\nu)$ is $\nu$-a.e.\ constant (since $|G_Y(\sigma y)| = |(-y_1)G_Y(y)| = |G_Y(y)|$). Form the $\Z_2$ skew-product $(\Omega_Y \times \{\pm 1\}, \tilde{\sigma}, \nu \times \mathrm{Unif}\{\pm 1\})$ with $\tilde{\sigma}(y,\eta) := (\sigma y, (-y_1)\eta)$ and $\tilde{s}_k(y,\eta) := \eta s_k(y)$. Then $(\tilde{s}_k)$ is strictly stationary with $H(\tilde{s}_1,\dots,\tilde{s}_N) = 1 + H(y_1,\dots,y_N)$, so $h(\tilde{s}) = h(\nu)$. Every ergodic component $\tilde{\nu}$ of $(\tilde{s}_k)$ has $|\mathbb{E}_{\tilde{\nu}}[\tilde{s}_1]| = m(\nu)$ and thus $h(\tilde{\nu}) \le H_2\!\big(\tfrac{1+m(\nu)}{2}\big)$. Integrating over ergodic components gives $h(\mu_Y(\rho_\epsilon)) \le \mathbb{E}_{\rho_\epsilon}\!\big[H_2\!\big(\tfrac{1+|G_Y|}{2}\big)\big] \le H_2\!\big(\tfrac{1+\beta_*-\epsilon}{2}\big)$. The identical bound holds for $h(\mu_{4h}(\rho_\epsilon))$. By Maassen--Uffink for the bases $\tilde{Y}^{\otimes N}$ and $(\mathrm{Rot}_Z(4h)\tilde{Y})^{\otimes N}$ (overlap squared $\tfrac{1+|\cos 4h|}{2}$), dividing by $N \to \infty$ gives
+\[
+2 H_2\!\left(\frac{1 + \beta_* - \epsilon}{2}\right) \ge h(\mu_Y(\rho_\epsilon)) + h(\mu_{4h}(\rho_\epsilon)) \ge \log_2\!\left(\frac{2}{1 + |\cos(4h)|}\right).
+\]
+Letting $\epsilon \downarrow 0$ yields $\beta_* \le \beta(h) < 1$.
+
+\emph{Case $h = \pi/4 \pmod{\pi/2}$:} Here $\cos(4h) = -1$, so $\theta_{R_h}(\tilde{Y}_k) = -\tilde{Y}_k$ and $G_{4h} = G_Y^{(-1)} := \lim_{N\to\infty}\frac{1}{N}\sum_{k=1}^N (-1)^k s_k$. Under $\rho_\epsilon$, $G_Y^2 = (G_Y^{(-1)})^2$ a.s., so $G_Y^{(-1)} = \pm G_Y$ a.s. Since $m_{\mathrm{even}} := G_Y + G_Y^{(-1)}$ and $m_{\mathrm{odd}} := G_Y - G_Y^{(-1)}$ both lie in $[-1,1]$, either $2G_Y = m_{\mathrm{even}} \in [-1,1]$ or $2G_Y = m_{\mathrm{odd}} \in [-1,1]$, forcing $|G_Y| \le \tfrac{1}{2}$ a.s.\ and hence $\beta_* \le \tfrac{1}{2}$.
+
+(3) Since $P_Z T(P_Z) = 0$ and $T(P_Z) T^2(P_Z) = 0$, the projection $P_Z \vee T^2(P_Z) = P_Z + T^2(P_Z) - P_Z T^2(P_Z)$ is orthogonal to $T(P_Z)$, so $P_Z + T(P_Z) + T^2(P_Z) - P_Z T^2(P_Z) \le I$. Applying $\omega$ and $T$-invariance yields $q := \omega(P_Z T^2(P_Z)) \ge \max(0, 3p - 1)$ where $p := \omega(P_Z) \in [0, \tfrac{1}{2}]$. Decomposing $P_Z = P_Z(I - T^2(P_Z)) + P_Z T^2(P_Z)$ and using part (2) gives
+\[
+\omega(Q_-^2) \le (p - q) + \beta(h)^2 q \le p - (1 - \beta(h)^2)\max(0, 3p - 1),
+\]
+and $|\omega(Z_0)| \le \omega(|Q_-|) \le p - (1 - \beta(h))\max(0, 3p - 1)$. Each piecewise-linear function of $p \in [0,\tfrac{1}{2}]$ attains its maximum at an endpoint $p = \tfrac{1}{3}$ or $p = \tfrac{1}{2}$, yielding $\max(\tfrac{1}{3}, \tfrac{1}{2}\beta(h)^2)$ and $\max(\tfrac{1}{3}, \tfrac{1}{2}\beta(h))$ respectively. Finally, $\tfrac{1}{2}\beta(h)^2 \le \tfrac{1}{3} \iff \beta(h) \le \sqrt{2/3}$, which holds for $|\cos(4h)| \le 2\cdot 2^{-2 H_2((1+\sqrt{2/3})/2)} - 1 \approx 0.083290$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$h$ & $\beta(h)$ & $\omega(Q_-^2)$ bound & $|\omega(Z_0)|$ bound & Mechanism \\
+\midrule
+$\pi/16$ & $0.969381$ & $\le 0.469850$ & $\le 0.484691$ & Maassen--Uffink on $(\tilde{Y}, \mathrm{Rot}_Z(4h)\tilde{Y})$ \\
+$0.3$ & $0.904414$ & $\le 0.408982$ & $\le 0.452207$ & Maassen--Uffink on $(\tilde{Y}, \mathrm{Rot}_Z(4h)\tilde{Y})$ \\
+$\pi/8$ & $0.779944$ & $\le 0.333333$ & $\le 0.389972$ & Maassen--Uffink ($\beta < \sqrt{2/3}$) \\
+$1.1$ & $0.890283$ & $\le 0.396302$ & $\le 0.445142$ & Maassen--Uffink on $(\tilde{Y}, \mathrm{Rot}_Z(4h)\tilde{Y})$ \\
+$\pi/4$ & $0.500000$ & $\le 0.333333$ & $\le 0.333333$ & Exact period-$2$ ($m_{\mathrm{even}} m_{\mathrm{odd}} = 0$) \\
+\bottomrule
+\end{tabular}
+\caption{Unconditional analytical glider-norm, glider-variance, and magnetization bounds from Theorem~\ref{thm:glider-variance}.}
+\end{table}
+
+\section{Chiral-Chain $(\Phi, \Psi_h)$-Invariant SDP Hierarchy}
+
+\begin{proposition}[Chiral-Chain SDP Benchmarks]\label{prop:chiral-sdp}
+By Theorem~\ref{thm:rot-kw}, the $n$-qubit chiral marginal $\rho_n := \omega|_{\C_{[0,n-1]}}$ (dimension $2^n$, spanning $W = 2n$ physical sites) satisfies $\mathrm{Tr}_0(\rho_n) = \mathrm{Tr}_{n-1}(\rho_n)$ and $\mathrm{Tr}(\rho_n(A - \Psi_h(A))) = 0$ for all $4^{n-1}-1$ nontrivial Pauli strings $A \in \C_{[0,n-1]}^{\Pi_Y=+1}$ with site $0$ in $\{I, \tilde{Z}_0\}$. Solving this $2^n \times 2^n$ SDP for $n = 2, 3, 4, 5$ yields the monotonically tightening upper bounds in Table~\ref{tab:chiral-sdp}.
+\end{proposition}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$n$ (chiral) & $W = 2n$ (phys.) & $\max \rho(\tilde{Z}_0)$ ($h=\pi/4$) & $\max \rho(\tilde{Y}_0)$ ($h=\pi/4$) & $\max \rho(\tilde{Z}_0)$ ($h=1.1$) & $\max \rho(\tilde{Y}_0)$ ($h=1.1$) \\
+\midrule
+$2$ & $4$ & $0.728587$ & $0.577350$ & $0.656116$ & $0.413086$ \\
+$3$ & $6$ & $0.557632$ & $0.414214$ & $0.529952$ & $0.233066$ \\
+$4$ & $8$ & $0.494175$ & $0.404490$ & $0.443505$ & $0.223845$ \\
+$5$ & $10$ & $0.425242$ & $0.396248$ & $0.409315$ & $0.202304$ \\
+\bottomrule
+\end{tabular}
+\caption{Chiral-chain $(\Phi, \Psi_h)$-invariant SDP upper bounds for $n = 2, 3, 4, 5$.}
+\label{tab:chiral-sdp}
+\end{table}
+
+All algebraic identities, the $O(2)$ cocycle, the BCCRR mixed-state inequality, the glider-variance bounds, and the chiral-chain SDP hierarchy are verified in \texttt{code/verify\_rotated\_kw\_and\_glider\_bounds.py}.
+
+\end{document}
