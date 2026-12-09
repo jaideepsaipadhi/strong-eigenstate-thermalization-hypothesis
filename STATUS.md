@@ -26,6 +26,10 @@ Model: τ_h = Floquet step of the self-dual KIM (J = b = π/4, longitudinal fiel
 ## Ruled out
 Factorizing cluster expansion; small free cumulants; sign-definite cumulants; near-Clifford perturbation beyond d ~ 1/ε; disorder spectral gap; selection rule; alternating-sign cancellation; edge transfer; weak containment in the free model; frozen-core/evolved-seed recursions; effective q(h); Gaussian (mixed-q) reference; local Majorana generators of the left channel (none: no solitons).
 
+## Killed today (glider programme)
+Literal cocycle reduction (frame not affiliated with abelian glider algebra); noncommutative Anzai skew product (gliders entangled leftward, Q_k only contractions, so no fibre structure); mixed Z/Y anticommuting families (single orbit, cliques ≤ 2); usc/analyticity in h; light-cone symbolic dynamics (Φ^t(Z₀) commute, but the joint spectrum is the full shift, one- and two-sided); spectral "many lines" criterion (K exact Re-zero directions through the origin would give |m| ≤ K^{−1/2}, but Z₀ has exactly two: the light cones).
+**Constraints:** (i) methods must be intrinsically one-sided (gliders act on everything to their left); (ii) all light-cone combinatorics of Z₀ is abelian and unconstrained, so the obstruction lives in the **cone interior**, in operator norm.
+
 ## The wall (final form)
 Single-site strong ETH for Z at generic h ⟺ no nonzero fixed point of the twisted-rotation operator
   (r_X, r_Y) ↦ (s·Wr_YW* + c·A Wr_XW*, c·Wr_YW* − s·A Wr_XW*),  s = sin2h, c = cos2h, A = −Z₋₃σ₋₂,
