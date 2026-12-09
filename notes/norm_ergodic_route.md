@@ -1172,3 +1172,21 @@ Each term has ω-value z, so ω(m) = (p + q + r + k)z.
 - The h = 0.3 value is the optimizer's output; it is consistent with 1/2 being sharp only at h = 0.
 - Upgrading to a statement for all h: each certificate has Lipschitz constant ≲ 2·(‖x‖₁ + ‖y‖₁) in h, so a finite h-grid covers compact intervals away from the Clifford points. To be done with certified rounding, exactly as in the collaborator's W=8 script.
 - Next: sparsify the optimal (x, y) by thresholding and re-optimizing to find the few generators that carry the bound. If they form an h-covariant pattern, the eigenvalue problem becomes small enough for a closed form.
+
+## Sparsifying the 2-site certificate (h = 1.1, and h = 0.7 for comparison)
+
+λ_max against the number k of kept generators (re-optimized after each cut), at h = 1.1:
+
+| k | 2 | 4 | 6 | 8 | 12 | 20 | all (78) |
+|---|---|---|---|---|---|---|---|
+| λ_max | 0.708 | 0.639 | 0.634 | 0.614 | 0.512 | 0.463 | 0.460 |
+
+**Structure of the optimum.**
+- **Backbone (h-independent):** A on site 2 with Y and Z at about −0.29 each, plus single-site gauge on site 2 (Z at about −0.30, Y at about +0.10). This is the single-site (Z, −Y) rotation again.
+- **h-dependent part:** reflection-symmetric two-site A, with XY = YX and XZ = ZX at 0.122 for h = 0.7 and 0.053 for h = 1.1, and YY, ZZ switching on at h = 1.1. Gauge terms come in reflection-antisymmetric pairs (ZXI/−IXZ, ZYI/−IYZ, ZZI/−IZZ).
+- Getting below 1/2 needs about 12 or more generators.
+
+**Assessment.**
+- Under reflection symmetry about 10 independent parameters remain, and they vary nonlinearly with h. A closed-form bound(h) at this size is not realistic; the optimum is a genuine SDP vertex.
+- The realistic rigorous product is a **certified covering**: run the 78-parameter certificate on an h-grid, then use exact Lipschitz control in h (‖∂_h(A − τA)‖ ≤ 2W‖A‖ from ∂_hU = −iUH_Z, as in the collaborator's script). That gives the theorem "|ω(Z₀)| < 1/2 − δ for all h ∈ [h₁, h₂]" for compact intervals away from the Clifford points.
+- Each grid point costs about 15 s.
