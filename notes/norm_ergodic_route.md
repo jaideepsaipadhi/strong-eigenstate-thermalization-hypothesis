@@ -1752,3 +1752,25 @@ Both are consistent for every pair (z, G) with G ≥ z². Kill: clustering betwe
 Kill.
 
 **Assessment.** The glider splits as (left half-line weak operator) × (site-0 Pauli). Every exact identity available relates z to G = ‖Q₋Ω‖² only through inequalities of the form z² ≤ G. The missing ingredient is anything that forces G = z², i.e. no fluctuation (Lemma U). That is (E) itself. I have no further mechanism beyond those already logged. The constructions in R2.11–R2.23 all reduce to the chiral/tag decoupling.
+
+## R2.24 Attacking the 17-direction residual
+
+**1. Search for pure-Pauli rays on the residual** (code/raysearch2.py, h = 1.1).
+- For each of the 25 residual strings A, I tested every direction g = T^aτ^b with b ∈ {1, 2} and |a| ≤ b + 2: does {A, g^nA} = 0 hold for n = 1..3 (b = 1) or n = 1..2 (b = 2)?
+- **None found.** No residual Pauli is a ray in any of these directions.
+
+**2. Collaborator's dressed families** 𝒬_k = Φ₊^{−k}(Y₀)Y₁ and 𝒪_k = Φ₊^{−k}(Y₀)Z₂, for k = 1, 2, together with their mirrors, added as zeros (code/close3d.py):
+- The width ≤ 3 unconditional residual is still **24**.
+- The dressed zeros live at width ≥ 4 and do not feed back to width 3 through linear invariance. Kill, as a width-3 tool.
+
+**3. What leg factorization would deliver** (code/close3L2.py). Hypothesis (LF): for commuting pairs (A, B) with A in the chiral block alg(C₀, C₁) and B in the mirror block alg(D₀, D₁) shifted right by 1–3 sites,
+ ω(AB) = ω(A)ω(B).
+Combined with (E) on both legs (odd strings vanish), (LF) gives ω(AB) = 0 whenever either factor is odd.
+- Added as zeros, the width ≤ 3 residual falls from **17 to 5**.
+- X₀X₁ dies, consistent with R2.18.
+- Survivors: **XIY, YIX, XXX, XYX, XZX**.
+
+So the 17-direction residual is mostly a consequence of multi-point leg independence. Theorem L′ proved only the two-point (Z-glider) case.
+The 5 survivors need genuinely new zeros:
+- XIY and YIX are a mirror pair;
+- XAX, with A ∈ {X, Y, Z}, is a reflection-symmetric family. Its middle Pauli sits on the light-cone apex shared by both legs, which is why leg factorization cannot reach it.
