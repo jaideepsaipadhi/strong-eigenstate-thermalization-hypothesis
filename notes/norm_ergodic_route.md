@@ -2018,4 +2018,6 @@ The exact relations τ⁻¹(Z_j) = −Y_j and τ⁻¹(X_j), τ⁻¹(Y_j) ∈ Y_{
 - The computation uses floating-point SVD rank. A rigorous version would redo the rank computation in exact arithmetic over ℚ(cos 2h, sin 2h), or symbolically in (c, s).
 - The general-width statement is conjectured, with the proof route above: induction on support using families (a) and (b) and τ⁻¹.
 
-**Conclusion.** Modulo the general-width induction, **strong ETH for the self-dual KIM is equivalent in strength to (E_gen)**: edge-ray ergodicity, no Φ- or Φ₊-invariant vectors beyond Ω, in factor invariant states. Factor states suffice, because the strong-ETH targets are ergodic-decomposition-stable: if ω(A) = 0 in every factor component, then ω(A) = 0.
+**Conclusion.** Modulo the general-width induction, **strong ETH for the self-dual KIM is equivalent in strength to (E_gen)**: edge-ray ergodicity, no Φ- or Φ₊-invariant vectors beyond Ω, in factor invariant states. **Correction to the hypothesis.** The proof uses only P_Φ = P_{Φ₊} = |Ω⟩⟨Ω|, not factoriality. The right formulation of (E_gen) is therefore: for every **extremal** (T,τ_h)-invariant state, U_Φ and U_{Φ₊} have no invariant vectors beyond ℂΩ.
+- Every invariant state is a barycentre of extremal ones (ergodic decomposition for the amenable ℤ²-action on a separable C*-algebra), and ω(A) = 0 is preserved under barycentres.
+- Factor components of the central decomposition are not needed, and need not be invariant (they can be permuted by T).
