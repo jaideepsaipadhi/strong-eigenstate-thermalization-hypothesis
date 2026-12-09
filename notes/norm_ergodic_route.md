@@ -24,3 +24,15 @@ Two-site O = Z_cX_{c+1} (`code/tavg2.c`), T = 2…7: h = 1.1: .891 .860 .837 .82
 | h = 0 | .707 | – | .707 | .712 | – | – |
 **Readings.** At h = 1.1 the decay is steady but slow, with decrements .030, .023, .021, .023, .015. Two fits describe T = 6…11 equally well: a power law ≈ T^{−0.30}, or saturation a + b/T with a ≈ .43, b ≈ 1.5 (predicts .615 at T = 8 vs .623 measured). **Current data cannot decide** between decay to 0 (unique ergodicity, giving strong ETH with a rate) and saturation (a non-tracial τ-invariant state of the infinite chain with |ω(Z)| ≈ .4). h = 0.85 (near π/4) behaves similarly at T = 10 (.599). h = 0 stays at 1/√2 (gliders).
 **How to decide (next).** (a) Extract the maximizing state at each T and test whether it converges (as T grows) to a translation-covariant, invariant-looking state; e.g. its single-site marginals far from the centre, and its overlap with stabilizer-like structure. Saturation would show up as a stable limit object; decay as a state that keeps spreading. (b) The bound only needs T up to L/2, so even slow decay (T^{−0.3}) would give |⟨n|Z|n⟩| ≲ L^{−0.3} for every eigenstate. Physically weak, but it would be the **first every-eigenstate thermalization bound for an interacting non-integrable local system**, if the decay is real and provable.
+
+## The maximizing state (2026-12-08, `code/tavg4.c`: Ritz vector + diagnostics), h = 1.1
+| T | λ_max | profile ⟨ψ|τ^t(Z_c)|ψ⟩, t = 0…T−1 | single-site marginals |
+|---|---|---|---|
+| 5 | .665 | .66 .67 .65 .67 .66 | ⟨Z_c⟩ = .66; all other ⟨Z_j⟩, ⟨X_j⟩ ≤ .09 |
+| 7 | .646 | .66 .66 .59 .71 .59 .66 .66 | ⟨Z_c⟩ = .66; others ≤ .03 |
+| 9 | .602 | .66 .56 .56 .68 .50 .68 .56 .56 .66 | ⟨Z_c⟩ = .66; others ≤ .02 |
+**Readings.**
+- The maximizer is **locally featureless** except at the centre spin: every other single-site marginal is ≈ maximally mixed. It is a highly entangled "designed revival" state that re-polarizes Z_c at every time step, not a frozen local structure.
+- The profile is **palindromic** (t ↔ T−1−t): the time-reversal symmetry of the self-dual KIM is used to build an echo-like state.
+- **The cost sits in the middle of the time window and grows with T:** the minimum of the profile falls .65 → .59 → .50 for T = 5, 7, 9, while the endpoints stay at .66. That is the signature expected from decay (revivals become harder to sustain over longer windows), not from a stable invariant limit object, which would have a flat profile.
+Tentative conclusion: evidence leans toward decay (unique ergodicity at h = 1.1), but the rate is slow. A clean test is the profile minimum at T = 11 (predicted ≲ .45 if the trend continues).
