@@ -2222,3 +2222,20 @@ Let ω be (T,τ_h)-invariant, C(t) := ω(Z̃₀Z̃_t) the edge autocorrelation (
 3. The same derivation gives a family: for any finite index set, ω(∏_a Z̃_{a+1}) = ω(∏_a (−Z̃_a Φ^a(W))), i.e. every Z̃-correlator on a line equals the correlator one step back dressed by neighbouring-count phases. This is the complete set of T²-constraints on the edge process, in closed form.
 
 **Mechanism, final form.** (E) for Z₀ ⇔ the fixed-point equations of consequence 3 have only the trivial solution C ≡ 0 among (T,τ_h)-invariant states. The non-trivial solutions at Clifford h are those where e^{−2ihT(N)} is ±1/±i-valued and can be absorbed by signs.
+
+## R2.42 What one dephasing identity can and cannot bound; the route through all transverse orders
+
+**Sector analysis of R2.41.** Put Y := Z̃₀Z̃_t (self-adjoint unitary) and θ := 2h·T(N_t). Then Yθ = −θY (Z₀ anticommutes with every T(Z̃_j), Z̃_t commutes), so on each sector |θ| = φ the pair (θ, Y) is (φσ_z, σ_x) and the identity ω(Y(1 − e^{−iθ})) = 0 reads
+ Σ_φ p_φ·sin(φ/2)·⟨ sin(φ/2)σ_x + cos(φ/2)σ_y ⟩_φ = 0, while C(t) = Σ_φ p_φ⟨σ_x⟩_φ.
+- t = 1: θ = ±2h always, so |C(1)| ≤ |cos h|. (Weaker than the T1 bound (2/π)|cos h|; a consistency check.)
+- General t: one linear constraint cannot bound C(t) unless the distribution p_φ of the count is controlled; mass at count 0 (t even) is unconstrained. So a single identity reproduces the trapping loophole (C1) and nothing more. **Kill:** bounding C(t) from R2.41 alone.
+
+**Route (not yet proved): use all transverse orders with clustering.**
+- Applying T^{2m}-invariance instead of T² dresses Z̃₀Z̃_t with count phases from lines 1, 3, …, 2m−1: from T⁴(Z̃_{k+2}) = Z̃_k·Φ^k(W)·T²(Φ^{k+1}W) and T²(Φ^jW) = cos(2hT²S_j)T²W + sin(2hT²S_j)T²W̃, the m-th identity has the form
+ C(t) = ω( Z̃₀Z̃_t · 𝒟^{(1)}𝒟^{(3)}⋯𝒟^{(2m−1)} ), 𝒟^{(n)} a phase of the line-n count
+ (exact operator ordering and index shifts for m ≥ 2 still to be derived and machine-checked).
+- In an extremal state that is T-clustering, lines far from line 0 are asymptotically independent of Z̃₀Z̃_t. So C(t) is controlled by the conditional expectation of a product of ~m phases given the near lines. If that product has conditional mean → 0 as m → ∞ (no phase-locking across infinitely many lines), then C(t) = 0 for every t ≥ 1, hence ‖Q₋Ω‖ = 0 and z = 0.
+- This converts (E) for Z₀ into a **transverse** statement: the count-phase field e^{−2ih·count} on successive light-cone lines is not a multiplicative coboundary in the T-direction. Transverse (spatial) clustering is exactly what extremal/factor invariant states provide for free, which is why this is the first route where the available soft input points in the right direction.
+- Clifford check: at h ∈ (π/4)ℤ the phases are 4th roots of unity and can telescope across lines; the scars are such coboundaries.
+
+Next: derive the m = 2 identity exactly (ordering of W-type operators on overlapping sites), verify on eigenstates, then attempt the conditional-mean estimate.
