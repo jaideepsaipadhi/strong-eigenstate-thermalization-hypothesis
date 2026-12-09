@@ -330,3 +330,17 @@ Dominant terms: .469(Y₀ + Z₀), then 3-site strings (Y/Z)X(Y/Z) and (Y/Z)(Y/Z
 *Proof.* Take B = a(Y_c + Z_c). By Lemma A, τ(Y) = −Z and τ(Z) = Z(1) = −(cY + sX)Z_{c−1}Z_{c+1}, so Z + τB − B = (1−2a)Z − aY + aZ(1). On each eigenspace of Z_{c−1}Z_{c+1} = ±1 this is a single-qubit operator v·σ with |v|² = (1−2a)² + a²(1 ± c)² + a²s² ≤ (1−2a)² + 2a²(1+κ). Choosing a = 1/(3+κ) gives |v|² = (1+κ)/(3+κ), and ω(Z) = ω(Z + τB − B) ≤ ‖·‖. The same argument with −Z gives the lower bound. ∎
 This matches the numerical w = 0 optimum exactly (.6653), so the single-site bootstrap is solved in closed form. At h = π/4 it is sharp (Z, Z(1), Z(2) mutually anticommute).
 **Scaling.** Dense optimization costs 4^{2w+1} parameters with 2^{2w+3}-dimensional eigendecompositions, so w = 3 (9 sites) is the practical limit (≈8 min). Reaching larger windows needs the symmetry-reduced basis ((i)+(ii) cut the parameters ~4×) plus restriction to the dominant string families seen above, i.e. an *ansatz* for B. Any ansatz still yields rigorous bounds, since every B is a valid certificate.
+
+## Scaling the bootstrap: what carries the gain (2026-12-08, `code/wavg.c`, `code/cob.c`)
+**Weighted Z-orbit averages plateau.** The w = 0 certificate is the weighted average aZ(−1) + (1−2a)Z(0) + aZ(1). Optimizing general windows Σ_t c_t Z(t) (Σc_t = 1) with matrix-free Lanczos at h = 1.1 gives:
+| T (support) | uniform | optimized weights |
+|---|---|---|
+| 3 (5) | .688 | .668 |
+| 4 (7) | .697 | .676 |
+| 5 (9) | .665 | .665 |
+| 6 (11) | .676 | .665 |
+Within the Z-orbit the best value is stuck at ≈ .665, the closed-form single-site value, up to support 11. So **the bootstrap's improvement (.605 at 7 sites, .550 at 9) comes entirely from operators outside the Z-orbit**, the YXY/ZXZ/ZZZ-type strings found in the optimal B. Time-averaging Z, in any weighting, does not improve in this range. This explains why the moment route looked hopeless at accessible T: it was optimizing inside the wrong family.
+**Ansatz with evolved 3-site strings (`cob.c`): not working yet.** B ∈ span{τ^t(P) : P a 3-site Pauli string, t ≤ T}. Two problems:
+(i) The top eigenvalue is degenerate, so single-Ritz-vector (sub)gradient steps never decrease λ_max. This needs a smoothed objective (log-sum-exp over a Krylov block) or a proper SDP solver.
+(ii) A τ vs τ⁻¹ convention mismatch in the initial certificate (start .676 instead of .665). Both choices are valid certificates, but the closed-form initialization assumed τ.
+Next: block Lanczos with soft-max gradient, plus the reflection and G = Π(Y+Z)/√2 symmetries.
