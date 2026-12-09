@@ -1619,3 +1619,31 @@ For k ≥ 0 this is ⟨Q₋T^kQ₊⟩ = z² with the two factors commuting (Lemm
 - For non-factor invariant ω, decompose into factor components. Theorem L′ holds componentwise, which gives ⟨Q₋Q₊⟩ = ∫z(ξ)² dν(ξ) over the factor decomposition.
 - **Corollary (Cauchy–Schwarz).** ⟨Q₋²⟩ ≥ z⁴/⟨Q₊²⟩. This only constrains the size of the fluctuations; it is not a kill.
 - **What this rules out.** In a factor state, the two leg gliders cannot be "positively locked": ⟨Q₋Q₊⟩ = z² exactly. So any nonzero z must be carried by the **independent** fluctuations of each leg separately. Together with Lemma U (no fluctuation ⇒ z = 0), a counterexample to strong ETH for Z₀ in a factor state needs two independently fluctuating leg gliders, each with mean z.
+
+## R2.18 X₀X₁ is the chiral–tag correlator
+**Identity** (exact, every h; checked symbolically in code/xx_identity.py): Φ(X₁X₂) = R_h·W, where R_h = sX̃₀ + cỸ₀ and W = (cY₁ + sX₁)Z₂.
+Hence x := ω(X₀X₁) = ω(R_hW). From the two-site table, ω(R_h) = −a·cot h and ω(W) = −b·cot h.
+So under factoriality (a = b = 0) together with R_h/W decorrelation, x = 0, and all 9 nearest-neighbour Paulis vanish.
+Every remaining nearest-neighbour unknown is a chiral-C₀ / anti-chiral-tag correlator.
+
+## Referee: collaborator's 098a62b
+**Thm (no local chiral eigenoperators, sin 2h ≠ 0).**
+- Step 1 (left-edge structure), the inductive step for (i), and the irrational-2h/π case of (ii) are correct.
+- The trace factorization tr(e^{2ikhZ_{a−1}}Q'^k) = cos(2kh)·tr(Q'^k) holds because Q' ∈ A_{[a,b]} does not act on site a − 1.
+- **Gap:** the rational case 2h/π = p/2^m in (ii). The step "repeating the P(N)(i) derivation on U produces U' with Φ(U') = −e^{2ihZ_a}U'" is asserted, not shown. U satisfies Φ(U) = Z_{a−1}Y_aU, which is a different equation from the one handled in (i). This needs to be written out. The irrational case is enough for all h ∉ πℚ.
+- **Relevance:** this excludes norm-local gliders only. The weak GNS gliders Q₋ are untouched (see R2.2(a)).
+- The M₂ spectrum lying inside the unit disk is consistent with a uniform edge gap. Whether it stays uniform for M_n with n ≥ 3 is the key open question.
+
+**Thm (abelian two-sided glider algebra).** Correct. It agrees with our Lemma N, glider orthogonality, and Lemma S1, and extends S1 to all k (we had k ≥ 0 proved). The claim Q₋² ∈ 𝒵(π(T⁻¹B₊)'') is new and plausible.
+
+**Shift-mismatch / single-sided h-independence.** This is the analogue of our gauge lemma (§ gauge). Consistent.
+
+**New zeros: ω(Y₀I₁Z₂) = ω(Z₀I₁Y₂) = 0 for all h.** A genuine new strong-ETH observable: a ray with t₀ = 2. The dressed families 𝒬_k and 𝒪_k are new as well.
+The relations ω(Y₀X₁Y₂) = sin2h·ω(Y₀) and similar express three-site Paulis through z (since ω(Y₀) = −z). Useful.
+
+**Bochner–Riesz theorem: overclaim in the abstract.**
+- What is proved: ∫_{k−θ=u₀} e^{ik} dμ̃ = 0, i.e. a **weighted** line integral vanishes. That is not "zero point mass along the light-cone diagonals".
+- On the line k − θ = 0, the weight e^{ik} is the T-eigenvalue. So the u₀ = 0 statement is exactly ⟨Q₋Ω, U_TQ₋Ω⟩ = 0: glider orthogonality, already known.
+- Unweighted zero mass on the diagonal would be ‖Q₋Ω‖² = 0, i.e. (E), which is not proved.
+- Also, μ̃ is the even, real-part measure, so complex-phase information is lost.
+- Suggest rewording to "zero e^{ik}-weighted mass (equivalent to nearest-neighbour glider orthogonality)".

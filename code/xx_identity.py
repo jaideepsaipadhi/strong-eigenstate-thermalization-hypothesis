@@ -1,0 +1,5 @@
+exec(open('grid.py').read().split('Pk=[s0]')[0])
+lhs=Phi(mul(op(1,'X'),op(2,'X')))
+R=mul(op(-1,'Z'),add(op(0,'X',s),op(0,'Y',c)))
+W=mul(add(op(1,'Y',c),op(1,'X',s)),op(2,'Z'))
+d=add(lhs,mul(R,W),-1);print(max([abs(v) for v in d.values()]+[0]))
