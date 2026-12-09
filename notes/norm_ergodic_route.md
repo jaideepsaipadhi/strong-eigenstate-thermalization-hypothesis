@@ -441,3 +441,11 @@ Full B on 9 sites (reflection-symmetrized, block-diagonalized by spatial parity;
 **Bootstrap sequence (support 3, 5, 7, 9, 11):** .6653, .6653, .6054, .5488, ≤ .5321 (unconverged).
 **Exact worst eigenstate (L = 8 … 12):** .394, .289, .321, .192, .254.
 The certified upper bound keeps decreasing. The last decrement (≥ .017) is an underestimate, given the truncated optimization.
+
+## h-dependence of the bootstrap at 7 and 9 sites (2026-12-09)
+7-site b₂(h): h = 0: **.7071** | .2: .6357 | .4: .5836 | .6: .5902 | π/4: **.5774** (flat) | 1.0: .6081 | 1.1: .6054 | 1.3: .6101.
+9-site: h = .4 gives **.5274**, h = 1.1 gives .5488, and π/4 stays at .5774.
+**Readings.**
+- h = 0 is also a Clifford point (U = K·e^{−iπ/4ΣZZ}). There Z and Z(1) anticommute but F(2) = +1, and the bootstrap sits at the anticommuting-pair value 1/√2, as expected.
+- At 7 sites the Clifford value 1/√3 is still *below* the generic values (.58–.61). At 9 sites the generic h cross below it (.527 at h = .4, .549 at h = 1.1). So the ergodic/non-ergodic distinction becomes visible only from 9 sites on: **generic h keep dropping, Clifford points stay flat.**
+- The step ratio b₃/b₂ is ≈ .90–.91 for both h = .4 and h = 1.1 (.5274/.5836 = .904, .5488/.6054 = .906). The decrease looks universal across generic h at these sizes.
