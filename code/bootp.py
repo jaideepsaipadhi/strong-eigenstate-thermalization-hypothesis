@@ -33,11 +33,14 @@ def f(p,beta):
     return val, np.concatenate([gA.ravel(),gB.ravel()])
 p=np.zeros(2*Nb*Nb)
 
-for beta in [60,600]:
+import os
+if os.path.exists('Bp_w%d_b60.npy'%w):
+    Bi=np.load('Bp_w%d_b60.npy'%w); p=np.concatenate([Bi.real.ravel(),Bi.imag.ravel()])
+for beta in ([600,3000] if os.path.exists('Bp_w%d_b60.npy'%w) else [60,600,3000]):
     r=minimize(f,p,args=(beta,),jac=True,method='L-BFGS-B',options={'maxiter':int(sys.argv[4]) if len(sys.argv)>4 else 700})
     p=r.x
     B=emb(unpack(p)); M=Z0+U.conj().T@B@U-B; ev=np.linalg.eigvalsh(M)
-    print(' beta',beta,ev[-1],flush=True)
+    print(' beta',beta,ev[-1],flush=True); np.save('Bp_w%d_b%d.npy'%(w,beta),symB(unpack(p)))
 print('w=%d sign=%+d  bound on sign*<Z>: %.4f'%(w,sgn,ev[-1]),flush=True)
 np.save('Bp_w%d.npy'%w,symB(unpack(p))); raise SystemExit
 Bf=unpack(p); m_=2*w+1
