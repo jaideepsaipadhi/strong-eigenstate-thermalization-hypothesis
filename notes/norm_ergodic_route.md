@@ -281,3 +281,16 @@ I tried to bound the k-deviation terms of the Pauli-path expansion rigorously.
 - **ℓ² (Duhamel, Hilbert–Schmidt) bound.** ‖Z(d) − Z_Cliff(d)‖₂ ≲ ε·√W(d) ≈ εd, so it's useful for d ≲ 1/ε.
 - **Cluster expansion.** Polymers = deviations, and two deviations are incompatible when their forward light cones overlap. At time d every deviation's light cone covers the whole string, so the incompatibility degree is ~W(d) ~ d². The Kotecký–Preiss condition needs c²·W ≲ 1, i.e. **d ≲ 1/ε**. The earlier "horizon ε^{−4}" came from comparing the second cumulant with the first (c²W vs N). That is not a convergence criterion, and it is withdrawn.
 **Consequence.** Decay of F sets in at d ~ 1/ε (|F| ≈ exp(−8ε²N), N ≍ d^{1.5–2}). That is exactly where every rigorous perturbative control stops. The ε = .1 exponentiation agreement holds for εd ≤ .8, and at ε = .2 it fails qualitatively once εd ≳ 1, consistent with this. **Perturbation theory around the Clifford point never certifies decay**, and the proposed partial theorem |⟨n|Z|n⟩| ≲ ε^{3/2} is withdrawn. The near-Clifford route is closed.
+
+## New idea: exact algebra on invariant states (2026-12-08)
+**Theorem (universal 1/√2 bound).** For every h, every L ≥ 3 (periodic chain), every eigenvector |n⟩ of U, and every site c:
+  **|⟨n|Z_c|n⟩| ≤ 1/√2.**
+*Proof.* ⟨n|Z_c(1)|n⟩ = ⟨n|Z_c|n⟩ =: m since U|n⟩ = e^{iθ}|n⟩. By Lemma A (it needs only the sites c−1, c, c+1 to be distinct, hence L ≥ 3), Z_c and Z_c(1) are anticommuting involutions. So W = (Z_c + Z_c(1))/√2 satisfies W² = 1, ‖W‖ = 1, and |⟨n|W|n⟩| = √2|m| ≤ 1. ∎
+The same holds for any observable O with O, τ(O) anticommuting involutions. It is h-independent and holds at the Clifford point too, so it is a nontrivial but **fixed-constant** bound.
+**Optimizing the idea recovers the old route.** Over all x = Σ c_t Z(t), the best bound |m| ≤ ‖x‖/|Σc_t| at fixed T is λ_max(A_T). The anticommutation bound is the exact T = 2 case. Larger T needs the norms ‖A_T‖, i.e. the Moment Lemma again.
+**Space–time averages (for joint U/translation eigenvectors).** ω(Z_j(t)) = m for all j, t, so |m| ≤ ‖S_{T,R}‖/(TR) with S = Σ_{t<T, r<R} Z_{c+r}(t). Power iteration at h = 1.1 (`code/st.c`), where power iteration gives a lower estimate of the norm:
+| T | R=1 | R=2 | R=4 | R=8 | free 2/√(TR) at R=4 |
+|---|---|---|---|---|---|
+| 4 | .692 | .571 | .487 | .452 | .500 |
+| 6 | .676 | .499 | .409 | | .408 |
+Spatial averaging helps (at R = 4 it is close to free), but at fixed T it **saturates** as R grows (.487 → .452 for R = 4 → 8, far above 2/√(TR) = .354). States can align classically in space, so the R → ∞ limit is the sup over translation-invariant states of ω(A_T). Space–time averaging improves constants, not the T-dependence. It reduces to unique ergodicity among translation-invariant states, which is the same wall restricted to a smaller class.
