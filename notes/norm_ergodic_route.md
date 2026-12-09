@@ -595,3 +595,12 @@ Merged (e9e66c4). All three of his verification scripts pass. Key results now in
 | 7 | | .3181 | .2961 | **.2747** |
 | 9 | | .2579 | | (running) |
 Exact worst momentum eigenstate: .166 (L = 8), .149 (9), .133 (10).
+
+## Glider exclusion: first pass (2026-12-09)
+Setting: ω is (T,τ_h)-invariant; Φ = T⁻¹τ_h; Q₋ = wlim Cesàro of π(Φ^t(Z₀)), as in the collaborator's GNS theorem.
+**Lemma J (string form, all h).** Let A₁ := Φ(Z₀)Z₀ = −Z₋₂σ₋₁(h), with σ(h) = sin2h·X + cos2h·Y, a unitary supported on [−2, −1]. Then for t ≥ 1,
+  Φ^t(Z₀) = V_t Z₀,  V_t := Φ^{t−1}(A₁)⋯Φ(A₁)A₁,
+a **unitary supported on [−2t, −1]**, since each Φ^k(A₁) lives on [−2k−2, −1] and commutes with Z₀. Hence Q₋ = π(Z₀)R₋ with R₋ = wlim Cesàro of the light-cone strings V_t, and ω(Z₀) = ⟨Ω, π(Z₀)R₋Ω⟩.
+**Observation (no free lunch).** ω(Z₀V_t) = ω(Φ^t(Z₀)) = ω(Z₀) identically, so "R₋ ≠ 0 ⟺ ω(Z₀) ≠ 0" is a tautology. The glider picture is **equivalent** to the problem, not easier, unless the extra structure is used: R₋ commutes with π(A_{[0,∞)}), Q₋ anticommutes with X₀, Y₀, and Q₋ is invariant under W = Ad(Φ).
+**Forced grading.** From Q₋ ∈ π(Φ^n(A_{[1,∞)}))' for all n: Φ(Y₁) = −Z₀ (commutes, consistent) and Φ(Z₁) = −Z₋₁σ₀Z₁. Since Q₋ anticommutes with every in-plane σ₀, it must **anticommute with Z₋₁**. At level 2, Φ²(Z₁) splits into a cos2h-branch Z₋₃σ₋₂Z₋₁σ₀Z₁ and a sin2h-branch Z₋₃(ip)₋₂(ip)₋₁(ip)₀Z₁. The two branches carry different Pauli types at site −1 (Z vs in-plane), so the constraint "Q₋ commutes with the sum" couples undetermined signs at sites −1, −2, −3 and forces **no contradiction yet**.
+**Mechanism to pursue.** At h ∈ (π/2)ℤ there is a single branch (σ a fixed Pauli), the forced grading is consistent at every level, and it is realized by a Jordan–Wigner-type string, which is exactly the free-fermion glider behind the h = 0, π/2 scars. At generic h every level has two branches with different Pauli types on the same sites. **Conjecture:** for sin2h·cos2h ≠ 0 the branch-mismatch constraints become inconsistent at some finite level unless Q₋ = 0. Test: encode "Q₋ commutes with Φ^n(P) for all P ∈ A_{[1,∞)} with support ≤ k" as a linear problem for Q₋ restricted to a finite left window [−m, 0], and check whether the solution space consistent with {Q₋, X₀} = {Q₋, Y₀} = 0 is {0} at generic h but nonzero at h = 0, π/2 (the π/4 case also has ω(Z₀) = 0).
