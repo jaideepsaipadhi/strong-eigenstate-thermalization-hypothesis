@@ -1251,3 +1251,27 @@ So Stage II should be run on the **classical** joint system: μ_Ỹ, shift-invar
 **Next.**
 (i) Find the second relation that closes the classical system. That means T²(X̃₁), or an equivalent, so that the R-process is again expressed through Ỹ- and X̃-processes. This would give a genuine ℤ²-action on a finite-alphabet process, i.e. measurement statistics in two rotated bases.
 (ii) Look for an iterated uncertainty bound along T^{2m}: if the T^{2m}-images keep rotating by 2h, the overlap per qubit gives an entropy rate going to 1, provided 2h/π is irrational.
+
+## R2.5 Second relation: T²(X̃₁), and the iterated uncertainty bound
+
+**Computation.** Use Φ(Z_j) = −(cY_{j−1} + sX_{j−1})Z_{j−2}Z_j and Φ(X_j) = −(cX_{j−1} − sY_{j−1})Z_{j−2}Z_j. Then
+ X̃₁ = Φ(Z₋₁)Φ(X₀) = −Z₋₃(cX₋₂ − sY₋₂)(cY₋₁ + sX₋₁)Z₀,
+ **T²(X̃₁) = −σ⁰ ⊗ W**, where σ⁰ = Z₋₁(cX₀ − sY₀) ∈ C₀ is the Lemma-O direction and W := (cY₁ + sX₁)Z₂ ∈ A_{≥1}.
+- Check: the same computation gives Ỹ₁ = Z₋₃(cY₋₂ + sX₋₂), and T²(Ỹ₁) = R_h, as in f2d927c.
+- W is a self-adjoint unitary that commutes with C₀. Its value is ω(W) = cω(Y₁Z₂) + sω(X₁Z₂) = −b·cot h (two-site table).
+
+So T² maps the xy-plane of C₁ into the xy-plane of C₀, but **tagged by W**: X̃₁ ↦ −σ⁰W and Ỹ₁ ↦ R_h. The classical system does not close on the chiral qubits alone. The tag W lives in the right half-line.
+
+**Iterating once.** T⁴(Ỹ₂) = T²(R^{(1)}) = cR_h − sσ⁰W. In the sector W = w:
+- w = −1: the direction is (sin 4h, cos 4h), i.e. rotated by a further 2h (total 4h from ŷ);
+- w = +1: the direction is (0, 1), i.e. **back to ŷ**, with overlap 1 and no uncertainty.
+
+**Kill:** the naive iterated bound with entropy rate → 1. In the W = +1 sector the rotation is undone, so the effective rotation is not 2hm.
+
+**What survives.** A conditional Maassen–Uffink bound, H(A|W) + H(B|W) ≥ Σ_w p_w·log(1/c_w), gains only on the W = −1 sector, with p_− = (1 + b·cot h)/2. Two obstacles:
+- Making this multi-qubit requires the tags W^{(k)} = Φ^k(W) to commute with the measured chiral qubits. Φ^k(W) ∈ Φ^k(A_{≥1}) contains C_0, …, C_{k−1}, so this is not automatic.
+- The structure is a **skew product**: a chiral process driven by the tag process W^{(k)}. So Stage II has to be a rigidity theorem for a skew product over the tag process, not for a single ℤ²-action on one alphabet.
+
+**Status of route 2.**
+- Stage I: a positive measured-entropy rate for μ_Ỹ, every invariant state, every non-Clifford h (R2.4). Proved.
+- Stage II: needs positive-entropy rigidity for the skew product (μ_Ỹ, tags W, T²-rotation by ±2h). Open. This is where the collaborator's "asymptotic leg independence ι(ω) = 0" plausibly enters: independence of the chiral leg from the tag leg would collapse the skew product to a pure rotation, and then the iterated bound goes through.
