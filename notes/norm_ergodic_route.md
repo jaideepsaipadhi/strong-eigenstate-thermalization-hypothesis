@@ -967,3 +967,23 @@ None of (a)–(c) is supplied by the exact algebra we have.
 **Next items (multi-site).**
 - (M1) Witness search for chiral strings, analytically, using the ray structure. A ray element anticommuting with Φ^t(Z₀) for one parity of t is a candidate.
 - (M2) Describe the non-chiral complement 𝒞' ∩ B₊ (it contains A_{≥1}), and prove strong ETH there via the rays plus τ-covariance.
+
+## M1: Witness-parity lemma — odd Z̃-strings done (given factoriality); even strings need non-local input
+
+**Lemma Q (eventual sign constancy).** Let u ∈ A_{≥0} be a unitary that, for each t ≥ 0, either commutes or anticommutes with Z̃_t = Φ^t(Z₀). Then the sign ε_t is constant for t ≥ 1.
+
+*Proof.* Note that u and Z̃_t (anti)commute exactly when Φ^{-t}(u) and Z₀ do. Write u = Σ_a σ⁰_a ⊗ u_a, with σ⁰_a ∈ {1, X₀, Y₀, Z₀} and u_a ∈ A_{≥1}. By f2d927c:
+- Φ⁻¹(A_{≥1}) ⊂ A_{≥1};
+- Φ⁻¹(Z₀) = −Y₁ ∈ A_{≥1};
+- Φ⁻¹(X₀), Φ⁻¹(Y₀) ∈ Y₀ ⊗ A_{≥1}.
+
+So Φ⁻¹(u) = 1⊗a + Y₀⊗b, with a, b ∈ A_{≥1}. Applying Φ⁻¹ again keeps each sector in its own sector: Φ⁻¹(Y₀⊗b) = Y₀W̃₁Φ⁻¹(b), and Φ⁻¹(A_{≥1}) ⊂ A_{≥1}. Hence Φ^{-t}(u) = 1⊗a_t + Y₀⊗b_t for t ≥ 1, with a_t = 0 for all t if a = 0, and b_t = 0 for all t if b = 0.
+A definite sign at t = 1 means exactly one of a, b is nonzero, and that choice persists. ∎
+
+**Theorem (odd chiral strings).** Let A = Z̃_{i₁}⋯Z̃_{i_k}, with 0 ≤ i₁ < … < i_k and k odd. Then u = X₀ is a witness: {X₀, Φ^t(A)} = 0 for all t ≥ 0. Consequently Q_A is central and anticommutes with π(X₀), so **factoriality of ω|_{B₊} ⇒ ω(A) = 0**.
+
+**No-go (even strings).** For k even, Lemma Q shows that no unitary u ∈ A_{≥0} is a witness. The product of k equal eventual signs is +1.
+This case is not empty: by f2d927c, ω(Z̃₀Z̃₁) = −ω(Ỹ₀) = −ω(Z₋₁Y₀). So the next unresolved observable is the single chiral Pauli Ỹ₀ (equivalently the even string Z̃₀Z̃₁).
+A witness for it would need either support on sites < 0, where Φ⁻¹ does not move the left edge and Lemma Q fails, or a GNS-weak element.
+
+**Next (M1').** Treat Ỹ₀ through the T-coupling instead of a witness. We have T²(Ỹ₁) = sX̃₀ + cỸ₀ and T(Z̃₁) = −(sX̃₀ + cỸ₀). So ω(Ỹ₀) is tied to ω(X̃₀) and to ω(Z̃₁) = ω(Z₀) by T-invariance. Fix the sign conventions, then solve for ω(Ỹ₀) in terms of ray zeros and ω(Z₀).
