@@ -749,3 +749,15 @@ and by reflection (S₊ = Tτ_h) the same holds for X₀Z_{−k} and X₀Y_{−k
 Hence exactly one of the four factor pairs anticommutes, so {A, S^d(A)} = 0 for 1 ≤ d ≤ D. Applying the automorphism S^{−d}, the elements S^d(A) (0 ≤ d ≤ D) pairwise anticommute (differences ≤ D). They are Hermitian involutions with ω(S^d(A)) = ω(A), so |ω(A)| ≤ ‖(D+1)^{−1}Σ_d S^d(A)‖ = (D+1)^{−1/2}. ∎
 **Meaning.** In **every** invariant state (and every momentum eigenstate) the connected correlation of the ray observable X₀ with a distant Z or Y decays at least like (k/2)^{−1/2}, uniformly in h. It is a genuine clustering statement for a two-site family, unconditional, and the first decay statement for correlators involving Z.
 **Limits.** The spectator O must commute with its own S-images and with S^d(R). Among single-site operators that allows exactly Z and Y. Multi-site spectators reach the undetermined deep layers (e.g. Z_kZ_{k+1} is itself a ray, which flips the sign). So this gives decay in separation, not vanishing at fixed k.
+
+## Theorem (glider orthogonality ⇒ |ω(Z₀)| ≤ 1/2 for all h) — reconciles f2d927c with Lemma N(i)
+
+Both statements are correct, and together they say more than either does alone.
+- Lemma N(i): Q₋ lies in π(Φⁿ(A_{≥1}))′ for all n ≥ 0, and T(Q₋) is the Cesàro limit of Φᵗ(Z₁) ∈ Φᵗ(A_{≥1}). Hence [Q₋, T(Q₋)] = 0.
+- Collaborator, Thm glider-anti: {Q₋, T⁻¹(Q₋)} = 0. Apply T to get {T(Q₋), Q₋} = 0. I checked the proof: the factorization X₀ = Φⁿ(Y₀)Φⁿ(W_n) and the WOT passage are both fine.
+- Together these give **Q₋·T(Q₋) = 0**. Both operators are self-adjoint with norm ≤ 1, so their support projections P₀ and P₁ = T(P₀) are orthogonal.
+- Let ω be (T,τ)-invariant, with GNS vector Ω. Then ω(Z₀) = ⟨Ω, Q₋Ω⟩, and since |Q₋| ≤ P₀,
+  |ω(Z₀)| ≤ ‖P₀Ω‖². By T-invariance ‖P₀Ω‖ = ‖P₁Ω‖, and P₀ ⊥ P₁, so 2‖P₀Ω‖² ≤ 1.
+- **Result: |ω(Z₀)| ≤ 1/2 for every (T,τ_h)-invariant state and every h.** This is sharp: the h = 0 scar has ⟨Z⟩ = 1/2.
+- This improves the 1/√2 theorem and needs no computation. The joint-spectrum version gives the same constant: the T^kQ₋ commute, adjacent products vanish, and the Cesàro sum has norm ≤ ⌈N/2⌉.
+- What it means for the wall: getting below 1/2 at generic h needs h-dependent input. The orthogonality is h-independent and is saturated at the Clifford point.
