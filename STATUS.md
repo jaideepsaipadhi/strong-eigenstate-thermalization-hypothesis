@@ -34,3 +34,28 @@ Literal cocycle reduction (frame not affiliated with abelian glider algebra); no
 Single-site strong ETH for Z at generic h ⟺ no nonzero fixed point of the twisted-rotation operator
   (r_X, r_Y) ↦ (s·Wr_YW* + c·A Wr_XW*, c·Wr_YW* − s·A Wr_XW*),  s = sin2h, c = cos2h, A = −Z₋₃σ₋₂,
 in the invariant GNS weak closure (equivalently, the weak tail of Φ^t(A_{≤0}) is central). Multi-site observables need the same input plus an induction on support.
+
+## Update 2026-12-09 (route 2; details in norm_ergodic_route.md R2.1–R2.30)
+
+**New unconditional results.**
+| Result | Where |
+|---|---|
+| Glider orthogonality Q₋T(Q₋) = 0 ⇒ \|ω(Z₀)\| ≤ ½ for all h, sharp | R (glider orthogonality); collaborator f2d927c |
+| Glider central in π(B₊)''; chiral reduction: every chiral observable has a central glider | R2 centrality, chiral reduction thm |
+| Nearest-neighbour sector reduces to a = ω(X₀Y₁), b = ω(Y₀X₁); \|a\|, \|b\| ≤ (2/π)\|sin h\| (rotated path families, T1) | R2 two-site thm, T1 |
+| X₀X₁ = chiral–tag correlator ω(R_hW) | R2.18 |
+| Stage I: measured Ỹ-entropy ≥ ½log₂(2/(1+\|cos2h\|)) (+ ½s(ω\|_C), collaborator) | R2.4; aa09b9c |
+| Z-glider process = integral of the Ỹ-process; \|z\|² ≤ Fejér mean of alternating Ỹ-block products | R2.10 |
+| Lemma U: no glider fluctuation ⇒ ω(Z₀) = 0 | R2.12 |
+| Theorem L′: factor states, ⟨Q₋T^kQ₊⟩ = z² (two-point leg independence) | R2.17 |
+| Collaborator: rotated Kramers–Wannier Ψ_h (tag-free on even sector); glider variance ω(Q₋²) < ½ for sin2h ≠ 0; no local chiral eigenoperators; new ray YIZ/ZIY; edge spectra nested | aa09b9c, 098a62b, 204b8d3 |
+
+**Linear wall at width ≤ 3.**
+- 24 free directions unconditionally.
+- 17 under (E) on both legs.
+- 5 under (E) plus leg factorization: XIY, YIX, XXX, XYX, XZX (the apex family).
+
+**The wall, current form.**
+- (E): for a factor invariant state, the Cesàro mean of the light-cone Z-field F(k, m) = Φ^kΦ₊^m(Z₀) along a light-cone line has no fluctuation. Equivalently, there is no non-scalar Φ-invariant glider vector.
+- Any proof must use the in-cone non-commutativity of F (the anti-chiral tag) quantitatively. Arguments confined to the chiral chain cannot reach Z̃-strings (R2.29). Soft ergodic theory, self-duality, interior-ray ergodicity (Ampelogiannis–Doyon) and tracial gaps are all ruled out.
+- The closest classical templates are Host–Maass–Martínez and Pivato (linear CA). The quantum transplant needs a non-algebraic rigidity statement that does not yet exist.
