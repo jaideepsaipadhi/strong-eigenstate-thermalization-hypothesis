@@ -193,3 +193,14 @@ This reproduces the coherent count from `nd.py` exactly (d ≤ 40), so there's n
 - Over random d ∈ [T/2, T), the mean N grows like T^{~1.45} and the minimum like T^{~1.5} (64 → 2048: 74, 254, 706, 2326, 7876, 21030). **N(d) → ∞ polynomially for all d**, with no sporadic returns. This contrasts with F at ε = 0, which has period 3.
 **Consequence (conditional on the exponentiation conjecture).** |F(d)| ≲ exp(−cε²d^{~1.5}) for all d: superexponential and summable, with Σ_d |F(d)| = O(ε^{−4/3}). That's the 2-point (Gap) near the Clifford point.
 **Proof route for the exact laws.** Over F₂, Frobenius gives s(u)² = s(u²), and M's recurrence is v_{t+2} = (1+s)v_{t+1} + v_t (Chebyshev type). Then v_{2t} is expressible via v_t(u²) (doubling formula), which yields the self-similar support and the λ² = 3λ + 2 recursion, as for Pascal's triangle mod 2. This is routine automatic-sequence combinatorics. **The unperturbed input of the cluster expansion is provable.**
+
+## Doubling lemma for the Clifford CA (2026-12-08, verified by `code/cheb.py`)
+**Lemma C (Chebyshev form).** Let τ = 1 + s = 1 + u + u⁻¹ and define U_n ∈ F₂[u^{±1}] by U_{−1} = 0, U_0 = 1, U_{n+1} = τU_n + U_{n−1}. Then M^t = U_{t−1}M + U_{t−2}I (Cayley–Hamilton, M² = τM + I), and so for the evolved Z_c:
+  **x_t = U_{t−1}(τ),  z_t = s·U_{t−1} + U_{t−2}.**
+**Lemma D (doubling).** In characteristic 2,
+  **U_{2n+1} = τ·U_n²,  U_{2n} = U_n² + U_{n−1}²,  and U_n(u)² = U_n(u²)** (Frobenius, since τ(u)² = τ(u²)).
+*Proof.* The standard identities U_{2n+1} = U_n(U_{n+1} − U_{n−1}) and U_{2n} = (U_n + U_{n−1})(U_n − U_{n−1}) hold over ℤ[τ]. Reduce mod 2 and use U_{n+1} + U_{n−1} = τU_n. ∎ (Checked symbolically for n < 150, and x_t, z_t checked against the CA for t < 300.)
+**Corollaries.**
+1. U_{2^k−1} = τ^{2^k−1} = Π_{i<k}(1 + u^{2^i} + u^{−2^i}). The Clifford orbit at t = 2^k is an explicit product (Sierpiński-type), which is the source of the powers-of-two laws.
+2. The F₂-array (t, j) ↦ [u^j]x_t is **2-automatic** (Lemma D expresses U_{2n}, U_{2n+1} through U_n, U_{n−1} at u², i.e. a finite 2-kernel; cf. Allouche–Shallit, *Automatic Sequences*, linear cellular automata). Integer counts of supports and of overlaps between two such arrays, such as L(t) and N(d), are therefore **2-regular sequences**. So N(2^k) satisfies *some* integer linear recurrence, and N(d) has polynomial growth with exponents given by joint spectral radii of finitely many matrices.
+**Status.** Proved: Lemmas C and D, Corollary 1, and the 2-regularity of N. The *specific* recurrence N(2^{k+1}) = 3N(2^k) + 2N(2^{k−1}) (λ = (3+√17)/2) and the lower bound N(d) ≳ d^{1.5} are verified for k ≤ 11 but not yet derived. Deriving them means writing out the finite 2-kernel of N explicitly. That's mechanical, and the joint spectral radius of its "even/odd" matrices gives the exact lower exponent.
