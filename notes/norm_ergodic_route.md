@@ -355,3 +355,13 @@ Next: block Lanczos with soft-max gradient, plus the reflection and G = Π(Y+Z)/
 | dense optimum (808 terms) | .6054 |
 **Readings.** The 3-site strings give **zero** improvement, consistent with the dense result that w = 1 equals w = 0 (.6653). The entire first gain comes from **5-site** strings of light-cone shape, Z/Y at the ends and in-plane/Z alternating inside, with only 6 parameters capturing 75% of it. The gain appears in steps of two sites (w = 0 → 1 flat, 1 → 2 drop, 2 → 3 drop), matching the period-2 alternation of in-plane/Z layers in Lemma E's edge structure.
 **Scaling attempts.** (a) Matrix-free gradient descent on λ_max (`cob2.c`, soft-max over 8 Ritz vectors) fails to converge: it reaches .833 at T = 1, where the true optimum is .6653. The top of the spectrum is highly degenerate, so first-order methods on a Lanczos estimate are unreliable. (b) The dense 11-site run (262k parameters, 2048-dim eigendecompositions) did not finish within 28 min and produced no output. **The bootstrap needs a proper SDP formulation** (dual: window states satisfying local invariance constraints), or a recursive ansatz built from the 5-site families, to reach 11+ sites.
+
+## Recursive ansatz "evolve small seeds": no gain (2026-12-09, `code/rec.py`)
+B ∈ span{τ^t(P)}, with seeds P ∈ {X, Y, Z single-site} ∪ {all 3-site strings with non-identity ends}, and t chosen so the support stays inside the window. h = 1.1:
+| support | evolved-seed ansatz | dense optimum |
+|---|---|---|
+| 5 | .6653 | .6653 |
+| 7 | .6653 | .6054 |
+| 9 | .6653 | ≤ .5495 |
+**Reading.** For a seed P, the coboundary family {τ^{t+1}P − τ^tP} spans exactly the zero-sum combinations Σ_t d_t τ^t(P). So this ansatz is "weighted orbit averages of small seeds", and like the Z-orbit alone it is stuck at the closed-form value. The 5-site strings that carry the gain are **not** time-evolved small operators: they are genuinely new local operators, and they must enter B as seeds themselves. So there is no recursion of the form B_{w+1} = B_w + evolved copies. Any recursion has to be spatial (building 2k+1-site families from 2k−1-site ones by attaching layers), not dynamical.
+**Implication for the wall.** Time evolution of small observables (the substrate of every moment / OTOC / time-average method) cannot by itself certify better than ≈ .665 at accessible sizes. Improvement needs operators chosen *against* the dynamics, i.e. approximate local conservation-law candidates whose coboundary nearly cancels Z. This links b_w → 0 to the **absence of local quasi-conserved operators overlapping Z**: if some local Q had τ(Q) − Q small and ⟨Q,Z⟩ ≠ 0, b_w could not go to 0. The bootstrap is effectively a search for an "anti-conservation-law" certificate.
