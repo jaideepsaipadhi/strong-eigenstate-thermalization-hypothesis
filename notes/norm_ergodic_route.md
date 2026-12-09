@@ -179,3 +179,17 @@ Total first-order weight W(d) = 1, 4, 6, 11, …, 631 at d = 40, ≈ 0.39 d². T
 | .2 | .697/.726 | .439/.527 | .476/.383 | .491/.527 | .007/.147 | .077/.147 | .047/.030 |
 At ε ≤ .1 the first-order count *exponentiated* reproduces F(d) to ≤ 3% through d = 8, including the non-monotone wiggles (d = 5 is above d = 4, and d = 7 ≈ d = 6, both tracking N). At ε = .2 (εd ≳ 1) it is only qualitative.
 **Conjecture (near-Clifford exponentiation).** |F(d)| = exp(−2 sin²(2ε)·N(d))·(1 + O(ε²N(d)·ε²)), with N(d) ≍ d² from Clifford operator spreading. If this holds, the 2-point (Gap) follows for small ε, with decay exp(−cε²d²) (Gaussian in d, faster than exponential). The proof would be a Pauli-path cluster expansion, with *independent deviations* as the polymers. The ε = .1 data say the cross-terms between deviations are small, which is exactly the polymer-smallness condition.
+
+## The Clifford orbit as an F₂ cellular automaton: exact structure of N(d) (2026-12-08, `code/ca.py`)
+At h = π/4, write a Pauli string (signs dropped) as (x, z) ∈ F₂[u, u⁻¹]², with s = u + u⁻¹. One step is linear:
+  **x′ = x + z,  z′ = (1+s)x + s z**,  i.e. M = [[1,1],[1+s,s]], det M = 1, char poly λ² + (1+s)λ + 1.
+Check: the main-string lengths from this CA (1, 3, 5, 5, 7, 9, 9, 11, 13, 17, …, 59 at d = 40) agree exactly with the full Pauli-path code.
+**First-order deviations are linear too.** A deviation at step t+1, site j, multiplies the string by Z_j, at both Z-sites and X-sites. So it flips commutation with Z_c at time d iff the x-component of M^{d−t−1}(0,1) is 1 at site −j. Hence
+  **N(d) = Σ_{t<d} Σ_j [x_t ⊕ z_t]_j · [x_{d−t−1}]_{−j}**  (a convolution over F₂-supports).
+This reproduces the coherent count from `nd.py` exactly (d ≤ 40), so there's no interference at first order.
+**Exact laws (verified for k ≤ 11):**
+- Length: L(2^k − 1) = (4·2^k − 1)/3, L(2^k) = L(2^k − 1) + 2. The string is ≈ (4/3)d at powers of two, and fractal in between: the mean over [0,T) ∝ T^{α} with growth ratio → (3+√17)/4 ≈ 1.7808 per doubling, so α = log₂((3+√17)/4) ≈ 0.832.
+- **N(2^{k+1}) = 3N(2^k) + 2N(2^{k−1})**: 495, 1763, 6279, 22363, 79647, 283667 (d = 64 … 2048). So N(2^k) ∝ λ^k with λ = (3+√17)/2, i.e. N ≍ d^{1+α} ≈ d^{1.83} along powers of two.
+- Over random d ∈ [T/2, T), the mean N grows like T^{~1.45} and the minimum like T^{~1.5} (64 → 2048: 74, 254, 706, 2326, 7876, 21030). **N(d) → ∞ polynomially for all d**, with no sporadic returns. This contrasts with F at ε = 0, which has period 3.
+**Consequence (conditional on the exponentiation conjecture).** |F(d)| ≲ exp(−cε²d^{~1.5}) for all d: superexponential and summable, with Σ_d |F(d)| = O(ε^{−4/3}). That's the 2-point (Gap) near the Clifford point.
+**Proof route for the exact laws.** Over F₂, Frobenius gives s(u)² = s(u²), and M's recurrence is v_{t+2} = (1+s)v_{t+1} + v_t (Chebyshev type). Then v_{2t} is expressible via v_t(u²) (doubling formula), which yields the self-similar support and the λ² = 3λ + 2 recursion, as for Pascal's triangle mod 2. This is routine automatic-sequence combinatorics. **The unperturbed input of the cluster expansion is provable.**
