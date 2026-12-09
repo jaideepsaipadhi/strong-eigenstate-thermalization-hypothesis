@@ -2599,3 +2599,58 @@ Reading.
   ansatz only (bond dimension 1 between blocks), periods <= 4. A scar that is a genuine MPS of bond
   dimension >= 2 with no block-product representative, or with unit cell >= 5, is not excluded.
   Non-scar local maxima are L-dependent overlaps and carry no meaning by themselves.
+
+## R2.61 Theorem (sublattice exclusion) — what edge ergodicity gives for symmetry-broken components
+
+Aim: attack (S) for finite centre. An extremal (T,τ_h)-invariant state with finite centre is the orbit
+average of a factor state φ invariant under a finite-index Λ ⊂ ℤ²; Λ ⊇ nℤ × nℤ for some n, so φ is
+T^n-, τ^n- and Φ^n-invariant but not T-invariant. R2.31 used T-invariance to turn ω(A)ω(T^jA) into a
+square. Without it the same argument gives a dichotomy.
+
+For a site a let
+ 𝒜_a := span{Pauli strings whose leftmost site is a, carrying X or Y},
+ ℬ_a := span{strings whose rightmost site is a, carrying X or Z} + span{strings whose rightmost site is a+1, carrying Y, with I or Y at a},
+and 𝒜'_a, ℬ'_a their mirror images (rightmost site a carrying X/Y; leftmost site a carrying X/Z, or leftmost a−1 carrying Y with I/Y at a).
+
+**Theorem.** Let φ be a Φ^n-invariant state (some n ≥ 1) whose GNS unitary U_{Φ^n} has no invariant vector
+besides Ω. Then for every site a: **φ vanishes on 𝒜_a, or φ vanishes on ℬ_a.** Same for Φ₊ with 𝒜'_a, ℬ'_a.
+*Proof.* For Pauli strings A ∈ 𝒜_a, B ∈ ℬ_a the pinned-edge lemma (R2.31) gives {A, Φ^t(B)} = 0 for all
+t ≥ 1 (Φ^t(B) ∈ A_{≤a−1} ⊗ Z_a; no invariance used). So φ(A Φ^{nt}B) ∈ iℝ, while its Cesàro mean tends
+to φ(A)φ(B) ∈ ℝ. Hence φ(A)φ(B) = 0 for all such pairs; if some φ(A) ≠ 0, all φ(B) vanish. ∎
+
+For T-invariant φ this is R2.31 (both alternatives coincide after translating). In the scar component
+ψ_h (dimers on (2m,2m+1)): at even a, ψ_h(X_aX_{a+1}) ≠ 0 so ℬ_a must die — it does, strings ending on the
+first site of a dimer vanish because dimers are maximally entangled; at odd a, 𝒜_a dies for the same reason.
+So the dimer scar is exactly a state that takes *different* alternatives on the two sublattices.
+
+## R2.62 Case closure for (T²,τ²)-invariant components: 252 of 256 alternatives are tracial; two classes survive
+
+Setting: φ₀ invariant under T², τ_h², φ₁ := φ₀∘τ_h, both with Φ², Φ₊² ergodic (hypothesis E²). By R2.61 each
+of (state b, sublattice a, leg) chooses one of two kill sets: 2⁸ = 256 cases, each a *linear* problem
+(kills + exact relations φ_b(τ^{±1}A) = φ_{b±1}(A) for all strings of width ≤ W). `code/exclusion_case_closure.py`:
+
+| h | W | cases with all width ≤ 3 expectations forced to 0 | surviving cases |
+|---|---|---|---|
+| 1.1 | 4 | 252 | 4 (dim 6 each) |
+| 0.37 | 4 | 252 | 4 (same) |
+| 1.1 | 5 | (only survivors rerun) | unchanged, dim 6 |
+
+The 4 survivors are two classes, each with its T-translate:
+* **Class D (dimer).** φ₀ vanishes on every string that starts on an odd site or ends on an even site,
+  and on strings starting Y(I|Y) / ending (I|Y)Y. Alive at width ≤ 3: XX, XY, XZ, YX, YZ, ZX, ZY on the dimer
+  (0,1); for φ₁ on (1,2). Contains ψ_h (XX, XY, YZ, ZX, ZY ≠ 0). Linear solution space of the dimer
+  marginal: 6-dimensional, so linear relations alone do not single out ψ_h.
+* **Class Z.** Alive: strings Z⋯Z from even site to even site and Y⋯Y from odd to odd (Z, ZIZ, ZXZ, ZYZ,
+  ZZZ; Y, YIY, YXY, YYY, YZY), roles swapped in φ₁. No state of this class is known; finite-ring
+  spectra (R2.56-57) show none. Not excluded by the linear closure.
+
+**What this proves and what it does not.**
+Proved: R2.61. Machine-checked (floating-point rank, two fields, width ≤ 3): under E², a 2×2 symmetry-broken
+component is tracial on 3 sites unless it is of class D or class Z.
+Not proved: (i) general-width induction for the 252 cases (R2.33-style); (ii) class D ⇒ ψ_h — needs a
+nonlinear input (positivity/purity; R2.58 would finish it if ρ(Z₀B₁) = 1 could be forced);
+(iii) class Z ⇒ tracial; (iv) E² itself, which is the Λ-version of (E_gen) and is as hard as (F);
+(v) unit cells n > 2 and infinite centre.
+Net effect on (S): for 2×2 breaking it is reduced, conditionally on E², to (ii)+(iii); the reduction of
+(S) to (F) alone that I hoped for is not available — (S) needs ergodicity of components under Φ^n,
+which (F) (a statement about T-invariant factor states) does not supply.
