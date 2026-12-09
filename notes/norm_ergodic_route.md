@@ -987,3 +987,22 @@ This case is not empty: by f2d927c, ω(Z̃₀Z̃₁) = −ω(Ỹ₀) = −ω(Z�
 A witness for it would need either support on sites < 0, where Φ⁻¹ does not move the left edge and Lemma Q fails, or a GNS-weak element.
 
 **Next (M1').** Treat Ỹ₀ through the T-coupling instead of a witness. We have T²(Ỹ₁) = sX̃₀ + cỸ₀ and T(Z̃₁) = −(sX̃₀ + cỸ₀). So ω(Ỹ₀) is tied to ω(X̃₀) and to ω(Z̃₁) = ω(Z₀) by T-invariance. Fix the sign conventions, then solve for ω(Ỹ₀) in terms of ray zeros and ω(Z₀).
+
+## M1' done + correction to Lemma O's justification
+
+**Correction.** Z̃₁ = Φ(Z₀) = −(cY₋₁ + sX₋₁)Z₋₂Z₀. It contains a factor Z₀, so T(Z̃₁) is **not** in C₀. The correct identity (f2d927c) is
+ T(Z̃₀Z̃₁) = −(sX̃₀ + cỸ₀) = −R_h.
+- Lemma O still holds with the corrected reason: Z̃₀Z̃₁ is chiral, hence commutes with the central Q₋, so T(Q₋) commutes with T(Z̃₀Z̃₁) = −R_h. The other input, anticommutation with Z₀, is unchanged.
+- The statement "T(Z̃₁) = −(…)" in the earlier section on the glider being central in the wedge is wrong as written. Read it as T(Z̃₀Z̃₁).
+
+**Theorem (even string reduces to a two-site observable).** For every (T,τ_h)-invariant ω, two relations hold:
+- T-invariance with the corrected identity gives ω(Z̃₀Z̃₁) = −s·ω(X̃₀) − c·ω(Ỹ₀);
+- f2d927c gives ω(Z̃₀Z̃₁) = −ω(Ỹ₀).
+
+Subtracting gives (1 − c)ω(Ỹ₀) = s·ω(X̃₀). Since 1 − cos2h = 2sin²h and sin2h = 2 sinh cosh, for h ∉ πℤ:
+ **ω(Z₋₁Y₀) = cot h · ω(Z₋₁X₀), ω(Z̃₀Z̃₁) = −cot h · ω(Z₋₁X₀).**
+So the first even chiral string is governed entirely by the two-site non-chiral observable Z₋₁X₀ = X̃₀.
+
+Remaining for M1: show ω(Z₋₁X₀) = 0.
+- It is the k = 1 case of X₀Z_k clustering (mirrored), where ray clustering is trivial at k = 1.
+- Next attack: decompose X̃₀ against the X-ray orbit Φ^n(X₀), which is pairwise anticommuting, using Φ(X₁)Z₁ = −cX̃₀ + sỸ₀.
