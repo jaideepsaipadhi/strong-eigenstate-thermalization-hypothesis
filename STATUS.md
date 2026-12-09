@@ -59,3 +59,12 @@ in the invariant GNS weak closure (equivalently, the weak tail of Φ^t(A_{≤0})
 - (E): for a factor invariant state, the Cesàro mean of the light-cone Z-field F(k, m) = Φ^kΦ₊^m(Z₀) along a light-cone line has no fluctuation. Equivalently, there is no non-scalar Φ-invariant glider vector.
 - Any proof must use the in-cone non-commutativity of F (the anti-chiral tag) quantitatively. Arguments confined to the chiral chain cannot reach Z̃-strings (R2.29). Soft ergodic theory, self-duality, interior-ray ergodicity (Ampelogiannis–Doyon) and tracial gaps are all ruled out.
 - The closest classical templates are Host–Maass–Martínez and Pivato (linear CA). The quantum transplant needs a non-algebraic rigidity statement that does not yet exist.
+
+## Update 2026-12-09 (evening): strong ETH is FALSE at every h in its literal form — exact dimer scar (R2.53)
+
+**Theorem.** With k = e^{−iπ/4X}, F = e^{−ihZ}, D = e^{−iπ/4ZZ}: the product-of-dimers state Ψ_h = ⊗_m D†(|−⟩ ⊗ F†|−⟩)_{(2m,2m+1)} satisfies U_h²Ψ_h = cΨ_h for every h and every even L (and on the infinite chain). Proof: two-site identity D(k⊗k)D ∝ SWAP·e^{iπ/4XX}(k⊗k); machine-checked to 10⁻¹⁵ (code/exact_dimer_scar_all_h.py).
+- ⟨X_{2m}X_{2m+1}⟩ = cos 2h, |⟨X_{2m}Y_{2m+1}⟩| = |sin 2h| in Ψ_h.
+- ω_h = ¼(ψ + ψ∘T + ψ∘τ + ψ∘Tτ) is a non-tracial (T,τ_h)-invariant state for every h: ω_h(X₀X₁) = ½cos 2h, |ω_h(X₀Y₁)| = ¼|sin 2h|.
+- Exact area-law joint eigenvectors on every even ring with ⟨X₀X₁⟩ → ½cos 2h (seen numerically as an isolated outlier up to L = 16).
+- Unique ergodicity, (E)/(E_gen), "trivial chiral tail" and the countable exceptional set are all false as general statements. Everything unconditional above (rays, bounds, reductions as implications) stands, and ω_h satisfies all of it.
+- Open now: strong ETH for Z₀ specifically; odd-L / non-degenerate-eigenvector versions; classification of scars.

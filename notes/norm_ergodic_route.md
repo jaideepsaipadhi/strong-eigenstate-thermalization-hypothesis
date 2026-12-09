@@ -2415,3 +2415,36 @@ Numerically (code/twisted_trace_xx.py, h = 1.1), for A = X_jX_{j′} across a fo
 **Exact product-of-dimers ansatz: fails, but shows the mechanism.** Write a dimer as e^{+iπ/4 ZZ}(u ⊗ v). One Floquet step maps a product of such dimers on even bonds to a product on odd bonds iff the two-site gate SWAP·e^{iπ/4 XX}·(k ⊗ k) (k = e^{−iπ/4 X}) acting on (e^{−ihZ}v) ⊗ (e^{−ihZ}u) gives a product, i.e. iff one input is an X-eigenstate. Choosing v = e^{ihZ}|+⟩, u = e^{2ihZ}|−⟩ keeps the state a product of dimers for exactly three steps and then fails (the required X-eigenstate condition would need a further e^{ihZ}). So no exact dimer-product state is U_h²-invariant at generic h; the true scar is a dressed version (finite but larger bond dimension), consistent with the small non-zero tails above.
 
 **Status.** Numerically established (L ≤ 16): an area-law, period-2 dimerised scar multiplet at generic h in [1.1, 1.4] with ω(X₀X₁) ≈ ½cos 2h. Not yet in closed form. Next: extract the MPS tensors of one T²-invariant member at L = 14/16 and fit the exact bond dimension.
+
+## R2.53 THEOREM — exact period-2 dimer scar at every h: unique ergodicity and "every-eigenvector" strong ETH fail for all h
+
+(Corrects R2.52: the dimer-product ansatz does work; I had followed the wrong sign branch.)
+
+**Notation.** k := e^{−iπ/4 X}, F := e^{−ihZ}, D := e^{−iπ/4 Z⊗Z}, |−⟩ the X = −1 eigenvector. U_h = k^{⊗L}·∏_j D_{j,j+1}·F^{⊗L} (ring of even length L, or the infinite chain). For single-site vectors u, v put A(u,v) := D†(u ⊗ v) and
+ Ψ_even(u,v) := ⊗_m A(u,v)_{(2m,2m+1)}, Ψ_odd(u,v) := ⊗_m A(u,v)_{(2m+1,2m+2)}.
+
+**Two-site identity.** (k⊗k)D(k⊗k)† = e^{−iπ/4 Y⊗Y} and e^{−iπ/4(YY+ZZ)} = e^{−iπ/4}·SWAP·e^{iπ/4 XX}, hence
+ D·(k⊗k)·D = e^{−iπ/4}·SWAP·e^{iπ/4 X⊗X}·(k⊗k).
+
+**One step.** In U_hΨ_even(u,v) the intra-dimer D's cancel the D† in A, leaving on each odd bond (sites 2m+1, 2m+2) the vector (k⊗k)D(Fv ⊗ Fu) = D†·[D(k⊗k)D](Fv ⊗ Fu) ∝ D†·SWAP·e^{iπ/4 XX}(kFv ⊗ kFu). So if e^{iπ/4XX}(kFv ⊗ kFu) = a ⊗ b is a product, U_hΨ_even(u,v) ∝ Ψ_odd(b, a).
+
+**Theorem.** Let Ψ_h := Ψ_even(|−⟩, F†|−⟩). For every h ∈ ℝ:
+ U_hΨ_h ∝ Ψ_odd(F†|−⟩, |−⟩) and U_h²Ψ_h = c·Ψ_h with |c| = 1.
+*Proof.* Step 1: kFv = k|−⟩ ∝ |−⟩, so e^{iπ/4XX}(|−⟩ ⊗ kFu) = |−⟩ ⊗ e^{−iπ/4X}kF|−⟩ = |−⟩ ⊗ (−iX)F|−⟩ ∝ |−⟩ ⊗ F†|−⟩ (XF = F†X). After SWAP: (F†|−⟩, |−⟩) on (2m+1, 2m+2). Step 2: now the inter-dimer pair is (v′, u′) = (|−⟩, F†|−⟩) on (2m+2, 2m+3); kFu′ = k|−⟩ ∝ |−⟩, so e^{iπ/4XX}(kF|−⟩ ⊗ |−⟩) = e^{−iπ/4X}kF|−⟩ ⊗ |−⟩ ∝ F†|−⟩ ⊗ |−⟩; after SWAP: (|−⟩, F†|−⟩) on (2m+2, 2m+3), which is Ψ_h. ∎
+*Machine check* (code/exact_dimer_scar_all_h.py): ‖U_h²Ψ − cΨ‖ ≤ 2·10⁻¹⁵ for (L,h) = (8,1.1), (8,0.37), (10,1.1), (12,0.9), (6,2.0).
+
+**Observables in Ψ_h.** X⊗X and X⊗Y commute with Z⊗Z, so on a dimer bond
+ ⟨X_{2m}X_{2m+1}⟩ = ⟨−|X|−⟩⟨−|F X F†|−⟩ = **cos 2h**, |⟨X_{2m}Y_{2m+1}⟩| = |sin 2h|,
+and ⟨X_{2m+1}X_{2m+2}⟩ = 0 across dimers; all single-site expectations vanish. (Numerics: cos 2h to 6 digits.)
+
+**Corollary 1 (unique ergodicity fails for every h).** On the infinite chain Ψ_h is a pure product-of-dimers state ψ_h with ψ_h∘τ_h² = ψ_h and ψ_h∘T² = ψ_h. Hence
+ ω_h := ¼(ψ_h + ψ_h∘T + ψ_h∘τ_h + ψ_h∘Tτ_h)
+is (T,τ_h)-invariant, with ω_h(X₀X₁) = ½cos 2h and |ω_h(X₀Y₁)| = ¼|sin 2h|. These never vanish together, so ω_h is non-tracial for **every** h. (E_gen) is false at every h; the "exceptional set" is all of ℝ.
+
+**Corollary 2 (eigenvectors).** On every even ring, Ψ_h ± c^{−1/2}U_hΨ_h are exact U_h-eigenvectors (|⟨Ψ_h|U_hΨ_h⟩| = 2^{1−L/2}), and with T-symmetrisation joint (U_h,T)-eigenvectors, with ⟨X₀X₁⟩ → ½cos 2h and area-law entanglement. Strong ETH in the "every eigenvector" form fails for X₀X₁ (and X₀Y₁) at every h on even rings. This is the isolated outlier of R2.51 (−0.297/−0.301 at h = 1.1 vs ½cos 2.2 = −0.294).
+
+**Consistency with everything proved.** ω_h(Z₀) = ω_h(X₀) = ω_h(Z₀Z₁) = ω_h(Y₀Y₁) = 0 (rays); a = ω_h(X₀Y₁) satisfies |a| = ¼|sin 2h| ≤ (2/π)|sin h| (T1) and the two-site table (numerically ZX = −XY, YZ = −a·cot h in the L = 12 scar); ω_h(X₀X₁) = ω(R_hW) is unconstrained (R2.18); the reduction R2.33 is an implication and stands — in ω_h the light-cone shift Φ is simply not ergodic.
+
+**What is now true about strong ETH for this model.**
+- False as "every invariant state is tracial" and as "every eigenvector thermalises all local observables", at every h.
+- Still open, and now the right questions: (i) strong ETH for Z₀ (ω_h(Z₀) = 0 here; all known scars at generic h have z = 0); (ii) strong ETH restricted to odd L or to non-degenerate eigenvectors; (iii) classification of all scars (is the dimer family, with its T/τ/σ/R images, the only one at generic h?).
