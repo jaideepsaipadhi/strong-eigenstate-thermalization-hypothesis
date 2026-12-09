@@ -1006,3 +1006,32 @@ So the first even chiral string is governed entirely by the two-site non-chiral 
 Remaining for M1: show ω(Z₋₁X₀) = 0.
 - It is the k = 1 case of X₀Z_k clustering (mirrored), where ray clustering is trivial at k = 1.
 - Next attack: decompose X̃₀ against the X-ray orbit Φ^n(X₀), which is pairwise anticommuting, using Φ(X₁)Z₁ = −cX̃₀ + sỸ₀.
+
+## Theorem (nearest-neighbour two-site sector reduces to two numbers)
+
+Let ω be (T,τ_h)-invariant, h ∉ (π/2)ℤ. Put a := ω(X₀Y₁) and b := ω(Y₀X₁). Then:
+
+| observable | value |
+|---|---|
+| X₀Y₁ | a |
+| Y₀X₁ | b |
+| Z₀X₁ | −a |
+| X₀Z₁ | −b |
+| Z₀Y₁ | −a·cot h |
+| Y₀Z₁ | −b·cot h |
+| Z₀Z₁, Y₀Y₁ | 0 (rays) |
+
+**Proof.**
+1. Φ(X₁)Z₁ = −cX̃₀ + sỸ₀ (f2d927c), and Φ⁻¹(Z₁) = τ⁻¹(Z₂) = −Y₂. So Φ(X₁)Z₁ = −Φ(X₁Y₂), and Φ-invariance gives
+   −c·ω(Z₋₁X₀) + s·ω(Z₋₁Y₀) = −a.
+2. The previous section gives ω(Z₋₁Y₀) = cot h·ω(Z₋₁X₀). Also −c + s·cot h = −cos2h + 2cos²h = 1. So ω(Z₋₁X₀) = −a, hence ω(Z₀X₁) = −a and ω(Z₀Y₁) = −a·cot h.
+3. Consistency check: τ⁻¹(Z₋₁X₀) = (cX₀ + sZ₀)Y₁ and τ⁻¹(Z₀Y₁) = (cZ₁ − sX₁)Y₂ reproduce the same relations.
+4. Reflection maps invariant states to invariant states, so the mirrored identities also hold for ω. They give the b-column. Check: τ⁻¹(X₀Z₁) = Y₋₁(cX₀ + sZ₀) gives ω(X₀Z₁) = cb − s·cot h·b = −b. ✓ ∎
+
+**Consequences.**
+- Strong ETH for the six non-ray nearest-neighbour Paulis, and for Ỹ₀ and Z̃₀Z̃₁, is equivalent to **a = b = 0**.
+- X₀X₁ is the only nearest-neighbour Pauli outside the table. Its τ⁻¹-image is a four-site observable.
+- For R-symmetric states (e.g. parity-even momentum eigenstates) a = b, so a single number controls the whole sector.
+- At the Clifford points h ∈ (π/2)ℤ the relation in step 2 degenerates (cot h is undefined or 0). This is consistent with the scars.
+
+Next: find one more relation for (a, b). Candidates: the three-site τ-images of X₀Y₁; the joint bootstrap's exact zeros (Lemma G parity rule); and glider orthogonality applied to the vector π(X₀Y₁)Ω.
