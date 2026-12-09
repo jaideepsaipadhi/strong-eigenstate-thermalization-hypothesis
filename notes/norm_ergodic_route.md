@@ -1825,3 +1825,22 @@ The rotated-KW verification script passes. The edge-compression script exceeded 
  (i) (E) / the chiral–tag decoupling, i.e. no fluctuating edge glider in non-tracial invariant states;
  (ii) the 5 apex directions (XIY, YIX, XAX).
 The new unconditional tools available for (i) are the collaborator's Ψ_h (tag-free on the even sector), the glider-variance bound G < ½, and Lemma U + Theorem L′.
+
+## R2.26 Structure inside the width-3 residual (code/residual_pairs.py)
+
+**Exact proportionalities**, independent of h (checked at h = 0.7 and 1.1). They follow from τ⁻¹(Z_j) = −Y_j and its neighbours:
+ YIY = ZIZ, XXY = −ZXX, ZYY = −ZZY, ZYX = XZY, XXZ = −YXX, YZZ = −YYZ, YZX = XYZ, YYY = −ZZZ.
+The pairs in the unconditional space are:
+ (ZXZ, ZYZ, YXY, YZY, Y, Z) all ∝ z;
+ (XY, ZX, ZY) ∝ a;
+ (XZ, YX, YZ) ∝ b.
+This matches the two-site table and the collaborator's three-site relations.
+
+**T1 on the residual.**
+- For the distance-2 X-family, P_m = X_m(n·σ)_{m+2} with n ⊥ x̂ is a path family in two interleaved chains, giving
+ ω(XIY)² + ω(XIZ)² ≤ (2/π)².
+- Similarly |ω(YIX)| ≤ 2/π, using YIZ = 0, and |ω(ZIX)| ≤ 2/π, using ZIY = 0.
+- The relations above are h-independent ±1 identities, so they cannot be used to rotate into a smaller h-dependent bound, as they did for the nearest-neighbour sector (where cot h appeared).
+- For the apex family XAX, no definite-sign path family was found: X_mA_{m+1}X_{m+2} against its translate by 2 overlaps in X vs X (commute), and against its translate by 1 overlaps in two indefinite pairs.
+
+**Status.** The width-3 residual now has explicit bounds (≤ 2/π) on the distance-2 family, plus a clean proportionality structure. Zeros for the apex family still need new input.
