@@ -1114,3 +1114,19 @@ Next, apply T1 to Z₀ and to X₀X₁ using the relations available for them.
 **Kill:** T1 for Z₀. Every family that mixes different τ-images of Z runs into an indefinite pair at the site where the h-rotation acts. This is the same obstruction as the grid band.
 **Constraint:** to improve on 1/2 for Z₀ we need norms of sums containing indefinite pairs. That is a genuine SDP, i.e. the coboundary bootstrap. Its analytic, h-uniform version is the open tool. It is not achievable with twisted-group (Pauli-graph) families.
 T1 worked for the two-site sector only because the rotation there acts on one site that no other term in the family touches.
+
+## Reading the collaborator's certificate: structure in h (code/cert_structure_scan.py, W=5, about 1 min)
+
+λ_max(W=5) by h: 0.3 → 0.371, 0.7 → 0.318, 1.1 → 0.305, 1.4 → 0.310.
+
+Pauli content of the optimal coboundary generators A0 and A1:
+- **Leading part, h-independent:** single-site Y with weight about −1/(4W) in the bulk (−0.051 at W=5) and −0.065 at the ends. A1 carries the matching edge Y and Z terms. Since τ(Y) = −Z, the coboundary A − U*AU equals −(1/4W)Σ(Y_j + Z_j). This piece only implements the identity ω(Y) = −ω(Z), i.e. the single-site (Z, −Y) rotation behind the old √2-type bounds.
+- **Subleading part, h-dependent:** three-site terms Y_{j−1}X_jY_{j+1} and Y_{j−1}Z_jY_{j+1}. These are the components of L_j = τ⁻²(Z_j) = Y_{j−1}(cZ_j − sX_j)Y_{j+1}, with sizes up to about 0.05. They are what pushes λ_max below the single-site value, and their mix of X and Z tracks (c, s).
+
+**Consequence for a closed form.** The certificate is essentially a variational ansatz on the span {Z_j, Y_j, L_j} (plus K_j = τ(Z_j)). That span is not quadratic under any Jordan–Wigner map at generic h: a three-site term is quadratic only if its middle Pauli is the string Pauli, which forces s = 0. So no free-fermion closed form exists. This matches the T1 kill.
+
+**Route to an analytic certificate for all h (next).** Use a local-positivity ansatz.
+- Pick a density m_j = pZ_j − qY_j + r·L_j + (coboundary corrections) with ω(m_j) = (p + q + r)z.
+- Bound λ_max(Σ m_j) ≤ N·max_block λ_max(block operator) on a 3- to 5-site block.
+- The eigenvalues of a 3-site block are those of an 8×8 matrix in (c, s, p, q, r), which can be done by hand with symmetry reductions.
+- Optimizing (p, q, r) in closed form gives an explicit function bound(h) < 1/2 for all generic h, including its behaviour near the Clifford points.
