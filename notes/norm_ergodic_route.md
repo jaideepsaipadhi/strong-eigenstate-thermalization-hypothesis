@@ -2266,3 +2266,20 @@ One honest by-product: with V_m := Y·Φ₊^m(Y), ω(Y·V_m) = C(t) for all m wh
 - The exceptional set and all bounds are symmetric under these maps; in particular a counterexample state comes in a quadruple {ω, ω∘R, ω∘σ, ω∘θ}.
 
 No kill follows from the symmetries alone (they permute invariant states rather than fixing one), but they cut the remaining problem to: **edge ergodicity of the single automorphism Φ in every extremal invariant state.**
+
+## R2.45 Head-on attempt at (E_gen): what was tried, and one unconditional by-product
+
+**Attempts (all fail to close).**
+1. *Modular/standard-subspace form of the pinned-edge anticommutation.* Re⟨π(X₀C)Ω, ξ_B⟩ = 0 for all self-adjoint C ∈ A_{≥1} says X₀ξ_B ∈ i·cl(N′_sa Ω) with N = π(A_{≥1})″. But X₀Q_B is already an anti-self-adjoint element of N′, so this is automatic. Kill.
+2. *Local-perturbation argument.* ω(X₀Φ^t(C)X₀) = ω(Φ^{−t}(X₀)CΦ^{−t}(X₀)) with Φ^{−t}(X₀) = Y₀W_t; for C ∈ A_{≤−1} this is ω(C), for C in the Z₀ sector it is −ω(C). Only reproduces the anticommutation. Kill.
+3. *Split/MPS structure.* For pure finitely correlated states the glider lies in π(A_{≤0})″ ∩ π(A_{≥1})′ and nothing in the Schmidt structure forbids it; the half-chain spectrum condition under the cut gate e^{−iπ/4 Z₀Z₁} is a non-trivial constraint but not a contradiction I can derive. No proof of the MPS case at general bond dimension.
+4. *Extra anticommuting partners for (A, Q_B).* Gliders from the other leg sit on a disjoint half-line and commute with Q_B; T^{±1}-gliders commute with A. No third mutually anticommuting element with expectation ∝ ω(A). Kill.
+
+**By-product: quantitative Lemma U (unconditional, every h, every invariant ω).** Let A be a Pauli string satisfying the pinned-edge criterion with witness B = T^jA, and Q_B a glider (WOT-Cesàro limit of π(Φ^tB), t ≥ 1). Then {π(A), Q_B} = 0, A² = 1, ω(Q_B) = ω(A) =: x, and with G_B := ω(Q_B²) ≤ 1:
+ (αA + βQ_B)² = α² + β²Q_B² ⇒ (α+β)²x² ≤ α² + β²G_B for all real α, β ⇒ **x² ≤ G_B/(1 + G_B)**.
+Consequences:
+- G_B ≥ x²/(1 − x²): a non-zero expectation forces the glider second moment strictly above x² (Lemma U with a margin).
+- **|ω(A)| ≤ 1/√2 for every Pauli string satisfying the criterion, at every width** — in particular for the apex family XXX, XYX, XZX (previous best: ≈ 0.72 numerical at one h) and for Y₀/Z₀ (recovering the old 1/√2).
+- For Z₀ (A = Y₀, B = Z₀): z² ≤ G/(1+G) with G = ω(Q₋²); with the collaborator's G ≤ ⅓ band this gives |z| ≤ ½, no improvement.
+
+**Status.** No proof of (E_gen). The statement is unique ergodicity of the (T,τ_h)-action in disguise (R2.33), and none of the available exact structure forces it.
