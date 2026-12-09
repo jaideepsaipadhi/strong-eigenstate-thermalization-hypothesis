@@ -941,3 +941,29 @@ None of (a)–(c) is supplied by the exact algebra we have.
 **(a) A uniform norm-local glider.** Impossible as stated. In the tracial representation Q₋ = 0, while in a scar representation (h = 0) it is nonzero. So no norm-local density can be uniform in ω.
 
 **Conclusion for the head-on attack.** All three handles are killed. (UE) is not reachable with anything currently on the table. It needs a genuinely new ergodic theorem for invariant states of a non-integrable QCA, and no such theorem is known for any non-integrable model (the literature proves mixing only in the tracial state).
+
+## Other strong-ETH items: inventory + Chiral Reduction Theorem
+
+**Inventory.**
+- **Rates:** strong ETH holds at rate L^{-1/2} for the three rays X₀, Z₀Z₁, Y₀Y₁ and their translates, and τ-images. Ray clustering gives |ω(X₀Z_k)|, |ω(X₀Y_k)| ≲ k^{-1/2}.
+- **Linear closure:** the (T,τ)-closure of the ray zeros covers about 30% of Pauli strings on small windows. The rest is open.
+- **Classification:** among Pauli strings, the Φ-rays are exactly X, ZZ, YY. No new single-generator rays exist.
+
+**Theorem (Chiral reduction).** Set 𝒞 := alg(C_k : k ≥ 0), the chiral chain. Let A ∈ 𝒞 be finitely supported, i.e. A ∈ alg(C_0, …, C_m). Then the Cesàro WOT limit Q_A of π(Φ^t A) along a subsequence lies in 𝒵(π(B₊)''), and ω(A) = ⟨Ω, Q_A Ω⟩.
+
+*Proof.*
+1. Φ^t(A) ∈ alg(C_t, …, C_{t+m}) ⊂ B₊, so Q_A ∈ π(B₊)''.
+2. C₀ commutes with A_{≥1}, by f2d927c. Hence C_j = Φ^j(C₀) commutes with Φ^j(A_{≥1}) ⊃ A_{≥1}. So every Φ^t(A) commutes with A_{≥1}, and Q_A ∈ π(A_{≥1})'.
+3. Φ(Q_A) = Q_A, because ‖Φ(C_N) − C_N‖ ≤ 2‖A‖/N.
+4. From 2 and 3, Q_A commutes with π(Φ^n A_{≥1}) for every n, so Q_A ∈ π(B₊)'.
+5. Since ω is Φ-invariant, ⟨Ω, π(Φ^t A)Ω⟩ = ω(A) for every t, and this passes to the Cesàro limit. ∎
+
+**Corollaries.**
+- **(i) Unification.** A single condition, factoriality of ω|_{B₊}, controls every chiral observable at once, not only Z₀. If ω|_{B₊} is a factor state then Q_A = ω(A)·1 for all A ∈ 𝒞. Hence N⁻¹Σ_t ω(B Φ^t(A)) → ω(B)ω(A) for every B ∈ A, i.e. Cesàro clustering of chiral observables against everything.
+- **(ii) Witness criterion.** Suppose a unitary u ∈ A satisfies u Φ^t(A) u* = −Φ^t(A) for all t ≥ t₀. Then {u, Q_A} = 0, and factoriality gives ω(A) = 0.
+  - Z₀ has the witness u = X₀.
+  - Products such as Z̃₀Z̃₁ = Z₀Φ(Z₀) need a witness anticommuting with exactly one of Φ^t(Z₀), Φ^{t+1}(Z₀) for all large t. None is known yet.
+
+**Next items (multi-site).**
+- (M1) Witness search for chiral strings, analytically, using the ray structure. A ray element anticommuting with Φ^t(Z₀) for one parity of t is a candidate.
+- (M2) Describe the non-chiral complement 𝒞' ∩ B₊ (it contains A_{≥1}), and prove strong ETH there via the rays plus τ-covariance.
