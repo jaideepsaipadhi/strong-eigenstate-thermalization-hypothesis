@@ -1505,3 +1505,34 @@ The specific structure available at the edge, beyond A–D:
  (2) The transverse T² acts on each chiral qubit as a 2h-rotation twisted by the anti-chiral tag (R2.6).
  (3) The Ỹ edge process has positive entropy (R2.4).
 An edge version of A–D would have to use (2): the edge is ergodic because T² keeps rotating the edge qubit by an irrational angle. At the Clifford points that fails (the rotation is a Pauli permutation), and the scars survive.
+
+## R2.14 What carries over from Ampelogiannis–Doyon (2112.12730)
+
+**Their mechanism.**
+- Mean ergodic theorem: a ray average equals the projection P_v onto the invariant subspace for that spacetime direction.
+- Space-like ergodicity for factor states, from asymptotic abelianness: P = |Ω⟩⟨Ω| outside the cone.
+- Their Lemma 5.2: the invariant subspaces of different directions, with Ω removed, are mutually orthogonal.
+- Separability then gives at most countably many exceptional speeds.
+
+For our QCA all directions are lattice directions, so "almost every" carries no information about one fixed direction such as the edge Φ.
+
+**What does transfer: cross-direction orthogonality.**
+
+**Theorem L (two-point leg independence, unconditional for factor states).** Let ω be a (T,τ_h)-invariant factor state. Then ⟨Ω, Q₋Q₊Ω⟩ = ω(Z₀)².
+*Proof.*
+- U_Φ and U_{Φ₊} commute, so P_Φ P_{Φ₊} is the projection onto vectors invariant under G' = ⟨Φ, Φ₊⟩, which has index 2 in ℤ².
+- A G'-invariant vector ξ satisfies U_{T²}ξ = ξ, since T² = Φ₊Φ⁻¹ ∈ G'.
+- For a factor state, T² is asymptotically abelian, which gives space-like clustering (A–D Thms 4.2–4.3, whose proof goes through verbatim for a QCA with strict light cone). Hence H_{T²} = ℂΩ, and so P_ΦP_{Φ₊} = |Ω⟩⟨Ω|.
+- Q₋Ω ∈ H_Φ and Q₊Ω ∈ H_{Φ₊}. Q₋ and Q₊ are self-adjoint and commute (Lemma S1).
+- Therefore ⟨Q₋Q₊⟩ = ⟨Q₋Ω, P_ΦP_{Φ₊}Q₊Ω⟩ = z·z. ∎
+
+By Lemma S2 this is the light-cone Cesàro decorrelation of Z–Z, now **proved** for factor invariant states. As R2.9 showed, it does not by itself force z = 0.
+
+**Strategy now available: the orthogonality trick for z = 0.** Generalize Lemma U. For any unitary B with [Q₋, B] = 0, write Q₋Ω = zΩ + ξ with ξ ∈ H_Φ ⊖ ℂΩ. Computing ⟨Ω, X₀Q₋B*Ω⟩ in two ways gives
+ 2z·ω(X₀B*) = −⟨BX₀Ω, ξ⟩* − ⟨ξ, X₀B*Ω⟩.
+Now take a sequence B_n of such unitaries for which the vectors X₀B_n*Ω Cesàro-converge into H_v ⊖ ℂΩ for a **different** direction v ≠ Φ (for example Φ₊, or an interior ray). Then the ξ-terms vanish by cross-direction orthogonality, and
+ **z·lim ω(X₀B_n*) = 0.**
+If additionally ω(X₀B_n*) → c·z with c ≠ 0, then z = 0.
+- Lemma U used B_n = Φ^n(W_n), for which X₀B_n* = Φ^n(Y₀) averages back into H_Φ (the same direction). That is exactly why it became a tautology.
+- The new math needed is a **wedge unitary B ∈ B₊ (so [Q₋, B] = 0) whose product X₀B* evolves along a direction other than the edge Φ**, with ω(X₀B*) ∝ z.
+- Candidate sources: the mirror backward factorization X₀ = Φ₊^n(Y₀)·Φ₊^n(W'_n) with W'_n ∈ A_{≤−1}. Its tail lies in the mirror wedge, not B₊, so [Q₋, ·] must be checked. Alternatively, products of chiral and A_{≥1} elements that realise τ^m-orbits of Y₀ (time direction, v = 0).
