@@ -83,3 +83,17 @@ Following a light ray in the bulk *is* the edge-channel dynamics: β = τ^{-1}T 
  (a) **Local (edge) corrections:** k ≥ 3-point end correlations through multi-site edge channels. Controlled by λ_W(h) < 1 (proved off a countable set, earlier section). Summability over W and k (the constant C) is the remaining combinatorics.
  (b) **Global recurrences (wrap-around at t ~ L):** not visible to any local channel. At π/4 they are exactly the Cooley–Tukey recursion onto the half chain. **So the right tool for (b) is the exact RG tree**: one RG step reduces the global return on L sites to a return on L/2 sites, coupled to a bath with strength h. The per-cell worst-bath gain lemma is precisely what must suppress (b) at generic h.
 This pins down the remaining difficulty. (a) is local and should be provable from the edge-channel gap. (b) is the global core, and the Cooley–Tukey RG is the only structure we have that sees it.
+
+## RG checked off π/4: σ_{2n}(h) ≈ half-chain Loschmidt echo (2026-12-08)
+r_n(h) := |⟨0^n| U_h^n |0^n⟩| (ring of n, t = n) is the "decoupled RG" prediction for σ_{2n}(h) (drop the coarse–env couplings).
+| n | r_n(1.1) | σ_{2n}(1.1) | r_n(0.7) | σ_{2n}(0.7) |
+|---|---|---|---|---|
+| 6 | .292 | .310 | .429 | .411 |
+| 7 | .165 | .254 | .194 | .270 |
+| 8 | .272 | .175 | .151 | .210 |
+| 9 | .164 | .116 | .075 | .125 |
+| 10 | .047 | .077 | .164 | .236 |
+- **Agreement within an O(1) factor (≈ 0.6–1.6) at generic h.** The couplings renormalize the decoupled prediction but do not destroy it. The RG tree is quantitatively the right skeleton off the Clifford point too.
+- **The h = 0.7, L = 20 "dip" is inherited:** the half-chain echo r_10(0.7) = .164 is itself anomalously large (vs r_9 = .075). The dips are Loschmidt-echo recurrences of the half-size chain, propagated up one RG level. This explains the L ≡ 0 (mod 4) pattern: L/2 even, so the half chain itself sits at an even, symmetry-enhanced size.
+**Tree recursion for the fully pinned echo.** Since |0^n⟩ = |0^c⟩ ⊗ |S^e = +1⟩ (because Z_{2j+1} = Z^c_jZ^c_{j+1}S^e_j and Z^cZ^c = 1 on |0^c⟩), the echo itself recurses: r_n = |⟨0^c, s^e| W^{n/2} |0^c, s^e⟩|, coupled coarse (n/2) ⊗ env (n/2). Decoupled, this gives r_n ≈ r_{n/2}(coarse) × (env echo). Iterating over log₂n levels gives a **product formula over scales**, with level-m factor = the env echo on n/2^m sites. If each env echo is ≤ γ^{(env size)}, then r_n ≤ γ^{Σ_m n/2^m} ≈ γ^{n}: an exponential FUP. At π/4 the env echoes are exact Clifford echoes (arithmetic), which reproduces the recurrences.
+**Remaining for a proof.** (1) Bound the coupling correction at each level by a uniform O(1) factor (the data say 0.6–1.6). The danger is that O(1) per level compounds to (1.6)^{log n} = poly(n), which is harmless against an exponential gain. (2) Prove the env echo decays exponentially in its size at generic h. That is a statement about a Clifford env chain driven by strength-h non-Clifford fields (K^e rotations), one level at a time: the per-cell problem in its cleanest form.
