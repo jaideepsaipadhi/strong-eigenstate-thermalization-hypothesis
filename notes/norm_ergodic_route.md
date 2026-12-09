@@ -1572,3 +1572,30 @@ If additionally ω(X₀B_n*) → c·z with c ≠ 0, then z = 0.
 So the missing object is equivalent to showing that **the odd-sector Φ-invariant subspace is orthogonal to T⁻¹Q₋Ω**, i.e. ⟨Q₋, T⁻¹Q₋⟩-type overlaps vanish beyond what orthogonality already gives. This is the edge-ray rank problem (E) again. It is not reducible further with the present tools.
 
 **Status.** The new math needed is an **edge-ray mean ergodic theorem for dual-unitary QCAs** (an extension of A–D to the exact light-cone edge). Every concrete construction attempted reduces to it.
+
+## R2.16 Attacking (E) head on: central decomposition and the X₀-flip symmetry
+
+**Lemma V1 (the chain tail is central).** Let 𝒯_C := ∩_n π(alg(C_k : k ≥ n))''. Then 𝒯_C ⊂ 𝒵(π(B₊)'').
+*Proof.*
+- Each C_k with k ≥ 0 lies in A_{≤0}, so it commutes with A_{≥1}.
+- A tail element commutes with C_0, …, C_{n−1} for every n.
+- Φ^n(A_{≥1}) = C_{n−1} ⊗ ⋯ ⊗ C_0 ⊗ A_{≥1}, so the tail element commutes with all of B₊. ∎
+
+Every Φ-glider of a chiral observable lies in 𝒯_C. So in the central decomposition ω|_{B₊} = ∫ω_ξ dμ(ξ), each fibre has trivial tail, and the glider is a scalar q(ξ) on it. Hence z = ∫q dμ.
+
+**Lemma V2 (X₀ normalizes the wedge).** Ad X₀ maps B₊ onto B₊.
+*Proof.* Write X₀ = Φ^n(Y₀W_n), with W_n ∈ A_{≥1}. For A ∈ A_{≥1}:
+- X₀Φ^n(A)X₀ = Φ^n(Y₀W_nAW_n*Y₀);
+- Y₀ commutes with A_{≥1}, so this equals Φ^n(W_nAW_n*) ∈ Φ^n(A_{≥1}). ∎
+
+So α := Ad X₀ is an automorphism of π(B₊)'' and permutes the central fibres. On gliders it acts by α(Q_P) = (−1)^{n_XZ(P)}Q_P (9fe7e11, Theorem 1). In particular q ∘ α = −q.
+
+**Reformulation of (E).**
+ ω(Z₀) = ∫q dμ, and ∫q d(α_*μ) = −ω(Z₀).
+So **z = 0 ⇔ ∫q dμ = ∫q d(α_*μ)**. A sufficient condition is that the central measure μ of ω|_{B₊} is invariant under the X₀-flip α.
+
+**What fails.** Computing ω(X₀cX₀) for central c through the backward factorization gives back −ω(c), which is just α(c) = −c. Tautology; kill.
+The X₀-symmetry of μ is not a consequence of invariance. It is exactly the content of (E).
+
+**At the Clifford scar (h = 0).** μ is concentrated on fibres with q = +½, and α_*μ on fibres with q = −½. These are distinct, and both are invariant states (ω and ω∘Ad X₀ restricted to B₊). So at h = 0, ω∘Ad X₀ cannot be extended to a (T,τ)-invariant state equal to ω. The mechanism that must work at generic h is this: the transverse T² rotation (R2.6) mixes the fibres q and −q. A Ỹ-flip conjugation enters through the tag W, as K_W = controlled-Ỹ, and a Ỹ-flip conjugation reverses the sign of Z̃.
+**Concrete next lemma.** Show that the tag-controlled Ỹ in T² acts on the central fibres as α on the W = −1 sector. Then T²-invariance of ω would give μ = p·μ + (1 − p)·α_*μ, where p = P(W = +1) < 1 by T1. That forces μ = α_*μ, and hence z = 0.
