@@ -152,3 +152,17 @@ Checks: h = 1.1 gives cos 4.4 = −.3073 (measured −.3073); ε = .05, .1, .2 g
 | .2 | −.697 | .439 | −.476 | −.492 | .007 | −.077 | −.047 |
 1 − |F(d)| = ε²·g(d) + O(ε⁴), with g(d) ≈ 8, 16, 23, ·, 46, ·, 80 for d = 2, 3, 4, 6, 8 (the ε = .1/.05 ratio is 3.5–4.0). So decay switches on at the **golden-rule rate ε²**, linear in d at first (≈ 8(d−1)) and then accelerating as the operator spreads.
 **Consequence for strategy.** Near the Clifford point there is a small parameter. The 4-replica dynamics is a perturbation, of size ε, of a Clifford dynamics whose 4-replica orbit structure is explicit (single Pauli strings, the GNW commutant). The natural provable statement is **(Gap) for 0 < |ε| ≤ ε₀ at rate λ = 1 − cε²**, via a Pauli-path expansion around Clifford orbits. The difficulty doesn't go away (uniformity in the light-cone radius), but it becomes a perturbative problem with explicit unperturbed dynamics instead of a generic one.
+
+## Exact Pauli-path computation of F(d) (2026-12-08, `code/pstep.py`)
+Single-site rules (c = cos2h, s = sin2h, N_j = Z_{j−1}Z_{j+1}); the map is an automorphism, so these determine everything:
+Z_j → −(cY_j + sX_j)N_j,  X_j → −(cX_j − sY_j)N_j,  Y_j → −Z_j. (Consistency: Y = iXZ maps to −Z. ✓)
+Exact symbolic results, with F(d) = Σ_P |a_P|²·(±1 according to commutation with Z_c):
+| d | # strings | F(d) | at h = 1.1 (measured) |
+|---|---|---|---|
+| 1 | 2 | −1 | −1 |
+| 2 | 12 | 1 − 2s² = cos 4h | −.3073 (−.3073) |
+| 3 | 108 | **2s⁴ − 1** | −.1454 (−.1454) |
+| 4 | 1260 | degree-10 polynomial in c | −.5264 (−.5315 ± .005) |
+(The d = 5 run timed out: 1260 → ~15k strings.)
+**Near-Clifford check.** s = cos2ε, so F(2) ≈ −(1 − 8ε²) and F(3) ≈ 1 − 16ε². These are exactly the golden-rule coefficients g(2) = 8 and g(3) = 16 measured earlier.
+**Golden-rule structure.** At ε = 0, Z(d) is one Clifford string. To first order in ε², each in-plane site of the Clifford trajectory at step t < d can take the "wrong" branch, with weight sin²2ε ≈ 4ε². That branch then flips commutation with Z_c at time d or doesn't. So 1 − |F(d)| = 4ε²·N(d) + O(ε⁴), where N(d) counts the flipping deviations along the Clifford orbit (N(2) = 2, N(3) = 4). N(d) grows at least linearly because Clifford strings spread ballistically. This is the explicit unperturbed object a perturbative proof of (Gap) has to control: **(Gap)'s first-order content is a counting problem on one explicit Clifford trajectory.**
