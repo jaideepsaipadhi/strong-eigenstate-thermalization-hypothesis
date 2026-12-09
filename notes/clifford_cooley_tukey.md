@@ -45,3 +45,16 @@ So **two fine steps of KIM(h) = one coarse step of KIM(h) (field Z^c at the same
  σ_L(2t') = ‖Q_{t'}‖, where Q_{t'} := (⟨0^c| ⊗ 1_e) W^{t'} (|0^c⟩ ⊗ 1_e), an operator on the env Hilbert space (dimension 2^{L/2}).
 So **the FUP is equivalent to: for every env state φ, the coarse chain started in the product state |0^c⟩ has return amplitude ‖(⟨0^c|⊗1)W^{t'}|0^c⟩|φ⟩‖ ≤ 2^{-βL}, uniformly in φ.** That is a "worst-case-bath return probability" statement. At π/4 the bath decouples and the return amplitude is the Clifford one (arithmetic). Off π/4 the strength-h couplings (ZZ⊗S, ZYZ⊗KK) make the bath act as a quantum random field on the coarse chain.
 **Next.** Iterate: at the next level the condition |0^c⟩ splits into a coarse-coarse condition (even coarse sites) and an env′ condition (odd coarse sites, Z^c_{2k+1} = Z^{cc}Z^{cc}⊗S′). So the FUP set is tree-structured. The per-cell lemma should be a uniform-over-bath bound on the return amplitude of one coarse qubit under one coupled step.
+
+## Averaged (bath-averaged) FUP: a tractable first theorem target (2026-12-08, `code/ret.c`)
+R_L(t) := E_{s∈X} ‖1_X U^t|s⟩‖² = tr(P_X τ^t(P_X)) / tr P_X, the bath-averaged return probability (HS version of the FUP). The Haar value is |X|/N = 2^{-L/2}, i.e. log₂R/L = −½. Always σ² ≥ R.
+| L | h=π/4 | h=0.3 | h=0.7 | h=1.1 |
+|---|---|---|---|---|
+| 12 | −.167 | −.234 | −.262 | −.457 |
+| 16 | −.500 | −.278 | −.393 | −.482 |
+| 20 | −.100 | −.302 | −.293 | −.496 |
+(entries log₂R/L, 8 sampled basis states.) **h = 1.1 reaches the Haar value (−.496 at L = 20).** h = 0.3 approaches it slowly; h = 0.7 shows the L ≡ 0 (mod 4) dip again; π/4 is arithmetic.
+**Why it is tractable.** Expanding P_X = 2^{-L/2} Σ_{S ⊆ even} Z_S gives
+ R_L(t) = 2^{-L/2} [1 + Σ_{S,S′ ≠ ∅} C_t(S,S′)],  C_t(S,S′) = 2^{-L} tr(Z_S τ^t(Z_{S′})),
+an infinite-temperature correlation sum. In dual-unitary circuits such correlations are carried only along light rays, and for single sites they decay like λ(h)^t, with λ the edge-channel subleading eigenvalue (≈ .59 at h = 1.1, ≈ .92 at h = 0.3). Crude count: at most 4^{L/2} = 2^L pairs, each ≲ λ^{Θ(L)} at t = L. That suggests the **averaged FUP holds (R = 2^{-L/2}(1 + o(1))) whenever λ(h) < 2^{-1/2}**, matching h = 1.1 (Haar) vs h = 0.3 (slow).
+**Theorem target (averaged FUP).** For h with λ(h) < 1/√2 (and outside the L ≡ 0 mod 4 symmetry sectors), R_L(L) ≤ C·2^{-L/2}. The proof needs a DU correlation lemma for *string* operators: |C_t(S,S′)| ≤ (ray weight) × λ^{(number of ray crossings)}, summable over S, S′. This is a statement about the light-cone channel of width up to L/2, not about Heisenberg time. Caveat: an averaged FUP gives eigenstate statements only for *most* eigenstates or bath states; the operator-norm FUP (worst bath) is still needed for every-eigenstate Stage I.
