@@ -247,3 +247,16 @@ Setup: uniform static disorder h_j ~ U[0,2π). The dual transfer for one site ac
 (t = 2, 3 dense and exact. For t = 4 the unimodular count may be undercounted by the Krylov window, but the subleading value is robust.)
 **Reading.** The subleading eigenvalue approaches 1, with gap ≈ 0.6–1/t: the averaged dual transfer has **no uniform gap**. Moments of A_T involve ~2T dual steps across a time window of width ~T, so the off-pairing sector is suppressed only by λ_T^{2T} ≈ e^{−O(1)}, an O(1) factor rather than a small one. Disorder averaging alone does **not** deliver the uniform-in-T Moment Lemma. The slow modes (gap ∝ 1/t) look like hydrodynamic / domain-wall modes in the time direction, the same structure that forces BKP to take L → ∞ at fixed t.
 **Status of the randomized route.** Exactly as hard as the clean one at the decisive point. The obstruction is now explicit: a 1/t-closing gap of a concrete averaged transfer operator. A proof would have to show that the slow modes don't couple to the crossing insertions (Z on replicas 1, 3), i.e. a **selection rule** rather than a gap. That's a well-posed spectral question to check next: the overlap of the insertion vectors with the slow eigenvectors.
+
+## Selection-rule test: fails for the crossing insertion (2026-12-08, `code/sel.py`)
+Exact eigendecomposition at t = 2, 3. I computed the matrix elements ⟨slow-left | D | fixed-right⟩ for insertion vectors D = Z on dual site 0 on the replicas marked 1:
+| t | pattern | slow ← D ← fixed (max) | fixed ← D ← fixed |
+|---|---|---|---|
+| 2 | (1,0,1,0) crossing | 1.06 | .67 |
+| 3 | (1,0,1,0) crossing | 4.9 | .35 |
+| 3 | (1,1,0,0) | 5.6 | .33 |
+| 3 | (1,0,0,1) | 4.6 | .34 |
+| 3 | (1,1,1,1) | **1.5e−12** | .34 |
+(Magnitudes depend on the eigenvector normalization in degenerate non-normal blocks. Zero vs non-zero is robust: 1e−12 against O(1).)
+**Verdict.** The crossing insertion (1,0,1,0) couples the pairing fixed points to the slow (λ₂ = 2^{−1/2}) sector at O(1), so **there is no selection rule**. Only the all-replica insertion is decoupled, and that's the trivial one. The disorder-averaged route therefore fails at its decisive point for the same reason as the clean one: slow time-direction modes with gap ~1/t that the crossing insertions excite.
+**Overall conclusion of tonight's chain.** Every route to the uniform-in-T Moment Lemma (cluster expansion, free cumulants, near-Clifford perturbation, sign-definiteness, disorder averaging, selection rules) reduces to, and is blocked at, the same object: **slow modes of the multi-replica dynamics in the time direction, which the crossing insertions excite**. Their existence is now explicit (dual gap ∝ 1/t, coupling O(1)). A proof of ETH by this route would need to show that their *net* contribution to m_{2k} cancels to order T^{−k}, a cancellation phenomenon with no positivity structure (see the sign test). The numerics say it happens (moments ≤ free through T = 8–11), but no mechanism has been found.
