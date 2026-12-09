@@ -1647,3 +1647,25 @@ The relations ω(Y₀X₁Y₂) = sin2h·ω(Y₀) and similar express three-site 
 - Unweighted zero mass on the diagonal would be ‖Q₋Ω‖² = 0, i.e. (E), which is not proved.
 - Also, μ̃ is the even, real-part measure, so complex-phase information is lost.
 - Suggest rewording to "zero e^{ik}-weighted mass (equivalent to nearest-neighbour glider orthogonality)".
+
+## R2.19 Uniform edge gap? Spectral radius of the collaborator's compressions M_n(h)
+
+Setup:
+- M_n := E_{L_n^anti} ∘ Φ|_{L_n^anti}, the Hilbert–Schmidt compression of Φ to the X₀/Y₀-odd part of the chiral relative commutant 𝒟_n ⊂ A_{[−2n+1,0]}, with dim L_n^anti = 2·4^{n−1}.
+- Computed exactly in code/edge_compression_Mn.py: the twirl over the chiral qubit groups gives 𝒟_n, followed by an odd projection, then the compression.
+- Checks: n = 1 gives spectral radius |c| (= 0.8253 at h = 0.3), matching M₁. n = 2 matches the collaborator's characteristic polynomial (0.9174 at h = 0.3, 0.5885 at h = 1.1).
+
+| n | dim L_n | ρ(M_n), h = 0.3 | ρ(M_n), h = 1.1 |
+|---|---|---|---|
+| 1 | 2 | 0.8253 | 0.5885 |
+| 2 | 8 | 0.9174 | 0.5885 |
+| 3 | 32 | 0.9384 | 0.5885 |
+
+**Reading.**
+- At h = 1.1 the spectral radius is pinned at |cos 2h| = 0.5885 through n = 3. This is consistent with a uniform edge gap, with the leading mode being the single-qubit one.
+- At h = 0.3 it increases: 0.825 → 0.917 → 0.938. The increments are 0.092 and 0.021, which looks like saturation somewhere around 0.94–0.95, but n = 3 cannot exclude convergence to 1.
+- n = 4 has dim 128 on a 12-site window, which is too heavy for this session as written.
+
+**Caveat (why this is not yet (E)).** These are Hilbert–Schmidt (tracial) compressions. (E) needs contraction of Φ on the odd sector in the GNS space of an arbitrary invariant ω. Turning an HS gap into an ω-gap is exactly the "upgrade HS to ω using h_β > 0" step identified in lightcone_filtration.md.
+- A uniform HS gap is necessary for the mechanism but not sufficient.
+- The upgrade would need the edge channels to be **completely** contractive in a norm that controls every state. The HS spectral radius is not such a norm.
