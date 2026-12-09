@@ -1599,3 +1599,23 @@ The X₀-symmetry of μ is not a consequence of invariance. It is exactly the co
 
 **At the Clifford scar (h = 0).** μ is concentrated on fibres with q = +½, and α_*μ on fibres with q = −½. These are distinct, and both are invariant states (ω and ω∘Ad X₀ restricted to B₊). So at h = 0, ω∘Ad X₀ cannot be extended to a (T,τ)-invariant state equal to ω. The mechanism that must work at generic h is this: the transverse T² rotation (R2.6) mixes the fibres q and −q. A Ỹ-flip conjugation enters through the tag W, as K_W = controlled-Ỹ, and a Ỹ-flip conjugation reverses the sign of Z̃.
 **Concrete next lemma.** Show that the tag-controlled Ỹ in T² acts on the central fibres as α on the W = −1 sector. Then T²-invariance of ω would give μ = p·μ + (1 − p)·α_*μ, where p = P(W = +1) < 1 by T1. That forces μ = α_*μ, and hence z = 0.
+
+## R2.17 Theorem L made fully rigorous (no A–D needed), plus the k-shifted family
+
+**Theorem L′.** Let ω be a (T,τ_h)-invariant **factor** state, h arbitrary. Then for every k ∈ ℤ,
+ ⟨Ω, Q₋·T^k(Q₊)Ω⟩ = ω(Z₀)².
+For k ≥ 0 this is ⟨Q₋T^kQ₊⟩ = z² with the two factors commuting (Lemma S1).
+
+*Proof.*
+1. **Clustering.** A factor state on the quasi-local algebra has the cluster property: |ω(AB) − ω(A)ω(B)| → 0 as supp B → ∞ with A fixed (Bratteli–Robinson I, Thm 2.6.5). With T-invariance this gives ω(A·T^{2n}B) → ω(A)ω(B).
+2. **Invariant vectors of T².** Hence P_{T²}π(B)Ω = ω(B)Ω for every local B. By the mean ergodic theorem, for local A:
+   ⟨π(A)Ω, P_{T²}π(B)Ω⟩ = lim_N N⁻¹Σ_n ω(A*T^{2n}B) = ω(A*)ω(B).
+   Local vectors are dense, so P_{T²} = |Ω⟩⟨Ω|.
+3. **Projections.** Q₋Ω ∈ H_Φ, and T^kQ₊Ω ∈ H_{Φ₊}, since T commutes with Φ₊. U_Φ and U_{Φ₊} commute, so P_ΦP_{Φ₊} projects onto the vectors invariant under the group ⟨Φ, Φ₊⟩ ∋ T² = Φ₊Φ⁻¹. These are T²-invariant, so P_ΦP_{Φ₊} = |Ω⟩⟨Ω| by step 2.
+4. Therefore ⟨Q₋Ω, T^kQ₊Ω⟩ = ⟨Q₋Ω, P_ΦP_{Φ₊}T^kQ₊Ω⟩ = z·z. ∎
+
+**Remarks.**
+- No asymptotic-abelianness lemma from A–D is needed; factoriality plus locality is enough. The caveat recorded in R2.14 is removed.
+- For non-factor invariant ω, decompose into factor components. Theorem L′ holds componentwise, which gives ⟨Q₋Q₊⟩ = ∫z(ξ)² dν(ξ) over the factor decomposition.
+- **Corollary (Cauchy–Schwarz).** ⟨Q₋²⟩ ≥ z⁴/⟨Q₊²⟩. This only constrains the size of the fluctuations; it is not a kill.
+- **What this rules out.** In a factor state, the two leg gliders cannot be "positively locked": ⟨Q₋Q₊⟩ = z² exactly. So any nonzero z must be carried by the **independent** fluctuations of each leg separately. Together with Lemma U (no fluctuation ⇒ z = 0), a counterexample to strong ETH for Z₀ in a factor state needs two independently fluctuating leg gliders, each with mean z.
