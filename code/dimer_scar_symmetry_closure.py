@@ -35,3 +35,14 @@ for su in (1,-1):
       A2=expm(1j*np.pi/4*np.kron(Z,Z))@np.kron(b,a);p=np.array([1.+0j])
       for m in range(L//2):p=np.kron(A2,p)
       print('u=|%+d>, v=F^(%+d dag)|%+d> : |<U^2>|=%.6f'%(su,fs,sv,abs(np.vdot(p,U(U(p))))))
+print('--- overlaps')
+for LL in (8,10,12):
+    L=LL;D=2**L;idx=np.arange(D);bits=(idx[:,None]>>np.arange(L))&1;zs=1-2*bits
+    diag=np.exp(-1j*(np.pi/4*(zs*np.roll(zs,-1,1)).sum(1)+h*zs.sum(1)));rot=((idx<<1)|(idx>>(L-1)))&(D-1)
+    psi=np.array([1.+0j])
+    for m in range(L//2):psi=np.kron(A,psi)
+    b=[psi,T(psi),U(psi),T(U(psi))]
+    G=np.abs(np.array([[np.vdot(x,y) for y in b] for x in b]))
+    xx=lambda v,w:np.vdot(v,w[idx^3])
+    X4=np.array([[xx(x,y) for y in b] for x in b])
+    print('L',L,'|Gram| off-diag (T, U, TU):',np.round(G[0,1:],5),' 2^(1-L/2)=',2**(1-L/2),' |cos h|^(L)=%.5f'%abs(np.cos(h))**L,' <X0X1> diag:',np.round(np.diag(X4).real,4))

@@ -2462,3 +2462,21 @@ is (T,τ_h)-invariant, with ω_h(X₀X₁) = ½cos 2h and |ω_h(X₀Y₁)| = ¼|
 **Refined conjecture (replaces unique ergodicity).** For h ∉ (π/4)ℤ the (T,τ_h)-invariant states are exactly the segment {(1−p)·tr + p·ω_h : 0 ≤ p ≤ 1}. Equivalently, strong ETH holds for every observable A with ω_h(A) = tr(A) — in particular for Z₀ and all single-site observables, the rays, and every Pauli string not in the dimer stabilizer algebras — and for every eigenvector orthogonal to the 4-dimensional multiplet. In GNS terms: the Φ-invariant vectors are spanned by Ω and the dimer-stabilizer gliders, so the reduction R2.33 should be re-run with "ergodic modulo the multiplet".
 
 **Statements in the repo that must be revised.** Any claim or working hypothesis of unique ergodicity / trivial chiral tail / factoriality on B₊ "for h outside a countable set" (STATUS wall section, lightcone_filtration P-programme, the collaborator's Stage II target and Corollary "Φ-ergodic ⇒ ω(Z₀) = 0" as a route to full strong ETH). Unaffected: all unconditional identities and bounds, fixed-field rigidity of conserved charges (ω_h is a state, not a charge), the χ = 2 one-site-unit-cell MPS rigidity (ψ_h has a two-site unit cell), and every certified bound on ω(Z₀).
+
+## R2.55 Why the scar exists (brickwork picture), uniqueness among dressed product states, and the finite-ring statement
+
+**Dressed frame.** Put 𝒟_e := ∏_{even bonds}D, 𝒟_o := ∏_{odd bonds}D. For any vector χ,
+ U_h·𝒟_e†χ = 𝒟_o†·[∏_{odd bonds} G]·χ, U_h·𝒟_o†χ = 𝒟_e†·[∏_{even bonds} G]·χ, G := D(k⊗k)D·(F⊗F) ∝ SWAP·e^{iπ/4 X⊗X}·(kF ⊗ kF).
+So in the alternately dressed frame the self-dual KIM is a brickwork circuit of the gate G: every qubit gets the local unitary kF, neighbours interact by the X-diagonal phase e^{iπ/4XX}, and the SWAP makes the two sublattices counter-propagate.
+
+**Mechanism.** e^{iπ/4XX}(|s⟩ ⊗ w) = |s⟩ ⊗ e^{isπ/4X}w: a qubit that is in an X-eigenstate at a crossing ("control") passes through and only applies a local rotation to its partner ("target"). In Ψ_h the two sublattices alternate as controls: a qubit in F†|−⟩ becomes |−⟩ after kF (control), and at the next crossing it is the target of a "−" control, which sends kF|−⟩ to e^{−iπ/4X}kF|−⟩ ∝ XF|−⟩ ∝ F†|−⟩. Nothing ever entangles in the dressed frame. That is the whole proof of R2.53.
+
+**Proposition (uniqueness among dressed product states).** Let sin 2h ≠ 0. If χ is a product of single-site vectors and the dressed-frame evolution of χ stays a product for four consecutive steps, then (up to the two sublattice labellings and phases) χ is the all-(F†|−⟩, |−⟩) configuration, i.e. 𝒟†χ ∈ {Ψ_h, its T/U images}.
+*Proof.* Each crossing needs a control. A control leaves as k|s⟩ ∝ |s⟩, and F|s⟩ is not an X-eigenstate when sin 2h ≠ 0, so no qubit controls at two consecutive steps; hence its next partner must control, and by propagation along the chain one sublattice controls at odd steps and the other at even steps. A target with state |s⟩ meeting a control of sign s′ becomes e^{is′π/4X}kF|s⟩, which is of the required pre-control form F†|·⟩ iff s′ = −. Applying this at two consecutive steps forces every sign to be −. ∎
+
+**Finite rings (exact overlaps; code/dimer_scar_symmetry_closure.py, h = 1.1, L = 8, 10, 12).**
+ |⟨Ψ|UΨ⟩| = 2^{1−L/2}, |⟨Ψ|TUΨ⟩| = |cos h|^L, |⟨Ψ|TΨ⟩| = 0.084, 0.054, 0.010 (exponentially small),
+and X₀X₁ is diagonal in {Ψ, TΨ, UΨ, TUΨ} up to the same exponentially small terms, with diagonal (cos 2h, 0, 0, cos 2h).
+**Corollary.** For every h ∉ (π/2)ℤ and every even L ≥ 6 there are four joint (U_h, T)-eigenvectors (momenta 0, π; U-eigenvalues ±c^{1/2}) with
+ ⟨X₀X₁⟩ = ½cos 2h + O(e^{−γ(h)L}), ⟨X₀Y₁⟩-type values ±¼ sin 2h + O(e^{−γL}),
+half-chain entropy ≤ 3 bits + o(1). So ‖P_𝒦X₀X₁P_𝒦‖ does **not** tend to 0: strong ETH fails on even rings at every such h, with an explicit witness.
