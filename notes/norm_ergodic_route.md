@@ -1705,3 +1705,22 @@ Setup:
 - So T^kQ₋ against X₀ is not a definite sign for k ≥ 1. Ad X₀ does not act on the abelian glider algebra 𝒢_ω as "flip q₀, fix q_k".
 - Z_{−1} anticommutes with all Φ^t(Z₀) (known). Z_{−k} gives a definite commutation only for small t.
 - Constraint: the flip symmetry (R2.16) acts on the central measure of the wedge, not site by site on 𝒢_ω. A proof of (E) via the flip must work at the level of the wedge center.
+
+## R2.22 Exact size of the linear wall at width ≤ 3 (code/linear_closure_w3.py, h = 1.1)
+
+**Inputs.**
+- All relations ω(A) = ω(τ^{±1}A) for Pauli strings A of width ≤ W.
+- T-invariance, by canonical left-justification.
+- Every all-h ray zero known so far: X, ZZ, YY, and the collaborator's YIZ and ZIY.
+
+**Output.**
+- 48 TI classes of width ≤ 3.
+- 5 are forced to zero: exactly the rays.
+- The other 43 span a space of **24 free directions**.
+- The count is the same for W = 3 and W = 4. Adding wider relations brings in new variables at the same rate, so linear invariance is exhausted already at W = 3.
+
+**Meaning.**
+- With the zeros known today, strong ETH on width ≤ 3 is equivalent to 24 linear functionals of ω vanishing.
+- The nearest-neighbour table (z; a, b; x; ω(Y) = −z; three-site relations through z) accounts for part of this space.
+- Factoriality together with the odd-n_XZ witness kills every functional that is the ω-value of an odd chiral string.
+- Next bookkeeping step: express each of the 24 directions as (chiral odd), (chiral even) or (non-chiral). The first class dies under factoriality, so this tells us exactly how much of width-3 strong ETH a proof of (E) would deliver.
