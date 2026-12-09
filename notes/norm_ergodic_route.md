@@ -1035,3 +1035,23 @@ Let ω be (T,τ_h)-invariant, h ∉ (π/2)ℤ. Put a := ω(X₀Y₁) and b := ω
 - At the Clifford points h ∈ (π/2)ℤ the relation in step 2 degenerates (cot h is undefined or 0). This is consistent with the scars.
 
 Next: find one more relation for (a, b). Candidates: the three-site τ-images of X₀Y₁; the joint bootstrap's exact zeros (Lemma G parity rule); and glider orthogonality applied to the vector π(X₀Y₁)Ω.
+
+## a is the Lemma-O direction, and |a|, |b| ≤ 2/π for all h
+
+**Identity.** τ(X₀Y₁) = [−(cX₀ − sY₀)Z₋₁Z₁]·[−Z₁] = Z₋₁(cX₀ − sY₀) = σ⁰, the Lemma-O direction. So
+ a = ω(X₀Y₁) = ω(σ⁰).
+- This agrees with the table: cω(X̃₀) − sω(Ỹ₀) = a(−c + s·cot h) = a.
+- Consequence: the glider direction in C₀ and the two-site sector are one and the same object.
+
+**Dead end.** The Φ-orbit of X₀Y₁ is not a ray. For n ≥ 1, Φⁿ(X₀Y₁) = −Φⁿ(X₀)·Z̃_{n−1}, and these commute pairwise: the two cross pairs contribute signs (−)(−) and (+)(+).
+
+**Theorem (|a| ≤ 2/π).** Let σ_m := T^m(σ⁰) = Z_{m−1}(cX_m − sY_m). These are self-adjoint unitaries; σ_m and σ_{m+1} anticommute (the single overlap is (cX_m − sY_m) against Z_m), and |m − m'| ≥ 2 gives commuting pairs.
+- The relations u_i² = 1 for i ≤ N, {u_i, u_{i+1}} = 0, and [u_i, u_j] = 0 for |i − j| ≥ 2 define a twisted group algebra of ℤ₂^N.
+- For N even the commutation form is the adjacency matrix of the path P_N, which is nonsingular over F₂. So the algebra has a unique irrep: the open critical transverse-field Ising chain with N alternating unit terms.
+- Its Jordan–Wigner single-particle energies are 2cos(πk/(N+1)), so ‖Σ_{m<N} u_m‖ = Σ_{k ≤ N/2} 2cos(πk/(N+1)) = (2/π)(N+1) + O(1).
+- T-invariance gives N·a = ω(Σ_{m<N} σ_m). Hence |a| ≤ (2/π)(1 + O(1/N)), and letting N → ∞, **|a| ≤ 2/π**.
+- The mirror argument gives |b| ≤ 2/π.
+
+Via the table, every non-ray nearest-neighbour Pauli satisfies |ω| ≤ (2/π)·max(1, |cot h|).
+
+**Next.** Strengthen this using the two-parameter family σ^k_m := T^m Φ^k(σ⁰), all of which have ω = a. If the commutation graph on the (k, m) grid is a 2D free-fermion pattern with no flat band at 0, the norm per term → 0 and **a = 0** follows. The step to do is to compute the commutation signs ε((k,m), (k',m')) analytically.
