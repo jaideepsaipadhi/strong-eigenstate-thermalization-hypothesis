@@ -14,7 +14,7 @@ void applyU(cd *v,int inv){ // U = K D ; U^dag = D^* K^dag
 }
 long MASK=0; int inX(long s){ return (s&MASK)==0; }
 int main(int argc,char**argv){
-  L=atoi(argv[1]); h=atof(argv[2]); int t=atoi(argv[3]); N=1L<<L; int fam=argc>4?atoi(argv[4]):0; if(fam==0){for(int j=0;j<L;j+=2) MASK|=1L<<j;} else {srand(fam); int c=0; while(c<L/2){int j=rand()%L; if(!(MASK>>j&1)){MASK|=1L<<j;c++;}}}
+  L=atoi(argv[1]); h=atof(argv[2]); int t=atoi(argv[3]); N=1L<<L; int fam=argc>4?atoi(argv[4]):0; if(fam==-1){MASK=(1L<<L)-1;} else if(fam==0){for(int j=0;j<L;j+=2) MASK|=1L<<j;} else {srand(fam); int c=0; while(c<L/2){int j=rand()%L; if(!(MASK>>j&1)){MASK|=1L<<j;c++;}}}
   ph=malloc(N*sizeof(cd)); cd *v=malloc(N*sizeof(cd));
   for(long s=0;s<N;s++){ double e=0; for(int j=0;j<L;j++){ int z1=(s>>j&1)?-1:1, z2=(s>>((j+1)%L)&1)?-1:1; e+=M_PI/4*z1*z2+h*z1; } ph[s]=cexp(-I*e); }
   srand(1); for(long s=0;s<N;s++) v[s]=inX(s)? (rand()/(double)RAND_MAX-0.5)+I*(rand()/(double)RAND_MAX-0.5):0;
