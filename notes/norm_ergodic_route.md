@@ -56,3 +56,17 @@ The same works for any local O (with constants depending on its support).
 - m₄T⁴ = 21.1, 50.6, 96.5 at T = 4, 6, 8 (h = 1.1), *below* the free values 28, 66, 120 (and far below the classical 40, 96, 176). m₆T⁶ = 133, 533, 1471 vs free 232, 876, 2192. Low moments sit at or below free.
 - Low moments do **not** distinguish h = 0 (m₄T⁴ = 23.9, 60, 112, also ≤ free). The difference between chaotic and glider dynamics enters only at order k ~ T, where gliders produce rare commuting families whose contribution, weighted by 2^n, keeps the norm at 1/√2. **So the Moment Lemma is precisely a statement about 2k-point infinite-temperature correlators at order k ~ T**: exclude "crossing" (commuting-family) contributions of total weight ≥ 2^{−n}. In dual-unitary circuits such correlators are contractions of a folded network with 2k replicas, where non-crossing pairings are the leading diagrams (cf. the free-probability ETH literature and Fava et al. on free independence from chaotic evolution).
 **Status.** This is the most concrete form of the problem yet. Every-eigenstate thermalization with an explicit rate L^{−1/2} follows from a combinatorial bound on multi-time correlation functions of a single spin, with no eigenvectors, nothing past the wrap, and a precise failure mechanism at h = 0. The Moment Lemma at k ~ T is open.
+
+## Toward the Moment Lemma: crossing weights = same-site OTOCs (2026-12-08, `code/otoc.c`)
+**Weaker lemma that suffices.** It is enough that m_{2k} ≤ C_k T^{−k} e^{ck²/T} for k ≤ εT, with any fixed ε > 0. The trace method with k = εT then gives ‖A_T‖ ≤ 2^{1+1/ε} e^{cε/2}/√T = O(T^{−1/2}). So every eigenstate has |⟨n|Z|n⟩| = O(L^{−1/2}), with a worse constant.
+**Mechanism.** In the moment expansion, non-crossing pairings give the free (Catalan) term. Each *crossing* of two pairs at times s, t enters through the four-point function F(|s−t|) = ⟨Z Z(d) Z Z(d)⟩_∞ (same-site OTOC). Free behaviour needs crossings to be penalized: |F(d)| → 0. Commuting pairs (F = +1) are exactly the "classical" contributions that inflate high moments.
+**Data (3 random-state samples, error ≈ .02):**
+| d | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|---|
+| h = 1.1 | −1 | −.31 | −.15 | −.52 | .05 | −.10 | .03 | −.10 |
+| h = 0 | −1 | +1 | −1 | +1 | −1 | +1 | −1 | +1 |
+| π/4 | −1 | −1 | +1 | −1 | −1 | +1 | −1 | −1 |
+- **h = 0:** Z(0) and Z(d) *commute* for every even d (|F| = 1). These are the glider/free-fermion commuting families (Z_c = iγγ, and the evolved Majorana pairs are disjoint), and they are exactly what pins ‖A_T‖ at 1/√2.
+- **π/4:** they commute for d ≡ 0 (mod 3), the same period-3 Clifford structure found at the start (M has order 3 at u = 1).
+- **Generic h = 1.1:** the crossing weight decays, |F(d)| ≲ .1 for d ≥ 5 (with a non-monotone excursion at d = 4).
+**Sub-lemma (target): crossing penalty.** At generic h, |⟨Z Z(d) Z Z(d)⟩_∞| ≤ Ce^{−γd}. This is a same-site OTOC deep inside the light cone of a dual-unitary circuit, a quantity the DU literature computes through light-cone transfer matrices (Claeys–Lamacraft and Bertini–Kos–Prosen-type methods), and it fails exactly at h = 0 and π/4. **Remaining gap:** the Moment Lemma needs control of *all* crossing structures at order k ~ εT (not only pairwise), i.e. a cluster expansion in which each crossing costs ≤ e^{−γ·(time separation)} and the number of crossing patterns at fixed total cost is controlled.
