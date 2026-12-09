@@ -66,3 +66,20 @@ The core step: an *approximate* uncertainty principle whose defect (light-ray co
 1. **Analytic half (FUP):** an operator-norm fractal uncertainty principle for the self-dual KIM leg algebras at generic h. Precedent: Dyatlov–Jin open bakers; obstruction: Demeter (Walsh) ↔ our π/4.
 2. **Entropic half (quasi-factorization):** convert the FUP overlap bound into a von Neumann entropy floor with an additive error. Precedent: LaRacuente quasi-factorization; AN's use of Maassen–Uffink.
 Neither exists for many-body QCA. Half 1 is the genuinely new mathematics; it is where "non-Clifford ⇒ irrational mixing of scales" must be made quantitative.
+
+## FUP probe, first numerics (2026-12-08, `code/fup.c`, C, power iteration)
+Quantity: σ = ‖1_X U^t 1_X‖ with X = {configurations with 0 on every even site}, so |X| = N^{1/2} (δ = ½). At δ = ½ the trivial "flat-matrix" bound gives exponent β := −log₂σ / L ≥ 0, so **any uniform β > 0 is an FUP gain.** A Haar-random unitary gives σ ≈ 2N^{-1/4}, i.e. β ≈ ¼ (shown as "random").
+| L | h=0 | h=π/4 | h=0.3 | h=0.7 | h=1.1 | random β |
+|---|---|---|---|---|---|---|
+| 10 | – | σ=.707 (β .05) | .611 (.07) | .748 (.04) | .500 (.10) | .15 |
+| 12 | – | .500 (.08) | – | – | – | .17 |
+| 14 | 1.000 | .088 (.25) | .417 (.09) | .270 (.13) | .254 (.14) | .18 |
+| 16 | – | .0625 (.25) | – | – | – | .19 |
+| 18 | 1.000 | .0625 (.22) | .299 (.10) | .125 (.17) | .116 (.17) | .19 |
+| 20 | – | .500 (.05) | .322 (.08) | .236 (.10) | .077 (.18) | .20 |
+(t = L throughout; t = 2L at L = 18 gives .129 / .107 for h = .7 / 1.1, essentially unchanged.)
+**Readings.**
+- h = 0: σ = 1 exactly. No uncertainty gain (gliders), as predicted.
+- h = π/4: σ jumps arithmetically with L (½ at L = 12 and 20, 1/√2 at L = 10, but 1/16 at L = 16 and 18). **No uniform FUP at the Clifford point.** This is the Walsh failure (Demeter) and the cat-map "short period" mechanism (Faure–Nonnenmacher–De Bièvre), visible directly.
+- Generic h: β > 0 at every size tested. h = 1.1 climbs steadily to the random value (.10 → .14 → .17 → .18). h = 0.7 and 0.3 are non-monotone (h = 0.7: .17 at L = 18, .10 at L = 20), so uniformity in L is not yet established there. Possible near-resonances.
+**Status.** First evidence that a fractal-uncertainty gain exists at generic h and is absent at h = 0 and π/4. Next: (i) larger L and many porous families (random sublattices, Cantor-type digit sets) to see whether inf_L β stays > 0; (ii) map the h-dependence of inf_L β (are there resonant fields besides 0 and π/4?).
