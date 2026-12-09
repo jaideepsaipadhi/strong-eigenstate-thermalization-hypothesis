@@ -2329,3 +2329,27 @@ i.e. **a glider of value g on the middle line shifts the Φ-frequency by ±2hg b
 **Constraint (for the collaborator's Stage II as well).** Exact vanishing needs a *rigidity* mechanism (uniqueness/equality case), not an inequality: either an unbounded anticommuting family (rays), an ergodic theorem plus the X₀-flip (Lemma U), or a Rudolph-type argument producing invariance under a group that moves Z̃. Uncertainty-based entropy bounds are a valid source of caps and of Stage I, nothing more.
 
 **Summary of the proof effort (R2.35–R2.48).** Established exactly: the reduction strong ETH ⇐ edge ergodicity of Φ in extremal states (R2.33, R2.44); the transverse recursion and dephasing identity (R2.37–R2.41); the inter-line sign rule and Ising-pair structure (R2.46); the infinite-stack marginal formulation (R2.47); quantitative Lemma U and the 1/√2 bounds (R2.45–R2.46). Ruled out as proof routes: single-identity bounds, higher transverse orders, finite numbers of lines, entropy accumulation, U(1) symmetry, self-duality, soft ergodic theory. Not found: the rigidity mechanism itself.
+
+## R2.49 WARNING — possible counterexample at generic h: the chiral-index eigenspace carries non-thermal X₀X₁
+
+Looking for a rigidity mechanism I re-read the collaborator's chiral-involution theorem (clifford_phase_portrait…tex, Thm chiral-inv): for even L, ΣU_hΣ = (−i)^L U_h† forces an exactly degenerate eigenspace 𝒦 = ker(U_h − λ±) of dimension ≥ 2^{L/2−2}, **for every h**. His table caption remarks that X₀X₁ "saturates" inside it. I tested this directly (code/chiral_index_subspace_xx.py): extreme eigenvalues of P_𝒦·(L⁻¹Σ_j X_jX_{j+1})·P_𝒦. The operator is T-invariant and 𝒦 is T-invariant, so the extreme value is attained on a joint (U_h, T)-eigenvector.
+
+| L | h | λ | dim 𝒦_λ | max \|⟨X₀X₁⟩\| | random-subspace scale 2√(d/(L·2^L)) |
+|---|---|---|---|---|---|
+| 6 | 1.1 | ±i | 4, 8 | 0.333, 0.382 | 0.20, 0.29 |
+| 8 | 1.1 | ±1 | 10, 20 | 0.379, 0.329 | 0.14, 0.20 |
+| 10 | 1.1 | ±i | 40, 16 | 0.335, 0.299 | 0.125, 0.079 |
+| 12 | 1.1 | ±1 | 84, 36 | 0.311, 0.325 | 0.083, 0.054 |
+| 10 | 0.3 | ±i | 40, 16 | 0.482, 0.444 | |
+| 10 | 0.7 | ±i | 40, 16 | 0.363, 0.198 | |
+
+(⟨Z₀⟩ = ⟨X₀⟩ = 0 exactly in 𝒦, as his theorem says. At h = 1.1 the extreme values are negative, ≈ −0.3, the same sign as the h = π/4 stabilizer scar's −¼; only a few vectors per eigenspace are extreme.)
+
+**Reading.** At h = 1.1 the maximal |⟨X₀X₁⟩| over exact joint eigenvectors is ≈ 0.31–0.38 for L = 6, 8, 10, 12 with no visible decay, while the scale expected for a structureless subspace of that dimension falls from 0.2 to 0.05–0.08. If this persists as L → ∞ along even L:
+- strong ETH in the literal "every eigenvector" form **fails for X₀X₁ at generic h** (the failure sits in an exactly degenerate, index-protected eigenspace, so it is a statement about eigenvectors chosen inside that eigenspace);
+- weak limits give a (T,τ_h)-invariant state with ω(X₀X₁) ≠ 0, so unique ergodicity and (E_gen) are **false** at generic h, and the "exceptional set" is not countable. This would also explain why no rigidity mechanism could be found.
+- Consistent with every proven result: X₀X₁ is not a ray observable; R2.18 gives ω(X₀X₁) = ω(R_hW) with no bound; ⟨Z₀⟩ = 0 in 𝒦, in line with Z₀ decaying like L^{−0.9} on rings; the reduction R2.33 is unaffected (it is an implication).
+
+**Caveats.** L ≤ 12 only; four sizes. Not a proof. The values could still decay slowly. Odd L has no such eigenspace (Tr Σ = 0), so an "odd-L" or "non-degenerate eigenvector" form of strong ETH may survive.
+
+**What decides it.** (i) L = 14, 16 for 𝒦 (needs a filtered/Krylov projector onto ker(U − λ±), not dense diagonalisation); (ii) an analytic lower bound on ‖P_𝒦 X₀X₁ P_𝒦‖ from the index structure (Σ and RΣ fix X_jX_{j+1}-densities, so a twisted-trace identity may give it); (iii) by R2.33/R2.31 such a state must carry a persistent Φ-glider for the witness X₋₁X₀ — checkable in these eigenvectors.
