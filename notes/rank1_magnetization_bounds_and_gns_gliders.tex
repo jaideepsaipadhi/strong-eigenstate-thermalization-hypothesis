@@ -1,0 +1,357 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Aloc}{\mathcal{A}_{\mathrm{loc}}}
+\newcommand{\Hil}{\mathcal{H}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\RePart}{\operatorname{Re}}
+
+\title{Exact Rank-One Magnetization Bounds, Period-Four Scars at $h=\pi/2$,\\
+and Half-Line GNS Gliders in the Self-Dual Kicked Ising Model}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three unconditional structural results for translation-invariant (TI) Floquet-invariant states of the one-dimensional self-dual kicked Ising model $\tau_h = D_h \circ \alpha_0$ on $\A = \overline{\bigotimes_{j \in \mathbb{Z}} M_2(\mathbb{C})}^{C^*}$:
+\begin{enumerate}
+    \item \textbf{Exact closed-form rank-one magnetization bound for all $h \in \mathbb{R}$.} Using two exact two-site coboundary identities that hold identically on every ring $L \ge 3$, we construct an explicit rank-one two-site operator certificate proving
+    \[
+        |\omega(Z_0)| = |\omega(Y_0)| \le \frac{1}{2}\sqrt{\frac{1 + |\sin h|}{1 + 3|\sin h|}}
+    \]
+    for every $(T,\tau_h)$-invariant state $\omega$ and every $h \in \mathbb{R}$, strictly improving the universal $1/2$ barrier for every $h \notin \pi\mathbb{Z}$ (with a linear cusp $\frac{1}{2} - \frac{1}{2}|h| + O(h^2)$ at $h=0$, reaching $\frac{1}{2\sqrt{2}} \approx 0.3536$ at $h=\pi/2$ and $0.3588$ at $h=1.1$), together with a uniform finite-ring bound $|\langle\psi_L|Z_0|\psi_L\rangle| \le \frac{1}{2}\sqrt{\frac{1+|\sin h|}{1+3|\sin h|}} + (\lfloor(L-2)/2\rfloor+1)^{-1/2}$ for every joint $(U_h, T)$-eigenstate on every ring $L \ge 4$. We also give an independent three-site conditional Bloch-sphere bound $|\omega(Z_0)| \le (1 + \sqrt{1+\sin^2 h})^{-1}$ and report reflection-symmetric five-site TI bootstrap bounds ($0.3103$ at $h=1.1$).
+    \item \textbf{Exact failure of single-site thermalization at $h = \pi/2$.} We construct an explicit period-$4$ product state whose $8$-coset average $\omega_{\pi/2}$ is $(T,\tau_{\pi/2})$-invariant with $\omega_{\pi/2}(Z_0) = +1/4$, completing the Clifford-point phase portrait ($\sup_\omega|\omega(Z_0)| = 1/2$ at $h \equiv 0$, $\ge 1/4$ at $h \equiv \pi/2$, and $= 0$ at $h \equiv \pm\pi/4 \pmod\pi$) and proving that $\sin(2h) \neq 0$ is strictly necessary for single-site magnetization thermalization.
+    \item \textbf{Bochner spectral rigidity and half-line GNS gliders for all $h \in \mathbb{R}$.} From the exact all-$h$ light-cone anticommutation $\{T^{\pm(t-1)}\tau_h^t(Z_0), Z_0\} = 0$ ($t \ge 1$), we prove that the symmetrized Bochner spectral measure $\tilde\mu_\omega$ of $Z_0$ under $(T,\tau_h)$ satisfies $\int_{\{k \pm \theta = 0\}} \cos(k)\,d\tilde\mu_\omega(k,\theta) = 0$, and that any $(T,\tau_h)$-invariant state with $\omega(Z_0) \neq 0$ supports exact left- and right-moving half-line gliders $Q_\pm \in \pi_\omega(\A)''$ obeying $\tau_h(Q_\pm) = T^{\mp 1}(Q_\pm)$ and an exact recursive boundary factorization.
+\end{enumerate}
+\end{abstract}
+
+\section{Setup and Notation}
+
+Let $\A = \overline{\bigotimes_{j\in\mathbb{Z}} M_2(\mathbb{C})}^{C^*}$ be the UHF algebra of the one-dimensional spin-$1/2$ chain with single-site Pauli operators $X_j, Y_j, Z_j$, right translation $T(A_j) = A_{j+1}$, and unique tracial state $\omega_\infty$. The self-dual kicked Ising Floquet automorphism $\tau_h = D_h \circ \alpha_0$ ($h \in \mathbb{R}$) acts on single-site generators by
+\begin{align}
+    \tau_h(X_j) &= -Z_{j-1}(\cos(2h)\,X_j - \sin(2h)\,Y_j)Z_{j+1}, \label{eq:tauX}\\
+    \tau_h(Y_j) &= -Z_j, \label{eq:tauY}\\
+    \tau_h(Z_j) &= -Z_{j-1}(\sin(2h)\,X_j + \cos(2h)\,Y_j)Z_{j+1}. \label{eq:tauZ}
+\end{align}
+On a periodic ring of length $L$, $\tau_h$ is implemented by conjugation with
+\[
+    U_h = \exp\!\Bigl(-i\frac{\pi}{4}\sum_{j=0}^{L-1} X_j\Bigr)\exp\!\Bigl(-i\frac{\pi}{4}\sum_{j=0}^{L-1} Z_j Z_{j+1} - i h \sum_{j=0}^{L-1} Z_j\Bigr),
+\]
+which commutes with the cyclic shift $T$.
+
+Recall from the all-$h$ light-cone anticommutation theorem (Theorem~2.2 of \texttt{lightcone\_strong\_eth.tex}) that for every $h \in \mathbb{R}$ and every $(T,\tau_h)$-invariant state $\omega$ on $\A$,
+\begin{equation}\label{eq:exact-zeros-prev}
+    \omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0, \qquad \omega(Y_0) = -\omega(Z_0),
+\end{equation}
+and on every periodic ring $L \ge 3$, every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$ satisfies
+\begin{equation}\label{eq:finite-ring-prev}
+    |\langle\psi_L|X_0|\psi_L\rangle| \le \bigl(\lfloor(L-1)/2\rfloor + 1\bigr)^{-1/2}, \qquad
+    |\langle\psi_L|Z_0 Z_1|\psi_L\rangle|,\,|\langle\psi_L|Y_0 Y_1|\psi_L\rangle| \le \bigl(\lfloor(L-2)/2\rfloor + 1\bigr)^{-1/2}.
+\end{equation}
+
+\section{Exact Two-Site Coboundaries and the Universal Rank-One Bound}
+
+\subsection{Non-expanding two-site coboundaries}
+
+A key structural feature of \eqref{eq:tauX}--\eqref{eq:tauZ} is that products containing $Y$ at an endpoint cancel the adjacent light-cone $Z$ factor, producing exact two-site identities.
+
+\begin{lemma}[Exact two-site coboundaries]\label{lem:2site-coboundaries}
+For every $h \in \mathbb{R}$,
+\begin{align}
+    \tau_h(Z_0 Y_1) &= Z_{-1}(\sin(2h)\,X_0 + \cos(2h)\,Y_0), &
+    \tau_h(Y_0 Z_1) &= (\sin(2h)\,X_1 + \cos(2h)\,Y_1)Z_2, \label{eq:tauZY}\\
+    \tau_h(X_0 Y_1) &= Z_{-1}(\cos(2h)\,X_0 - \sin(2h)\,Y_0), &
+    \tau_h(Y_0 X_1) &= (\cos(2h)\,X_1 - \sin(2h)\,Y_1)Z_2. \label{eq:tauXY}
+\end{align}
+Consequently, for every $h \notin \pi\mathbb{Z}$ and every $(T,\tau_h)$-invariant state $\omega$ on $\A$ (and identically for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$ on every periodic ring $L \ge 3$),
+\begin{align}
+    \sin(h)\,\omega(Z_0 Y_1) - \cos(h)\,\omega(Z_0 X_1) &= 0, &
+    \sin(h)\,\omega(Y_0 Z_1) - \cos(h)\,\omega(X_0 Z_1) &= 0, \label{eq:rel1}\\
+    \omega(X_0 Y_1) + \omega(Z_0 X_1) &= 0, &
+    \omega(Y_0 X_1) + \omega(X_0 Z_1) &= 0. \label{eq:rel2}
+\end{align}
+\end{lemma}
+
+\begin{proof}
+Multiplying \eqref{eq:tauZ} at site $0$ with \eqref{eq:tauY} at site $1$ cancels $Z_1^2 = I$:
+\[
+    \tau_h(Z_0 Y_1) = \bigl(-Z_{-1}(\sin(2h)X_0 + \cos(2h)Y_0)Z_1\bigr)(-Z_1) = Z_{-1}(\sin(2h)X_0 + \cos(2h)Y_0).
+\]
+Multiplying \eqref{eq:tauX} at site $0$ with \eqref{eq:tauY} at site $1$ similarly yields the first identity in \eqref{eq:tauXY}; spatial reflection $j \mapsto 1-j$ gives the remaining two identities.
+
+Let $\omega$ be $(T,\tau_h)$-invariant (or $\omega = \langle\psi_L|\cdot|\psi_L\rangle$ on a ring $L \ge 3$). Applying $\omega$ to \eqref{eq:tauZY} and using $\omega \circ T = \omega$ yields
+\[
+    (1 - \cos(2h))\,\omega(Z_0 Y_1) = \sin(2h)\,\omega(Z_0 X_1).
+\]
+Using $1 - \cos(2h) = 2\sin^2 h$ and $\sin(2h) = 2\sin h\cos h$, and dividing by $2\sin h \neq 0$ for $h \notin \pi\mathbb{Z}$, gives the first relation in \eqref{eq:rel1}. Substituting $\omega(Z_0 Y_1) = r\cos h$ and $\omega(Z_0 X_1) = r\sin h$ (for $r \in \mathbb{R}$) into $\omega$ of \eqref{eq:tauXY} gives
+\[
+    \omega(X_0 Y_1) = \cos(2h)\,r\sin h - \sin(2h)\,r\cos h = r\sin(h - 2h) = -r\sin h = -\omega(Z_0 X_1),
+\]
+establishing the first relation in \eqref{eq:rel2}. Reflection symmetry yields the second relations.
+\end{proof}
+
+\subsection{Exact rank-one two-site certificate}
+
+\begin{theorem}[Universal closed-form rank-one magnetization bound]\label{thm:rank1}
+For every $h \in \mathbb{R}$ and every $(T,\tau_h)$-invariant state $\omega$ on $\A$,
+\begin{equation}\label{eq:rank1-inf}
+    |\omega(Z_0)| = |\omega(Y_0)| \le \lambda(h) := \frac{1}{2}\sqrt{\frac{1 + |\sin h|}{1 + 3|\sin h|}}.
+\end{equation}
+Moreover, on every periodic ring of length $L \ge 4$, every $h \in \mathbb{R}$, and every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\begin{equation}\label{eq:rank1-ring}
+    |\langle\psi_L|Z_0|\psi_L\rangle| = |\langle\psi_L|Y_0|\psi_L\rangle| \le \frac{1}{2}\sqrt{\frac{1 + |\sin h|}{1 + 3|\sin h|}} + \frac{1}{\sqrt{\lfloor(L-2)/2\rfloor + 1}}.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+If $h \in \pi\mathbb{Z}$, then $\sin h = 0$ and $\lambda(h) = 1/2$, so \eqref{eq:rank1-inf} and \eqref{eq:rank1-ring} reduce to Theorem~2.3 of \texttt{lightcone\_strong\_eth.tex}. Assume henceforth that $h \notin \pi\mathbb{Z}$, and set $s := |\sin h| \in (0, 1]$.
+
+Introduce the rotated single-qubit orthonormal Pauli triple
+\[
+    D := \frac{Y - Z}{\sqrt{2}}, \qquad E := \frac{Y + Z}{\sqrt{2}}, \qquad X,
+\]
+which satisfies $D^2 = E^2 = X^2 = I$, $\{D, E\} = \{E, X\} = \{X, D\} = 0$, and $[D, E] = 2i X$. Let $\{|+\rangle, |-\rangle\}$ be an orthonormal eigenbasis of $D$ in which $D = \sigma_z$, $E = \sigma_x$, and $X = \sigma_y$. In this basis,
+\begin{align*}
+    Y_0 - Z_0 &= \sqrt{2}\,D_0, &
+    Z_0 Z_1 + Y_0 Y_1 &= E_0 E_1 + D_0 D_1, &
+    Z_0 Z_1 - Y_0 Y_1 &= -(D_0 E_1 + E_0 D_1),\\
+    X_0 X_1 &= X_0 X_1, &
+    Z_0 Y_1 + Y_0 Z_1 &= E_0 E_1 - D_0 D_1, &
+    (Z_0 - Y_0)X_1 + X_0(Z_1 - Y_1) &= -\sqrt{2}(D_0 X_1 + X_0 D_1).
+\end{align*}
+Define the real parameters
+\[
+    u := \sqrt{\frac{1 + 3s}{2(1 + s)}} \in \Bigl(\frac{1}{\sqrt{2}}, 1\Bigr], \qquad
+    a := \frac{1 + u}{2}, \qquad c := \frac{1 - u}{2}, \qquad
+    b := \sqrt{2ac} = \sqrt{\frac{1 - u^2}{2}} = \frac{1}{2}\sqrt{\frac{1 - s}{1 + s}},
+\]
+so that $a + c = 1$, $a - c = u$, $a^2 + b^2 + c^2 = (a+c)^2 = 1$, and
+\begin{equation}\label{eq:lam-u}
+    \lambda(h) = \frac{1}{2\sqrt{2}\,u}.
+\end{equation}
+Let $\eta := -1$ if $\sin h \cos h \ge 0$ and $\eta := +1$ if $\sin h \cos h < 0$, and define the symmetric two-qubit unit vector
+\[
+    |\phi(h)\rangle := a\,|++\rangle + i\eta b\,\frac{|+-\rangle + |-+\rangle}{\sqrt{2}} + c\,|--\rangle \in \mathbb{C}^2 \otimes \mathbb{C}^2.
+\]
+Direct computation in the $(D, E, X) = (\sigma_z, \sigma_x, \sigma_y)$ basis gives:
+\begin{align}
+    \langle\phi|D_0|\phi\rangle = \langle\phi|D_1|\phi\rangle &= a^2 - c^2 = u, \qquad
+    \langle\phi|E_0|\phi\rangle = \langle\phi|E_1|\phi\rangle = 0, \label{eq:phi-DE}\\
+    \langle\phi|X_0|\phi\rangle = \langle\phi|X_1|\phi\rangle &= -\eta\sqrt{2}\,b(a - c) = -\eta\sqrt{2}\,bu, \label{eq:phi-X}\\
+    \langle\phi|X_0 X_1|\phi\rangle &= b^2 - 2ac = 0, \label{eq:phi-XX}\\
+    \langle\phi|(E_0 E_1 + D_0 D_1)|\phi\rangle &= 4ac + (a - c)^2 = (a + c)^2 = 1, \label{eq:phi-ZZYY}\\
+    \langle\phi|(D_0 E_1 + E_0 D_1)|\phi\rangle &= 0, \label{eq:phi-diff}\\
+    \langle\phi|(E_0 E_1 - D_0 D_1)|\phi\rangle &= 4ac - (a - c)^2 = 1 - 2u^2 = -\frac{2s}{1 + s}, \label{eq:phi-ZY}\\
+    \langle\phi|(D_0 X_1 + X_0 D_1)|\phi\rangle &= 2\eta\sqrt{2}\,b(a + c) = 2\eta\sqrt{2}\,b = \eta\sqrt{\frac{2(1 - s)}{1 + s}}, \label{eq:phi-DX}
+\end{align}
+where \eqref{eq:phi-DX} follows from $(\sigma_z\sigma_y + \sigma_y\sigma_z)|++\rangle = (\sigma_z\sigma_y + \sigma_y\sigma_z)|--\rangle = i\sqrt{2}\,\frac{|+-\rangle+|-+\rangle}{\sqrt{2}}$.
+Consider the symmetric two-site operator
+\begin{align*}
+    v_\perp(h) &:= \cos(h)(Z_0 Y_1 + Y_0 Z_1) + \sin(h)\bigl(Z_0 X_1 + X_0 Z_1 - X_0 Y_1 - Y_0 X_1\bigr)\\
+               &= \cos(h)(E_0 E_1 - D_0 D_1) - \sqrt{2}\sin(h)(D_0 X_1 + X_0 D_1).
+\end{align*}
+Since $\sqrt{1 - s^2} = |\cos h|$ and $\eta\sin h|\cos h| = -s\cos h$, \eqref{eq:phi-ZY}--\eqref{eq:phi-DX} yield
+\[
+    \langle\phi|v_\perp(h)|\phi\rangle
+    = -\frac{2s\cos h}{1 + s} - \frac{2\eta\sin h|\cos h|}{1 + s} = 0.
+\]
+
+Now define the self-adjoint two-site certificate
+\[
+    M_2(h) := \lambda(h)\bigl(I - 4|\phi(h)\rangle\langle\phi(h)|\bigr).
+\]
+Its eigenvalues are $\{-3\lambda(h), \lambda(h), \lambda(h), \lambda(h)\}$, so $M_2(h) \le \lambda(h) I$ in operator order. Expanding $M_2(h)$ in the $16$-element Pauli basis using $c_{PQ} = \frac{1}{4}\Tr(M_2(h)(P \otimes Q)) = -\lambda(h)\langle\phi|P \otimes Q|\phi\rangle$ for $P \otimes Q \neq I$:
+\begin{enumerate}
+    \item By \eqref{eq:lam-u} and \eqref{eq:phi-DE}, $c_{Z_0} = c_{Z_1} = \frac{\lambda(h)}{\sqrt{2}}u = \frac{1}{4}$ and $c_{Y_0} = c_{Y_1} = -\frac{1}{4}$, so the $(Z, Y)$ one-site part of $M_2(h)$ is exactly $\frac{1}{4}(Z_0 + Z_1 - Y_0 - Y_1)$.
+    \item By \eqref{eq:phi-XX}, $c_{X_0 X_1} = 0$.
+    \item By symmetry of $|\phi(h)\rangle$ and $\langle\phi|v_\perp(h)|\phi\rangle = 0$, the symmetric span of $\{Z_0 Y_1 + Y_0 Z_1, Z_0 X_1 + X_0 Z_1, X_0 Y_1 + Y_0 X_1\}$ in $M_2(h)$ is orthogonal to $v_\perp(h)$, hence lies in the two-dimensional span of the exact two-site coboundaries \eqref{eq:rel1}--\eqref{eq:rel2}.
+    \item The remaining nonzero Pauli terms of $M_2(h)$ are solely $X_0, X_1, Z_0 Z_1, Y_0 Y_1$, with coefficients
+    \begin{equation}\label{eq:err-coeffs}
+        |c_{X_0}| = |c_{X_1}| = \lambda(h)\sqrt{2}\,bu = \frac{b}{2} = \frac{1}{4}\sqrt{\frac{1 - s}{1 + s}}, \qquad
+        c_{Z_0 Z_1} = c_{Y_0 Y_1} = -\frac{\lambda(h)}{2} = -\frac{1}{4}\sqrt{\frac{1 + s}{1 + 3s}}.
+    \end{equation}
+\end{enumerate}
+For any $(T,\tau_h)$-invariant state $\omega$, \eqref{eq:exact-zeros-prev} and Lemma~\ref{lem:2site-coboundaries} imply $\omega(M_2(h)) = \omega(Z_0)$, so $\omega(Z_0) \le \lambda(h)$. Swapping $a \leftrightarrow c$ in $|\phi(h)\rangle$ (keeping $b$ and $\eta$ unchanged) replaces $u$ by $-u$ in \eqref{eq:phi-DE}, which negates $c_{Z_0}, c_{Z_1}, c_{Y_0}, c_{Y_1}$ while preserving \eqref{eq:phi-XX} and $\langle\tilde\phi|v_\perp(h)|\tilde\phi\rangle = 0$; this yields $-\omega(Z_0) \le \lambda(h)$ and proves \eqref{eq:rank1-inf}.
+
+For a joint $(U_h, T)$-eigenstate $|\psi_L\rangle$ on a ring $L \ge 4$, Lemma~\ref{lem:2site-coboundaries} holds with zero error, and the remaining four terms satisfy
+\[
+    |c_{X_0}| + |c_{X_1}| + |c_{Z_0 Z_1}| + |c_{Y_0 Y_1}|
+    = \frac{1}{2}\sqrt{\frac{1 - s}{1 + s}} + \frac{1}{2}\sqrt{\frac{1 + s}{1 + 3s}} \le \frac{1}{2} + \frac{1}{2} = 1.
+\]
+Combining this with \eqref{eq:finite-ring-prev} yields \eqref{eq:rank1-ring}.
+\end{proof}
+
+\subsection{Independent three-site conditional Bloch-sphere bound and $W=5$ bootstrap}
+
+We record a complementary three-site bound that uses only $\omega(Z_0 Z_1) = 0$, $\omega(X_1) = 0$, $\omega(\tau_h(X_1)) = 0$, and $\omega(\tau_h(Z_1)) = \omega(Z_1)$ (without Lemma~\ref{lem:2site-coboundaries}).
+
+\begin{proposition}[Three-site conditional Bloch-sphere bound]\label{prop:bloch}
+For every $h \in \mathbb{R}$ and every $(T,\tau_h)$-invariant state $\omega$,
+\[
+    |\omega(Z_0)| \le \frac{1}{1 + \sqrt{1 + \sin^2 h}}.
+\]
+\end{proposition}
+
+\begin{proof}
+Set $m := |\omega(Z_0)|$ (assuming $\omega(Z_0) = m \ge 0$ without loss of generality by replacing $Z_j, Y_j \mapsto -Z_j, -Y_j$ in the argument). Let $P_{\epsilon_0 \epsilon_2} := \frac{1}{4}(I + \epsilon_0 Z_0)(I + \epsilon_2 Z_2)$ for $\epsilon_0, \epsilon_2 \in \{\pm 1\}$, with $p_{\epsilon_0 \epsilon_2} := \omega(P_{\epsilon_0 \epsilon_2})$ and $z_{\epsilon_0 \epsilon_2} := \omega(P_{\epsilon_0 \epsilon_2} Z_1)$. By $T$-invariance, $p_{+-} = p_{-+} =: q$, $p_{++} - p_{--} = m$, and $p_{++} + p_{--} = 1 - 2q$; set $x := 2q \in [0, 1 - m]$. From $\omega(Z_0 Z_1) = \omega(Z_1 Z_2) = 0$ and $\omega(Z_1) = m$, we obtain $z_{++} = z_{--}$ and $z_{+-} = z_{-+}$ with $2z_{++} + 2z_{+-} = m$. Since $|z_{++}| = |z_{--}| \le p_{--} = (1 - x - m)/2$, we have $2z_{+-} \ge 2m + x - 1$.
+
+On the projection $P_- := P_{+-} + P_{-+} = \frac{1}{2}(I - Z_0 Z_2)$, the rotated Paulis $B_1(h) := \sin(2h)X_1 + \cos(2h)Y_1$ and $A_1(h) := \cos(2h)X_1 - \sin(2h)Y_1$ commute with $P_-$ and form an orthonormal Pauli triple with $Z_1$. From $\tau_h(Z_1) = -Z_0 B_1(h) Z_2$ and $\tau_h(X_1) = -Z_0 A_1(h) Z_2$ together with $\omega(X_1) = 0$ and $\omega(Y_1) = -m$, we obtain
+\[
+    \omega(P_- B_1(h)) = \frac{1 - \cos(2h)}{2}\,m = \sin^2(h)\,m, \qquad
+    \omega(P_- A_1(h)) = \frac{\sin(2h)}{2}\,m = \sin(h)\cos(h)\,m.
+\]
+Hence the Bloch-sphere inequality on $P_-$ gives
+\[
+    (2z_{+-})^2 + (\sin^2(h)\,m)^2 + (\sin(h)\cos(h)\,m)^2 = (2z_{+-})^2 + \sin^2(h)\,m^2 \le x^2.
+\]
+In particular, $x \ge |\sin h|\,m$. If $2m + x - 1 \le 0$, then $(2 + |\sin h|)m \le 1$, which is stronger than $m \le (1 + \sqrt{1+\sin^2 h})^{-1}$. If $2m + x - 1 > 0$, then $(2m + x - 1)^2 - x^2 + \sin^2(h)\,m^2 \le 0$; since $2m - 1 \le 0$, the left-hand side is minimized at $x = 1 - m$, yielding $\sin^2(h)\,m^2 + 2m - 1 \le 0$ and therefore $m \le (1 + \sqrt{1+\sin^2 h})^{-1}$.
+\end{proof}
+
+Table~\ref{tab:bounds} compares the closed-form bounds of Theorem~\ref{thm:rank1} and Proposition~\ref{prop:bloch} with the reflection-symmetric $W=5$ TI coboundary bootstrap (incorporating $T(P)-P$, all non-expanding $\tau_h(P)-P$, $\tau_h^2(P)-P$ on site $2$, and the exact zeros \eqref{eq:exact-zeros-prev} and \eqref{eq:rel1}--\eqref{eq:rel2}; verified in \texttt{code/rank1\_magnetization\_bound.py}).
+
+\begin{table}[h]
+\centering
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+$h$ & 3-site Bloch (Prop.~\ref{prop:bloch}) & Rank-1 2-site (Thm.~\ref{thm:rank1}) & $W=5$ TI bootstrap & Exact known $\sup_\omega|\omega(Z_0)|$ \\
+\midrule
+$0$ & $0.500000$ & $0.500000$ & $0.500575$ & $= 1/2$ \\
+$0.3$ & $0.489536$ & $0.414340$ & $0.374434$ & open \\
+$\pi/4$ & $0.449490$ & $0.369770$ & $0.315422$ & $= 0$ \\
+$1.1$ & $0.427442$ & $0.358750$ & $0.310257$ & open \\
+$\pi/2$ & $0.414214$ & $0.353553$ & $0.325131$ & $\ge 1/4$ (Thm.~\ref{thm:pi-half-scar}) \\
+\bottomrule
+\end{tabular}
+\caption{Comparison of analytical and numerical upper bounds on $|\omega(Z_0)|$ across $h$. Notice that by $W=5$, the non-Clifford point $h=1.1$ ($0.3103$) and $h=\pi/4$ ($0.3154$) both drop below the free-fermion Clifford point $h=\pi/2$ ($0.3251$).}
+\label{tab:bounds}
+\end{table}
+
+\section{Exact Failure of Single-Site Thermalization at $h = \pi/2$}
+
+Theorem~\ref{thm:rank1} beats $1/2$ for every $h \notin \pi\mathbb{Z}$, including $h = \pi/2$ where it gives $\frac{1}{2\sqrt{2}} \approx 0.3536$. One might ask whether $\omega(Z_0) = 0$ holds at $h = \pi/2$ as it does at $h = \pi/4$. The following theorem rules this out.
+
+\begin{theorem}[Period-four magnetized scar at $h = \pi/2$]\label{thm:pi-half-scar}
+At $h = \pi/2$, let $|\psi_{\pi/2}\rangle := \bigotimes_{k \in \mathbb{Z}} |0\rangle_{4k} \otimes |+_y\rangle_{4k+1} \otimes |0\rangle_{4k+2} \otimes |-_y\rangle_{4k+3}$ be the period-$4$ pure product state with $Z_{4k} = +1$, $Y_{4k+1} = +1$, $Z_{4k+2} = +1$, and $Y_{4k+3} = -1$. Then its pure state $\omega_\psi$ satisfies
+\[
+    \omega_\psi \circ \tau_{\pi/2}^2 = \omega_\psi \circ T^2.
+\]
+Consequently, the $8$-coset average
+\[
+    \omega_{\pi/2} := \frac{1}{8}\sum_{a=0}^{3}\sum_{b=0}^{1} \omega_\psi \circ T^a \circ \tau_{\pi/2}^b
+\]
+is a $(T,\tau_{\pi/2})$-invariant state on $\A$ with
+\[
+    \omega_{\pi/2}(Z_0) = +\frac{1}{4}, \qquad \omega_{\pi/2}(Y_0) = -\frac{1}{4}.
+\]
+\end{theorem}
+
+\begin{proof}
+At $h = \pi/2$, $\cos(2h) = -1$ and $\sin(2h) = 0$, so \eqref{eq:tauY}--\eqref{eq:tauZ} become $\tau_{\pi/2}(Y_j) = -Z_j$ and $\tau_{\pi/2}(Z_j) = +Z_{j-1} Y_j Z_{j+1}$. Since $\tau_{\pi/2}$ is Clifford, $\omega_\psi \circ \tau_{\pi/2}$ is uniquely determined by the single-site stabilizers whose images under $\tau_{\pi/2}$ have expectation $\pm 1$ in $\omega_\psi$:
+\begin{itemize}
+    \item $\omega_\psi(\tau_{\pi/2}(Y_{4k+1})) = -\omega_\psi(Z_{4k+1}) = 0$, while $\omega_\psi(\tau_{\pi/2}(Z_{4k+1})) = \omega_\psi(Z_{4k} Y_{4k+1} Z_{4k+2}) = (+1)(+1)(+1) = +1$, and similarly $\omega_\psi(\tau_{\pi/2}(Z_{4k+3})) = (+1)(-1)(+1) = -1$.
+    \item $\omega_\psi(\tau_{\pi/2}(Y_{4k})) = -\omega_\psi(Z_{4k}) = -1$ and $\omega_\psi(\tau_{\pi/2}(Y_{4k+2})) = -\omega_\psi(Z_{4k+2}) = -1$.
+\end{itemize}
+Thus $\omega_1 := \omega_\psi \circ \tau_{\pi/2}$ is the pure product state stabilized by $Y_{4k} = -1$, $Z_{4k+1} = +1$, $Y_{4k+2} = -1$, $Z_{4k+3} = -1$. Notice that the average magnetization of $\omega_1$ over a period of $4$ sites is $\frac{1}{4}(0 + 1 + 0 - 1) = 0$, whereas that of $\omega_\psi$ is $\frac{1}{4}(1 + 0 + 1 + 0) = +1/2$.
+
+Applying $\tau_{\pi/2}$ a second time to $\omega_1$:
+\begin{itemize}
+    \item $\omega_1(\tau_{\pi/2}(Y_{4k+1})) = -\omega_1(Z_{4k+1}) = -1$ and $\omega_1(\tau_{\pi/2}(Y_{4k+3})) = -\omega_1(Z_{4k+3}) = +1$;
+    \item $\omega_1(\tau_{\pi/2}(Z_{4k})) = \omega_1(Z_{4k-1} Y_{4k} Z_{4k+1}) = (-1)(-1)(+1) = +1$ and $\omega_1(\tau_{\pi/2}(Z_{4k+2})) = \omega_1(Z_{4k+1} Y_{4k+2} Z_{4k+3}) = (+1)(-1)(-1) = +1$.
+\end{itemize}
+This pure product state is stabilized by $Z_{4k} = +1$, $Y_{4k+1} = -1$, $Z_{4k+2} = +1$, $Y_{4k+3} = +1$, which is precisely $\omega_\psi \circ T^2$. Therefore $\omega_{\pi/2}$ is invariant under both $T$ and $\tau_{\pi/2}$, and
+\[
+    \omega_{\pi/2}(Z_0) = \frac{1}{2}\Bigl(\frac{1}{4}\sum_{a=0}^3 \omega_\psi(Z_a) + \frac{1}{4}\sum_{a=0}^3 \omega_1(Z_a)\Bigr) = \frac{1}{2}\Bigl(\frac{1}{2} + 0\Bigr) = +\frac{1}{4},
+\]
+with $\omega_{\pi/2}(Y_0) = -\omega_{\pi/2}(Z_0) = -1/4$.
+\end{proof}
+
+\begin{remark}[Clifford phase portrait and necessity of $\sin(2h) \neq 0$]
+Together with $\omega_0(Z_0) = 1/2$ at $h=0$ and $\omega(Z_0) = 0$ at $h=\pi/4$, Theorem~\ref{thm:pi-half-scar} shows that $\sup_\omega |\omega(Z_0)|$ equals $1/2$ at $h \equiv 0$, is at least $1/4$ (and at most $0.3251$) at $h \equiv \pi/2$, and vanishes at $h \equiv \pm\pi/4 \pmod\pi$. In particular, any proof of $\omega(Z_0) = 0$ for generic $h$ must fail at both free-fermion points $h \equiv 0, \pi/2 \pmod\pi$, i.e., it must genuinely use $\sin(2h) \neq 0$.
+\end{remark}
+
+\section{All-$h$ Bochner Spectral Rigidity and Half-Line GNS Gliders}
+
+We now establish an exact spectral and operator-algebraic obstruction to $\omega(Z_0) \neq 0$ valid for every $h \in \mathbb{R}$.
+
+\begin{lemma}[Exact all-$h$ light-cone anticommutation for $Z_0$]\label{lem:lc-anti}
+For every $h \in \mathbb{R}$ and every integer $t \ge 1$,
+\begin{equation}\label{eq:lc-anti}
+    \bigl\{T^{-(t-1)}\tau_h^t(Z_0),\, Z_0\bigr\} = 0 \qquad \text{and} \qquad \bigl\{T^{+(t-1)}\tau_h^t(Z_0),\, Z_0\bigr\} = 0.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+For every $n \ge 0$, $\tau_h^n(Z_0)$ is supported on $[-n, n]$, and its rightmost factor at site $+n$ is purely $Z_n$ (by induction using \eqref{eq:tauX}--\eqref{eq:tauZ}, since only the rightmost site $n$ contributes to site $n+1$, and $\tau_h(Z_n)$ puts $Z_{n+1}$ there). Therefore $T^{-n}\tau_h^n(Z_0)$ is supported on $[-2n, 0]$ with purely $Z_0$ at site $0$, so it anticommutes with $Y_0$:
+\[
+    \bigl\{T^{-n}\tau_h^n(Z_0),\, Y_0\bigr\} = 0 \qquad \forall n \ge 0.
+\]
+Applying the $*$-automorphism $\tau_h$ to both sides and using $\tau_h(Y_0) = -Z_0$ gives $\{T^{-n}\tau_h^{n+1}(Z_0), Z_0\} = 0$ for all $n \ge 0$; setting $t = n + 1$ yields the first identity in \eqref{eq:lc-anti}. Spatial reflection yields the second.
+\end{proof}
+
+\begin{theorem}[Bochner spectral rigidity for all $h \in \mathbb{R}$]\label{thm:bochner}
+Let $\omega$ be any $(T,\tau_h)$-invariant state on $\A$, and let $\tilde\mu_\omega$ be the symmetrized Bochner probability measure on $\mathbb{T}^2 = [-\pi, \pi)^2$ representing the real correlation function
+\[
+    \RePart\,\omega\bigl(Z_0\,T^x \tau_h^t(Z_0)\bigr) = \int_{\mathbb{T}^2} \cos(x k + t \theta)\,d\tilde\mu_\omega(k, \theta), \qquad (x, t) \in \mathbb{Z}^2.
+\]
+Then for every $h \in \mathbb{R}$,
+\begin{equation}\label{eq:bochner-id}
+    \int_{\{k + \theta = 0\}} \cos(k)\,d\tilde\mu_\omega(k, \theta) = 0
+    \qquad \text{and} \qquad
+    \int_{\{k - \theta = 0\}} \cos(k)\,d\tilde\mu_\omega(k, \theta) = 0.
+\end{equation}
+In particular, if $\omega(Z_0) \neq 0$, then $\tilde\mu_\omega$ must assign mass at least $\omega(Z_0)^2$ to each of the two light-cone arcs $\{k + \theta = 0,\; \cos k < 0\}$ and $\{k - \theta = 0,\; \cos k < 0\}$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:lc-anti}, $\RePart\,\omega(Z_0\,T^{\pm(t-1)}\tau_h^t(Z_0)) = \frac{1}{2}\omega(\{Z_0, T^{\pm(t-1)}\tau_h^t(Z_0)\}) = 0$ for all $t \ge 1$. Averaging over $t = 1, \dots, N$,
+\[
+    0 = \frac{1}{N}\sum_{t=1}^N \int_{\mathbb{T}^2} \cos\bigl(t(\theta \pm k) \mp k\bigr)\,d\tilde\mu_\omega(k, \theta).
+\]
+As $N \to \infty$, $\frac{1}{N}\sum_{t=1}^N \cos(t(\theta \pm k) \mp k)$ converges pointwise to $\cos(k)\mathbf{1}_{\{\theta \pm k \equiv 0 \pmod{2\pi}\}}$ and is uniformly bounded by $1$. By dominated convergence, \eqref{eq:bochner-id} follows. Finally, since $\tilde\mu_\omega(\{(0,0)\}) \ge \omega(Z_0)^2$ and $\cos(0) = +1$, we have
+\[
+    \omega(Z_0)^2 \le \tilde\mu_\omega(\{(0,0)\}) \le \int_{\{k \pm \theta = 0,\; \cos k < 0\}} (-\cos k)\,d\tilde\mu_\omega(k, \theta)
+    \le \tilde\mu_\omega\bigl(\{k \pm \theta = 0,\; \cos k < 0\}\bigr). \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Half-line GNS glider factorization]\label{thm:gns-glider}
+Let $(\Hil_\omega, \pi_\omega, \Omega_\omega, U_\omega, V_\omega)$ be the GNS representation of a $(T,\tau_h)$-invariant state $\omega$, where $U_\omega$ and $V_\omega$ are the commuting unitaries implementing $\tau_h$ and $T$ with $U_\omega\Omega_\omega = V_\omega\Omega_\omega = \Omega_\omega$, and set $\Phi_\pm := T^{\pm 1}\tau_h$ with unitaries $W_\pm := V_\omega^{\pm 1} U_\omega$. Let $Q_\pm \in \pi_\omega(\A)''$ be any weak-operator limit point of the Ces\`aro averages $\frac{1}{N}\sum_{t=1}^N \pi_\omega(\Phi_\pm^t(Z_0))$. Then:
+\begin{enumerate}
+    \item $Q_\pm = Q_\pm^*$, $\|Q_\pm\| \le 1$, and $\langle\Omega_\omega, Q_\pm\Omega_\omega\rangle = \omega(Z_0)$.
+    \item $Q_\pm$ are exact half-line gliders: $U_\omega Q_- U_\omega^* = V_\omega Q_- V_\omega^*$ and $U_\omega Q_+ U_\omega^* = V_\omega^{-1} Q_+ V_\omega$, with half-line localization
+    \[
+        Q_- \in \pi_\omega(\A_{[1,\infty)})', \qquad Q_+ \in \pi_\omega(\A_{(-\infty,-1]})'.
+    \]
+    \item $Q_-$ admits the exact boundary factorization $Q_- = \pi_\omega(Z_0) R_-$, where $R_- = R_-^* \in \pi_\omega(\A_{[0,\infty)})'$ satisfies $\|R_-\| \le 1$ and the recursive equation
+    \begin{equation}\label{eq:R-recursion}
+        R_- = -\pi_\omega\bigl(Z_{-2}(\sin(2h)X_{-1} + \cos(2h)Y_{-1})\bigr)\, W_- R_- W_-^*,
+    \end{equation}
+    with $W_- R_- W_-^* \in \pi_\omega(\Phi_-(\A_{[0,\infty)}))'$. An analogous reflected factorization holds for $Q_+$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\|\frac{1}{N}\sum_{t=1}^N \pi_\omega(\Phi_-^t(Z_0))\| \le 1$, weak-operator limit points $Q_-$ exist by Banach--Alaoglu and satisfy $Q_- = Q_-^*$, $\|Q_-\| \le 1$, and $\langle\Omega_\omega, Q_-\Omega_\omega\rangle = \omega(Z_0)$. Norm telescoping of $\Phi_-(\frac{1}{N}\sum_{t=1}^N \Phi_-^t(Z_0)) - \frac{1}{N}\sum_{t=1}^N \Phi_-^t(Z_0) = \frac{1}{N}(\Phi_-^{N+1}(Z_0) - \Phi_-(Z_0)) \to 0$ implies $W_- Q_- W_-^* = Q_-$, i.e., $U_\omega Q_- U_\omega^* = V_\omega Q_- V_\omega^*$.
+
+For every $t \ge 1$, $\Phi_-^t(Z_0) = T^{-t}\tau_h^t(Z_0)$ is supported on $[-2t, 0]$ with purely $Z_0$ at site $0$. Thus every finite Ces\`aro average commutes with $\pi_\omega(\A_{[1,\infty)})$ and $\pi_\omega(Z_0)$, and anticommutes with $\pi_\omega(X_0)$ and $\pi_\omega(Y_0)$; passing to the weak-operator limit preserves all these relations for $Q_-$. Defining $R_- := \pi_\omega(Z_0) Q_-$, we have $R_- = R_-^*$, $\|R_-\| \le 1$, $[R_-, \pi_\omega(Z_0)] = 0$, $[R_-, \pi_\omega(X_0)] = 0$, $[R_-, \pi_\omega(Y_0)] = 0$, and $[R_-, \pi_\omega(\A_{[1,\infty)})] = 0$, hence $R_- \in \pi_\omega(\A_{[0,\infty)})'$.
+
+Finally, applying $W_-(\cdot)W_-^*$ to $Q_- = \pi_\omega(Z_0) R_-$ and using $W_- Q_- W_-^* = Q_-$ together with $\Phi_-(Z_0) = -Z_{-2}(\sin(2h)X_{-1} + \cos(2h)Y_{-1})Z_0$ yields
+\[
+    \pi_\omega(Z_0) R_- = -\pi_\omega\bigl(Z_{-2}(\sin(2h)X_{-1} + \cos(2h)Y_{-1})Z_0\bigr)\, W_- R_- W_-^*.
+\]
+Multiplying on the left by $\pi_\omega(Z_0)$ gives \eqref{eq:R-recursion}, and $W_- R_- W_-^* \in \pi_\omega(\Phi_-(\A_{[0,\infty)}))'$ follows directly from $R_- \in \pi_\omega(\A_{[0,\infty)})'$. The claims for $Q_+$ follow by spatial reflection.
+\end{proof}
+
+\end{document}
