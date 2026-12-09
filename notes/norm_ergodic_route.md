@@ -468,3 +468,17 @@ At 7 sites, **83 algebra directions reproduce (and slightly beat) the 1024-param
   B = Σ_{words W in Z(t₁)⋯Z(t_k)} β_W·Herm(W),
 and the bootstrap is a problem about the **relations of the generators Z(t)**: involutions, adjacent anticommutation (exact), and the other pair relations encoded by F(d) and the higher crossing weights.
 **Next idea this suggests.** Compare with the *universal* model: involutions u_t with u_t u_{t+1} = −u_{t+1} u_t and no other relations (free otherwise), with the shift automorphism. That model is uniquely ergodic (free shift), and its bootstrap can be computed purely from the relations. The KIM orbit algebra is a deformation of it by the measured correlations F(d), G(·). If the bootstrap of the universal model decays and the KIM one tracks it, the wall becomes a stability statement: unique ergodicity persists under the summable deformation by crossing weights.
+
+## Universal comparison model: the KIM certificate is (almost) relation-determined (2026-12-09, `code/univ2.py`)
+**Universal model.** H = ℂ² ⊗ ℂ^{N/2}, u₀ = σ_z ⊗ 1, and R = (e^{−iπ/4σ_y} ⊗ 1)(W₊ ⊕ W₋) with W± Haar-random. So R = "kick" × "random unitary commuting with u₀", the exact analogue of KIM's U = K·D with D diagonal (commuting with every Z). With u_t := R^{−t}u₀R^{t}: u_t² = 1 and {u_t, u_{t+1}} = 0 exactly (checked to 1e−15), and all other pairs are generic ({u₀, u₂} has norm 2, i.e. κ = 1).
+**Bootstrap with the same word sets as the KIM run** (times −3…2):
+| word length | universal N = 128 | 256 | 512 | KIM (7-site window) |
+|---|---|---|---|---|
+| ≤ 1 (times −1..1) | .686 | | | .665 |
+| ≤ 2 | .586 | .601 | **.6046** | **.6076** |
+| ≤ 3 | | | **.6011** | **.6038** |
+**Reading.** At word lengths 2 and 3, the KIM bound and the universal (random) model bound agree to **≈ .003**, and the universal values are still converging upward with N toward the KIM ones. Only the linear (length-1) certificate sees the model-specific κ = |cos 2h|. Beyond that, the certificate is essentially **determined by the abstract relations**: involutions, exact adjacent anticommutation, and otherwise generic, i.e. the KIM orbit algebra behaves like the universal one at these orders.
+**Consequence for the wall.** This splits the problem into two pieces:
+1. **Universal model.** Show its bootstrap → 0 as the word length / time window grows, i.e. unique ergodicity of the shift on the algebra of "adjacent-anticommuting, otherwise free" involutions. This is a free-probability statement about a concrete, model-independent C*-dynamical system (the shift on a graph product of ℤ₂'s with ε-commutation along a path), where free-probability tools apply directly.
+2. **Stability.** Show the KIM orbit algebra's certificate tracks the universal one with errors controlled by the crossing weights (F(d) for d ≥ 2, the genuine triple weights, …), which decay.
+Piece 1 looks like a genuinely tractable theorem. Piece 2 is where the original difficulty now sits, in a sharper form: a *perturbative* statement around a known uniquely ergodic system, instead of an absolute one.
