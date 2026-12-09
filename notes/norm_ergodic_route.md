@@ -2251,3 +2251,18 @@ Deriving the m = 2 identity exposed that the route is vacuous.
 What survives from this thread (all exact and checked): the angle-walk solution θ_k = 2h·S_k (R2.37), the transverse recursion (R2.38–39), the dephasing identity (R2.41), its sector form and |C(1)| ≤ |cos h| (R2.42 first half), and the numerical picture that the glider-conditioned neighbouring count is diffusive with damping |cos 2h| per step (R2.40).
 
 One honest by-product: with V_m := Y·Φ₊^m(Y), ω(Y·V_m) = C(t) for all m while Cesàro_m ω(V_m) = ‖P_{Φ₊}YΩ‖² (= C(t)² if Φ₊ is ergodic). So "Y independent of its own Φ₊-dressing" would force C ∈ {0, ±1}; the content of (E) is again a decoupling between the two legs, here between Y and Φ₊^m(Y)Y.
+
+## R2.44 Symmetries of the invariant-state class: one leg suffices; infinite-volume time reversal
+
+**Reflection.** R(A_j) = A_{−j} satisfies RTR = T⁻¹, RτR = τ, hence RΦR = Φ₊. ω ↦ ω∘R preserves (extremal) (T,τ_h)-invariance and U_R intertwines the GNS spaces, so
+ (E_gen)_{Φ₊} for ω ⇔ (E_gen)_Φ for ω∘R.
+**Corollary.** The hypothesis of Theorem R2.33 over the whole class reduces to a single leg:
+ strong ETH ⇐ for every extremal (T,τ_h)-invariant state, U_Φ has no invariant vector beyond ℂΩ.
+(R2.34's "one leg is not enough" is a statement about a single state; over the class, one leg is enough.)
+
+**Time reversal (new in infinite volume).** σ := Ad ⊗_j (Y_j+Z_j)/√2, i.e. X ↦ −X, Y ↔ Z. Then στσ = τ⁻¹ and σT = Tσ (machine-checked on X, Y, Z and a 4-site string: code/time_reversal_check.py; this is the infinite-volume form of the collaborator's ring identity ΣUΣ ∝ U†). Consequences:
+- σΦσ = Φ₊⁻¹; with θ := σR: θΦθ = Φ⁻¹, θΦ₊θ = Φ₊⁻¹, θTθ = T⁻¹, θτθ = τ⁻¹ (a PT symmetry).
+- ω ↦ ω∘σ and ω ↦ ω∘θ preserve the class of extremal invariant states; (ω∘σ)(Z₀) = ω(Y₀) = −ω(Z₀).
+- The exceptional set and all bounds are symmetric under these maps; in particular a counterexample state comes in a quadruple {ω, ω∘R, ω∘σ, ω∘θ}.
+
+No kill follows from the symmetries alone (they permute invariant states rather than fixing one), but they cut the remaining problem to: **edge ergodicity of the single automorphism Φ in every extremal invariant state.**
