@@ -1,0 +1,415 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,microtype,hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\symp}[2]{\langle #1, #2 \rangle_{\mathrm{symp}}}
+
+\title{Light-Cone Anticommutation, Exact Clifford Scars, and Non-Perturbative Strong ETH Bounds in the Self-Dual Kicked Ising Model}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish unconditional, non-perturbative Strong Eigenstate Thermalization Hypothesis (Strong ETH) and invariant-state bounds for the one-dimensional self-dual kicked Ising model $(\A, T, \tau_h)$ on the infinite spin chain and on finite periodic rings.
+First, for \emph{every} longitudinal field $h \in \R$, exact light-cone edge anticommutation produces infinite pairwise-anticommuting rays in the $(T, \tau_h)$-orbits of $X_0$, $Z_0 Z_1$, and $Y_0 Y_1$. Consequently, $\omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0$ for every translation-invariant (TI), $\tau_h$-invariant state $\omega$, with $O(L^{-1/2})$ decay for every joint $(U_h, T)$-eigenstate on every periodic ring of length $L$.
+Combining these exact vanishing identities with two-site positivity yields the sharp universal magnetization bound $|\omega(Z_0)| = |\omega(Y_0)| \le 1/2$ for all $h \in \R$, attained at $h = 0$ by an explicit period-2 invariant state $\omega_0$. Incorporating $\omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0$ into the TI coboundary bootstrap yields a closed-form 3-site improvement over the non-TI bound for all $h \notin \frac{\pi}{4}\Z$ and tightens the numerical bound at $h = 1.1$ to $|\omega(Z_0)| \le 0.3807$ (3 sites) and $0.3270$ (5 sites).
+Second, at the Clifford point $h = \pi/4$, a characteristic-2 Frobenius argument proves that the truncated light-cone transfer matrix $A_W$ satisfies $E_W := A_W^{D_W} = E_W^2$ ($D_W = 2^{\lceil \log_2 W \rceil}$) for every width $W \ge 1$, yielding Strong ETH with $O(L^{-1/2})$ decay for every Pauli string with $q(\sigma) = \symp{\sigma}{E_W \sigma} = 1$, while an exact signed base-4 Cantor set in the $(T, \tau_{\pi/4})$-orbit of $Z_0$ proves exact single-site thermalization ($\omega(X_0) = \omega(Y_0) = \omega(Z_0) = 0$, with $O(L^{-1/4})$ decay).
+Conversely, we construct an explicit free abelian, $T^2$- and $\tau_{\pi/4}^2$-invariant stabilizer group $\mathcal{S} = \langle a_m, b_m \rangle$ proving that TI unique ergodicity \emph{fails} at $h = \pi/4$: its 4-coset average $\omega_*$ is a TI, $\tau_{\pi/4}$-invariant non-tracial state with $\omega_*(X_0 X_1) = -1/4$, realizing exact joint $(U_{\pi/4}, T)$-eigenstate scars on every even ring $L \ge 8$.
+Finally, an explicit telescoping operator-norm drift bound transfers the $h = \pi/4$ results to non-perturbative bounds $|\omega(\sigma)| \le C'_W |\delta|^{1/5}$ (for $q(\sigma) = 1$) and $|\omega(Z_0)| = |\omega(Y_0)| \le 2.82\,|\delta|^{1/9}$ for all $h = \pi/4 + \delta$.
+\end{abstract}
+
+\section{Setup and Conventions}
+
+Let $\A = \overline{\bigotimes_{j \in \Z} M_2(\C)}^{C^*}$ be the quasi-local $C^*$-algebra of a one-dimensional spin-$1/2$ chain with right shift $T(O_j) = O_{j+1}$ and normalized tracial state $\omega_\infty$. The single-step Floquet automorphism of the self-dual kicked Ising model at longitudinal field $h \in \R$ is $\tau_h = D_h \circ \alpha_0$, where $\alpha_0$ is the self-dual Clifford automorphism
+\begin{equation}\label{eq:alpha0}
+\alpha_0(X_j) = -Z_{j-1} X_j Z_{j+1}, \qquad
+\alpha_0(Y_j) = -Z_j, \qquad
+\alpha_0(Z_j) = -Z_{j-1} Y_j Z_{j+1},
+\end{equation}
+and $D_h = \mathrm{Ad}\bigl(\exp(i h \sum_j Z_j)\bigr)$ acts locally by
+\begin{equation}\label{eq:Dh}
+D_h(X_j) = \cos(2h) X_j - \sin(2h) Y_j, \qquad
+D_h(Y_j) = \sin(2h) X_j + \cos(2h) Y_j, \qquad
+D_h(Z_j) = Z_j.
+\end{equation}
+Explicitly,
+\begin{align}\label{eq:tauh}
+\tau_h(X_j) &= -Z_{j-1}\bigl(\cos(2h) X_j - \sin(2h) Y_j\bigr) Z_{j+1}, \nonumber\\
+\tau_h(Y_j) &= -Z_j, \\
+\tau_h(Z_j) &= -Z_{j-1}\bigl(\sin(2h) X_j + \cos(2h) Y_j\bigr) Z_{j+1}. \nonumber
+\end{align}
+On a periodic ring of length $L$, $\tau_h$ is implemented by $U_h^\dagger (\,\cdot\,) U_h$ with
+\[
+U_h = \exp\!\Bigl(-i\frac{\pi}{4}\sum_{j=0}^{L-1} X_j\Bigr)\exp\!\Bigl(-i\frac{\pi}{4}\sum_{j=0}^{L-1} Z_j Z_{j+1} - i h \sum_{j=0}^{L-1} Z_j\Bigr),
+\]
+which commutes with the periodic shift $T$. Every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$ defines a finite-ring state $\omega_{\psi_L}(O) = \langle \psi_L | O | \psi_L \rangle$ invariant under both $T$ and $\tau_h$; weak-$^*$ limit points of such states as $L \to \infty$ are $(T, \tau_h)$-invariant states on $\A$.
+
+Throughout, if $A_0, \dots, A_{N-1} \in \A$ are pairwise-anticommuting Hermitian involutions ($A_j^2 = I$ and $A_j A_k + A_k A_j = 0$ for $j \neq k$), then $\bigl(\sum_{j=0}^{N-1} A_j\bigr)^2 = N I$, so $\bigl\|\frac{1}{N}\sum_{j=0}^{N-1} A_j\bigr\| = N^{-1/2}$.
+
+\section{Universal All-$h$ Strong ETH for $X_0$, $Z_0 Z_1$, $Y_0 Y_1$ and Sharp Magnetization Bound}
+
+Call a Pauli operator at a site \emph{in-plane} if it lies in $\{X, Y\}$.
+
+\begin{lemma}[Light-cone edge structure for all $h$]\label{lem:edge}
+Let $h \in \R$.
+\begin{enumerate}
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(X_0)$ is supported in $[-d, d]$, carries $Z$ at sites $\pm d$, and carries an in-plane Pauli at sites $\pm(d-1)$ (for $d \ge 2$; at site $0$ for $d = 1$).
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(Z_0 Z_1)$ is supported in $[-d, d+1]$, carries $Z$ at sites $-d$ and $d+1$, and carries an in-plane Pauli at sites $-(d-1)$ and $d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), at $d = 1$, \eqref{eq:tauh} gives $\tau_h(X_0) = -Z_{-1}(\cos 2h\, X_0 - \sin 2h\, Y_0) Z_1$, which has $Z$ at $\pm 1$ and in-plane Paulis at $0$. Assume the statement holds for $d \ge 1$, and consider any Pauli branch $P$ of $\tau_h^d(X_0)$ supported in $[-d, d]$ with $Z$ at $d$. Applying \eqref{eq:tauh} site by site, site $d$ maps to $-Z_{d-1}(\sin 2h\, X_d + \cos 2h\, Y_d) Z_{d+1}$. No site strictly to the left of $d$ can reach site $d+1$, so every branch of $\tau_h(P)$ has rightmost site $d+1$ carrying $Z$. At site $d$, the only other possible factor is a $Z_d$ contributed by site $d-1$; since the product of an in-plane Pauli with $I$ or $Z$ is again in-plane (up to a phase), site $d$ carries an in-plane Pauli in every branch. Reflection symmetry gives the left edge $-d-1$ and $-d$.
+
+For (2), at $d = 1$, direct multiplication of \eqref{eq:tauh} gives
+\begin{align*}
+\tau_h(Z_0 Z_1) &= Z_{-1}\bigl(\sin 2h\, X_0 + \cos 2h\, Y_0\bigr) Z_1 \cdot Z_0 \bigl(\sin 2h\, X_1 + \cos 2h\, Y_1\bigr) Z_2 \\
+&= Z_{-1}\bigl(\cos 2h\, X_0 - \sin 2h\, Y_0\bigr)\bigl(\cos 2h\, X_1 - \sin 2h\, Y_1\bigr) Z_2,
+\end{align*}
+which is supported on $[-1, 2]$, carries $Z$ at $-1$ and $2$, and carries in-plane Paulis at $0$ and $1$. The same inductive step as in (1) preserves $Z$ at the outermost sites $-d, d+1$ and in-plane Paulis at $-(d-1), d$ for all $d \ge 1$.
+\end{proof}
+
+\begin{theorem}[All-$h$ Strong ETH for $X_0$, $Z_0 Z_1$, and $Y_0 Y_1$]\label{thm:all-h-rays}
+Let $h \in \R$ and define the light-cone shift automorphism $S_h := T^{-1} \circ \tau_h$. For each $\sigma \in \{X_0, Z_0 Z_1, Y_0 Y_1\}$, the infinite sequence $\{S_h^k(\sigma)\}_{k \ge 0}$ consists of pairwise-anticommuting Hermitian involutions. Consequently:
+\begin{enumerate}
+\item Every $(T, \tau_h)$-invariant state $\omega$ on $\A$ satisfies
+\[
+\omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0,
+\]
+and $\omega$ vanishes on the closed linear span of the $(T, \tau_h)$-orbits of $X_0$ and $Z_0 Z_1$.
+\item On every periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+\begin{aligned}
+|\langle \psi_L | X_0 | \psi_L \rangle| &\le \bigl(\lfloor (L-1)/2 \rfloor + 1\bigr)^{-1/2}, \\
+|\langle \psi_L | Z_0 Z_1 | \psi_L \rangle|,\, |\langle \psi_L | Y_0 Y_1 | \psi_L \rangle| &\le \bigl(\lfloor (L-2)/2 \rfloor + 1\bigr)^{-1/2}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $S_h$ is a $*$-automorphism, $\{S_h^k(\sigma), S_h^m(\sigma)\} = S_h^k(\{\sigma, S_h^{m-k}(\sigma)\})$ for $0 \le k < m$, so it suffices to verify $\{\sigma, S_h^d(\sigma)\} = 0$ for all $d \ge 1$.
+
+\emph{Case $\sigma = X_0$.} By Lemma~\ref{lem:edge}(1), $S_h^d(X_0) = T^{-d}\tau_h^d(X_0)$ is supported in $[-2d, 0]$ and carries $Z_0$ at site $0$ in every Pauli branch. Its only overlap with $\supp(X_0) = \{0\}$ is site $0$, where $X_0$ and $Z_0$ anticommute.
+
+\emph{Case $\sigma = Z_0 Z_1$.} By Lemma~\ref{lem:edge}(2), $S_h^d(Z_0 Z_1) = T^{-d}\tau_h^d(Z_0 Z_1)$ is supported in $[-2d, 1]$, carrying $Z$ at site $1$ and an in-plane Pauli at site $0$ in every Pauli branch. Its overlap with $\supp(Z_0 Z_1) = \{0, 1\}$ consists of commuting $Z_1$ with $Z_1$ and anticommuting $Z_0$ with an in-plane Pauli at site $0$; hence every branch anticommutes with $Z_0 Z_1$.
+
+\emph{Case $\sigma = Y_0 Y_1$.} By \eqref{eq:tauh}, $\tau_h(Y_0 Y_1) = (-Z_0)(-Z_1) = Z_0 Z_1$. For $d = 1$, $S_h(Y_0 Y_1) = Z_{-1} Z_0$ overlaps $Y_0 Y_1$ only at site $0$, where $Y_0$ and $Z_0$ anticommute. For $d \ge 2$, $S_h^d(Y_0 Y_1) = T^{-d}\tau_h^{d-1}(Z_0 Z_1)$ is supported in $[-2d+1, 0]$ with $Z_0$ at site $0$ in every branch by Lemma~\ref{lem:edge}(2), again overlapping $Y_0 Y_1$ only at site $0$ and anticommuting.
+
+Since $\omega(S_h^k(\sigma)) = \omega(\sigma)$ for every $(T, \tau_h)$-invariant state $\omega$, we have $|\omega(\sigma)| \le \bigl\|\frac{1}{N}\sum_{k=0}^{N-1} S_h^k(\sigma)\bigr\| = N^{-1/2}$ for all $N \ge 1$, giving (1). On a periodic ring of length $L$, the relative support of $S_h^d(\sigma)$ and $\sigma$ has width $2d + 1$ for $X_0$ and $2d + 2$ for $Z_0 Z_1, Y_0 Y_1$; there is no wrap-around whenever $2(N-1) + 1 \le L$ (resp.\ $2(N-1) + 2 \le L$), yielding $N = \lfloor (L-1)/2 \rfloor + 1$ (resp.\ $\lfloor (L-2)/2 \rfloor + 1$) and proving (2).
+\end{proof}
+
+\begin{theorem}[Sharp universal TI magnetization bound]\label{thm:half-bound}
+For every $h \in \R$ and every $(T, \tau_h)$-invariant state $\omega$ on $\A$,
+\begin{equation}\label{eq:half}
+|\omega(Z_0)| = |\omega(Y_0)| \le \frac{1}{2}.
+\end{equation}
+On any periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+|\langle \psi_L | Z_0 | \psi_L \rangle| = |\langle \psi_L | Y_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{\sqrt{\lfloor (L-2)/2 \rfloor + 1}}.
+\]
+Moreover, the constant $1/2$ is sharp: at $h = 0$, the product state $|\psi_0\rangle = \bigotimes_{m \in \Z} \bigl(|0\rangle_{2m} \otimes |-_y\rangle_{2m+1}\bigr)$ (where $Z|0\rangle = |0\rangle$ and $Y|-_y\rangle = -|-_y\rangle$) satisfies $\tau_0(\omega_{\psi_0}) = \omega_{\psi_0} \circ T$, so $\omega_0 := \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is a $(T, \tau_0)$-invariant state with $\omega_0(Z_0) = -\omega_0(Y_0) = 1/2$.
+\end{theorem}
+
+\begin{proof}
+Since $I \mp Z_0 \ge 0$ and $I \mp Z_1 \ge 0$ commute, their product $(I \mp Z_0)(I \mp Z_1)$ is positive semidefinite; likewise $(I \pm Y_0)(I \pm Y_1) \ge 0$. Adding the two positive operators gives
+\[
+0 \le (I \mp Z_0)(I \mp Z_1) + (I \pm Y_0)(I \pm Y_1) = 2 I \mp (Z_0 + Z_1 - Y_0 - Y_1) + Z_0 Z_1 + Y_0 Y_1.
+\]
+For any $(T, \tau_h)$-invariant state $\omega$, we have $\omega(Z_0) = \omega(Z_1)$ and $\omega(Y_0) = \omega(Y_1) = -\omega(\tau_h(Y_0)) = -\omega(Z_0)$ by \eqref{eq:tauh}. Evaluating $\omega$ on the inequality above gives
+\[
+0 \le 2 \mp 4\omega(Z_0) + \omega(Z_0 Z_1) + \omega(Y_0 Y_1).
+\]
+By Theorem~\ref{thm:all-h-rays}(1), $\omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0$, which yields $|\omega(Z_0)| \le 1/2$. On a periodic ring of length $L \ge 2$, the same identity gives $|\langle \psi_L | Z_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{4}(|\langle Z_0 Z_1 \rangle| + |\langle Y_0 Y_1 \rangle|)$, and Theorem~\ref{thm:all-h-rays}(2) gives the finite-$L$ bound.
+
+For sharpness at $h = 0$, $\omega_{\psi_0}$ is the unique stabilizer state stabilized by $\{Z_{2m}, -Y_{2m+1} : m \in \Z\}$. By \eqref{eq:alpha0}, $\tau_0(-Y_{2m+1}) = Z_{2m+1}$ and $\tau_0(Z_{2m}) = -Z_{2m-1} Y_{2m} Z_{2m+1}$; since $Z_{2m\pm 1} = +1$ on $\omega_{\psi_0} \circ T$ and $-Y_{2m} = +1$ on $\omega_{\psi_0} \circ T$, we have $\tau_0(\mathcal{S}_{\psi_0}) = T(\mathcal{S}_{\psi_0})$, hence $\omega_{\psi_0} \circ \tau_0 = \omega_{\psi_0} \circ T$. Since $T^2$ fixes $\omega_{\psi_0}$, the average $\omega_0 = \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is both $T$- and $\tau_0$-invariant, with $\omega_0(Z_0) = \frac{1}{2}(1 + 0) = 1/2$.
+\end{proof}
+
+\begin{proposition}[Closed-form 3-site TI improvement and TI coboundary bootstrap]\label{prop:ti-boot}
+Let $h \in \R$, $c = |\cos 2h|$, $s = |\sin 2h|$, and define
+\[
+M(h) := \begin{cases}
+4, & s = 0, \\
+(1 + c)^2, & 0 < s^2 \le c, \\
+1 + s^{-2}, & s^2 > c.
+\end{cases}
+\]
+Using only the 3-site coboundary $B = a(Y_0 + Z_0)$ together with the exact vanishing $\omega(\tau_h(X_0)) = 0$ from Theorem~\ref{thm:all-h-rays}, every $(T, \tau_h)$-invariant state satisfies
+\[
+|\omega(Z_0)| \le \sqrt{\frac{M(h)}{4 + M(h)}},
+\]
+which strictly improves the non-TI 3-site bound $\sqrt{(1+c)/(3+c)}$ for every $h \notin \frac{\pi}{4}\Z$. Optimizing over all 3-site and 5-site $(T, \tau_h)$-coboundaries together with the exact-zero constraints $\omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0$ and their local $\tau_h$-images yields the certified upper bounds in Table~\ref{tab:ti-boot}.
+\end{proposition}
+
+\begin{proof}
+For $a, \lambda \in \R$, consider $K := Z_0 + \tau_h(a(Y_0 + Z_0)) - a(Y_0 + Z_0) + \lambda \tau_h(X_0)$. Since $\omega(\tau_h(X_0)) = 0$ by Theorem~\ref{thm:all-h-rays}, $\omega(K) = \omega(Z_0)$. By \eqref{eq:tauh},
+\[
+K = (1 - 2a) Z_0 - a Y_0 - Z_{-1}\bigl((a\sin 2h + \lambda \cos 2h) X_0 + (a\cos 2h - \lambda \sin 2h) Y_0\bigr) Z_1.
+\]
+On each eigenspace $Z_{-1} Z_1 = \pm 1$, $K$ acts on site $0$ as $\mathbf{v}_\pm \cdot \boldsymbol{\sigma}$ with
+\[
+\|\mathbf{v}_\pm\|^2 = (1 - 2a)^2 + 2a^2 + \lambda^2 \pm 2a(a\cos 2h - \lambda \sin 2h).
+\]
+Setting $\lambda = a t$ and minimizing $f(t) = 2 + t^2 + 2|\cos 2h - t\sin 2h|$ over $t \in \R$ gives $\min_t f(t) = M(h)$ (attained at $t = \operatorname{sgn}(\cos 2h \sin 2h)\sin 2h$ if $s^2 \le c$, and at $t = \cot 2h$ if $s^2 > c$). Minimizing $(1-2a)^2 + M(h) a^2$ over $a$ at $a = 2/(4 + M(h))$ yields $\|K\| = \sqrt{M(h)/(4+M(h))}$. For $h \notin \frac{\pi}{4}\Z$, $0 < c < 1$ and $s > 0$, so $M(h) < 2(1+c)$ strictly in both branches, giving $\sqrt{M(h)/(4+M(h))} < \sqrt{(1+c)/(3+c)}$.
+\end{proof}
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}ccccc@{}}
+\toprule
+$h$ & Non-TI (3-site) & Closed-form TI (3) & TI bootstrap (3) & TI bootstrap (5) \\
+\midrule
+$0.0$ & $0.7071$ & $0.7071$ & $0.5001$ (sharp: $0.5$) & $0.5001$ (sharp: $0.5$) \\
+$0.3$ & $0.6889$ & $0.6741$ & $0.4788$ & $0.3799$ \\
+$\pi/4$ & $0.5774$ & $0.5774$ & $0.4138$ & $0.3362$ \\
+$1.1$ & $0.6653$ & $0.6224$ & $0.3807$ & $0.3270$ \\
+\bottomrule
+\end{tabular}
+\caption{Certified upper bounds on $|\omega(Z_0)|$ for $(T, \tau_h)$-invariant states (verified in \texttt{code/all\_h\_anticommuting\_rays.py}).}
+\label{tab:ti-boot}
+\end{table}
+
+\section{Light-Cone Idempotent Strong ETH at $h = \pi/4$}
+
+At $h = \pi/4$, $\tau_{\pi/4}$ is a translation-invariant Clifford automorphism:
+\begin{equation}\label{eq:tau-pi4}
+\tau_{\pi/4}(X_j) = Z_{j-1} Y_j Z_{j+1}, \qquad
+\tau_{\pi/4}(Y_j) = -Z_j, \qquad
+\tau_{\pi/4}(Z_j) = -Z_{j-1} X_j Z_{j+1}.
+\end{equation}
+Encoding a Pauli string $\sigma$ supported on $\Z$ by its symplectic vector $(x(u), z(u))^T \in \F_2[u, u^{-1}]^2$ (with $X_j \mapsto (u^j, 0)^T$, $Z_j \mapsto (0, u^j)^T$, $Y_j \mapsto (u^j, u^j)^T$, and $T \mapsto u$), the symplectic action of $\tau_{\pi/4}$ is multiplication by
+\[
+M_{\pi/4}(u) = \begin{pmatrix} 1 & 1 \\ t(u) & t(u) + 1 \end{pmatrix} \in \mathrm{SL}_2(\F_2[u, u^{-1}]), \qquad t(u) := u + 1 + u^{-1}.
+\]
+The symplectic pairing of two Pauli strings $\sigma, \sigma'$ (equal to $1 \in \F_2$ iff they anticommute) is $\symp{\sigma}{\sigma'} = \sum_{j \in \Z} (x_j z'_j + z_j x'_j) \pmod 2$.
+
+\begin{theorem}[Frobenius light-cone idempotent Strong ETH at $h = \pi/4$]\label{thm:idempotent}
+Let $B(u) := u^{-1} M_{\pi/4}(u) \in M_2(\F_2[u^{-1}])$. For each width $W \ge 1$, let $A_W \in M_{2W}(\F_2)$ denote the action of $B(u)$ on $\F_2[u^{-1}]^2 / (u^{-W})$. Set $D_W := 2^{\lceil \log_2 W \rceil}$ and $E_W := A_W^{D_W}$. Then:
+\begin{enumerate}
+\item $E_W^2 = E_W$ over $\F_2$ for every $W \ge 1$.
+\item For every Pauli string $\sigma$ supported on $[0, W-1]$ (equivalently in $\F_2[u^{-1}]^2/(u^{-W})$ via site $j \leftrightarrow u^{-(W-1-j)}$) with $q(\sigma) := \symp{\sigma}{E_W \sigma} = 1$, the ray $\{(T^{-D_W} \tau_{\pi/4}^{D_W})^k(\sigma)\}_{k \ge 0}$ consists of pairwise-anticommuting Hermitian involutions.
+\item Consequently, every $(T, \tau_{\pi/4})$-invariant state $\omega$ satisfies $\omega(\sigma) = 0$, and every joint $(U_{\pi/4}, T)$-eigenstate $|\psi_L\rangle$ on a periodic ring of length $L \ge W$ satisfies
+\[
+|\langle \psi_L | \sigma | \psi_L \rangle| \le \frac{1}{\sqrt{\lfloor (L - W) / (2 D_W) \rfloor + 1}}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Over $\F_2[u, u^{-1}]$, $M_{\pi/4}(u)$ has trace $t(u)$ and determinant $1$, so Cayley--Hamilton gives $M_{\pi/4}(u)^2 + t(u) M_{\pi/4}(u) + I = 0$. Multiplying by $u^{-2}$ yields
+\[
+B(u)^2 + (1 + u^{-1} + u^{-2}) B(u) + u^{-2} I = 0,
+\]
+and hence
+\[
+B(u)^2 + B(u) = u^{-1}(1 + u^{-1}) B(u) + u^{-2} I \in u^{-1} M_2(\F_2[u^{-1}]).
+\]
+Since $B(u)$ involves only non-positive powers of $u$, reduction modulo $u^{-W}$ defines an algebra homomorphism $M_2(\F_2[u^{-1}]) \to \mathrm{End}_{\F_2}(\F_2[u^{-1}]^2 / (u^{-W}))$ sending $B(u) \mapsto A_W$. Raising the identity above to the power $D_W = 2^{\lceil \log_2 W \rceil} \ge W$ in characteristic $2$ gives
+\[
+B(u)^{2 D_W} + B(u)^{D_W} = \bigl(B(u)^2 + B(u)\bigr)^{D_W} \in u^{-D_W} M_2(\F_2[u^{-1}]) \subseteq u^{-W} M_2(\F_2[u^{-1}]).
+\]
+Passing to the quotient $\F_2[u^{-1}]^2 / (u^{-W})$ gives $A_W^{2 D_W} = A_W^{D_W}$, i.e., $E_W^2 = E_W$, proving (1).
+
+For (2), re-indexing sites $[0, W-1]$ so that site $W-1-r$ corresponds to $u^{-r}$ ($r = 0, \dots, W-1$), the action of $T^{-1}\tau_{\pi/4}$ is multiplication by $B(u)$ on $\F_2[u^{-1}]^2$, and the restriction of $(T^{-D_W} \tau_{\pi/4}^{D_W})^k(\sigma)$ to $[0, W-1]$ is precisely $A_W^{k D_W} \sigma = E_W^k \sigma = E_W \sigma$ for every $k \ge 1$. Hence for all $0 \le j < k$,
+\[
+\begin{aligned}
+\symp{(T^{-D_W}\tau_{\pi/4}^{D_W})^j(\sigma)}{(T^{-D_W}\tau_{\pi/4}^{D_W})^k(\sigma)}
+&= \symp{\sigma}{(T^{-D_W}\tau_{\pi/4}^{D_W})^{k-j}(\sigma)} \\
+&= \symp{\sigma}{E_W \sigma} = q(\sigma) = 1.
+\end{aligned}
+\]
+Part (3) follows immediately from $\bigl\|\frac{1}{N}\sum_{k=0}^{N-1} (T^{-D_W}\tau_{\pi/4}^{D_W})^k(\sigma)\bigr\| = N^{-1/2}$; on a ring of length $L$, no wrap-around occurs when $2(N-1) D_W + W \le L$.
+\end{proof}
+
+\begin{remark}
+Direct enumeration in \texttt{code/clifford\_idempotent\_cantor.py} verifies $E_W^2 = E_W$ for $W = 1, \dots, 9$ and counts the strings with $q(\sigma) = 1$ as $1/4$, $4/16$, $28/64$, $120/256$, $496/1024$, and $1984/4096$ for $W = 1, \dots, 6$ (approaching $1/2$ as $W$ grows).
+\end{remark}
+
+\section{Exact Cantor-Set Strong ETH for All Single-Site Observables at $h = \pi/4$}
+
+At $h = \pi/4$, $q(Z_0) = 0$ and $q(Y_0) = 0$, so Theorem~\ref{thm:idempotent} does not cover $Z_0$ or $Y_0$. We resolve them via an exact characteristic-2 Cantor set.
+
+Define polynomials $a_n(u) \in \F_2[u, u^{-1}]$ for $n \ge 0$ by $a_0(u) = 0$, $a_1(u) = 1$, and
+\[
+a_{n+1}(u) = t(u) a_n(u) + a_{n-1}(u), \qquad t(u) = u + 1 + u^{-1}.
+\]
+By induction from $M_{\pi/4}(u)^2 = t(u) M_{\pi/4}(u) + I$, we have $M_{\pi/4}(u)^n = a_n(u) M_{\pi/4}(u) + a_{n-1}(u) I$. Acting on $Z_0 \leftrightarrow (0, 1)^T$, the $X$-component of $M_{\pi/4}(u)^n (0, 1)^T$ is $a_n(u)$. Since $a_n(u) = a_n(u^{-1})$, the anticommutation indicator between $Z_0$ and $T^x \tau_{\pi/4}^n(Z_0)$ ($n \ge 0, x \in \Z$) is
+\[
+F(n, x) := \symp{Z_0}{T^x \tau_{\pi/4}^n(Z_0)} = [u^{|x|}]\, a_n(u) \in \F_2.
+\]
+
+\begin{lemma}[Characteristic-2 Chebyshev doubling and signed base-4 scaling]\label{lem:cantor}
+For all $n \ge 1$ and $m \ge 0$,
+\begin{equation}\label{eq:doubling}
+a_{2n}(u) = t(u)\, a_n(u^2), \qquad a_{2m+1}(u) = a_{m+1}(u^2) + a_m(u^2).
+\end{equation}
+Consequently, letting $g(n) := [u^n]\, a_{2n}(u) = F(2n, \pm n)$, we have $g(n) = 1$ for every nonzero signed base-4 integer $n = \sum_{k=0}^r \delta_k 4^k$ ($\delta_k \in \{-1, 0, 1\}$).
+\end{lemma}
+
+\begin{proof}
+In characteristic $2$, $t(u)^2 = u^2 + 1 + u^{-2} = t(u^2)$. Let $\tilde{a}_{2n}(u) := t(u) a_n(u^2)$ and $\tilde{a}_{2m+1}(u) := a_{m+1}(u^2) + a_m(u^2)$. Then $\tilde{a}_0 = 0 = a_0$, $\tilde{a}_1 = a_1(u^2) + a_0(u^2) = 1 = a_1$, and for every $m \ge 0$,
+\begin{align*}
+t(u) \tilde{a}_{2m+1}(u) + \tilde{a}_{2m}(u) &= t(u)\bigl(a_{m+1}(u^2) + a_m(u^2)\bigr) + t(u) a_m(u^2) = \tilde{a}_{2m+2}(u), \\
+t(u) \tilde{a}_{2m+2}(u) + \tilde{a}_{2m+1}(u) &= t(u^2) a_{m+1}(u^2) + a_{m+1}(u^2) + a_m(u^2) \\
+&= a_{m+2}(u^2) + a_{m+1}(u^2) = \tilde{a}_{2m+3}(u).
+\end{align*}
+Thus $\tilde{a}_k = a_k$ for all $k \ge 0$, proving \eqref{eq:doubling}.
+
+Observe from \eqref{eq:doubling} that $a_{2m+1}(u)$ contains only \emph{even} powers of $u$. For $g(n) = [u^n]\,(u + 1 + u^{-1}) a_n(u^2)$:
+\begin{itemize}
+\item If $n = 2q$ is even, only the constant term $1$ of $t(u)$ contributes to $u^{2q}$, so $g(2q) = [u^q] a_{2q}(u) = g(q)$; in particular $g(4q) = g(q)$.
+\item If $n = 4q + 1$ ($q \ge 0$), only $u$ and $u^{-1}$ contribute to $u^{4q+1}$, giving
+\[
+g(4q+1) = [u^{2q}] a_{4q+1}(u) + [u^{2q+1}] a_{4q+1}(u) = [u^{2q}] a_{4q+1}(u),
+\]
+since $a_{4q+1}$ has only even powers. By \eqref{eq:doubling}, $[u^{2q}] a_{4q+1}(u) = [u^q] a_{2q+1}(u) + [u^q] a_{2q}(u) = [u^q] a_{2q+1}(u) + g(q)$.
+\item Similarly, if $n = 4q - 1$ ($q \ge 1$), $g(4q-1) = [u^{2q}] a_{4q-1}(u) = g(q) + [u^q] a_{2q-1}(u)$.
+\end{itemize}
+Now let $h_\pm(q) := [u^q] a_{2q \pm 1}(u)$ for $q \ge 1$. If $q$ is odd, then $h_\pm(q) = 0$ because $a_{2q \pm 1}$ has only even powers of $u$. If $q = 4s$ ($s \ge 1$), then applying \eqref{eq:doubling} twice gives
+\begin{align*}
+h_+(4s) &= [u^{4s}] a_{8s+1}(u) = [u^{2s}] a_{4s+1}(u) + [u^{2s}] a_{4s}(u) \\
+&= \bigl([u^s] a_{2s+1}(u) + [u^s] a_{2s}(u)\bigr) + [u^s] a_{2s}(u) = h_+(s) \pmod 2,
+\end{align*}
+and identically $h_-(4s) = h_-(s)$. Every nonzero signed base-4 integer $q$ has the form $q = 4^j q_0$ with $q_0$ odd, so by induction $h_\pm(q) = h_\pm(q_0) = 0$. Therefore, for every nonzero signed base-4 integer $q$, $g(4q \pm 1) = g(q)$. Since $g(1) = [u^0] a_1(u) + g(0) = 1$ and $g(4q) = g(q)$, strong induction yields $g(n) = 1$ for every nonzero signed base-4 integer $n > 0$.
+\end{proof}
+
+\begin{theorem}[Exact single-site thermalization at $h = \pi/4$]\label{thm:cantor}
+For each integer $m \ge 1$, define the $2^m$-element Cantor set
+\[
+C_m := \Bigl\{ \sum_{k=1}^m \epsilon_k (2 \cdot 4^{k-1},\, -4^{k-1}) : \epsilon_k \in \{0, 1\} \Bigr\} \subset \Z_{\ge 0} \times \Z.
+\]
+The operators $\{T^x \tau_{\pi/4}^t(Z_0) : (t, x) \in C_m\}$ are pairwise-anticommuting Hermitian involutions. Consequently:
+\begin{enumerate}
+\item Every $(T, \tau_{\pi/4})$-invariant state $\omega$ on $\A$ has maximally mixed single-site reduced density matrix: $\omega(X_0) = \omega(Y_0) = \omega(Z_0) = 0$.
+\item On every periodic ring of length $L \ge 4$ and for every joint $(U_{\pi/4}, T)$-eigenstate $|\psi_L\rangle$,
+\[
+|\langle \psi_L | Z_0 | \psi_L \rangle| = |\langle \psi_L | Y_0 | \psi_L \rangle| \le \sqrt{2}\Bigl(\frac{4}{3L}\Bigr)^{1/4}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any two distinct points $(t_1, x_1), (t_2, x_2) \in C_m$ with $t_2 > t_1$, we have $(t_2 - t_1, x_2 - x_1) = (2n, -n)$, where $n = \sum_{k=1}^m (\epsilon_k^{(2)} - \epsilon_k^{(1)}) 4^{k-1} > 0$ is a nonzero signed base-4 integer. By $(T, \tau_{\pi/4})$-covariance and Lemma~\ref{lem:cantor},
+\[
+\symp{T^{x_1} \tau_{\pi/4}^{t_1}(Z_0)}{T^{x_2} \tau_{\pi/4}^{t_2}(Z_0)} = F(2n, -n) = g(n) = 1.
+\]
+Thus $\bigl\|\frac{1}{2^m}\sum_{(t,x)\in C_m} T^x \tau_{\pi/4}^t(Z_0)\bigr\| = 2^{-m/2}$, proving $\omega(Z_0) = 0$ (hence $\omega(Y_0) = -\omega(Z_0) = 0$, while $\omega(X_0) = 0$ by Theorem~\ref{thm:all-h-rays}). For (2), the maximum time in $C_m$ is $t_{\max} = \frac{2}{3}(4^m - 1)$, so no pair wraps around a ring of length $L$ whenever $2 t_{\max} < L$, i.e., $4^m < \frac{3L + 4}{4}$. Choosing $m = \lfloor \frac{1}{2}\log_2(\frac{3L}{4}) \rfloor \ge 1$ for $L \ge 4$ satisfies $2 t_{\max} < L$ and $2^{-m/2} \le \sqrt{2}(4/(3L))^{1/4}$.
+\end{proof}
+
+\section{Exact Failure of TI Unique Ergodicity and Quantum Many-Body Scars at $h = \pi/4$}
+
+In sharp contrast to Theorems~\ref{thm:idempotent} and \ref{thm:cantor}, translation-invariant unique ergodicity does \emph{not} hold at $h = \pi/4$.
+
+\begin{theorem}[Exact period-2 stabilizer scar at $h = \pi/4$]\label{thm:scar}
+For each $m \in \Z$, define the Hermitian Pauli strings
+\[
+a_m := -X_{2m} X_{2m+1}, \qquad
+b_m := \tau_{\pi/4}^2(a_m) = -Z_{2m-2} Y_{2m-1} Y_{2m} Y_{2m+1} Y_{2m+2} Z_{2m+3}.
+\]
+Then:
+\begin{enumerate}
+\item The family $\{a_m, b_m : m \in \Z\}$ is pairwise commuting and $\F_2$-linearly independent; in particular, $\mathcal{S} := \langle a_m, b_m : m \in \Z \rangle$ is an abelian stabilizer group with $-I \notin \mathcal{S}$.
+\item $\mathcal{S}$ is invariant under $T^2$ and $\tau_{\pi/4}^2$; explicitly, $\tau_{\pi/4}^2(a_m) = b_m$ and
+\begin{equation}\label{eq:scar-rec}
+\tau_{\pi/4}^2(b_m) = a_m b_{m-1} b_m b_{m+1}.
+\end{equation}
+\item Let $\omega_{00}$ be the unique stabilizer state on $\A$ with $\omega_{00}(g) = 1$ for all $g \in \mathcal{S}$ (and $\omega_{00}(P) = 0$ for all Pauli strings $P \notin \pm \mathcal{S}$). Its $4$-coset average
+\[
+\omega_* := \frac{1}{4}\bigl(\omega_{00} + \omega_{00} \circ T + \omega_{00} \circ \tau_{\pi/4} + \omega_{00} \circ T \circ \tau_{\pi/4}\bigr)
+\]
+is a $(T, \tau_{\pi/4})$-invariant non-tracial state satisfying $\omega_*(X_0 X_1) = -1/4$.
+\item On every even periodic ring of length $L \ge 8$, the finite-ring generators $\{a_m, b_m\}_{m \in \Z/(L/2)\Z}$ determine a unique pure stabilizer state $|\Psi_{00}\rangle$ invariant under $U_{\pi/4}^2$ and $T^2$ (up to phases), whose symmetric/antisymmetric combinations over $\{I, T, U_{\pi/4}, T U_{\pi/4}\}$ yield exact joint $(U_{\pi/4}, T)$-eigenstates with $\langle \Psi | X_0 X_1 | \Psi \rangle = -1/4$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+From \eqref{eq:tau-pi4}, direct computation gives
+\begin{align*}
+\tau_{\pi/4}(a_0) &= -(Z_{-1} Y_0 Z_1)(Z_0 Y_1 Z_2) = -Z_{-1} X_0 X_1 Z_2, \\
+\tau_{\pi/4}^2(a_0) &= -(-Z_{-2} X_{-1} Z_0)(Z_{-1} Y_0 Z_1)(Z_0 Y_1 Z_2)(-Z_1 X_2 Z_3) = -Z_{-2} Y_{-1} Y_0 Y_1 Y_2 Z_3 = b_0.
+\end{align*}
+Commutativity: $[a_m, a_{m'}] = 0$ by disjoint support; $[a_m, b_{m'}] = 0$ since $X_{2m} X_{2m+1}$ meets $b_{m'}$ on an even number of sites with differing Paulis (either $0$ sites, $\{2m, 2m+1\}$ where $b_m$ carries $Y Y$, or $\{2m, 2m+1\}$ where $b_{m \pm 1}$ carries $Z Y$ or $Y Z$); and $[b_m, b_{m'}] = 0$ since adjacent $b_m, b_{m+1}$ overlap on $\{2m, 2m+1, 2m+2, 2m+3\}$ with $(Y, Y, Y, Z)$ vs.\ $(Z, Y, Y, Y)$ (two anticommuting sites) and $b_m, b_{m+2}$ overlap on $\{2m+2, 2m+3\}$ with $(Y, Z)$ vs.\ $(Z, Y)$ (two anticommuting sites).
+
+Independence: any finite nonempty product of generators containing at least one $b_m$ has a strictly rightmost index $m_{\max}$, which contributes an unmatched $Z$ at site $2m_{\max} + 3$ (as no $a_k$ carries $Z$); any nonempty product of $a_m$'s alone has disjoint supports. Hence no nonempty product equals $\pm I$, so $-I \notin \mathcal{S}$.
+
+Applying \eqref{eq:tau-pi4} twice to $b_0$ gives
+\begin{align*}
+\tau_{\pi/4}(b_0) &= -Z_{-3} X_{-2} I_{-1} Z_0 Z_1 I_2 X_3 Z_4, \\
+\tau_{\pi/4}^2(b_0) &= -Z_{-4} Y_{-3} X_{-2} I_{-1} Y_0 Y_1 I_2 X_3 Y_4 Z_5,
+\end{align*}
+which equals $a_0 b_{-1} b_0 b_1$ by direct site-by-site Pauli multiplication (verified in \texttt{clifford\_scar\_state.py}). Thus $\mathcal{S}$ is $T^2$- and $\tau_{\pi/4}^2$-invariant, proving (2).
+
+For (3), $\omega_{00}$ is $T^2$- and $\tau_{\pi/4}^2$-invariant, so $\omega_*$ is $T$- and $\tau_{\pi/4}$-invariant. We have $\omega_{00}(X_0 X_1) = \omega_{00}(-a_0) = -1$. Conversely:
+\begin{itemize}
+\item $T(X_0 X_1) = X_1 X_2$ anticommutes with $\tau_{\pi/4}^4(a_0) = a_0 b_{-1} b_0 b_1 \in \mathcal{S}$ (which carries $Y_1$ and $I_2$, one anticommuting site), so $\omega_{00}(T(X_0 X_1)) = 0$.
+\item $\tau_{\pi/4}(X_0 X_1) = Z_{-1} X_0 X_1 Z_2$ anticommutes with $a_1 = -X_2 X_3 \in \mathcal{S}$ at site~$2$, hence $\omega_{00}(\tau_{\pi/4}(X_0 X_1)) = 0$.
+\item $T\tau_{\pi/4}(X_0 X_1) = Z_0 X_1 X_2 Z_3$ anticommutes with $a_0 = -X_0 X_1 \in \mathcal{S}$ at site~$0$, hence $\omega_{00}(T\tau_{\pi/4}(X_0 X_1)) = 0$.
+\end{itemize}
+Therefore $\omega_*(X_0 X_1) = \frac{1}{4}(-1 + 0 + 0 + 0) = -1/4$. Part (4) follows identically on even periodic rings $L \ge 8$, where the four coset images are mutually orthogonal stabilizer states (verified to machine precision for $L = 4, 6, 8, 10$ in \texttt{code/clifford\_scar\_state.py}).
+\end{proof}
+
+\section{Non-Perturbative Open-Neighborhood Stability around $h = \pi/4$}
+
+Because Theorems~\ref{thm:idempotent} and \ref{thm:cantor} establish exact operator-norm bounds at $h = \pi/4$ for $(T, \tau_{\pi/4})$-invariant states, a direct telescoping estimate yields non-perturbative bounds in an open neighborhood of $h = \pi/4$.
+
+\begin{theorem}[Near-Clifford non-perturbative TI bounds]\label{thm:stability}
+Let $h = \pi/4 + \delta$ with $\delta \in \R$.
+\begin{enumerate}
+\item For every Pauli string $\sigma$ supported on an interval of length $W$ and every integer $t \ge 1$,
+\begin{equation}\label{eq:drift}
+\|\tau_h^t(\sigma) - \tau_{\pi/4}^t(\sigma)\| \le 2|\delta|\, t(W + t + 1).
+\end{equation}
+\item For every Pauli string $\sigma$ of width $W$ with $q(\sigma) = 1$ (Theorem~\ref{thm:idempotent}), there exists an explicit constant $C'_W > 0$ depending only on $W$ such that every $(T, \tau_h)$-invariant state $\omega$ satisfies
+\[
+|\omega(\sigma)| \le C'_W\, |\delta|^{1/5}.
+\]
+\item For every $\delta \in \R$ and every $(T, \tau_h)$-invariant state $\omega$,
+\[
+|\omega(Z_0)| = |\omega(Y_0)| \le 2.82\, |\delta|^{1/9}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any single-site rotation $D_\delta^{(j)}(A) = e^{i\delta Z_j} A e^{-i\delta Z_j}$,
+\[
+\|D_\delta^{(j)}(A) - A\| = \Bigl\|\int_0^\delta e^{is Z_j} [i Z_j, A] e^{-is Z_j}\,ds\Bigr\| \le 2|\delta|\,\|A\|.
+\]
+Hence if $A$ is supported on $r$ sites, $\|D_h(A) - D_{\pi/4}(A)\| \le 2r |\delta| \|A\|$. Since $\tau_{\pi/4}^s(\sigma)$ is unitary and supported on an interval of length at most $W + 2s$, $\alpha_0(\tau_{\pi/4}^s(\sigma))$ is supported on at most $W + 2s + 2$ sites. Telescoping via $\tau_h^t - \tau_{\pi/4}^t = \sum_{s=0}^{t-1} \tau_h^{t-1-s}(\tau_h - \tau_{\pi/4})\tau_{\pi/4}^s$ gives
+\[
+\|\tau_h^t(\sigma) - \tau_{\pi/4}^t(\sigma)\| \le 2|\delta| \sum_{s=0}^{t-1} (W + 2s + 2) = 2|\delta|\, t(W + t + 1),
+\]
+proving (1).
+
+For (2), let $B_k(h) := (T^{-D_W}\tau_h^{D_W})^k(\sigma)$ for $k = 0, \dots, N-1$. By Theorem~\ref{thm:idempotent} and \eqref{eq:drift},
+\[
+|\omega(\sigma)| \le \Bigl\|\frac{1}{N}\sum_{k=0}^{N-1} B_k(\pi/4)\Bigr\| + \frac{1}{N}\sum_{k=0}^{N-1} \|B_k(h) - B_k(\pi/4)\|
+\le \frac{1}{\sqrt{N}} + 2|\delta|\, D_W N\Bigl(\frac{D_W N}{3} + \frac{W+1}{2}\Bigr).
+\]
+Choosing $N = \max\bigl(1, \lfloor (D_W^2 |\delta|)^{-2/5} \rfloor\bigr)$ yields $|\omega(\sigma)| \le C'_W |\delta|^{1/5}$.
+
+For (3), average over the Cantor set $C_m$ of Theorem~\ref{thm:cantor}, which has $|C_m| = 2^m$, $W = 1$, and $t_{\max} = \frac{2}{3}(4^m - 1) < \frac{2}{3} 4^m$. Every $(t, x) \in C_m$ satisfies $2|\delta|\, t(t + 2) \le 4|\delta|\cdot 16^m$ for all $m \ge 1$. Hence
+\[
+|\omega(Z_0)| \le 2^{-m/2} + 4|\delta|\cdot 16^m \qquad (m \ge 1).
+\]
+If $0 < 4|\delta| \le 2^{-9/2}$, let $m = \lfloor \frac{2}{9}\log_2(1/(4|\delta|)) \rfloor \ge 1$. Then $2^{-m/2} \le \sqrt{2}(4|\delta|)^{1/9}$ and $4|\delta|\cdot 16^m \le (4|\delta|)^{1/9}$, giving $|\omega(Z_0)| \le (\sqrt{2}+1)\, 4^{1/9} |\delta|^{1/9} < 2.82\,|\delta|^{1/9}$. If $4|\delta| > 2^{-9/2}$, then $2.82\,|\delta|^{1/9} > 1.70 > 1/2$, so the inequality holds automatically by Theorem~\ref{thm:half-bound}.
+\end{proof}
+
+\end{document}
