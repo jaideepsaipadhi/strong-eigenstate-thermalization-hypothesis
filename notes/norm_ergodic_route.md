@@ -1301,3 +1301,21 @@ The tag is the correlation between the Z-glider and its own T²-image. Hence "le
 Classical analogue: rigidity of invariant measures for a ℤ²-action of the form (Bernoulli shift) × (circle rotation twisted by a ±1 cocycle). For an irrational angle and a cocycle that is not a coboundary, positive-entropy rigidity results exist in the abelian setting (Rudolph–Host type). The non-commutative issue is that X̃ and Ỹ cannot be measured jointly.
 
 **Concrete next lemma (direction fixed).** We want the twist to be removable. So the goal is to show that W **is** a coboundary in ω-measure, or that it asymptotically decouples, which is exactly ι(ω) = 0. If W is a coboundary, W^{(k)} = f_k f_{k+1} with f_k in the chiral algebra, then conjugating by ⊗f_k would remove the twist. The iterated uncertainty bound would then give entropy → 1, hence a = b = ω(Z₀) = 0.
+
+## R2.7 The tag is the second light-cone leg, and the angle performs a random walk
+
+**Identification.** T²Φ = T·τ = Φ₊, the other light-cone shift. So the third relation reads
+ T²(Z̃₁) = Φ₊(Z₀), i.e. **W = −Z₀·Φ₊(Z₀)**.
+- The "twist" is not a defect of the chiral chain. It records that T²(C₁) = alg(R_h, σ⁰W, Z̃₀W) is a different qubit algebra from C₀. The two share exactly one axis, R_h. The other axes carry a Φ₊-leg factor.
+- So the tags W^{(k)} = Φ^k(W) = −Z̃_k·Φ^kΦ₊(Z₀) are built from the **anti-chiral leg** (Φ₊-orbit of Z₀).
+- Kill: "W is an algebraic coboundary along the chain". It is a coboundary only along Φ₊, which does not untwist the Φ-chain.
+- This makes the collaborator's legs concrete: **leg 1 = Φ-chain (chiral)** and **leg 2 = Φ₊-chain (anti-chiral)**. ι(ω) = 0 means the two legs asymptotically factorize in ω.
+
+**Angle walk.** Write ε_j := W-sector signs along the T²-iteration. In the sector with signs (ε_1, …, ε_m), the T^{2m}-image of Ỹ is the C₀-direction at angle θ_m = 2h·Σ_j ε'_j, with ε'_j = ±1 determined by the ε's. (Each W = −1 step conjugates by Ỹ, which reverses the sense of rotation about Z̃.) The m = 2 check matches R2.5: one sector gives 4h, the other gives 0.
+
+Under ι(ω) = 0, the signs become asymptotically independent of the chiral leg. θ_m is then a ±2h walk on the circle, and its lattice 2hℤ mod 2π is dense when h/π ∉ ℚ. The Maassen–Uffink bound then holds against a dense set of rotated bases, all with the same statistics as Ỹ (by T-invariance). This gives a multi-basis uncertainty bound. The per-qubit entropy constant from a full great circle of bases is strictly below 1 bit, so this alone still does **not** give Bernoulli(½). It does give an h-independent lower bound on the measured entropy rate, uniform as h moves away from πℚ.
+
+**Remaining for route 2.**
+(A) **Leg independence** ι(ω) = 0. This is asymptotic factorization of the Φ- and Φ₊-legs in every invariant state. It is a weak (two-leg) cousin of the trivial-tail statement. At infinite temperature it holds by dual-unitarity; for general ω it is open.
+(B) **Rigidity**: a quantum (non-jointly-measurable) version of positive-entropy rigidity for the ℤ²-action (Φ-shift, T² skew rotation). Its conclusion is that the measured entropy must be maximal.
+Both are genuine new theorems. Stage I is the only part of route 2 that is now proved.
