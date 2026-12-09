@@ -83,3 +83,27 @@ Quantity: σ = ‖1_X U^t 1_X‖ with X = {configurations with 0 on every even s
 - h = π/4: σ jumps arithmetically with L (½ at L = 12 and 20, 1/√2 at L = 10, but 1/16 at L = 16 and 18). **No uniform FUP at the Clifford point.** This is the Walsh failure (Demeter) and the cat-map "short period" mechanism (Faure–Nonnenmacher–De Bièvre), visible directly.
 - Generic h: β > 0 at every size tested. h = 1.1 climbs steadily to the random value (.10 → .14 → .17 → .18). h = 0.7 and 0.3 are non-monotone (h = 0.7: .17 at L = 18, .10 at L = 20), so uniformity in L is not yet established there. Possible near-resonances.
 **Status.** First evidence that a fractal-uncertainty gain exists at generic h and is absent at h = 0 and π/4. Next: (i) larger L and many porous families (random sublattices, Cantor-type digit sets) to see whether inf_L β stays > 0; (ii) map the h-dependence of inf_L β (are there resonant fields besides 0 and π/4?).
+
+## FUP probe: h-scan and other porous families (2026-12-08)
+Exponent β = −log₂‖1_X U^L 1_X‖ / L, with |X| = √N (δ = ½); the trivial bound is β ≥ 0. Family 0 = even sublattice fixed (`code/fup_scan.txt`).
+| h | L=14 | L=16 | L=18 |
+|---|---|---|---|
+| .05 | .009 | .010 | .011 |
+| .15 | .037 | .035 | .035 |
+| .25 | .069 | .059 | .072 |
+| .35 | .101 | .069 | .114 |
+| .45 | .125 | .120 | .155 |
+| .55 | .144 | .152 | .176 |
+| .65 | .134 | .131 | .171 |
+| .75 | .181 | .207 | .186 |
+| .85 | .211 | .186 | .179 |
+| .95 | .149 | .160 | .177 |
+| 1.05 | .132 | .143 | .173 |
+| 1.15 | .160 | .161 | .179 |
+| 1.25 | .158 | .153 | .175 |
+| 1.35 | .127 | .083 | .141 |
+| 1.45 | .094 | .037 | .080 |
+| 1.55 | .201 | .002 | .138 |
+Random sublattices (3 seeds) at L = 16 / 18: h = .45: .13–.16 / .18; h = .85: .20–.22 / .19–.20; h = 1.15: .19 / .19–.20. These sit near the Haar value; the gain is robust across porous families.
+**Picture.** β(h) > 0 on the interior and roughly stable or increasing in L. It vanishes as h → 0 (β roughly ∝ h^{1.2}) and as h → π/2. Both are glider fields (the set E ⊇ (π/2)ℤ). Near π/2 there are arithmetic dips at L = 16 (β = .002 at h = 1.55). Exact π/4 is arithmetic (previous table), but nearby fields (.75, .85) show large β at these L. Some L = 16 dips (h = .35, 1.35–1.55) suggest resonances whose width shrinks with L.
+**Conjecture (FUP for self-dual KIM).** For every compact K ⊂ (0, π/2) \ {π/4} there is β_K > 0 such that ‖1_X U^t 1_Y‖ ≤ C·2^{-β_K L} for t ≥ L and all porous X, Y of dimension ½, uniformly in L, with β_K → 0 at the glider fields and failing at π/4 along arithmetic L.
