@@ -1877,3 +1877,22 @@ These are floating-point optima, not certified with rounding and Lipschitz contr
 - **Obstruction.** Classically, Φ^n(χ) is a single character. Quantumly, Φ^t(Z₀) = Σ_Q c_Q Q is a superposition with Σ|c_Q| growing exponentially in t (stabilizer ℓ¹-norm, i.e. magic). Then |ω(Φ^tZ₀)| ≤ Σ|c_Q||ω(Q)| needs ω(Q) to decay faster than that growth. Factor clustering gives no rate. So the quantum Pivato argument needs a **quantitative trade-off between operator magic (ℓ¹ growth of the Pauli expansion along the light-cone edge) and the clustering rate of ω**.
 - At the Clifford points, ℓ¹ = 1 but the rank stays bounded (gliders). At generic h the rank grows but so does ℓ¹. The theorem needed is that the two cannot both be balanced against a non-tracial factor state.
 - This is a concrete new target: **(P-Q) a quantum harmonic-mixing lemma for the light-cone edge.** It is not in the literature.
+
+## R2.29 Quantum-Pivato (P-Q) in chiral coordinates: the magic disappears, and so does the spreading
+
+**Observation.** In chiral coordinates Φ is the bilateral shift on ⊗C_k: Φ^t(Z₀) = Z̃_t is a single chiral Pauli, with ℓ¹ = 1. The exponential ℓ¹ growth in R2.28 is an artefact of writing chiral Paulis in site Paulis.
+So the honest quantum analogue of Pivato's pair (σ, linear CA) is the pair (Φ = chiral shift, T) acting on 𝒞_ℤ.
+
+**How T acts in chiral coordinates** (collaborator's Ψ_h, plus R2.6):
+- On the even sector, T = Rot_Z(2h)∘KW. Composing twice, T² maps Ỹ_{k+1} ↦ R_h^{(k)}: an on-site rotation by 2h about Z̃, with **no spatial spreading**.
+- On odd elements, T² is the same rotation twisted by the anti-chiral tag W (controlled-Ỹ).
+
+**Consequence: kill of P-Q as harmonic mixing.**
+- Pivato's mechanism needs the second map to spread characters to large rank. Here neither Φ (a shift) nor T² (an on-site rotation, apart from tags) spreads chiral Paulis.
+- The only non-algebraic input is the irrational rotation angle 2h, together with the tag twist. These are exactly the uncertainty and entropy route (R2.4, the collaborator's Cor. 2) and the skew-product Stage II (R2.6–R2.7).
+
+**A sharper statement of what rotation invariance alone gives.** Suppose ω were exactly invariant under the global on-site rotation Rot_Z(2h) on the whole chiral chain. For 2h/π irrational this would make ω invariant under all Z̃-rotations (U(1)). That kills every ω-value carrying net X̃/Ỹ "charge" (for example ω(Ỹ₀) and a, b), but **leaves every Z̃-string unconstrained, including z**.
+So even a perfect, tag-free rotation symmetry would not give ω(Z₀) = 0. The Z₀ wall needs the **tags**, i.e. coupling to the anti-chiral leg, in an essential way.
+This is the cleanest explanation so far of why every chiral-only argument (Stage I entropy, Ψ_h, rotation invariance) stops short of z.
+
+**Constraint for any future proof of (E).** It must use the anti-chiral leg, i.e. the tag W = −Z₀Φ₊(Z₀), non-trivially. Arguments confined to the chiral chain with (Φ, Ψ_h) cannot reach Z̃-strings.
