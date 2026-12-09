@@ -1275,3 +1275,29 @@ So T² maps the xy-plane of C₁ into the xy-plane of C₀, but **tagged by W**:
 **Status of route 2.**
 - Stage I: a positive measured-entropy rate for μ_Ỹ, every invariant state, every non-Clifford h (R2.4). Proved.
 - Stage II: needs positive-entropy rigidity for the skew product (μ_Ỹ, tags W, T²-rotation by ±2h). Open. This is where the collaborator's "asymptotic leg independence ι(ω) = 0" plausibly enters: independence of the chiral leg from the tag leg would collapse the skew product to a pure rotation, and then the iterated bound goes through.
+
+## R2.6 Exact form of T² on a chiral qubit: a W-controlled twisted rotation
+
+**Third relation.** Z̃₁ = Φ(Z₀) = −(cY₋₁ + sX₋₁)Z₋₂Z₀, so
+ T²(Z̃₁) = −(cY₁ + sX₁)Z₀Z₂ = **−Z̃₀ ⊗ W**.
+
+So T² restricted to C₁ is
+ X̃₁ ↦ −σ⁰W, Ỹ₁ ↦ R_h, Z̃₁ ↦ −Z̃₀W,
+where (σ⁰, R_h) is the C₀ frame rotated by 2h about Z̃₀, and W ∈ π(C₀)' is a ±1 unitary.
+
+**Structure.** T²|_{C₁} = Ad(K_W) ∘ ρ_{2h} ∘ (C₁ → C₀). Here:
+- ρ_{2h} is a rotation by 2h about Z̃;
+- K_W := ½(1 + W) + ½(1 − W)·Ỹ₀ is a **controlled-Ỹ gate with control W**. In the sector W = −1 it flips X̃ and Z̃; in W = +1 it does nothing.
+
+The signs are absorbed into the frame convention. Check: Ad K_W sends X̃ ↦ X̃W, Z̃ ↦ Z̃W, Ỹ ↦ Ỹ.
+So the transverse ℤ-action T² on the chiral chain is a **skew product**: a rotation by 2h on each chiral qubit, twisted by a ±1 cocycle W^{(k)}.
+
+**What the tag is.** From the third relation, W = −Z̃₀·T²(Z̃₁). So
+ ω(W) = −ω(Z̃₀ T²Φ(Z₀)).
+The tag is the correlation between the Z-glider and its own T²-image. Hence "leg independence" (the chiral leg independent of the tag leg, the collaborator's ι(ω) = 0) is a decorrelation statement for the Z̃-process against its T²-translate. It is a weak form of the same trivial-tail / Z₀ statement as route 1.
+
+**Precise Stage II target.** Let μ be the joint law of (Ỹ_k, W^{(k)}) (measured process). Show:
+ (positive entropy of μ_Ỹ, proved in R2.4) + (skew-product invariance under T² with rotation 2h ∉ πℚ) ⇒ μ_Ỹ is Bernoulli(½).
+Classical analogue: rigidity of invariant measures for a ℤ²-action of the form (Bernoulli shift) × (circle rotation twisted by a ±1 cocycle). For an irrational angle and a cocycle that is not a coboundary, positive-entropy rigidity results exist in the abelian setting (Rudolph–Host type). The non-commutative issue is that X̃ and Ỹ cannot be measured jointly.
+
+**Concrete next lemma.** Use T²-invariance on single-qubit means and on nearest-neighbour chiral correlations to show that the cocycle W is not a measurable coboundary at generic h. If W were a coboundary, W^{(k)} = f_k f_{k+1} with f_k in the chiral algebra, then conjugating by ⊗f_k would remove the twist. The iterated uncertainty bound would then give entropy → 1, hence a = b = ω(Z₀) = 0.
