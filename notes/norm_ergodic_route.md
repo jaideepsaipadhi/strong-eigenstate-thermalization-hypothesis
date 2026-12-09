@@ -2178,3 +2178,13 @@ and its T-translates. Line n+2 equals line n multiplied by a rotation whose angl
  (C1) no invariant state at sin 4h ≠ 0 has a Z̃-sequence that is a bounded Φ-coboundary on a set of positive measure, and
  (C2) for unbounded zero-mean counts, Cesàro_k ζ^{(0)}_k·e^{2ih N^{(1)}_k} = 0.
 The collaborator's theorem excluding local Φ-eigenoperators for all unimodular eigenvalues (including −1) is the local shadow of (C1).
+
+## R2.39 Recursion machine-checked; what eigenstate two-point data can and cannot test
+
+**Checked exactly** (code/walk_recursion_check.py, Pauli-sum algebra, h = 1.1, residuals 0):
+- s_j = ∏_{i<j}(−R^{(i)}) = Z₁·T(Z̃_j) for j = 1, 2, 3;
+- Φ^k(W) = cos(2hS_k)W + sin(2hS_k)W̃ with S_k = s₁ + ⋯ + s_k, for k = 2, 3 (k = 1 is the O(2) step);
+- T²(Z̃₂) = −Z̃₁Φ(W).
+So the transverse recursion of R2.38 holds with the stated conventions.
+
+**Caveat on testing (C1) numerically.** By T-invariance every light-cone line has the same law, so unconditional statistics of the count (e.g. ⟨N_k²⟩ = k + 2Σ_t (k−t)C_ψ(t) from R2.35) cannot distinguish "bounded count on line 1 where line 0 carries the glider" from anything else: the dichotomy is conditional on the glider supports, which are orthogonal operator supports (Q₋·TQ₋ = 0), not events in a single eigenstate's two-point data. A real test needs the four-point object ω(Z̃_a Z̃_b · T(Z̃_c)T(Z̃_d)) (count variance on line 1 weighted by the line-0 glider), which is the next computation if wanted.
