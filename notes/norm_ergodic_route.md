@@ -166,3 +166,16 @@ Exact symbolic results, with F(d) = Σ_P |a_P|²·(±1 according to commutation 
 (The d = 5 run timed out: 1260 → ~15k strings.)
 **Near-Clifford check.** s = cos2ε, so F(2) ≈ −(1 − 8ε²) and F(3) ≈ 1 − 16ε². These are exactly the golden-rule coefficients g(2) = 8 and g(3) = 16 measured earlier.
 **Golden-rule structure.** At ε = 0, Z(d) is one Clifford string. To first order in ε², each in-plane site of the Clifford trajectory at step t < d can take the "wrong" branch, with weight sin²2ε ≈ 4ε². That branch then flips commutation with Z_c at time d or doesn't. So 1 − |F(d)| = 4ε²·N(d) + O(ε⁴), where N(d) counts the flipping deviations along the Clifford orbit (N(2) = 2, N(3) = 4). N(d) grows at least linearly because Clifford strings spread ballistically. This is the explicit unperturbed object a perturbative proof of (Gap) has to control: **(Gap)'s first-order content is a counting problem on one explicit Clifford trajectory.**
+
+## First-order deviation count N(d) on the Clifford orbit, and exponentiation (2026-12-08, `code/nd.py`)
+Amplitudes are truncated at first order in c = cos2h ≈ −2ε. The main Clifford string carries weight O(1), and each deviated string carries amplitude ∝ c; coincident deviations are summed **coherently**. Then 1 − |F(d)| = 8ε²·N(d) + O(ε⁴), where N(d) is the coherent weight of deviated strings whose commutation with Z_c is opposite to the main string's.
+N(d), d = 1..40: 0 1 2 3 2 6 6 11 10 15 8 22 8 19 18 39 14 44 30 49 38 53 36 78 44 65 46 69 46 84 62 139 74 109 84 152 76 119 86 177.
+Total first-order weight W(d) = 1, 4, 6, 11, …, 631 at d = 40, ≈ 0.39 d². The flip fraction N/W fluctuates in .15–.35, so N(d) ≈ 0.1 d². The Clifford string length grows linearly and irregularly (≈1.4 d), so deviation opportunities accumulate **quadratically**. The decay time is therefore d* ~ 1/ε, not 1/ε².
+**Exponentiation test:** |F(d)| vs exp(−8ε²N(d)), against the exact numerics:
+| ε | d=2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| .05 | .980/.980 | .960/.961 | .943/.942 | .961/.961 | .886/.887 | .887/.887 | .801/.803 |
+| .1 | .921/.923 | .845/.852 | .794/.787 | .853/.852 | .601/.619 | .617/.619 | .405/.415 |
+| .2 | .697/.726 | .439/.527 | .476/.383 | .491/.527 | .007/.147 | .077/.147 | .047/.030 |
+At ε ≤ .1 the first-order count *exponentiated* reproduces F(d) to ≤ 3% through d = 8, including the non-monotone wiggles (d = 5 is above d = 4, and d = 7 ≈ d = 6, both tracking N). At ε = .2 (εd ≳ 1) it is only qualitative.
+**Conjecture (near-Clifford exponentiation).** |F(d)| = exp(−2 sin²(2ε)·N(d))·(1 + O(ε²N(d)·ε²)), with N(d) ≍ d² from Clifford operator spreading. If this holds, the 2-point (Gap) follows for small ε, with decay exp(−cε²d²) (Gaussian in d, faster than exponential). The proof would be a Pauli-path cluster expansion, with *independent deviations* as the polymers. The ε = .1 data say the cross-terms between deviations are small, which is exactly the polymer-smallness condition.
