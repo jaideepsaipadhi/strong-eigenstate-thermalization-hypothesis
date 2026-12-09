@@ -641,3 +641,19 @@ So a glider is a **commuting, τ- and T-covariant field** {Q^{(k)}} with these s
 **Level-1 branch test, done exactly.** Factor B(H) = π(M₂)_{site 0} ⊗ π(M₂)′. Q^{(1)} anticommutes with Z₀, so Q^{(1)} = X₀q_X + Y₀q_Y with q's in the site-0 commutant. The constraints from (ii)/(iii) (Q^{(1)} anticommutes with τ(X₀) = −Z₋₁σ′₀Z₁ and commutes with τ(Z₋₁) ∝ Z₋₂σ₋₁Z₀, …) reduce, after the Pauli algebra XY = iZ, to
   u := sq_X + cq_Y commutes with Z₋₁,  v := cq_X − sq_Y anticommutes with Z₋₁.
 The second constraint is identical to the first. **No contradiction:** a glider simply uses the *rotated* in-plane frame (u, v) at site 0. The naive "branch mismatch" contradiction appears only if one assumes Q has definite parity with X₀, Y₀, Z₋₁ separately (then εX = εY = εZ and εZεX = −1 clash when s·c ≠ 0), and a general Q need not. So the obstruction, if any, must come from the **infinite** propagation of rotated frames, where each level rotates by 2h relative to the previous one. **Status:** that is the precise remaining mechanism, the frame-rotation analogue of an irrational-rotation argument, and it is not yet a proof.
+
+## Exact frame recursion for the glider (2026-12-09)
+Write Q₋ = Z₀R, with R commuting with A_{≥0}, and W = Ad(Φ).
+**Step 1.** Q₋ anticommutes with Z₋₁ and Z₀ commutes with Z₋₁, so R anticommutes with Z₋₁. Hence R = X₋₁r_X + Y₋₁r_Y with r_X, r_Y ∈ π(A_{≥−1})′.
+**Step 2.** R′ := WRW* commutes with Φ(A_{≥0}) = A_{≥0} ∨ ⟨Z₋₁, Z₋₂X₋₁, Z₋₂Y₋₁⟩ (Lemma K, shifted). So R′ = a + Z₋₁b with [a, Z₋₂] = 0 and {b, Z₋₂} = 0. The glider recursion R = −Z₋₂σ₋₁R′ and σZ = iσ′ give R = σ₋₁α + σ′₋₁β with α = −Z₋₂a, β = −iZ₋₂b.
+**Step 3.** Computing R′ = W(X₋₁r_X + Y₋₁r_Y)W* directly, with Φ(Y₋₁) = −Z₋₂ and Φ(X₋₁) = −Z₋₃σ′₋₂Z₋₁, and matching (using Zσ′ = iσ):
+  **α = W r_Y W*,  β = A·W r_X W*,  A := −Z₋₃σ₋₂ = Φ(Z₋₁)Z₋₁ (unitary).**
+**Frame recursion (exact, all h).** With s = sin2h, c = cos2h,
+  (r_X, r_Y) = 𝓡(r_X, r_Y) := ( s·Wr_YW* + c·A Wr_XW*,  c·Wr_YW* − s·A Wr_XW* ),
+i.e. **swap, twist by A, then rotate by the angle 2h.** Gliders correspond exactly to fixed points of 𝓡 (in the commutant / weak-closure setting) with ⟨Ω, Z₀(X₋₁r_X + Y₋₁r_Y)Ω⟩ = m.
+**Consistency with the known points.**
+- s = 0 (h ∈ (π/2)ℤ): r_X = ±A Wr_XW* closes on r_X alone, a single twisted invariance solved by Jordan–Wigner strings (the free-fermion gliders/scars).
+- c = 0 (h = π/4 mod π/2): r_X = ±Wr_YW*, r_Y = ∓A Wr_XW* closes after two steps (the Clifford period structure).
+- Generic s·c ≠ 0: 𝓡 genuinely mixes the two components at every step, with a relative 2h rotation.
+**Gram-matrix check.** Let G_{ij} = ⟨r_iΩ, r_jΩ⟩. Ω is W-invariant and A is unitary, so the norms of (α, β) equal those of (r_Y, r_X). The recursion then forces only Re⟨r_YΩ, W*A W r_XΩ⟩ = ½tan2h·(G_XX − G_YY), a consistent constraint with no contradiction.
+**The wall in its final concrete form.** Show that the twisted-rotation operator 𝓡 has **no nonzero fixed point** (of the required commutant type) when sin2h·cos2h ≠ 0. This is a spectral statement about one explicit linear map on pairs of operators. A natural route is to iterate 𝓡ⁿ, which produces sums over binary branch words with amplitudes products of s, c and ordered products of W-conjugated twists A. A fixed point would have to be invariant under all of them, so one needs a decorrelation (cancellation) estimate for these branch sums. This is the same coherent-superposition problem as before, but now on a two-component linear recursion with explicit coefficients.
