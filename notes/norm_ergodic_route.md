@@ -2448,3 +2448,17 @@ is (T,τ_h)-invariant, with ω_h(X₀X₁) = ½cos 2h and |ω_h(X₀Y₁)| = ¼|
 **What is now true about strong ETH for this model.**
 - False as "every invariant state is tracial" and as "every eigenvector thermalises all local observables", at every h.
 - Still open, and now the right questions: (i) strong ETH for Z₀ (ω_h(Z₀) = 0 here; all known scars at generic h have z = 0); (ii) strong ETH restricted to odd L or to non-degenerate eigenvectors; (iii) classification of all scars (is the dimer family, with its T/τ/σ/R images, the only one at generic h?).
+
+## R2.54 Pushing the disproof: stabilizer form, symmetry closure, and what is left of strong ETH
+
+**Stabilizer description (exact, all h).** With B_j(h) := sin 2h·X_j + cos 2h·Y_j, the dimer D†(|−⟩ ⊗ F†|−⟩) on (2m, 2m+1) is the joint +1 eigenvector of the commuting self-adjoint unitaries
+ g_m := Y_{2m}Z_{2m+1}, r_m := Z_{2m}B_{2m+1}(h)
+(from D†X_aD = −Y_aZ_b and D†(F†X_bF)D = −Z_aB_b). So ψ_h is the unique state with ψ_h(g_m) = ψ_h(r_m) = 1 for all m. Note r_m = T^{2m+1}(R_h) is a translate of the chiral operator R_h and g_m is a translate of the mirror chiral Ỹ: **the scar is the state in which a chiral R-string and a mirror Ỹ-string are simultaneously frozen at +1**. Every expectation is explicit: ψ_h(P) = product over dimers of the coefficient of P in the group algebra of ⟨g_m, r_m⟩, e.g. g_mr_m ∝ X_{2m}(cos 2h·X − sin 2h·Y)_{2m+1}, giving ψ_h(X_{2m}X_{2m+1}) = cos 2h.
+
+**Symmetry closure** (code/dimer_scar_symmetry_closure.py, L = 8, h = 1.1). span{Ψ, TΨ, UΨ, TUΨ} has dimension 4 and contains RΨ, ΣΨ and RΣΨ; all 16 images under ⟨T, U, R, Σ⟩ span the same 4-dimensional space. Among the eight sign/branch variants (|±⟩, F^{±†}|±⟩) of the dimer, only (|−⟩, F†|−⟩) is U²-invariant. So the dimer scar is a **single 4-dimensional multiplet**, giving one extremal non-tracial invariant state ω_h (the uniform mixture of four distinct pure product states).
+
+**No other area-law eigenvectors at L = 12** (code/eigenvector_entropy_scan.py, h = 1.1, all momentum sectors k = 0..6). Among the 2308 non-degenerate joint eigenvectors the half-chain entropy ranges over [4.67, 5.35] bits (Page value ≈ 5.28): no low-entanglement outlier. The largest |⟨Z₀⟩| among them is 0.14. Inside the degenerate eigenspaces the X₀X₁ spectrum has exactly one outlier per sector (R2.51), i.e. the multiplet above.
+
+**Refined conjecture (replaces unique ergodicity).** For h ∉ (π/4)ℤ the (T,τ_h)-invariant states are exactly the segment {(1−p)·tr + p·ω_h : 0 ≤ p ≤ 1}. Equivalently, strong ETH holds for every observable A with ω_h(A) = tr(A) — in particular for Z₀ and all single-site observables, the rays, and every Pauli string not in the dimer stabilizer algebras — and for every eigenvector orthogonal to the 4-dimensional multiplet. In GNS terms: the Φ-invariant vectors are spanned by Ω and the dimer-stabilizer gliders, so the reduction R2.33 should be re-run with "ergodic modulo the multiplet".
+
+**Statements in the repo that must be revised.** Any claim or working hypothesis of unique ergodicity / trivial chiral tail / factoriality on B₊ "for h outside a countable set" (STATUS wall section, lightcone_filtration P-programme, the collaborator's Stage II target and Corollary "Φ-ergodic ⇒ ω(Z₀) = 0" as a route to full strong ETH). Unaffected: all unconditional identities and bounds, fixed-field rigidity of conserved charges (ω_h is a state, not a charge), the χ = 2 one-site-unit-cell MPS rigidity (ψ_h has a two-site unit cell), and every certified bound on ω(Z₀).
