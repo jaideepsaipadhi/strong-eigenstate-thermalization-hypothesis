@@ -1690,3 +1690,18 @@ Setup:
 - max|z_ψ| decreases with L in both cases.
 - Only two sizes, so this is weak evidence. The small-h regime is where (E) is most delicate, consistent with β_K → 0 near the glider fields.
 - No proof progress from this round. It identifies small h as the regime where any proof of (E) has to be quantitatively sharp.
+
+## R2.21 Two small results while the collaborator works on ergodicity
+
+**(1) The dyadic gap in "no local chiral eigenoperators" is a writing gap, not a counterexample.**
+- code/locglide.py computes the largest Φ-invariant subspace of A_{[0,w−1]} exactly (Pauli basis, iterated preimage).
+- Result: it is ℂ·1 for w ≤ 4 at h = π/8, π/4, 3π/8 (the dyadic cases m = 1, 2) and at h = 0.3 and 1.1.
+- Sanity check at h = 0: dimensions 2, 4, 8, which are the Clifford gliders.
+- So the theorem is numerically true in the dyadic case. Only the step "repeat the (i)-derivation on U" in the rational-h part of (ii) needs writing out.
+- Spectral reformulation of (ii) for the write-up: the trace-spectral measure ρ of Q′ satisfies ρ = ½(R_{α+2h}ρ + R_{α−2h}ρ). In Fourier, ρ̂(k)(1 − e^{ikα}cos 2kh) = 0, so ρ̂ is supported on 2^mℤ. This recovers the equal-multiplicity step. The remaining content is the V/U reduction, which must be written explicitly.
+
+**(2) Kill: "X₀ acts as a local flip on the glider field."** (code/xk.py)
+- Φ^t(Z₀) against X_{−k}, Y_{−k}: the relation is indefinite at k = 1 for every t, and indefinite for most (k, t) with t ≥ 2.
+- So T^kQ₋ against X₀ is not a definite sign for k ≥ 1. Ad X₀ does not act on the abelian glider algebra 𝒢_ω as "flip q₀, fix q_k".
+- Z_{−1} anticommutes with all Φ^t(Z₀) (known). Z_{−k} gives a definite commutation only for small t.
+- Constraint: the flip symmetry (R2.16) acts on the central measure of the wedge, not site by site on 𝒢_ω. A proof of (E) via the flip must work at the level of the wedge center.
