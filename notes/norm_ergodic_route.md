@@ -1478,3 +1478,30 @@ Glider orthogonality gives ⟨T⁻¹Q₋Ω, Q₋Ω⟩ = 0, so the right side equ
  the T-action on the Φ-invariant subspace span{ψ_k} has **no invariant vector other than multiples of Ω**,
  and the component of ψ₀ along Ω vanishes.
 Lemma U shows that the first condition alone, applied to the single vector ψ₀ (no fluctuation), already gives z = 0. What remains is to rule out fluctuating gliders. A fluctuating glider is a nontrivial Φ-invariant, non-T-invariant observable in the GNS space of an extremal state, i.e. a "Φ-ergodic-decomposition" component. So the target is **ergodicity of Φ alone** (not just of the ℤ² action) for extremal (T,τ)-invariant states. That is a single-automorphism statement and the concrete form of the UE core.
+
+## R2.13 Attacking Φ-ergodicity: the obstruction, and the closest literature
+
+**Why the standard argument fails.**
+- "Ergodic ℤ²-action + asymptotic abelianness ⇒ each direction ergodic" needs asymptotic abelianness along Φ. Φ is **not** asymptotically abelian. Φ(A_{[a,b]}) ⊂ A_{[a−2,b]}, so the right edge is pinned, and Φ^t(Z₀) = A_t ⊗ Z₀ never commutes away from X₀.
+- The pinned edge is exactly what produces the gliders. So Φ-ergodicity is not a soft consequence; it must use the dynamics at the light-cone edge.
+- Kill: soft ergodic-theory route.
+- Classical sanity check: an ergodic ℤ²-action can have a non-ergodic generator (for example a rotation × identity). The statement is model-specific.
+
+**Literature: Ampelogiannis–Doyon, arXiv:2112.12730.** For factor invariant states of short-range quantum lattice dynamics, averages along spacetime rays of **almost every speed** inside the Lieb–Robinson cone converge (SOT) to ω(A)·1. Outside the cone the conclusion comes from asymptotic abelianness.
+- Their "almost every speed" leaves out a null set of speeds. For a dual-unitary circuit the LR cone is the exact light cone, and Φ (speed exactly 1, the edge) is the ray their result does not cover.
+- Our problem is precisely **edge-ray ergodicity**: SOT-convergence of Cesàro averages along the exact light-cone edge for factor or extremal states.
+
+**What the interior result gives us.** Assume an A–D-type theorem for this QCA (discrete time, exact cone).
+- Then for a.e. interior speed v, ray averages of Z₀ → z·1 (SOT).
+- The 2D Cesàro average over the sector between the edge ray and the spatial axis, i.e. avg_k T^k(Q₋), is an average over interior speeds, so it → z·1. (Interchanging limits needs uniformity; plausible by dominated convergence of SOT on bounded sets.)
+- This only gives avg_k ψ_k = zΩ, which is consistent and adds nothing new. The edge carries the information, and interior ergodicity does not reach it.
+
+**Concrete new-math target (E).** For extremal (T,τ_h)-invariant ω and h ∉ E:
+ N⁻¹Σ_t π(Φ^t(Z₀))Ω → zΩ in norm (edge-ray mean ergodic convergence for the one vector Z₀Ω).
+By Lemma U, (E) gives z = 0.
+
+The specific structure available at the edge, beyond A–D:
+ (1) The edge dynamics on the chiral chain is a pure shift (f2d927c).
+ (2) The transverse T² acts on each chiral qubit as a 2h-rotation twisted by the anti-chiral tag (R2.6).
+ (3) The Ỹ edge process has positive entropy (R2.4).
+An edge version of A–D would have to use (2): the edge is ergodic because T² keeps rotating the edge qubit by an irrational angle. At the Clifford points that fails (the rotation is a Pauli permutation), and the scars survive.
