@@ -236,3 +236,14 @@ Exact F(4) (degree-10 polynomial in c = cos2h): log|F(4)| = −6c² − 4c⁴ �
 | 8 | 1.62–1.75 | 3.1–3.5 |
 These are below Kesten (1.875 at T = 8) and below semicircle, close to the clean h = 1.1 values (1.51, 2.88), with realization spread ~5–10%. Disorder makes the moments self-averaging but doesn't change their behaviour.
 **What disorder buys for a proof.** E_dis[m_{2k}] is the matrix element of a product of i.i.d. averaged 4-replica (more generally 2k-replica) **dual** transfer maps over the 2T+3 sites. The average projects onto Z-charge-balanced replica configurations at every site (random-phase mechanism, cf. Chan–De Luca–Chalker 2018 and BKP 2021). For each fixed T this averaged dual map is a finite object, and BKP-type methods give its gap. **Uniformity in T** (the dual "Hilbert space" is 2^{2T}-dimensional per replica) is the same open point as in the clean model, now in a setting with genuine averaging. Then the Moment Lemma in expectation plus Markov plus a union bound over sites would give: for typical disorder, every eigenstate has |⟨n|Z_c|n⟩| ≲ T^{−1/2} for all c, with T → ∞.
+
+## Averaged 4-replica dual transfer: gap closes ~1/t (2026-12-08, `code/dual4.py`)
+Setup: uniform static disorder h_j ~ U[0,2π). The dual transfer for one site acts on 4 replicas of a periodic time ring of t sites: E[W̃⊗W̃*⊗W̃⊗W̃*] = P_bal·(V⊗V*⊗V⊗V*), with V = K·e^{−iπ/4ΣZZ} and P_bal the projector onto Q₁ − Q₂ + Q₃ − Q₄ = 0 (Q = ΣZ). This is the exact random-phase average.
+| t | # unimodular | next |λ| | 1 − |λ| |
+|---|---|---|---|
+| 2 | 14 | .5000 | .500 |
+| 3 | 59 | .7071 = 2^{−1/2} | .293 |
+| 4 | ≥ 27 (Arnoldi, k = 140) | .7834 | .217 |
+(t = 2, 3 dense and exact. For t = 4 the unimodular count may be undercounted by the Krylov window, but the subleading value is robust.)
+**Reading.** The subleading eigenvalue approaches 1, with gap ≈ 0.6–1/t: the averaged dual transfer has **no uniform gap**. Moments of A_T involve ~2T dual steps across a time window of width ~T, so the off-pairing sector is suppressed only by λ_T^{2T} ≈ e^{−O(1)}, an O(1) factor rather than a small one. Disorder averaging alone does **not** deliver the uniform-in-T Moment Lemma. The slow modes (gap ∝ 1/t) look like hydrodynamic / domain-wall modes in the time direction, the same structure that forces BKP to take L → ∞ at fixed t.
+**Status of the randomized route.** Exactly as hard as the clean one at the decisive point. The obstruction is now explicit: a 1/t-closing gap of a concrete averaged transfer operator. A proof would have to show that the slow modes don't couple to the crossing insertions (Z on replicas 1, 3), i.e. a **selection rule** rather than a gap. That's a well-posed spectral question to check next: the overlap of the insertion vectors with the slow eigenvectors.
