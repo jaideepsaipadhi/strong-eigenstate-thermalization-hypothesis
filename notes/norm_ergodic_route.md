@@ -2136,3 +2136,24 @@ where (a_k, b_k) = (1 0)·M(R^{(k−2)})⋯M(R^{(0)}) is a **unit vector** depen
 **The missing estimate, in final form.** Decorrelation of the Z̃-glider from the angle walk driven by the R-process:
  Cesàro_k ω( X · Z̃_{k−1} · e^{iθ_k(R)} ) → 0 for X in the glider algebra,
 where θ_k is the ±2h walk with rotation/reflection steps set by R^{(j)}. This fails at the Clifford points (walk on a 4-point orbit) and is a statement about one explicit classical cocycle over the chiral shift. Positive entropy of the R-process (Stage I) makes the walk non-degenerate but does not by itself give equidistribution relative to the Z̃-glider, since Z̃ and R do not commute on the same qubit.
+
+## R2.37 The angle walk solved exactly: its angle is 2h × the partial sums of the glider string
+
+**Computation.** With M(ε) = [[c, −εs], [−s, −εc]] and a row vector v = (cos θ, sin θ):
+ v·M(ε) = (cos(θ+2h), −ε·sin(θ+2h)), i.e. θ ↦ σ·(θ + 2h) with σ := −ε.
+So ε = −1 is a rotation by 2h and ε = +1 is a rotation followed by a reflection. Iterating from θ = 0 along R^{(k−2)}, …, R^{(0)} (relabel so the first applied is index 0):
+ θ_k = 2h·(σ_k + σ_kσ_{k−1} + ⋯ + σ_k⋯σ_1) = 2h·S_k, S_k := Σ_{j=1}^{k} s_j, s_j := ∏_{i<j}(−R^{(i)}).
+The s_j are exactly the strings whose Cesàro mean is the collaborator's G_R, with T(Q₋) = G_R·Z₁.
+
+**Theorem (exact form of T²Q₋).**
+ T²(Q₋) = −Cesàro_k Z̃_{k−1}·[cos(2h·S_{k−1})·W + sin(2h·S_{k−1})·W̃],
+where S is the partial-sum process of the R-string and Z̃_{k−1} commutes with S_{k−1}.
+
+**Consequences for the mechanism.**
+1. *Ballistic sector.* Where the shifted glider is non-zero (G_R = g ≠ 0), S_k = gk + o(k): the phase rotates at frequency 2hg. This sector is already dead: T(Q₋)·T²(Q₋) = 0 and Q₋·T(Q₋) = 0, so both Q₋ and T²(Q₋) vanish where g ≠ 0.
+2. *Sub-ballistic sector* (g = 0), the only place T²(Q₋), hence z, can live. There S_k = o(k), and there is a dichotomy:
+ - **S_k unbounded** (recurrent/diffusive partial sums). Then e^{2ihS_k} takes infinitely many values when 2h/π ∉ ℚ, and the natural expectation is equidistribution relative to Z̃, giving T²(Q₋) = 0.
+ - **S_k bounded**, i.e. the string s_j is a coboundary: the ±1 walk S is confined to a strip {0, …, m}. Then the phase takes finitely many values and nothing forces decay. This is compatible with positive entropy when m ≥ 2, so Stage I does not exclude it. At h = 0 the phase is trivially 1 for every S.
+3. So a counterexample to (E) for Z₀ must have, on the support of T²(Q₋): shifted glider G_R = 0 **and** (generically) a strip-confined R-string walk, correlated with the Z̃-sequence. By T-invariance the same must hold for the Ỹ-string of T⁻¹Q₋ and every translate.
+
+**Sharpened target.** Exclude strip-confined string walks: show that for sin 4h ≠ 0 no (T,τ_h)-invariant state has an R-string (equivalently Ỹ- or Z̃-string, by the equal-law property of Ψ_h) whose partial sums stay bounded on a set of positive measure — or that when they do, Z̃_{k−1} decorrelates from S_{k−1} mod (π/h). A bounded walk in strip width m has measured entropy ≤ log₂(2cos(π/(m+2))) < 1, and Maassen–Uffink between the Ỹ- and R-strings requires the two entropies to sum to ≥ log₂(2/(1+|cos 2h|)); this bounds m from below but does not exclude it.
