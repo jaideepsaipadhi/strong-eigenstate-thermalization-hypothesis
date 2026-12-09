@@ -761,3 +761,23 @@ Both statements are correct, and together they say more than either does alone.
 - **Result: |ω(Z₀)| ≤ 1/2 for every (T,τ_h)-invariant state and every h.** This is sharp: the h = 0 scar has ⟨Z⟩ = 1/2.
 - This improves the 1/√2 theorem and needs no computation. The joint-spectrum version gives the same constant: the T^kQ₋ commute, adjacent products vanish, and the Cesàro sum has norm ≤ ⌈N/2⌉.
 - What it means for the wall: getting below 1/2 at generic h needs h-dependent input. The orthogonality is h-independent and is saturated at the Clifford point.
+
+## Theorem (glider is central in the wedge; the wall = factoriality of ω on B₊)
+
+Setup: B₊ = ∪ₙ Φⁿ(A_{≥1}) (norm closure). By f2d927c, B₊ = (⊗_{k≥0} C_k) ⊗ A_{≥1}, and Φ(C_k) = C_{k+1}.
+Let ω be (T,τ)-invariant, with GNS triple (π, H, Ω).
+
+1. **Q₋ ∈ π(B₊)''.** Φᵗ(Z₀) = −Φ^{t+1}(Y₁) lies in Φ^{t+1}(A_{≥1}) ⊂ B₊. So each Cesàro average lies in π(B₊), and so does its WOT limit, in the weak closure.
+2. **Q₋ ∈ π(B₊)'.** Q₋ ∈ π(A_{≥1})' (Lemma L), and Q₋ is fixed by the unitary implementing Φ. So Q₋ commutes with π(Φⁿ(A_{≥1})) for every n, and therefore with all of π(B₊).
+3. Hence **Q₋ ∈ 𝒵(π(B₊)'')**: the glider is central.
+4. **Corollary.** If ω|_{B₊} is a factor state, then Q₋ = q·1. Because {Q₋, π(X₀)} = 0 and π(X₀) is unitary, q = 0, so **ω(Z₀) = 0**.
+   By Φ-covariance the same holds for every T^kQ₋, and so for ω(Z_k).
+5. Consistency check: the h = 0 scar has ω(Z₀) = 1/2, so its restriction to B₊ must be a non-factor. It is: ω(Z₀) = ⟨Ω, Q₋Ω⟩ ≠ 0.
+
+Reformulation of the wall: strong ETH for Z₀ ⇔ every (T,τ_h)-invariant state with h ∉ E restricts to a factor state on the chiral wedge B₊. Equivalently, Q₋ is trivial in the central decomposition.
+The tail of the chiral chain ⊗C_k (k → ∞) is where Q₋ lives. So "factor on B₊" can be weakened to "trivial asymptotic tail of ω on ⊗_{k≥n} C_k". That is a K-property for the chiral Bernoulli shift Φ|_{⊗C_k}.
+
+The h-dependent input is the only place T couples chiral sites:
+ T(Z̃₁) = −(sin2h X̃₀ + cos2h Ỹ₀), T²(Ỹ₁) = sin2h X̃₀ + cos2h Ỹ₀ (both ∈ C₀).
+At the Clifford points (sin2h·cos2h = 0) this coupling becomes a Pauli permutation, and nontrivial tails survive (the scars). For generic h it is an irrational rotation inside C₀.
+Target: show that this rotation, combined with T-invariance of ω, forces a trivial tail.
