@@ -850,3 +850,18 @@ Let u_θ = exp(iθZ₀), where Z₀ = Z̃₀ ∈ C₀.
  ⟨Ω, Q₋ π(Z₀) Ω⟩, ⟨Ω, T(Q₋) π(e^{iθZ₀}) Ω⟩,
 or the spectral measure of the implementing unitary on span{π(B)Q₋Ω}.
 Strong ETH has to enter through how ω interacts with the field. It cannot come from glider algebra alone.
+
+## State-level attempt (spectral): status
+
+**Spectral form.** Let W implement τ_h with WΩ = Ω, and set ψ_k := T^k(Q₋)Ω. Then:
+- Wψ_k = ψ_{k+1}, and Φ fixes ψ_0;
+- ⟨ψ_0, ψ_1⟩ = 0, by glider orthogonality;
+- ⟨Ω, ψ_k⟩ = ω(Z₀) for all k.
+
+So |ω(Z₀)|² ≤ ‖N⁻¹Σ_{k<N} ψ_k‖² → μ_{ψ_0}({0}), the mass at 0 of the spectral measure of T (equivalently W) on ψ_0.
+**Wall, state form:** μ_{ψ_0} has no atom at 0 for h ∉ E.
+- With g(1) = 0, the correlation g(m) = ⟨Ω, Q₋T^m(Q₋)Ω⟩ alone gives only ≤ 1/2. That is the bound we already had, and it is attained at h = 0.
+
+**Near-miss (recorded so it isn't repeated).** Lemma O and Q₋ = Z₀B seemed to combine into T(B) = iρ¹Φ(A₁) being anti-self-adjoint. That would force Q₋ = 0 for all h, including Clifford, which is impossible. The error was identifying Z̃₁ = Φ(Z₀) = −Z₋₂(sX₋₁ + cY₋₁) with the site Pauli Z₁. The chiral Paulis of C_k (k ≥ 1) are not site Paulis. Any further combination of Lemma O with site-local facts must track this.
+
+**Assessment.** After the gauge lemma, the wall is exactly this: no atom at 0 in μ_{ψ_0}. This is a K-/mixing-type property of the invariant state restricted to the chiral chain. None of the exact identities we have (rays, Lemma O, the factorizations) forces it. The new input would have to be an ergodic statement about all (T,τ_h)-invariant states. That is the same core as unique ergodicity of the (T,τ) action, which was identified earlier.
