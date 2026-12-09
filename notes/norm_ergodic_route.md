@@ -2548,3 +2548,25 @@ Notation: A_j := cos 2h·X_j − sin 2h·Y_j, B_j := sin 2h·X_j + cos 2h·Y_j, 
 - Consistency: in ω_h, C(1) = ω_h(Z̃₀Z̃₁) = ¼(−1 − cos 2h) = −½cos²h, which equals a·cot h with a = ω_h(X₀Y₁) = −¼sin 2h, as the two-site table requires.
 
 **Status of (S).** Proved: uniqueness among dressed-frame product states (R2.55) and among τ_h²-invariant states with one frozen sublattice (this theorem). Open: non-factor extremal states with no frozen line, larger unit cells, continuous centre.
+
+## R2.59 Stability of the frozen-line theorem; search over all dimer-product states
+
+**Quantitative lemma.** With P, Q as in R2.58 and Π_P := (1−P)/2, Π_Q := (1−Q)/2 (projections), the operator Π_P + Π_Q has kernel ℂ·|A_h⟩ (the dimer vector) and smallest non-zero eigenvalue
+ δ(h) = 1 − |cos 2h|
+(the "gap" computed in code/frozen_line_rigidity.py equals 4δ(h) to four digits at h = 0.3, π/8, 0.7, π/4, 1.1, 1.5). Hence Π_P + Π_Q ≥ δ(h)·(1 − |A_h⟩⟨A_h|).
+
+**Theorem (stability).** Let h ∉ (π/2)ℤ, ρ∘τ_h² = ρ and ρ(Z_{2m}B_{2m+1}) ≥ 1 − ε for all m. Then every dimer marginal satisfies ⟨A_h|ρ_{(2m,2m+1)}|A_h⟩ ≥ 1 − ε/δ(h), and for every observable O supported on n dimers
+ |ρ(O) − ψ_h(O)| ≤ 2‖O‖·√(nε/δ(h)).
+*Proof.* ρ(Π_P) ≤ ε/2 by hypothesis and ρ(Π_Q) ≤ ε/2 by τ_h²-invariance (R2.58), so ρ(1 − |A_h⟩⟨A_h|) ≤ ε/δ on each dimer; a union bound over n dimers and the gentle-measurement inequality give the second claim. ∎
+So states that are nearly frozen on one sublattice are locally close to the dimer state, with a constant that degenerates only at the Clifford points h ∈ (π/2)ℤ (where the frozen-line family is larger).
+
+**Numerical search over all translation-invariant dimer products** (code/dimer_product_search.py, L = 8). Maximise |⟨Ψ(a)|U_h²|Ψ(a)⟩| over arbitrary two-qubit dimer vectors a (Ψ(a) = ⊗_m a_{(2m,2m+1)}), 40 random starts per field:
+
+| h | runs reaching 1 | → dimer A_h | → mirror dimer | → anything else | other local maxima |
+|---|---|---|---|---|---|
+| 1.1 | 11 | 3 | 8 | 0 | 0.811 |
+| 0.4 | 24 | 11 | 13 | 0 | 0.998, 0.941, 0.759 |
+
+Within the full 6-real-parameter family of dimer products (not only dressed-frame products), the only U_h²-invariant states found are the scar and its mirror image. (The 0.998 local maximum at h = 0.4 is not invariant at L = 8; whether it is a finite-size near-scar is unchecked.)
+
+**Status of (S).** Unique among: dressed-frame product states (proved), τ_h²-invariant states with a frozen sublattice (proved, with stability), translation-invariant dimer products (numerical, L = 8, two fields). Open: larger unit cells, entangled symmetry-broken states.
