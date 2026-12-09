@@ -1130,3 +1130,24 @@ Pauli content of the optimal coboundary generators A0 and A1:
 - Bound λ_max(Σ m_j) ≤ N·max_block λ_max(block operator) on a 3- to 5-site block.
 - The eigenvalues of a 3-site block are those of an 8×8 matrix in (c, s, p, q, r), which can be done by hand with symmetry reductions.
 - Optimizing (p, q, r) in closed form gives an explicit function bound(h) < 1/2 for all generic h, including its behaviour near the Clifford points.
+
+## 3-site block ansatz: exact reduction, and it saturates at the old closed form
+
+**Density.** m = pZ₀ − qY₀ + r·L₀ + k·K₀, where
+- L₀ = τ⁻²(Z₀) = Y₋₁(cZ₀ − sX₀)Y₁;
+- K₀ = τ(Z₀) = −Z₋₁(cY₀ + sX₀)Z₁.
+
+Each term has ω-value z, so ω(m) = (p + q + r + k)z.
+
+**Exact reduction.** Y₋₁Y₁ and Z₋₁Z₁ commute with each other and with everything on site 0, so they can be replaced by simultaneous signs ε, η = ±1. Then m becomes a single-qubit operator v_{εη}·σ₀ with
+ v = (−rεs − kηs, −q − kηc, p + rεc), and ‖m‖ = max_{ε,η} |v_{εη}|.
+
+**Closed form (k = 0).**
+- ‖m‖² = p² + q² + r² + 2|prc|.
+- Maximizing (p + q + r)² / ‖m‖² gives 1ᵀG⁻¹1 = (3 + |c|)/(1 + |c|).
+- Hence |z| ≤ √((1 + |cos2h|)/(3 + |cos2h|)). This is exactly the earlier closed form √((1+κ)/(3+κ)).
+
+**Adding K₀ gives no gain.** Numerical optimization over (p, q, r, k) (code/block_ansatz.py) reproduces the same value to 5 digits for h from 0.1 to 1.5. This is a kill.
+
+**Constraint.** The gap from 0.67 (single block) down to about 0.30 (collaborator, W=5) comes entirely from coboundary terms that couple neighbouring blocks (A − τ*Aτ with A on two or more sites). Single-site-centred blocks reduce to one qubit and cannot see them.
+**Next.** Use a two-site central block (sites 0, 1) with edge Paulis reduced to signs, so a 4×4 matrix. Include the coboundary of A = Σ_j α·Y_jY_{j+1} + β·Z_jX_{j+1} + …, the lowest two-site generators that appear in A1. Then optimize the 4×4 top eigenvalue analytically.
