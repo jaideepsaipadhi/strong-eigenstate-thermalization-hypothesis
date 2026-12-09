@@ -2157,3 +2157,24 @@ where S is the partial-sum process of the R-string and Z̃_{k−1} commutes with
 3. So a counterexample to (E) for Z₀ must have, on the support of T²(Q₋): shifted glider G_R = 0 **and** (generically) a strip-confined R-string walk, correlated with the Z̃-sequence. By T-invariance the same must hold for the Ỹ-string of T⁻¹Q₋ and every translate.
 
 **Sharpened target.** Exclude strip-confined string walks: show that for sin 4h ≠ 0 no (T,τ_h)-invariant state has an R-string (equivalently Ỹ- or Z̃-string, by the equal-law property of Ψ_h) whose partial sums stay bounded on a set of positive measure — or that when they do, Z̃_{k−1} decorrelates from S_{k−1} mod (π/h). A bounded walk in strip width m has measured entropy ≤ log₂(2cos(π/(m+2))) < 1, and Maassen–Uffink between the Ỹ- and R-strings requires the two entropies to sum to ≥ log₂(2/(1+|cos 2h|)); this bounds m from below but does not exclude it.
+
+## R2.38 The mechanism as an exact transverse recursion for the light-cone Z-field
+
+**Identification of the walk.** The collaborator's string formula T(Z̃_k) = (∏_{j<k}(−R^{(j)}))·Z₁ says s_k = Z₁·T(Z̃_k). Hence the walk of R2.37 is
+ S_k = Z₁·T(N_k), N_k := Σ_{j=1}^{k} Z̃_j,
+the **counting process of the Z̃-sequence itself, on the neighbouring light-cone line**. No auxiliary R-process is needed.
+
+**Exact recursion (all h).** Write ζ^{(n)}_k := T^n(Z̃_k) for the Z-field on line n and N^{(n)}_k for its partial sums. Then, from T²(Z̃_{k+1}) = −Z̃_k·Φ^k(W) and Φ^k(W) = cos(2hS_k)W + sin(2hS_k)W̃,
+ ζ^{(2)}_{k+1} = −ζ^{(0)}_k · [cos(2h·N^{(1)}_k)·W + sin(2h·N^{(1)}_k)·Z₁W̃],
+and its T-translates. Line n+2 equals line n multiplied by a rotation whose angle is 2h × the running count on line n+1. This is a second-order (wave-type) recursion in the transverse direction; the field h enters only as the coupling 2h between a line and the count on its neighbour. (Index conventions as in R2.37; hand-derived, not yet machine-checked.)
+
+**Reading off the mechanism.**
+- Glider on line n+2 = Cesàro mean of [line n × phase(2h·count of line n+1)].
+- If line n+1 carries a glider (mean g ≠ 0), the phase winds at rate 2hg and lines n, n+2 must have none — this *is* glider orthogonality, now with its cause visible.
+- If line n+1 has mean 0 with unbounded count, the phase scrambles (2h/π ∉ ℚ) and line n+2 inherits nothing from line n: gliders cannot propagate transversally. T-invariance then forces z = 0.
+- The only way a glider propagates from line n to line n+2 is a **bounded count on line n+1**: the Z̃-sequence there is a bounded coboundary under Φ (e.g. period-2 alternation, a Φ-eigenvalue −1 glider). Clifford scars realise this trivially (phase ≡ 1 or a 4-point orbit).
+
+**(E) for Z₀ is therefore implied by:**
+ (C1) no invariant state at sin 4h ≠ 0 has a Z̃-sequence that is a bounded Φ-coboundary on a set of positive measure, and
+ (C2) for unbounded zero-mean counts, Cesàro_k ζ^{(0)}_k·e^{2ih N^{(1)}_k} = 0.
+The collaborator's theorem excluding local Φ-eigenoperators for all unimodular eigenvalues (including −1) is the local shadow of (C1).
