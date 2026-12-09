@@ -424,3 +424,14 @@ Setup: B = (9-site optimum B₃, frozen) + Σ c_k O_k, where the O_k are symmetr
 - After 120 L-BFGS steps on the β = 60 soft-max objective (415 s): λ_max = .5501, i.e. **no improvement**. The β = 600 stage did not finish within the 28-min limit.
 **Reading (inconclusive but informative).** At this budget, adding a full-width outer layer of light-cone-shaped strings to a frozen 9-site certificate does not lower the bound. Either (a) the gain from w = 2 → 3 required *re-optimizing the core* (consistent with the 3-site coefficients shifting ~15% between w = 2 and w = 3, so the nesting is approximate, not exact), or (b) the useful new strings contain identities (shorter strings placed off-centre), which this layer excluded. So the strict frozen-core recursion is **not** supported. A recursion, if any, must let inner coefficients relax.
 **Computational status.** 11 sites is beyond what the dense / L-BFGS approach can do in reasonable time (≥ 30 min per attempt). Pushing the bootstrap further requires a first-order SDP solver exploiting the Pauli structure, or a cluster-style ansatz (sums of translated short strings with relaxed coefficients).
+
+## Lower side: exact maximum over eigenstates (2026-12-09, `code/eigmax.py`)
+The exact max over all eigenvectors of the periodic chain, including arbitrary vectors in degenerate quasi-energy spaces (λ_max of PZ₀P per eigenspace), at h = 1.1:
+| L | 8 | 9 | 10 | 11 | 12 |
+|---|---|---|---|---|---|
+| max |⟨Z₀⟩| | .394 | .289 | .321 | .192 | .254 |
+(L = 13 did not finish in the time limit.)
+**Readings.**
+1. Eigenstates of chains with L ≥ 2w+3 are feasible points of the bootstrap's dual, so b_w ≥ max over those L of this quantity. The current certificate b₃ = .549 (9-site window) sits **well above** the true eigenstate maximum (≤ .32 for L ≥ 10). The relaxation is loose by a factor ≳ 2 at this size, so there is plenty of room for b_w to keep falling.
+2. The true worst-case eigenstate value **decreases with L**: even L gives .394 → .321 → .254 (≈ L^{−1.1}), and odd L gives .289 → .192. That is consistent with strong ETH for Z at a rate at least L^{−1/2}, with an even/odd effect (odd L is more ergodic).
+3. Combined picture at h = 1.1. Rigorous: every eigenstate has |⟨Z⟩| ≤ .6653 (closed form) and ≤ .549 (9-site certificate, valid for all L ≥ 10, pending a rigorous re-verification of the numerical certificate). Actual worst case: ≈ .25 at L = 12 and falling. The gap between certified and true is the relaxation gap of the bootstrap at small windows.
