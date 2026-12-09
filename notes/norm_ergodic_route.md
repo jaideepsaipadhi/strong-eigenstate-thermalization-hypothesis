@@ -926,3 +926,18 @@ Why analytic rigidity does not extend:
  (b) a variational / entropy argument that works directly on states, e.g. mean-entropy production or a Gibbs-variational principle for QCAs; or
  (c) structure specific to eigenstate limits beyond invariance.
 None of (a)–(c) is supplied by the exact algebra we have.
+
+## (UE) round 3: entropy/variational route (b) and eigenstate route (c) — killed
+
+**(b) Entropy.** Mean entropy s(ω) is affine and upper semicontinuous on states, and invariant under any QCA. So invariance gives no information about s(ω).
+- The local constraints from τ-invariance plus strong subadditivity reduce to S_ℓ ≥ S_{ℓ+2} − 2 (in bits), because τ spreads an interval by one site on each side. This holds for every state.
+- Dual-unitarity controls entropy growth only for solvable initial states (Piroli–Bertini–Cirac–Prosen, arXiv:1911.11175). It says nothing about fixed points.
+- Showing that eigenstate limits have s = 1 is itself strong ETH (volume law at full density). Circular.
+
+**(c) Eigenstate-specific structure.** For a finite-ring eigenstate, U_L = U_X U_Z is a product of commuting local unitaries in each layer, so ⟨ψ|U_X U_Z|ψ⟩ = e^{iθ} has modulus 1.
+- This is a statement about a global product. It has no infinite-volume meaning for local observables: for any state with decaying correlations, |⟨∏_j u_j⟩| → 0.
+- Momentum and Floquet eigenvalue phases are already used in the joint bootstrap. Nothing more of a local nature is available.
+
+**(a) A uniform norm-local glider.** Impossible as stated. In the tracial representation Q₋ = 0, while in a scar representation (h = 0) it is nonzero. So no norm-local density can be uniform in ω.
+
+**Conclusion for the head-on attack.** All three handles are killed. (UE) is not reachable with anything currently on the table. It needs a genuinely new ergodic theorem for invariant states of a non-integrable QCA, and no such theorem is known for any non-integrable model (the literature proves mixing only in the tracial state).
