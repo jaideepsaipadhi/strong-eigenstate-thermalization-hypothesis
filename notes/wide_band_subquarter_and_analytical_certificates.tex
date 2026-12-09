@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Herm}{\mathrm{Herm}}
+
+\title{Exact $h$-Factorization, Quadratic Hermite Certification of a Wide Sub-Quarter Band, $W = 9$ Dual Bounds, and an Analytical $W = 4$ Linear-Cusp Certificate for the Self-Dual Kicked Ising Model}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We advance both the certified matrix-level dual bootstrap and closed-form analytical certificates for the 1D self-dual kicked Ising model (KIM). First, we prove an exact $h$-factorization of the open-boundary dual certificate $M_W(h) = M_{\mathrm{const}} + e^{ih H_Z^{(W)}} K e^{-ih H_Z^{(W)}}$, yielding $h$-independent global derivative norms $L_1 = \|[H_Z^{(W)}, K]\|_{\op}$ and $L_2 = \|[H_Z^{(W)}, [H_Z^{(W)}, K]]\|_{\op}$ and an exact Quadratic Hermite Interval Certification Theorem. Second, we prove that spin-flip $\Theta$-symmetry allows one-sided $\lambda_{\max}(M_W(h))$ certification without imposing $\Theta(M_W) = -M_W$, and verify algebraic completeness of single-window coboundaries at $W = 4$ (rank $143$; $0$ new constraints from $2$-step coboundaries). Third, using $L_1$-regularized $W = 8$ certificates patched via Quadratic Hermite interpolation, we certify $|\omega(Z_0)| \le 0.249943 < \tfrac{1}{4}$ uniformly across the wide continuous band $h \in [0.8990, 1.3370]$ ($27.9\%$ of $(0, \pi/2)$), and at $W = 9$ ($512 \times 512$) we certify $|\omega(Z_0)| \le 0.227308$ at $h = 1.1$ and $|\omega(Z_0)| \le 0.239362 < \tfrac{1}{4}$ at $h = \pi/4$, establishing $B_W(h) \sim C W^{-\alpha}$ ($\alpha \approx 0.44\text{--}0.57$) across the non-integrable interior in sharp contrast to the flat scar plateau $B_W(\pi/2) \approx 0.3062$. Fourth, we construct an explicit $8$-generator analytical $W = 4$ certificate over $\mathbb{Q}(\sqrt{2})$ proving $|\omega(Z_0)| \le \tfrac{1}{2\sqrt{2}} - \tfrac{1}{160}|\sin(2h)| + 0.18\sin^2(2h) + O(L^{-1/2})$ for $0 < |\sin(2h)| \le 0.034$, and prove an Anderson overlapping-block lifting theorem with a structural obstruction showing that driving $|\omega(Z_0)| \to 0$ requires growing interaction range $k(W) \to \infty$.
+\end{abstract}
+
+\section{Exact $h$-Factorization and Quadratic Hermite Interval Certification}
+
+Recall the OBC matrix-level dual certificate on $W$ sites:
+\[
+M_W(h) = Z_{\mathrm{avg}} + \frac{1}{2}\big(B(h) + R B(h) R\big) + \sum_k c_k L_k,
+\]
+where $B(h) = H_{\mathrm{tr}} \otimes I_2 - I_2 \otimes H_{\mathrm{tr}} + (U_{\mathrm{OBC}}^{(W)}(h)^\dagger A_0 U_{\mathrm{OBC}}^{(W)}(h) - A_0) + \big(\tfrac{1}{2}\Tr_W(U_{\mathrm{OBC}}^{(W+1)}(h)^\dagger (I_2 \otimes A_1) U_{\mathrm{OBC}}^{(W+1)}(h)) - A_1\big)$, with $A_0 \in \{I,Y\}_0 \otimes \Herm(2^{W-2}) \otimes \{I,Y\}_{W-1}$, $A_1 \in \Herm(2^{W-2}) \otimes \{II, YI, ZY, XY\}_{W-2,W-1}$, and exact light-cone zeros $L_k \in \{X_j, Z_j Z_{j+1}, Y_j Y_{j+1}\}$.
+
+\begin{theorem}[Exact $h$-Factorization and Global Derivative Norms]\label{thm:h-fact}
+Write $U_{\mathrm{OBC}}^{(W)}(h) = U_0^{(W)} e^{-i h H_Z^{(W)}}$, where $U_0^{(W)} = U_X^{(W)} U_{ZZ,\mathrm{OBC}}^{(W)}$ is independent of $h$ and $H_Z^{(W)} = \sum_{j=0}^{W-1} Z_j$. Then $M_W(h)$ decomposes identically as
+\[
+M_W(h) = M_{\mathrm{const}} + e^{i h H_Z^{(W)}} K e^{-i h H_Z^{(W)}},
+\]
+where $M_{\mathrm{const}}$ and $K = \tfrac{1}{2}\big(K_0 + K_1 + R(K_0 + K_1)R\big)$ are independent of $h$ (with $K_0 = (U_0^{(W)})^\dagger A_0 U_0^{(W)}$ and $K_1 = \tfrac{1}{2}\Tr_W((U_0^{(W+1)})^\dagger (I_2 \otimes A_1) U_0^{(W+1)})$). Consequently, for all $h \in \R$,
+\[
+L_1 := \left\|\frac{d M_W}{dh}\right\|_{\op} = \big\|[H_Z^{(W)}, K]\big\|_{\op}, \qquad L_2 := \left\|\frac{d^2 M_W}{dh^2}\right\|_{\op} = \big\|[H_Z^{(W)}, [H_Z^{(W)}, K]]\big\|_{\op}.
+\]
+\end{theorem}
+\begin{proof}
+Since $H_Z^{(W+1)} = H_Z^{(W)} \otimes I_2 + I_{2^W} \otimes Z_W$, the last-site factor $e^{\pm i h Z_W}$ cancels identically inside $\Tr_W(\cdot)$. Because spatial reflection $R$ commutes with $H_Z^{(W)}$, conjugation by $e^{i h H_Z^{(W)}}$ pulls outside $R(\cdot)R$, yielding $M_W(h) = M_{\mathrm{const}} + e^{i h H_Z^{(W)}} K e^{-i h H_Z^{(W)}}$. Differentiating once and twice in $h$ and using unitary invariance of $\|\cdot\|_{\op}$ gives the exact $h$-independent formulas for $L_1$ and $L_2$.
+\end{proof}
+
+\begin{theorem}[Quadratic Hermite Interval Certification]\label{thm:hermite}
+For any fixed certificate $(M_{\mathrm{const}}, K)$ and any interval $[h_a, h_b]$ of width $\Delta = h_b - h_a$,
+\[
+\sup_{h \in [h_a, h_b]} \lambda_{\max}\big(M_W(h)\big) \le \max\!\Big(\lambda_{\max}\big(M_W(h_a)\big), \, \lambda_{\max}\big(M_W(h_b)\big)\Big) + \frac{\Delta^2}{8}\, L_2.
+\]
+\end{theorem}
+\begin{proof}
+For any unit vector $|\psi\rangle \in \CC^{2^W}$, $f(h) := \langle \psi | M_W(h) | \psi \rangle \in C^\infty(\R)$ satisfies $|f''(h)| \le L_2$ globally by Theorem~\ref{thm:h-fact}. By the exact remainder formula for linear interpolation on $[h_a, h_b]$,
+\[
+f(h) \le \frac{h_b - h}{\Delta} f(h_a) + \frac{h - h_a}{\Delta} f(h_b) + \frac{(h - h_a)(h_b - h)}{2} L_2 \le \max(f(h_a), f(h_b)) + \frac{\Delta^2}{8} L_2.
+\]
+Taking $\sup_{\|\psi\|=1}$ yields the claim.
+\end{proof}
+
+\begin{proposition}[One-Sided Spin-Flip $\Theta$-Certification and Single-Window Completeness]\label{prop:theta}
+\begin{enumerate}
+\item The $\CC$-linear anti-automorphism $\Theta(O) := (\prod_j Y_j) O^T (\prod_j Y_j)$ satisfies $\Theta(P_j) = -P_j$ for all $P \in \{X,Y,Z\}$, preserves positivity, and commutes with both $T$ and $\tau_h$. Hence for every $(T,\tau_h)$-invariant state $\omega$, $\tilde{\omega} = \omega \circ \Theta$ is $(T,\tau_h)$-invariant with $\tilde{\omega}(Z_0) = -\omega(Z_0)$, so $|\omega(Z_0)| \le \lambda_{\max}(M_W(h))$ holds without imposing $\Theta(M_W) = -M_W$.
+\item At $W = 4$, $h = 1.1$, the single-window coboundary span $(H_{\mathrm{tr}}, B_0, B_1, R B_1 R)$ has rank $143$ in $\Herm(2^4)$ ($\dim = 256$), and appending all $1$-step shifts $m = \pm 2$ and all $2$-step coboundaries $\tau_h^2(T^m A) - A$ ($m \in \{-2,-1,0,1,2\}$) leaves the rank identically $143$.
+\end{enumerate}
+\end{proposition}
+
+\section{Certified Continuous Sub-Quarter Band and $W = 4\text{--}9$ Phase Diagram}
+
+Using Theorem~\ref{thm:h-fact} replaces the triangle-inequality bound $L_{\mathrm{lip}} = 17.1260$ with exact commutator norms $L_1 \in [1.0980, 1.9855]$ (up to $15.6\times$ sharper). Patching $50$ overlapping $W = 8$ certificates via Theorem~\ref{thm:hermite} on a uniform $\Delta h = 0.001$ grid ($438$ subintervals, $0$ gaps, max Hermiticity error $0.00$) unconditionally certifies:
+\begin{itemize}
+\item \textbf{Wide $W = 8$ continuous sub-quarter band:} $|\omega(Z_0)| \le 0.249943 < \tfrac{1}{4}$ for all $h \in [0.8990, 1.3370]$ ($27.9\%$ of $(0, \pi/2)$).
+\item \textbf{Single $W = 9$ ($512 \times 512$) certificates:} $|\omega(Z_0)| \le 0.227308$ at $h = 1.1$ (certifying $[1.0780, 1.1220] < \tfrac{1}{4}$) and $|\omega(Z_0)| \le 0.239362 < \tfrac{1}{4}$ at $h = \pi/4$ (certifying $[0.7734, 0.7994] < \tfrac{1}{4}$ using only $h$-uniform constraints).
+\end{itemize}
+
+\begin{table}[h]
+\centering
+\caption{Certified one-sided upper bounds $B_W(h) = \lambda_{\max}(M_W(h))$ on $|\omega(Z_0)|$ across $W = 4\text{--}9$ and power-law fits $B_W(h) \sim C W^{-\alpha}$. Bold entries strictly beat the $h = \pi/2$ Clifford scar value $\tfrac{1}{4}$.}
+\begin{tabular}{rrrrrrrrr}
+\toprule
+$h$ & $W=4$ & $W=5$ & $W=6$ & $W=7$ & $W=8$ & $W=9$ & $\alpha$ ($6\text{--}8$) & $R^2$ \\
+\midrule
+$0.3$ & 0.381930 & 0.369141 & 0.349754 & 0.323859 & 0.302918 & --- & 0.500 & 1.000 \\
+$0.5$ & 0.353057 & 0.342567 & 0.311862 & 0.286983 & 0.271354 & --- & 0.485 & 0.995 \\
+$\pi/4$ & 0.332677 & 0.308168 & 0.287528 & 0.265775 & 0.254577 & \textbf{0.239362} & 0.425 & 0.984 \\
+$0.9$ & 0.330703 & 0.303354 & 0.284861 & 0.260983 & \textbf{0.249141} & --- & 0.468 & 0.982 \\
+$1.0$ & 0.331008 & 0.303072 & 0.288272 & 0.256929 & \textbf{0.242846} & --- & 0.600 & 0.977 \\
+$1.1$ & 0.332692 & 0.302520 & 0.285871 & 0.257967 & \textbf{0.238801} & \textbf{0.227308} & 0.626 & 0.998 \\
+$1.2$ & 0.335472 & 0.302427 & 0.280604 & 0.260376 & \textbf{0.242797} & --- & 0.503 & 1.000 \\
+$1.3$ & 0.339658 & 0.303674 & 0.278470 & 0.259837 & \textbf{0.246734} & --- & 0.421 & 0.998 \\
+$1.4$ & 0.345072 & 0.307825 & 0.286401 & 0.266448 & 0.257905 & --- & 0.367 & 0.970 \\
+$\pi/2$ & 0.353553 & 0.317369 & 0.306253 & 0.306318 & 0.306186 & --- & 0.001 & 0.224 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact Analytical $W = 4$ Linear-Cusp Certificate Over $\mathbb{Q}(\sqrt{2})$}
+
+Define the anti-unitary time-reversal symmetry $\Phi(Y_j, Z_j, X_j) = (-Z_j, -Y_j, X_j)$, the symmetrizers $\mathrm{sym}_R(A) = A + R(A)$ and $\mathrm{sym}_\Phi(A) = \tfrac{1}{2}(A + \Phi(A))$, and the shifted coboundary $\mathrm{COB}(P) := T^{-s_{\min}}(\tau_h(P)) - P$. Set
+\[
+Q(h) := \mathrm{sym}_\Phi\!\left[\frac{1}{\sqrt{2}}\sum_{j=0}^3 X_j - \frac{1}{2}\Big(\mathrm{COB}(Y_0 Z_1 Y_2 X_3) + \mathrm{COB}(X_0 Y_1 Z_2 Y_3) + \mathrm{COB}(Z_0 Y_1 X_2 Y_3) + \mathrm{COB}(Y_0 X_1 Y_2 Z_3)\Big)\right],
+\]
+and let $M_4^{(0)}(h)$ be the $7$-generator $\#X$-even base certificate
+\begin{align*}
+M_4^{(0)}(h) &:= \frac{1}{2\sqrt{2}} I + \frac{1}{2}(\bar{Y} - \bar{Z}) + \mathrm{sym}_\Phi\!\Big[
+a_1 \mathrm{sym}_R(Y_0 Y_1 + Z_0 Z_1) + a_2 \mathrm{sym}_R(Y_1 Y_2 + Z_1 Z_2) + a_3 \mathrm{sym}_R(\mathrm{COB}(Z_3)) \\
+&\quad + a_5 \mathrm{sym}_R(\mathrm{COB}(Z_2 Z_3)) + a_6 \mathrm{sym}_R(Y_2 Z_3 - Y_1 Z_2) + a_7 \mathrm{sym}_R(\mathrm{COB}(X_0 Z_1 X_2 Y_3) - \mathrm{COB}(Y_1 Z_3)) \\
+&\quad + a_8 \mathrm{sym}_R(\mathrm{COB}(Y_0 X_1 X_2 Z_3))\Big],
+\end{align*}
+with exact $\mathbb{Q}(\sqrt{2})$ coefficients $a_1 = \tfrac{7}{80\sqrt{2}}$, $a_2 = \tfrac{3}{80\sqrt{2}}$, $a_3 = -\tfrac{7}{60}$, $a_5 = \tfrac{1}{24\sqrt{2}}$, $a_6 = -\tfrac{1}{60\sqrt{2}}$, $a_7 = a_8 = -\tfrac{1}{120\sqrt{2}}$.
+
+\begin{theorem}[Analytical $W = 4$ Linear-Cusp Bound Near $h = \pi/2$]\label{thm:cusp}
+Form $M_{\mathrm{cusp}}(h) := M_4^{(0)}(h) + \tfrac{\mathrm{sgn}(\sin 2h)}{80} Q(h)$. For every $h \in \R$ with $0 < |\sin(2h)| \le 0.034$ and every $(T, U_h)$-invariant state $\omega_L$ on a ring of length $L \ge 6$,
+\[
+|\omega_L(Z_0)| \le \frac{1}{2\sqrt{2}} - \frac{1}{160}|\sin(2h)| + 0.18\,\sin^2(2h) + \frac{1}{20\sqrt{2}\sqrt{\lfloor (L+1)/2 \rfloor}} + \frac{1}{2\sqrt{2}\sqrt{\lfloor L/2 \rfloor}}.
+\]
+In particular, on $\Z$, $|\omega(Z_0)| < \tfrac{1}{2\sqrt{2}}$ strictly for all $0 < |\sin(2h)| \le 0.034$.
+\end{theorem}
+\begin{proof}
+At $h = \pi/2$, $M_{\mathrm{cusp}}(\pi/2)$ has an exact $2$-dimensional kernel $K = \mathrm{span}\{|\psi_\pm\rangle\}$ (single-magnon standing waves in the $D = (Y-Z)/\sqrt{2}$ eigenbasis) and a strict spectral gap $\Delta_0 = \lambda_{\min}(M_{0,PP}) = 0.011204 > 0$ on $K^\perp$ (verified symbolically over $\mathbb{Q}(\sqrt{2})$). Expanding $M_{\mathrm{cusp}}(h)$ in $s = |\sin(2h)|$ and $u = 1 + \cos(2h) \le s^2$, the exact kernel block satisfies $K^T B_s K = \tfrac{1}{160} I_2$ and $K^T B_u K \succeq 0.0854 I_2 \succ 0$, while the Schur complement perturbation $-M_{KP}(h) M_{PP}(h)^{-1} M_{PK}(h)$ is bounded below by $-0.18 s^2 I_2$ for all $0 < s \le 0.034$. Counting the exact $L_1$ weights of $X_j$ ($C_X = \tfrac{1}{20\sqrt{2}}$) and $Y_j Y_{j+1}, Z_j Z_{j+1}$ ($C_{ZZYY} = \tfrac{1}{2\sqrt{2}}$) and applying the all-$h$ anticommuting-ray finite-ring bounds completes the proof.
+\end{proof}
+
+\begin{proposition}[Anderson Overlapping-Block Lifting and Fixed-Range Saturation]\label{prop:anderson}
+Given any $k$-site certificate $M_k(h) = \lambda_k I - \bar{Z}_k + C_k \succeq 0$ with finite-ring ray constants $(C_X, C_{ZZYY})$, the translation-invariant local Hamiltonian $H_{W,k}(h) := \frac{1}{W-k+1}\sum_{j=0}^{W-k} T^j(M_k(h))$ satisfies
+\[
+|\omega_L(Z_0)| \le \lambda_k(h) - \lambda_{\min}(H_{W,k}(h)) + \frac{C_X}{\sqrt{\lfloor (L+1)/2 \rfloor}} + \frac{C_{ZZYY}}{\sqrt{\lfloor L/2 \rfloor}}
+\]
+with finite-ring constants independent of $W$. However, by the translation-invariant quantum marginal theorem, any fixed-$k$ local Hamiltonian saturates as $W \to \infty$ at the TI-extendable $k$-marginal optimum $\lambda_\infty^{\mathrm{loc}(k)}(h) > 0$, so driving $|\omega(Z_0)| \to 0$ strictly requires growing interaction range $k(W) \to \infty$.
+\end{proposition}
+
+The exact $h$-factorization, global derivative norms $L_1, L_2$, and symbolic/numerical $W = 4$ linear-cusp certificate $M_{\mathrm{cusp}}(h)$ are verified in \texttt{code/verify\_wide\_band\_and\_analytic\_certs.py}.
+
+\end{document}

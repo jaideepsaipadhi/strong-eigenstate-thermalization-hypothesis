@@ -1,0 +1,215 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\B}{\mathcal{B}}
+\newcommand{\C}{\mathcal{C}}
+\newcommand{\G}{\mathcal{G}}
+\newcommand{\M}{\mathcal{M}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\supp}{\mathrm{supp}}
+\newcommand{\Alg}{\mathrm{Alg}}
+
+\title{Absence of Local Chiral Gliders, Two-Sided Glider Algebra Structure, and Infinite Families of Exact All-$h$ Anticommuting Rays in the Self-Dual Kicked Ising Model}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the 1D self-dual kicked Ising model (KIM) automorphism $\tau_h \in \mathrm{Aut}(\A)$ on the spin-$\tfrac{1}{2}$ UHF algebra $\A = \overline{\bigotimes_{j \in \Z} M_2(\CC)}^{C^*}$ with right shift $T(A_j)=A_{j+1}$ and chiral light-cone shifts $\Phi_\pm := T^{\pm 1}\tau_h$. First, we prove unconditionally that for every $h \in \R$ with $\sin(2h) \neq 0$, every local eigenoperator $Q \in \A_{\mathrm{loc}}$ of $\Phi_\pm$ with unimodular eigenvalue is a scalar, ruling out all local chiral gliders, and compute the exact Hilbert--Schmidt compression spectra $M_1(h), M_2(h)$ on the anticommuting chiral complements $L_n^{\mathrm{anti}}(h)$. Second, for any $(T,\tau_h)$-invariant state $\omega$, we determine the exact structure of the coupled two-sided GNS glider algebra $\G_\omega = W^*(\{T^m(Q_-), T^n(Q_+) : m,n \in \Z\})$: it is abelian, satisfies exact nearest-neighbor orthogonality $Q_- T^{\pm 1}(Q_-) = Q_- \tau_h^{\pm 1}(Q_-) = 0$ and $Q_-^2 \in \mathcal{Z}(\pi_\omega(T^{-1}\B_+)'')$, and yields a sharp universal bound $|\omega(Z_0)| \le \tfrac{1}{2}$. We also establish an exact single-sided $h$-independence obstruction for the boundary recursion inside $T^{-1}(\B_+)$ and isolate the exact shift-mismatch identity $\|[T^{-2}(U_1),\Phi_-(U_1)]\|_{\op} = 2|\sin(2h)|$. Third, we prove new exact all-$h$ zero observables $\omega(Y_0 I_1 Z_2) = \omega(Z_0 I_1 Y_2) = 0$ with $O(L^{-1/2})$ finite-ring rate, classify all width-$\le 5$ pure-Pauli rays, construct three infinite families of dressed all-$h$ anticommuting rays (including an infinite-dimensional quasi-glider escape $*$-subalgebra $\B_{\mathrm{esc}}(h)\otimes R$), prove a Ramsey $R(3,3)=6$ obstruction for single-orbit pure-Pauli cliques, and classify all width-$w$ non-expanding multi-site coboundaries.
+\end{abstract}
+
+\section{Setup and Causal Left-Edge Invariance}
+
+Let $\A = \overline{\bigotimes_{j \in \Z} M_2(\CC)}^{C^*}$, $T(A_j) = A_{j+1}$, and $c := \cos(2h)$, $s := \sin(2h)$. Define $A_j(h) := c X_j - s Y_j$ and $B_j(h) := s X_j + c Y_j$, so that $(A_j(h), B_j(h), Z_j)$ is a right-handed Pauli triple on site $j$ ($A_j B_j = i Z_j$, $A_j Z_j = -i B_j$, $B_j Z_j = i A_j$). The self-dual KIM Floquet automorphism acts on generators by
+\[
+\tau_h(X_j) = -Z_{j-1} A_j(h) Z_{j+1}, \qquad \tau_h(Y_j) = -Z_j, \qquad \tau_h(Z_j) = -Z_{j-1} B_j(h) Z_{j+1}.
+\]
+Set $\Phi_+ := T\tau_h$ and $\Phi_- := T^{-1}\tau_h$. By spatial reflection $R(A_j) = A_{-j}$, $R \Phi_+ R = \Phi_-$.
+
+\begin{lemma}[Causal Half-Line and Left-Edge Invariance]\label{lem:causal}
+For every $h \in \R$ and every $m \in \Z$:
+\begin{enumerate}
+\item $\Phi_+(\A_{[m,\infty)}) \subseteq \A_{[m,\infty)}$ and $\Phi_+^{-1}(\A_{(-\infty,m]}) \subseteq \A_{(-\infty,m]}$.
+\item The subspace $Z_m \otimes \A_{[m+1,\infty)}$ is $\Phi_+$-invariant, and $\Phi_+(X_m \otimes \A_{[m+1,\infty)}) \subseteq Z_m \otimes \A_{[m+1,\infty)}$.
+\item The subspace $\mathcal{W}_m := Z_m \otimes \mathrm{span}_{\CC}\{X_{m+1}, Y_{m+1}\} \otimes \A_{[m+2,\infty)}$ is $\Phi_+$-invariant, and $\Phi_+(Z_m Z_{m+1} \otimes \A_{[m+2,\infty)}) \subseteq \mathcal{W}_m$.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+(1) Every generator at $j \ge m$ maps under $\Phi_+$ into $[j, j+2] \subseteq [m,\infty)$, while every generator at $j \le m$ maps under $\Phi_+^{-1}$ into $[j-2,j] \subseteq (-\infty,m]$.
+(2) For $B = Z_m \otimes B_{\ge m+1}$, $\Phi_+(B) = -Z_m B_{m+1}(h) Z_{m+2} \Phi_+(B_{\ge m+1}) \in Z_m \otimes \A_{[m+1,\infty)}$ by (1); the same holds for $X_m$.
+(3) For $B = Z_m \sigma_{m+1} B_{\ge m+2}$ with $\sigma_{m+1} \in \{X_{m+1}, Y_{m+1}, Z_{m+1}\}$, $\Phi_+(Z_m)$ contributes $Z_m B_{m+1}(h) Z_{m+2}$, $\Phi_+(\sigma_{m+1})$ contributes $Z_{m+1}$ or $I_{m+1}$ on site $m+1$, and $\Phi_+(B_{\ge m+2}) \in \A_{[m+2,\infty)}$. Since $B_{m+1}(h) Z_{m+1} = i A_{m+1}(h)$ and $B_{m+1}(h) I_{m+1}$ both lie in $\mathrm{span}_{\CC}\{X_{m+1}, Y_{m+1}\}$, $\Phi_+(B) \in \mathcal{W}_m$.
+\end{proof}
+
+\section{Complete Absence of Local Chiral Eigenoperators}
+
+\begin{theorem}[Absence of Local Chiral Eigenoperators for $\sin(2h) \neq 0$]\label{thm:no-local-gliders}
+Fix $h \in \R$ with $\sin(2h) \neq 0$. Every local operator $Q \in \A_{\mathrm{loc}}$ satisfying $\Phi_-(Q) = \lambda Q$ for some $|\lambda| = 1$ is a scalar ($Q \in \CC I$, and $Q = 0$ if $\lambda \neq 1$). In particular, for every $n \ge 1$, the anticommuting chiral complement $L_n^{\mathrm{anti}}(h) := \{Q \in \Phi_-^n(\A_{[1,\infty)})' \cap \A_{[-2n+1,0]} : \{Q, X_0\} = \{Q, Y_0\} = 0\}$ contains no nonzero eigenoperator of $\Phi_-$. By reflection $R$, the same holds for $\Phi_+$.
+\end{theorem}
+
+\begin{proof}
+We prove the joint statement $P(N)$ by strong induction on $N \ge 0$: for every interval $[a,b]$ with $b - a \le N$,
+\begin{itemize}
+\item[(i)] every $Q \in \A_{[a,b]}$ with $\Phi_-(Q) = \lambda Q$ ($|\lambda|=1$) lies in $\CC I$;
+\item[(ii)] no unitary $Q' \in \A_{[a,b]}$ satisfies $\Phi_-(Q') = \lambda e^{2ih Z_{a-1}} Q'$ ($|\lambda|=1$).
+\end{itemize}
+
+\emph{Step 1 (Left-edge structure).} Write $W \in \A_{[a,b]}$ as $W = W_I + X_a W_X + Y_a W_Y + Z_a W_Z$ with $W_\alpha \in \A_{[a+1,b]}$. Then
+\[
+\Phi_-(W) = \big(\Phi_-(W_I) - Z_{a-1}\Phi_-(W_Y)\big) - Z_{a-2}\big(A_{a-1}(h) Z_a \Phi_-(W_X) + B_{a-1}(h) Z_a \Phi_-(W_Z)\big).
+\]
+If $\Phi_-(W) \in \A_{[a-1,b]}$, vanishing of the $Z_{a-2}$-coefficient and left-multiplication by $Z_a A_{a-1}(h)$ gives $\Phi_-(W_X) + i Z_{a-1} \Phi_-(W_Z) = 0$. Applying $\Phi_-^{-1}$ (using $\Phi_-^{-1}(Z_{a-1}) = -Y_a$) gives $W_X - i Y_a W_Z = 0$. Since $W_X, W_Z \in \A_{[a+1,b]}$, this forces $W_X = W_Z = 0$, so $W = W_I + Y_a W_Y$.
+
+\emph{Base case $N = 0$ ($b = a$).} By Step 1, $Q = c_I I + c_Y Y_a$ and $\Phi_-(Q) = c_I I - c_Y Z_{a-1}$. For (i), $\Phi_-(Q) \in \A_{[a,a]}$ forces $c_Y = 0$. For (ii), comparing the $Y_a$-component of $\Phi_-(Q')$ and $\lambda e^{2ih Z_{a-1}} Q'$ forces $c_Y = 0$, $Q' = c_I I$, and $I = \lambda e^{2ih Z_{a-1}}$, impossible since $\sin(2h) \neq 0$.
+
+\emph{Inductive step ($N \ge 1$, assuming $P(N-1)$).} For $P(N)$(i), let $Q \in \A_{[a,b]}$ ($b-a=N$) satisfy $\Phi_-(Q) = \lambda Q$. By Step 1, $Q = Q_I + Y_a Q_Y$ with $Q_I, Q_Y \in \A_{[a+1,b]}$. For any $F \in \A_{[a+1,b]}$, the $I_{a-1}$-part of $\Phi_-(F)$ lies in $\mathrm{span}\{I_a, Z_a\}\otimes \A_{[a+1,b]}$ while the $Z_{a-1}$-part lies in $\mathrm{span}\{X_a, Y_a\}\otimes \A_{[a+1,b]}$. Separating $I_{a-1}$ and $Z_{a-1}$ components in $\Phi_-(Q_I) - Z_{a-1}\Phi_-(Q_Y) = \lambda(Q_I + Y_a Q_Y)$ yields:
+\begin{enumerate}
+\item $\Phi_-(Q_I) = \lambda Q_I$ with $Q_I \in \A_{[a+1,b]}$, so $Q_I \in \CC I$ by $P(N-1)$(i);
+\item $Q_Y = X_{a+1} W_X + Z_{a+1} W_Z$ ($W_X, W_Z \in \A_{[a+2,b]}$) and
+\[
+A_a(h) Z_{a+1} \Phi_-(W_X) + B_a(h) Z_{a+1} \Phi_-(W_Z) = \lambda Y_a Q_Y.
+\]
+\end{enumerate}
+Writing $\Phi_-(W_X) = U_0 + Z_a U_1$ and $\Phi_-(W_Z) = V_0 + Z_a V_1$ ($U_j, V_j \in \A_{[a+1,b]}$) and using $Y_a = -s A_a(h) + c B_a(h)$, $A_a Z_a = -i B_a$, $B_a Z_a = i A_a$, matching coefficients of $A_a(h)$ and $B_a(h)$ gives
+\[
+U_0 + i V_1 = -\lambda s Z_{a+1} Q_Y, \qquad V_0 - i U_1 = \lambda c Z_{a+1} Q_Y.
+\]
+Since $Z_{a+1} Q_Y = W_Z + i Y_{a+1} W_X$ while $U_0, V_0 \in \mathrm{span}\{I_{a+1}, Z_{a+1}\}\otimes \A_{[a+2,b]}$ and $U_1, V_1 \in \mathrm{span}\{X_{a+1}, Y_{a+1}\}\otimes \A_{[a+2,b]}$, we obtain $U_0 = -\lambda s W_Z$, $V_0 = \lambda c W_Z$, $V_1 = -\lambda s Y_{a+1} W_X$, and $U_1 = -\lambda c Y_{a+1} W_X$. Setting $Q' := Z_{a+1} Q_Y = W_Z + i Y_{a+1} W_X \in \A_{[a+1,b]}$, direct substitution gives
+\[
+\Phi_-(Q') = \Phi_-(W_Z) - i Z_a \Phi_-(W_X) = \lambda(c + i s Z_a) Q' = \lambda e^{2ih Z_a} Q'.
+\]
+Then $\Phi_-(Q'^* Q') = Q'^* Q' \in \A_{[a+1,b]}$, so $Q'^* Q' = \alpha I$ ($\alpha \ge 0$) by $P(N-1)$(i). If $Q_Y \neq 0$, then $\alpha > 0$ and $\alpha^{-1/2} Q'$ contradicts $P(N-1)$(ii). Hence $Q_Y = 0$ and $Q = Q_I \in \CC I$.
+
+For $P(N)$(ii), suppose $Q' \in \A_{[a,b]}$ is unitary with $\Phi_-(Q') = \lambda e^{2ih Z_{a-1}} Q'$. Taking the $\Phi_-$-invariant normalized trace $\tr$ of $\Phi_-(Q'^k) = \lambda^k e^{2ikh Z_{a-1}} Q'^k$ gives $\tr(Q'^k) = \lambda^k \cos(2kh)\,\tr(Q'^k)$ for all $k \ge 1$.
+\begin{itemize}
+\item If $2h/\pi \notin \mathbb{Q}$, then $|\cos(2kh)| < 1$ for all $k \ge 1$, so $\tr(Q'^k) = 0$ for all $k \ge 1$, making the finite-dimensional matrix $Q'$ nilpotent, contradicting unitarity.
+\item If $2h/\pi = p/q$ in lowest terms ($q \ge 2$ since $\sin(2h) \neq 0$), then $\tr(Q'^k) = 0$ for $1 \le k \le q-1$ while $\Phi_-(Q'^q) = (-1)^p \lambda^q Q'^q$ gives $Q'^q = \zeta I$ ($\zeta \in S^1$) by $P(N)$(i). By discrete Fourier inversion on $\Z/q\Z$, all $q$ eigenvalues of $Q'$ have equal multiplicity $2^{N+1}/q \in \Z$, forcing $q = 2^m$ ($m \ge 1$, $p$ odd). Setting $V := \zeta^{-1/2} Q'^{2^{m-1}} \in \A_{[a,b]}$ yields a self-adjoint unitary with $\Phi_-(V) = \mu Z_{a-1} V$ ($\mu \in \{\pm 1\}$). By Step 1, $V = V_I + Y_a V_Y$ ($V_I, V_Y \in \A_{[a+1,b]}$ self-adjoint), and separating $I_{a-1}, Z_{a-1}$ gives $\Phi_-(V_Y) = -\mu V_I$ and $\Phi_-(V_I) = \mu Z_{a-1} Y_a V_Y$. Hence $\Phi_-(V_I^2 - V_Y^2) = -(V_I^2 - V_Y^2)$, so $V_I^2 = V_Y^2$ by $P(N-1)$(i). Since $I = V^2 = (V_I^2 + V_Y^2) + Y_a\{V_I, V_Y\}$, we get $V_I^2 = V_Y^2 = \tfrac{1}{2}I$ and $\{V_I, V_Y\} = 0$. Thus $U := 2i V_I V_Y \in \A_{[a+1,b]}$ is a self-adjoint unitary satisfying $\Phi_-(U) = Z_{a-1} Y_a U$. Repeating the $P(N)$(i) derivation on $U$ produces a unitary $U' := Z_{a+1} U \in \A_{[a+1,b]}$ with $\Phi_-(U') = -e^{2ih Z_a} U'$, contradicting $P(N-1)$(ii). \qedhere
+\end{itemize}
+\end{proof}
+
+\begin{remark}[Exact Hilbert--Schmidt Compression Spectra]
+Let $M_n(h) := E_{L_n^{\mathrm{anti}}} \circ \Phi_-|_{L_n^{\mathrm{anti}}}$ on $L_n^{\mathrm{anti}}(h)$ ($\dim = 2 \cdot 4^{n-1}$). For $n = 1$, $M_1(h) = \bigl(\begin{smallmatrix}0 & s\\ 0 & c\end{smallmatrix}\bigr)$ with $\det(\lambda I - M_1(h)) = \lambda(\lambda - c)$. For $n = 2$, exact computation yields
+\[
+\det(\lambda I - M_2(h)) = \lambda^4 (\lambda - c)(\lambda - c^2)\big(\lambda^2 - (c^2 + c^3)\lambda + (2c^3 - c)\big),
+\]
+whose eigenvalues lie strictly inside the open unit disk for all $|c| < 1$ (and $M_2(\pi/4)$ is nilpotent).
+\end{remark}
+
+\section{Two-Sided Glider Algebra $\G_\omega$ and Shift-Mismatch Identity}
+
+Recall the index-$4$ chiral factorization $\Phi_-(\A_{[1,\infty)}) = \C_0 \otimes \A_{[1,\infty)}$ with $\C_0 = \Alg(Z_0, Z_{-1}X_0, Z_{-1}Y_0)$, $\C_k = \Phi_-^k(\C_0)$, and $\B_+ = (\bigotimes_{k \ge 0} \C_k) \otimes \A_{[1,\infty)}$. For any $(T,\tau_h)$-invariant state $\omega$ with GNS triple $(\mathcal{H}_\omega, \pi_\omega, \Omega)$, let $Q_\mp$ be WOT limit points of $\frac{1}{N}\sum_{t=1}^N \pi_\omega(\Phi_\mp^t(Z_0))$.
+
+\begin{theorem}[Abelian Two-Sided Glider Algebra and Exact Orthogonality]\label{thm:glider-algebra}
+For every $h \in \R$ and every $(T,\tau_h)$-invariant state $\omega$:
+\begin{enumerate}
+\item $[T^m(Q_-), T^{m'}(Q_-)] = [T^n(Q_+), T^{n'}(Q_+)] = [T^m(Q_-), T^n(Q_+)] = 0$ for all $m,m',n,n' \in \Z$; hence $\G_\omega := W^*(\{T^m(Q_-), T^n(Q_+) : m,n \in \Z\})$ is abelian.
+\item $Q_- T^{\pm 1}(Q_-) = 0$, $Q_- \tau_h^{\pm 1}(Q_-) = 0$, and $Q_+ T^{\pm 1}(Q_+) = 0$.
+\item Let $E_- := \mathrm{supp}(Q_-)$ be the support projection of $Q_-$. Then $E_- T(E_-) = 0$, so $E_- + T(E_-) \le I$ and $|\omega(Z_0)| \le \omega(E_-) \le \tfrac{1}{2}$ (sharp at $h = 0$).
+\item $Q_- \in \pi_\omega(T^{-1}\B_+)'' \cap \pi_\omega(\B_+)'$ and $Q_-^2 \in \mathcal{Z}(\pi_\omega(T^{-1}\B_+)'')$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) For $m \ge 1$ and $s \ge 0$, $T^m(\Phi_-^s(Z_0)) = \Phi_-^s(Z_m) \in \Phi_-^s(\A_{[1,\infty)}) = (\bigotimes_{k=0}^{s-1} \C_k)\otimes \A_{[1,\infty)}$, which commutes with $\Phi_-^t(Z_0) \in \C_t$ for all $t \ge s$. Taking the WOT Ces\`aro limit in $t$ first and then in $s$ gives $[Q_-, T^m(Q_-)] = 0$. Similarly, $T^n \Phi_+^s(Z_0) = \Phi_-^s(Z_{n+2s}) \in \Phi_-^s(\A_{[1,\infty)})$ once $n + 2s \ge 1$, commuting with $\Phi_-^t(Z_0)$ for all $t \ge s$, which gives $[Q_-, T^n(Q_+)] = 0$.
+(2) Writing $\Phi_-^s(Z_0) = U_s Z_0$ with $U_1 = -Z_{-2} B_{-1}(h)$ and $U_s = \Phi_-(U_{s-1}) U_1$, every $U_s$ anticommutes with $Z_{-1}$, so $\Phi_-^s(Z_1) = T(U_s) Z_1$ anticommutes with $Z_0$. Applying $\Phi_-^t$ gives $\{\Phi_-^t(Z_0), \Phi_-^{t+r}(Z_1)\} = 0$ for all $t \ge 0, r \ge 1$; taking $s \to \infty$ then $t \to \infty$ yields $\{Q_-, T(Q_-)\} = 0$. Adding $[Q_-, T(Q_-)] = 0$ gives $Q_- T(Q_-) = 0$, and $\tau_h(Q_-) = T\Phi_-(Q_-) = T(Q_-)$ gives $Q_- \tau_h^{\pm 1}(Q_-) = 0$.
+(3) From $Q_- T(Q_-) = 0$ and self-adjointness of $Q_-$, $E_- T(E_-) = 0$, so $E_- + T(E_-) \le I$ and $|\omega(Z_0)| = |\langle \Omega, Q_- \Omega\rangle| \le \omega(E_-) \le \tfrac{1}{2}$.
+(4) Since $U_1 \in T^{-1}(\C_0)$ and $Z_0 \in \A_{[0,\infty)} \subset T^{-1}(\B_+)$, $U_t Z_0 \in T^{-1}(\B_+)$ for all $t$, giving $Q_- \in \pi_\omega(T^{-1}\B_+)''$. Since $Q_- = \pi_\omega(Z_0) R_-$ commutes with $Z_0$ and anticommutes with $X_0, Y_0$, $Q_-^2$ commutes with $\A_{[0,\infty)}$ and hence by $\Phi_-$-invariance with $T^{-1}(\B_+)$, so $Q_-^2 \in \mathcal{Z}(\pi_\omega(T^{-1}\B_+)'')$.
+\end{proof}
+
+\begin{theorem}[Single-Sided $h$-Independence Obstruction and Shift-Mismatch Identity]\label{thm:shift-mismatch}
+Inside $T^{-1}(\B_+) = \M_- \otimes \A_{[0,\infty)}$ with $\M_- := \bigotimes_{k \ge 0} T^{-1}(\C_k)$, set $\sigma_k^z := \Phi_-^k(U_1)$, $\sigma_k^x := \Phi_-^k(Z_{-1})$, $\sigma_k^y := \Phi_-^k(Z_{-2} A_{-1}(h))$ where $U_1 = -Z_{-2} B_{-1}(h)$.
+\begin{enumerate}
+\item As an abstract $C^*$-dynamical triple, $(\M_-(h), \Phi_-|_{\M_-}, U_1(h))$ is $*$-isomorphic to the unilateral shift $(\M_-(0), \Phi_-|_{\M_-}, U_1(0))$ for every $h \in \R$. Thus no algebraic manipulation confined solely to the single-sided boundary recursion $R_- = \pi_\omega(U_k) W_-^k R_- W_-^{-k}$ inside $T^{-1}(\B_+)$ can force $R_- = 0$ for $\sin(2h) \neq 0$.
+\item Coupling $\Phi_-$ with spatial shifts produces the exact shift-mismatch identity
+\[
+\Phi_-(U_1) = \cos(2h)\, T^{-2}(U_1) + \sin(2h)\, V_1, \qquad V_1 := Z_{-4} A_{-3}(h) B_{-2}(h) Z_{-1},
+\]
+where $V_1$ is a self-adjoint unitary anticommuting with $T^{-2}(U_1)$, yielding the exact commutator norm
+\[
+\big\|[T^{-2}(U_1), \Phi_-(U_1)]\big\|_{\op} = 2|\sin(2h)|.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) One checks $U_1 Z_{-1} = -i Z_{-2} A_{-1}(h)$, so $\{\sigma_0^x, \sigma_0^y, \sigma_0^z\}$ is a Pauli triple generating $T^{-1}(\C_0)$ and $\Phi_-(\sigma_j^\alpha) = \sigma_{j+1}^\alpha$ is independent of $h$ up to $*$-isomorphism.
+(2) Applying $\Phi_-$ to $U_1 = -Z_{-2}(s X_{-1} + c Y_{-1})$ gives
+\[
+\Phi_-(U_1) = (-Z_{-4} B_{-3} Z_{-2})(-s Z_{-3} A_{-2} Z_{-1} - c Z_{-2}) = c(-Z_{-4} B_{-3}) - s Z_{-4}(B_{-3} Z_{-3})(Z_{-2} A_{-2}) Z_{-1}.
+\]
+Using $B_{-3} Z_{-3} = i A_{-3}$ and $Z_{-2} A_{-2} = i B_{-2}$ yields $\Phi_-(U_1) = c T^{-2}(U_1) + s V_1$. Since $\{B_{-3}, A_{-3}\} = 0$ while all other factors commute, $\{T^{-2}(U_1), V_1\} = 0$ and $[T^{-2}(U_1), \Phi_-(U_1)] = 2s\, T^{-2}(U_1) V_1$ has operator norm $2|\sin(2h)|$.
+\end{proof}
+
+\section{New All-$h$ Zero Observables, Dressed Anticommuting Rays, and Multi-Site Coboundaries}
+
+\begin{lemma}[Delayed-Ray Clique Bound]\label{lem:delayed-ray}
+If $A = A^\dagger \in \A_{[0,w-1]}$ satisfies $\{\Phi_+^t(A), A\} = 0$ for all $t \ge d$ ($d \ge 1$), then $\{\Phi_+^{dn}(A)\}_{n \ge 0}$ is an infinite pairwise-anticommuting clique. Hence $\omega(A) = 0$ for every $(T,\tau_h)$-invariant state $\omega$, and on every finite ring $\Z/L\Z$,
+\[
+|\omega_L(A)| \le \frac{\|A\|_{\op}}{\sqrt{\lfloor (L - w)/(2d) \rfloor + 1}} = O\!\left(\sqrt{\frac{d}{L}}\right).
+\]
+\end{lemma}
+\begin{proof}
+For $m > n \ge 0$, $d(m-n) \ge d$, so $\{\Phi_+^{dm}(A), \Phi_+^{dn}(A)\} = \Phi_+^{dn}(\{\Phi_+^{d(m-n)}(A), A\}) = 0$. On $\Z/L\Z$, $\supp(\Phi_+^t(A)) \subseteq [0, w-1+2t]$, so $N = \lfloor (L-w)/(2d)\rfloor + 1$ terms are wraparound-free and $(\sum_{n=0}^{N-1} \Phi_+^{dn}(A))^2 \le N \|A\|_{\op}^2 I$.
+\end{proof}
+
+\begin{theorem}[New Pure-Pauli All-$h$ Zero Observables and Width-$\le 5$ Classification]\label{thm:pure-pauli}
+For every $h \in \R$ and every $t \ge 2$,
+\[
+\big\{\Phi_+^t(Y_0 I_1 Z_2), \, Y_0 I_1 Z_2\big\} = 0, \qquad \big\{\Phi_-^t(Z_0 I_1 Y_2), \, Z_0 I_1 Y_2\big\} = 0.
+\]
+Consequently, $\omega(Y_0 I_1 Z_2) = \omega(Z_0 I_1 Y_2) = 0$ for all $h \in \R$ with finite-ring rate $|\omega_L(Y_0 I_1 Z_2)| \le (\lfloor (L-3)/4 \rfloor + 1)^{-1/2}$. Exhaustive verification over all $768$ pure Pauli strings of width $w \le 5$ shows that along $\Phi_+$, the only pure Pauli strings with an all-$h$ anticommuting ray ($t \ge t_0$) are $X_0$ ($t_0=1$), $Z_0 Z_1$ ($t_0=1$), $Y_0 Y_1$ ($t_0=1$), and $Y_0 I_1 Z_2$ ($t_0=2$).
+\end{theorem}
+\begin{proof}
+Direct computation gives $\Phi_+(Y_0 I_1 Z_2) = Z_1 Z_2 B_3(h) Z_4 \in Z_1 Z_2 \otimes \A_{[3,\infty)}$. By Lemma~\ref{lem:causal}(3), $\Phi_+^t(Y_0 I_1 Z_2) \in \mathcal{W}_1 = I_0 \otimes Z_1 \otimes \mathrm{span}\{X_2, Y_2\} \otimes \A_{[3,\infty)}$ for all $t \ge 2$, which commutes with $Y_0 I_1$ and anticommutes with $Z_2$. Apply reflection $R$ and Lemma~\ref{lem:delayed-ray}.
+\end{proof}
+
+\begin{theorem}[Infinite Dressed Families and Quasi-Glider Escape $*$-Subalgebra]\label{thm:dressed-escape}
+For every $h \in \R$:
+\begin{enumerate}
+\item For every $k \ge 0$, the Hermitian unitaries $\mathcal{Q}_k(h) := \Phi_+^{-k}(Y_0) Y_1 \in \A_{[-2k,1]}$ and $\mathcal{O}_k(h) := \Phi_+^{-k}(Y_0) Z_2 \in \A_{[-2k,2]}$ satisfy $\{\Phi_+^t(\mathcal{Q}_k), \mathcal{Q}_k\} = 0$ for all $t \ge k+1$ and $\{\Phi_+^t(\mathcal{O}_k), \mathcal{O}_k\} = 0$ for all $t \ge k+2$, forcing $\omega(\mathcal{Q}_k(h)) = \omega(\mathcal{O}_k(h)) = 0$ with $O(\sqrt{(k+2)/L})$ finite-ring rate.
+\item Define the two-step quasi-glider $H_0(h) := Y_{-1}(-s X_0 + c Z_0) \in \A_{[-1,0]}$. Then
+\[
+\Phi_+(H_0(h)) = Y_1 Z_2, \qquad \Phi_+^2(H_0(h)) = B_3(h) Z_4 \in \A_{[3,\infty)}.
+\]
+Let $\B_{\mathrm{esc}}(h) := \Alg^*(\{\Phi_+^{-n}(H_0(h)) : n \ge 0\}) \subset \A_{(-\infty,0]}$. For every self-adjoint $B \in \B_{\mathrm{esc}}(h)$ (with escape time $K = 2 + \max n_i$) and every $R \in \{X_1, Z_1 Z_2\} \cup \mathrm{span}_{\R}\{X_2, Y_1 Y_2\}$, we have $\{\Phi_+^t(B \otimes R), B \otimes R\} = 0$ for all $t \ge K$, forcing $\omega(B \otimes R) = 0$ with $O(\sqrt{K/L})$ rate.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) By Lemma~\ref{lem:causal}(1), $\supp(\Phi_+^{-k}(Y_0)) \subseteq [-2k, 0]$. For $t \ge k+1$, $\Phi_+^t(\mathcal{Q}_k) = \Phi_+^{t-k-1}(Z_1)\Phi_+^{t-1}(Z_2) \in I_{(-\infty,0]} \otimes Z_1 \otimes \A_{[2,\infty)}$, which anticommutes with $Y_1$ and commutes with $\Phi_+^{-k}(Y_0)$. For $\mathcal{O}_k$, $\Phi_+^{k+1}(\mathcal{O}_k) \in Z_1 Z_2 \otimes \A_{[3,\infty)}$, so $\Phi_+^t(\mathcal{O}_k) \in \mathcal{W}_1$ for all $t \ge k+2$, anticommuting with $Z_2$.
+(2) Direct calculation gives $\Phi_+(Y_{-1}) = -Z_0$ and $-s\Phi_+(X_0) + c\Phi_+(Z_0) = -Z_0 Y_1 Z_2$, so $\Phi_+(H_0) = Y_1 Z_2$ and $\Phi_+^2(H_0) = (-Z_2)(-Z_2 B_3(h) Z_4) = B_3(h) Z_4 \in \A_{[3,\infty)}$. For $B \in \B_{\mathrm{esc}}(h)$ and $t \ge K$, $\supp(B) \subseteq (-\infty, 0]$, $\supp(R) \subseteq [1,2]$, $\supp(\Phi_+^t(R)) \subseteq [1,\infty)$, and $\supp(\Phi_+^t(B)) \subseteq [3,\infty)$, so $\{\Phi_+^t(BR), BR\} = B \Phi_+^t(B)\{\Phi_+^t(R), R\} = 0$.
+\end{proof}
+
+\begin{proposition}[Ramsey Cap and Multi-Site Non-Expanding Coboundaries]\label{prop:ramsey-cob}
+\begin{enumerate}
+\item If the anticommutation set $\mathcal{AC}(A) = \{(\Delta x, \Delta t) \in \Z \times \Z_{>0} : \{T^{\Delta x}\tau_h^{\Delta t}(A), A\} = 0\}$ is contained in two shifted light-cone lines $\Delta x = \Delta t + b_+$ and $\Delta x = -\Delta t - b_-$ with $b_+, b_- \neq 0$, then no single-orbit pairwise-anticommuting clique for $A$ has size $\ge 6$ (by Ramsey's theorem $R(3,3) = 6$, since a monochromatic triangle forces $2 b_\pm = b_\pm$).
+\item For every $w \ge 3$, the subspace of operators $A \in \A_{[0,w-1]}$ whose $\tau_h$-image has width $\le w$ is spanned by single Pauli strings and has exact dimension $3 \cdot 4^{w-2}$. In particular, for all $h \in \R$ and every $(T,\tau_h)$-invariant state $\omega$:
+\[
+\omega(Y_0 X_1 Y_2) = \omega(Z_0 X_1 Z_2) = \sin(2h)\,\omega(Y_0), \qquad -\omega(Y_0 Z_1 Y_2) = \omega(Z_0 Y_1 Z_2) = \cos(2h)\,\omega(Y_0),
+\]
+\[
+\omega(Y_0 X_1 X_2 Y_3) + \omega(Y_0 Z_1 Z_2 Y_3) = \omega(X_0 X_1), \qquad \omega(Y_0 X_1 Z_2 Y_3) - \omega(Y_0 Z_1 X_2 Y_3) = \omega(X_0 Y_1) - \omega(Y_0 X_1),
+\]
+and for every $k \ge 4$,
+\[
+\omega(Y_0 X_1 I_2 \cdots I_{k-1} X_k Y_{k+1}) + \omega(Y_0 Z_1 I_2 \cdots I_{k-1} Z_k Y_{k+1}) = \omega(X_0 Z_1 I_2 \cdots I_{k-3} Z_{k-2} X_{k-1}) + \omega(Y_0 Z_1 I_2 \cdots I_{k-3} Z_{k-2} Y_{k-1}).
+\]
+\end{enumerate}
+\end{proposition}
+
+All algebraic identities, compression spectra $M_1(h), M_2(h)$, anticommuting rays, and width-$3,4,5,6$ coboundaries are verified to $< 10^{-12}$ in \texttt{code/verify\_gliders\_and\_zero\_families.py}.
+
+\end{document}

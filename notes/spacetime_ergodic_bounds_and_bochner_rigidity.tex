@@ -1,0 +1,130 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{hyperref}
+\usepackage{booktabs}
+\geometry{margin=1in}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\CC}{\mathbb{C}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\op}{\mathrm{op}}
+
+\title{Spacetime Ergodic Operator Norms, Multi-Time Anticommutator Identities, 2-Torus Bochner--Riesz Rigidity, and Sharpened Cantor Stability for the Self-Dual Kicked Ising Model}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We investigate the 1D self-dual kicked Ising model (KIM) from the perspectives of $C^*$-algebraic ergodic theory, dual-unitary multi-time operator identities, and spacetime positivity. First, we prove exact $L^2$-orthonormality $\|C_{M,N}(h)\|_2 = (MN)^{-1/2}$ of spacetime Ces\`aro averages for all $h \in \R$, the universal spatial barrier $\|C_{M,2}(h)\|_{\op} = 1/\sqrt{2}$, exact pure-time operator norms $\|C_{1,N}(0)\|_{\op} \to 1/\sqrt{2}$ and $\|C_{1,N}(\pi/4)\|_{\op} \to 1/\sqrt{3}$, and the exact $h = 0$ integrable obstruction $\inf_{M,N}\|C_{M,N}(0)\|_{\op} \ge \tfrac{1}{2}$. Second, we establish exact $2$-time and $3$-time anticommutator identities $\{Z_0, \tau_h^2(Z_0)\} = 2\cos(2h)\tau_h(Z_{-1}Z_1)$ and $\{Z_0, \tau_h^3(Z_0)\} = -2\sin^2(2h)\tau_h^2(X_{-1}X_1)$, yielding closed-form operator norms for $C_{1,3}(h)$ and the $4$-point set $Q_4$ as well as an exact $5\times 5$ Time-Gram Schur-complement bound (giving the golden-ratio bound $|\omega(Z_0)| \le \tfrac{\sqrt{\sqrt{5}-1}}{2}$ at $h = \pi/4$ and $\tfrac{1}{2}$ at $h = \pi/2$). Third, via an exact Duhamel derivative bound $\|\frac{d}{dh}\tau_h^t(Z_0)\|_{\op} \le 2 t^2$ and midpoint-centered Cantor-clique variance $\tfrac{16^m+14}{60}$, we sharpen perturbative stability around $h = \pi/4$ by $2.6\times$ to $|\omega(Z_0)| \le 1.084\,|h - \pi/4|^{1/9}$ and analyze the first-order Gram deformation obstruction. Fourth, we prove a $2$-torus Bochner + F.\ and M.\ Riesz half-line theorem forcing zero point mass along both light-cone diagonals $\{k \pm \theta = u_0\}$, establish the exact $\Z^2$ Abadie--Dykema minimax characterization, and benchmark dual-certified spacetime NPA and symmetry-reduced $\rho_W$ bounds.
+\end{abstract}
+
+\section{Light-Cone Anticommutation, $L^2$-Orthonormality, and Pure-Time Norms}
+
+Let $C_{M,N}(h) := \frac{1}{MN}\sum_{x=0}^{M-1}\sum_{t=0}^{N-1} T^x \tau_h^t(Z_0)$.
+
+\begin{theorem}[Universal Light-Cone Boundary Anticommutation and $L^2$-Orthonormality]\label{thm:l2}
+For every $h \in \R$ and every integer $t \ge 1$:
+\begin{enumerate}
+\item $\tau_h^t(Z_0) = Z_{-t}(X_{-t+1} R_X^{(t)} + Y_{-t+1} R_Y^{(t)}) = (L_X^{(t)} X_{t-1} + L_Y^{(t)} Y_{t-1}) Z_t$, with $R_{X,Y}^{(t)}$ supported on $[-t+2, t]$ and $L_{X,Y}^{(t)}$ on $[-t, t-2]$. Consequently,
+\[
+\{Z_{\pm(t-1)}, \tau_h^t(Z_0)\} = 0, \qquad [Z_{\pm t}, \tau_h^t(Z_0)] = 0.
+\]
+\item In the unique tracial state $\tr$ on $\A$, the spacetime orbit $\{T^x \tau_h^t(Z_0) : (x,t) \in \Z^2\}$ is orthonormal, so
+\[
+\|C_{M,N}(h)\|_2 = \frac{1}{\sqrt{MN}} \qquad \forall M, N \ge 1, \; \forall h \in \R.
+\]
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Induction on $t \ge 1$: at $t=1$, $\tau_h(Z_0) = -Z_{-1}(\sin(2h) X_0 + \cos(2h) Y_0) Z_1$. Applying $\tau_h$ to $Z_{-t}(X_{-t+1} R_X^{(t)} + Y_{-t+1} R_Y^{(t)})$ places $Z_{-t-1}$ at site $-t-1$ and multiplies $(\sin 2h\, X_{-t} + \cos 2h\, Y_{-t})$ on site $-t$ only by $Z_{-t}$ or $I_{-t}$, staying inside $\mathrm{span}\{X_{-t}, Y_{-t}\}$. Reflection $j \mapsto -j$ gives the right edge.
+(2) For $|x| > t$, disjoint supports give $\tr(Z_x \tau_h^t(Z_0)) = 0$. For $|x| = t \ge 1$, part (1) gives $Z_{-t}\tau_h^t(Z_0)$ traceless on site $-t+1$. For $|x| < t$, dual-unitarity of $U_h$ forces all $2$-point functions strictly inside the light cone to vanish identically.
+\end{proof}
+
+\begin{theorem}[Spatial Barrier, Exact Pure-Time Norms, and $h = 0$ Obstruction]\label{thm:pure-time}
+\begin{enumerate}
+\item For every $M \ge 1$ and every $h \in \R$, $\|C_{M,1}(h)\|_{\op} = 1$ and $\|C_{M,2}(h)\|_{\op} = \tfrac{1}{\sqrt{2}}$.
+\item For every $N \ge 1$, letting $n_r = |\{0 \le t < N : t \equiv r \pmod 3\}|$,
+\[
+\|C_{1,N}(0)\|_{\op} = \frac{\sqrt{\lceil N/2 \rceil^2 + \lfloor N/2 \rfloor^2}}{N} \to \frac{1}{\sqrt{2}}, \qquad \|C_{1,N}(\pi/4)\|_{\op} = \frac{\sqrt{n_0^2 + n_1^2 + n_2^2}}{N} \to \frac{1}{\sqrt{3}}.
+\]
+\item At $h = 0$, the even spacetime sublattice $\{(x,t) : x + t \equiv 0 \pmod 2\}$ is pairwise commuting, yielding a $(T, \tau_0)$-invariant state $\omega_0$ with $\omega_0(Z_0) = \tfrac{1}{2}$ and $\inf_{M,N} \|C_{M,N}(0)\|_{\op} \ge \tfrac{1}{2}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) The operators $B_x(h) := \tfrac{1}{\sqrt{2}}(Z_x + \tau_h(Z_x))$ are pairwise-commuting traceless involutions ($B_x^2 = I$), so they share a common $+1$ eigenstate and $\|\frac{1}{M}\sum_{x=0}^{M-1} B_x(h)\|_{\op} = 1$.
+(2) At $h = \pi/4$, the Clifford action over $\mathbb{F}_2[u, u^{-1}]$ has trace $a(u) = 1 + u + u^{-1}$, whose central trinomial coefficients satisfy $[u^0] a(u)^k \equiv 1 \pmod 2$ for all $k \ge 0$. Thus $\mathrm{symp}(Z_0, \tau_{\pi/4}^t(Z_0)) = p_t(1) = \mathbf{1}_{3 \nmid t}$ (Fibonacci mod $2$), partitioning $\{\tau_{\pi/4}^t(Z_0)\}$ into three internally commuting, mutually anticommuting residue classes mod $3$. At $h = 0$, $[u^0](u + u^{-1})^k \equiv \delta_{k,0} \pmod 2$, yielding period $2$.
+(3) At $h = 0$, $p_t^{(0)}(u) = \sum_{|x| < t,\; x+t \equiv 1 \pmod 2} u^x \pmod 2$, so all even $(x,t)$ pairwise commute; averaging an even-sublattice character over $\{I, T\}$ yields $\omega_0(Z_0) = \tfrac{1}{2}$.
+\end{proof}
+
+\section{Multi-Time Anticommutators, Exact $Q_4$ Norm, and $5 \times 5$ Time-Gram Bound}
+
+\begin{theorem}[Exact Multi-Time Anticommutators and Closed-Form Operator Norms]\label{thm:multitime}
+For all $h \in \R$:
+\begin{enumerate}
+\item $\{Z_0, \tau_h(Z_0)\} = 0$, $\{Z_0, \tau_h^2(Z_0)\} = 2\cos(2h)\,\tau_h(Z_{-1}Z_1)$, and $\{Z_0, \tau_h^3(Z_0)\} = -2\sin^2(2h)\,\tau_h^2(X_{-1}X_1)$.
+\item $\|C_{1,3}(h)\|_{\op} = \tfrac{\sqrt{3 + 2|\cos(2h)|}}{3}$, and for all real weights $(c_1, c_2, c_3, c_4)$,
+\[
+\big\|c_1 Z_0 + c_2 Z_1 + c_3 \tau_h(Z_1) + c_4 \tau_h^2(Z_1)\big\|_{\op} = \sqrt{c_1^2+c_2^2+c_3^2+c_4^2 + 2\sqrt{c_1^2 c_3^2 + c_1^2 c_2^2 + c_2^2 c_4^2 \cos^2(2h)}}.
+\]
+In particular, $(c_1, c_2, c_3, c_4) = (\tfrac{1}{6}, \tfrac{1}{6}, \tfrac{1}{3}, \tfrac{1}{3})$ gives $|\omega(Z_0)| \le \tfrac{2}{3}$ for all $h \in \R$.
+\item Setting $z := \omega(Z_0)$, $c_2 := \omega(Z_0 Z_2)$, $x_2 := \omega(X_0 X_2)$, Schur-complement positivity of the $5 \times 5$ real Gram matrix of $\{I, Z_0, \tau_h(Z_0), \tau_h^2(Z_0), \tau_h^3(Z_0)\}$ yields
+\[
+z^2 \le \frac{1 - \sin^2(2h)\,x_2 - \cos^2(2h)\,c_2^2}{2\big(2 - \sin^2(2h)\,x_2 - 2\cos(2h)\,c_2\big)}.
+\]
+Combined with the $2$-site constraints $x_2^2 + 2 z^2 \le 1$ and $c_2 \ge 2|z| - 1$, this yields the exact closed-form bounds $|\omega(Z_0)| \le \tfrac{\sqrt{\sqrt{5}-1}}{2} \approx 0.555893$ at $h = \pi/4$ and $|\omega(Z_0)| \le \tfrac{1}{2}$ at $h = \pi/2$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+(1) Direct expansion gives $\{Y_0, \tau_h(Z_0)\} = -2\cos(2h) Z_{-1} Z_1$ and $\{Y_0, \tau_h^2(Z_0)\} = 2\sin^2(2h)\tau_h(X_{-1}X_1)$; applying $\tau_h$ (with $\tau_h(Y_0) = -Z_0$) yields both identities.
+(2) For $Q_4$, squaring $c_1 Z_0 + c_2 Z_1 + c_3 \tau_h(Z_1) + c_4 \tau_h^2(Z_1)$ leaves only $2(c_1 c_3 P + c_1 c_2 R + c_2 c_4 \cos(2h) Q)$ where $P = Z_0 \tau_h(Z_1)$, $R = Z_0 Z_1$, $Q = \tau_h(Z_0 Z_2)$ are pairwise-anticommuting involutions.
+(3) By persymmetry of the $4\times 4$ block $M$ with entries $\gamma_2 = \cos(2h) c_2$ and $\gamma_3 = -\sin^2(2h) x_2$, $\mathbf{1}^T M^{-1}\mathbf{1} = \tfrac{2(2+\gamma_3 - 2\gamma_2)}{1+\gamma_3-\gamma_2^2}$, and $1 - z^2 \mathbf{1}^T M^{-1}\mathbf{1} \ge 0$ gives the inequality. At $h = \pi/4$, setting $u = \sqrt{1-2z^2} \ge -x_2$ yields $u^2 + u - 1 \ge 0$, hence $z \le \tfrac{\sqrt{\sqrt{5}-1}}{2}$. At $h = \pi/2$, $z^2 \le \tfrac{1-c_2}{4} \le \tfrac{1-|z|}{2}$, hence $|z| \le \tfrac{1}{2}$.
+\end{proof}
+
+\section{Duhamel Derivative Bound, Sharpened Cantor Stability, and 2-Torus Bochner--Riesz Rigidity}
+
+\begin{theorem}[Exact Duhamel Bound and $2.6\times$ Sharpened Perturbative Stability]\label{thm:cantor}
+For every $h \in \R$ and $t \ge 0$,
+\[
+\frac{d}{dh}\tau_h^t(Z_0) = i\sum_{s=0}^{t-1} \tau_h^s\!\left(\left[\sum_{|j| \le t-s-1} Z_j, \; \tau_h^{t-s}(Z_0)\right]\right), \qquad \left\|\frac{d}{dh}\tau_h^t(Z_0)\right\|_{\op} \le 2 t^2.
+\]
+Centering the $2^m$-element $h = \pi/4$ Cantor-set clique $S_m = \{\sum_{k=0}^{m-1} d_k v_k\}$ ($v_0 = (0,1)$, $v_k = (2\cdot 4^{k-1}, 4^k)$) at $t_{\mathrm{mid}} = (t_{\max}(S_m) - 1)/2$ yields exact variance $\frac{1}{2^m}\sum_{S_m}(t_k - t_{\mathrm{mid}})^2 = \tfrac{16^m + 14}{60}$, and consequently every $(T, \tau_h)$-invariant state $\omega$ satisfies
+\[
+|\omega(Z_0)| \le \min\!\left(\frac{2}{3}, \; \inf_{m \ge 1}\left(2^{-m/2} + \frac{16^m + 14}{30}|h - \pi/4|\right)\right) \le 1.084\,|h - \pi/4|^{1/9}.
+\]
+\end{theorem}
+\begin{proof}
+Since $\frac{d}{dh}\tau_h(A) = i[\sum_j Z_j, \tau_h(A)]$ and $[Z_{\pm r}, \tau_h^r(Z_0)] = 0$ by Theorem~\ref{thm:l2}(1), only $2r - 1$ sites contribute at step $r = t - s$, giving $\sum_{r=1}^t 2(2r-1) = 2 t^2$. Shifting $S_m$ by $-t_{\mathrm{mid}}$ and applying $\tau_h$-invariance gives $|\omega(Z_0)| \le 2^{-m/2} + 2|h-\pi/4|\cdot \tfrac{16^m+14}{60}$; optimizing over $m \ge 1$ and combining with $|\omega(Z_0)| \le \tfrac{2}{3}$ gives $\sup_{\delta \in (0,\pi/4]} (\text{bound})/\delta^{1/9} = 1.083066 < 1.084$.
+\end{proof}
+
+\begin{theorem}[2-Torus Bochner--Riesz Theorem and $\Z^2$ Minimax Characterization]\label{thm:bochner-riesz}
+\begin{enumerate}
+\item For any $(T,\tau_h)$-invariant state $\omega$, let $\tilde{\mu}$ be the even Bochner probability measure on $\T^2$ representing $\mathrm{Re}\,\omega(Z_0 T^x \tau_h^t(Z_0)) = \int_{\T^2} \cos(xk + t\theta)\,d\tilde{\mu}(k,\theta)$. By Theorem~\ref{thm:l2}(1), the pushforward $\sigma$ of $e^{-ik}\,d\tilde{\mu}(k,\theta)$ under $(k,\theta) \mapsto k+\theta$ satisfies $\hat{\sigma}(t) = 0$ for all $t \ge 1$. By the F.\ and M.\ Riesz theorem, $\sigma$ is absolutely continuous with respect to Lebesgue measure on $\T$, hence
+\[
+\int_{\{k + \theta = u_0\}} e^{-ik}\,d\tilde{\mu}(k,\theta) = 0 \qquad \text{and} \qquad \int_{\{k - \theta = u_0\}} e^{ik}\,d\tilde{\mu}(k,\theta) = 0 \qquad \forall u_0 \in \T.
+\]
+\item (Abadie--Dykema $\Z^2$ Minimax Characterization.) For every $h \in \R$ and every traceless $a \in \A_{\mathrm{sa}}$,
+\[
+\sup_{\omega \in \mathcal{S}_{T,\tau_h}(\A)} |\omega(a)| = \inf_{b \in \mathrm{conv}(\mathcal{O}_{T,\tau_h}(a))} \|b\|_{\op} = \lim_{M,N \to \infty} \left\|\frac{1}{MN}\sum_{x=0}^{M-1}\sum_{t=0}^{N-1} T^x \tau_h^t(a)\right\|_{\op}.
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Dual-Certified Spacetime NPA and $\rho_W$ Benchmarks]
+Dual-certified semidefinite relaxations on $\Z$ yield $|\omega(Z_0)| \le 0.399415$ ($h=1.1$) and $0.428429$ ($h=\pi/4$) for Level-2 Spacetime NPA ($46\times 46$ moment matrix, no $\rho_W$), and $|\omega(Z_0)| \le 0.309503$ ($h=1.1$), $0.311731$ ($h=\pi/4$), $0.323648$ ($h=\pi/2$) for $(R,\mathcal{R})$-symmetry-reduced $\rho_6 \succeq 0$.
+\end{remark}
+
+All multi-time anticommutators, $L^2$-orthonormality, exact $C_{M,2}, C_{1,3}, Q_4, C_{1,N}(\pi/4)$ norms, Duhamel bounds, Cantor variance, and the sharpened constant $1.084$ are verified to $< 10^{-13}$ in \texttt{code/verify\_spacetime\_and\_bochner.py}.
+
+\end{document}
