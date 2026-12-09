@@ -909,3 +909,20 @@ A period-p product orbit fails at the same step. So the embedding mechanism of L
 **Refined target.** The only scar mechanism that can exist is F₂-linear/stabilizer. So (UE) at generic h would follow from:
  (UE') every non-tracial (T,τ_h)-invariant state is "stabilizer-supported", i.e. it lives on the F₂-structure that exists only at Clifford h.
 Approach: show that the analytic rigidity theorem for charges, which forces h ∈ E, extends from finite-range charges to the commutant data that an invariant non-tracial state generates. The candidate object is the support projection of Q₋ in the central decomposition (Theorem: glider is central). That projection is a generalized charge for (T,τ_h) in the GNS representation.
+
+## (UE') round 2: glider as a generalized charge — killed
+
+**Formal charge.** Φ(Q₋) = Q₋ and τ(Q₋) = T(Q₋). So 𝒬 := Σ_k T^k(Q₋) is formally (T,τ)-invariant, with density Q₋. This is the natural candidate for a "generalized charge".
+
+Why analytic rigidity does not extend:
+1. The rigidity theorem, giving h ∈ E, uses a norm-quasi-local density. Q₋ exists only as a WOT limit in π_ω(A)''. Each Φ^t(Z₀) = V_t Z₀ carries a string V_t of length ~2t, so the norm Cesàro averages do not converge.
+2. In the tracial L² the Cesàro averages of Φ^t(Z₀) go to 0. The reason: the light-cone correlation ⟨Φ^t Z₀, Φ^s Z₀⟩_tr = C(t−s) → 0 for ergodic h (Kos–Prosen / Bertini–Kos–Prosen light-cone channel). So Q₋ = 0 in the tracial representation.
+   Q₋ is nonzero only in the GNS space of a non-tracial ω. Its L² approximations by local densities live in L²(ω), which is exactly the unknown.
+3. So "rigidity for the generalized charge" is equivalent to (UE) itself. Circular.
+
+**Kill:** UE' via analytic rigidity of the glider charge.
+**Constraint:** any (UE) proof needs a norm-quasi-local handle on the invariant state. Possibilities:
+ (a) a quasi-local approximation of Q₋ that is uniform in ω; or
+ (b) a variational / entropy argument that works directly on states, e.g. mean-entropy production or a Gibbs-variational principle for QCAs; or
+ (c) structure specific to eigenstate limits beyond invariance.
+None of (a)–(c) is supplied by the exact algebra we have.
