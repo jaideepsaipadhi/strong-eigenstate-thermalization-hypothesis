@@ -2188,3 +2188,20 @@ The collaborator's theorem excluding local Φ-eigenoperators for all unimodular 
 So the transverse recursion of R2.38 holds with the stated conventions.
 
 **Caveat on testing (C1) numerically.** By T-invariance every light-cone line has the same law, so unconditional statistics of the count (e.g. ⟨N_k²⟩ = k + 2Σ_t (k−t)C_ψ(t) from R2.35) cannot distinguish "bounded count on line 1 where line 0 carries the glider" from anything else: the dichotomy is conditional on the glider supports, which are orthogonal operator supports (Q₋·TQ₋ = 0), not events in a single eigenstate's two-point data. A real test needs the four-point object ω(Z̃_a Z̃_b · T(Z̃_c)T(Z̃_d)) (count variance on line 1 weighted by the line-0 glider), which is the next computation if wanted.
+
+## R2.40 Four-point test of (C1): the neighbouring count is diffusive, not trapped (code/glider_weighted_count.py, L = 10)
+
+Quantity: ⟨(N¹_k)²⟩ for the count N¹_k = Σ_{j≤k} T(Z̃_j) on line 1, in an eigenstate ψ ("plain") and in the glider-weighted state G_Kψ/‖G_Kψ‖ with G_K = K⁻¹Σ_{a≤K} Z̃_a on line 0 (K = 4).
+
+| h | state | plain, k = 1..4 | glider-weighted, k = 1..4 |
+|---|---|---|---|
+| 0.3 | max \|z\| = 0.282 | 1, 2.56, 4.56, 6.99 | 1, 2.08, 3.16, 4.21 |
+| 0.3 | typical | 1, 2.22, 3.48, 4.67 | 1, 1.92, 2.93, 3.96 |
+| 1.1 | max \|z\| = 0.133 | 1, 2.00, 3.10, 4.21 | 1, 2.05, 3.05, 4.00 |
+
+- Plain count in the large-z state at h = 0.3 is super-diffusive (the line's own glider: ballistic part).
+- Conditioned on the line-0 glider, the line-1 count has variance ≈ k: the ballistic part is removed (glider orthogonality) and what remains is an **uncorrelated ±1 walk**. A trapped count would saturate (alternation gives 1, 0, 1, 0). No sign of trapping, so (C1)-type states are not what carries finite-size magnetization.
+- **Quantitative consistency.** For an uncorrelated ±1 count, E[e^{2ihN_k}] = (cos 2h)^k. So the recursion of R2.38 predicts that a glider is damped by |cos 2h| per step by phase scrambling. This is exactly the leading tracial edge eigenvalue (spec M₁ = {0, cos 2h}) and matches the eigenstate glider decay observed in R2.35 (≈ 0.8–0.9 per step at h = 0.3, cos 0.6 = 0.825).
+
+**Mechanism, pinned.** Gliders on one light-cone line are dephased by the Z-count on the neighbouring line through the phase e^{2ih·count}. With an uncorrelated count the damping is |cos 2h| per step; at h ∈ (π/2)ℤ there is no dephasing (scars), and structured counts (Clifford) can refocus. (E) for Z₀ = "the neighbouring count cannot stay phase-coherent with the glider".
+Caveats: K = k ≤ 4 at one size; G_K is a crude glider proxy; indicative only.
