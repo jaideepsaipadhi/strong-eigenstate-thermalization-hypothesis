@@ -1445,3 +1445,36 @@ Write B_k := ω(Ỹ₀⋯Ỹ_{k−1}).
 - Hence z(1 + w) = 0 forces z = 0. ∎
 
 This is the sharpest form of route 2 so far. **ι(ω) = 0, in the specific sense "the tag tail factorizes against the Z-glider", implies strong ETH for Z₀.** The hypothesis is one WOT-factorization statement about the pair (Z̃_t, W^{(t)}).
+
+## R2.12 Making R2.11 unconditional: what reduces to what
+
+**Reduction 1 (hypothesis (b) is tautological).** Φ^t(W) = −Z̃_t·Φ^tΦ₊(Z₀), so Z̃_tW^{(t)} = −Φ^t(Φ₊(Z₀)) = −Φ^{t−1}(T²Z̃₁) = −T²Z̃_{t−1}·(…), and
+ Cesàro Z̃_tW^{(t)} = −T²(Q₋).
+So hypothesis (b) of R2.11 is exactly the statement T²(Q₋) = λQ₋ with λ = −w.
+Since U_T fixes Ω and is unitary, ‖T²(Q₋)Ω‖ = ‖Q₋Ω‖. Hence λ ∈ {±1}, or Q₋Ω = 0.
+- λ = −1 gives z = −z, so z = 0.
+- λ = +1 means Q₋ is T²-invariant. That is the scar scenario, and the T1 bound excludes it at generic h via w = −λ = −1.
+The content of R2.11 is therefore **"T²Q₋ ∝ Q₋"**: the glider field is an eigen-operator of the two-site shift. This is a rigidity statement for the glider field.
+
+**Lemma U (no-fluctuation ⇒ z = 0, unconditional).** If Q₋Ω ∈ ℂΩ, then ω(Z₀) = 0.
+*Proof.* Write Q₋Ω = zΩ.
+- Fix n ≥ 1 and set B := Φ^n(W_n) ∈ B₊ (f2d927c Thm 3.1), so that π(X₀)π(B) = π(Φ^n(Y₀)). Let v := π(B*)Ω.
+- Q₋ commutes with π(B), so Q₋v = zv.
+- ⟨Ω, X₀v⟩ = ω(X₀B*) = ω(Φ^n Y₀) = ω(Y₀) = −z.
+- Computing ⟨Ω, X₀Q₋v⟩ directly gives z·(−z) = −z².
+- Computing it with {X₀, Q₋} = 0 gives −⟨Q₋Ω, X₀v⟩ = −z·(−z) = +z².
+- So z² = 0. ∎
+
+**General identity (no hypothesis).** Write Q₋Ω = zΩ + ξ with ξ ⊥ Ω and repeat the computation. Cesàro-averaging over n, with Φ^n(Y₀) → −T⁻¹(Q₋) weakly, gives
+ 2z² = −2Re⟨T⁻¹(Q₋)Ω, ξ⟩.
+Glider orthogonality gives ⟨T⁻¹Q₋Ω, Q₋Ω⟩ = 0, so the right side equals 2z². The identity is consistent, but it carries no new information.
+
+**Consequences.**
+- z ≠ 0 forces the glider to **fluctuate**: ‖Q₋Ω‖² = ⟨Q₋²⟩ > z². By R2.10, ⟨Q₋²⟩ ≤ Fejér-lim g(k), the Ỹ-block products.
+- For an **extremal** invariant ω, the (T,τ)-action is asymptotically abelian in the T-direction (Lieb–Robinson), so the jointly invariant vectors are ℂΩ. Hence Q₋Ω ∈ ℂΩ ⇔ Q₋Ω is T-invariant ⇔ ψ₁ = ψ₀ in R2.9's notation, which glider orthogonality forbids unless ψ₀ = 0.
+- So for extremal ω with z ≠ 0, the T-orbit ψ_k = T^kQ₋Ω is non-constant, has adjacent members orthogonal, and has invariant part exactly zΩ.
+
+**What UE needs, in its sharpest form so far.** For extremal invariant ω and h ∉ E:
+ the T-action on the Φ-invariant subspace span{ψ_k} has **no invariant vector other than multiples of Ω**,
+ and the component of ψ₀ along Ω vanishes.
+Lemma U shows that the first condition alone, applied to the single vector ψ₀ (no fluctuation), already gives z = 0. What remains is to rule out fluctuating gliders. A fluctuating glider is a nontrivial Φ-invariant, non-T-invariant observable in the GNS space of an extremal state, i.e. a "Φ-ergodic-decomposition" component. So the target is **ergodicity of Φ alone** (not just of the ℤ² action) for extremal (T,τ)-invariant states. That is a single-automorphism statement and the concrete form of the UE core.
