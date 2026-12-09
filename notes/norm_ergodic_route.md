@@ -14,3 +14,13 @@
 Two-site O = Z_cX_{c+1} (`code/tavg2.c`), T = 2…7: h = 1.1: .891 .860 .837 .821 .759 .740; h = .85: .751 .765 .731 .736 .691 .670; π/4: .707 .745 .707 .721 .667 .650.
 **Readings.** At h = 1.1 the norm decays slowly but steadily for T ≥ 6 (.676 → .602 by T = 9; even/odd oscillation). At h = 0 it is flat at 1/√2 (even T), the glider obstruction. Values are still far from 0 at accessible T, so the data cannot yet distinguish slow decay to 0 from saturation at a positive constant (which would signal a non-tracial invariant state).
 **What a proof needs.** (i) Unique ergodicity of τ_h at generic h (all invariant states, not only TI). Note: the π/4 analysis showed that zero-entropy non-tracial invariant states may survive *near* π/4; at fields far from π/4 (e.g. 1.1) the numerics are consistent with none. (ii) A rate for ‖A_T‖ → 0, which converts directly into a rate for strong ETH. This replaces the Heisenberg-time wall by an infinite-volume operator-algebraic ergodicity problem (where the π/4 counterexample, the leg decomposition and P3 all live), but it is no longer a statement about eigenvectors.
+
+## Larger T (2026-12-08, `code/tavg3.c`: Horner form of A_T, 3T U-applications per apply; single precision; 25 Lanczos steps)
+λ_max(A_T(Z₀)) on the infinite chain (open chain of 2T+3 sites):
+| T | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|
+| h = 1.1 | .676 | .646 | .623 | .602 | .579 | .564 |
+| h = 0.85 | – | – | – | – | .599 | (running) |
+| h = 0 | .707 | – | .707 | .712 | – | – |
+**Readings.** At h = 1.1 the decay is steady but slow, with decrements .030, .023, .021, .023, .015. Two fits describe T = 6…11 equally well: a power law ≈ T^{−0.30}, or saturation a + b/T with a ≈ .43, b ≈ 1.5 (predicts .615 at T = 8 vs .623 measured). **Current data cannot decide** between decay to 0 (unique ergodicity, giving strong ETH with a rate) and saturation (a non-tracial τ-invariant state of the infinite chain with |ω(Z)| ≈ .4). h = 0.85 (near π/4) behaves similarly at T = 10 (.599). h = 0 stays at 1/√2 (gliders).
+**How to decide (next).** (a) Extract the maximizing state at each T and test whether it converges (as T grows) to a translation-covariant, invariant-looking state; e.g. its single-site marginals far from the centre, and its overlap with stabilizer-like structure. Saturation would show up as a stable limit object; decay as a state that keeps spreading. (b) The bound only needs T up to L/2, so even slow decay (T^{−0.3}) would give |⟨n|Z|n⟩| ≲ L^{−0.3} for every eigenstate. Physically weak, but it would be the **first every-eigenstate thermalization bound for an interacting non-integrable local system**, if the decay is real and provable.
