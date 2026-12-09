@@ -2570,3 +2570,32 @@ So states that are nearly frozen on one sublattice are locally close to the dime
 Within the full 6-real-parameter family of dimer products (not only dressed-frame products), the only U_h²-invariant states found are the scar and its mirror image. (The 0.998 local maximum at h = 0.4 is not invariant at L = 8; whether it is a finite-size near-scar is unchecked.)
 
 **Status of (S).** Unique among: dressed-frame product states (proved), τ_h²-invariant states with a frozen sublattice (proved, with stability), translation-invariant dimer products (numerical, L = 8, two fields). Open: larger unit cells, entangled symmetry-broken states.
+
+## R2.60 Block-product search for further scars (numerics, L = 12)
+
+Evidence for (S). Maximise |<Psi(a)|U_h^p|Psi(a)>| over translation-periodic product states
+Psi(a) = a^{(x) L/b} of b-site blocks (a in C^{2^b} arbitrary, so entangled inside a block), BFGS from
+random starts (`code/block_product_search.py`); converged maxima equal to 1 are then projected onto
+the scar multiplet span{Psi_h, T Psi_h, U Psi_h, TU Psi_h} (`code/block_product_identify.py`).
+
+| b | p | h   | starts | reach 1 | weight of those in scar multiplet | best other local max |
+|---|---|-----|--------|---------|-----------------------------------|----------------------|
+| 2 | 2 | 0.4 | 12     | 5       | (scar/mirror, R2.59)              | 0.661                |
+| 2 | 1 | 1.1 | 10     | 0       | -                                 | 0.533                |
+| 2 | 4 | 1.1 | 8      | 3       | 1.000000 each                     | 0.607                |
+| 3 | 1 | 1.1 | 8      | 0       | -                                 | 0.647                |
+| 3 | 2 | 1.1 | 8      | 0       | -                                 | 0.506                |
+| 3 | 3 | 1.1 | 8      | 0       | -                                 | 0.591                |
+| 4 | 1 | 1.1 | 6      | 0       | -                                 | 0.787                |
+| 4 | 2 | 1.1 | 6      | 3       | 1.000000 each                     | 0.858                |
+| 4 | 4 | 1.1 | 6      | 2       | 1.000000 each                     | 0.673                |
+
+Reading.
+* The 0.998 local maximum seen at L = 8, h = 0.4 (R2.59) was a finite-size artefact: at L = 12 the
+  best non-scar value is 0.661.
+* No U-invariant block product with b <= 4; no trimer-cell state with period <= 3; every exact
+  U^2- or U^4-periodic block product found with b in {2,4} lies inside the 4-dimensional scar multiplet.
+* Limits: one field value for b >= 3, few starts (6-12), a single ring size, product-of-blocks
+  ansatz only (bond dimension 1 between blocks), periods <= 4. A scar that is a genuine MPS of bond
+  dimension >= 2 with no block-product representative, or with unit cell >= 5, is not excluded.
+  Non-scar local maxima are L-dependent overlaps and carry no meaning by themselves.
