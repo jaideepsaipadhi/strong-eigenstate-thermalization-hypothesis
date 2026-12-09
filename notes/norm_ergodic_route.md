@@ -1319,3 +1319,29 @@ Under ι(ω) = 0, the signs become asymptotically independent of the chiral leg.
 (A) **Leg independence** ι(ω) = 0. This is asymptotic factorization of the Φ- and Φ₊-legs in every invariant state. It is a weak (two-leg) cousin of the trivial-tail statement. At infinite temperature it holds by dual-unitarity; for general ω it is open.
 (B) **Rigidity**: a quantum (non-jointly-measurable) version of positive-entropy rigidity for the ℤ²-action (Φ-shift, T² skew rotation). Its conclusion is that the measured entropy must be maximal.
 Both are genuine new theorems. Stage I is the only part of route 2 that is now proved.
+
+## Referee: collaborator's 9fe7e11 (chiral_odd_witness_and_pi4_instability)
+
+Script: all checks pass (run here, under 100 s).
+
+**Theorem 1 (odd-n_XZ witness).** Correct.
+- Step 1 is fine: Ỹ_k ∈ A_{≤−1} and Z̃_k, X̃_k ∈ A_{≤−1} ⊗ Z₀ for k ≥ 1. Φ preserves A_{≤−1}, since the right edge never moves.
+- Step 2 is fine: Φ^{-t}(X₀) = Y₀W_t, and C_k ⊂ A_{≤0} commutes with W_t.
+- It strictly extends our Lemma Q / odd-Z̃ theorem, from Z̃-strings to all strings with an odd number of X̃ or Z̃ factors. It is consistent with our even-string no-go.
+- Part 3 agrees with our R2.5 formula for T²(X̃₁).
+
+**Corollary 1.** Correct.
+- Its hypothesis is "T₊ central in π_ω(A)''". This is a different packaging of our "factor on B₊" hypothesis. Both close the argument, because Q_P lies in T₊ ∩ π(B₊)' and anticommutes with π(X₀).
+- It gives a = 0 directly via X̃₀ = Z₋₁X₀ (n_XZ = 1). Our relation ω(Ỹ₀) = cot h·ω(X̃₀) then yields Ỹ₀, Z̃₀Z̃₁ = 0 as well, and the mirror gives b = 0.
+- It matches our 2-site table (8 of 9, with X₀X₁ left over).
+
+**Theorem 2 (O(ε²) drift at h = π/4).** The expansion is correct:
+- τ_{h+ε} = Ad(e^{iεΣZ})∘τ_h;
+- the ordering H^{(k)} = τ^k(ΣZ) is right;
+- the second-order bookkeeping −2Σ_{cosets}(Ση)² is right.
+
+One gap to fix: the sign η is well defined only when gR is Hermitian, i.e. [g, R] = 0. Two N_T-elements in the same S-coset can anticommute (P_iP_j = ±i g). Such a pair contributes 0, but the formula assigns it η_iη_j. Fix: partition each coset into commuting classes, or prove that anticommuting pairs never occur in N_T. The statevector match (T ≤ 8) supports the table, but T = 10 and 12 have no independent check.
+
+Minor: T is used both for the shift and for the number of time steps.
+
+**Scope.** As the author states, Theorem 2 rules out persistence of the unperturbed π/4 scar, not perturbed or non-perturbative invariant states.
