@@ -68,3 +68,6 @@ in the invariant GNS weak closure (equivalently, the weak tail of Φ^t(A_{≤0})
 - Exact area-law joint eigenvectors on every even ring with ⟨X₀X₁⟩ → ½cos 2h (seen numerically as an isolated outlier up to L = 16).
 - Unique ergodicity, (E)/(E_gen), "trivial chiral tail" and the countable exceptional set are all false as general statements. Everything unconditional above (rays, bounds, reductions as implications) stands, and ω_h satisfies all of it.
 - Open now: strong ETH for Z₀ specifically; odd-L / non-degenerate-eigenvector versions; classification of scars.
+
+**Disproof written up:** notes/dimer_scar_disproof.tex (+ .pdf), verified by code/verify_dimer_scar_disproof.py. On every even ring L >= 4 some joint (U_h, T)-eigenvector has |<X0X1>| >= (1/2)|cos 2h| and some has |<X0Y1>| >= (1/4)|sin 2h| (rigorous, all h).
+**Refined conjecture (RC):** for h not in (pi/4)Z the invariant states are exactly (1-p) tr + p omega_h. Evidence: single 4-dim multiplet closed under T, U, R, Sigma; unique among dressed-frame product states; index eigenspace minus multiplet thermal at L = 12, 14; no area-law non-degenerate eigenvectors at L = 12. RC <=> Phi ergodic in every extremal invariant state other than omega_h (R2.33, R2.44, R2.56).

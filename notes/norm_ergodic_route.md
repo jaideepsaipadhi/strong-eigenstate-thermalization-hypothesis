@@ -2480,3 +2480,26 @@ and X₀X₁ is diagonal in {Ψ, TΨ, UΨ, TUΨ} up to the same exponentially sm
 **Corollary.** For every h ∉ (π/2)ℤ and every even L ≥ 6 there are four joint (U_h, T)-eigenvectors (momenta 0, π; U-eigenvalues ±c^{1/2}) with
  ⟨X₀X₁⟩ = ½cos 2h + O(e^{−γ(h)L}), ⟨X₀Y₁⟩-type values ±¼ sin 2h + O(e^{−γL}),
 half-chain entropy ≤ 3 bits + o(1). So ‖P_𝒦X₀X₁P_𝒦‖ does **not** tend to 0: strong ETH fails on even rings at every such h, with an explicit witness.
+
+## R2.56 Disproof completed (notes/dimer_scar_disproof.tex); first tests of the refined conjecture
+
+**Completed.** notes/dimer_scar_disproof.tex/.pdf contains full proofs of: the two-site identity, the scar theorem U_h²Ψ_h = cΨ_h (all h, all even L), the expectation lemma, the invariant state ω_h (ω_h(X₀X₁) = ½cos 2h, ω_h(X₀Y₁) = −¼sin 2h), and a rigorous finite-ring corollary that needs no overlap estimates: with Ā := ½(A + U*AU), the cross terms between the ±λ eigen-components of Ψ_h vanish, so the four joint (U_h, shift)-eigen-components of Ψ_h have ⟨A⟩ summing to ½cos 2h (resp. −¼sin 2h for X₀Y₁); hence on every even ring L ≥ 4 some joint eigenvector has |⟨X₀X₁⟩| ≥ ½|cos 2h| and some has |⟨X₀Y₁⟩| ≥ ¼|sin 2h|. All statements are machine-checked in code/verify_dimer_scar_disproof.py (L = 4..12, seven fields including 0 and π/4).
+
+**Refined conjecture (RC).** For h ∉ (π/4)ℤ, every (T,τ_h)-invariant state is (1−p)·tr + p·ω_h.
+
+**Test 1: the degenerate eigenspace with the multiplet removed** (code/chiral_eigenspace_minus_multiplet.py, h = 1.1). In each (k, λ±) sector project the four dimer states out of 𝒦 and compute the largest compressed norm over all single-site Paulis and all two-site Paulis at distance 1 and 2 (translation-averaged):
+
+| L | dim after removal | largest norms | random scale 2√(d/2^L) |
+|---|---|---|---|
+| 12 | 15 | 0.17–0.23 | 0.121 |
+| 14 | 31 | 0.14–0.17 | 0.087 |
+
+The norms fall by ≈ 0.7 from L = 12 to 14, the same factor as the random scale. No second outlier: once the multiplet is removed, the index-protected eigenspace looks thermal for all observables on ≤ 3 sites.
+
+**Test 2** (R2.54): no area-law vector among the 2308 non-degenerate joint eigenvectors at L = 12.
+
+**Remaining items for RC.**
+1. *Reduction (done, no new work needed).* By R2.33 + R2.44, RC ⇔ in every extremal (T,τ_h)-invariant state other than ω_h, the light-cone shift Φ has no invariant vectors beyond ℂΩ. (ω_h is extremal: it is the uniform mixture over a single ⟨T,τ⟩-orbit of four distinct pure states.)
+2. *Other exact scars.* Excluded so far: products in the dressed frame (R2.55). Open: states entangled in the dressed frame; unit cells larger than 2 (only cells dividing 12 are probed by Test 2).
+3. *The ergodicity statement itself*, now necessarily state-dependent: any proof must fail on ω_h, i.e. must use something ω_h violates. Candidates read off from the stabilizer form: ω_h has frozen chiral R-strings (r_m = +1) and frozen mirror Ỹ-strings, so its measured chiral entropy in those bases is 0 on half of the lines — exactly the extremal case of the Stage I inequality. A natural target: "an extremal invariant state in which no chiral line is frozen is tracial."
+4. *Z₀.* RC implies strong ETH for Z₀ at generic h; this sub-statement may be provable separately since ω_h(Z₀) = 0.
