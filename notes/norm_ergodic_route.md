@@ -1950,3 +1950,43 @@ By R2.29, any proof must use the transverse coupling. The relation F(k,1) = T²F
   - The band certificate |ω(Z₀)| ≤ 0.2499 on [0.899, 1.337] is the strongest numerical result in the repo.
   - The near-Clifford analytic bound applies only for |sin 2h| ≤ 0.034 and sits above the exact π/2 value ¼, as it must.
   - Not re-run here.
+
+## R2.31 Theorem: edge ergodicity on both legs ⇒ strong ETH for every observable of width ≤ 3
+
+**Hypothesis (E_gen).** ω is a factor (T,τ_h)-invariant state, and U_Φ and U_{Φ₊} have no invariant vectors other than ℂΩ, i.e. P_Φ = P_{Φ₊} = |Ω⟩⟨Ω|.
+(E_gen) contains (E), and it is the natural "edge-ray ergodicity" on both light-cone legs.
+
+**Lemma (pinned-edge sector).**
+- Φ(A_{≤−1}) ⊆ A_{≤−1}.
+- Φ(X₀), Φ(Z₀) ∈ A_{≤−1}⊗Z₀ and Φ(Y₀) = −Z₋₁ ∈ A_{≤−1}.
+- Φ(Y₁) = −Z₀.
+
+Hence, if B ∈ A_{≤1} has Φ(B) ∈ A_{≤−1}⊗Z₀ (the "Z₀ sector"), then Φ^t(B) ∈ A_{≤−1}⊗Z₀ for all t ≥ 1. If moreover A ∈ A_{≥0} has its site-0 Pauli in {X, Y}, then
+ {A, Φ^t(B)} = 0 for all t ≥ 1,
+since the only overlap is at site 0, where X or Y meets Z₀. The mirror statement holds for Φ₊ with the left edge pinned.
+
+**Theorem R2.31.** Assume (E_gen). Then ω(A) = 0 for every Pauli string A of width ≤ 3. Hence strong ETH holds for all observables supported on 3 consecutive sites.
+
+*Proof.*
+1. Take a Pauli string A and choose j (and a leg) so that B := T^jA satisfies the lemma. A and Φ^tB are self-adjoint and anticommute, so ω(A·Φ^tB) is purely imaginary.
+2. By (E_gen) and the mean ergodic theorem, N⁻¹Σ_t ω(A·Φ^tB) = N⁻¹Σ_t⟨π(A)Ω, U_Φ^t π(B)Ω⟩ → ⟨π(A)Ω, Ω⟩⟨Ω, π(B)Ω⟩ = ω(A)ω(B) = ω(A)², using T-invariance. ω(A)² is real.
+3. A real limit of purely imaginary numbers is 0, so ω(A) = 0.
+
+Coverage (code/egen4.py checks the structural condition of the lemma, so the anticommutation holds for **all** t, not just numerically):
+- 40 of the 48 width ≤ 3 classes satisfy the lemma directly, for Φ or Φ₊.
+- The remaining 8 are Z, ZZ, ZIZ, ZZZ, YXY, YZY, ZXZ, ZYZ. They follow from proven relations:
+  - ZZ is a ray;
+  - ω(Z) = −ω(Y);
+  - ZIZ = YIY;
+  - ZZZ = −YYY;
+  - (YXY, YZY, ZXZ, ZYZ) ∝ z.
+- Numerically (code/egen3.py, t = 1, 2, 3) the witness pairs exist for all of these as well. ∎
+
+**General-width criterion (from the lemma).** A string A = σ₀⋯σ_{w−1} is killed by (E_gen) through the Φ-leg if
+ σ₀ ∈ {X, Y}, and either σ_{w−1} ∈ {X, Z}, or σ_{w−1} = Y and σ_{w−2} ∈ {I, Y}.
+The mirror condition through the Φ₊-leg swaps the roles of the two ends.
+The strings missed by both legs, e.g. Z⋯Z ends, must be reduced by exact τ^{±1}-relations, as at width 3. A general-width induction is the remaining step.
+
+**Consequence for the map of remaining work.** The 24 → 17 → 5 residual cascade (R2.22–R2.24) collapses. Leg factorization and the apex family are **not** separate problems: all of width ≤ 3 strong ETH is implied by the single statement (E_gen), edge ergodicity on both light-cone legs for factor invariant states. The open problems are now:
+ (i) (E_gen);
+ (ii) the general-width reduction (induction on support using the criterion plus τ-relations).
