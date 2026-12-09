@@ -830,3 +830,23 @@ Two non-parallel direction constraints on one qubit would force A = 0 at generic
 - Q₋ anticommutes with X₀ and Y₀ and commutes with Z₀, Z₁. Here {Q₋, Y₀} = 0 follows from [Q₋, Z₋₁Y₀] = 0 together with {Q₋, Z₋₁} = 0.
 - Hence Q₋ = Z₀ ⊗ B, with B commuting with site 0. The direction is ẑ, independent of h. On the opposite wedge, Q₋ is just "Z₀ times the commutant", so it supplies no second rotated constraint.
 - Constraint: the second h-direction must come from comparing T(Q₋)'s r⊥ on C₀ with Q₋'s ẑ on site 0. These live on different, overlapping qubits: C₀ ∩ site-0 algebra = alg(Z₀). So a single-qubit argument is impossible. The obstruction has to be a genuinely two-site (sites −1, 0) statement about the pair (Q₋, T(Q₋)) with Q₋T(Q₋) = 0.
+
+## Gauge lemma: purely algebraic glider relations cannot see h (kills the two-site route)
+
+Let u_θ = exp(iθZ₀), where Z₀ = Z̃₀ ∈ C₀.
+- Q₋ commutes with C₀ ∋ Z₀, so u_θ Q₋ u_θ* = Q₋.
+- A₁ ∈ π(C₀)', so u_θ A₁ u_θ* = A₁.
+- On C₀, Ad u_θ rotates the (X̃₀, Ỹ₀) plane about Z̃₀. So u_θ T(Q₋) u_θ* = σ_{h+θ} A₁ for every θ, where σ_h := cos2h·X̃₀ − sin2h·Ỹ₀ is the direction from Lemma O.
+- Ad u_θ also preserves everything else derived so far about the pair:
+  - Q₋·T(Q₋) = 0;
+  - centrality of Q₋ on C₀;
+  - the anticommutation of Q₋ with Z₋₁ and with X₀, Y₀ (as a set; Ad u_θ only mixes X₀ and Y₀);
+  - the commutant D = alg(Z₋₁, X₋₁Z₀, Y₋₁Z₀).
+
+**Conclusion.** Every operator identity we have among (Q₋, T(Q₋), Paulis on sites −1, 0) at field h is unitarily equivalent, by a local unitary, to the same identity at any other h. The Clifford configuration (h = 0, scar ⟨Z⟩ = 1/2) is among them.
+**Kill:** no two-site operator statement can separate generic h from the Clifford points.
+
+**Constraint.** The h-dependent input has to come from the **state**, not the algebra. The state ω is T- and τ_h-invariant, but not u_θ-invariant. The local field enters τ_h exactly as Ad exp(−ih Σ Z_j). So the next object is a state-dependent quantity built from ω and the field rotation, for example
+ ⟨Ω, Q₋ π(Z₀) Ω⟩, ⟨Ω, T(Q₋) π(e^{iθZ₀}) Ω⟩,
+or the spectral measure of the implementing unitary on span{π(B)Q₋Ω}.
+Strong ETH has to enter through how ω interacts with the field. It cannot come from glider algebra alone.
