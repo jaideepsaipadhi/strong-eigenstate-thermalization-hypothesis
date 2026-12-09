@@ -89,3 +89,19 @@ Fully crossing 3-pair words ⟨Z(a)Z(b)Z(c)Z(a)Z(b)Z(c)⟩ vs the product of pai
 (Nested words equal 1 trivially, since Z(t)² = 1.)
 **Readings.** Triple crossings have magnitude ~ .04–.26, **one to two orders above** the product of pairwise penalties. Higher crossing patterns are only mildly suppressed individually, and their signs vary. A cluster expansion with multiplicative crossing costs is therefore **false**. Yet the measured moments sit *below* free (m₄, m₆), so the Moment Lemma, if true, holds through **sign cancellation among crossing patterns**, not through per-pattern smallness.
 **Updated status of the open link.** The Moment Lemma at order k ~ εT is a cancellation statement over crossing patterns of 2k-point infinite-temperature correlators. It is combinatorially structured (patterns, not Hilbert-space sums), but it is not a positivity/penalty argument. This is where the wall now sits in this formulation: much closer to known territory (free-probability ETH, where exact vanishing of free cumulants is the target statement), but still open. **Precise target:** show that the *free cumulants* κ_j of the family {τ^t(Z)} (mixed cumulants of distinct times) are summable at order j ≤ εT, i.e. Σ over time-tuples of |κ_j| ≤ (C/T)^{j/2}·e^{o(j)}. That would give the Moment Lemma through the moment–cumulant formula over non-crossing partitions. The data say individual crossing correlators are O(.1), so the cumulants must absorb them.
+
+## Free cumulants of A_T measured (2026-12-08, `code/mom.c`, h = 1.1)
+Normalize x = √T·A_T (so m2 = 1 exactly). Free cumulants κ4 = m4 − 2, κ6 = m6 − 6m4 + 5; semicircle has κ4 = κ6 = 0, and the Kesten law (T free ±1 spins) has m4 = 2 − 1/T.
+| T | m4·T² | Kesten 2−1/T | κ4(x) | Kesten κ4 = −1/T | m6·T³ | κ6(x) |
+|---|---|---|---|---|---|---|
+| 4 | 1.314 | 1.750 | -0.686 | -0.250 | 2.078 | -0.804 |
+| 5 | 1.334 | 1.800 | -0.666 | -0.200 | 2.144 | -0.860 |
+| 6 | 1.404 | 1.833 | -0.596 | -0.167 | 2.458 | -0.965 |
+| 7 | 1.453 | 1.857 | -0.547 | -0.143 | 2.676 | -1.043 |
+| 8 | 1.509 | 1.875 | -0.491 | -0.125 | 2.879 | -1.177 |
+**Readings.**
+1. The absolute-summability target from the last section is **false at accessible T**. |κ4| decays only like ~T^{−1/2} (0.69 → 0.49 from T = 4 to 8), and |κ6| *grows* (0.80 → 1.18). Free cumulants of τ^t(Z) are not small in absolute value.
+2. **Every measured cumulant is negative**, and the moments sit below even the Kesten law, not just below the semicircle. x is *more concentrated* than free, so the deviation is in the favorable direction for the upper bound.
+3. So the right form of the Moment Lemma is one-sided, a **domination** statement: m_{2k}(x) ≤ Cat_k·C^k for k ≤ εT. Equivalently, the spectral edge of √T·A_T stays ≤ 2 + o(1). The bound need not come from small cumulants; signed cumulants with favorable sign suffice.
+4. Mechanism to pin down: the m4 deficit relative to free is the sum over crossing quadruples of ⟨Z(a)Z(b)Z(a)Z(b)⟩ = F(b−a). The F(d) values are dominated by negative ones (F(1..4) ≈ −1(d=1? check), −.31, −.15, −.53), so the crossing sum is negative. Explicit: m4·T⁴ = 2T² − T + Σ_{a≠b} F(|a−b|)·(#crossing placements). Negative OTOC sums are what push A_T below free.
+**Revised target (Moment Lemma, one-sided).** Bound the *signed* sum of all crossing-pattern weights at order 2k from above by C^k times the non-crossing count. The natural tool is a comparison / interlacing argument (moments of a compressed or more concentrated law), not a cluster expansion.
