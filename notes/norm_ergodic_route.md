@@ -1096,3 +1096,21 @@ Hence |a|·|α + β·cot h| ≤ 2/π for every unit (α, β). Maximizing over (�
 2. Optimize the rotation angle.
 More generally, any free-fermion (Majorana-quadratic) family whose ω-values reduce to (a, b) gives a bound equal to its energy density. With the X-string Jordan–Wigner map, the quadratic set includes X_m, Z_mZ_{m+1}, Y_mY_{m+1}, Z_mY_{m+1} and Y_mZ_{m+1}.
 Next, apply T1 to Z₀ and to X₀X₁ using the relations available for them.
+
+## T1 applied to Z₀: no gain (gkc)
+
+**Available relations, with z := ω(Z₀):**
+- ω(Y₀) = −z, from τ⁻¹(Z₀) = −Y₀; ω(X₀) = 0 (ray).
+- K₀ := τ(Z₀) = −(cY₀ + sX₀)Z₋₁Z₁ and L₀ := τ⁻²(Z₀) = Y₋₁(cZ₀ − sX₀)Y₁, both with value z.
+- The single-site direction n·σ has value z(n_z − n_y), at most √2·z, which gives back the old 1/√2 bound.
+
+**Families tried.**
+1. {Z_m, K_m}: Z_m anticommutes only with K_m (a perfect matching), and the pairs commute with each other. Norm N√2, so |z| ≤ 1/√2.
+2. {−Y_m, L_m}: the same matching structure, same bound.
+3. Combining 1 and 2: K_m against −Y_m, L_m against Z_m, and K_m against L_m are all **indefinite**. Each has a (cY + sX) or (cZ − sX) factor against a fixed Pauli on the same site.
+4. Rotating the single-site direction n ⟂ (s, c, 0) to make it definite against K_m forces an x-component, which is then indefinite against Z_m ∈ K_{m±1}. Taking p = 0 gives back family 1.
+5. Adding zero-valued ray helpers (Y_mY_{m+1}, Z_mZ_{m+1}, X_m) only increases the norm. For the TFIM, e(1, v) ≥ 1 by Jensen.
+
+**Kill:** T1 for Z₀. Every family that mixes different τ-images of Z runs into an indefinite pair at the site where the h-rotation acts. This is the same obstruction as the grid band.
+**Constraint:** to improve on 1/2 for Z₀ we need norms of sums containing indefinite pairs. That is a genuine SDP, i.e. the coboundary bootstrap. Its analytic, h-uniform version is the open tool. It is not achievable with twisted-group (Pauli-graph) families.
+T1 worked for the two-site sector only because the rotation there acts on one site that no other term in the family touches.
