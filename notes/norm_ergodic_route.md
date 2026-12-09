@@ -825,3 +825,8 @@ It follows that:
 1. show that Q₋ restricted to B₋ has a forced direction, rotated by 2h relative to σ;
 2. combine that with centrality in B₊.
 Two non-parallel direction constraints on one qubit would force A = 0 at generic h. At the Clifford points the two directions can coincide, which is where the scars live.
+**H6, naive form: killed.**
+- Mirror symmetry gives C⁻₀ = alg(Z₁X₀, Z₁Y₀, Z₀).
+- Q₋ anticommutes with X₀ and Y₀ and commutes with Z₀, Z₁. Here {Q₋, Y₀} = 0 follows from [Q₋, Z₋₁Y₀] = 0 together with {Q₋, Z₋₁} = 0.
+- Hence Q₋ = Z₀ ⊗ B, with B commuting with site 0. The direction is ẑ, independent of h. On the opposite wedge, Q₋ is just "Z₀ times the commutant", so it supplies no second rotated constraint.
+- Constraint: the second h-direction must come from comparing T(Q₋)'s r⊥ on C₀ with Q₋'s ẑ on site 0. These live on different, overlapping qubits: C₀ ∩ site-0 algebra = alg(Z₀). So a single-qubit argument is impossible. The obstruction has to be a genuinely two-site (sites −1, 0) statement about the pair (Q₋, T(Q₋)) with Q₋T(Q₋) = 0.
