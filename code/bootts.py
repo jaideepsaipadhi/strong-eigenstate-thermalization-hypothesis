@@ -29,3 +29,15 @@ for beta in (30,300,3000): p=minimize(f,p,args=(beta,),jac=True,method='L-BFGS-B
 B=embB(herm(p[:nb],Nb)); M=Z0+Ud@B@U-B
 if useC: C=herm(p[nb:],Nc); M=M+embC(C,2)-embC(C,1)
 print('w=%d h=%.3f %s: bound %.4f'%(w,h,'tau+sigma' if useC else 'tau only',np.linalg.eigvalsh(M)[-1]),flush=True)
+import itertools
+P={'I':np.eye(2),'X':np.array([[0,1],[1,0]]),'Y':np.array([[0,-1j],[1j,0]]),'Z':np.diag([1.,-1.])}
+def dec(Bm,k):
+    out=[]
+    for lab in itertools.product('IXYZ',repeat=k):
+        O=np.array([[1.]])
+        for l in lab: O=np.kron(O,P[l])
+        cc=np.real(np.trace(O@Bm))/2**k
+        if abs(cc)>2e-3: out.append((abs(cc),round(cc,4),''.join(lab)))
+    return sorted(out,reverse=True)
+print('B:',[(l,c) for a,c,l in dec(herm(p[:nb],Nb),m)][:14])
+if useC: print('C:',[(l,c) for a,c,l in dec(herm(p[nb:],Nc),mc)][:14])
