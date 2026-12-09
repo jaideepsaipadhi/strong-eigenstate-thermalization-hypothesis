@@ -2090,3 +2090,34 @@ The exceptional set E is precisely where (E_gen) fails. It contains (π/4)ℤ, w
 So both Φ- and Φ₊-ergodicity are needed for general states. For reflection-invariant states, (E_gen) for Φ implies it for Φ₊ = RΦR (up to time reversal), so one leg suffices there.
 
 **Final shape of the problem.** Strong ETH ⇔ ergodicity of the two light-cone shifts in the GNS space of every extremal invariant state. Nothing on the observable side remains open.
+
+## R2.35 Pinning the mechanism of (E_gen)
+
+**1. Exact formulation as a pair of commuting isometries (proved).**
+- Φ(A_{≤0}) ⊂ A_{≤0} and Φ₊⁻¹(A_{≤0}) ⊂ A_{≤0}, with Φ·Φ₊⁻¹ = T⁻². So on H_L := [π(A_{≤0})Ω] we have commuting isometries A = U_Φ, B = U_{Φ₊}⁻¹, with AB = S = U_T⁻².
+- Every Φ-invariant vector is a T-translate of one in H_L (P_Φ commutes with T; local B can be translated into A_{≤0}). So (E_gen)_Φ ⇔ the isometry A on H_L has no fixed vector except Ω. Fixed vectors lie in the unitary part ∩_t A^t H_L of the Wold decomposition (the vector form of the light-cone tail).
+- The fixed space F is U_T-invariant, and B = S on F. In a factor state U_T is mixing, so F ⊖ ℂΩ is either 0 or infinite-dimensional: **a single non-scalar glider vector forces an infinite, T-homogeneous family of them** (a "glider field", as at h = 0 where F is the Fock space of local gliders).
+- Each leg alone is an index-4 shift endomorphism of the half-line; such shifts have many invariant states with non-trivial tail. Ergodicity can only come from the other leg: the pair (A, B) with AB = S.
+
+**2. Physical mechanism (heuristic, consistent with every exact result).**
+A Φ-invariant vector is a right-edge glider that survives forever in the background ω. It propagates through the opposite-leg degrees of freedom (the tags W = −Z₀Φ₊(Z₀)). It decays unless (i) the background has no scatterers on the other leg, or (ii) scattering is non-dissipative.
+ (i) is excluded for sin 2h ≠ 0: Stage I gives positive entropy on the chiral chain in **every** invariant state (R2.4, aa09b9c), and Lemma P excludes product backgrounds.
+ (ii) is the Clifford case: scattering is a Pauli permutation. This is why the collaborator's variance bound runs on the 4h-rotation and degenerates exactly at sin 4h = 0, i.e. h ∈ (π/4)ℤ, where scars exist.
+So: E_gen = "positive scatterer entropy (have) + dissipative scattering (sin 4h ≠ 0) ⇒ gliders decay". The variance theorem is one scattering event (contraction factor β(h) < 1 on the overlap support). A proof needs infinitely many independent events, i.e. the contraction iterated along T. That iteration is where the tags must be controlled.
+
+**3. Numerical check of the mechanism** (code/edge_autocorr_eigenstates.py, L = 10, exact joint eigenstates). C_ψ(t) = ⟨ψ|Z₀Φ^t(Z₀)|ψ⟩, t = 1..4; a non-fluctuating glider would give C = z², a persistent one C = G > z².
+
+| h | state | z² | C(1..4) |
+|---|---|---|---|
+| 0.3 | max-\|z\| | 0.079 | 0.280, 0.222, 0.209, 0.152 |
+| 0.3 | top-40 mean | 0.024 | 0.069, 0.148, 0.074, 0.071 |
+| 1.1 | max-\|z\| | 0.018 | 0.000, 0.052, 0.004, 0.047 |
+| 1.1 | top-40 mean | 0.012 | 0.011, 0.021, 0.008, 0.025 |
+
+- At h = 0.3 the eigenstates with the largest ⟨Z₀⟩ carry a glider with C ≫ z² that decays slowly, at roughly 0.8–0.9 per step — the same scale as the tracial edge rate (|cos 2h| = 0.825, ρ(M_n) → 0.94).
+- At h = 1.1 there is no glider at all: C is at the z² scale from t = 1.
+- So finite-size ⟨Z₀⟩ is carried by a decaying glider, as Lemma U says it must be, and the decay rate in eigenstates tracks the tracial edge spectrum. Only t ≤ 4 at one size: indicative, not conclusive.
+
+**4. Proof route this suggests.** Show a state-independent contraction: for extremal invariant ω and B in the Z₀ sector,
+ ‖P_F π(B)Ω‖² ≤ θ(h)·‖P_F π(B′)Ω‖² for some B′ of the same type, with θ(h) < 1 when sin 4h ≠ 0,
+by generalising the collaborator's support-overlap identity (P_R G_{4h}² = P_R G_Y²) from one T²-step to all, using B = S on F to transport it. Then F ⊖ ℂΩ = 0. The single missing estimate is the uniformity of θ over the glider field — equivalently, that conditioning on the tags does not undo the 4h rotation (the W = +1 sector of R2.5).
