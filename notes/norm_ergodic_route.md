@@ -1844,3 +1844,14 @@ This matches the two-site table and the collaborator's three-site relations.
 - For the apex family XAX, no definite-sign path family was found: X_mA_{m+1}X_{m+2} against its translate by 2 overlaps in X vs X (commute), and against its translate by 1 overlaps in two indefinite pairs.
 
 **Status.** The width-3 residual now has explicit bounds (≤ 2/π) on the distance-2 family, plus a clean proportionality structure. Zeros for the apex family still need new input.
+
+## R2.27 Numerical coboundary bounds for apex observables (code/apex_certificate.py, h = 1.1)
+
+**Ansatz.** Target on sites 2–4, coboundaries from all three-site Paulis on (2, 3, 4), translation gauge from all four-site Paulis on (1, …, 4), 6-site window.
+- With only two-site generators the bound is the trivial 1.0 for XXX, XYX, XZX and XIY.
+- With three-site generators:
+ |ω(XXX)| ≤ 0.723, |ω(XIY)| ≤ 0.644 (both signs).
+- XIY is not better than the T1 bound 2/π = 0.637 (R2.26).
+- XYX and XZX were not run within the time budget.
+
+These are floating-point optima, not certified with rounding and Lipschitz control. They show that the apex family is not saturated (|ω| < 1), but they are far from 0. Small-window coboundary relaxations are weak for observables sitting on the shared apex of both legs.
