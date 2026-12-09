@@ -175,3 +175,19 @@ where e(d) and o(d) count the vertices of d with an even / odd number of neighbo
 **Checks (echo ⟨0|U^t|0⟩; L×t = 3×3, 4×3, 4×4, 5×4, 4×5; h = 0, .3, .7, π/4, 1.1):** the inequality holds in all 25 cases, and it is an **exact equality at h = 0 and h = π/4 in every case** (e.g. 4×4: 1.0000 = 1.0000 at h = 0; .0625 = .0625 at π/4). So the Clifford/integrable values are exactly weighted counts of 𝒟 (at h = 0: the "even-everywhere" sets, i.e. ker A over F₂ in the in/out sense; at π/4: odd-in/even-out sets). This is the cleanest combinatorial explanation of the special fields so far.
 **Why the absolute bound is not enough.** |𝒟| = 11, 28, 129, 388, 596 for |G| = 6, 8, 12, 15, 16, i.e. ≈ 2^{0.58|G|}. Since max(|cos 2h|, |sin 2h|) ≥ 1/√2, the absolute sum grows like 2^{(0.58 − ~0.25)|G|} and exceeds 1 once t is moderately large (4×5 at h = 1.1: bound 1.08). At generic h the triangle inequality throws away exactly the cancellation we need.
 **Next.** Keep the phases: the exact identity is a *signed* sum over 𝒟 with phases i^{Q(d)} e^{−2ih|d|} Π_{k∈d}(1 ± e^{4ih})/2. 𝒟 is not a linear code (the condition depends on supp d), so a second van der Corput step needs a parametrization of 𝒟. Its structure (odd-in/even-out sets of the grid) is itself a natural combinatorial object to study: growth rate, minimum weight, and how the phases distribute over it.
+
+## Structure of 𝒟 (2026-12-08, `code/dstruct.py`)
+𝒟 = {d ⊆ G : supp(Ad) ⊆ supp(d)} over F₂, with A the grid adjacency (space periodic, time open).
+| grid | n | rank A | |𝒟| | log₂|𝒟|/n | min nonzero |d| | mean |d| |
+|---|---|---|---|---|---|---|
+| 3×2 | 6 | 4 | 11 | .58 | 4 | 4.2 |
+| 4×2 | 8 | 8 | 28 | .60 | 4 | 5.0 |
+| 4×3 | 12 | 8 | 129 | .58 | 4 | 7.6 |
+| 5×3 | 15 | 14 | 388 | .57 | 6 | 9.7 |
+| 4×4 | 16 | 16 | 596 | .58 | 6 | 10.5 |
+| 6×3 | 18 | 16 | 1326 | .58 | 6 | 11.5 |
+| 5×4 | 20 | 16 | 2944 | .58 | 8 | 13.0 |
+- **𝒟 is a constrained lattice gas with entropy density ≈ 0.58 bits/site**, stable across sizes; mean density ≈ 0.65. Small local members exist (min weight 4–8), so there is no large minimum distance to exploit.
+- **Parametrization.** Writing o := Ad (the "odd-in" set), 𝒟 = ∪_o {d ∈ A^{-1}(o) : o ⊆ d}. When A is invertible over F₂ (here 4×2 and 4×4), 𝒟 ≅ {o ⊆ G : o ⊆ A^{-1}o}, with o(d) = |o| and e(d) = |A^{-1}o| − |o|. The Clifford phase becomes i^{Q(A^{-1}o)}, again a ℤ₄-quadratic form in o. The constraint o ⊆ A^{-1}o is the only non-linearity.
+**Consequence.** The absolute bound scales like 2^{n(0.58 + 0.65·log₂μ)} with μ ≥ 1/√2, i.e. ≥ 2^{0.25n}: hopeless by a margin exponential in the space–time volume. **The needed cancellation is a sign problem of this constrained gas**: the signed sum Σ_{o ⊆ A^{-1}o} i^{Q(A^{-1}o)} e^{−2ih|A^{-1}o|} (1−e^{4ih})^{|o|}(1+e^{4ih})^{|A^{-1}o|−|o|} must collapse from 2^{0.58n} terms to O(1) (relative to 2^{-L} normalisation), uniformly in t, at generic h. One Weyl step converts the original Gauss sum into a constrained-gas Gauss sum of the same difficulty. A second step needs the constraint o ⊆ A^{-1}o linearized (e.g. by summing over an auxiliary indicator with its own Fourier expansion, which reintroduces a full Gauss sum).
+**Verdict on the Weyl route.** It yields (i) an exact identity, (ii) an exact combinatorial description of the h = 0 and π/4 values, (iii) a precise sign-problem formulation. It does not reduce the difficulty: van der Corput moves the cancellation, it does not create it.
