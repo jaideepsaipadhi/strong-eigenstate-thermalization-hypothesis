@@ -435,3 +435,9 @@ The exact max over all eigenvectors of the periodic chain, including arbitrary v
 1. Eigenstates of chains with L ≥ 2w+3 are feasible points of the bootstrap's dual, so b_w ≥ max over those L of this quantity. The current certificate b₃ = .549 (9-site window) sits **well above** the true eigenstate maximum (≤ .32 for L ≥ 10). The relaxation is loose by a factor ≳ 2 at this size, so there is plenty of room for b_w to keep falling.
 2. The true worst-case eigenstate value **decreases with L**: even L gives .394 → .321 → .254 (≈ L^{−1.1}), and odd L gives .289 → .192. That is consistent with strong ETH for Z at a rate at least L^{−1/2}, with an even/odd effect (odd L is more ergodic).
 3. Combined picture at h = 1.1. Rigorous: every eigenstate has |⟨Z⟩| ≤ .6653 (closed form) and ≤ .549 (9-site certificate, valid for all L ≥ 10, pending a rigorous re-verification of the numerical certificate). Actual worst case: ≈ .25 at L = 12 and falling. The gap between certified and true is the relaxation gap of the bootstrap at small windows.
+
+## 11-site bootstrap certificate (2026-12-09, `code/bootp.py`)
+Full B on 9 sites (reflection-symmetrized, block-diagonalized by spatial parity; the symmetrization loses nothing at w = 2, still .6054). One L-BFGS stage at β = 60 (150 iterations, ≈ 50 min) gives **b₄ ≤ .5321** at h = 1.1. The value is the exact λ_max of the certificate found, hence a valid bound. The β = 600 refinement hit the time limit, so the true b₄ is lower.
+**Bootstrap sequence (support 3, 5, 7, 9, 11):** .6653, .6653, .6054, .5488, ≤ .5321 (unconverged).
+**Exact worst eigenstate (L = 8 … 12):** .394, .289, .321, .192, .254.
+The certified upper bound keeps decreasing. The last decrement (≥ .017) is an underestimate, given the truncated optimization.
