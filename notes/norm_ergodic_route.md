@@ -1896,3 +1896,29 @@ So even a perfect, tag-free rotation symmetry would not give ω(Z₀) = 0. The Z
 This is the cleanest explanation so far of why every chiral-only argument (Stage I entropy, Ψ_h, rotation invariance) stops short of z.
 
 **Constraint for any future proof of (E).** It must use the anti-chiral leg, i.e. the tag W = −Z₀Φ₊(Z₀), non-trivially. Arguments confined to the chiral chain with (Φ, Ψ_h) cannot reach Z̃-strings.
+
+## R2.30 Unified picture: everything is the light-cone Z-field F(k, m)
+
+**Definition.** F(k, m) := Φ^kΦ₊^m(Z₀) = T^{m−k}τ^{k+m}(Z₀), for k, m ∈ ℤ. This is the spacetime Z-field written in light-cone coordinates.
+- F(k, 0) = Z̃_k is the chiral leg and F(0, m) = Z̃⁻_m is the mirror leg.
+- Φ shifts k, Φ₊ shifts m, and T² = Φ₊Φ⁻¹ shifts (k, m) ↦ (k − 1, m + 1).
+
+**Every object so far is a statement about F.**
+- **Tag.** W = −Z₀Φ₊(Z₀) = −F(0,0)F(0,1), so W^{(k)} = −F(k,0)F(k,1). The anti-chiral tag is the mirror-leg domain wall, transported along the chiral leg.
+- **R2.6.** T²(Z̃_{k+1}) = −Z̃_kW^{(k)} is just T²F(k+1, 0) = F(k, 1).
+- **R2.10, KW.** Chiral domain walls F(k,0)F(k+1,0) = −T(Ỹ_{k+1}); mirror domain walls are the tags.
+- **Gliders.** Q₋ = Cesàro_k F(k, 0) and Q₊ = Cesàro_m F(0, m).
+- **Theorem L′.** ⟨Q₋·Q₊⟩ = z².
+- **Glider orthogonality.** Q₋·T(Q₋) = 0.
+- **Commutation.** F(k, ·) is commutative along each light-cone line. F(k, 0) and F(0, m) commute (Lemma S1). Inside the cone, i.e. for pairs not on a common light-cone line, the commutation is indefinite: this is the band of R2.x.
+
+**(E) in this language.** For a factor invariant state, the Cesàro mean of the field F along a light-cone line has no fluctuation:
+ ‖Cesàro_k F(k, 0)Ω − zΩ‖ → 0.
+By R2.29, any proof must use the transverse coupling. The relation F(k,1) = T²F(k+1,0) ties neighbouring light-cone lines, and in the chiral frame it is exactly the tag. Statistics along a single line cannot suffice.
+
+**Why this is the right object for the collaborator's ergodicity work.** It removes all the bookkeeping: chiral qubits, tags, Ψ_h, Ỹ-blocks. What remains is a two-parameter field on ℤ² with:
+ (a) translation invariance in both light-cone directions;
+ (b) exact commutativity along each light-cone line;
+ (c) indefinite commutation inside the cone, controlled by h;
+ (d) the KIM's algebraic relations, e.g. domain walls in one direction equal rotated (Ỹ/R) operators.
+(E) is mean ergodicity of (a) along one axis. A classical field satisfying (a), (b), (d) without (c) can violate (E), as at the Clifford points. So the proof must use (c) **quantitatively**: the non-commutativity inside the cone at generic h has to obstruct fluctuating line-means.
