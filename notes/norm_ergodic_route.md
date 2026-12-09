@@ -2527,3 +2527,24 @@ and by Φ²-invariance Z̃_{2i+1} = −Z̃_{2i} for all i, while different pairs
 | 13 | 4412 | 5.36 / 5.59 / 5.70 |
 
 Every eigenvector is volume-law with a tight entropy distribution; the dimer state cannot be placed on an odd ring. This supports: **strong ETH holds on odd rings** (and on even rings for eigenvectors orthogonal to the 4-dimensional multiplet). L = 10 even ring, non-degenerate eigenvectors: 3.63 / 4.19 / 4.41, also no outlier.
+
+## R2.58 Theorem (rigidity of the scar): one frozen chiral sublattice forces the dimer state
+
+Notation: A_j := cos 2h·X_j − sin 2h·Y_j, B_j := sin 2h·X_j + cos 2h·Y_j, r_m := Z_{2m}B_{2m+1}, g_m := Y_{2m}Z_{2m+1}.
+
+**Exact transport of the stabilizers** (Pauli-sum algebra, code/frozen_line_rigidity.py):
+ τ_h⁻¹(Z_jB_{j+1}) = Z_{j+1}Y_{j+2}, τ_h(Y_jZ_{j+1}) = B_{j+1}Z_{j+2}, **τ_h⁻²(Z_jB_{j+1}) = (cos 2h·Z_{j+2} − sin 2h·X_{j+2})·Y_{j+3}.**
+(First two from τ⁻¹(Z) = −Y, τ⁻¹(B_j) = −Y_{j−1}Z_jY_{j+1}, τ(Y) = −Z, τ(Z_j) = −Z_{j−1}B_jZ_{j+1}.)
+
+**Lemma.** For h ∉ (π/2)ℤ the two-qubit self-adjoint unitaries P := Z ⊗ B and Q := (cos 2h·Z − sin 2h·X) ⊗ Y have a one-dimensional joint +1 eigenspace.
+*Proof.* PQ = (c − sZX) ⊗ (c + sXY) = e^{−2ihY} ⊗ e^{2ihZ}. A vector fixed by P and Q is fixed by PQ, hence lies in span{|y₊⟩|↑⟩, |y₋⟩|↓⟩} (the other two joint eigenvectors of Y ⊗ 1, 1 ⊗ Z have eigenvalue e^{∓4ih} ≠ 1). P maps this plane to itself, exchanging the two basis vectors up to phases (Z flips y±, B flips ↑↓), so it is an involution there with exactly one +1 eigenvector. ∎ (Numerically: dimension 1 with gap > 0 for h = 0.3, π/8, 0.7, π/4, 1.1, 1.5.)
+
+**Theorem (frozen-line rigidity).** Let h ∉ (π/2)ℤ and let ρ be any state on the chain with ρ∘τ_h² = ρ and ρ(Z_{2m}B_{2m+1}) = 1 for all m. Then ρ = ψ_h.
+*Proof.* By invariance, ρ(τ_h⁻²(r_{m−1})) = ρ(r_{m−1}) = 1, and τ_h⁻²(r_{m−1}) = (cZ_{2m} − sX_{2m})Y_{2m+1} is supported on the same pair as r_m. So the reduced density matrix of ρ on (2m, 2m+1) is supported on the joint +1 eigenspace of P and Q, which is one-dimensional and contains the dimer vector of ψ_h. Hence every dimer marginal of ρ is pure and equal to that of ψ_h; a state with pure marginals on a partition is their product. ∎
+
+**Corollaries.**
+- No translation invariance is assumed; with T²-invariance the hypothesis is the single equation ρ(Z₀B₁) = 1.
+- In light-cone language r_m = −T^{2m+2}(Z̃₀Z̃₁): the hypothesis says Z_jΦ(Z_j) = −1 for every even j (perfect anticorrelation of the first light-cone step, i.e. the trapped count of R2.57). So **the trapped-count configuration (C1) is realised by exactly one τ_h²-invariant state.** Any other non-thermal invariant state must have |ω(Z_jΦ(Z_j))| < 1 on every component.
+- Consistency: in ω_h, C(1) = ω_h(Z̃₀Z̃₁) = ¼(−1 − cos 2h) = −½cos²h, which equals a·cot h with a = ω_h(X₀Y₁) = −¼sin 2h, as the two-site table requires.
+
+**Status of (S).** Proved: uniqueness among dressed-frame product states (R2.55) and among τ_h²-invariant states with one frozen sublattice (this theorem). Open: non-factor extremal states with no frozen line, larger unit cells, continuous centre.
