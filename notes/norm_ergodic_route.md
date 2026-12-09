@@ -1731,3 +1731,24 @@ Setup:
 
 So a proof of (E) plus its mirror delivers 18 of the 43 nontrivial width ≤ 3 classes, but leaves a 17-dimensional linear residual. XX is in that residual, consistent with R2.18: it needs chiral/tag decorrelation, not just factoriality.
 Longer chiral strings (C₀⊗C₁⊗C₂) were not included yet and may reduce the residual further.
+
+## R2.23 (E): left-localization of the glider and uniform clustering (kills)
+
+**Lemma W (left-localized glider cofactor).** Φ^t(Z₀) = A_t·Z₀ with A_t = Φ^t(Z₀)Z₀ ∈ A_{[−2t,−1]}. A_t is a self-adjoint unitary that commutes with Z₀. Hence
+ Q₋ = Q_A·π(Z₀), where Q_A := WOT-lim N⁻¹Σ_{t<N} π(A_t) ∈ π(A_{≤−1})''.
+Properties:
+- Q_A commutes with everything at sites ≥ 0.
+- [Q_A, X₀] = 0 and {Q_A, Z₋₁} = 0.
+- By R2.10, A_t = (−1)^t·T(Ỹ₁⋯Ỹ_t), so Q_A is the T-image of the alternating Ỹ-block Cesàro limit.
+- ⟨Q_A⟩ = ‖Q₋Ω‖² =: G ≥ z².
+
+**Uniform clustering (factor ω, Bratteli–Robinson 2.6.5, uniform form).** Fix a local C at site n. Then sup over B ∈ A_{≤−1} with ‖B‖ ≤ 1 of |ω(BC) − ω(B)ω(C)| → 0 as n → ∞. Applied to the families A_t and Φ^t(Z₀), uniformly in t:
+ (I) ⟨Q₋·Z_n⟩ → z², (II) ⟨Q_A·Z_n⟩ = ⟨Q₋Z₀Z_n⟩ → G·z.
+Both are consistent for every pair (z, G) with G ≥ z². Kill: clustering between the left-localized cofactor and the right.
+
+**Rewriting z through Φ^{±1} and T.**
+- Φ⁻¹(Q_A) = −Q₋Y₁ gives z = z.
+- T⁻¹ moves the pair (Q_A, Z₀) to (T⁻¹Q_A, Z₋₁), which gives no constraint.
+Kill.
+
+**Assessment.** The glider splits as (left half-line weak operator) × (site-0 Pauli). Every exact identity available relates z to G = ‖Q₋Ω‖² only through inequalities of the form z² ≤ G. The missing ingredient is anything that forces G = z², i.e. no fluctuation (Lemma U). That is (E) itself. I have no further mechanism beyond those already logged. The constructions in R2.11–R2.23 all reduce to the chiral/tag decoupling.
