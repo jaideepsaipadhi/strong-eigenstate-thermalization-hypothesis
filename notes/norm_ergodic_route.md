@@ -2205,3 +2205,20 @@ Quantity: ⟨(N¹_k)²⟩ for the count N¹_k = Σ_{j≤k} T(Z̃_j) on line 1, i
 
 **Mechanism, pinned.** Gliders on one light-cone line are dephased by the Z-count on the neighbouring line through the phase e^{2ih·count}. With an uncorrelated count the damping is |cos 2h| per step; at h ∈ (π/2)ℤ there is no dephasing (scars), and structured counts (Clifford) can refocus. (E) for Z₀ = "the neighbouring count cannot stay phase-coherent with the glider".
 Caveats: K = k ≤ 4 at one size; G_K is a crude glider proxy; indicative only.
+
+## R2.41 Theorem (exact dephasing identity for the edge two-point function)
+
+Let ω be (T,τ_h)-invariant, C(t) := ω(Z̃₀Z̃_t) the edge autocorrelation (so ‖Q₋Ω‖² = Fejér-lim C), and T(N_t) := Σ_{j=1}^{t} T(Z̃_j) the count on the neighbouring line. Then for every t ≥ 1 and every h,
+ **C(t) = ω( Z̃₀ Z̃_t · e^{−2ih·T(N_t)} ).**
+
+*Proof.* T²-invariance: C(t) = ω(T²(Z̃₁Z̃_{t+1})) = ω(Z̃₀W·Z̃_tΦ^t(W)) (R2.38, two minus signs). W commutes with the chain, Φ^t(W) = cos(2hS_t)W + sin(2hS_t)W̃, W² = 1, WW̃ = −iZ₁, and S_t = Z₁T(N_t) gives sin(2hS_t) = Z₁ sin(2hT(N_t)). Hence W·Φ^t(W) = cos(2hT(N_t)) − i sin(2hT(N_t)). ∎
+(The operator is self-adjoint: Z̃_t commutes with T(N_t) and Z₀ anticommutes with it.)
+
+*Numerical check* (code/dephasing_identity_check.py, L = 10, h = 1.1, three eigenstates, t = 1..4): both sides agree to 4 digits; the opposite sign of the phase does not.
+
+**Consequences.**
+1. Equivalent form: ω(Z̃₀Z̃_t·(1 − e^{−2ihT(N_t)})) = 0. The edge two-point function is a fixed point of dephasing by the neighbouring count.
+2. *Independence ⇒ no glider.* If the pair-observable Z̃₀Z̃_t on line 0 were independent of the line-1 count with uncorrelated ±1 steps, the identity reads C(t) = C(t)·(cos 2h)^t, so C(t) = 0 for all t ≥ 1 whenever sin 2h ≠ 0; then ‖Q₋Ω‖ = 0 and z = 0. Any surviving edge correlation must be exactly compensated by correlation between line 0 and the phase of the line-1 count.
+3. The same derivation gives a family: for any finite index set, ω(∏_a Z̃_{a+1}) = ω(∏_a (−Z̃_a Φ^a(W))), i.e. every Z̃-correlator on a line equals the correlator one step back dressed by neighbouring-count phases. This is the complete set of T²-constraints on the edge process, in closed form.
+
+**Mechanism, final form.** (E) for Z₀ ⇔ the fixed-point equations of consequence 3 have only the trivial solution C ≡ 0 among (T,τ_h)-invariant states. The non-trivial solutions at Clifford h are those where e^{−2ihT(N)} is ±1/±i-valued and can be absorbed by signs.
