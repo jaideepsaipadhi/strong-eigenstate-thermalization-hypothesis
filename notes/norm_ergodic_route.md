@@ -2071,3 +2071,22 @@ This proof is consistent with the closure computations of R2.32 (no free directi
 So the entire strong-ETH problem for the self-dual KIM is **exactly** edge-ray ergodicity on both light-cone legs.
 The exceptional set E is precisely where (E_gen) fails. It contains (π/4)ℤ, where the explicit scars live.
 *Precision on (⇒).* If all invariant states are tracial, the only extremal state is ω_∞, and (E_gen) for ω_∞ means that Φ is ergodic on L²(A, tr). This holds when the dual-unitary edge correlations tr(P·Φ^tQ) Cesàro-vanish for all local P and Q. That is true for h off a countable set (edge channels mixing, lightcone_filtration P1), and it fails at the Clifford gliders. So the equivalence holds verbatim for h outside the countable set where the tracial edge channels have unimodular eigenvalues. The direction that matters, (⇐), holds at every h.
+
+## R2.34 Hostile re-check of R2.33, and whether one leg suffices
+
+**Re-check of the induction (line by line).**
+- *Family (a), support.* τ⁻¹ cannot enlarge the support of a Z⋯Z string. The ends do not spread, and interior sites 1..w−2 spread only to their neighbours, which lie in [0, w−1].
+- *Family (a), case f₂ ∈ {I, Z}.* Site 0 receives only −Y₀, since site 1 does not spread. Site 1 is a product of {I, −Y₁} with the possible Y₁ spread from site 2, so it lies in {I, Y}.
+- *Family (a), case f₂ ∈ {X, Y}.* The Y₀ spread from site 1 cancels −Y₀. Site 1 is a rotated Pauli in span{X, Z}, possibly times Y, and Y·span{X,Z} ⊆ span{X,Z}. It is never zero.
+- *Family (a), end combinations.* All six end-type combinations were checked against the kill criterion. Only (Z, Z) survives, and it has width < w.
+- *Family (b).* τ(Y₀) = −Z₀ does not spread, and the Z₀ spread from σ₁ ∈ {X, Z} cancels it. Site 1 lies in span{X, Y}·{I, Z} ⊆ span{X, Y}. The right end is symmetric, so the width drops by 2. For w = 3 the single middle site cancels both ends.
+- *Witnesses for general w.* Φ-leg: B = T^{−(w−1)}A when l ∈ {X, Z}, or B = T^{−(w−2)}A when l = Y and l₂ ∈ {I, Y}. Φ₊-leg: the mirror, using Φ₊(Z₀), Φ₊(X₀) ∈ Z₀⊗A_{≥1} and Φ₊(Y₋₁) = −Z₀.
+- **No gap found.**
+
+**One leg is not enough** (code/closure_one_leg.py, h = 1.1, W = 4). With only the Φ-leg kills:
+- 31 free directions remain;
+- Z₀ is still killed, consistent with (E) ⇒ z = 0;
+- strings such as ZX, ZY, XY, ZIX survive.
+So both Φ- and Φ₊-ergodicity are needed for general states. For reflection-invariant states, (E_gen) for Φ implies it for Φ₊ = RΦR (up to time reversal), so one leg suffices there.
+
+**Final shape of the problem.** Strong ETH ⇔ ergodicity of the two light-cone shifts in the GNS space of every extremal invariant state. Nothing on the observable side remains open.
