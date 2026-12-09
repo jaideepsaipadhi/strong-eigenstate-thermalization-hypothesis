@@ -1536,3 +1536,14 @@ If additionally ω(X₀B_n*) → c·z with c ≠ 0, then z = 0.
 - Lemma U used B_n = Φ^n(W_n), for which X₀B_n* = Φ^n(Y₀) averages back into H_Φ (the same direction). That is exactly why it became a tautology.
 - The new math needed is a **wedge unitary B ∈ B₊ (so [Q₋, B] = 0) whose product X₀B* evolves along a direction other than the edge Φ**, with ω(X₀B*) ∝ z.
 - Candidate sources: the mirror backward factorization X₀ = Φ₊^n(Y₀)·Φ₊^n(W'_n) with W'_n ∈ A_{≤−1}. Its tail lies in the mirror wedge, not B₊, so [Q₋, ·] must be checked. Alternatively, products of chiral and A_{≥1} elements that realise τ^m-orbits of Y₀ (time direction, v = 0).
+**Refinement of the trick (sharp criterion).** The ξ-terms see only the projection P_Φ(X₀B*Ω), i.e. the Φ-glider of A := X₀B*. So:
+ 2z·ω(A) = −2Re⟨ξ, (P_Φ − |Ω⟩⟨Ω|)AΩ⟩ for every A ∈ X₀·U(B₊).
+(Here B ranges over unitaries in B₊, so it commutes with Q₋.)
+- **Criterion:** if some A = X₀B*, with B ∈ B₊ unitary, has a **trivial Φ-glider** (P_ΦAΩ = ω(A)Ω) and ω(A) ∝ z with a nonzero constant, then z = 0.
+- Checked candidates:
+  - A = Y₀ (B* = iZ₀): the glider is −T⁻¹Q₋, nontrivial. Tautology.
+  - A = X₀ (B = 1): trivial glider (X-ray), but ω = 0. No information.
+  - A = X₀Y₁, X₀Z₁, X₀X₁ (B* ∈ A_{≥1}): ω = a, −b, x, none of them ∝ z. They give |z·a| ≤ ‖ξ‖·‖glider(X₀Y₁)Ω‖ and similar, which tie the two-site sector to the glider norms.
+- Anticommuting B gives no information. Checked: the z-terms cancel identically.
+
+**Caveat on Theorem L.** It uses A–D's space-like clustering for factor states, adapted to a QCA with a strict light cone. The adaptation is routine (Lieb–Robinson is exact here), but I have not written it out.
