@@ -865,3 +865,29 @@ So |ω(Z₀)|² ≤ ‖N⁻¹Σ_{k<N} ψ_k‖² → μ_{ψ_0}({0}), the mass at 
 **Near-miss (recorded so it isn't repeated).** Lemma O and Q₋ = Z₀B seemed to combine into T(B) = iρ¹Φ(A₁) being anti-self-adjoint. That would force Q₋ = 0 for all h, including Clifford, which is impossible. The error was identifying Z̃₁ = Φ(Z₀) = −Z₋₂(sX₋₁ + cY₋₁) with the site Pauli Z₁. The chiral Paulis of C_k (k ≥ 1) are not site Paulis. Any further combination of Lemma O with site-local facts must track this.
 
 **Assessment.** After the gauge lemma, the wall is exactly this: no atom at 0 in μ_{ψ_0}. This is a K-/mixing-type property of the invariant state restricted to the chiral chain. None of the exact identities we have (rays, Lemma O, the factorizations) forces it. The new input would have to be an ergodic statement about all (T,τ_h)-invariant states. That is the same core as unique ergodicity of the (T,τ) action, which was identified earlier.
+
+## Ergodic input: averaged-glider attempt (killed) and honest status
+
+**Setup.** G := WOT-lim N⁻¹Σ_{k<N} T^k(Q₋), taken along a subsequence. Then:
+- G is (T,τ)-invariant;
+- ω(Z₀) = ⟨Ω, GΩ⟩;
+- an atom at 0 of μ_ψ ⇔ GΩ ≠ 0.
+
+**Attempt.** Show G ∈ π(A)'. G would then be an invariant central element, and the anticommutation with X_k would force G = 0.
+
+**Fails.** T^k(Q₋) commutes with T^k(B₊) only. On the left of site k it misses the complement of B₊ (the X₀/Y₀ directions; X₀ ⊥ B₊ by f2d927c Thm 2(1)). That complement is exactly where the Lemma-O direction σ_h lives.
+[G, X_j] = lim N⁻¹Σ_{k>j}[T^k(Q₋), X_j] is not controlled by anything proved. It is again a statement about invariant states, so the argument is circular.
+
+**Status (honest).** Every route now ends at the same statement:
+ (UE) for h ∉ E, the vector μ_ψ has no atom at 0
+   ⇔ every (T,τ_h)-invariant state restricts to the chiral wedge with trivial tail
+   ⇔ (for Z₀) unique-ergodicity-type control of the (T,τ_h) action.
+No exact identity we have implies (UE). It is a genuinely new ergodic theorem for a non-integrable Floquet circuit, of the same difficulty as the original problem.
+
+**Strong ETH status so far:**
+- Proved, all h, with rates:
+  - the ray observables X₀, ZZ, YY and their clustering;
+  - |ω(Z₀)| ≤ 1/2 for every invariant state (sharp);
+  - factor-on-wedge ⇒ ω(Z₀) = 0.
+- Certified at one h only: |ω(Z₀)| < 0.2395 near h = 1.1 (W=8, from the collaborator).
+- Open: (UE); multi-site observables outside the rays.
