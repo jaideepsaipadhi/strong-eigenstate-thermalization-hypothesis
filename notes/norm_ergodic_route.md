@@ -1055,3 +1055,18 @@ Next: find one more relation for (a, b). Candidates: the three-site τ-images of
 Via the table, every non-ray nearest-neighbour Pauli satisfies |ω| ≤ (2/π)·max(1, |cot h|).
 
 **Next.** Strengthen this using the two-parameter family σ^k_m := T^m Φ^k(σ⁰), all of which have ω = a. If the commutation graph on the (k, m) grid is a 2D free-fermion pattern with no flat band at 0, the norm per term → 0 and **a = 0** follows. The step to do is to compute the commutation signs ε((k,m), (k',m')) analytically.
+
+## Grid family σ_{j,n} := T^nΦ^j(σ⁰): commutation signs (code/grid_signs.py, h = 1.1, under 1 s)
+
+Exact Pauli-sum check, for Δj = 0..3 and Δn = −8..8:
+- Δj = 0: anticommute at Δn = ±1, commute otherwise.
+- Δj ≥ 1:
+  - Δn ≤ 0 or Δn ≥ 2Δj + 2: commute;
+  - Δn = 2Δj + 1: anticommute (the light-cone edge);
+  - 1 ≤ Δn ≤ 2Δj: **indefinite**. Neither the commutator nor the anticommutator vanishes, because h-dependent Pauli sums mix.
+
+**Consequences.**
+- Every family with only definite signs has a path-like or sparser anticommutation graph. Example: σ_{j,3j}, where consecutive pairs anticommute (Δn = 3 = 2·1 + 1) and all other pairs commute. Such families again give 2/π. A complete anticommutation graph, the ray case that gives the N^{-1/2} rate, is impossible: it would need Δn = 2Δj + 1 for every pair.
+- **Kill:** a twisted-group-algebra bound below 2/π from the grid. The indefinite band is exactly the light-cone interior, where the field h acts. Getting past 2/π needs norm estimates for operators that are only approximately anticommuting, i.e. bounds on ‖{A,B}‖ inside the band. That is the same h-dependent input as the Z₀ wall.
+
+**Status of the nearest-neighbour two-site sector.** It reduces to the two numbers (a, b), with the rigorous universal bound |a|, |b| ≤ 2/π. a = 0 is open and is tied to the glider direction σ⁰.
