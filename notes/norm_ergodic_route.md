@@ -1373,3 +1373,39 @@ This is a **two-point** mixing statement. It is strictly weaker than trivial tai
 At infinite temperature it holds: dual-unitarity makes C(a, b) = 0 off the light-cone edges, and the edge values decay for ergodic h (Bertini–Kos–Prosen).
 
 **Candidate attack on S2.** Use the glider structure to show z² ≤ ⟨Q₋Q₊⟩ ≤ something. Combined with the entropy bound R2.4 and the uncertainty on (Ỹ, R_h), the hope is to force z = 0 whenever the two-point light-cone mean factorizes. Open.
+
+## R2.9 First, a kill: leg independence alone cannot force z = 0
+Classical model: random variables q_k, p_k ∈ {0, 1} with q_k q_{k+1} = 0 and p_k p_{k+1} = 0, the two legs independent, and z = P(q = 1) ≤ 1/2. It satisfies every constraint listed in R2.8: commuting legs, adjacent products zero, ⟨Q₋Q₊⟩ = z². So any proof of z = 0 needs h-dependent input.
+
+## R2.10 Theorem (the Z-glider process is the integral of the Ỹ-process)
+
+**Identity.** From f2d927c, Ỹ₁ = −T⁻¹(Z̃₀Z̃₁). Applying Φ^k, which commutes with T:
+ Z̃_k Z̃_{k+1} = −T(Ỹ_{k+1}) for all k ≥ 0.
+All Z̃'s commute, so multiplying telescopically:
+ **Z̃₀ Z̃_k = (−1)^k · T(Ỹ₁Ỹ₂⋯Ỹ_k).**
+Hence, using T- and Φ-invariance,
+ g(k) := ω(Z̃₀Z̃_k) = (−1)^k · ω(Ỹ₀Ỹ₁⋯Ỹ_{k−1}).
+In words: the classical Z-glider process ζ_k = Z̃_k has domain walls ζ_kζ_{k+1}, and these are distributed exactly as the chiral Ỹ-process μ_Ỹ (up to the sign −1 and the T-transport).
+
+**Corollary 1 (positive entropy of the Z-glider process).** The Ỹ-process is a factor of the ζ-process (it is the domain walls). So, by R2.4, for h ∉ (π/2)ℤ and every invariant state,
+ h(ζ) ≥ h(μ_Ỹ) ≥ ½·log₂(2/(1 + |cos 2h|)) > 0.
+
+**Corollary 2 (Z₀ reduced to the Ỹ-process alone).** Let C_N = N⁻¹Σ_{t<N} π(Z̃_t). Then:
+- ‖C_NΩ‖² = N⁻²Σ_{j,k} g(|j − k|);
+- Q₋ is the WOT limit of C_N, and weak lower semicontinuity gives ‖Q₋Ω‖ ≤ liminf‖C_NΩ‖;
+- z = ⟨Ω, Q₋Ω⟩.
+
+Together:
+ **|ω(Z₀)|² ≤ liminf_N Fejér_N[ (−1)^k · E_{μ_Ỹ}(y₀y₁⋯y_{k−1}) ].**
+
+So the Z₀ wall is implied by a statement about **one classical stationary ±1 process**, μ_Ỹ: the Fejér (Cesàro) means of the alternating block products (−1)^k E[y₀⋯y_{k−1}] go to 0. Equivalently, the "integrated" process ζ has no spectral atom at 0.
+- If μ_Ỹ is Bernoulli(½) (the Stage II target), then E[y₀⋯y_{k−1}] = 0 for k ≥ 1, and z = 0 follows immediately.
+- Much less suffices: Cesàro decay of the block products is enough. Neither the full Bernoulli property nor leg independence is needed.
+- Consistency check: at the h = 0 scar, z = 1/2 ≠ 0, so there the block products must fail to decay. Since cos 2h = 1, R2.4 gives no entropy there, so this is consistent.
+
+**New single target (replaces Stage II for Z₀).** For h ∉ E and every (T,τ_h)-invariant ω:
+ Fejér_N[(−1)^k E_{μ_Ỹ}(y₀⋯y_{k−1})] → 0.
+Available constraints on μ_Ỹ:
+ (i) positive entropy (R2.4);
+ (ii) the law of Ỹ equals the law of R_h = sX̃ + cỸ under T² (so mixed X̃/Ỹ strings are constrained);
+ (iii) the odd-n_XZ witness theorem (9fe7e11) for the X̃ parts.
