@@ -2353,3 +2353,22 @@ Looking for a rigidity mechanism I re-read the collaborator's chiral-involution 
 **Caveats.** L ≤ 12 only; four sizes. Not a proof. The values could still decay slowly. Odd L has no such eigenspace (Tr Σ = 0), so an "odd-L" or "non-degenerate eigenvector" form of strong ETH may survive.
 
 **What decides it.** (i) L = 14, 16 for 𝒦 (needs a filtered/Krylov projector onto ker(U − λ±), not dense diagonalisation); (ii) an analytic lower bound on ‖P_𝒦 X₀X₁ P_𝒦‖ from the index structure (Σ and RΣ fix X_jX_{j+1}-densities, so a twisted-trace identity may give it); (iii) by R2.33/R2.31 such a state must carry a persistent Φ-glider for the witness X₋₁X₀ — checkable in these eigenvectors.
+
+## R2.50 CORRECTION to R2.49: the counterexample evidence does not hold up
+
+**1. The comparison scale in R2.49 was wrong.** 𝒦 lies entirely in the momentum sectors k ∈ {0, π} (collaborator's theorem). Inside a fixed momentum sector the translation-averaged density L⁻¹ΣX_jX_{j+1} has the same normalised Hilbert–Schmidt size as a single X₀X₁ (no 1/√L reduction), and the sector has dimension 2^L/L. The correct structureless-subspace scale is 2√(d_k/2^L) with d_k ≈ dim 𝒦/2:
+
+| L | observed max \|⟨X₀X₁⟩\| (h = 1.1) | corrected random scale |
+|---|---|---|
+| 6 | 0.33, 0.38 | 0.61 |
+| 8 | 0.38, 0.33 | 0.48 |
+| 10 | 0.34, 0.30 | 0.33 |
+| 12 | 0.31, 0.33 | 0.24 |
+
+At these sizes 𝒦 fills 18–47% of its momentum sectors; the observed values are at or below the random scale up to L = 10 and only mildly above it at L = 12. **This is not evidence of non-thermal eigenvectors.** The asymptotic prediction 2·2^{−L/4}-type decay only separates from a plateau at L ≳ 16.
+
+**2. The index does not protect X₀X₁.** Exact identity (V := phase·U_h with Σ′VΣ′ = V†, Σ′ = R′Σ a fixed-point-free reflection times Σ, Tr Σ′ = 2^{L/2}):
+ Tr_𝒦(Σ′A) = lim Cesàro_t Tr(Σ′·V^{−2t}A), and Tr(Σ′B) = ±2^{L/2} or 0 for Pauli strings (non-zero iff B_{R′j} = ±σ(B_j)).
+Numerically (code/twisted_trace_xx.py, h = 1.1), for A = X_jX_{j′} across a fold bond, K(t) := Tr(Σ′V^{−2t}A)/2^{L/2} is −1 at t = 0, **exactly 0 for 1 ≤ t < L/2** (dual-unitary light cone), and small and erratic after wrap-around; its Cesàro mean over t ≤ 40 is −0.14 (L = 8), −0.06 (L = 10), dominated by the t = 0 term. So the Σ′-twisted trace of X₀X₁ on 𝒦 is not bounded away from zero; no index-type lower bound exists by this route.
+
+**Status of the disproof attempt.** No analytic or numerical support for a generic-h counterexample. R2.49's "WARNING" is withdrawn; what remains true is only that 𝒦 is an exactly degenerate eigenspace of dimension ≳ 2^{L/2} at every h, in which "every eigenvector" strong ETH must be read as a statement about ‖P_𝒦AP_𝒦‖, expected to decay like 2^{−L/4}. Deciding it numerically needs L ≥ 16.
