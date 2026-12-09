@@ -2503,3 +2503,27 @@ The norms fall by ≈ 0.7 from L = 12 to 14, the same factor as the random scale
 2. *Other exact scars.* Excluded so far: products in the dressed frame (R2.55). Open: states entangled in the dressed frame; unit cells larger than 2 (only cells dividing 12 are probed by Test 2).
 3. *The ergodicity statement itself*, now necessarily state-dependent: any proof must fail on ω_h, i.e. must use something ω_h violates. Candidates read off from the stabilizer form: ω_h has frozen chiral R-strings (r_m = +1) and frozen mirror Ỹ-strings, so its measured chiral entropy in those bases is 0 on half of the lines — exactly the extremal case of the Stage I inequality. A natural target: "an extremal invariant state in which no chiral line is frozen is tracial."
 4. *Z₀.* RC implies strong ETH for Z₀ at generic h; this sub-statement may be provable separately since ω_h(Z₀) = 0.
+
+## R2.57 What the scar is in our own language; the refined conjecture split in two; odd rings
+
+**The scar is the trapped-count loophole (C1) of R2.38, realised exactly.** The stabilizer r_m = Z_{2m}B_{2m+1}(h) = +1 and the identity Z̃₀Z̃₁ = Z₀Φ(Z₀) = −Z₋₂B₋₁ give, for every even site j,
+ (Z_j + Φ(Z_j))·Ψ_h = 0, i.e. Z̃₁ = −Z̃₀ on the light-cone line through j,
+and by Φ²-invariance Z̃_{2i+1} = −Z̃_{2i} for all i, while different pairs are uncorrelated (ψ_h(Z̃₁Z̃₂) = 0). So the light-cone Z-count N_k = Σ_{i<k}Z̃_i is **bounded** (0 at even k, ±1 at odd k): the Z̃-sequence is a bounded Φ-coboundary, exactly the configuration that R2.38 showed is the only way to evade dephasing. The dephasing identity R2.41 is satisfied with a phase that takes two values. The mechanism analysis was right; what was wrong was the belief that (C1) could be excluded.
+
+**ω_h is extremal but not a factor state.** Its four pure components are mutually disjoint product states, permuted by T and τ_h (each is only T²- and τ_h²-invariant). So ω_h breaks translation symmetry: the centre of π_{ω_h}(A)″ is ℂ⁴. Consequences:
+- every result proved "for factor invariant states" (clustering, Theorem L′, P_{T²} = |Ω⟩⟨Ω|) does not apply to ω_h, and is not contradicted by it;
+- Φ permutes the components in two 2-cycles, so the Φ-invariant vectors of ω_h are spanned by Ω and one central vector: the glider of ω_h is a **central** (symmetry-breaking order-parameter) element, not a tail element of a factor.
+
+**Refined conjecture, split.** RC ⇔ (F) + (S), where
+ (F) every (T,τ_h)-invariant **factor** state is tracial (h ∉ (π/4)ℤ);
+ (S) the only extremal non-factor invariant state is ω_h; equivalently, for every finite-index subgroup Λ ⊂ ℤ², the Λ-invariant factor states are the trace and the T/τ-images of the dimer state ψ_h (plus the absence of extremal states with continuous centre).
+(F) is the old statement (E) restricted to the class where the soft tools (clustering) actually hold; the scar shows it could not have been true for all extremal states. (S) is a symmetry-breaking classification; R2.55 proves it within dressed-frame product states.
+
+**Odd rings** (code/eigenvector_entropy_scan.py, h = 1.1; no eigenvalue degeneracies occur):
+
+| L | joint eigenvectors (k ≥ 0 sectors) | half-chain entropy min / median / max (bits) |
+|---|---|---|
+| 11 | 1118 | 4.24 / 4.58 / 4.73 |
+| 13 | 4412 | 5.36 / 5.59 / 5.70 |
+
+Every eigenvector is volume-law with a tight entropy distribution; the dimer state cannot be placed on an odd ring. This supports: **strong ETH holds on odd rings** (and on even rings for eigenvectors orthogonal to the 4-dimensional multiplet). L = 10 even ring, non-degenerate eigenvectors: 3.63 / 4.19 / 4.41, also no outlier.
