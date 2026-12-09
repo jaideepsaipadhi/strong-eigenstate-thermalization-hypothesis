@@ -1070,3 +1070,29 @@ Exact Pauli-sum check, for Δj = 0..3 and Δn = −8..8:
 - **Kill:** a twisted-group-algebra bound below 2/π from the grid. The indefinite band is exactly the light-cone interior, where the field h acts. Getting past 2/π needs norm estimates for operators that are only approximately anticommuting, i.e. bounds on ‖{A,B}‖ inside the band. That is the same h-dependent input as the Z₀ wall.
 
 **Status of the nearest-neighbour two-site sector.** It reduces to the two numbers (a, b), with the rigorous universal bound |a|, |b| ≤ 2/π. a = 0 is open and is tied to the glider direction σ⁰.
+
+## Tool T1: rotated path families, giving |a|, |b| ≤ (2/π)|sin h|
+
+**Killed first: approximate anticommutation.** For pairs in the light-cone band (code/band_fraction.py), the Hilbert–Schmidt fraction of {σ⁰, T^nΦ^jσ⁰} stays between 0.35 and 0.85 for j ≤ 3. It does not tend to 1, so the band pairs are not approximately anticommuting, even at infinite temperature.
+Also killed: using the τ-orbit with the ω-weighted inequality. That only reproduces the no-atom statement (UE).
+
+**The tool.** Combine the exact relations from the two-site table with path families whose directions are rotated. For a unit vector (α, β), let P_m := Z_m(αX_{m+1} + βY_{m+1}).
+- P_m is a self-adjoint unitary, since (αX + βY)² = 1.
+- P_m and P_{m+1} anticommute: the only overlapping factors are (αX + βY)_{m+1} and Z_{m+1}.
+- P_m and P_{m'} commute when |m − m'| ≥ 2.
+- So ‖Σ_{m<N} P_m‖ = (2/π)N + O(1), by the unique-irrep (open critical TFIM) argument used for |a| ≤ 2/π.
+- From the table, ω(P_m) = −a(α + β·cot h).
+
+Hence |a|·|α + β·cot h| ≤ 2/π for every unit (α, β). Maximizing over (α, β) gives |α + β·cot h| = √(1 + cot²h) = 1/|sin h|, so
+
+  **|a| ≤ (2/π)|sin h|**, and by mirror symmetry **|b| ≤ (2/π)|sin h|**, for all h and all invariant states.
+
+**Consequences.**
+- Through the table: |ω(Z₀Y₁)|, |ω(Y₀Z₁)| ≤ (2/π)|cos h|, and |ω(Z₀X₁)|, |ω(X₀Z₁)|, |ω(X₀Y₁)|, |ω(Y₀X₁)| ≤ (2/π)|sin h|. This beats 2/π everywhere except at sin h = ±1.
+- As h → 0 the whole nearest-neighbour sector (and ω(σ⁰)) goes to 0 like h. At h = π/2 the bound is 2/π, consistent with that Clifford point.
+
+**How to extend.** For any observable A whose (T,τ)-orbit contains elements X_θ whose ω-values are linear in ω(A) with h-dependent coefficients:
+1. Embed the X_θ in a path family, or any graph with a unique irrep and a known free-fermion norm.
+2. Optimize the rotation angle.
+More generally, any free-fermion (Majorana-quadratic) family whose ω-values reduce to (a, b) gives a bound equal to its energy density. With the X-string Jordan–Wigner map, the quadratic set includes X_m, Z_mZ_{m+1}, Y_mY_{m+1}, Z_mY_{m+1} and Y_mZ_{m+1}.
+Next, apply T1 to Z₀ and to X₀X₁ using the relations available for them.
