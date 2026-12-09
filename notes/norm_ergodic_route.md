@@ -1223,3 +1223,31 @@ This is the quantum analogue of Rudolph/Host/Einsiedler–Lindenstrauss rigidity
 **Next concrete step (Stage I, t = 1, 2).** Compute the Maassen–Uffink overlap
  c_t := max |⟨e_i | U^t | f_j⟩|²
 between product bases of the chiral qubits and their Φ^t-images inside a finite window, analytically from the gate. Then check whether c_t decays geometrically for generic h. A bound c_t ≤ 2^{−γt} with γ > 0 gives a positive entropy rate, which is the input Stage II needs.
+
+## R2.4 Theorem (Stage I for the chiral Ỹ-process: entropic uncertainty, every invariant state)
+
+**Setup.**
+- The Ỹ_k = Φ^k(Ỹ₀) ∈ C_k commute, so ω restricted to alg(Ỹ_k : k ∈ ℤ) is a Φ-shift-invariant probability measure μ_Ỹ on {±1}^ℤ.
+- Similarly R_h^{(k)} := sX̃_k + cỸ_k = Φ^k(R_h) defines μ_R.
+
+**Key identity.** T²(Ỹ₁) = R_h (f2d927c), and T commutes with Φ, so
+ T²(Ỹ_{k+1}) = Φ^k T²(Ỹ₁) = R_h^{(k)} for all k.
+T² is a *-isomorphism taking alg(Ỹ_1, …, Ỹ_n) onto alg(R^{(0)}, …, R^{(n−1)}). With T- and Φ-invariance of ω this gives
+ μ_R on C_0, …, C_{n−1} equals μ_Ỹ on C_1, …, C_n, and that equals μ_Ỹ on C_0, …, C_{n−1}.
+
+**Uncertainty.** On each qubit C_k the directions ŷ and (s, c, 0) satisfy cos θ = c. The single-qubit eigenbasis overlap is max|⟨e|f⟩|² = (1 + |c|)/2, and for the product bases on n qubits it is ((1 + |c|)/2)^n. The Maassen–Uffink inequality holds for any state, mixed included:
+ H(Ỹ on C_{0..n−1}) + H(R on C_{0..n−1}) ≥ n·log₂(2/(1 + |cos 2h|)).
+The two terms are equal, so
+
+ **h(μ_Ỹ) ≥ ½·log₂(2/(1 + |cos 2h|)) > 0 for all h ∉ (π/2)ℤ, for every (T,τ_h)-invariant state.**
+
+- At h = π/4 this is ½ bit per chiral qubit.
+- At the Clifford points (cos 2h = ±1) the bound degenerates to 0, which is consistent with the scars.
+- It holds for every invariant state, not only eigenstate limits. It is uniform and exact, with no L-dependence.
+
+**Caveat.** This is a lower bound on the *measured* (classical) entropy rate of the Ỹ-process. Since H_meas ≥ S_vN, it does not by itself bound s_Φ(ω) from below.
+So Stage II should be run on the **classical** joint system: μ_Ỹ, shift-invariant under Φ, together with the T²-relation that maps the Ỹ-process onto the rotated R-process. Classical positive-entropy rigidity (Rudolph/Host/EL style) is the right tool there. The target is μ_Ỹ = Bernoulli(1/2), which gives ω(Ỹ-strings) = 0, hence a = b = 0 and ω(Z̃₀Z̃₁) = 0.
+
+**Next.**
+(i) Find the second relation that closes the classical system. That means T²(X̃₁), or an equivalent, so that the R-process is again expressed through Ỹ- and X̃-processes. This would give a genuine ℤ²-action on a finite-alphabet process, i.e. measurement statistics in two rotated bases.
+(ii) Look for an iterated uncertainty bound along T^{2m}: if the T^{2m}-images keep rotating by 2h, the overlap per qubit gives an entropy rate going to 1, provided 2h/π is irrational.
