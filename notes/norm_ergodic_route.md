@@ -1151,3 +1151,24 @@ Each term has ω-value z, so ω(m) = (p + q + r + k)z.
 
 **Constraint.** The gap from 0.67 (single block) down to about 0.30 (collaborator, W=5) comes entirely from coboundary terms that couple neighbouring blocks (A − τ*Aτ with A on two or more sites). Single-site-centred blocks reduce to one qubit and cannot see them.
 **Next.** Use a two-site central block (sites 0, 1) with edge Paulis reduced to signs, so a 4×4 matrix. Include the coboundary of A = Σ_j α·Y_jY_{j+1} + β·Z_jX_{j+1} + …, the lowest two-site generators that appear in A1. Then optimize the 4×4 top eigenvalue analytically.
+
+## Smallest neighbour-coupled certificate (code/block2_coboundary.py, about 1 min)
+
+**Ansatz.** M = Z₂ + Σ_A x_A(A − τ(A)) + Σ_G y_G(G − T(G)), where
+- A runs over all two-site Paulis on (2, 3), so τ(A) lives on sites 1–4;
+- G runs over all three-site Paulis on (1, 2, 3) (translation gauge);
+- the window is 6 sites, and the open-boundary unitary agrees with τ on interior supports.
+
+ω(M) = z for every invariant state. Since λ_max is subadditive, λ_max(Σ_j T^j M) ≤ N·λ_max(M). Hence **z ≤ λ_max(M)** is rigorous at each h. The bound for −z follows from the same construction with −Z₂.
+
+| h | λ_max | single-block closed form |
+|---|---|---|
+| 0.3 | 0.585 | 0.691 |
+| 0.7 | 0.483 | 0.608 |
+| 1.1 | 0.460 | 0.665 |
+| 1.4 | 0.469 | 0.703 |
+
+- This is the first local certificate below the universal glider bound 1/2. It has support 5 and only two-site generators, at generic h (h ≳ 0.6). Near the Clifford point h = 0 it stays above 1/2, as it must.
+- The h = 0.3 value is the optimizer's output; it is consistent with 1/2 being sharp only at h = 0.
+- Upgrading to a statement for all h: each certificate has Lipschitz constant ≲ 2·(‖x‖₁ + ‖y‖₁) in h, so a finite h-grid covers compact intervals away from the Clifford points. To be done with certified rounding, exactly as in the collaborator's W=8 script.
+- Next: sparsify the optimal (x, y) by thresholding and re-optimizing to find the few generators that carry the bound. If they form an h-covariant pattern, the eigenvalue problem becomes small enough for a closed form.
