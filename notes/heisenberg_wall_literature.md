@@ -107,3 +107,17 @@ Exponent β = −log₂‖1_X U^L 1_X‖ / L, with |X| = √N (δ = ½); the tri
 Random sublattices (3 seeds) at L = 16 / 18: h = .45: .13–.16 / .18; h = .85: .20–.22 / .19–.20; h = 1.15: .19 / .19–.20. These sit near the Haar value; the gain is robust across porous families.
 **Picture.** β(h) > 0 on the interior and roughly stable or increasing in L. It vanishes as h → 0 (β roughly ∝ h^{1.2}) and as h → π/2. Both are glider fields (the set E ⊇ (π/2)ℤ). Near π/2 there are arithmetic dips at L = 16 (β = .002 at h = 1.55). Exact π/4 is arithmetic (previous table), but nearby fields (.75, .85) show large β at these L. Some L = 16 dips (h = .35, 1.35–1.55) suggest resonances whose width shrinks with L.
 **Conjecture (FUP for self-dual KIM).** For every compact K ⊂ (0, π/2) \ {π/4} there is β_K > 0 such that ‖1_X U^t 1_Y‖ ≤ C·2^{-β_K L} for t ≥ L and all porous X, Y of dimension ½, uniformly in L, with β_K → 0 at the glider fields and failing at π/4 along arithmetic L.
+
+## FUP at fixed time t (toward a proof by transfer matrices) (2026-12-08)
+σ_L(t) = ‖1_X U^t 1_X‖, X = even sublattice fixed to 0, |X| = √N.
+| h | t=1 (L=12/16/20) | t=2 | t=3 | t=4 |
+|---|---|---|---|---|
+| 0 | .125/.0625/.031 | **1/1/1** | .25/.0625/.031 | **1/1/1** |
+| 0.5 | .125/.0625/.031 | .457/.352/.271 | .232/.122/.062 | .349/.271/.195 |
+| π/4 | .125/.0625/.031 | .125/.0625/.031 | .25/.125/.0625 | .25/.0625/.031 |
+| 1.1 | .125/.0625/.031 | .501/.398/.316 | .232/.121/.062 | .296/.192/.125 |
+**Readings.**
+- Odd t gives σ = 2^{-L/4} for every h, including h = 0. That is a trivial product effect: the kick K rotates each fixed site, ⟨0|k|0⟩ = 1/√2. Odd times carry no chaos information.
+- **Even t is the real test.** At h = 0, σ = 1 exactly (gliders return at even times). At generic h, σ decays exponentially: β₂ ≈ 0.07 (h = 0.5) and ≈ 0.083 (h = 1.1); β₄ ≈ 0.09–0.10. At π/4, β₂ = 1/4 (the Clifford point is *good* at fixed small t; its failure is arithmetic at t ~ L).
+- **So the nontrivial gain is already present in a depth-2 circuit at fixed t.** It is a finite-depth, translation-invariant statement and should be provable by transfer-matrix methods. Caveat: the naive trace bound σ^{2k} ≤ Tr((A†A)^k) = Tr E_k^{L/2} needs k ≳ 1/(4β) ≈ 3 just to break even, and E_k has bond dimension 16^k. Feasible at k = 3 (4096), but tight. A sharper route is a variational (MPS) upper bound on the top singular value of the TI MPO A = 1_X U² 1_X.
+**Caution for the eigenstate application.** A fixed-t FUP alone does not bound eigenstate entropy. Anantharaman–Nonnenmacher and Dyatlov–Jin need the uncertainty principle for *refined* sets (multi-time cylinders up to Ehrenfest time ~ L) to get entropy floors or full support. The next structural question is whether the depth-2 gain *iterates* along refined cylinder sets X ∩ U^{-2}X ∩ … ∩ U^{-2n}X without degrading, i.e. a submultiplicativity across time scales (the Dyatlov–Jin self-similarity, transplanted).
