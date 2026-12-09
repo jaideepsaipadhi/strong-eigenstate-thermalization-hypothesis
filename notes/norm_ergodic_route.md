@@ -304,3 +304,18 @@ Spatial averaging helps (at R = 4 it is close to free), but at fixed T it **satu
 **Theorem (weak ETH, unconditional, all h).** For a periodic chain of length L and any T < L/2: (1/2^L)·#{n : |⟨n|Z_c|n⟩| > δ} ≤ 1/(Tδ²) (eigenbasis chosen arbitrarily within degenerate quasi-energy spaces).
 *Proof.* ⟨n|Z_c|n⟩ = ⟨n|A_T|n⟩, and by Cauchy–Schwarz ⟨n|A_T|n⟩² ≤ ⟨n|A_T²|n⟩. Summing over an orthonormal eigenbasis gives Σ_n ⟨n|Z_c|n⟩² ≤ Tr A_T² = 2^L/T (Lemma G). Then Chebyshev. ∎
 With T = ⌊(L−1)/2⌋, all but a fraction ~2/(Lδ²) of eigenstates have |⟨Z_c⟩| ≤ δ. Combined with the 1/√2 theorem, the exceptional states are still capped at .707.
+
+## NEW IDEA: coboundary bootstrap (2026-12-08, `code/boot.py`, `code/at.py`)
+**Principle.** For every τ-invariant state ω (in particular every eigenvector of U on any periodic chain longer than the window) and every operator B, ω(Z) = ω(Z + τ(B) − B) ≤ λ_max(Z + τ(B) − B). So
+  b_w := min over B supported on [−w,w] of λ_max(Z_0 + τ(B) − B)
+is a **rigorous upper bound on ⟨n|Z_0|n⟩ for every eigenstate**, and any B the optimizer finds certifies a bound. The old route is the special choice B = B_T giving Z + τB − B = A_T. Unique ergodicity ⟺ b_w → 0. This is a convex problem (an SDP, the dual of maximizing ω(Z) over window-states satisfying all local invariance constraints), i.e. a quantum-bootstrap relaxation of the set of invariant states.
+**Results at h = 1.1** (lower sign identical by symmetry of the optimum; support = 2w+3 sites):
+| support | bootstrap b_w | λ_max(A_T), same support |
+|---|---|---|
+| 3 | .6653 | .7071 (T=2) |
+| 5 | .6653 | .6813 (T=3) |
+| 7 | .6054 | .6920 (T=4) |
+| 9 | ≤ .5495 (not fully converged) | .6654 (T=5) |
+The bootstrap beats the time average at every support. At 7 sites it is already below the 9-site time average, and the gap widens.
+**Clifford control (h = π/4):** b_w = .5774 = 1/√3 at w = 0, 1, 2, **flat**. There Z, Z(1), Z(2) are mutually anticommuting (F(1) = F(2) = −1), so 1/√3 is the exact value of the anticommutation bound, and the plateau reflects the known non-tracial invariant state. The bootstrap stalls where ergodicity genuinely fails, and keeps decreasing at generic h.
+**Why this is the right object.** The moment route forced a *fixed* B (time averaging), whose quality is governed by crossing-pattern cancellations. The bootstrap optimizes B over the whole local algebra, so it can exploit any exact local structure (Lemmas A, E, G, anticommutation) automatically. The wall is now a concrete convex-geometry question: **does the optimal local coboundary correction drive λ_max(Z + τB − B) to 0 as the window grows**, and at what rate? Equivalently, by duality: are there window-states satisfying all local invariance constraints with ω(Z) bounded away from 0, for every window? A proof of b_w → 0 is a proof of strong ETH for Z (every eigenstate, every L > 2w+3), with an explicit certificate at each w.
