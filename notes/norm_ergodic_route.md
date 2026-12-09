@@ -204,3 +204,15 @@ This reproduces the coherent count from `nd.py` exactly (d ≤ 40), so there's n
 1. U_{2^k−1} = τ^{2^k−1} = Π_{i<k}(1 + u^{2^i} + u^{−2^i}). The Clifford orbit at t = 2^k is an explicit product (Sierpiński-type), which is the source of the powers-of-two laws.
 2. The F₂-array (t, j) ↦ [u^j]x_t is **2-automatic** (Lemma D expresses U_{2n}, U_{2n+1} through U_n, U_{n−1} at u², i.e. a finite 2-kernel; cf. Allouche–Shallit, *Automatic Sequences*, linear cellular automata). Integer counts of supports and of overlaps between two such arrays, such as L(t) and N(d), are therefore **2-regular sequences**. So N(2^k) satisfies *some* integer linear recurrence, and N(d) has polynomial growth with exponents given by joint spectral radii of finitely many matrices.
 **Status.** Proved: Lemmas C and D, Corollary 1, and the 2-regularity of N. The *specific* recurrence N(2^{k+1}) = 3N(2^k) + 2N(2^{k−1}) (λ = (3+√17)/2) and the lower bound N(d) ≳ d^{1.5} are verified for k ≤ 11 but not yet derived. Deriving them means writing out the finite 2-kernel of N explicitly. That's mechanical, and the joint spectral radius of its "even/odd" matrices gives the exact lower exponent.
+
+## Second order of the near-Clifford expansion (2026-12-08, `code/nd2.py`)
+Amplitudes are truncated at c² (c = cos2h, s = 1 − c²/2 − c⁴/8). This gives |F(d)| exactly to O(c⁴); write log|F(d)| = −2c²N(d) + c⁴R(d) + O(c⁶). Check: d = 3 gives 1 − 4c² + 2c⁴, matching the exact 2s⁴ − 1.
+| d | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| N | 1 | 2 | 3 | 2 | 6 | 6 | 11 | 10 | 15 | 8 | 22 | 8 | 19 |
+| R | −2 | −6 | −4 | 2 | −16 | 2 | −28 | −46 | −14 | −56 | −116 | −184 | −54 |
+| R/W | | | | | | | | | | | 1.6 | 2.3 | |
+**Readings.**
+1. R is **not** controlled by N (d = 13: N = 8 but R = −184). It *is* controlled by the total first-order weight W(d) ≈ 0.39d²: |R| ≤ 2.3W through d = 14. So the second cumulant is **extensive in the number of deviation opportunities**, which is the polymer-type behaviour a cluster expansion needs (|A_k| ≤ C^k W).
+2. R < 0 in 11 of 13 cases, and the two positive values are +2. Two-deviation interference mostly *adds* decay.
+3. **Real obstruction found.** First order scales like N(d), which can be as small as ~d^{1.5}. The cumulants scale like W(d) ~ d². So a convergent-in-W expansion controls log|F| only while c²W ≲ N, i.e. d ≲ c^{−4}. At the sparse "bad" d (N ≪ W) and beyond that horizon, the perturbative series cannot certify decay unless higher cumulants keep the negative sign. Near-Clifford exponentiation is solid for d ≲ c^{−4}, where it already gives |F| ≤ exp(−c^{−2}) at the horizon. Beyond it a **non-perturbative** argument is required. The natural candidate is a contraction property: once the evolved operator has spread its weight off the Clifford orbit, it cannot reassemble onto Z_c-commuting/anticommuting-coherent strings.
