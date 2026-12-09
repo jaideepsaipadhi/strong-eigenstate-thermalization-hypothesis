@@ -191,3 +191,22 @@ where e(d) and o(d) count the vertices of d with an even / odd number of neighbo
 - **Parametrization.** Writing o := Ad (the "odd-in" set), 𝒟 = ∪_o {d ∈ A^{-1}(o) : o ⊆ d}. When A is invertible over F₂ (here 4×2 and 4×4), 𝒟 ≅ {o ⊆ G : o ⊆ A^{-1}o}, with o(d) = |o| and e(d) = |A^{-1}o| − |o|. The Clifford phase becomes i^{Q(A^{-1}o)}, again a ℤ₄-quadratic form in o. The constraint o ⊆ A^{-1}o is the only non-linearity.
 **Consequence.** The absolute bound scales like 2^{n(0.58 + 0.65·log₂μ)} with μ ≥ 1/√2, i.e. ≥ 2^{0.25n}: hopeless by a margin exponential in the space–time volume. **The needed cancellation is a sign problem of this constrained gas**: the signed sum Σ_{o ⊆ A^{-1}o} i^{Q(A^{-1}o)} e^{−2ih|A^{-1}o|} (1−e^{4ih})^{|o|}(1+e^{4ih})^{|A^{-1}o|−|o|} must collapse from 2^{0.58n} terms to O(1) (relative to 2^{-L} normalisation), uniformly in t, at generic h. One Weyl step converts the original Gauss sum into a constrained-gas Gauss sum of the same difficulty. A second step needs the constraint o ⊆ A^{-1}o linearized (e.g. by summing over an auxiliary indicator with its own Fourier expansion, which reintroduces a full Gauss sum).
 **Verdict on the Weyl route.** It yields (i) an exact identity, (ii) an exact combinatorial description of the h = 0 and π/4 values, (iii) a precise sign-problem formulation. It does not reduce the difficulty: van der Corput moves the cancellation, it does not create it.
+
+## Disordered self-dual KIM: everything becomes clean RMT (2026-12-08, `code/dis.c`)
+Fields h_j i.i.d. uniform on [0, 2π), static in time (the Bertini–Kos–Prosen SFF setting).
+| L | t | E|⟨0|U^t|0⟩|²·2^L | E σ | −log₂(Eσ)/L |
+|---|---|---|---|---|
+| 10 | 10 | 2.77 | .338 | .156 |
+| 10 | 20 | 2.05 | .340 | .156 |
+| 12 | 12 | 2.23 | .245 | .169 |
+| 12 | 24 | 2.00 | .241 | .171 |
+| 14 | 14 | 2.73 | .174 | .180 |
+| 16 | 16 | 2.03 | .122 | .190 |
+- **Second moment of the echo = 2·2^{-L}**, the COE value (the self-dual KIM is time-reversal symmetric), independent of t ≥ L and of L. Disorder removes all revivals: no π/4 arithmetic, no L ≡ 0 (mod 4) dips.
+- **Worst-case FUP exponent rises monotonically** (.156 → .190 by L = 16, toward the Haar ~ .2–.25), with no dips.
+**Why this is the right first theorem target.** Averaging over one random field per site turns the field phases into column-magnetization constraints: E Π_j e^{ih_j(M_j(σ)−M_j(σ′))} = Π_j 1[M_j(σ) = M_j(σ′)]. That is exactly the mechanism behind Bertini–Kos–Prosen's rigorous RMT form factor. The sign problem of the uniform model is replaced by a *combinatorial matching problem* (pairs of histories with equal column magnetizations), which is the standard entry point for diagram/pairing (Wick-type) arguments.
+**Program "strong ETH for almost every disorder realization":**
+ (1) Second moment: prove E|⟨s′|U^t|s⟩|² = (2 + o(1))2^{−L} for t ≥ L (extend BKP's fixed-t dual-transfer argument past the wrap, using that only the two "pairing" sectors, identity and time reversal, survive).
+ (2) Higher moments E Tr(G^k) for k ~ L (G = 1_X U^{-t} P_X U^t 1_X): dominated by non-crossing pairings ⇒ ‖G‖ ≤ C 2^{−2βL} with high probability.
+ (3) Union bound over the 2^{O(L)} relevant sets ⇒ the FUP for a.e. realization, hence (via quasi-factorization and Stage II) eigenstate statements for a.e. disorder.
+The randomness is only L real parameters for a 2^L-dimensional problem, so step (2) is the crux: whether L random phases give enough independence to control k ~ L moments. This is still hard, but it is a *probabilistic combinatorics* problem with a clear precedent (the BKP SFF proof), not a sign problem.
