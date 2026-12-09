@@ -2283,3 +2283,18 @@ Consequences:
 - For Z₀ (A = Y₀, B = Z₀): z² ≤ G/(1+G) with G = ω(Q₋²); with the collaborator's G ≤ ⅓ band this gives |z| ≤ ½, no improvement.
 
 **Status.** No proof of (E_gen). The statement is unique ergodicity of the (T,τ_h)-action in disguise (R2.33), and none of the available exact structure forces it.
+
+## R2.46 Exact commutation between light-cone lines; the two-line algebra is the Ising order/disorder pair
+
+**Sign rule (proved for neighbouring lines; machine-checked a, j ≤ 3 in code/line_signs.py).**
+T(Z̃_j) = s_j·Z₁ with s_j = ∏_{i<j}(−R^{(i)}), and Z̃_a anticommutes with R^{(a)} only. Hence
+ Z̃_a and T(Z̃_j) **anticommute iff j > a**, commute iff j ≤ a. (All h.)
+Two lines apart: commute if j ≤ a + 1, otherwise indefinite (h-dependent); three apart: commute if j ≤ a + 2 (checked), then mixed.
+
+**Two-line algebra.** With u_a := Z̃_a (line 0) and v_j := T(Z̃_j) (line 1), the relations are those of
+ v_j = σ^z_j, u_a = ∏_{i>a} σ^x_i,
+i.e. an Ising spin and its disorder string. So ‖Σ_{a≤N}u_a + Σ_{j≤N}v_j‖ ≥ N (x-polarise the first m sites, z-polarise the rest), and the two-line average has norm ≥ ½ for every h.
+- This is the exact algebraic reason the universal bound |ω(Z₀)| ≤ ½ is sharp and h-independent: **two adjacent lines carry no h-dependence at all.** Glider orthogonality Q₋T(Q₋) = 0 is "order and disorder parameters cannot both be non-zero".
+- **Constraint.** Any proof of (E) must use at least three lines (x = 0, 1, 2), where the first h-dependent, indefinite commutators appear — exactly the pairs (a, j) with j ≥ a + 2 at distance two.
+
+**By-product.** For B_t := Z̃₀Z̃_t (t ≥ 1): {B_t, T(B_t)} = 0 (three commuting pairs, one anticommuting). Hence C(t)² + C(t)² ≤ 1, i.e. **|ω(Z̃₀Z̃_t)| ≤ 1/√2 for every t ≥ 1**, every h, every invariant state — the first unconditional bound on the whole edge autocorrelation (equivalently on all Ỹ-block expectations ω(Ỹ₁⋯Ỹ_t)).
