@@ -1724,3 +1724,10 @@ Setup:
 - The nearest-neighbour table (z; a, b; x; ω(Y) = −z; three-site relations through z) accounts for part of this space.
 - Factoriality together with the odd-n_XZ witness kills every functional that is the ω-value of an odd chiral string.
 - Next bookkeeping step: express each of the 24 directions as (chiral odd), (chiral even) or (non-chiral). The first class dies under factoriality, so this tells us exactly how much of width-3 strong ETH a proof of (E) would deliver.
+**With factoriality on both legs** (code/linear_closure_w3_fact.py). Add, as extra zeros, every odd-n_XZ string in C₀⊗C₁ and in its mirror (the content of 9fe7e11, Cor. 1, applied on both sides). Then:
+- The width ≤ 3 zeros go from 5 to **23**. They now include Z, Y and every nearest-neighbour Pauli except XX.
+- The residual drops from 24 to **17** directions, the same for W = 3 and W = 4.
+- Residual strings: XX, XIX, XIY, XIZ, the XAB family, YIX, YIY, YXX, YYX, YYY, YZX, ZIX, ZIZ, ZXX, ZYX, ZZX, ZZZ.
+
+So a proof of (E) plus its mirror delivers 18 of the 43 nontrivial width ≤ 3 classes, but leaves a 17-dimensional linear residual. XX is in that residual, consistent with R2.18: it needs chiral/tag decorrelation, not just factoriality.
+Longer chiral strings (C₀⊗C₁⊗C₂) were not included yet and may reduce the residual further.
