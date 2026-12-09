@@ -135,3 +135,20 @@ Only two copies of U and two of U† appear, whatever j is. So G_j = ⟨⟨∅| 
 **Reduction.** Split E_d = Π + R_d, where Π projects onto the replica-pairing fixed points (identity and swap). All-Π terms reproduce exactly the lower-order (pairwise / non-crossing) contributions. Every genuine crossing term contains at least one R_d. So summability of G_j in its gaps with constant C^j follows from
   **(Gap)** ‖R_d(Q·X)‖ ≤ C λ^d for 4-replica X supported in a light cone of radius ≤ D, uniformly in D.
 **Where the difficulty sits.** For a single insertion (X = local), (Gap) is the OTOC decay F(d) → 0 at an exponential rate, which is the Claeys–Lamacraft regime. For j ≥ 3 the earlier gaps have already spread X over a light cone of radius d1 + … , and (Gap) needs decay *uniform in that radius*. That's an infinite-volume spectral gap of the 4-replica channel on the subspace orthogonal to the pairings, in a norm that doesn't grow with support. It's the single, model-specific statement the whole Moment Lemma now hangs on. The data (mean genuine weight .22 → .11 as T: 4 → 8) are consistent with it, but it isn't proved.
+
+## Attack on (Gap): Clifford point and perturbation around it (2026-12-08)
+**Clifford point h = π/4: (Gap) fails, as it must.** Here U = K·exp(−iπ/4ΣZZ)·exp(−iπ/4ΣZ) is Clifford, and Z(d) is a single Pauli string for every d. F(d) = −1, −1, +1, … has period 3 with |F| = 1, so there is no decay. In 4-replica language, the Clifford commutant (Gross–Nezami–Walter) has extra fixed points beyond the pairings, and the dynamics never leaves them. ETH genuinely fails here (cf. the non-tracial invariant state). So any proof of (Gap) must use 2h ∉ (π/2)ℤ.
+**Decomposition.** U = (Clifford C) ∘ R_h with R_h = exp(−i(h−π/4)ΣZ). The only non-Clifford ingredient is a uniform in-plane rotation by 2ε, ε = h − π/4. This is a deterministic, homogeneous "magic-doped Clifford" circuit. The random analogues (T-doped Clifford circuits, Leone–Oliviero–Hamma; Haferkamp et al.) reach Haar OTOC values, but those proofs use randomness.
+**Proposition (exact, all h).** F(2) = cos 4h.
+*Proof.* By Lemma A, Z(1) = −σ_c Z_{c−1}Z_{c+1} with σ = cos2h·Y + sin2h·X. Then Z(2) = −σ_c(1)·Z_{c−1}(1)Z_{c+1}(1). The neighbour factor equals σ_{c−1}σ_{c+1}Z_{c−2}Z_{c+2}·(Z_c)² and commutes with Z_c. From Y(1) = −Z_c and X(1) = −(cos2h X − sin2h Y)_c Z_{c−1}Z_{c+1},
+σ_c(1) = −cos2h·Z_c − sin2h·(…)_{in-plane}Z_{c−1}Z_{c+1}: weight cos²2h on strings commuting with Z_c and sin²2h on anticommuting ones. The branches are orthogonal Pauli strings, so F(2) = cos²2h − sin²2h = cos 4h. ∎
+Checks: h = 1.1 gives cos 4.4 = −.3073 (measured −.3073); ε = .05, .1, .2 give −.9801, −.9211, −.6967 (measured identical to 4 digits).
+**Near-Clifford numerics** (F(d), d = 1..8):
+| ε | d=2 | 3 | 4 | 5 | 6 | 7 | 8 |
+|---|---|---|---|---|---|---|---|
+| 0 | −1 | 1 | −1 | −1 | 1 | −1 | −1 |
+| .05 | −.980 | .960 | −.943 | −.961 | .886 | −.887 | −.801 |
+| .1 | −.921 | .845 | −.794 | −.853 | .601 | −.617 | −.405 |
+| .2 | −.697 | .439 | −.476 | −.492 | .007 | −.077 | −.047 |
+1 − |F(d)| = ε²·g(d) + O(ε⁴), with g(d) ≈ 8, 16, 23, ·, 46, ·, 80 for d = 2, 3, 4, 6, 8 (the ε = .1/.05 ratio is 3.5–4.0). So decay switches on at the **golden-rule rate ε²**, linear in d at first (≈ 8(d−1)) and then accelerating as the operator spreads.
+**Consequence for strategy.** Near the Clifford point there is a small parameter. The 4-replica dynamics is a perturbation, of size ε, of a Clifford dynamics whose 4-replica orbit structure is explicit (single Pauli strings, the GNW commutant). The natural provable statement is **(Gap) for 0 < |ε| ≤ ε₀ at rate λ = 1 − cε²**, via a Pauli-path expansion around Clifford orbits. The difficulty doesn't go away (uniformity in the light-cone radius), but it becomes a perturbative problem with explicit unperturbed dynamics instead of a generic one.
