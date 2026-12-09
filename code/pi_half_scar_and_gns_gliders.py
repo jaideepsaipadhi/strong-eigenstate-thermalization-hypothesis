@@ -48,11 +48,13 @@ def verify_theorem_3_1():
             for k in [ket0, ketpy, ket0, ketmy]:
                 psi = np.kron(psi, k)
 
+        # Verify U^2 |psi> = phase * T^2 |psi>
         psi_u2 = U @ (U @ psi)
         psi_t2 = T @ (T @ psi)
         ov = abs(np.vdot(psi_t2, psi_u2))
         assert abs(ov - 1.0) < 1e-13
 
+        # Build 8-coset invariant state rho
         rho = np.zeros((1 << L, 1 << L), dtype=complex)
         for a in range(4):
             for b in range(2):

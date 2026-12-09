@@ -101,6 +101,7 @@ def verify_lemma_2_1():
     """
     for h in [0.0, 0.3, np.pi / 4, 1.1, np.pi / 2, 2.3]:
         c2, s2 = np.cos(2 * h), np.sin(2 * h)
+        # tau_h(Z_0 Y_1)
         t_zy = tau_op({((0, 3), (1, 2)): 1.0}, h)
         exp_zy = {}
         add_op(exp_zy, ((-1, 3), (0, 1)), s2)
@@ -109,6 +110,7 @@ def verify_lemma_2_1():
         for k in exp_zy:
             assert abs(t_zy[k] - exp_zy[k]) < 1e-13
 
+        # tau_h(X_0 Y_1)
         t_xy = tau_op({((0, 1), (1, 2)): 1.0}, h)
         exp_xy = {}
         add_op(exp_xy, ((-1, 3), (0, 1)), c2)
@@ -117,6 +119,7 @@ def verify_lemma_2_1():
         for k in exp_xy:
             assert abs(t_xy[k] - exp_xy[k]) < 1e-13
 
+        # Reflected: tau_h(Y_0 Z_1) and tau_h(Y_0 X_1)
         t_yz = tau_op({((0, 2), (1, 3)): 1.0}, h)
         exp_yz = {}
         add_op(exp_yz, ((1, 1), (2, 3)), s2)
@@ -185,6 +188,7 @@ def verify_theorem_2_2():
         c_ZX, c_XZ = tr4(np.kron(Z2, X2)), tr4(np.kron(X2, Z2))
         c_XY, c_YX = tr4(np.kron(X2, Y2)), tr4(np.kron(Y2, X2))
 
+        # Exact algebraic formulas for c_X0, c_ZZ, c_YY
         assert abs(abs(c_X0) - 0.25 * np.sqrt((1.0 - s) / (1.0 + s))) < 1e-13
         assert abs(c_ZZ + 0.5 * lam) < 1e-13
         assert abs(c_YY + 0.5 * lam) < 1e-13
