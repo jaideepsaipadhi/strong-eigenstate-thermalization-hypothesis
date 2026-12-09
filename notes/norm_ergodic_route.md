@@ -1345,3 +1345,31 @@ One gap to fix: the sign η is well defined only when gR is Hermitian, i.e. [g, 
 Minor: T is used both for the shift and for the number of time steps.
 
 **Scope.** As the author states, Theorem 2 rules out persistence of the unperturbed π/4 scar, not perturbed or non-perturbative invariant states.
+
+## R2.8 The two leg gliders commute, and leg independence equals light-cone Cesàro decorrelation of Z
+
+Notation: Q₊ := Cesàro WOT-lim Φ₊^s(Z₀), the mirror glider; Z̃⁻_s := Φ₊^s(Z₀).
+
+**Lemma S1.** [Φ^t(Z₀), T^k Φ₊^s(Z₀)] = 0 for all t, s ≥ 0 and k ≥ 0. Hence [Q₋, T^kQ₊] = 0 for k ≥ 0.
+*Proof.*
+- By 9fe7e11 Step 1, Z̃_t = A_t ⊗ Z₀ with A_t ∈ A_{≤−1}.
+- By its mirror image, Z̃⁻_s = Z₀ ⊗ B_s with B_s ∈ A_{≥1}.
+- k = 0: the two operators overlap only at site 0, both as Z₀, so they commute.
+- k ≥ 1: T^kZ̃⁻_s ∈ A_{≥1}, which commutes with A_t ⊗ Z₀ ⊂ A_{≤0}.
+- The WOT limits inherit the commutation. ∎
+
+For k = −1, −2 the commutation was also checked exactly (code/leg_signs.py) for t, s ≤ 3, but it is not proved. Note also that T^kQ₋ commute among themselves: |k| ≥ 2 by Lemma N, and k = ±1 because the product is 0.
+**Consequence:** {T^kQ₋, T^kQ₊} is an essentially commuting family, with adjacent products zero within each leg. There is no new orthogonality between the legs (kill: a leg-version of glider orthogonality).
+
+**Lemma S2 (formula for leg correlation).** Φ^{−t}Φ₊^s = T^{t+s}τ^{s−t}. So
+ ω(Φ^t(Z₀)Φ₊^s(Z₀)) = ω(Z₀ · T^{t+s}τ^{s−t}(Z₀)),
+and therefore
+ ⟨Ω, Q₋Q₊Ω⟩ = lim (double Cesàro over t, s) of C(a, b), where C(a, b) := ω(Z₀ T^a τ^b Z₀), a = t + s, b = s − t.
+The average runs over the **interior of the forward light cone** |b| ≤ a. In particular, t = s gives the pure spatial correlation ω(Z₀ Z_{2t}).
+
+**So leg independence for Z amounts to**
+ ⟨Q₋Q₊⟩ = z²  ⇔  the light-cone Cesàro mean of the spacetime Z–Z correlation C(a, b) equals z².
+This is a **two-point** mixing statement. It is strictly weaker than trivial tail (UE), which needs all multipoint tail events.
+At infinite temperature it holds: dual-unitarity makes C(a, b) = 0 off the light-cone edges, and the edge values decay for ergodic h (Bertini–Kos–Prosen).
+
+**Candidate attack on S2.** Use the glider structure to show z² ≤ ⟨Q₋Q₊⟩ ≤ something. Combined with the entropy bound R2.4 and the uncertainty on (Ỹ, R_h), the hope is to force z = 0 whenever the two-point light-cone mean factorizes. Open.
