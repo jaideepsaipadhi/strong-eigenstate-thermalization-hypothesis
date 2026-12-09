@@ -1,0 +1,32 @@
+# Strong ETH for the self-dual kicked Ising model: status (2026-12-09)
+
+Model: τ_h = Floquet step of the self-dual KIM (J = b = π/4, longitudinal field h). Target: every momentum eigenstate is thermal (infinite temperature) for every local observable, as L → ∞.
+
+## Proved (rigorous)
+| result | where |
+|---|---|
+| Every eigenvector: |⟨Z⟩| ≤ √((1+κ)/(3+κ)), κ = |cos2h| | notes/norm_ergodic_route.md |
+| Unconditional weak ETH: fraction with |⟨Z⟩| > δ ≤ 1/(Tδ²), T < L/2 | norm_ergodic_route.md |
+| Edge lemma, edge parity rule (m₂ = 1/T), light-cone anticommutation, F(1), F(2) = cos4h, F(3) = 2sin⁴2h − 1 | norm_ergodic_route.md |
+| Clifford point = F₂ cellular automaton; Chebyshev doubling lemma | norm_ergodic_route.md |
+| **Exact strong ETH, rate L^{−1/2}, all h: X₀, Z₀Z₁, Y₀Y₁** (anticommuting light-cone rays) | lightcone_strong_eth.tex (princeanand099) |
+| TI-invariant states: |ω(Z₀)| ≤ 1/2 (sharp at h = 0); ≤ ½√((1+|sin h|)/(1+3|sin h|)) | lightcone_strong_eth.tex, rank1 branch |
+| h = π/4: ω(Z₀) = 0 (Cantor set), strong ETH for q(σ) = 1 strings; TI scar ⟨X₀X₁⟩ = −1/4 | lightcone_strong_eth.tex |
+| Scars: h = 0 (⟨Z⟩ = 1/2), h = π/2 (⟨Z⟩ = 1/4); so sin2h·cos2h ≠ 0 is necessary | rank1 branch |
+| Universal (free) comparison model uniquely ergodic (Chatterji–Ruane RD + Abadie–Dykema) | norm_ergodic_route.md |
+| Lemma H (edge channels O(√n)), Lemma I (single-string orthogonality) | norm_ergodic_route.md |
+| Lemma K: Φ(A_{≥1}) = A_{≥1} ∨ ⟨Z₀, Z₋₁X₀, Z₋₁Y₀⟩ (one qubit per light-cone step, h-independent) | norm_ergodic_route.md |
+| Glider = non-central tail element of the light-cone filtration Φ^t(A_{≤0}); glider field commutes, τ-covariant | norm_ergodic_route.md |
+| **Exact frame recursion:** gliders = fixed points of (r_X, r_Y) ↦ Rot_{2h}(Wr_YW*, A Wr_XW*) | norm_ergodic_route.md |
+
+## Certified numerically (h = 1.1)
+- All eigenvectors (time-only bootstrap): |⟨Z⟩| ≤ .518 (11 sites). Exact worst eigenvector at L = 12: .254.
+- Momentum eigenstates (τ+σ bootstrap + exact zeros): |⟨Z⟩| ≤ .2747 (7 sites); collaborator's 5-site reflection-symmetric value .310. Exact worst momentum eigenstate: .133 at L = 10.
+
+## Ruled out
+Factorizing cluster expansion; small free cumulants; sign-definite cumulants; near-Clifford perturbation beyond d ~ 1/ε; disorder spectral gap; selection rule; alternating-sign cancellation; edge transfer; weak containment in the free model; frozen-core/evolved-seed recursions; effective q(h); Gaussian (mixed-q) reference; local Majorana generators of the left channel (none: no solitons).
+
+## The wall (final form)
+Single-site strong ETH for Z at generic h ⟺ no nonzero fixed point of the twisted-rotation operator
+  (r_X, r_Y) ↦ (s·Wr_YW* + c·A Wr_XW*, c·Wr_YW* − s·A Wr_XW*),  s = sin2h, c = cos2h, A = −Z₋₃σ₋₂,
+in the invariant GNS weak closure (equivalently, the weak tail of Φ^t(A_{≤0}) is central). Multi-site observables need the same input plus an induction on support.
