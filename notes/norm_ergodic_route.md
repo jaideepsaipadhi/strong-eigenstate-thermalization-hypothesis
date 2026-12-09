@@ -377,3 +377,16 @@ I maximized Re⟨Q, Π_W τ(Q)⟩_HS over traceless Q supported on an m-site win
 **Conjecture (verified m = 3, 5, 7).** For the self-dual KIM at any h, the windowed symmetrized Heisenberg map has top non-trivial eigenvalue **cos(π/(m+2))**, and its spectrum consists of path-graph values cos(πk/(m′+2)) for sub-windows. The most-conserved operator has leakage ≈ π²/(2m²) and Z-overlap decaying ≈ m^{−1/2}.
 **Interpretation.** These are ballistic **light-cone movers**, the operator fronts of dual-unitary dynamics. A window of m sites holds a front for ~m steps, giving free-particle-in-a-box modes. They exist for every h, including the non-ergodic Clifford point, so **Hilbert–Schmidt quasi-conservation cannot distinguish ergodic from non-ergodic h.** The Clifford obstruction (b_w stuck at 1/√3) is invisible in HS norm and lives entirely in the **operator norm / positivity**.
 **Consequence.** This settles which tools can work. Any HS/L² method (moments with HS norms, OTOC averages, the m₂ = 1/T weak-ETH theorem) is blind to the h-dependence that decides ergodicity. Strong ETH needs operator-norm information, which the coboundary bootstrap (an SDP, with positivity built in) provides. So the bootstrap is the right framework, and the wall is the operator-norm rate of b_w → 0.
+
+## Option 2: operator norm of the most-conserved modes, Clifford vs generic (2026-12-09)
+Top HS-mode Q₁ (HS-normalized), ratio ‖Q₁‖_op/‖Q₁‖_HS (1 for a Pauli string, ~2 for random):
+| m | h = π/4 (Clifford) | h = .3 | h = .6 | h = 1.1 |
+|---|---|---|---|---|
+| 3 | 1.130 | | | 1.307 |
+| 5 | 1.354 | 1.505 | 1.460 | 1.560 |
+| 7 | 1.546 | | | 1.690 |
+**Readings.**
+1. There is a contrast in the expected direction (Clifford modes are more Pauli-like), but it is only ~10–15% and **does not widen** with m. Both columns grow together toward ~2.
+2. The best approximately-invariant state such a mode can generate, ω = (1 + εQ₁)/dim with ε ≤ 1/‖Q₁‖_op, has ω(Z) ≈ ⟨Q₁,Z⟩/‖Q₁‖_op: .300 (Clifford) vs .275 (h = 1.1) at m = 7. **Both decay ~ m^{−1/2}.** So the ballistic modes are not the Clifford obstruction. The Clifford plateau b_w = 1/√3 is not produced by these modes at all.
+**Verdict: the hypothesis of Option 2 fails.** The Clifford obstruction is **algebraic, not spectral**: it is the exact anticommuting triple {Z, Z(1), Z(2)} (with F(1) = F(2) = −1), which forces 1/√3 exactly and is realized by a stabilizer-type invariant state. At generic h only the pair {Z, Z(1)} anticommutes exactly (Lemma F: no exact triples), and the bootstrap value at small windows sits at the pair-plus-correction value √((1+κ)/(3+κ)).
+**Refined picture of the wall.** b_w at generic h is governed by **approximately anticommuting families with a common invariant expectation**: operators O₁…O_k (built from evolved and new local strings) with ω(O_i) tied to ω(Z) and ‖{O_i,O_j}‖ small. An exactly anticommuting family of size k gives 1/√k. Lemma F caps exact families at 2, and the bootstrap's gains at 7 and 9 sites come from 5-site strings forming *approximate* larger families. b_w → 0 ⟺ such approximate families of unbounded size exist, with anticommutator defects summable in operator norm. That's a concrete combinatorial-algebraic target that the bootstrap optimizer is implicitly solving.

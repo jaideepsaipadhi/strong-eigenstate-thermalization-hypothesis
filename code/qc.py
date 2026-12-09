@@ -25,10 +25,10 @@ def S(v):
     T1=ptr(Ud@emb(Q)@U); T2=ptr(U@emb(Q)@Ud)
     R=(T1+T2)/2; R=R-np.trace(R)/Nb*np.eye(Nb); return R.ravel()
 L=LinearOperator((Nb*Nb,Nb*Nb),matvec=S,dtype=complex)
-vals,vecs=eigsh(L,k=8,which='LA',tol=1e-8)
+vals,vecs=eigsh(L,k=4,which='LA',tol=1e-8)
 idx=np.argsort(vals)[::-1]
 print('w=%d support %d:'%(w,m))
 for i in idx:
     Q=vecs[:,i].reshape(Nb,Nb); Q=Q/np.sqrt(np.real(np.trace(Q.conj().T@Q))/Nb)
     ov=abs(np.trace(Q.conj().T@Zc))/Nb
-    print('   lambda %.5f  leak 1-l %.5f  |<Q,Z>| %.4f'%(vals[i],1-vals[i],ov))
+    sv=np.linalg.svd(Q,compute_uv=False); print('   lambda %.5f  |<Q,Z>| %.4f  opnorm/HS %.4f  (Pauli string =1, Haar-like ~2)'%(vals[i],ov,sv.max()))
