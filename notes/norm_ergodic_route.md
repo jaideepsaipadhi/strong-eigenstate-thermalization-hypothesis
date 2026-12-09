@@ -1990,3 +1990,32 @@ The strings missed by both legs, e.g. Z⋯Z ends, must be reduced by exact τ^{�
 **Consequence for the map of remaining work.** The 24 → 17 → 5 residual cascade (R2.22–R2.24) collapses. Leg factorization and the apex family are **not** separate problems: all of width ≤ 3 strong ETH is implied by the single statement (E_gen), edge ergodicity on both light-cone legs for factor invariant states. The open problems are now:
  (i) (E_gen);
  (ii) the general-width reduction (induction on support using the criterion plus τ-relations).
+
+## R2.32 (E_gen) ⇒ strong ETH up to width 5 (linear closure; code/closure_under_Egen.py)
+
+**Inputs.**
+- Every Pauli string satisfying the pinned-edge criterion of R2.31, on either leg, is set to zero:
+ Φ-leg: σ₀ ∈ {X,Y} and (σ_last ∈ {X,Z}, or σ_last = Y with σ_{last−1} ∈ {I,Y});
+ Φ₊-leg: the mirror condition.
+- Single-site X and Y are covered: B = X₀ and B = Y₁ respectively.
+- Plus the exact relations ω(A) = ω(τ^{±1}A), T-invariance, and the ray ZZ.
+
+**Result.** The linear system has **zero free directions**: every Pauli class of width ≤ W is forced to zero.
+
+| h | W | classes forced to 0 | free directions |
+|---|---|---|---|
+| 1.1 | 3 | 48 / 48 | 0 |
+| 1.1 | 4 | 192 / 192 | 0 |
+| 1.1 | 5 | 768 / 768 | 0 |
+| 0.3 | 4 | 192 / 192 | 0 |
+
+**Which strings the criterion misses, and how the τ-relations reach them.** The strings missed by both legs are exactly two families:
+ (a) Z ⋯ Z (both ends Z);
+ (b) Y(X|Z) ⋯ (X|Z)Y.
+The exact relations τ⁻¹(Z_j) = −Y_j and τ⁻¹(X_j), τ⁻¹(Y_j) ∈ Y_{j−1}·(rotated Pauli)·Y_{j+1} rewrite each of them as a combination of killed strings. That is what the closure is doing.
+
+**Status.** "(E_gen) ⇒ strong ETH" is now verified for every observable supported on ≤ 5 consecutive sites, at h = 1.1 (and ≤ 4 at h = 0.3).
+- The computation uses floating-point SVD rank. A rigorous version would redo the rank computation in exact arithmetic over ℚ(cos 2h, sin 2h), or symbolically in (c, s).
+- The general-width statement is conjectured, with the proof route above: induction on support using families (a) and (b) and τ⁻¹.
+
+**Conclusion.** Modulo the general-width induction, **strong ETH for the self-dual KIM is equivalent in strength to (E_gen)**: edge-ray ergodicity, no Φ- or Φ₊-invariant vectors beyond Ω, in factor invariant states. Factor states suffice, because the strong-ETH targets are ergodic-decomposition-stable: if ω(A) = 0 in every factor component, then ω(A) = 0.
