@@ -2070,3 +2070,4 @@ This proof is consistent with the closure computations of R2.32 (no free directi
 
 So the entire strong-ETH problem for the self-dual KIM is **exactly** edge-ray ergodicity on both light-cone legs.
 The exceptional set E is precisely where (E_gen) fails. It contains (π/4)ℤ, where the explicit scars live.
+*Precision on (⇒).* If all invariant states are tracial, the only extremal state is ω_∞, and (E_gen) for ω_∞ means that Φ is ergodic on L²(A, tr). This holds when the dual-unitary edge correlations tr(P·Φ^tQ) Cesàro-vanish for all local P and Q. That is true for h off a countable set (edge channels mixing, lightcone_filtration P1), and it fails at the Clifford gliders. So the equivalence holds verbatim for h outside the countable set where the tracial edge channels have unimodular eigenvalues. The direction that matters, (⇐), holds at every h.
