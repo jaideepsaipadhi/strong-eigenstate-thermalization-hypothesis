@@ -223,3 +223,16 @@ Exact F(4) (degree-10 polynomial in c = cos2h): log|F(4)| = −6c² − 4c⁴ �
 - c > 0: |F(4)| ≤ e^{−6c²} holds for c ≤ .5 (.9412/.9418 at .1, …, .1328/.2231 at .5) and fails at c = .6 (.475 vs .115), beyond the radius set by the zero of F(4) near c ≈ .45.
 - c < 0 (which **includes h = 1.1**, c = cos 2.2 = −.589): it fails already at c = −.3 (.594 vs .583) and c = −.4 (.450 vs .383), driven by the odd terms.
 **Verdict.** "Every higher cumulant helps decay" is false as a global statement, so the perturbative horizon d ~ c^{−4} cannot be removed by a sign argument. Near-Clifford perturbation theory is now exhausted as a route to the full statement: it gives decay up to the horizon and no further. The remaining wall is genuinely non-perturbative, i.e. a mixing/contraction statement for the 4-replica (and, for F, 2-replica-pair) dynamics at fixed generic h.
+
+## Randomization: which version is meaningful (2026-12-08)
+**Time-random h is a dodge.** With h_t i.i.d. in time there is no Floquet operator and no eigenstates. Mixing of a random circuit says nothing about ETH. Rejected.
+**Static spatial disorder h_j is the meaningful version.** The circuit stays Floquet and dual-unitary for every h_j (fields are diagonal one-site gates). In the space–time dual picture, site j is a *dual time step*, so static spatial disorder becomes **i.i.d. randomness along dual time**. This is exactly the Bertini–Kos–Prosen setting (CMP 2021, SFF of disordered self-dual KIM, fixed t, L → ∞).
+**Key reframing, which applies to the clean model too.** The eigenstate bound |⟨n|Z_c|n⟩| ≤ ‖A_T(Z)‖ holds for **any** T < L/2, not just T ≈ L/2. So *ETH-diagonal → 0* only needs ‖A_T‖ → 0 as T → ∞ on the **infinite chain**, at fixed T independent of L. There is no Heisenberg time in this route. The difficulty is purely **uniformity of constants in T** (the operator norm of a time-average on the infinite chain), equivalently unique ergodicity of τ.
+**With static uniform disorder (h_j ~ U[0,2π)), `code/momd.c`, 4 realizations:**
+| T | m4·T² (x-normalized) | m6·T³ |
+|---|---|---|
+| 4 | 1.34–1.51 | 2.1–2.5 |
+| 6 | 1.40–1.49 | 2.3–2.7 |
+| 8 | 1.62–1.75 | 3.1–3.5 |
+These are below Kesten (1.875 at T = 8) and below semicircle, close to the clean h = 1.1 values (1.51, 2.88), with realization spread ~5–10%. Disorder makes the moments self-averaging but doesn't change their behaviour.
+**What disorder buys for a proof.** E_dis[m_{2k}] is the matrix element of a product of i.i.d. averaged 4-replica (more generally 2k-replica) **dual** transfer maps over the 2T+3 sites. The average projects onto Z-charge-balanced replica configurations at every site (random-phase mechanism, cf. Chan–De Luca–Chalker 2018 and BKP 2021). For each fixed T this averaged dual map is a finite object, and BKP-type methods give its gap. **Uniformity in T** (the dual "Hilbert space" is 2^{2T}-dimensional per replica) is the same open point as in the clean model, now in a setting with genuine averaging. Then the Moment Lemma in expectation plus Markov plus a union bound over sites would give: for typical disorder, every eigenstate has |⟨n|Z_c|n⟩| ≲ T^{−1/2} for all c, with T → ∞.
