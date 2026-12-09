@@ -1855,3 +1855,25 @@ This matches the two-site table and the collaborator's three-site relations.
 - XYX and XZX were not run within the time budget.
 
 These are floating-point optima, not certified with rounding and Lipschitz control. They show that the apex family is not saturated (|ω| < 1), but they are far from 0. Small-window coboundary relaxations are weak for observables sitting on the shared apex of both legs.
+
+## R2.28 Literature search for the missing tool (2026-12-09)
+
+**Quantum side.**
+- No theorem classifies the invariant states of a non-Clifford QCA. Even for Clifford QCAs, the literature (Schlingemann–Vogts–Werner arXiv:0804.4447; Gütschow–Uphoff–Werner–Zimborás arXiv:0906.3195) describes invariant stabilizer and quasifree states and glider and fractal classes, but gives no uniqueness theorem.
+- Dual-unitary ETH work (Fritzsch–Prosen arXiv:2103.11694; Alves–Fritzsch–Claeys, Quantum 2025) gives statistics of matrix elements and spectral functions, not every-eigenstate statements.
+- Vikram arXiv:2503.07729 proves thermalization in **almost all** states over finite times in dual-unitary circuits. That is typicality, not "all eigenstates".
+- Ampelogiannis–Doyon arXiv:2112.12730: ray ergodicity for almost every speed (R2.13–R2.14).
+- **Conclusion:** no existing quantum result supplies (E) or leg decoupling.
+
+**Classical rigidity for cellular automata (closest templates).**
+1. Host–Maass–Martínez: for a linear CA Φ with a (σ,Φ)-invariant measure, positive Φ-entropy plus ergodicity (for σ or the ℤ² action) implies Haar. This is the template for our P4 / Stage II. It is algebraic only.
+2. Pivato arXiv:0707.1408: for a linear CA, a Φ-invariant measure that is multiply σ-mixing must be Haar. The proof is "harmonic mixing" in Fourier: Φ^n spreads every character to large rank, and multiple mixing kills characters of large rank.
+3. Einsiedler: in the algebraic setting there are (σ₁,σ₂)-invariant measures with every intermediate directional entropy. So positive entropy alone is not enough even classically. This matches our Clifford scars.
+4. Sablik arXiv:math/0510564: rigidity for algebraic bipermutative CA. Bipermutativity is the classical shadow of dual-unitarity.
+
+**Most promising transplant: Pivato's mixing route (quantum version).**
+- The hypothesis maps well. A factor invariant state is multiply T-mixing: uniform clustering iterates to k-point clustering for local observables at mutually large separations. This is exactly "multiply σ-mixing".
+- The mechanism partly maps. Φ^t spreads Z₀ to strings of growing support, the analogue of Φ^n(χ) having growing rank. At the Clifford gliders it fails, and that is where the scars are.
+- **Obstruction.** Classically, Φ^n(χ) is a single character. Quantumly, Φ^t(Z₀) = Σ_Q c_Q Q is a superposition with Σ|c_Q| growing exponentially in t (stabilizer ℓ¹-norm, i.e. magic). Then |ω(Φ^tZ₀)| ≤ Σ|c_Q||ω(Q)| needs ω(Q) to decay faster than that growth. Factor clustering gives no rate. So the quantum Pivato argument needs a **quantitative trade-off between operator magic (ℓ¹ growth of the Pauli expansion along the light-cone edge) and the clustering rate of ω**.
+- At the Clifford points, ℓ¹ = 1 but the rank stays bounded (gliders). At generic h the rank grows but so does ℓ¹. The theorem needed is that the two cannot both be balanced against a non-tracial factor state.
+- This is a concrete new target: **(P-Q) a quantum harmonic-mixing lemma for the light-cone edge.** It is not in the literature.
