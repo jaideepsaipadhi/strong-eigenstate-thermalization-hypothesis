@@ -36,3 +36,23 @@ Two-site O = Z_cX_{c+1} (`code/tavg2.c`), T = 2…7: h = 1.1: .891 .860 .837 .82
 - The profile is **palindromic** (t ↔ T−1−t): the time-reversal symmetry of the self-dual KIM is used to build an echo-like state.
 - **The cost sits in the middle of the time window and grows with T:** the minimum of the profile falls .65 → .59 → .50 for T = 5, 7, 9, while the endpoints stay at .66. That is the signature expected from decay (revivals become harder to sustain over longer windows), not from a stable invariant limit object, which would have a flat profile.
 Tentative conclusion: evidence leans toward decay (unique ergodicity at h = 1.1), but the rate is slow. A clean test is the profile minimum at T = 11 (predicted ≲ .45 if the trend continues).
+
+## The estimate: free-probability law for ‖A_T‖ and a trace-moment reduction (2026-12-08, `code/mom.c`)
+**Observation: λ_max(A_T(Z)) follows the free (Kesten) law.** For T free symmetric involutions u_t (u_t² = 1, τ(u_t) = 0), ‖(1/T)Σu_t‖ = 2√(T−1)/T. Compare with the measured values at h = 1.1:
+| T | 6 | 7 | 8 | 9 | 10 | 11 |
+|---|---|---|---|---|---|---|
+| measured | .676 | .646 | .623 | .602 | .579 | .564 |
+| 2√(T−1)/T | .745 | .700 | .661 | .629 | .600 | .575 |
+| ratio | .91 | .92 | .94 | .96 | .965 | .98 |
+The ratio climbs toward 1. **The time-evolved spins {τ^t(Z_c)} behave like asymptotically free involutions, in operator norm.** That predicts ‖A_T‖ ≈ 2/√T → 0, i.e. decay, not saturation. At h = 0 the law fails (flat 1/√2: the gliders create commuting families).
+**Rigorous reduction (trace method).** A_T lives on n = 2T+3 qubits, so for every k,
+ ‖A_T‖ ≤ (2^n m_{2k})^{1/2k},  m_{2k} := 2^{−n} Tr A_T^{2k}  (infinite-temperature 2k-point functions of τ^t(Z)).
+**Moment Lemma (target).** At generic h, m_{2k} ≤ e^{o(k)} C_k T^{−k} for all k ≤ T (C_k = Catalan, i.e. free/non-crossing domination).
+**Theorem (conditional on the Moment Lemma).** Taking k = T gives ‖A_T‖ ≤ (4 + o(1))/√T, and hence, for every eigenstate |n⟩ of the self-dual KIM on a ring of L sites (T = ⌊L/2⌋),
+ **|⟨n|Z_j|n⟩| ≤ (4 + o(1))·√(2/L).**
+The same works for any local O (with constants depending on its support).
+**What is proved and what is checked.**
+- m₂ = 1/T **exactly**: the two-point functions ⟨Z τ^d(Z)⟩_∞ vanish for d ≥ 1, because the single-site edge channel kills traceless operators (proved earlier: E_1 spectrum {1, 0, 0, 0} for every h). Numerically m₂T = 1.000.
+- m₄T⁴ = 21.1, 50.6, 96.5 at T = 4, 6, 8 (h = 1.1), *below* the free values 28, 66, 120 (and far below the classical 40, 96, 176). m₆T⁶ = 133, 533, 1471 vs free 232, 876, 2192. Low moments sit at or below free.
+- Low moments do **not** distinguish h = 0 (m₄T⁴ = 23.9, 60, 112, also ≤ free). The difference between chaotic and glider dynamics enters only at order k ~ T, where gliders produce rare commuting families whose contribution, weighted by 2^n, keeps the norm at 1/√2. **So the Moment Lemma is precisely a statement about 2k-point infinite-temperature correlators at order k ~ T**: exclude "crossing" (commuting-family) contributions of total weight ≥ 2^{−n}. In dual-unitary circuits such correlators are contractions of a folded network with 2k replicas, where non-crossing pairings are the leading diagrams (cf. the free-probability ETH literature and Fava et al. on free independence from chaotic evolution).
+**Status.** This is the most concrete form of the problem yet. Every-eigenstate thermalization with an explicit rate L^{−1/2} follows from a combinatorial bound on multi-time correlation functions of a single spin, with no eigenvectors, nothing past the wrap, and a precise failure mechanism at h = 0. The Moment Lemma at k ~ T is open.
