@@ -1922,3 +1922,31 @@ By R2.29, any proof must use the transverse coupling. The relation F(k,1) = T²F
  (c) indefinite commutation inside the cone, controlled by h;
  (d) the KIM's algebraic relations, e.g. domain walls in one direction equal rotated (Ỹ/R) operators.
 (E) is mean ergodicity of (a) along one axis. A classical field satisfying (a), (b), (d) without (c) can violate (E), as at the Clifford points. So the proof must use (c) **quantitatively**: the non-commutativity inside the cone at generic h has to obstruct fluctuating line-means.
+
+## Proofreading pass on the collaborator's latest notes (2026-12-09)
+
+**Fixed since the last referee pass, and checked.**
+- Dyadic case of "no local chiral eigenoperators" (edge_compression md, Prop 3). The algebra is correct:
+  Φ(U′) = (V₀ − iU₁) + Z_a(V₁ − iU₀) = −cU′ − isZ_aU′ = −e^{2ihZ_a}U′.
+  P(N−1)(ii) applies to [a+1, b] with edge factor Z_a. The theorem now holds for every h with sin 2h ≠ 0.
+- Bochner–Riesz abstract now says "e^{∓ik}-weighted". Prop 4 correctly identifies the u₀ = 0 statement with glider orthogonality, and gives the h = 0 scar as the counterexample to unweighted zero mass.
+
+**Still open in rotated_kw_reduction_and_glider_variance_bounds.tex.**
+1. The claim "in particular every pure injective TI MPS of arbitrary bond dimension" appears in the abstract (l.36), the theorem (l.100) and the proof (l.126), and is still unjustified. The chiral qubits C_k are spread over [−2k−1, 0], so a spatial MPS need not restrict to a Φ-primitive finitely correlated state on the chiral chain. Either prove the inheritance or delete the clause. Bond dimension χ = 2 is separately covered in clifford_phase_portrait…tex.
+2. Glider-variance proof, step (2): add one sentence stating that for m(ν) > 0 the ℤ₂ skew product is non-ergodic, because ergodicity would force Cesàro s̃ → E s̃ = 0, contradicting Cesàro s̃ = η·G_Y with |G_Y| = m. So every ergodic component has |E s̃₁| = m.
+3. Add a remark that the resulting |ω(Z₀)| bound (0.445 at h = 1.1) is weaker than the rank-one bound (0.359) and the W=8/9 certificates except near h = π/8 and π/4. The new content is the bound on the second moment ω(Q₋²).
+
+**edge_compression_and_dyadic_closure.md, Theorem 2(1).**
+- "‖M_n(h)‖ = 1 for every n" is proved only for n = 1, and checked numerically for n ≤ 3. Either give the general argument or label it numerical.
+- The general argument is easy: L_1^anti embeds into L_n^anti as Y_{−1}Z₀ ⊗ (identity on the rest of the commutant), and has zero leakage.
+
+**Quick pass on the two notes not yet refereed.**
+- clifford_phase_portrait_and_mps_rigidity.tex
+  - Chiral involution ΣU_hΣ = (−i)^L U_h† on even rings is consistent. The ZZ term maps to YY with the opposite sign, and e^{−iπ/2Σ_jY_jY_{j+1}} = (−i)^L on a ring of even length, since ΠY_j² = 1.
+  - Not yet checked: the sign of the field term under the π/2 X-rotation.
+  - The exact sup at h = π/2 being ¼ agrees with our scar table.
+- wide_band_subquarter_and_analytical_certificates.tex
+  - The h-factorization M_W(h) = M_const + e^{ihH_Z}Ke^{−ihH_Z} follows from U_h = U_X·U_ZZ·e^{−ihH_Z}.
+  - The band certificate |ω(Z₀)| ≤ 0.2499 on [0.899, 1.337] is the strongest numerical result in the repo.
+  - The near-Clifford analytic bound applies only for |sin 2h| ≤ 0.034 and sits above the exact π/2 value ¼, as it must.
+  - Not re-run here.
