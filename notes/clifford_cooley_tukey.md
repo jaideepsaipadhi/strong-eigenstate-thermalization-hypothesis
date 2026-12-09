@@ -118,3 +118,20 @@ Hence the averaged FUP holds with **R_L(t) ≤ 2^{-L/4} for all h** (log₂R/L �
 - **Pre-wrap window L/4 < t < L/2: the averaged FUP holds with the exact Haar value for every h (solvable-state duality).** But this window cannot separate π/4 or h = 0 for Stage I purposes (the earlier constraint: separation needs t ≥ L).
 - **The chaos-separating regime is exactly the post-wrap regime t ≥ L**, where infinite-volume solvable-state tools say nothing and finite-ring revivals (integrable at h = 0, Clifford at π/4) must be excluded by chaos.
 Net: solvable states settle the pre-wrap regime completely. The core is now precisely **"no revivals after the wrap at generic h"**, a finite-ring, t ∈ [L, 2L] statement, which is what the Cooley–Tukey tree controls at π/4 and must control off it.
+
+## Post-wrap regime: R(t) for t ≫ L, and the duality link to eigenstates (2026-12-08)
+Data, L = 12, R(t) = averaged return (16 samples); Haar = 2^{-6} = .0156:
+| t | 12 | 18 | 24 | 25 | 30 | 36 | 37 |
+|---|---|---|---|---|---|---|---|
+| h=0 | 1 | .5 | 1 | .0156 | .5 | 1 | .0156 |
+| π/4 | .25 | .0625 | **1** | .0156 | .0625 | .25 | .0156 |
+| 0.7 | .118 | .068 | .304 | .014 | .022 | .056 | .021 |
+| 1.1 | .022 | .021 | .023 | .021 | .020 | .021 | .023 |
+- h = 0 and π/4: **exact periodic revivals in t** (finite-order or commensurate dynamics on the ring: R = 1 at t = 12, 24, 36 at h = 0; at π/4, U^{24} acts trivially on X). Odd t gives exactly Haar.
+- **h = 1.1: R(t) is t-independent (≈ 1.3 × Haar) for all t ≥ L.** No revivals, already converged to a plateau.
+- h = 0.7 at L = 12 (≡ 0 mod 4) fluctuates: the symmetry-sector effect.
+**The plateau is an eigenstate quantity.** For non-degenerate quasi-energies, the long-time average of R equals
+ R̄ = (1/|X|) Σ_{m,n: θ_m = θ_n} |⟨m|P_X|n⟩|² = (1/|X|) Σ_n ⟨n|P_X|n⟩² (+ degenerate-pair terms),
+i.e. the mean-square eigenstate expectation of the projector P_X. The Haar value corresponds to ⟨n|P_X|n⟩ ≈ |X|/N for all n (ETH for P_X). **So the t → ∞ plateau is precisely an ETH diagnostic: the Heisenberg-time quantity we cannot reach directly.**
+**Duality mechanism (the key observation).** In the folded dual picture, the original time t becomes the dual *chain length*, and the original ring size L becomes the dual *periodic time*. So t → ∞ at fixed L is a **thermodynamic limit of the dual circuit at fixed dual time L**, with projector insertions at the two ends of the dual chain. If the dual bulk transmits nothing between the ends (crossings suppressed like λ^t at generic h; unimodular dual modes, i.e. gliders, at h = 0; exact Clifford transport at π/4), the plateau **factorizes into two single-end dual problems of dual time L**, independent of t. The h = 1.1 data (flat in t) are consistent with this; h = 0 and π/4 (periodic revivals) are exactly the cases with non-decaying crossings.
+**Why this matters.** It is the mechanism Bertini–Kos–Prosen use for the SFF (a thermodynamic-limit quantity of one circuit equals a finite-time quantity of its dual), here applied to an *eigenstate* diagnostic: **the Heisenberg-time plateau of R becomes a fixed-dual-time, infinite-dual-volume problem**, controlled by the unimodular spectrum of the dual column transfer matrix with end insertions. The new core lemma: at generic h, the only unimodular dual modes are the trivial ones, so the plateau equals the one-end factor squared, and that factor can be computed from dual dynamics up to dual time L (no Heisenberg time). Caveats: Bertini–Kos–Prosen average over random longitudinal fields and prove odd t only. Fixed uniform h and the symmetry sectors (L ≡ 0 mod 4, translation/reflection degeneracies) need separate treatment.
