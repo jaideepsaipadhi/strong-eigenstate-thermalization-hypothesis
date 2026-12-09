@@ -2239,3 +2239,15 @@ Let ω be (T,τ_h)-invariant, C(t) := ω(Z̃₀Z̃_t) the edge autocorrelation (
 - Clifford check: at h ∈ (π/4)ℤ the phases are 4th roots of unity and can telescope across lines; the scars are such coboundaries.
 
 Next: derive the m = 2 identity exactly (ordering of W-type operators on overlapping sites), verify on eigenstates, then attempt the conditional-mean estimate.
+
+## R2.43 RETRACTION of the R2.42 "all transverse orders + clustering" route
+
+Deriving the m = 2 identity exposed that the route is vacuous.
+- Exact: T⁴(Z̃_{k+2}) = Z̃_k·Φ^k(W)·T²(Φ^{k+1}W), so C(t) = ω(Z̃₀Z̃_t·W·T²(ΦW)·Φ^t(W)·T²(Φ^{t+1}W)).
+- But T^{2m}Φ^m = Φ₊^m, so the m-th identity is nothing but **Φ₊-invariance of ω applied to Y := Z̃₀Z̃_t**: C(t) = ω(Φ₊^m(Y)). It is a one-point function, constant in m; there is no correlation to decay and clustering has nothing to act on.
+- The "product of independent far-line phases" picture is also wrong at the operator level: the line-3 phases are not functions of a commuting count. Example: T²(R^{(1)}) = R^{(0)}·e^{2ih·Z₀W}, which does not commute with W̃. The dressing operator Y·Φ₊^m(Y) is nested, overlaps the near region for every m, and does not factor into near × far.
+- **Kill:** R2.42 route. **Constraint:** T^{2m}-identities for Z̃-correlators are Φ₊-invariance in disguise; they add nothing beyond m = 1 combined with (E_gen) for the other leg.
+
+What survives from this thread (all exact and checked): the angle-walk solution θ_k = 2h·S_k (R2.37), the transverse recursion (R2.38–39), the dephasing identity (R2.41), its sector form and |C(1)| ≤ |cos h| (R2.42 first half), and the numerical picture that the glider-conditioned neighbouring count is diffusive with damping |cos 2h| per step (R2.40).
+
+One honest by-product: with V_m := Y·Φ₊^m(Y), ω(Y·V_m) = C(t) for all m while Cesàro_m ω(V_m) = ‖P_{Φ₊}YΩ‖² (= C(t)² if Φ₊ is ergodic). So "Y independent of its own Φ₊-dressing" would force C ∈ {0, ±1}; the content of (E) is again a decoupling between the two legs, here between Y and Φ₊^m(Y)Y.
