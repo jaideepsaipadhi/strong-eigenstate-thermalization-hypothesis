@@ -1807,3 +1807,21 @@ The rotated-KW verification script passes. The edge-compression script exceeded 
 - Spectral nesting is correct: Φ preserves A_{(−∞,−2k]}, so tr_{[−2n+1,−2k]} intertwines. This matches my R2.19 numerics (monotone in n).
 - Nilpotency at π/4 via the no-local-glider theorem is correct.
 - Consequence: ρ(M_n(h)) is non-decreasing. So a uniform HS edge gap at small h (my 0.825 → 0.917 → 0.938 at h = 0.3) holds iff the limit stays below 1. It cannot be rescued by non-monotonicity.
+
+## R2.25 Self-duality route (lightcone_filtration (b)): killed, with reason
+
+**Hope.** Space–time self-duality of the KIM swaps the two light-cone filtrations. It might therefore turn into an entropy identity relating h_β, h_γ, s and ι for an invariant state.
+
+**Why it fails.**
+1. Self-duality is a symmetry of the **spacetime tensor network** (the rotated circuit is again a KIM), not an automorphism of the quasi-local algebra A. It therefore does not act on the state space of A.
+2. An invariant state ω enters correlation functions ω(A·T^xτ^tB) as a boundary condition at t → −∞. After a 90° rotation it becomes a boundary condition at x → −∞, i.e. an **influence functional** on the temporal chain. That is not a (T,τ)-invariant state of the dual model.
+   - At infinite temperature the influence functional is the perfect dephaser, which is exactly why dual-unitary computations close.
+   - For a general non-tracial ω, there is no canonical dual invariant state to compare with.
+3. A 90° rotation maps the light-cone lines x = ±t to x = ∓t. So it permutes the legs {β, γ} (equivalently, it is reflection R up to time reversal). For a fixed ω this only gives h_β(ω) = h_γ(ω∘θ) for an anti-automorphism θ. That relates two different states and gives no identity for ω itself.
+
+**Constraint.** Self-duality controls quantities linear in the tracial state (dual-unitary correlations, spectral form factor). It cannot see the non-tracial boundary data where gliders live, so any use for (E) or ι would need a separate theorem identifying the dual influence functional of ω. Kill.
+
+**Global status after R2.1–R2.25.** Every route — glider algebra, central decomposition, symmetry, entropy and uncertainty, cross-direction orthogonality, clustering, edge spectra, linear closure, rays, self-duality — reduces the remaining strong-ETH content to:
+ (i) (E) / the chiral–tag decoupling, i.e. no fluctuating edge glider in non-tracial invariant states;
+ (ii) the 5 apex directions (XIY, YIX, XAX).
+The new unconditional tools available for (i) are the collaborator's Ψ_h (tag-free on the even sector), the glider-variance bound G < ½, and Lemma U + Theorem L′.
