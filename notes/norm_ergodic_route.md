@@ -2298,3 +2298,21 @@ i.e. an Ising spin and its disorder string. So ‖Σ_{a≤N}u_a + Σ_{j≤N}v_j�
 - **Constraint.** Any proof of (E) must use at least three lines (x = 0, 1, 2), where the first h-dependent, indefinite commutators appear — exactly the pairs (a, j) with j ≥ a + 2 at distance two.
 
 **By-product.** For B_t := Z̃₀Z̃_t (t ≥ 1): {B_t, T(B_t)} = 0 (three commuting pairs, one anticommuting). Hence C(t)² + C(t)² ≤ 1, i.e. **|ω(Z̃₀Z̃_t)| ≤ 1/√2 for every t ≥ 1**, every h, every invariant state — the first unconditional bound on the whole edge autocorrelation (equivalently on all Ỹ-block expectations ω(Ỹ₁⋯Ỹ_t)).
+
+## R2.47 The three-line algebra made explicit; why no finite number of lines can prove (E)
+
+**Explicit model.** Lines 0, 1, 2 generate (up to a parity at chiral site 0) the algebra chain ⊗ M₂(tag), where the chain is ⊗_{k≥0}C_k with r_i := R^{(i)} diagonal, and the tag qubit is spanned by (W, W̃, Z₁) (W, W̃ anticommute, WW̃ = −iZ₁, all commute with the chain):
+ line 0: ζ⁰_a = Z̃_a (flips r_a);
+ line 1: ζ¹_j = s_j(r)·Z₁, s_j = ∏_{i<j}(−r_i);
+ line 2: ζ²_{k+1} = −Z̃_k·W(2h·S_k(r)), W(θ) := cos θ·W + sin θ·W̃, S_k = Σ_{j≤k}s_j.
+Checks: (line 1, line 2) satisfy the same Ising order/disorder relation as (line 0, line 1) (anticommute iff j ≤ k), as T-covariance requires.
+
+**(E) as a marginal problem.** T maps alg(lines 0,1) isomorphically onto alg(lines 1,2). A (T,τ_h)-invariant state restricts to a Φ-invariant state μ on the Ising-pair algebra whose copies on (0,1), (1,2), (2,3), … are marginals of one state on all lines. So:
+ (E) ⇔ every Φ-invariant Ising-pair state μ that extends to a T-invariant state on the infinite stack of lines, with twist 2h between next-nearest lines, has zero order parameter.
+This is a quantum marginal (monogamy) problem; its n-line truncations are exactly the width-W SDP relaxations already computed.
+
+**Correction to R2.46's closing suggestion.** A finite number of lines cannot prove (E): the collaborator's certified values are strictly positive at every finite width (≈ 0.31 at W = 5, 0.24 at W = 8, 0.227 at W = 9 for h = 1.1, decaying only like W^{−0.5}), and his Anderson-lifting obstruction shows |ω(Z₀)| → 0 needs unbounded range. Three lines are *necessary* for any h-dependence, not sufficient. A proof must be a genuinely infinite-stack (thermodynamic) argument.
+
+**Heuristic transport rule from the explicit model (not a theorem).** For unimodular λ let Q^x_λ := Cesàro_k λ^{−k}ζ^x_k (twisted glider on line x; λ = 1 is the glider). On a sector where line 1 has glider value g and bounded fluctuation (S_k = gk + O(1)), the line-2 formula gives
+ Q²_λ ≈ −[dressed Q⁰ at frequencies λ·e^{±2ihg}]·(tag),
+i.e. **a glider of value g on the middle line shifts the Φ-frequency by ±2hg between the outer lines**; with g = 0 and unbounded fluctuation the dressed field has no point spectrum and nothing is transmitted. For irrational hg/π a persistent configuration would need weight on infinitely many frequencies with total weight ≤ 1. Making this rigorous requires controlling S_k − gk, which is the same count-fluctuation problem as (C1)/(C2).
