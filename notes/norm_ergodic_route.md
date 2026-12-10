@@ -2871,3 +2871,43 @@ Random-subspace scale at L = 14: ≈ 0.02. (With the multiplet kept, YZ_stag →
   scar and a single-site disproof; a slow decay to zero is equally consistent. L = 16, 18 would discriminate and were not run.
 - This is where the remaining non-thermal weight of the degenerate eigenspace sits: not in T-invariant observables (R2.56) but
   in the k = 0 ↔ π coherences.
+
+## R2.69 Arbitrary centre (any unit cell, infinite centre): central exclusion theorem and what it reduces (S) to
+
+Setting: ω extremal (T,τ_h)-invariant, GNS (π, H, Ω), centre 𝒵 = L^∞(X, μ) with the ergodic ℤ²-action, ω = ∫ω_x dμ(x) the central
+(factor) decomposition, ω_{gx} = ω_x∘g⁻¹. No assumption that X is finite.
+
+**Hypothesis (E_c^n), "edge ergodicity modulo the centre".** Every U_Φ^n-invariant vector lies in cl(𝒵Ω) (and the same for Φ₊).
+For finite centre with stabiliser ⊇ nℤ² this is exactly the collaborator's E^n (components Φ^n-ergodic). It is the natural form of
+(E_gen) for non-factor states; ω_h satisfies the version we could check (its Φ-invariant vectors are central, R2.57).
+
+**Theorem (central exclusion).** Assume (E_c^n) for Φ. Let ℐ_n be the Φ^n-invariant σ-algebra of (X, μ) and, for a string P,
+p_n(x) := 𝔼[ω_·(P) | ℐ_n](x) — the expectation of P in the state averaged over the Φ^n-ergodic class of x. Then for μ-a.e. x and every
+site a: **either a_n(x) = 0 for all A ∈ 𝒜_a, or b_n(x) = 0 for all B ∈ ℬ_a** (𝒜_a, ℬ_a as in R2.61). Same for Φ₊ with 𝒜′_a, ℬ′_a.
+*Proof.* Under (E_c^n) the projection onto U_Φ^n-fixed vectors is the conditional expectation E_n of L²(X) onto L²(ℐ_n), and the
+component of π(B)Ω in cl(𝒵Ω) is the function x ↦ ω_x(B). For real f ∈ L^∞(ℐ_n) (a central, Φ^n-invariant, self-adjoint element) and
+Pauli A ∈ 𝒜_a, B ∈ ℬ_a: fA anticommutes with Φ^{nt}(B) for all t ≥ 1, so ω(fAΦ^{nt}B) ∈ iℝ, while its Cesàro mean tends to
+⟨E_nπ(A)fΩ, E_nπ(B)Ω⟩ = ∫ f·a_n·b_n dμ ∈ ℝ. Hence ∫ f a_n b_n dμ = 0 for all such f, so a_n b_n = 0 a.e.; countably many pairs. ∎
+
+**Corollaries.**
+1. *Finite centre, any unit cell.* ℐ_n is everything, so the dichotomy holds for each component: R2.61 and the collaborator's
+   starting point for every n, now from one statement.
+2. *Symmetry breaking must be visible on a light ray.* If (E_c^1) holds on both legs and Φ and Φ₊ both act ergodically on X, then
+   a_1 ≡ ω(A): the dichotomy is R2.31's, R2.33 applies, ω = tr, so X is a point. Hence **every non-factor extremal invariant state
+   (satisfying E_c) carries a non-constant central function invariant under Φ or under Φ₊.** In ω_h: the sublattice indicator.
+3. *Infinite centre.* The only part of the centre that matters for the exclusion pattern is Y := X/ℐ (Φ-invariant classes) with its
+   ergodic T-action: the label ℓ(y) ∈ {L, R} at site 0 gives the label at site a as ℓ(T^{-a}y), i.e. the spatial pattern of
+   alternatives is the ℓ-coding of a T-orbit in Y. If Y is finite (|Y| = n, T cyclic) the pattern has spatial period n even when X is
+   infinite; if Y is infinite the pattern is an aperiodic stationary sequence. A centre on which Φ^n and Φ₊^n are ergodic for all n
+   (irrational-rotation or weakly mixing type on both legs) is excluded by Corollary 2.
+
+**What (S) is now.** Under (E_c), every non-factor extremal state is described by: an ergodic system (X, T, τ), the two factors
+Y = X/ℐ_Φ and Y₊ = X/ℐ_{Φ₊}, measurable labels ℓ: Y → {L,R}, ℓ₊: Y₊ → {R′,L′}, and the class-averaged states, subject to the
+kill sets and the exact relations ω_{τx}(A) = ω_x(τ⁻¹A). The n × n analyses (R2.62, the collaborator's n = 2, 3 automaton) are
+the special cases X = ℤ_n². All of them are quotients of one universal problem: label fields on the free orbit ℤ² with the same
+local rules. A local forcing lemma there ("a non-tracial point forces the class-D or class-Z pattern on its neighbours") would
+settle every unit cell and every infinite centre at once; nothing of that kind is proved. His 4 unresolved 3 × 3 orbits are the
+first place such a lemma could fail.
+
+**Not achieved.** No unit cell n ≥ 3 is closed, infinite centre is restricted (Corollaries 2–3) but not excluded, and everything
+is conditional on (E_c), which is as hard as (F).
