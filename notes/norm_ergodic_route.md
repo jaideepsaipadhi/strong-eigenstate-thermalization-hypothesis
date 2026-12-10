@@ -3164,3 +3164,31 @@ superpositions were found; this is a thin search and says little.
 isolated objects: dimer scar, its reflection, the bond-dimension-2 state (each with its T, U orbit). Whether there are
 finitely many, a sequence in the bond dimension, or more, is open; the collaborator's step map on (u_L, Q, u_R) is the tool
 to settle it for class-D matrix-product states.
+
+## R2.76 Referee of the bond-dimension-2 uniqueness theorem; an unconditional orbit-average bound on sublattice magnetisation
+
+**1. Collaborator's `notes/classD_mps_D2_uniqueness_classification.tex` (eed667d).** Read line by line; symbolic script passes.
+- Type A / Type C dichotomy for D₀ = 2: exhaustive (checked the three ways the joint eigenspaces of X_r, X_ℓ can fall).
+- Lemma "no A–A": correct (u_{L,1} = e^{iβN} for an involution N, so spec(ℓ₁) = {te^{±iβ}}, a conjugate pair only if t² = 1).
+- Lemma "no C–C": the proof asserted twice that Type C forces r₀ (resp. r₁) to be the scalar ±I; Type C only gives eigenvalues in
+  {±1}, possibly distinct. Both extra subcases are eliminated by a spectral argument (u_{L,1} scalar forces r₀ scalar in the first;
+  spec(u_{L,2}) = {εt^{∓1}} ≠ spec(u_{L,0}) in the second). **Repaired in his file** (Cases 2a/2b, dated note).
+- Main case C–A and the symbolic elimination of 7 of the 8 candidates: follows; the survivor is φ⁽²⁾_h.
+- Scope: uniqueness is *within class D* and rests on Theorem 3.1 of his previous note (unitary Kraus form and the one-step
+  criterion), which I have not refereed. Independent support: my numerical search over the Kraus form with u_L, Q, u_R ∈ U(2)
+  (R2.75) found exactly the same list.
+
+**2. Does the π/4 anticommuting-clique argument survive at generic h?** For any (T²,τ_h²)-invariant state φ and any orbit elements
+Q_i = T^{2r}τ_h^{2t}(Z₀): |φ(Z₀)| ≤ λ_max(n⁻¹ΣQ_i). Uniform weights, exact on a 10-site window (`code/orbit_average_bound_Z0.py`):
+
+| operators | h = 1.1 | h = 0.37 | h = π/4 |
+|---|---|---|---|
+| Z₀, τ^{±2}Z₀ | 0.800 | 0.926 | 0.577 |
+| + T^{±2} translates (9) | 0.727 | 0.854 | 0.571 |
+| + τ^{±4}Z₀ (11) | 0.646 | 0.817 | 0.530 |
+
+- These are unconditional bounds on the sublattice magnetisation of any state invariant under two steps and two-site shifts
+  (no exclusion hypothesis): e.g. |φ(Z₀)| ≤ 0.646 at h = 1.1. They improve with more operators, slowly.
+- At π/4 the three-operator value is his 1/√3. At generic h there is no exact anticommutation inside the (T²,τ²)-orbit: the only
+  exact sign rule (R2.46) links adjacent light-cone lines, which are related by odd powers of T and τ; lines two apart have
+  h-dependent, indefinite commutators. So his clique mechanism has no exact analogue; whether the bound tends to 0 is open.
