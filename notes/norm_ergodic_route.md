@@ -2820,3 +2820,23 @@ extended to an arbitrary 2-site zero, and it is the first classification stateme
 components (those would be new scars). A proof needs the window-6 closure done exactly in (cos 2h, sin 2h, k) — finite but not
 done. Zeros that first appear at 4 sites (as for the T-invariant ω_h itself) are not settled; nothing here touches factor
 states with zeros only at large size, or class (b).
+
+## R2.67 Exactly which observables the scar violates (the disproved set), and what is left to disprove or prove
+
+**Dimer tables.** In ψ_h a dimer (2m,2m+1) has Pauli expectations (first,second): YZ = 1, ZX = sin 2h, ZY = cos 2h, XX = cos 2h,
+XY = −sin 2h, all other non-identity pairs and all single-site Paulis 0. ψ_h∘τ carries the reflected table on odd bonds.
+**Rule.** For a Pauli string P, ω_h(P) = ¼ Σ over the four (alignment, table) choices of ∏_{dimers} (table entry), a dimer
+contributing 1 if empty and 0 if half-occupied. Checked against the exact state for all 768 strings of width ≤ 5 (h = 1.1,
+code/scar_violation_set.py): 0 mismatches.
+
+**Disproved set 𝒟.** ω_h(P) ≠ 0 only if the support of P is a union of adjacent pairs of one alignment, each pair carrying an
+entry of the table. Width ≤ 5: XX (½cos 2h), XY, YX (−¼ sin 2h), XZ, ZX (¼ sin 2h), YZ, ZY (¼(1+cos 2h)), 41 strings of width 4, none
+of width 1, 3 or 5. Strong ETH is false, at every h, on 𝒟.
+
+**Not touched by the scar (ω_h(P) = 0 exactly).** Every single-site observable; YY, ZZ; every string with a run of odd length
+(all odd widths, XIX, …); every string whose pairs carry a zero entry. For these, strong ETH is still open, and RC says it holds.
+
+**How to disprove more.** A further counterexample must be an invariant state that is non-zero somewhere outside 𝒟, or differs
+from p·ω_h inside 𝒟. Current constraints on such a state: not a block product with cell ≤ 4 and period ≤ 4 (R2.60); no 2-site zero
+other than the scar's (R2.66); not Gibbsian (R2.65); if its 2×2 components are edge-ergodic it is of class D or class Z (R2.62),
+and class Z (Z on one sublattice, Y on the other) is the only algebraic room for a single-site violation.
