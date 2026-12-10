@@ -3235,3 +3235,25 @@ This replaces the self-dual-only argument of R2.74 (which used $\sigma_1k=Y$): t
 **Literature (Dec 9).** No paper found with these states. Nearest: Logarić et al. (engineered DU scars, PRL 132 010401); Polvara–Witczak-Krempa arXiv:2611.29754 (singlet covers in 2D TFIM; their balance condition fails on a nearest-neighbour ring); Mizuta–Takasan–Kawakami arXiv:2004.04431 (exact Floquet scars, PXP type). Caveat: the BKP random-matrix theorem for the KIM needs averaging over random $h_j$, for which $\mathcal P$ is absent; it does not cover the clean model.
 
 **Open.** (a) closed form + proof of the general-kick product scar; (b) prove a nonthermal vector in $\mathcal P$ for all gates (basis-free violation $P AP\not\approx 0$); (c) no local conserved charges off the self-dual point.
+
+## R2.79 An exact nonthermal eigenstate for every single-qubit gate (Dec 9)
+
+**Setting.** $U=M^{\otimes L}D$, $D=\prod_je^{-i\frac\pi4Z_jZ_{j+1}}$, $L$ even, $M\in SU(2)$ arbitrary (same on every site). Write $g=e^{-i\frac\pi4Z\otimes Z}$, $D=D_eD_o$ (even bonds $(2m,2m+1)$, odd bonds $(2m+1,2m+2)$), and $G=g\,(M\otimes M)\,g$ on two qubits.
+
+**Lemma 1 (two qubits).** $G$ has eigenvalue $i$ with multiplicity $\ge2$, and the eigenspace contains a product vector $|a\rangle|b\rangle$ (hence also $|b\rangle|a\rangle$).
+
+*Proof.* $G$ commutes with SWAP. On the singlet $s$: $M\otimes M$ acts trivially and $g s=e^{i\pi/4}s$, so $Gs=is$. Let $q$ be an equatorial Pauli with $qMq=M^{-1}$ and $r=(Z\otimes Z)(q\otimes q)$. Since $q\otimes q$ commutes with $g$ and $g^2=-iZ\otimes Z$, $rGr^{-1}=-G^{-1}$, so the spectrum is closed under $\lambda\mapsto-\bar\lambda$, whose fixed points are $\pm i$. $r$ commutes with SWAP, so this holds on the triplet space, where $\det=\det G/i=-i$. Three eigenvalues closed under $\lambda\mapsto-\bar\lambda$ with product $-i$ are $\{i,\lambda,-\bar\lambda\}$, $\{i,i,i\}$ or $\{i,-i,-i\}$: always a symmetric eigenvector $e$ with $Ge=ie$. For $v=e+\gamma s$ the coefficient matrix is $E+\gamma J/\sqrt2$ ($E$ symmetric, $J$ antisymmetric), with determinant $\det E+\gamma^2/2$; $\gamma=\pm\sqrt{-2\det E}$ gives product vectors, exchanged by SWAP. $\square$
+
+**Theorem.** With $|a\rangle|b\rangle$ from Lemma 1, $\psi=\bigotimes_m g^{-1}_{2m,2m+1}|b\rangle_{2m}|a\rangle_{2m+1}$ satisfies $U^2\psi=(-i)^L\psi$.
+
+*Proof.* $\psi=D_e^{-1}|\Theta\rangle$ with $|\Theta\rangle=\bigotimes_m|b\rangle_{2m}|a\rangle_{2m+1}$. $U\psi=M^{\otimes L}D_o|\Theta\rangle$, so $U^2\psi=M^{\otimes L}D_e\,[D_oM^{\otimes L}D_o]|\Theta\rangle=M^{\otimes L}D_e\bigotimes_{\rm odd}G|a,b\rangle=i^{L/2}M^{\otimes L}D_e|\Theta\rangle=i^{L/2}D_e^{-1}\bigotimes_{\rm even}G|b,a\rangle=i^{L}\psi$. $\square$
+
+**Corollary (strong ETH fails for the whole class).** Let $\beta=g^{-1}|b,a\rangle$ and $O=|\beta\rangle\langle\beta|_{01}-\tfrac14$ (traceless, two sites, independent of $L$). The $U$-eigenvectors $\phi_\pm=\tfrac12(\psi\pm c^{-1/2}U\psi)$ satisfy $\sum_\pm\langle\phi_\pm|O|\phi_\pm\rangle=\tfrac12(\langle O\rangle_\psi+\langle O\rangle_{U\psi})\ge\tfrac12(\tfrac34-\tfrac14)=\tfrac14$ and $\sum_\pm\|\phi_\pm\|^2=1$, so for every even $L$ some normalised eigenvector of $U$ has $\langle O\rangle\ge\tfrac14$, against the infinite-temperature value $0$. No cross-term estimate is needed.
+
+This covers every translation-invariant "CZ-type layer + one single-qubit gate" Floquet circuit, i.e. the kicked Ising chain at $J=\pi/4$ for every kick $b$ and field $h$; the self-dual dimer scar is the case $\cos2b=0$. It supersedes the open item (a) of R2.78 and gives (b) for uniform gates.
+
+**Numerics** (`code/product_scar_every_gate.py`): four Haar-random $M$, $L=8,10$: $\dim E_i=2$, $\|U^2\psi-c\psi\|\le3\times10^{-15}$; $\langle O\rangle$ in the two $U$-eigenvectors between 0.32 and 0.75.
+
+**Also found.** (i) The product of antipodal singlets $\Omega=\bigotimes_{j<L/2}s_{j,j+L/2}$ is an exact $U$-eigenvector for all half-periodic gates: $D$ is the scalar $-(-i)^{L/2}$ on the span of $|x,\bar x\rangle$ (antiperiodic half-ring has an odd number of domain walls) and singlets are $M\otimes M$-invariant. It is locally maximally mixed, so it is not a scar. (ii) For random half-periodic gates all of $\mathcal P$ has the single $U$-eigenvalue $-\sqrt c$, contains $\Omega$, and its nearest-neighbour reduced projector is close to maximally mixed (`code/period2_subspace_antipodal_structure.py`); the "0.8" of R2.78 is plausibly a finite-size effect there. The class-wide violation rests on the uniform-gate product scar above, not on $\mathcal P$.
+
+**Open.** (c) no local conserved charges off the self-dual point; period-2 gates $(M_e,M_o)$: need a product eigenvector of $g(M_o\otimes M_e)g$ with eigenvalue $i$, not examined.
