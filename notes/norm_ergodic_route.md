@@ -2787,3 +2787,36 @@ of the W*-dynamical system (π(A)″, T, τ_h).* Trichotomy for invariant factor
   and R2.58–59 is the rigidity theorem for its simplest instance.
 (F) = [(b) is empty] + [(c) contains no factor state]. The h-dependent step is now needed only in (b) and (c); (a), the
 only class in which a "generalised Gibbs" counterexample could have been written down explicitly, is closed.
+
+## R2.66 Class (c): constraint closure for states with a local zero ("quantum subshift"); a 2-site zero forces the dimer state
+
+**Sound closure rules.** For a state φ₀ invariant under T², τ_h² and φ₁ := φ₀∘τ_h, let K[b][p][n] be the space of vectors v on the
+n sites starting at parity p with φ_b(|v⟩⟨v|) = 0 (the complement of the support V of the n-site marginal). Then
+ (tensor) K[b][p][n]⊗ℂ², ℂ²⊗K[b][p+1][n] ⊂ K[b][p][n+1];
+ (dynamics) U_{n+2}^{∓1}(ℂ²⊗K[b+1][p+1][n]⊗ℂ²) ⊂ K[b][p][n+2], U_n the open-chain Floquet unitary (from ρ_n = tr_ends(Uρ_{n+2}U†));
+ (restriction) v⊗ℂ² ⊂ K[·][·][n+1] or ℂ²⊗v ⊂ K ⇒ v ∈ K[·][·][n].
+A seed is *inconsistent* (no invariant state has that zero) if the closure reaches V = 0. Every implication is exact, so a
+collapse is a proof for that seed up to floating-point rank. `code/zero_constraint_closure.py`.
+
+**Results** (h = 1.1 unless stated; window N; random seeds):
+
+| seed | N | outcome |
+|---|---|---|
+| all three vectors ⊥ A_h on dimer (0,1) | 8 | support ranks (1,4,4,1) for every n — exactly ψ_h (sanity check of the rules) |
+| ONE random vector ⊥ A_h | 8 (also h = 0.37, N = 6) | closure fills all of A_h^⊥: **same ranks, state = ψ_h** |
+| ONE random vector ⊥ A′ (dimer of ψ_h∘Tτ, the "mirror" of R2.59) | 8 | the same for ψ_h∘Tτ |
+| ONE vector ⊥ both A_h and A′ | 8 | rank-2 support: mixtures of the two |
+| ONE generic 2-site vector (4 seeds, h = 1.1 and 0.37) | 6 | **V = 0: inconsistent** (no collapse yet at N ≤ 5) |
+| ONE generic 3-site vector, T²-setting | 10 | V = 0: inconsistent (not yet at N = 8) |
+| the same 3-site zero imposed T- and τ-invariantly | 8 | V = 0: inconsistent |
+| ONE generic 4-site vector; ONE random vector ⊥ A_h⊗A_h | 8 | undecided (V shrinking: 177/256), larger windows not run |
+
+**Reading.** Numerically: a (T²,τ_h²)-invariant state with *any* zero on two adjacent sites is ψ_h, ψ_h∘Tτ (up to the orbit) or a
+mixture of them; a generic two- or three-site zero cannot occur at all. This is R2.58 (one specific stabiliser equation ⇒ ψ_h)
+extended to an arbitrary 2-site zero, and it is the first classification statement in class (c) that does not assume product form.
+
+**What it is not.** Random seeds test generic points only. The set of consistent 2-site seeds is an algebraic subvariety of
+ℂP³ containing the two planes A_h^⊥, A′^⊥; the numerics show it is proper, not that it has no further lower-dimensional
+components (those would be new scars). A proof needs the window-6 closure done exactly in (cos 2h, sin 2h, k) — finite but not
+done. Zeros that first appear at 4 sites (as for the T-invariant ω_h itself) are not settled; nothing here touches factor
+states with zeros only at large size, or class (b).
