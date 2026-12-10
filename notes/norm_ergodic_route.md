@@ -3347,3 +3347,25 @@ File: `notes/all_gates_conserved_charge_rigidity_and_general_su2_scars.tex`.
 - End constraints: $A=X_1\alpha+w_1\beta$ ($w=cY+sZ$) with $\|\cos2h\,\beta-\sin2h\,\alpha\|=|s|\|\beta\|$; $A=Px_n+Re_n$ with $P$ anticommuting and $R$ commuting with $Z_{n-1}$, $PR=RP$, $P^2+R^2=1$, $\|R\|=|s|\|\cos2h\,R-\sin2h\,P\|$, $R\ne0$. These kill $n=1,2$ by hand ($W=3,4$) but each peeling of a site doubles the number of unknown components, so the induction does not close.
 - Structure worth using: $\mathcal G={\rm Ad}(e^{ihZ_n})\circ\mathcal C_0\circ{\rm Ad}(M^\dagger)^{\otimes n}$ with $\mathcal C_0$ a partial signed permutation of Pauli strings (a sliding block code with end caps); the theorem is "$\mathcal G$ has no unimodular eigenvalue unless $\sin2h\cdot\sin2b\cdot\cos2b=0$".
 Status of the "every gate" statement: proved for $W\le4$ by hand, verified numerically for $W\le6$ at four gates, proved for almost every gate and all $W$ (R2.80).
+
+## R2.86 Head-on attack on Step 5 (all-gates rigidity): not closed; the target is now one line (Dec 9)
+
+Notation of R2.84–85: $A$ a Hermitian involution on $[1,n]$, $A'=M^\dagger AM$, $\delta={\rm Ad}(D)$, $\lambda=\pm1$, and $(\star)$: $T(A)=\lambda\,Y_1Z_0\,\delta(A')\,Z_ne_{n+1}$. Write $\mathcal G(B)=T^{-1}[Y_1Z_0\delta(M^\dagger BM)Z_ne_{n+1}]$; $(\star)$ is $\mathcal GA=\lambda A$.
+
+**1. All the constraint sits at the left end.** $\mathcal G$ is a contraction and $\|\mathcal GB\|=\|B\|$ iff $\tau(B)\in Z_0Y_1\otimes\mathcal A_{[2,n+1]}$, i.e. every string of $B'$ is $Y_1\otimes(I/Z)_2\cdots$ or $X_1\otimes(X/Y)_2\cdots$. The right end never leaks (the cap $e_{n+1}$ restores the edge every step).
+
+**2. Site-1 structure of any solution.** $A=X_1\otimes\alpha+w_1\otimes\beta$ with $w=cY+sZ$ (no identity, no $u$-component). Requiring the same of $\mathcal G(A)$ gives, with $S_2=Z_1X_2Z_3=-\delta(X_2)$,
+$$A'=e^{ibS_2}\,(X_1\otimes\Xi)\,e^{-ibS_2},\qquad \Xi\ \text{on }[2,n]\ \text{with }X/Y\text{ at site 2 on every string}.$$
+Checked on the actual solutions at $h=0$ (`code/step5_factorization_check.py`).
+
+**3. The one-line target.** If $\beta=0$ (every string of $A$ has $X$ at site 1) then $A'=x_{h,1}\otimes\alpha'$ has a $Y_1$-component $-\sin2h\,\alpha'$, while $\beta=0$ forces the $Y_1$-part of $A'$ to vanish: contradiction for $\sin2h\ne0$. Equivalently at the right end: if $R=0$ in $A=Px_n+Re_n$ then $\|R\|=|s|\|\cos2h\,R-\sin2h\,P\|$ gives $P=0$. **So Step 5 is equivalent to: a solution of $(\star)$ has only $X$ at site 1.** Norm identities alone do not give this (they force the opposite inequality $\beta\neq0$ to be *consistent*: the allowed ratio $\|E_X\|/\|E_Y\|$ lies between $(|\cos2h|\pm|s|)/(|c\sin2h|)$).
+
+**4. What the solution is when it exists.** At $h=0$ the compression has exactly one unimodular eigenvalue ($\lambda=1$) for $n=2,3,4$, with $A=X_1X_2\cdots X_n$: the charges are $\sum_ju_jX_{j+1}\cdots X_{j+n}Z_{j+n+1}$, the free-fermion bilinears. So the theorem says these do not deform to $h\neq0$.
+
+**5. Recursion.** With $A^{(2)}:=\cos2h\,\alpha+\sin2h\,\beta$ on $[2,n]$: $A^{(2)}$ again has site-2 factor in ${\rm span}\{X,w\}$, $A$ is determined by $A^{(2)}$, and $(\star)$ becomes two equations (F1), (F2) for the single unknown $E=M^\dagger A^{(2)}M$. It is overdetermined but not self-similar in any way I could use.
+
+**6. The obstruction is not local** (`code/step5_left_leak_free_map.py`). For the map without the right cap, the space of operators on $[1,m]$ that do not leak for $k$ steps has dimension $[16,2,0]$, $[64,16,0]$, $[256,64,8,0]$ for $m=3,4,5$, $k=1,2,3,(4)$ at $(b,h)=(0.6,1.1)$: non-zero exactly while $m\ge2k-1$. So no finite number of steps near the left end gives a contradiction; the proof has to use the right cap, i.e. it is global in $n$.
+
+**7. A stronger fallback than "almost every gate".** For fixed $h$ with $\sin2h\ne0$, fixed width and fixed root of unity $\lambda$, "a $\lambda$-charge of that width exists" is the vanishing of trigonometric polynomials in $b$, which do not all vanish at $b=\pi/4$ (R2.72). Hence: **for every $h$ with $\sin2h\ne0$, all but countably many $b$ have no local conserved density for any power of $U$.** (Same dependency on the collaborator's self-dual theorem as R2.80.)
+
+Status of "every gate": $W\le4$ by hand, $W\le6$ numerically at four gates, all $W$ outside a countable set of $b$ for each $h$. General statement open.
