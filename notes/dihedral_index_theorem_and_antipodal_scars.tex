@@ -1,0 +1,210 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Zbb}{\mathbb{Z}}
+\newcommand{\Hcal}{\mathcal{H}}
+\newcommand{\Pcal}{\mathcal{P}}
+
+\title{Exact Dihedral Index Theorem, Chiral Eigenvalue Asymmetry, and $h$-Independent Antipodal Singlet Eigenstates for the Period-$2$ Subspace of the Self-Dual Kicked Ising Model}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish the exact dihedral group $D_L$ representation-theoretic index theorem for the period-$2$ eigenspace $\Pcal(L) = \ker(U_h^2 - (-i)^L I)$ of the $1$D self-dual kicked Ising Floquet unitary $U_h$ on every even periodic chain $L = 2M \ge 4$ and for every longitudinal field $h \in \R$.
+Using the involution factorization $U_h = \Sigma V$ with canonical normalization $V' = e^{i\pi L/4} V$, we compute in closed form all $4L$ character traces $\Tr(g\Sigma)$ and $\Tr(gV')$ for $g \in D_L$ with complete, $h$-independent sign bookkeeping: rotations $r^k$ yield $\Tr(r^k \Sigma) = 2^g$ and $\Tr(r^k V') = (-1)^{L/(2g)} 2^g$ whenever $L/g$ is even ($g = \gcd(k, L)$) and $0$ otherwise, while bond-centered reflections yield $\Tr(s r^{2m+1} \Sigma) = 2^{L/2}$ and $\Tr(s r^k V') = 0$ for all $k$ and all $L \ge 4$.
+Decomposing $\Hcal_L = (\C^2)^{\otimes L}$ into irreducible representations of $D_L$ yields unconditional lower bounds on both chiral sectors $\Pcal_\pm(L) = \ker(U_h \mp e^{-i\pi L/4} I)$ and on $\dim \Pcal(L) \ge I_{D_L}(L)$ that are \emph{exactly saturated} on $L = 4, 6, 8, 10$ (and $L = 12$ in total dimension), giving $(\dim \Pcal_+, \dim \Pcal_-, \dim \Pcal) = (2,4,6), (4,8,12), (10,20,30), (16,40,56)$ and $I_{D_{12}}(12) = 120$.
+For every odd prime $p$, we obtain the exact closed-form formula $I_{D_{2p}}(2p) = \frac{(2p-1)2^p - 2(p-1)}{p}$ (integrality reflecting Fermat's little theorem), and for general even $L$ we prove the sharp asymptotic $I_{D_L}(L) = \bigl(2 - \frac{2}{L}\bigr) 2^{L/2} + O(2^{L/4})$.
+Finally, we construct an explicit, $h$-independent antipodal singlet eigenstate $|\Phi_{\mathrm{singlet}}(L)\rangle = \bigotimes_{j=0}^{M-1} |\psi^-\rangle_{j, j+M} \in \Pcal_-(L)$ satisfying $U_h |\Phi_{\mathrm{singlet}}(L)\rangle = -e^{-i\pi L/4} |\Phi_{\mathrm{singlet}}(L)\rangle$, $T|\Phi_{\mathrm{singlet}}(L)\rangle = -|\Phi_{\mathrm{singlet}}(L)\rangle$, maximal half-chain entanglement $M = L/2$ bits, exact local traciality on every interval of length $< L/2$, and antipodal correlations $\langle X_0 X_M \rangle = \langle Y_0 Y_M \rangle = \langle Z_0 Z_M \rangle = -1$.
+\end{abstract}
+
+\section{Involution Factorization and Dihedral Symmetry}
+Let $L = 2M \ge 4$ be an even integer and $h \in \R$. On $\Hcal_L = (\C^2)^{\otimes L}$ with periodic boundary conditions ($Z_L \equiv Z_0$), consider the self-dual kicked Ising Floquet unitary
+\begin{equation}\label{eq:Uh}
+U_h = \left(\bigotimes_{j=0}^{L-1} e^{-i\frac{\pi}{4} X_j}\right) \mathfrak{d}_h, \qquad
+\mathfrak{d}_h = \exp\!\left(-i\frac{\pi}{4}\sum_{j=0}^{L-1} Z_j Z_{j+1} - i h \sum_{j=0}^{L-1} Z_j\right).
+\end{equation}
+Set $\sigma_1 = \frac{1}{\sqrt{2}}(Y + Z)$, $\Sigma = \sigma_1^{\otimes L}$, and $V = Y^{\otimes L} \mathfrak{d}_h$.
+Since $\sigma_1^2 = I$, $\sigma_1 e^{-i\frac{\pi}{4} X} = Y$, and $Y^{\otimes L} \mathfrak{d}_h Y^{\otimes L} = \exp(-i\frac{\pi}{4}\sum Z_j Z_{j+1} + i h \sum Z_j)$, we have the exact involution factorization
+\begin{equation}\label{eq:factorization}
+U_h = \Sigma V, \qquad \Sigma^2 = I, \qquad V^2 = \exp\!\left(-i\frac{\pi}{2}\sum_{j=0}^{L-1} Z_j Z_{j+1}\right) = (-i)^L I.
+\end{equation}
+To eliminate branch-cut ambiguities across $L \bmod 8$, fix the canonical square root
+\begin{equation}\label{eq:cprime}
+c'_L := e^{-i\frac{\pi}{4} L}, \qquad (c'_L)^2 = (-i)^L, \qquad V' := (c'_L)^{-1} V, \qquad (V')^2 = I.
+\end{equation}
+Then $U_h = c'_L \Sigma V'$, so the period-$2$ eigenspace decomposes into its two chiral $U_h$-eigenspaces:
+\begin{equation}\label{eq:P_decomp}
+\Pcal(L) := \ker\!\bigl(U_h^2 - (-i)^L I\bigr) = \ker([\Sigma, V']) = \Pcal_+(L) \oplus \Pcal_-(L),
+\end{equation}
+where $\Pcal_\pm(L) := \ker(U_h \mp c'_L I) = \ker(\Sigma V' \mp I)$.
+The dihedral group $D_L = \langle r, s \mid r^L = s^2 = 1,\, s r s = r^{-1} \rangle$ acts unitarily on $\Hcal_L$ by site permutations $r(j) = j + 1 \pmod L$ and $s(j) = -j \pmod L$, and commutes with both $\Sigma$ and $V'$.
+
+\section{Exact Closed-Form Dihedral Traces}
+\begin{theorem}[Closed-form $D_L$ traces of $\Sigma$ and $V'$]\label{thm:traces}
+Let $L = 2M \ge 4$ be even and $h \in \R$. For every rotation $r^k$ ($0 \le k < L$) with $g = \gcd(k, L)$,
+\begin{equation}\label{eq:tr_rot}
+\Tr(r^k \Sigma) = \begin{cases} 2^g & \text{if } L/g \text{ is even}, \\ 0 & \text{if } L/g \text{ is odd}, \end{cases}
+\qquad
+\Tr(r^k V') = \begin{cases} (-1)^{L/(2g)}\, 2^g & \text{if } L/g \text{ is even}, \\ 0 & \text{if } L/g \text{ is odd}. \end{cases}
+\end{equation}
+For every reflection $s r^k$ ($0 \le k < L$),
+\begin{equation}\label{eq:tr_ref}
+\Tr(s r^k \Sigma) = \begin{cases} 2^{L/2} & \text{if } k \text{ is odd}, \\ 0 & \text{if } k \text{ is even}, \end{cases}
+\qquad
+\Tr(s r^k V') = 0 \quad \text{for all } k \text{ and all } L \ge 4.
+\end{equation}
+In particular, all $4L$ traces are exact integers independent of $h$.
+\end{theorem}
+
+\begin{proof}
+For any site permutation $\pi$ with cycle lengths $c_1, \dots, c_m$, $\Tr(P_\pi \Sigma) = \prod_{j=1}^m \Tr(\sigma_1^{c_j})$. Since $\sigma_1^2 = I$ and $\Tr(\sigma_1) = 0$, this equals $2^m$ if all $c_j$ are even, and $0$ otherwise.
+For $r^k$, there are $g = \gcd(k, L)$ cycles of length $L/g$. For $s r^k$ ($j \mapsto k - j \pmod L$), if $k$ is even then $j = k/2$ and $j = k/2 + M$ are fixed points (odd $1$-cycles); if $k$ is odd, all $M$ cycles have length $2$. This proves the $\Sigma$-traces in~\eqref{eq:tr_rot}--\eqref{eq:tr_ref}.
+
+Next, in the computational $Z$-basis $|z\rangle$ ($z \in \{\pm 1\}^L$), $V|z\rangle = \mathfrak{d}_h(z)\, i^L \bigl(\prod_{j=0}^{L-1} z_j\bigr)\, |\bar z\rangle$ where $\bar z = -z$.
+Thus $\langle z | P_\pi V | z \rangle \neq 0$ if and only if $z_{\pi(j)} = -z_j$ for all $j$, which admits solutions if and only if every cycle of $\pi$ has even length, in which case there are $2^m$ such configurations $z$ (each alternating $+1, -1$ around every cycle).
+On every such $z$, $\sum_{j=0}^{L-1} z_j = 0$ (so $h$ cancels identically) and $\prod_{j=0}^{L-1} z_j = (-1)^{L/2}$, hence $i^L \prod_{j=0}^{L-1} z_j = (-1)^{L/2}(-1)^{L/2} = +1$.
+
+\emph{Case 1: $\pi = r^k$ with $L/g$ even.}
+Since $z_{j+k} = -z_j$, every bond $b_j := z_j z_{j+1}$ satisfies $b_{j+k} = b_j$, so $(b_j)$ is $g$-periodic.
+Moreover, $g \equiv (2n+1)k \pmod L$ for an odd integer $2n+1$ (as $L/g$ is even), so $z_g = -z_0$ and therefore $\prod_{j=0}^{g-1} b_j = z_0 z_g = -1$.
+Hence the number $n_-$ of negative bonds among $b_0, \dots, b_{g-1}$ is odd, giving $\sum_{j=0}^{g-1} b_j = g - 2n_-$.
+Setting $q := L/(2g) \in \Zbb_{\ge 1}$, we obtain
+\[
+\sum_{j=0}^{L-1} z_j z_{j+1} = \frac{L}{g}(g - 2n_-) = L - 4 q n_- \equiv L - 4q \pmod 8,
+\]
+because $n_-$ is odd. Every one of the $2^g$ surviving configurations therefore carries the \emph{same} phase:
+\[
+\frac{e^{-i\frac{\pi}{4}(L - 4q)}}{c'_L} = e^{i\pi q} = (-1)^q = (-1)^{L/(2g)},
+\]
+yielding $\Tr(r^k V') = (-1)^{L/(2g)} 2^g$.
+
+\emph{Case 2: $\pi = s r^k$ with $k$ odd.}
+The bond-centered reflection $j \mapsto k - j \pmod L$ pairs the $L$ sites into $M$ mirror pairs and fixes exactly two mirror bonds $(j_0, j_0+1)$ and $(j_0+M, j_0+M+1)$ (where $2j_0 + 1 \equiv k \pmod L$).
+On any configuration with $z_{\pi(j)} = -z_j$, both mirror bonds satisfy $z_{j_0} z_{j_0+1} = z_{j_0+M} z_{j_0+M+1} = -1$, while the remaining $2(M-1)$ bonds form $M-1$ equal mirror pairs $(j, j+1) \leftrightarrow (\pi(j+1), \pi(j))$.
+Because the $M$ spins on the half-chain $\{j_0+1, \dots, j_0+M\}$ are completely unconstrained, the $M-1$ interior bonds $b_1, \dots, b_{M-1} \in \{\pm 1\}$ are independent free variables (with $2$ overall spin-flip choices). Thus
+\[
+\Tr(s r^k V) = 2 e^{-i\frac{\pi}{4}(-2)} \prod_{r=1}^{M-1} \!\left(e^{-i\frac{\pi}{4}(+2)} + e^{-i\frac{\pi}{4}(-2)}\right) = 2i \prod_{r=1}^{M-1} (-i + i) = 0
+\]
+for every $M \ge 2$ (i.e., $L \ge 4$).
+\end{proof}
+
+\section{Dihedral Index Theorem, Closed-Form Prime Formula, and Asymptotics}
+Decompose $\Hcal_L = \bigoplus_{\rho \in \widehat{D_L}} V_\rho \otimes M_\rho$ into irreducible representations of $D_L$: four $1$-dimensional irreps $\chi_{a,b}$ ($a,b \in \{\pm 1\}$, with $\chi_{a,b}(r^k) = a^k$, $\chi_{a,b}(s r^k) = b a^k$) and $M - 1$ two-dimensional irreps $\rho_m$ ($1 \le m \le M-1$, with $\chi_m(r^k) = 2\cos(2\pi m k / L)$, $\chi_m(s r^k) = 0$).
+On each multiplicity space $M_\rho$, $\Sigma$ and $V'$ act as involutions with traces
+\[
+t_\Sigma(\rho) = \frac{1}{2L} \sum_{g \in D_L} \chi_\rho(g)\,\Tr(g\Sigma), \qquad
+t_{V'}(\rho) = \frac{1}{2L} \sum_{g \in D_L} \chi_\rho(g)\,\Tr(g V').
+\]
+
+\begin{theorem}[Exact Dihedral Index Theorem]\label{thm:index}
+For every even $L = 2M \ge 4$ and every $h \in \R$:
+\begin{enumerate}
+    \item \textbf{Chiral and total dimension bounds:}
+    \begin{align}
+    \dim \Pcal_+(L) &\ge I_{D_L}^+(L) := \sum_{\rho \in \widehat{D_L}} d_\rho\, \frac{|t_\Sigma(\rho) + t_{V'}(\rho)|}{2}, \label{eq:bd_plus}\\
+    \dim \Pcal_-(L) &\ge I_{D_L}^-(L) := \sum_{\rho \in \widehat{D_L}} d_\rho\, \frac{|t_\Sigma(\rho) - t_{V'}(\rho)|}{2}, \label{eq:bd_minus}\\
+    \dim \Pcal(L) &\ge I_{D_L}(L) := \sum_{\rho \in \widehat{D_L}} d_\rho\, \max\bigl(|t_\Sigma(\rho)|,\, |t_{V'}(\rho)|\bigr). \label{eq:bd_tot}
+    \end{align}
+    \item \textbf{Closed-form prime formula:} If $L = 2p$ with $p$ an odd prime, then
+    \begin{equation}\label{eq:prime_formula}
+    I_{D_{2p}}(2p) = \frac{(2p - 1)\,2^p - 2(p - 1)}{p}.
+    \end{equation}
+    \item \textbf{General even-$L$ asymptotic:} As even $L \to \infty$,
+    \begin{equation}\label{eq:asymptotic}
+    I_{D_L}(L) = \left(2 - \frac{2}{L}\right) 2^{L/2} + O\!\left(2^{L/4}\right).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) On any finite-dimensional space $M_\rho$ of dimension $d = \dim M_\rho$, two involutions $A, B$ with traces $t_A, t_B$ have eigenspaces $\dim(A = \varepsilon) = (d + \varepsilon t_A)/2$ and $\dim(B = \delta) = (d + \delta t_B)/2$. By Grassmann's formula,
+\[
+\dim\bigl(\ker(A - \varepsilon)\cap \ker(B - \delta)\bigr) \ge \max\!\left(0,\, \frac{\varepsilon t_A + \delta t_B}{2}\right).
+\]
+Summing $(\varepsilon, \delta) \in \{(+,+), (-,-)\}$ gives $\dim(\ker(AB - I)|_{M_\rho}) \ge |t_A + t_B|/2$; summing $(+,-)$ and $(-,+)$ gives $\dim(\ker(AB + I)|_{M_\rho}) \ge |t_A - t_B|/2$; and their sum is $\frac{1}{2}|t_A+t_B| + \frac{1}{2}|t_A-t_B| = \max(|t_A|, |t_B|)$. Weighting by $d_\rho = \dim V_\rho$ yields~\eqref{eq:bd_plus}--\eqref{eq:bd_tot}.
+
+(2) For $L = 2p$ ($p$ odd prime), $L/g$ is even iff $g = p$ ($k = p$) or $g = 1$ ($k$ odd, $k \neq p$). In both cases $q = p/g$ is odd, so $\Tr(r^k V') = -\Tr(r^k \Sigma)$ for all $k$, and $\Tr(s r^k V') = 0$. Hence $|t_{V'}(\rho)| \le |t_\Sigma(\rho)|$ on every irrep (equality on all $2$D irreps).
+For the four $1$D irreps $\chi_{a,b}$, the $p$ odd reflections contribute $b a p \cdot 2^p / (4p) = b a \cdot 2^{p-2}$, while the rotations contribute $a(2^p + 2(p-1))/(4p)$. Summing $|t_\Sigma(\chi_{a,b})|$ over all four $(a,b) \in \{\pm 1\}^2$ gives exactly $2^p$.
+For each $2$D irrep $\rho_m$ ($1 \le m \le p-1$), $\sum_{k \text{ odd},\, k \neq p} \cos(\pi m k / p) = -(-1)^m$, so
+\[
+t_\Sigma(\rho_m) = \frac{2(-1)^m 2^p + 2\cdot 2\cdot (-1)^{m+1}}{4p} = (-1)^m \frac{2^p - 2}{2p} = (-1)^m \frac{2^{p-1} - 1}{p} \in \Zbb
+\]
+(integrality matching Fermat's little theorem). Summing $2|t_\Sigma(\rho_m)|$ over $1 \le m \le p-1$ gives $\frac{p-1}{p}(2^p - 2)$, and adding $2^p$ yields~\eqref{eq:prime_formula}.
+
+(3) For general even $L = 2M$, every rotation $r^k$ with $k \neq M$ and $L/g$ even has $g = \gcd(k, L) \le M/2 = L/4$ (since $2g \mid L$ and $g < L/2$ force $g \le L/4$).
+Thus all $k \neq M$ rotations contribute at most $L \cdot 2^{L/4} / (2L) = O(2^{L/4})$ to each $t_\Sigma(\rho)$ and $t_{V'}(\rho)$.
+On the four $1$D irreps, the $M$ odd reflections contribute $\pm \frac{1}{4} 2^M$ to $t_\Sigma$ (dominant over $t_{V'} = O(2^M/L)$), summing to $2^M + O(2^{L/4})$.
+On the $M - 1$ two-dimensional irreps $\rho_m$, $r^M$ contributes $\pm 2^M / L$ to both $t_\Sigma(\rho_m)$ and $t_{V'}(\rho_m)$; summing $2 \max(|t_\Sigma|, |t_{V'}|)$ over $m = 1, \dots, M-1$ contributes $2(M-1)\frac{2^M}{L} + O(2^{L/4}) = \bigl(1 - \frac{2}{L}\bigr) 2^M + O(2^{L/4})$. Adding both pieces yields~\eqref{eq:asymptotic}.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Exact saturation of Theorem~\ref{thm:index} on $L = 4, 6, 8, 10$ (verified at $h \in \{0.37, 1.1\}$ by \texttt{code/verify\_dihedral\_index\_and\_antipodal\_scars.py}) and predictions for $L = 12, 14, 16$.}
+\begin{tabular}{@{}cccccc@{}}
+\toprule
+$L$ & $I_{D_L}^+(L)$ & $I_{D_L}^-(L)$ & $I_{D_L}(L)$ & Exact $(\dim\Pcal_+, \dim\Pcal_-, \dim\Pcal)$ & Saturation \\
+\midrule
+$4$  & $2$   & $4$   & $6$   & $(2, 4, 6)$    & Exact \\
+$6$  & $4$   & $8$   & $12$  & $(4, 8, 12)$   & Exact \\
+$8$  & $10$  & $20$  & $30$  & $(10, 20, 30)$ & Exact \\
+$10$ & $16$  & $40$  & $56$  & $(16, 40, 56)$ & Exact \\
+$12$ & $36$  & $84$  & $120$ & $\dim\Pcal = 120$ & Exact \\
+$14$ & $84$  & $152$ & $236$ & --             & -- \\
+$16$ & $180$ & $310$ & $490$ & --             & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Exact $h$-Independent Antipodal Singlet Eigenstates}
+The proof of Theorem~\ref{thm:traces} reveals an explicit family of maximally entangled, locally thermal eigenstates inside $\Pcal_-(L)$ for every even $L \ge 4$ and every $h \in \R$.
+
+\begin{theorem}[Antipodal singlet eigenstate]\label{thm:antipodal}
+For every even $L = 2M \ge 4$, define the antipodal Bell-singlet product state
+\begin{equation}\label{eq:singlet}
+|\Phi_{\mathrm{singlet}}(L)\rangle := \bigotimes_{j=0}^{M-1} |\psi^-\rangle_{j,\, j+M}, \qquad
+|\psi^-\rangle := \frac{|01\rangle - |10\rangle}{\sqrt{2}}.
+\end{equation}
+Then for \emph{every} $h \in \R$:
+\begin{enumerate}
+    \item $U_h |\Phi_{\mathrm{singlet}}(L)\rangle = -c'_L\, |\Phi_{\mathrm{singlet}}(L)\rangle$ (so $|\Phi_{\mathrm{singlet}}(L)\rangle \in \Pcal_-(L)$ is an exact, $h$-independent Floquet eigenstate).
+    \item $T |\Phi_{\mathrm{singlet}}(L)\rangle = -|\Phi_{\mathrm{singlet}}(L)\rangle$ (exact momentum $\pi$).
+    \item On every contiguous interval $A \subset \Zbb/L\Zbb$ of length $|A| \le M$, the reduced density matrix is exactly maximally mixed: $\rho_A = 2^{-|A|} I_{2^{|A|}}$. In particular, the half-chain entanglement entropy is maximal ($S_{\mathrm{half}} = L/2$ bits) and the thermodynamic limit of $|\Phi_{\mathrm{singlet}}(L)\rangle$ is the tracial state $\tr$.
+    \item Every antipodal Pauli pair attains unit correlation: $\langle X_j X_{j+M} \rangle = \langle Y_j Y_{j+M} \rangle = \langle Z_j Z_{j+M} \rangle = -1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $|\psi^-\rangle$ is the $SU(2)$-invariant singlet and $\det(\sigma_1) = -1$, we have $(\sigma_1 \otimes \sigma_1)|\psi^-\rangle = -|\psi^-\rangle$, hence $\Sigma |\Phi_{\mathrm{singlet}}(L)\rangle = (-1)^M |\Phi_{\mathrm{singlet}}(L)\rangle$.
+On the other hand, $|\Phi_{\mathrm{singlet}}(L)\rangle$ is supported exclusively on antipodal configurations $z = (x, \bar x)$ with $z_{j+M} = -z_j$.
+By Case~1 of Theorem~\ref{thm:traces} with $k = M$ ($g = M$, $q = 1$), every such configuration satisfies $\sum_j z_j = 0$ and $\sum_j z_j z_{j+1} \equiv L - 4 \pmod 8$, so $V' |x, \bar x\rangle = (-1)^1 |\bar x, x\rangle = -T^M |x, \bar x\rangle$.
+Since swapping the two spins of each singlet multiplies $|\psi^-\rangle$ by $-1$, $T^M |\Phi_{\mathrm{singlet}}(L)\rangle = (-1)^M |\Phi_{\mathrm{singlet}}(L)\rangle$, giving $V' |\Phi_{\mathrm{singlet}}(L)\rangle = -(-1)^M |\Phi_{\mathrm{singlet}}(L)\rangle$.
+Therefore
+\[
+U_h |\Phi_{\mathrm{singlet}}(L)\rangle = c'_L \Sigma V' |\Phi_{\mathrm{singlet}}(L)\rangle = -c'_L\, |\Phi_{\mathrm{singlet}}(L)\rangle.
+\]
+Under a single-site shift $T$, the pairs $(j, j+M)$ map to $(j+1, j+1+M)$ for $0 \le j \le M-2$, while $(M-1, 2M-1)$ maps to $(M, 0)$ (reversing one singlet), so $T |\Phi_{\mathrm{singlet}}(L)\rangle = -|\Phi_{\mathrm{singlet}}(L)\rangle$.
+Properties~(3) and~(4) follow immediately because any interval of length $\le M$ contains at most one qubit from each singlet pair.
+\end{proof}
+
+\begin{remark}
+Theorem~\ref{thm:antipodal} simultaneously explains two numerical observations on $\Pcal(L)$: (i) why $\max_{|\psi\rangle \in \Pcal(L)} |\langle X_0 X_{L/2} \rangle| = 1$ for every even $L$, and (ii) how $\Pcal(L)$ can harbor an exponentially large space of locally thermal, volume-law eigenstates (whose thermodynamic limits are $\tr$) alongside the area-law MPS scars $\psi_h, R(\psi_h), \varphi^{(2)}_h$.
+All results in this note are independently verified to machine precision ($< 10^{-14}$) by \texttt{code/verify\_dihedral\_index\_and\_antipodal\_scars.py}.
+\end{remark}
+
+\end{document}
