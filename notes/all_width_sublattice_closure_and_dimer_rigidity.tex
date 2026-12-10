@@ -1,0 +1,250 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\cA}{\mathcal{A}}
+\newcommand{\cB}{\mathcal{B}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\spn}{\operatorname{span}}
+\newcommand{\id}{\mathbf{1}}
+
+\title{All-Width Sublattice-Exclusion Closure, Period-$3$ Rigidity, and\\
+Unconditional Dimer-Product Classification in the Self-Dual Kicked Ising Model}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Following the period-$2$ dimer scar disproof of literal unique ergodicity in the $1\mathrm{D}$ self-dual kicked Ising model (KIM), the classification of $(T,\tau_h)$-invariant states reduces on $n\times n$ symmetry-broken factor components to the sublattice-exclusion dichotomy (R2.61--R2.62). We resolve three of the resulting open structural problems for every longitudinal field $h \notin (\pi/2)\mathbb{Z}$:
+\begin{enumerate}
+    \item \textbf{Exact all-width closure for $n=2$ (resolving R2.62(i)).} Using a five-state exact boundary-signature automaton, strong induction on support width $w \ge 1$, and a Hilbert--Schmidt projection contraction against the absence of nontrivial local eigenoperators of $\tau_h^n$, $\Phi^n$, and $\Phi_+^n$, we prove analytically (with zero floating-point approximation) that $252$ of the $256$ sublattice-exclusion branches force $\phi_0 = \phi_1 = \tr$ on the \emph{entire} quasi-local algebra $\cA$ (all widths $w \ge 1$). Only the two $T$-orbits Class~D (\texttt{SE/ES}) and Class~Z (\texttt{ZY/YZ}) survive.
+    \item \textbf{Period-$3$ sublattice-exclusion closure.} Applying the same all-width induction to $n=3$ ($2^{18} = 262{,}144$ branches; $29{,}184$ $\mathbb{Z}_3\times\mathbb{Z}_3$-orbits) proves unconditionally that $260{,}380$ branches ($99.33\%$) are tracial on all of $\cA$. Exact linear closure at $W=3$ eliminates all remaining $196$ orbits on width $\le 2$ ($0/262{,}144$ survivors at $h \in \{1.1, 0.37, \pi/4\}$), and at $W=4$ eliminates $262{,}108/262{,}144$ ($99.986\%$) on width $\le 3$.
+    \item \textbf{Unconditional dimer-product classification (upgrading R2.59).} Without assuming ergodicity ($E^2$) or Class~D structure, we prove purely algebraically that every translation-periodic dimer-product state $\rho = \bigotimes_{m\in\mathbb{Z}}\sigma_{(2m,2m+1)}$ satisfying $\rho \circ \tau_h^2 = \rho$ is necessarily $\rho \in \{\tr, \psi_h, R(\psi_h)\}$.
+\end{enumerate}
+Finally, we establish exact anticommutator and commutator obstructions for Class~Z states---including $|\phi_0(Z_0 Z_2)| \le \sqrt{\tfrac{1}{2} + \tfrac{1}{4}\sqrt{2 + 2\cos^2(4h)}} < 1$ for $\sin(4h) \neq 0$, $|\phi_0(Z_0)| \le 1/\sqrt{3}$ at $h=\pi/4$, and dual-parity $W=5$ SDP contraction bounds at $h=1.1$.
+\end{abstract}
+
+\section{Setup and Notation}
+Let $\cA = \overline{\bigotimes_{j\in\mathbb{Z}} M_2(\mathbb{C})}^{C^*}$ be the infinite spin-$\frac{1}{2}$ chain with spatial shift $T(O_j) = O_{j+1}$, Pauli matrices $X_j, Y_j, Z_j$, and tracial state $\tr$. For $h \in \mathbb{R}$, set $c = \cos(2h)$, $s = \sin(2h)$, $A_j = c X_j - s Y_j$, and $B_j = s X_j + c Y_j$. The self-dual kicked Ising automorphism $\tau_h$ and its inverse $\tau_h^{-1}$ act on single-site generators by
+\begin{align}
+\tau_h(X_j) &= -Z_{j-1} A_j Z_{j+1}, & \tau_h(Y_j) &= -Z_j, & \tau_h(Z_j) &= -Z_{j-1} B_j Z_{j+1}, \label{eq:tau}\\
+\tau_h^{-1}(X_j) &= -Y_{j-1}(c X_j + s Z_j) Y_{j+1}, & \tau_h^{-1}(Y_j) &= -Y_{j-1}(c Z_j - s X_j) Y_{j+1}, & \tau_h^{-1}(Z_j) &= -Y_j. \label{eq:tinv}
+\end{align}
+The chiral light-cone shifts are $\Phi := T^{-1}\tau_h$ and $\Phi_+ := T\tau_h$. The period-$2$ dimer scar $\psi_h = \bigotimes_{m\in\mathbb{Z}} |\phi_h\rangle\langle\phi_h|_{(2m,2m+1)}$ is uniquely determined by the dimer stabilizers $Y_{2m} Z_{2m+1} = +1$ and $Z_{2m} B_{2m+1} = +1$; its spatial reflection $R(\psi_h)$ on the same dimer pairing $(2m,2m+1)$ has stabilizers $Z_{2m} Y_{2m+1} = +1$ and $B_{2m} Z_{2m+1} = +1$.
+
+\section{Absence of Local Eigenoperators of $\tau_h^n$, $\Phi^n$, and $\Phi_+^n$}
+We first record the exact local spectral rigidity needed for the fixed-width stage of our all-width induction.
+
+\begin{theorem}[No nontrivial local eigenoperators]\label{thm:no-local-eig}
+Let $n \ge 1$ be any positive integer and $\lambda \in \mathbb{C}\setminus\{0\}$.
+\begin{enumerate}
+    \item For every $h \in \mathbb{R}$, if $v \in \cA_{\mathrm{loc}}$ is traceless and $\tau_h^n(v) = \lambda v$, then $v = 0$.
+    \item For every $h \notin (\pi/2)\mathbb{Z}$, if $v \in \cA_{\mathrm{loc}}$ is traceless and either $\Phi^n(v) = \lambda v$ or $\Phi_+^n(v) = \lambda v$, then $v = 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any $*$-automorphism $\alpha \in \{\tau_h, \Phi, \Phi_+\}$ with $\alpha^n(v) = \lambda v$ ($\lambda \neq 0$), choose $\mu \in \mathbb{C}\setminus\{0\}$ with $\mu^n = \lambda$ and $\zeta = e^{2\pi i/n}$, and define the discrete Fourier components
+\[
+w_r := \sum_{j=0}^{n-1} (\mu \zeta^r)^{-j} \alpha^j(v) \in \cA_{\mathrm{loc}}, \qquad r = 0,1,\dots,n-1.
+\]
+Each $w_r$ is traceless, satisfies $\alpha(w_r) = (\mu \zeta^r) w_r$, and $\sum_{r=0}^{n-1} w_r = n v$. Thus it suffices to prove the result for $n = 1$.
+
+\emph{Part 1 ($\alpha = \tau_h$, any $h \in \mathbb{R}$).} Suppose $w \in \cA_{\mathrm{loc}}\setminus\{0\}$ is traceless with minimal support interval $[l,r]$ and $\tau_h(w) = \nu w$ ($\nu \neq 0$). Decompose $w = X_l \otimes R_X + Z_l \otimes R_Z + Y_l \otimes R_Y + I_l \otimes R_I$ with $R_X, R_Z, R_Y, R_I \in \cA_{[l+1,r]}$. By~\eqref{eq:tau}, every Pauli string in $\tau_h(X_l \otimes R_X + Z_l \otimes R_Z)$ carries $Z_{l-1}$ at site $l-1$, whereas $\tau_h(Y_l \otimes R_Y + I_l \otimes R_I) \in \cA_{[l,r+1]}$ has trivial support at site $l-1$. Since $\tau_h(w) = \nu w \in \cA_{[l,r]}$, the site-$(l-1)$ component must vanish identically:
+\[
+\tau_h(X_l \otimes R_X + Z_l \otimes R_Z) = 0.
+\]
+Since $\tau_h$ is an automorphism, $R_X = R_Z = 0$. Thus $w = Y_l \otimes R_Y + I_l \otimes R_I$ with $R_Y \neq 0$ by minimality of $l$. Applying $\tau_h^{-1}$ and using~\eqref{eq:tinv}, every Pauli string in $\tau_h^{-1}(Y_l \otimes R_Y)$ carries $Y_{l-1}$ at site $l-1$, while $\tau_h^{-1}(I_l \otimes R_I) \in \cA_{[l,r+1]}$ has trivial support at site $l-1$. Since $\tau_h^{-1}(w) = \nu^{-1} w \in \cA_{[l,r]}$, we obtain $\tau_h^{-1}(Y_l \otimes R_Y) = 0$, hence $R_Y = 0$, a contradiction.
+
+\emph{Part 2 ($\alpha = \Phi$ or $\Phi_+$, $\sin(2h) \neq 0$).} By Theorem~2.1 of \texttt{notes/chiral\_gliders\_and\_exact\_zero\_families.tex}, for every $h \notin (\pi/2)\mathbb{Z}$ there is no nonzero traceless local operator $w \in \cA_{\mathrm{loc}}$ with $\Phi(w) = \nu w$ or $\Phi_+(w) = \nu w$.
+\end{proof}
+
+\section{Exact All-Width Sublattice-Exclusion Closure ($n = 2$ and $n = 3$)}
+Let $(\phi_0,\dots,\phi_{n-1})$ be a cycle of $(T^n,\tau_h^n)$-invariant states with $\phi_{b+1} = \phi_b \circ \tau_h$ ($b \in \mathbb{Z}_n$) satisfying the $n$-step edge-ergodicity hypothesis $E^n$ ($\Phi^n$ and $\Phi_+^n$ ergodic in the GNS representation of each $\phi_b$). By the sublattice-exclusion theorem (R2.61), for each $(b,a) \in \mathbb{Z}_n \times \mathbb{Z}_n$:
+\begin{itemize}
+    \item Leg $0$ ($\Phi^n$): $\phi_b$ vanishes either on $\cA_a$ (strings starting at $a \bmod n$ with $X/Y$, label $\mathsf{L}_a$) or on $\cB_a$ (strings ending at $a \bmod n$ with $X/Z$, or ending at $(a-1)\bmod n$ with $Y$ preceded by $I/Y$, label $\mathsf{R}_a$).
+    \item Leg $1$ ($\Phi_+^n$): $\phi_b$ vanishes either on $\cA'_a$ (strings ending at $a \bmod n$ with $X/Y$, label $\mathsf{R}'_a$) or on $\cB'_a$ (strings starting at $a \bmod n$ with $X/Z$, or starting at $(a-1)\bmod n$ with $Y$ followed by $I/Y$, label $\mathsf{L}'_a$).
+\end{itemize}
+Encoding the four local choices at $(b,a)$ by $\mathbf{Z} = (\mathsf{L}_a,\mathsf{R}'_a)$, $\mathbf{S} = (\mathsf{R}_a,\mathsf{R}'_a)$, $\mathbf{E} = (\mathsf{L}_a,\mathsf{L}'_a)$, and $\mathbf{Y} = (\mathsf{R}_a,\mathsf{L}'_a)$ gives $4^{n^2} = 2^{2n^2}$ branches.
+
+\begin{definition}[Boundary-signature automaton]
+For any non-identity Pauli string $P$ with minimal support $[l,r]$ and width $w = r - l + 1 \ge 1$, its \emph{left boundary kind} $k_L(P) \in \mathcal{K} := \{X, Z_{IZ}, Z_{XY}, Y_{IY}, Y_{XZ}\}$ is defined by
+\[
+k_L(P) := \begin{cases}
+X & \text{if } P_l = X, \\
+Z_{IZ} & \text{if } P_l = Z \text{ and } P_{l+1} \in \{I,Z\}, \\
+Z_{XY} & \text{if } P_l = Z \text{ and } P_{l+1} \in \{X,Y\}, \\
+Y_{IY} & \text{if } P_l = Y \text{ and } P_{l+1} \in \{I,Y\}, \\
+Y_{XZ} & \text{if } P_l = Y \text{ and } P_{l+1} \in \{X,Z\},
+\end{cases}
+\]
+(with $P_{l+1} := I$ when $w = 1$), and its \emph{right boundary kind} $k_R(P) \in \mathcal{K}$ is defined symmetrically using $(P_r, P_{r-1})$. The \emph{boundary signature} of $P$ in state $\phi_b$ is $\sigma(b,P) := (b,\, l\bmod n,\, k_L(P),\, r\bmod n,\, k_R(P)) \in \Sigma_n := \mathbb{Z}_n \times (\mathbb{Z}_n \times \mathcal{K})^2$.
+\end{definition}
+
+\begin{lemma}[Exact all-width edge transitions]\label{lem:edge-trans}
+Let $P$ be any non-identity Pauli string with minimal support $[l,r]$ and width $w = r - l + 1 \ge 1$.
+\begin{enumerate}
+    \item Under $\tau_h$, the left-edge shift $\Delta l$ and possible image left kinds are:
+    \[
+    \begin{array}{c|c|c}
+    k_L(P) & \Delta l & \text{possible } k_L \text{ in } \tau_h(P) \\ \hline
+    X,\, Z_{IZ},\, Z_{XY} & -1 & \{Z_{IZ}, Z_{XY}\} \\
+    Y_{IY} & 0 & \{Z_{IZ}\} \\
+    Y_{XZ} & +1 & \{X, Y_{IY}, Y_{XZ}\}
+    \end{array}
+    \]
+    and the right-edge shift $\Delta r$ and possible image right kinds are mirror-symmetric ($\Delta r = -\Delta l$ for the same $k_R$).
+    \item Under $\tau_h^{-1}$, the transitions are obtained by swapping $Y \leftrightarrow Z$ (so $X, Y_{IY}, Y_{XZ}$ shift left by $-1$ into $\{Y_{IY}, Y_{XZ}\}$; $Z_{IZ}$ shifts by $0$ into $\{Y_{IY}\}$; and $Z_{XY}$ shifts by $+1$ into $\{X, Z_{IZ}, Z_{XY}\}$).
+    \item Whenever $\Delta w := \Delta r - \Delta l \ge 0$, every Pauli string $Q$ appearing with nonzero coefficient in $\tau_h(P)$ (resp.\ $\tau_h^{-1}(P)$) has exact support $[l+\Delta l,\, r+\Delta r]$ and boundary kinds in the tabulated sets. Whenever $\Delta w < 0$, every Pauli string $Q$ in $\tau_h(P)$ (resp.\ $\tau_h^{-1}(P)$) has width at most $w + \Delta w \le w - 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Immediate from~\eqref{eq:tau}--\eqref{eq:tinv}:
+\begin{itemize}
+    \item If $P_l \in \{X,Z\}$, then $\tau_h(P_l)$ places $Z_{l-1}$ at site $l-1$, untouched by $\tau_h(P_j)$ for $j \ge l+1$; hence every term starts at $l-1$ with $Z$.
+    \item If $P_l = Y$ and $P_{l+1} \in \{I,Y\}$, then $\tau_h(P_l) = -Z_l$, while $\tau_h(P_{l+1})$ places $I_{l+1}$ or $-Z_{l+1}$ and $\tau_h(P_{l+2})$ places at most $Z_{l+1}$; hence site $l$ carries $Z_l$ and site $l+1$ carries $I$ or $Z$, giving $k_L = Z_{IZ}$ at $l$.
+    \item If $P_l = Y$ and $P_{l+1} \in \{X,Z\}$, then $Z_l$ from $\tau_h(P_l) = -Z_l$ cancels $Z_l$ from $\tau_h(P_{l+1})$, while at site $l+1$, $\tau_h(P_{l+1})$ contributes $A_{l+1}$ or $B_{l+1} \in \spn\{X_{l+1}, Y_{l+1}\}$ and $\tau_h(P_{l+2})$ multiplies it by $I_{l+1}$ or $Z_{l+1}$, which preserves $\spn\{X_{l+1},Y_{l+1}\}$; hence every term starts at $l+1$ with $X$ or $Y$ (unless $r = l+1$ or $r = l+2$ with right-edge cancellation, in which case $\Delta r - \Delta l < 0$ and the width strictly shrinks).
+\end{itemize}
+The right-edge and $\tau_h^{-1}$ statements follow by spatial reflection and $Y \leftrightarrow Z$ duality.
+\end{proof}
+
+\begin{lemma}[Three-stage all-width induction]\label{lem:3stage}
+Fix a branch $c \in \{0,1\}^{2n^2}$ and define nested kill sets $K_1 \subseteq K_2 \subseteq K_3 \subseteq \Sigma_n$ as follows:
+\begin{enumerate}
+    \item \textbf{Stage 1 (Unconditional edge closure):} Initialize $K_1$ with all signatures killed by R2.61; iterate adding $\sigma \in \Sigma_n$ whenever all $\tau_h$-image signatures of $\sigma$ lie in $K_1$ or all $\tau_h^{-1}$-image signatures of $\sigma$ lie in $K_1$.
+    \item \textbf{Stage 2 (Width-shrinking induction):} Initialize $K_2 := K_1 \cup \{\sigma : \Delta w(\tau_h,\sigma) < 0 \text{ or } \Delta w(\tau_h^{-1},\sigma) < 0\}$; iterate adding $\sigma$ whenever $\Delta w(\tau_h,\sigma) = 0$ and all $\tau_h$-images lie in $K_2$, or $\Delta w(\tau_h^{-1},\sigma) = 0$ and all $\tau_h^{-1}$-images lie in $K_2$.
+    \item \textbf{Stage 3 (Fixed-width chiral contraction):} Initialize $K_3 := K_2$. Repeat until convergence: for each $(\alpha, s) \in \{(\tau_h,-1), (\tau_h,0), (\tau_h,+1), (\tau_h^{-1},-1), (\tau_h^{-1},0), (\tau_h^{-1},+1)\}$, let $S \subseteq \Sigma_n \setminus K_3$ be the largest subset such that every $\sigma \in S$ satisfies either $\Delta w(\alpha,\sigma) < 0$, or ($\Delta w(\alpha,\sigma) = 0$, $\Delta l(\alpha,\sigma) = \Delta r(\alpha,\sigma) = s$, and every $\alpha$-image of $\sigma$ outside $K_3$ lies in $S$). Add $S$ to $K_3$, and re-close $K_3$ under Stage~2's $\Delta w = 0$ rule.
+\end{enumerate}
+If $h \notin (\pi/2)\mathbb{Z}$ and $K_3 = \Sigma_n$, then $\phi_0 = \cdots = \phi_{n-1} = \tr$ on the entire quasi-local algebra $\cA$.
+\end{lemma}
+
+\begin{proof}
+Every signature in $K_1$ vanishes in $\phi_b$ for all widths $w \ge 1$ unconditionally. We prove by strong induction on $w \ge 1$ that every Pauli string of width $w$ with signature in $K_3$ vanishes in $\phi_b$. Assume all non-identity Pauli strings of width $< w$ vanish in $\phi_0,\dots,\phi_{n-1}$.
+\begin{itemize}
+    \item Every $\sigma \in K_2$ vanishes at width $w$: if $\Delta w(\alpha,\sigma) < 0$, then every term of $\alpha(P)$ has width $< w$ by Lemma~\ref{lem:edge-trans}(3), so $\phi_b(P) = \phi_{b\pm 1}(\alpha(P)) = 0$ by the induction hypothesis; the $\Delta w = 0$ closure preserves vanishing at width $w$.
+    \item For a Stage~3 closed subset $S$ with map $\alpha \in \{\tau_h, \tau_h^{-1}\}$ and uniform shift $s \in \{-1,0,+1\}$, let $\widetilde{\alpha} := T^{-s}\alpha$. By $T^n$-invariance, for each $b \in \mathbb{Z}_n$ and each $a_L \in \mathbb{Z}_n$, fix the canonical interval $I_{a_L} := [a_L, a_L + w - 1]$, and let $V_{S,b}(w)$ be the finite-dimensional span of Pauli strings on $I_{a_L}$ (across $a_L \in \mathbb{Z}_n$) whose signature at state $b$ lies in $S$. Let $V_S(w) := \bigoplus_{b \in \mathbb{Z}_n} V_{S,b}(w)$ equipped with the Hilbert--Schmidt inner product $\langle u, v \rangle = \sum_{b} \tr(u_b^\dagger v_b)$, and let $M_S : V_S(w) \to V_S(w)$ be the linear operator sending $v = (v_b)$ to $(M_S v)_{b \pm 1} = \Pi_{V_{S,b\pm 1}(w)}(\widetilde{\alpha}(v_b))$ (identifying supports mod $n\mathbb{Z}$ via $T^n$). By the induction hypothesis and the closure property of $S$, the linear functional $\ell(v) := \sum_b \phi_b(v_b)$ satisfies $\ell(M_S v) = \ell(v)$ for all $v \in V_S(w)$. Since $\widetilde{\alpha}$ is unitary on $L^2(\cA,\tr)$ and $\Pi$ is an orthogonal projection, $\|M_S\|_{\mathrm{op}} \le 1$. If $\ell \neq 0$, then $1$ is an eigenvalue of $M_S$, so there exists $v = (v_b) \in V_S(w)\setminus\{0\}$ with $M_S v = v$. Then
+    \[
+    \sum_b \|v_b\|_2^2 = \|M_S v\|_2^2 = \sum_b \|\Pi_{V_{S,b\pm 1}(w)}(\widetilde{\alpha}(v_b))\|_2^2 \le \sum_b \|\widetilde{\alpha}(v_b)\|_2^2 = \sum_b \|v_b\|_2^2.
+    \]
+    By strict convexity of the Hilbert--Schmidt norm, $\Pi_{V_{S,b\pm 1}(w)}(\widetilde{\alpha}(v_b)) = \widetilde{\alpha}(v_b)$ for every $b$, so $\widetilde{\alpha}(v_b) = v_{b\pm 1}$ \emph{exact in $\cA$} (up to $T^n$-shifts). Iterating $n$ times yields $\widetilde{\alpha}^n(v_{b_0}) = T^{mn}(v_{b_0})$ — in fact, tracking the canonical interval shifts modulo $n$, the total spatial shift over $n$ steps of $\alpha$ is $ns$, so $T^{-ns}\alpha^n(v_{b_0}) = v_{b_0}$ exactly in $\cA$, where $T^{-ns}\alpha^n \in \{\tau_h^n, \Phi^n, \Phi_+^n, \tau_h^{-n}, \Phi^{-n}, \Phi_+^{-n}\}$. Since $v_{b_0} \in V_{S,b_0}(w)\setminus\{0\}$ is a nonzero traceless local operator, this contradicts Theorem~\ref{thm:no-local-eig}. Hence $\ell = 0$ on $V_S(w)$.
+\end{itemize}
+If $K_3 = \Sigma_n$, then by induction every non-identity Pauli string of every width $w \ge 1$ vanishes in every $\phi_b$, so $\phi_0 = \cdots = \phi_{n-1} = \tr$.
+\end{proof}
+
+\begin{theorem}[All-width closure for $n=2$ and period-$3$ closure]\label{thm:closure-n2-n3}
+Let $h \notin (\pi/2)\mathbb{Z}$.
+\begin{enumerate}
+    \item \textbf{($n=2$, resolving R2.62(i)).} Of the $2^8 = 256$ sublattice-exclusion branches under $E^2$, exactly $252$ satisfy $K_3 = \Sigma_2$ ($146$ at Stage~1, $50$ at Stage~2, and $56$ at Stage~3), and hence force $\phi_0 = \phi_1 = \tr$ on all of $\cA$ (every width $w \ge 1$). The sole $4$ surviving branches are the two $T$-orbits Class~D (\texttt{SE/ES}, \texttt{ES/SE}) and Class~Z (\texttt{ZY/YZ}, \texttt{YZ/ZY}).
+    \item \textbf{($n=3$, period-$3$ components).} Of the $2^{18} = 262{,}144$ sublattice-exclusion branches under $E^3$ ($29{,}184$ $\mathbb{Z}_3\times\mathbb{Z}_3$-orbits), exactly $260{,}380$ ($99.33\%$; $188{,}642$ at Stage~1, $32{,}258$ at Stage~2, $39{,}480$ at Stage~3) satisfy $K_3 = \Sigma_3$ and hence force $\phi_0 = \phi_1 = \phi_2 = \tr$ on all of $\cA$. On the remaining $196$ orbits ($1{,}764$ branches), exact linear closure at $W=3$ yields $0/262{,}144$ survivors on width $\le 2$ (verified at $h \in \{1.1, 0.37, \pi/4\}$), and $W=4$ leaves only $4$ orbits ($36/262{,}144$ branches) on width $\le 3$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Verified exhaustively by exact integer bitmask evaluation of Lemma~\ref{lem:3stage} in \texttt{code/verify\_all\_width\_closure\_and\_dimer\_rigidity.py} (zero floating-point operations for Stages~1--3).
+\end{proof}
+
+\section{Unconditional Classification of $\tau_h^2$-Invariant Dimer-Product States}
+We now upgrade the numerical dimer-product search of R2.59 to a complete, elementary, unconditional theorem valid for all $h \notin (\pi/2)\mathbb{Z}$ with no ergodicity or Class~D assumption.
+
+\begin{theorem}[Dimer-product rigidity]\label{thm:dimer-product}
+Let $h \in \mathbb{R}$ with $\sin(2h) \neq 0$, and let $\rho = \bigotimes_{m\in\mathbb{Z}} \sigma_{(2m,2m+1)}$ be a translation-periodic dimer-product state on $\cA$ satisfying $\rho \circ \tau_h^2 = \rho$. Then
+\[
+\rho \in \{\,\tr,\; \psi_h,\; R(\psi_h)\,\}.
+\]
+\end{theorem}
+
+\begin{proof}
+Write $c = \cos(2h)$, $s = \sin(2h) \neq 0$ (so $|c| < 1$), and denote dimer expectations on $(0,1)$ by $AB := \rho(A_0 B_1)$ for $A,B \in \{I,X,Y,Z\}$.
+
+\emph{Step 1 (Vanishing of $Z_0, Y_1, Y_0, Z_1$).} By~\eqref{eq:tau}--\eqref{eq:tinv}, $\tau_h^{-2}(Z_0) = Y_{-1}(c Z_0 - s X_0)Y_1$ and $\tau_h^2(Y_1) = Z_0 B_1 Z_2$. Since $\rho$ factors across dimers $(\dots,(-2,-1),(0,1),(2,3),\dots)$ and is $T^2$-periodic,
+\begin{equation}\label{eq:z0y1}
+\rho(Z_0) = \rho(Y_1)\,\rho(Q), \qquad \rho(Y_1) = \rho(Z_0)\,\rho(P),
+\end{equation}
+where $P := Z_0 B_1$ and $Q := (c Z_0 - s X_0) Y_1$ are Hermitian involutions ($\|P\|=\|Q\|=1$). Suppose for contradiction that $\rho(Z_0) \neq 0$ or $\rho(Y_1) \neq 0$. Then~\eqref{eq:z0y1} forces $\rho(P)\rho(Q) = 1$, hence $\rho(P) = \rho(Q) = \epsilon \in \{+1,-1\}$. Therefore the support of the $2$-qubit density matrix $\sigma$ lies in the joint $\epsilon$-eigenspace of $P$ and $Q$. Direct Pauli multiplication gives the exact anticommutator identity
+\[
+\frac{1}{2}\{P, Q\} = c^2 I + s^2 Y_0 Z_1.
+\]
+On any joint $\epsilon$-eigenvector $|\psi\rangle$ of $P$ and $Q$, $\frac{1}{2}\{P,Q\}|\psi\rangle = \epsilon^2|\psi\rangle = |\psi\rangle$, so $s^2 Y_0 Z_1 |\psi\rangle = (1-c^2)|\psi\rangle = s^2|\psi\rangle$, hence $Y_0 Z_1 |\psi\rangle = |\psi\rangle$ since $s \neq 0$. Because both $Z_0$ and $Y_1$ anticommute with $Y_0 Z_1$, we have $\langle\psi|Z_0|\psi\rangle = \langle\psi|Y_1|\psi\rangle = 0$ for every $|\psi\rangle \in \operatorname{supp}(\sigma)$, contradicting $\rho(Z_0) \neq 0$ or $\rho(Y_1) \neq 0$. Thus $\rho(Z_0) = \rho(Y_1) = 0$. By spatial reflection symmetry of $\tau_h$, also $\rho(Y_0) = \rho(Z_1) = 0$.
+
+\emph{Step 2 (Vanishing of $Z_0 Z_1, Y_0 Y_1, X_0, X_1$).} Every term in $\tau_h^{-2}(Z_0 Z_1)$ carries $Y_{-1}$ on dimer $(-2,-1)$ and $Y_2$ on dimer $(2,3)$, and every term in $\tau_h^2(Y_0 Y_1)$ carries $Z_{-1}$ and $Z_2$; hence $\rho(Z_0 Z_1) = \rho(Y_0 Y_1) = 0$. Similarly, every term in $\tau_h^{-2}(X_0)$ carries $Y_{-1}$ or $Y_2$, and every term in $\tau_h^{-2}(X_1)$ carries $Y_{-1}$ or $Y_2$; hence $\rho(X_0) = \rho(X_1) = 0$.
+
+\emph{Step 3 (Linear relations from $\tau_h^{-2}$).} Since $\tau_h^{-2}(Z_0 B_1) = (c Z_2 - s X_2) Y_3$ and $\tau_h^{-2}(B_0 Z_1) = Y_{-2}(c Z_{-1} - s X_{-1})$, $\tau_h^{-2}$-invariance gives
+\[
+s\,ZX + c\,ZY = c\,ZY - s\,XY \implies XY = -ZX, \qquad
+s\,XZ + c\,YZ = c\,YZ - s\,YX \implies YX = -XZ.
+\]
+
+\emph{Step 4 (Exact factorization).} Set $p := c\,XZ - s\,YZ = \rho(A_0 Z_1)$, $q := c\,ZX - s\,ZY = \rho(Z_0 A_1)$, $v_L := s\,ZX + c\,ZY = \rho(Z_0 B_1)$, and $v_R := s\,XZ + c\,YZ = \rho(B_0 Z_1)$. Evaluating $\tau_h^2(Y_1 Y_2)$ (which vanishes since $\rho(Y_1 Y_2) = \rho(Y_1)\rho(Y_0) = 0$), $\tau_h^2(Y_0 Z_1) - Y_0 Z_1$, and $\tau_h^2(Z_0 Y_1) - Z_0 Y_1$ on the dimer-product state yields three exact polynomial identities in $\mathbb{Z}[c,s]/(c^2+s^2-1)$:
+\begin{align}
+0 &= \rho\big(\tau_h^2(Y_1 Y_2)\big) = p\,q, \label{eq:pq}\\
+0 &= \rho\big(\tau_h^2(Y_0 Z_1) - Y_0 Z_1\big) = s\,p\,(1 - v_L), \label{eq:pvL}\\
+0 &= \rho\big(\tau_h^2(Z_0 Y_1) - Z_0 Y_1\big) = s\,q\,(1 - v_R). \label{eq:qvR}
+\end{align}
+We now split into the three exhaustive cases:
+\begin{itemize}
+    \item \emph{Case 1 ($p \neq 0$).} By~\eqref{eq:pvL} and $s \neq 0$, we have $\rho(Z_{2m} B_{2m+1}) = v_L = 1$ for all $m$. By the frozen-line rigidity theorem (R2.58), $\rho = \psi_h$.
+    \item \emph{Case 2 ($q \neq 0$).} By~\eqref{eq:qvR} and $s \neq 0$, we have $\rho(B_{2m} Z_{2m+1}) = v_R = 1$ for all $m$. By reflected frozen-line rigidity, $\rho = R(\psi_h)$.
+    \item \emph{Case 3 ($p = q = 0$).} Then $XZ = s\,v_R$, $YZ = c\,v_R$, $ZX = s\,v_L$, $ZY = c\,v_L$, $XY = -s\,v_L$, and $YX = -s\,v_R$. Substituting into $\rho(\tau_h^2(Z_0 B_1) - Z_0 B_1) = 0$, $\rho(\tau_h^2(B_0 Z_1) - B_0 Z_1) = 0$, and $\rho(\tau_h^2(X_0 X_1) - X_0 X_1) = 0$ yields
+    \[
+    s^2 v_L (c\,v_R - 1) = 0, \qquad s^2 v_R (c\,v_L - 1) = 0, \qquad c^2 v_L v_R - XX = 0.
+    \]
+    Since $|c| < 1$ and $|v_L|, |v_R| \le 1$, we have $c\,v_R - 1 \neq 0$ and $c\,v_L - 1 \neq 0$. As $s \neq 0$, this forces $v_L = v_R = 0$ and hence $XX = 0$. All $15$ nontrivial Pauli expectations of $\sigma$ vanish, so $\rho = \tr$. \qedhere
+\end{itemize}
+\end{proof}
+
+\section{Class~Z Analytical Obstructions and Dual-Parity SDP Bounds}
+For the remaining non-dimer survivor Class~Z (\texttt{ZY/YZ}), where $\phi_0$ kills every string starting or ending at an even site with $X/Y$ and every string starting or ending at an odd site with $X/Z$ (leaving $Z_0$, $Y_1$, $Z_0(\cdot)_1 Z_2$, $Y_1(\cdot)_2 Y_3$ alive at width $\le 3$), we establish exact non-commutation obstructions showing that no Class~Z observable can saturate $\pm 1$ for generic $h$.
+
+\begin{proposition}[Class~Z commutator obstructions]\label{prop:classZ}
+Let $(\phi_0,\phi_1)$ be a Class~Z $(T^2,\tau_h^2)$-invariant pair.
+\begin{enumerate}
+    \item \textbf{Universal anticommutators:} $\{Z_0, \tau_h^{-2}(Z_0)\} = 2\cos(2h)\,Y_{-1}Y_1$ and $\{Y_1, \tau_h^2(Y_1)\} = 2\cos(2h)\,Z_0 Z_2$, yielding
+    \[
+    \phi_0(Z_0)^2 \le \frac{1 + \cos(2h)\,\phi_0(Y_{-1}Y_1)}{2}, \qquad
+    \phi_0(Y_1)^2 \le \frac{1 + \cos(2h)\,\phi_0(Z_0 Z_2)}{2}.
+    \]
+    \item \textbf{Exact $Z_0 Z_2$ commutator identity:} For $P := Z_0 Z_2$ and $Q := \tau_h^{-2}(Z_0 Z_2) = Y_{-1}(c Z_0 - s X_0)(c Z_2 - s X_2) Y_3$,
+    \[
+    [P, Q]^\dagger [P, Q] = 2\sin^2(4h)\,(I + Y_0 Y_2).
+    \]
+    Since $Y_0 Y_2$ starts at even site $0$ with $Y$, Class~Z kills $\phi_0(Y_0 Y_2) = 0$, giving $\phi_0([P,Q]^\dagger[P,Q]) = 2\sin^2(4h)$ and hence
+    \[
+    |\phi_0(Z_0 Z_2)| \le \sqrt{\frac{1}{2} + \frac{1}{4}\sqrt{2 + 2\cos^2(4h)}} < 1 \qquad (\sin(4h) \neq 0).
+    \]
+    \item \textbf{Clifford point $h = \pi/4$:} The three involutions $Z_0$, $\tau_{\pi/4}^2(Z_0) = Z_{-2} Y_{-1} Y_0 Y_1 Z_2$, and $\tau_{\pi/4}^4(Z_0)$ pairwise anticommute, forcing $|\phi_0(Z_0)| \le 1/\sqrt{3}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~1 follows from direct Pauli expansion of $\tau_h^{-2}(Z_0) = Y_{-1}(c Z_0 - s X_0)Y_1$ and $\tau_h^2(Y_1) = Z_0(s X_1 + c Y_1)Z_2$, together with $4\phi_0(Z_0)^2 = \phi_0(Z_0 + \tau_h^{-2}(Z_0))^2 \le \phi_0((Z_0 + \tau_h^{-2}(Z_0))^2) = 2 + \phi_0(\{Z_0,\tau_h^{-2}(Z_0)\})$.
+For Part~2, $P Q P Q = \big(\cos(4h)I_0 - i\sin(4h)Y_0\big)\big(\cos(4h)I_2 - i\sin(4h)Y_2\big)$, so
+\[
+[P,Q]^\dagger[P,Q] = 2I - (PQPQ + QPQP) = 2(1 - \cos^2(4h))I + 2\sin^2(4h)Y_0 Y_2 = 2\sin^2(4h)(I + Y_0 Y_2).
+\]
+Since $P^2 = Q^2 = I$, we have $\{P,Q\}^2 = 4I - [P,Q]^\dagger[P,Q]$, so in Class~Z $\phi_0(\{P,Q\}^2) = 4 - 2\sin^2(4h) = 2 + 2\cos^2(4h)$. Meanwhile $4\phi_0(P)^2 = \phi_0(P+Q)^2 \le \phi_0((P+Q)^2) = 2 + \phi_0(\{P,Q\}) \le 2 + \sqrt{\phi_0(\{P,Q\}^2)}$, giving the stated bound. Part~3 is direct Pauli multiplication at $c=0, s=1$, followed by $\sum_{k=0}^2 \phi_0(\tau_{\pi/4}^{2k}(Z_0))^2 \le 1$.
+\end{proof}
+
+\begin{remark}[Dual-parity $W=5$ SDP contraction for Class~Z vs.\ Class~D]
+Imposing positivity on all four $5$-site reduced density matrices ($\phi_0,\phi_1$ on $[0,4]$ and $[1,5]$) together with $T^2$-invariance, exact $\tau_h^{\pm 1}$ relations on interior $3$-site operators, and the R2.62 kill sets at $h = 1.1$ yields strict contraction on every low-width Class~Z observable:
+\[
+|\phi_0(Z_0)| = |\phi_0(Y_1)| \le 0.4844, \qquad |\phi_0(Z_0 Z_2)| \le 0.7159, \qquad |\phi_0(Z_0 Z_1 Z_2)| \le 0.7437,
+\]
+whereas Class~D preserves the exact scar endpoints $\max \phi_0(Z_0 B_1) = \max \phi_0(Y_0 Z_1) = 1.0000$ (realized by $\psi_h$) while contracting the opposite sign to $\min \phi_0(Z_0 B_1) = \min \phi_0(Y_0 Z_1) \ge -0.7228$ (approaching $R(\psi_h)(Z_0 B_1) = \cos(2.2) \approx -0.5885$).
+\end{remark}
+
+\section{Verification}
+All claims, edge-transition tables, exact integer bitmask inductions for $n=2$ and $n=3$, symbolic polynomial factorizations in $\mathbb{Z}[c,s]/(c^2+s^2-1)$ for Theorem~\ref{thm:dimer-product}, and Class~Z anticommutator/commutator identities in Proposition~\ref{prop:classZ} are independently verified in \texttt{code/verify\_all\_width\_closure\_and\_dimer\_rigidity.py}.
+
+\end{document}
