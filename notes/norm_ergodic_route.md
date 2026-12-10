@@ -3060,3 +3060,33 @@ Clifford; our exceptional set is (π/4)ℤ. Either the normalisation of h differ
 - (F), in any form: no quantum analogue of the bipermutative Pinsker lemma; the Clifford-QCA paper classifies no invariant
   states and discusses no entropy; Richter–Werner concerns non-unitary automata.
 - Class Z, non-product class D, unit cells ≥ 3, infinite centre, the binary support-process lemma.
+
+## R2.73 The collaborator's bond-dimension-2 scar is real: (S) and RC are false. The period-2 eigenspace is exponentially large.
+
+**His claim (commit 1a97437).** With dimer Kraus matrices K^{(a,b)} = ½ i^{a⊕b} e^{−2ihaZ} H e^{2ihbZ} (H = Hadamard, bond dimension 2 between
+dimers), the periodic MPS Ψ⁽²⁾ satisfies U_h²Ψ⁽²⁾ = (−1)^{L/2}Ψ⁽²⁾ for every h and every even L; it is injective, in class D, not in
+the dimer-scar multiplet, and its (T,τ_h)-average ω⁽²⁾_h is not on the segment [tr, ω_h] (witness: ω⁽²⁾_h(X₀X₃) = −¼ sin⁴2h).
+
+**Independent check** (`code/mps_scar_independent_check.py`, my own Floquet operator and conventions, not his script):
+‖U²Ψ − (−1)^{L/2}Ψ‖ ≈ 6·10⁻¹⁶ at (L, h) = (8, 1.1), (10, 0.37), (12, 1.1); weight in the dimer multiplet 1.1·10⁻⁵ at L = 12, h = 1.1;
+orbit-averaged ⟨X₀X₃⟩ = −0.078 at L = 12 (his thermodynamic value −0.107; correlation length set by cos 2h); ⟨Z₀⟩ = 0; area-law entropy.
+His own script (symbolic gauge identity, transfer spectrum, L ≤ 12) also passes. **The state exists.** I have not checked his proofs
+of the class-D Kraus structure or of the "(T²,τ)/(T,τ²) traciality under E²" section.
+
+**Consequences.**
+- Conjecture (S) and the refined conjecture RC ("invariant states = [tr, ω_h]") are false at every h ∉ (π/2)ℤ.
+- "Class D ⇒ dimer scar" is false; this is the non-product class-D state that the linear closure could not exclude (the 6-dimensional
+  freedom of R2.62). R2.66 is unaffected in letter (this state has no 2-site zero) but its suggested reading is wrong.
+- The disproved set of R2.67 is too small: X₀X₃ (support not pairable into dimers) is violated. Since ω⁽²⁾ is a U-average, the two
+  U-eigen-components of Ψ⁽²⁾ are exact U_h-eigenvectors outside the dimer multiplet with non-thermal local expectations.
+- R2.70 §4 misread its own data. The single extra coincidence in spec(U²) is not "the scar pair": it is λ₊² = λ₋² for the two
+  degenerate index eigenvalues, and the whole of 𝒦₊ ⊕ 𝒦₋ is one U²-eigenspace.
+
+**Size of the period-2 eigenspace** (`code/floquet_square_degenerate_eigenspace.py`): dim ker(U_h² − (−1)^{L/2}) = 6, 12, 30, 56 at
+L = 4, 6, 8, 10, the same at h = 1.1 and 0.37 (compare 2^{L/2} = 4, 8, 16, 32); 0 on odd rings. So on even rings U_h² has an exactly
+degenerate eigenspace of dimension ≈ 2^{L/2+1}, independent of h. The dimer scars and Ψ⁽²⁾ are particular low-entanglement vectors
+in it; there is no reason to expect only two. The object to classify is this subspace (its structure, its area-law vectors, its
+thermodynamic limits), not a list of scars.
+
+**What survives.** The disproof (stronger). Weak ETH (R2.72). The unconditional identities (R2.71). (F), untouched and unproved.
+On odd rings there is still no degeneracy and no known violation.
