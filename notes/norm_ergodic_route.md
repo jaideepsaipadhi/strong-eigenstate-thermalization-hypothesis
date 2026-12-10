@@ -3312,3 +3312,24 @@ This is the Floquet counterpart of the Schecter–Iadecola zero-mode theorem; no
 **But** the largest $|{\rm eig}|$ of $P_{\mathcal K}AP_{\mathcal K}$ for $A\in\{X_1,Y_1,Z_1,X_0,Z_0,Z_0Z_2,Z_0Z_1\}$ is $0.29$–$0.56$ in those runs, at the random-subspace scale $0.50$. The exact $\pm1$ of R2.82 (rainbow) is gone once mirror symmetry and the "pure kick" form are dropped. $L=8$ cannot separate "thermal" from "weakly nonthermal", and dimension counting cannot force a nonthermal vector (a rate-$\frac12$ code of linear distance is not excluded). So: **robust within the symmetry class = the degeneracy; not (shown to be) robust = the violation of diagonal ETH.**
 
 **Decisive open question.** Does the index-protected eigenspace of a generic chiral drive contain a vector with $\langle A\rangle$ bounded away from the thermal value for some local $A$, uniformly in $L$? Needs $L=12,16$ (kernel of dimension 64, 256), i.e. a C/Lanczos computation on $\Sigma+B$, or an argument.
+
+## R2.84 Referee of the collaborator's all-gates note (a262dba) (Dec 9)
+
+File: `notes/all_gates_conserved_charge_rigidity_and_general_su2_scars.tex`.
+
+**Theorem 2.2 (no local charges for every gate with $c,s,\sin2h\ne0$).**
+- Lemma 2.1 (no speed-1 glider for $n_z\ne0$): correct; same argument as R2.80.
+- Step 1 (top-width part is $u_0\otimes A\otimes Z_{W-1}+Z_0\otimes B\otimes u_{W-1}$): correct. I rederived the intersection in the basis $\{u,Z,X\}$; it agrees with the form found in R2.80.
+- Step 2 (norm saturation gives the exact identity $(\star)$: $D^\dagger(Z_0\otimes M^\dagger AM\otimes e_{W-1})D=-\lambda Y_1\otimes T(A)\otimes Z_W$): correct; the case analysis on the left end is complete.
+- Step 3 ($W=2$) and Step 4 ($AA^\dagger$ is a glider, so $A$ is unitary up to scale): correct.
+- **Step 5 has a gap for $r\ge2$.** From "the site-$(r+1)$ factor of $T(B_1)$ is purely $Z$" one gets $B_1=C\otimes Z_r+E$ with $E$ supported on $[1,r-1]$, not $B_1=C\otimes Z_r$. With $E$ kept, matching the $I_{r+1}$ and $I_0$ components gives $E'=M^\dagger EM=E'_{\rm eq}-cZ_1$, so $E\ne0$ necessarily when $r\ge2$ and $c\ne0$, and the claimed contradiction "$(M^\dagger CM)\otimes Z_r=-Z_1$" does not follow. The case $r=1$ (in particular $W=3$) is fine; I also checked $W=3$ directly ($A\propto X$ is forced, then $(\star)$ needs $\sin2h=0$).
+
+**What is established.** Steps 1–4 reduce "a charge of width $W=n+2$ exists" to "$(\star)$ has a solution $A$ on $n$ sites", which is a unimodular eigenvalue of an explicit $4^n\times4^n$ compression. `code/referee_all_gates_rigidity_star_compression.py`: spectral radius for $n=1..4$ is $0.11,0.59,0.55,0.56$ at $(b,h)=(0.6,1.1)$; $0.73,0.82,0.69,0.69$ at $(1.0,0.37)$; $0.73,0.69,0.48,0.82$ at $(0.3,0.9)$; $0.35,0.43,0.48,0.59$ at the self-dual $(\pi/4,1.1)$; exactly $1$ at $h=0,\pi/2$ (where Prop. 2.3 exhibits charges). So no charge of width $\le6$ at those gates, and the theorem is very likely true; general $W$ needs Step 5 repaired.
+
+**Extra identities for a repair** (all follow from $(\star)$ with $X:=u_0\otimes A\otimes f_{n+1}$, $f=MeM^\dagger$, $\tau(X)=-\lambda Y_1T(A)Z_{n+2}$):
+(a) $X^2=A^2$ and $\tau(X)^2=\lambda^2T(A^2)$, so $A^2$ is a glider and hence scalar: $A$ is a phase times a Hermitian involution.
+(b) every Pauli string of $A$ has $X/Y$ at site $n$ ($AZ_nA^\dagger=-Z_n$) and $A$ commutes with $Z_{n-1}e_n$; every string of $M^\dagger AM$ has $X/Y$ at site 1 ($Au_1A^\dagger=-u_1$).
+(c) $\tau(A)=\lambda\,Y_1Z_0\,T(A)\,e_{n+1}Z_n$ (twisted glider).
+(d) ${\rm Ad}(A)$ commutes with $\Phi=T^{-1}\tau$ on $\mathcal A_{[3,n]}$ and on $u_2$.
+
+**Theorem 3.1 (dihedral index) and Theorem 4.1 (period-2 dimer criterion).** Not line-checked. The index values $(4,8,12),(10,20,30),(16,40,56),120$ match every dimension I measured (R2.74, R2.78), and the similarity $g^{-1}G g=-i(MZ)\otimes(MZ)$ is correct and gives Lemma 1 of R2.79 in one line (spectrum $\{-ie^{\pm2i\theta},i,i\}$).
