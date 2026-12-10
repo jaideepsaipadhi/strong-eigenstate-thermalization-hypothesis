@@ -3302,3 +3302,13 @@ Only reflection symmetry about $c$ is used, so $J_j$, $M_e$ and $b$ may vary wit
 Not checked: that this class is chaotic (level statistics) and has no local conserved densities; the $L=12$ diagonalisation took 222 s and should not be repeated.
 
 **Trade.** Coupling tuning is gone; in its place is a symmetry condition (no longitudinal field on one sublattice, mirror symmetry, $L\equiv0$ mod 4).
+
+## R2.83 The index degeneracy is robust over the whole chiral class; the nonthermal vector is not (Dec 9)
+
+**Theorem (Floquet chiral index).** Let $C=\prod_{\rm even}X_j\prod_{\rm odd}Z_j$ on a ring with $L\equiv0\pmod4$, and let $H_1,H_2$ be *arbitrary* Hamiltonians with $CH_iC=-H_i$ and $[T^{L/2},H_i]=0$. Then $U=e^{-iH_1}e^{-iH_2}$ has $\dim\ker(U^2-1)\ge2^{L/2}$.
+*Proof.* $U$ is isospectral to $U_s=e^{-iH_1/2}e^{-iH_2}e^{-iH_1/2}$ and $CU_sC=U_s^{-1}$. $\Sigma=T^{L/2}C$ is an involution (the phases of $C$ under the half-shift cancel since $L/2$ is even), $\Sigma U_s\Sigma=U_s^{-1}$, so $B=\Sigma U_s$ is an involution, $U_s=\Sigma B$, and $\ker(U_s\mp1)\supseteq\bigoplus_s E^s_\Sigma\cap E^{\pm s}_B$ gives $\dim\ker(U_s^2-1)\ge|{\rm tr}\,\Sigma|$. $\Sigma$ does not depend on $H_i$: it maps $|z\rangle$ to a phase times the configuration with even spins flipped and everything shifted by $L/2$; fixed configurations have $z_{e+L/2}=-z_e$, $z_{o+L/2}=z_o$ ($2^{L/2}$ of them) and weight $\prod_{o}z_o=+1$. $\square$
+This is the Floquet counterpart of the Schecter–Iadecola zero-mode theorem; no coupling, range or body-number is restricted, only the symmetry. Check (`code/chiral_class_general.py`, $L=8$): random 1-, 2- and 3-body $C$-odd terms (up to 80+80 independent coefficients): exactly 16 eigenvalues $+1$; none at $L=6$.
+
+**But** the largest $|{\rm eig}|$ of $P_{\mathcal K}AP_{\mathcal K}$ for $A\in\{X_1,Y_1,Z_1,X_0,Z_0,Z_0Z_2,Z_0Z_1\}$ is $0.29$–$0.56$ in those runs, at the random-subspace scale $0.50$. The exact $\pm1$ of R2.82 (rainbow) is gone once mirror symmetry and the "pure kick" form are dropped. $L=8$ cannot separate "thermal" from "weakly nonthermal", and dimension counting cannot force a nonthermal vector (a rate-$\frac12$ code of linear distance is not excluded). So: **robust within the symmetry class = the degeneracy; not (shown to be) robust = the violation of diagonal ETH.**
+
+**Decisive open question.** Does the index-protected eigenspace of a generic chiral drive contain a vector with $\langle A\rangle$ bounded away from the thermal value for some local $A$, uniformly in $L$? Needs $L=12,16$ (kernel of dimension 64, 256), i.e. a C/Lanczos computation on $\Sigma+B$, or an argument.
