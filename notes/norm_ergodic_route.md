@@ -2654,3 +2654,57 @@ nonlinear input (positivity/purity; R2.58 would finish it if ρ(Z₀B₁) = 1 co
 Net effect on (S): for 2×2 breaking it is reduced, conditionally on E², to (ii)+(iii); the reduction of
 (S) to (F) alone that I hoped for is not available — (S) needs ergodicity of components under Φ^n,
 which (F) (a statement about T-invariant factor states) does not supply.
+
+## R2.63 Pinning the mechanism of (F): the glider field is a classical K-process; the missing lemma is "light-ray invariants carry zero spatial entropy"
+
+**Classical template (found, not ours).** For a bipermutative CA τ with neighbourhood {0,1} and a (σ,τ)-invariant
+measure μ (σ = shift), arXiv:2604.10124 (building on Pivato 2005) proves, with no algebraic structure:
+ (a) g(x) := μ(x₀ | x₁,x₂,…) is τ-invariant (Parry transfer-operator argument, left permutativity);
+ (b) τ-invariant σ-algebras lie in the Pinsker algebra of τ;
+ (c) Pinsker(τ) = Pinsker(σ) (right permutativity: the first N symbols of a row and of a column generate the same σ-algebra);
+ (d) hence the conditional law of x₀ given the right half-row is uniform on a subset.
+Corollary (binary alphabet): if μ is K for σ, then μ is uniform Bernoulli. Geometry: τ is the direction of a
+light-cone edge, σ is space. Dictionary: σ ↔ T, τ ↔ Φ, column ↔ chiral chain ⊗C_k, τ-invariant function ↔ glider,
+K ↔ factor state (trivial tail). So the *exact classical analogue of (F) is a theorem*, and its mechanism is entropy
+bookkeeping between a row and a column — not harmonic analysis (the HMM/Pivato-character form killed in R2.28–29).
+(I read the preprint through a summary; steps (c),(d) there are partly reconstructed. Treat as a guide, not a citation.)
+
+**Three facts on our side (proved here).** Let ω be (T,τ_h)-invariant, Q₋ the Z₀-glider, q_m := T^m(Q₋), m ∈ ℤ.
+
+*G1 (the glider field commutes).* For m ≥ 1, T^m(Z̃_j) = Φ^j(Z_m) ∈ Φ^j(A_{≥1}) ⊂ B₊, so q_m ∈ π(B₊)″; Q₋ is central in
+π(B₊)″; hence [q₀, q_m] = 0, and by translation [q_m, q_n] = 0 for all m, n. (Previously known only for |m−n| = 1.)
+So (q_m)_{m∈ℤ} is a genuine classical stationary [−1,1]-valued process ν, Φ-invariant pointwise, with q_m q_{m+1} = 0.
+
+*G0 (trivial left tail).* If ω is a factor state, ∩_n π(A_{≤−n})″ = ℂ: an element of it lies in π(A)″ and commutes with every
+π(A_{>−n}), hence with π(A), so it is central.
+
+*Theorem K.* If ω is a factor state then ν has trivial remote past, i.e. (q_m) is a K-process. Proof: a ν-tail event gives
+projections e_m ∈ vN(q_n : n ≤ −m) ⊂ π(A_{≤−m})″ with e_mΩ = η independent of m; uniform clustering of factor states gives
+⟨η, π(B)Ω⟩ = lim ω(e_m B) = ν(event)·ω(B) for local B, so η = ν(event)Ω and ν(event) ∈ {0,1}. ∎
+
+**Corollary (entropy criterion).** In a factor invariant state, exactly one of the following holds:
+ (i) Q₋Ω = 0 (so ω(Z₀) = 0 and Φ is ergodic on the Z₀-sector), or
+ (ii) every non-trivial finite coarse-graining of the glider field has strictly positive entropy rate under T.
+Proof: a K-process has completely positive entropy (Rokhlin–Sinai); if all coarse-grainings have zero entropy the process is
+a.s. constant, Q₋Ω = qΩ, and Lemma U (no fluctuation ⇒ z = 0) gives q = 0. ∎
+
+**Mechanism, pinned.** Every known non-thermal state has a *deterministic* (zero-entropy) glider/order-parameter field:
+Clifford scars and ω_h are periodic patterns with a random phase. Such a field needs a non-trivial tail to remember its phase,
+which is exactly the non-trivial centre. A factor state cannot carry it. What a factor state could still carry is a
+positive-entropy glider field, and the classical theorem says why that is impossible: an observable invariant along the
+light ray costs no entropy in the column direction, rows and columns have the same entropy, so it carries none in space.
+
+**The missing lemma (G2, "quantum Pinsker lemma").** For every (T,τ_h)-invariant ω: the glider field (q_m) has zero entropy rate.
+Then (F) for Z₀ follows from the Corollary. G2 is the quantum form of (b)+(c).
+
+**Where the classical proof does not transfer (the actual obstruction).** Classically one conditions the row x_{[1,n]} on the
+invariant field at cuts 1..n. Here q_m anticommutes with X_m and, more generally, T(Q₋) anticommutes with every Z̃_a (R2.46):
+the field at a cut does not commute with the row or column it cuts, so "entropy of the row given the field" is undefined.
+Only q_m with m ≤ 0 commute with A_{≥1}. What is needed is an entropy inequality of the form
+ H_ν(q_1,…,q_n) + S(row_n "given" field) ≤ S(row_{n+o(n)})
+with a conditional entropy that tolerates anticommutation — e.g. via the flip covariance (Ad X_m: q_m ↦ −q_m, fixing q_{m'},
+m' < m) or via a classical-quantum state on G₋ ⊗ A_{≥1}, G₋ := vN(q_m : m ≤ 0) ⊂ π(A_{≤0})″ ∩ π(A_{≥1})′.
+
+**Status.** Proved: G1, G0, Theorem K, entropy criterion (all for the Z₀-glider; general gliders Q_B need G1 for B, unchecked).
+Open: G2. This replaces "why can a factor state not trap the count" by a sharper question with a proved classical model.
+It also retracts R2.48's conclusion that entropy can only give caps: with the K-property, zero entropy gives an exact zero.
