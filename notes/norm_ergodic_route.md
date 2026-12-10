@@ -3090,3 +3090,48 @@ thermodynamic limits), not a list of scars.
 
 **What survives.** The disproof (stronger). Weak ETH (R2.72). The unconditional identities (R2.71). (F), untouched and unproved.
 On odd rings there is still no degeneracy and no known violation.
+
+## R2.74 Structure of the period-2 subspace 𝒫 = ker(U_h² − (−i)^L)
+
+**1. U is a product of two involutions with explicit form.** With σ₁ := (Y+Z)/√2 and k = e^{−iπ/4X}: σ₁k = Y exactly. Hence
+ ΣU_h = V := Y^{⊗L}·𝔡, 𝔡 := DF = diag exp(−i(π/4 Σ z_jz_{j+1} + hΣz_j)),
+and V² = D² = (−i)^L. So U_h = Σ·V with Σ² = 1, V² = (−i)^L: V maps |z⟩ to a phase times the globally flipped |z̄⟩. (This is the
+finite-ring form of τ_h = υ∘σ with two involutive automorphisms: σ the on-site time reversal of R2.44, υ := Ad V.)
+
+**2. 𝒫 is where the two involutions commute.** With V′ := V/c′, c′² = (−i)^L: ΣV′ − V′Σ ∝ U − (−i)^L U⁻¹, so
+ 𝒫 = ker(U² − (−i)^L) = span{joint eigenvectors of Σ and V′}, and U|_𝒫 = c′·ΣV′|_𝒫.
+The joint eigenvectors are the degenerate U-eigenvectors (eigenvalues ±c′); they are the vectors invariant up to sign under
+both Σ and V. A general vector of 𝒫 is a superposition of the two U-eigenvalues and has period 2.
+
+**3. Index theorem: dim 𝒫 ≥ 2^{L/2} for every h and every even L.** In the sector T^{L/2} = s (s = ±1):
+tr(T^{L/2}Σ) = (tr σ₁²)^{L/2} = 2^{L/2}; and tr(T^{L/2}V) = Σ over configurations z = (x, x̄) (second half the flip of the first), of which
+there are 2^{L/2}, each with Σz_j = 0 (so h drops out) and with Ising phase ∏(−i z_jz_{j+1}) = (−i)^L (every spin appears in two
+bonds), i.e. all terms have the same phase and |tr(T^{L/2}V)| = 2^{L/2}. So in each sector both involutions have trace of modulus 2^{L/2−1},
+their dominant eigenspaces have dimensions adding to (sector dimension) + 2^{L/2−1}, and they intersect in dimension ≥ 2^{L/2−1}.
+Two sectors give ≥ 2^{L/2}. (The sign bookkeeping of the two traces is checked only numerically.)
+Measured (`code/period2_subspace.py`, built from the commutation property, not by diagonalising U): dim 𝒫 = 6, 12, 30, 56, 120 at
+L = 4, 6, 8, 10, 12, split equally between V′ = ±1, same at h = 1.1 and 0.37. About twice the bound: further symmetry sectors contribute.
+**This is why the scars exist at every h:** the h-dependence cancels on the antiperiodic configurations that carry the index.
+
+**4. What 𝒫 looks like locally** (h = 1.1; "max" = largest |⟨A⟩| over all unit vectors of 𝒫 at one position; "avg" = maximally mixed state on 𝒫):
+
+| A | L = 8 | 10 | 12 | avg (L = 12) | known scar value |
+|---|---|---|---|---|---|
+| Y₀Z₁ | 1.000 | 1.000 | 1.000 | 0.002 | 1 (dimer) |
+| X₀X₁ | 0.806 | 0.627 | 0.628 | −0.005 | 0.589 (dimer) |
+| X₀X₃ | 0.802 | 0.541 | 0.454 | −0.003 | 0.427 = sin⁴2h (MPS) |
+| Z₀ | 0.550 | 0.453 | 0.332 | 0 | – |
+| X₀ | 0.613 | 0.439 | 0.313 | 0 | – |
+| Y₀Y₁, Z₀Z₁ | 0.715 | 0.467 | 0.404 | −0.001 | – |
+| X₀X₂ | 0.753 | 0.570 | 0.383 | −0.005 | – |
+| Z₀Z₂ | 0.625 | 0.497 | 0.371 | −0.004 | – |
+| X₀X₁X₂ | 0.627 | 0.491 | 0.335 | 0 | – |
+
+- The maximally mixed state on 𝒫 is locally thermal: a typical period-2 vector is not a scar.
+- The observables carried by the two known scars keep an O(1) maximum; every other observable tested, single-site ones included,
+  has a maximum that falls with L (three sizes; no claim about the limit).
+- So far the data are consistent with: 𝒫 is exponentially large but its non-thermal content is a small family of
+  low-entanglement vectors. The dimension of that family is unknown.
+
+**Reformulated problem for the symmetry-breaking side.** Classify the thermodynamic limits of vectors in 𝒫, equivalently the
+τ_h²-invariant states ψ; on finite rings these are exactly the states on which σ and υ "commute" in the sense of §2.
