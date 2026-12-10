@@ -3333,3 +3333,17 @@ File: `notes/all_gates_conserved_charge_rigidity_and_general_su2_scars.tex`.
 (d) ${\rm Ad}(A)$ commutes with $\Phi=T^{-1}\tau$ on $\mathcal A_{[3,n]}$ and on $u_2$.
 
 **Theorem 3.1 (dihedral index) and Theorem 4.1 (period-2 dimer criterion).** Not line-checked. The index values $(4,8,12),(10,20,30),(16,40,56),120$ match every dimension I measured (R2.74, R2.78), and the similarity $g^{-1}G g=-i(MZ)\otimes(MZ)$ is correct and gives Lemma 1 of R2.79 in one line (spectrum $\{-ie^{\pm2i\theta},i,i\}$).
+
+## R2.85 Gap pass (Dec 9)
+
+**Closed.**
+1. *Index count for the chiral class (R2.82 Thm B).* Superseded by the proof in R2.83, which is complete: $\Sigma=T^{L/2}C$ sends $|z\rangle$ to $\prod_{o}z_o$ times the configuration with even spins flipped and shifted by $L/2$; fixed configurations have weight $\prod_{o<L/2}z_o^2=1$, so ${\rm tr}\,\Sigma=2^{L/2}$ exactly.
+2. *Collaborator's Thm 4.1 (period-2 dimer criterion).* The similarity $g^{-1}G_{eo}g=-i(M_eZ)\otimes(M_oZ)$ and the spectrum are correct by inspection. Numerically (`code/check_period2_dimer_criterion_and_rainbow_class_level_statistics.py`): three random pairs with ${\rm tr}(ZM_e)={\rm tr}(ZM_o)$ give a doubly degenerate eigenvalue $i$, a product eigenvector (Schmidt coefficient $<10^{-15}$) and $\|U^2\psi-c\psi\|<3\times10^{-15}$ at $L=6,8$; three generic pairs have no eigenvalue within $0.018$ of $\pm i$ and no eigenvector with second Schmidt coefficient below $0.23$. The "only if" proof (determinant argument forcing $\lambda=\pm i$) reads correctly.
+3. *Is the rainbow class chaotic?* $L=10$, even-site Haar gate, odd-site kick $b=0.61$, $J=0.77$: mean gap ratio $\langle r\rangle=0.517,0.516,0.495,0.495,0.516$ in the five $T^2$-momentum sectors (Poisson $0.386$, COE $0.531$, CUE $0.600$). Not Poisson; consistent with a chaotic model with a time-reversal-type symmetry. One size, one gate.
+
+**Still open after a serious attempt: Step 5 of the all-gates theorem (R2.84).** What I tried, so nobody repeats it:
+- The inverse-time identity (same argument for $\tau^{-1}$) is *equivalent* to $(\star)$, not new: with $\delta={\rm Ad}(D)$, $(\star)$ reads $\delta(A')=\lambda Z_0Y_1T(A)e_{n+1}Z_n$ and the $\tau^{-1}$ version reads $\delta(A)=\lambda Z_1Y_0T^{-1}(A')e_nZ_{n+1}$; applying $\delta$ to one gives the other.
+- $(\star)$ is equivalent to $\Phi(A)=\lambda\kappa A$ with $\kappa=Z_{-1}Y_0Z_{n-1}e_n$ commuting with $A$, $A^2=1$, $\lambda=\pm1$.
+- End constraints: $A=X_1\alpha+w_1\beta$ ($w=cY+sZ$) with $\|\cos2h\,\beta-\sin2h\,\alpha\|=|s|\|\beta\|$; $A=Px_n+Re_n$ with $P$ anticommuting and $R$ commuting with $Z_{n-1}$, $PR=RP$, $P^2+R^2=1$, $\|R\|=|s|\|\cos2h\,R-\sin2h\,P\|$, $R\ne0$. These kill $n=1,2$ by hand ($W=3,4$) but each peeling of a site doubles the number of unknown components, so the induction does not close.
+- Structure worth using: $\mathcal G={\rm Ad}(e^{ihZ_n})\circ\mathcal C_0\circ{\rm Ad}(M^\dagger)^{\otimes n}$ with $\mathcal C_0$ a partial signed permutation of Pauli strings (a sliding block code with end caps); the theorem is "$\mathcal G$ has no unimodular eigenvalue unless $\sin2h\cdot\sin2b\cdot\cos2b=0$".
+Status of the "every gate" statement: proved for $W\le4$ by hand, verified numerically for $W\le6$ at four gates, proved for almost every gate and all $W$ (R2.80).
