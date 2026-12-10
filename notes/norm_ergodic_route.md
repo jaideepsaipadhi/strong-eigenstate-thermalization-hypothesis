@@ -3369,3 +3369,12 @@ Checked on the actual solutions at $h=0$ (`code/step5_factorization_check.py`).
 **7. A stronger fallback than "almost every gate".** For fixed $h$ with $\sin2h\ne0$, fixed width and fixed root of unity $\lambda$, "a $\lambda$-charge of that width exists" is the vanishing of trigonometric polynomials in $b$, which do not all vanish at $b=\pi/4$ (R2.72). Hence: **for every $h$ with $\sin2h\ne0$, all but countably many $b$ have no local conserved density for any power of $U$.** (Same dependency on the collaborator's self-dual theorem as R2.80.)
 
 Status of "every gate": $W\le4$ by hand, $W\le6$ numerically at four gates, all $W$ outside a countable set of $b$ for each $h$. General statement open.
+
+## R2.87 Collaborator's note `general_cz_coplanar_locus_and_local_charge_rigidity.md` (45ab133): contents and cross-check (Dec 9)
+
+Contents: (1) explicit charges $Q^{(m+2)}_-=\sum_j(Y_jX\cdots XZ_{j+m+1}-Z_jX\cdots XY_{j+m+1})$ of every range on $\sin2h=0$ (eigenvalue $+1$ at $h=0$, $(-1)^{m+1}$ at $h=\pi/2$); (2) reduction of any eigencharge of range $\ell$ to a boundary equation (I) for one operator $R$ on $\ell-2$ sites, with $R$ a Hermitian involution and $\lambda=\pm1$; (3) $R=0$ by hand for $\ell\le4$, a site-0 decomposition $R=u_\parallel\otimes R^{(d)}+u_\perp\otimes R^{(e)}$ with ${\rm tr}(R^{(d)})^2=s^2\sin^22h/(1-s^2\cos4h)$, numerics for $\ell\le7$; (4) for generic period-2 gate pairs the two-site gate has no product eigenvector.
+It no longer claims the all-range theorem of a262dba; the flawed Step 5 is gone.
+
+Cross-check against R2.84–86 (derived independently): his (I) is the mirror image of $(\star)$; his form of $q^{(\ell)}$ agrees with $u_0AZ+Z_0Bu$ ($L=-sA$, $R=-sB$, $C=c(A+B)$); involution and $\lambda=\pm1$ agree with R2.86; $\ell\le4$ agrees with my $n=1,2$; his tower is the antisymmetrised form of the unique $h=0$ solution $A=X^{\otimes n}$ found in R2.86 §4; his trace identity is my (N2) plus the orthogonality $\langle R,P\rangle=0$ that I had not used. His numerics reach $\ell=7$, mine $W=6$.
+
+**Correction to R2.86 §3.** The trace identity pins the norm of the "$R$" (and by reflection the "$\beta$") component to a strictly positive value for every solution. So "show $\beta=0$" is not a useful target: any solution has $\beta\ne0$, and proving $\beta=0$ is the same as proving there is no solution. What R2.86 §3 legitimately gives is only the implication, not a simplification. The open problem is unchanged: no solution of (I)/$(\star)$ for general width.
