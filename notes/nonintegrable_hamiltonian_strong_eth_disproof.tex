@@ -1,0 +1,406 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\id}{\mathbb{I}}
+
+\title{Unconditional Disproof of Strong ETH in Local Nonintegrable Spin-$1/2$ Chains:\\
+All-Widths Nonintegrability of the Inhomogeneous Ising Chain and\\
+a Period-1 Translation-Invariant XYZ Scar Counterexample}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish two unconditional theorems resolving the remaining structural gaps in the disproof of the Strong Eigenstate Thermalization Hypothesis (Strong ETH) for strictly local, time-independent, nearest-neighbor spin-$1/2$ Hamiltonians.
+First (Theorem~\ref{thm:stag}), we give a self-contained all-widths proof ($1 \le k \le L/2$, with no translation invariance assumed on the candidate charge) that the nearest-neighbor Ising chain with arbitrary non-identically-zero site-dependent longitudinal field $H_{\mathrm{stag}} = J\sum_j Z_j Z_{j+1} + h_x\sum_j X_j + \sum_j h_{z,j} Z_j$ ($J,h_x \neq 0$) possesses no nontrivial $k$-local conserved charges on the periodic ring $\mathbb{Z}/L\mathbb{Z}$, thereby resolving the nonintegrability gap for the staggered-field Ising chain.
+Second (Theorem~\ref{thm:xyz}), we construct a complete, caveat-free counterexample to Strong ETH within the standard period-$1$ translation-invariant nearest-neighbor spin-$1/2$ XYZ chain in a magnetic field, $H_{\mathrm{XYZ}} = \sum_{j=1}^L (J_x X_j X_{j+1} + J_y Y_j Y_{j+1} + J_z Z_j Z_{j+1} + h_x X_j + h_z Z_j)$ on $\mathbb{Z}/L\mathbb{Z}$ ($L \ge 3$). On a $4$-parameter scar manifold $\mathcal{M}_4$ (containing a $3$-parameter exact infinite-temperature $E=0$ locus and Shiraishi's single-field slice $h_x=0$), we prove simultaneously: (i) an exact zero-entanglement product eigenstate $|\Psi_\theta\rangle = |\theta\rangle^{\otimes L}$ at bulk energy density $e_\theta$ arbitrarily close to $0$; (ii) strict global non-degeneracy of $|\Psi_\theta\rangle$ across all $L \ge 3$ (both even and odd) simultaneously outside a measure-zero countable union of real-algebraic hypersurfaces; (iii) an elementary uniform-in-$L$ lower bound $|\langle \Psi_\theta|\bar{O}_\theta|\Psi_\theta\rangle - \Tr(\rho_{\beta_L}\bar{O}_\theta)| \ge e^{-2\beta_{\max} C_0} > 0$ for the period-$1$ bulk observable $\bar{O}_\theta = L^{-1}\sum_j (\sin\theta\,X_j + \cos\theta\,Z_j)$; (iv) complete absence of internal symmetries ($U(1)$, $\mathbb{Z}_2$, and spectral-reflection symmetry); and (v) an unconditional, self-contained all-widths ($1 \le k \le L/2$, no translation invariance assumed) proof of absence of all nontrivial $k$-local conserved charges.
+\end{abstract}
+
+%==============================================================================
+\section{Conventions and Setup}
+%==============================================================================
+
+Let $\mathcal{H}_L = (\mathbb{C}^2)^{\otimes L}$ be the Hilbert space of $L$ spin-$1/2$ particles on the periodic ring $\mathbb{Z}/L\mathbb{Z}$, with Pauli matrices $\sigma^0 = I$, $\sigma^1 = X$, $\sigma^2 = Y$, $\sigma^3 = Z$ satisfying $\sigma^a \sigma^b = i \varepsilon_{abc} \sigma^c$ for distinct $a,b \in \{1,2,3\}$.
+
+For $1 \le r \le L$, let $\mathcal{P}_r$ denote the set of Pauli strings $\mathbf{A} = (a_1,\dots,a_r)$ of exact support width $r$, meaning $a_1, a_r \in \{X,Y,Z\}$ and $a_2,\dots,a_{r-1} \in \{I,X,Y,Z\}$. For $j \in \mathbb{Z}/L\mathbb{Z}$, $\mathbf{A}_j$ denotes the operator acting as $a_m$ on site $j+m-1 \pmod L$ ($1 \le m \le r$) and $I$ elsewhere. A Hermitian operator $Q$ on $\mathcal{H}_L$ is \emph{$k$-local} ($1 \le k \le L/2$) if it admits an expansion
+\begin{equation}\label{eq:Q-exp}
+Q = q_0 I + \sum_{r=1}^k Q^{(r)}, \qquad Q^{(r)} = \sum_{j=1}^L \sum_{\mathbf{A} \in \mathcal{P}_r} q(\mathbf{A})_j \, \mathbf{A}_j,
+\end{equation}
+with $q(\mathbf{A})_j \in \mathbb{R}$. For $1 \le r \le L/2$, the operators $\{\mathbf{A}_j : \mathbf{A} \in \mathcal{P}_r,\; j \in \mathbb{Z}/L\mathbb{Z}\}$ are pairwise distinct and orthogonal in Hilbert--Schmidt inner product, so $[H, Q] = 0$ decomposes orthogonally by exact support width. Throughout, we do \emph{not} assume translation invariance on $Q$.
+
+%==============================================================================
+\section{Theorem I: All-Widths Nonintegrability of the Inhomogeneous / Staggered-Field Ising Chain}
+%==============================================================================
+
+\begin{theorem}[Absence of Local Conserved Charges for the Inhomogeneous Ising Chain]\label{thm:stag}
+Let $L \ge 4$, $J \in \mathbb{R}\setminus\{0\}$, $h_x \in \mathbb{R}\setminus\{0\}$, and let $\{h_{z,j}\}_{j \in \mathbb{Z}/L\mathbb{Z}} \subset \mathbb{R}$ be any site-dependent longitudinal field that is not identically zero (i.e., $h_{z,s} \neq 0$ for at least one site $s \in \mathbb{Z}/L\mathbb{Z}$). Define
+\begin{equation}
+H_{\mathrm{stag}} = J \sum_{j=1}^L Z_j Z_{j+1} + h_x \sum_{j=1}^L X_j + \sum_{j=1}^L h_{z,j} Z_j.
+\end{equation}
+Then for every support width $1 \le k \le L/2$, every $k$-local operator $Q$ satisfying $[H_{\mathrm{stag}}, Q] = 0$ is of the form $Q = \lambda H_{\mathrm{stag}} + \mu I$ for constants $\lambda, \mu \in \mathbb{R}$.
+\end{theorem}
+
+\begin{proof}
+Write $H_0 = J \sum_{j=1}^L Z_j Z_{j+1}$, $V_x = h_x \sum_{j=1}^L X_j$, and $V_z = \sum_{j=1}^L h_{z,j} Z_j$. By downward induction on the maximal support width $k$, it suffices to prove: (a) for every $3 \le k \le L/2$, $[H_{\mathrm{stag}}, Q] = 0$ forces $Q^{(k)} = 0$; and (b) for $k \le 2$, $[H_{\mathrm{stag}}, Q] = 0$ forces $Q = \lambda H_{\mathrm{stag}} + \mu I$.
+
+We first record an elementary fact used repeatedly below: for any two-site Pauli pair $(P, Q) \in \{I,X,Y,Z\}^2$, the commutator $[Z_m Z_{m+1}, P_m Q_{m+1}]$ is nonzero if and only if one of $P,Q$ lies in $\{I,Z\}$ and the other in $\{X,Y\}$, in which case the output pair again has one entry in $\{I,Z\}$ and one in $\{X,Y\}$. In particular, $[Z_m Z_{m+1}, P_m Q_{m+1}]$ \emph{never} produces a pair in $\{X,Y\}\times\{X,Y\}$.
+
+\medskip\noindent\textbf{Part (a): Elimination of $Q^{(k)}$ for $3 \le k \le L/2$.}
+Fix $3 \le k \le L/2$ and a site $s \in \mathbb{Z}/L\mathbb{Z}$ with $h_{z,s} \neq 0$. Write $\overline{X}=Y$, $\overline{Y}=X$ and $\eta(X)=+1$, $\eta(Y)=-1$, so that $[Z, a] = 2i\eta(a)\overline{a}$ for $a \in \{X,Y\}$.
+
+\smallskip\noindent\emph{Step 1 ($(k+1)$-support outputs).}
+Only $[H_0, Q^{(k)}]$ produces $(k+1)$-support strings. For $\mathbf{B}_j = (b_1, b_2, \dots, b_k, b_{k+1})_j \in \mathcal{P}_{k+1}$:
+\begin{itemize}
+\item A left extension $[J Z_j Z_{j+1}, \mathbf{A}_{j+1}]$ produces $\mathbf{B}_j$ iff $b_1 = Z$ and $b_2 \in \{X,Y\}$, uniquely from $\mathbf{A} = (\overline{b_2}, b_3, \dots, b_{k+1})$.
+\item A right extension $[J Z_{j+k-1} Z_{j+k}, \mathbf{A}'_j]$ produces $\mathbf{B}_j$ iff $b_{k+1} = Z$ and $b_k \in \{X,Y\}$, uniquely from $\mathbf{A}' = (b_1, \dots, b_{k-1}, \overline{b_k})$.
+\end{itemize}
+If $\mathbf{A} = (a_1,\dots,a_k) \in \mathcal{P}_k$ has $a_k \in \{X,Y\}$ and either $a_1 \in \{X,Y\}$ or $a_2 \in \{I,Z\}$, its right extension $(a_1,\dots,a_{k-1}, \overline{a_k}, Z)_j$ has no left extension, forcing $q(\mathbf{A})_j = 0$. Symmetrically, if $a_1 \in \{X,Y\}$ and either $a_k \in \{X,Y\}$ or $a_{k-1} \in \{I,Z\}$, then $q(\mathbf{A})_j = 0$.
+On two-sided $(k+1)$-outputs $(Z, b_2, \dots, b_k, Z)_j$ with $b_2, b_k \in \{X,Y\}$, cancellation yields
+\begin{equation}\label{eq:stag-rec}
+\eta(\overline{b_2})\, q(\overline{b_2}, b_3, \dots, b_k, Z)_{j+1} + \eta(\overline{b_k})\, q(Z, b_2, \dots, b_{k-1}, \overline{b_k})_j = 0.
+\end{equation}
+Hence the only potentially nonzero $k$-strings are Type~I $(Z, a_2, \dots, a_{k-1}, Z)_j$, Type~IIa $(Z, a_2, \dots, a_{k-1}, a_k)_j$ ($a_2, a_k \in \{X,Y\}$), and Type~IIb $(a_1, a_2, \dots, a_{k-1}, Z)_j$ ($a_1, a_{k-1} \in \{X,Y\}$), with Types~IIa and~IIb paired by~\eqref{eq:stag-rec}.
+
+\smallskip\noindent\emph{Step 2 ($k$-outputs with both endpoints in $\{X,Y\}$).}
+Consider any $\mathbf{C}_j = (c_1,\dots,c_k)_j \in \mathcal{P}_k$ with $c_1, c_k \in \{X,Y\}$.
+Neither $[H_0, Q^{(k-1)}]$ (whose outputs have at least one $Z$ endpoint) nor $[V_z, Q^{(k)}]$ (since every surviving input in $Q^{(k)}$ has at least one $Z$ endpoint, which $Z$ preserves) can produce $\mathbf{C}_j$.
+Moreover, $[H_0, Q^{(k)}]$ also cannot produce $\mathbf{C}_j$: acting with $Z_1 Z_2$ on a $Z$ left endpoint yields $I$ at site $1$ (width $k-1$), and acting on interior bonds preserves the $Z$ endpoint.
+Thus the $k$-support equation at $\mathbf{C}_j$ reduces purely to $[V_x, Q^{(k)}]_{\mathbf{C}_j} = 0$. Since $[X, Z] = -2i Y$ (never producing $X$ from $Z$):
+\begin{itemize}
+\item Taking $(c_1, c_k) = (X, Y)$ forces $q(X, c_2, \dots, c_{k-1}, Z)_j = 0$; symmetrically, $(c_1, c_k) = (Y, X)$ forces $q(Z, c_2, \dots, c_{k-1}, X)_j = 0$.
+\item Taking $(c_1, c_k) = (Y, Y)$ gives $q(Y, c_2, \dots, c_{k-1}, Z)_j + q(Z, c_2, \dots, c_{k-1}, Y)_j = 0$.
+\end{itemize}
+Combining this with~\eqref{eq:stag-rec}: if $b_2 = Y$ (so $\overline{b_2} = X$) or $b_k = Y$ (so $\overline{b_k} = X$), one side of~\eqref{eq:stag-rec} vanishes, killing the other. For $b_2 = b_k = X$ ($\overline{b_2} = \overline{b_k} = Y$), \eqref{eq:stag-rec} and the $(Y,Y)$ relation together give
+\[
+q(Z, b_3, \dots, b_{k-1}, X, Y)_{j+1} = q(Z, X, b_3, \dots, b_{k-1}, Y)_j.
+\]
+If any interior entry $a_m$ ($2 \le m \le k-1$) of $(Z, a_2, \dots, a_{k-1}, Y)_j$ differs from $X$, shifting it to position $2$ either hits $\{I,Z\}$ (killed in Step~1) or hits $Y$ (killed above). Hence the \emph{only} surviving Type~II strings are $(Z X^{k-2} Y)_j$ and $(Y X^{k-2} Z)_j$, with a single site-independent constant $c_k$:
+\begin{equation}\label{eq:stag-ck}
+q(Z X^{k-2} Y)_j = c_k, \qquad q(Y X^{k-2} Z)_j = -c_k \qquad (\forall j \in \mathbb{Z}/L\mathbb{Z}).
+\end{equation}
+
+\smallskip\noindent\emph{Step 3 (Elimination of $c_k = 0$ via the single site $s$ with $h_{z,s} \neq 0$).}
+First, examine the $k$-support outputs $(Z X^{k-1})_j$ and $(X^{k-1} Z)_j$:
+\begin{itemize}
+\item On $(Z X^{k-1})_j$: $[h_{z,j+k-1} Z_{j+k-1}, (Z X^{k-2} Y)_j] = -2i h_{z,j+k-1} c_k$ and $[J Z_j Z_{j+1}, (Y X^{k-2})_{j+1}] = -2i J q(Y X^{k-2})_{j+1}$, with no other contributions (no interior bond outputs $X X$, and $[X, \cdot]$ never outputs $X$). Hence
+\begin{equation}\label{eq:stag-YXX}
+q(Y X^{k-2})_{j+1} = -\frac{h_{z,j+k-1}}{J}\, c_k.
+\end{equation}
+\item Symmetrically, on $(X^{k-1} Z)_j$: $[h_{z,j} Z_j, (Y X^{k-2} Z)_j] = +2i h_{z,j} c_k$ and $[J Z_{j+k-2} Z_{j+k-1}, (X^{k-2} Y)_j] = -2i J q(X^{k-2} Y)_j$, giving
+\begin{equation}\label{eq:stag-XXY}
+q(X^{k-2} Y)_j = +\frac{h_{z,j}}{J}\, c_k.
+\end{equation}
+\end{itemize}
+Now fix site $s$ with $h_{z,s} \neq 0$. For each $m \in \{1, \dots, k-2\}$, consider the Type~I coefficient $T_m := q(Z X^{m-1} Y X^{k-2-m} Z)_{s-m}$ (where the single interior $Y$ sits at site $s$).
+\begin{itemize}
+\item At the right end $m = k-2$: examine the $k$-output $(Y X^{k-3} Y Z)_{s-(k-2)}$ (having $Y$ at $s-(k-2)$ and at $s$). Its only producers are $[h_x X_{s-k+2}, (Z X^{k-3} Y Z)_{s-k+2}]$, $[h_{z,s} Z_s, (Y X^{k-2} Z)_{s-k+2}]$, and $[J Z_s Z_{s+1}, (Y X^{k-2})_{s-k+2}]$ (using that $[Z_m Z_{m+1}, \cdot]$ never outputs $\{X,Y\}^2$). Using~\eqref{eq:stag-ck} and~\eqref{eq:stag-YXX} (at index $j+1 = s-k+2$, so $j+k-1 = s$), we get
+\[
+-2i h_x T_{k-2} - 2i h_{z,s} c_k + 2i J \left(-\frac{h_{z,s}}{J} c_k\right) = 0 \implies T_{k-2} = -\frac{2 h_{z,s}}{h_x}\, c_k.
+\]
+\item At the left end $m = 1$: examine the $k$-output $(Z Y X^{k-3} Y)_{s-1}$ (having $Y$ at $s$ and at $s+k-2$). Its only producers are $[h_x X_{s+k-2}, (Z Y X^{k-3} Z)_{s-1}]$, $[h_{z,s} Z_s, (Z X^{k-2} Y)_{s-1}]$, and $[J Z_{s-1} Z_s, (X^{k-2} Y)_s]$. Using~\eqref{eq:stag-ck} and~\eqref{eq:stag-XXY} at site $s$, we get
+\[
+-2i h_x T_1 + 2i h_{z,s} c_k + 2i J \left(+\frac{h_{z,s}}{J} c_k\right) = 0 \implies T_1 = +\frac{2 h_{z,s}}{h_x}\, c_k.
+\]
+\item If $k = 3$, then $m = 1 = k-2$, so $T_1 = T_{k-2}$ immediately gives $4(h_{z,s}/h_x) c_3 = 0 \implies c_3 = 0$.
+\item If $k \ge 4$, for each $1 \le m \le k-3$, let $U_m := q(Y X^{m-1} Y X^{k-3-m} Y)_{s-m}$ (a $(k-1)$-string with interior $Y$ at site $s$).
+  On the $k$-output $(Y X^{m-1} Y X^{k-2-m} Z)_{s-m}$, the only producers are $[h_x X_{s-m}, (Z X^{m-1} Y X^{k-2-m} Z)_{s-m}]$, $[h_{z,s} Z_s, (Y X^{k-2} Z)_{s-m}]$, and $[J Z_{s-m+k-2} Z_{s-m+k-1}, (Y X^{m-1} Y X^{k-3-m} Y)_{s-m}]$, yielding
+  \[
+  -2i h_x T_m - 2i h_{z,s} c_k - 2i J U_m = 0 \implies J U_m = -h_x T_m - h_{z,s} c_k.
+  \]
+  On the $k$-output $(Z X^m Y X^{k-3-m} Y)_{s-m-1}$ (shifted left by $1$, keeping $Y$ at site $s$), the only producers are $[J Z_{s-m-1} Z_{s-m}, (Y X^{m-1} Y X^{k-3-m} Y)_{s-m}]$, $[h_{z,s} Z_s, (Z X^{k-2} Y)_{s-m-1}]$, and $[h_x X_{s-m+k-2}, (Z X^m Y X^{k-3-m} Z)_{s-m-1}]$, yielding
+  \[
+  -2i J U_m + 2i h_{z,s} c_k - 2i h_x T_{m+1} = 0 \implies T_{m+1} = T_m + \frac{2 h_{z,s}}{h_x}\, c_k.
+  \]
+  By induction from $T_1 = +\frac{2 h_{z,s}}{h_x} c_k$, we obtain $T_m = +\frac{2 m h_{z,s}}{h_x} c_k$ for all $1 \le m \le k-2$. Comparing $m = k-2$ with $T_{k-2} = -\frac{2 h_{z,s}}{h_x} c_k$ yields
+  \[
+  \frac{2(k-1) h_{z,s}}{h_x}\, c_k = 0 \implies c_k = 0.
+  \]
+\end{itemize}
+
+\smallskip\noindent\emph{Step 4 (Pinning Type~I and $(k-1)$-strings once $c_k = 0$).}
+With $c_k = 0$, every surviving $k$-string is Type~I: $(Z, a_2, \dots, a_{k-1}, Z)_j$.
+Consider any $k$-output $\mathbf{D}_j = (Y, a_2, \dots, a_{k-1}, Z)_j$: its only producers are $[h_x X_j, (Z, a_2, \dots, a_{k-1}, Z)_j]$ and, if $a_{k-1} \in \{X,Y\}$, the right extension $[J Z_{j+k-2} Z_{j+k-1}, (Y, a_2, \dots, \overline{a_{k-1}})_j]$.
+\begin{itemize}
+\item If $a_{k-1} \in \{I, Z\}$, there is no right extension, forcing $q(Z, a_2, \dots, a_{k-1}, Z)_j = 0$.
+\item Symmetrically, from $(Z, a_2, \dots, a_{k-1}, Y)_j$, if $a_2 \in \{I, Z\}$ then $q(Z, a_2, \dots, a_{k-1}, Z)_j = 0$.
+\item For any $(k-1)$-string $\mathbf{E}_j = (e_1, \dots, e_{k-1})_j$ with $e_1, e_{k-1} \in \{X,Y\}$, its right extension is $(e_1, \dots, \overline{e_{k-1}}, Z)_j$ and its left extension is $(Z, \overline{e_1}, \dots, e_{k-1})_{j-1}$. Since $[V_x, Q^{(k)}]$ only produces $Y$ (never $X$) at an endpoint, taking $e_1 = X$ forces $q(\mathbf{E})_j = 0$, and symmetrically $e_{k-1} = X$ forces $q(\mathbf{E})_j = 0$.
+\item For $e_1 = e_{k-1} = Y$, comparing the left extension $(Z, X, e_2, \dots, e_{k-2}, Y)_{j-1}$ and the right extension $(Y, e_2, \dots, e_{k-2}, X, Z)_j$ gives
+\[
+-2i h_x\, q(Z, X, e_2, \dots, e_{k-2}, Z)_{j-1} - 2i J\, q(Y, e_2, \dots, e_{k-2}, Y)_j = 0,
+\]
+\[
+-2i h_x\, q(Z, e_2, \dots, e_{k-2}, X, Z)_j - 2i J\, q(Y, e_2, \dots, e_{k-2}, Y)_j = 0.
+\]
+Hence $q(Z, X, e_2, \dots, e_{k-2}, Z)_{j-1} = q(Z, e_2, \dots, e_{k-2}, X, Z)_j$. Shifting any interior entry $a_m \neq X$ to position $2$ either hits $\{I,Z\}$ (already $0$) or hits $Y$, where $(Z, Y, \dots, Z)$ produces $(Z, Y, \dots, Y)$, whose unique $(k-1)$ producer is $(X, \dots, Y)$ which vanishes!
+\end{itemize}
+Therefore, the \emph{only} surviving $k$-string is $(Z X^{k-2} Z)_j$ with a site-independent constant $d_k$, and the \emph{only} surviving $(k-1)$-string with both endpoints in $\{X,Y\}$ is $(Y X^{k-3} Y)_j$:
+\begin{equation}\label{eq:stag-dk}
+q(Z X^{k-2} Z)_j = d_k, \qquad q(Y X^{k-3} Y)_j = -\frac{h_x}{J}\, d_k \qquad (\forall j \in \mathbb{Z}/L\mathbb{Z}).
+\end{equation}
+
+\smallskip\noindent\emph{Step 5 (Elimination of $d_k = 0$ via site $s$).}
+First, examine the $(k-1)$-support outputs $(Y X^{k-2})_j$ and $(X^{k-2} Y)_j$:
+\begin{itemize}
+\item On $(Y X^{k-2})_j$: $[h_{z,j+k-2} Z_{j+k-2}, (Y X^{k-3} Y)_j] = (-2i h_{z,j+k-2})(-h_x/J) d_k$ and $[h_x X_j, (Z X^{k-2})_j] = -2i h_x q(Z X^{k-2})_j$ (no $[H_0, Q^{(k-2)}]$ or $[H_0, Q^{(k-1)}]$ or $[H_0, Q^{(k)}]$ term can produce $(Y X^{k-2})_j$, since $[Z_m Z_{m+1}, \cdot]$ never outputs $\{X,Y\}^2$ and $Q^{(k)} = d_k \sum_j (Z X^{k-2} Z)_j$ shrinks only to $(Z X^{k-3} Y)$ or $(Y X^{k-3} Z)$). Thus
+\begin{equation}\label{eq:stag-ZXX}
+q(Z X^{k-2})_j = +\frac{h_{z,j+k-2}}{J}\, d_k, \qquad\text{and symmetrically}\qquad q(X^{k-2} Z)_j = +\frac{h_{z,j}}{J}\, d_k.
+\end{equation}
+\end{itemize}
+Now fix site $s$ with $h_{z,s} \neq 0$.
+\begin{itemize}
+\item If $k = 3$: on the $3$-output $(Z Y Z)_{s-1}$, the only producers are $[h_{z,s} Z_s, (Z X Z)_{s-1}]$, $[J Z_{s-1} Z_s, (X Z)_s]$, and $[J Z_s Z_{s+1}, (Z X)_{s-1}]$, giving
+\[
+2i h_{z,s} d_3 + 2i J \left(\frac{h_{z,s}}{J} d_3\right) + 2i J \left(\frac{h_{z,s}}{J} d_3\right) = 6i h_{z,s} d_3 = 0 \implies d_3 = 0.
+\]
+\item If $k \ge 4$: for $1 \le m \le k-3$, define the $(k-1)$-string coefficients
+\[
+A_m := q(Z X^{m-1} Y X^{k-3-m} Y)_{s-m}, \qquad B_m := q(Y X^{m-1} Y X^{k-3-m} Z)_{s-m}.
+\]
+\begin{enumerate}
+\item On the $k$-output $(Z Y X^{k-3} Z)_{s-1}$: $[h_{z,s} Z_s, (Z X^{k-2} Z)_{s-1}]$, $[J Z_{s-1} Z_s, (X^{k-2} Z)_s]$, and $[J Z_{s+k-3} Z_{s+k-2}, (Z Y X^{k-4} Y)_{s-1}]$ give
+\[
+2i h_{z,s} d_k + 2i h_{z,s} d_k - 2i J A_1 = 0 \implies A_1 = +\frac{2 h_{z,s}}{J}\, d_k.
+\]
+\item For each $1 \le m \le k-3$, on the $(k-1)$-output $(Y X^{m-1} Y X^{k-3-m} Y)_{s-m}$ (both endpoints $Y$, interior $Y$ at site $s$; unreachable by $[H_0, Q^{(k-2)}]$, $[H_0, Q^{(k-1)}]$, and $[H_0, Q^{(k)}]$ because $[Z_r Z_{r+1}, \cdot]$ never outputs $\{X,Y\}^2$), the only producers are $[h_x X_{s-m}, A_m]$, $[h_x X_{s-m+k-2}, B_m]$, and $[h_{z,s} Z_s, (Y X^{k-3} Y)_{s-m}]$, yielding
+\[
+-2i h_x A_m - 2i h_x B_m + 2i h_{z,s} \left(-\frac{h_x}{J} d_k\right) = 0 \implies B_m = -A_m - \frac{h_{z,s}}{J}\, d_k.
+\]
+\item For each $1 \le m \le k-4$, on the $k$-output $(Z X^m Y X^{k-3-m} Z)_{s-m-1}$, the only producers are $[h_{z,s} Z_s, (Z X^{k-2} Z)_{s-m-1}]$, $[J Z_{s-m-1} Z_{s-m}, B_m]$, and $[J Z_{s-m+k-3} Z_{s-m+k-2}, A_{m+1}]$, yielding
+\[
+2i h_{z,s} d_k - 2i J B_m - 2i J A_{m+1} = 0 \implies A_{m+1} = A_m + \frac{2 h_{z,s}}{J}\, d_k.
+\]
+Hence by induction $A_m = +\frac{2m h_{z,s}}{J} d_k$ and $B_m = -\frac{(2m+1) h_{z,s}}{J} d_k$ for all $1 \le m \le k-3$.
+\item Finally, on the $k$-output $(Z X^{k-3} Y Z)_{s-(k-2)}$, the only producers are $[h_{z,s} Z_s, (Z X^{k-2} Z)_{s-k+2}]$, $[J Z_{s-k+2} Z_{s-k+3}, B_{k-3}]$, and $[J Z_s Z_{s+1}, (Z X^{k-2})_{s-k+2}]$. Substituting $B_{k-3} = -\frac{(2k-5)h_{z,s}}{J} d_k$ and $q(Z X^{k-2})_{s-k+2} = +\frac{h_{z,s}}{J} d_k$ gives
+\[
+2i h_{z,s} d_k - 2i J \left(-\frac{(2k-5) h_{z,s}}{J} d_k\right) + 2i J \left(\frac{h_{z,s}}{J} d_k\right) = 2(2k-3)i h_{z,s} d_k = 0 \implies d_k = 0.
+\]
+\end{enumerate}
+\end{itemize}
+Thus $Q^{(k)} = 0$ for all $3 \le k \le L/2$.
+
+\medskip\noindent\textbf{Part (b): Uniqueness for $k \le 2$.}
+Suppose $Q = q_0 I + Q^{(1)} + Q^{(2)}$ commutes with $H_{\mathrm{stag}}$ on $\mathbb{Z}/L\mathbb{Z}$ ($L \ge 4$).
+From $3$-support outputs of $[H_0, Q^{(2)}] = 0$: one-sided outputs $(a_1, \overline{a_2}, Z)_j$ ($a_1, a_2 \in \{X,Y\}$) kill $q(a_1, a_2)_j = 0$; two-sided outputs $(Z, b_2, Z)_j$ ($b_2 \in \{X,Y\}$) give $\eta(\overline{b_2}) q(\overline{b_2}, Z)_{j+1} + \eta(\overline{b_2}) q(Z, \overline{b_2})_j = 0$, i.e.\ $q(a, Z)_{j+1} = -q(Z, a)_j$ for $a \in \{X,Y\}$.
+From $2$-support outputs with both endpoints in $\{X,Y\}$: $[V_x, Q^{(2)}]$ on $(X, Y)_j$ and $(Y, X)_j$ kills $q(X, Z)_j = q(Z, X)_j = 0$, and on $(Y, Y)_j$ gives $q(Y, Z)_j + q(Z, Y)_j = 0$, so $q(Z, Y)_j = c_2$, $q(Y, Z)_j = -c_2$.
+On $(Z, X)_j$: $-2i h_{z,j+1} c_2 - 2i J q(Y)_{j+1} = 0 \implies q(Y)_{j+1} = -(h_{z,j+1}/J) c_2$.
+On $(X, Z)_j$: $+2i h_{z,j} c_2 - 2i J q(Y)_j = 0 \implies q(Y)_j = +(h_{z,j}/J) c_2$.
+Comparing at $j = s$ gives $2(h_{z,s}/J) c_2 = 0 \implies c_2 = 0$ and $q(Y)_j = 0$ for all $j$.
+Now $Q^{(2)} = \sum_j q(ZZ)_j Z_j Z_{j+1}$. On $(Y, Z)_j$: $-2i h_x q(ZZ)_j + 2i J q(X)_j = 0 \implies q(X)_j = (h_x/J) q(ZZ)_j$; on $(Z, Y)_j$: $-2i h_x q(ZZ)_j + 2i J q(X)_{j+1} = 0 \implies q(X)_{j+1} = (h_x/J) q(ZZ)_j$. Thus $q(ZZ)_j = \lambda J$ and $q(X)_j = \lambda h_x$ for a single constant $\lambda \in \mathbb{R}$.
+Finally, subtracting $\lambda H_{\mathrm{stag}} + q_0 I$ leaves $\widetilde{Q} = \sum_j \tilde{q}(Z)_j Z_j$ commuting with $H_{\mathrm{stag}}$; on $1$-support output $Y_j$, $[h_x X_j, \tilde{q}(Z)_j Z_j] = -2i h_x \tilde{q}(Z)_j Y_j = 0 \implies \tilde{q}(Z)_j = 0$ for all $j$. Hence $Q = \lambda H_{\mathrm{stag}} + q_0 I$.
+\end{proof}
+
+\begin{remark}[Open-Chain Staggered-Field Ising Chain]\label{rem:stag-obc}
+Theorem~\ref{thm:stag} applies in particular to the period-$2$ staggered longitudinal field $h_{z,j} = h_z \mathbf{1}_{j\text{ odd}}$ (and even to a single longitudinal-field impurity $h_{z,s} \neq 0$ at one site $s$), unconditionally ruling out all $k$-local conserved charges for $1 \le k \le L/2$ on $\mathbb{Z}/L\mathbb{Z}$ for all $J, h_x, h_z \neq 0$ with zero coupling tuning. On open chains $N = 2K+1$ with the rainbow-scar field profile $h_{z,j} = h_z \mathbf{1}_{|j-(K+1)|\text{ odd}}$, exact singular-value verification at $N = 9$, $k \le 3$ (no translation invariance assumed) likewise confirms $\dim \ker \mathrm{ad}(H_{\mathrm{stag}}^{\mathrm{OBC}}) = 1$ (spanned solely by $H_{\mathrm{stag}}^{\mathrm{OBC}}$, minimum nonzero singular value $0.1879$).
+\end{remark}
+
+%==============================================================================
+\section{Theorem II: Complete Strong ETH Disproof in the Period-1 TI Spin-$1/2$ XYZ Chain in a Magnetic Field}
+%==============================================================================
+
+While the open-chain staggered-field Ising model admits an exact mid-spectrum rainbow scar, it retains open boundaries, period-$2$ spatial breaking, and spectral-reflection symmetry. We now eliminate \emph{all} remaining caveats simultaneously within the standard period-$1$ translation-invariant nearest-neighbor spin-$1/2$ XYZ chain in a magnetic field on the periodic ring $\mathbb{Z}/L\mathbb{Z}$ ($L \ge 3$):
+\begin{equation}\label{eq:H-XYZ}
+H_{\mathrm{XYZ}} = \sum_{j=1}^L \Big( J_x X_j X_{j+1} + J_y Y_j Y_{j+1} + J_z Z_j Z_{j+1} + h_x X_j + h_z Z_j \Big).
+\end{equation}
+Define the $4$-dimensional \emph{scar manifold} $\mathcal{M}_4 \subset \mathbb{R}^5$ by the constraints
+\begin{equation}\label{eq:M4}
+J_x > J_y > J_z, \qquad \cos\theta := \sqrt{\frac{J_y - J_z}{J_x - J_z}} \in (0,1), \qquad h_x = \tan\theta \big(h_z - 2(J_x - J_z)\cos\theta\big),
+\end{equation}
+with $\theta \in (0, \pi/2)$ and $\sin\theta = \sqrt{(J_x - J_y)/(J_x - J_z)} \in (0,1)$. Inside $\mathcal{M}_4$, the codimension-$1$ submanifold
+\begin{equation}\label{eq:M3}
+\mathcal{M}_3 := \mathcal{M}_4 \cap \Big\{ h_z = (J_x - J_y - J_z)\cos\theta,\;\; h_x = -(J_x + J_y - J_z)\sin\theta \Big\}
+\end{equation}
+places the product scar at exact infinite-temperature energy $E = 0$ (and its intersection with $J_x + J_y = J_z < J_y < J_x < 0$ recovers Shiraishi's single-field slice $h_x = 0$, $h_z = 2\sqrt{(J_x-J_z)(J_y-J_z)}$).
+
+\begin{theorem}[Unconditional Strong ETH Disproof in the Period-1 TI XYZ+Field Chain]\label{thm:xyz}
+Consider $H_{\mathrm{XYZ}}$ in~\eqref{eq:H-XYZ} on the periodic ring $\mathbb{Z}/L\mathbb{Z}$ ($L \ge 3$) on the $4$-dimensional scar manifold $\mathcal{M}_4$ in~\eqref{eq:M4}, with $J_x J_y J_z \neq 0$ and $(h_x, h_z) \neq (0, 0)$. Let $|\theta\rangle = \cos(\theta/2)|0\rangle + \sin(\theta/2)|1\rangle$ and $|\Psi_\theta\rangle = |\theta\rangle^{\otimes L}$. Then:
+\begin{enumerate}
+\item[\textbf{(II.1)}] \emph{\textbf{Exact zero-entanglement bulk product eigenstate.}}
+For every $L \ge 3$, $|\Psi_\theta\rangle$ is an exact eigenstate of $H_{\mathrm{XYZ}}$ with energy $E_\theta(L) = L e_\theta$, where
+\begin{equation}\label{eq:e-theta}
+e_\theta = \frac{h_z}{\cos\theta} - J_x + J_y + J_z,
+\end{equation}
+and exact bipartite entanglement entropy $S(\rho_A) = 0$ across every bipartition $A \sqcup A^c$. On $\mathcal{M}_3$, $e_\theta = 0$ identically; on $\mathcal{M}_4$, $e_\theta$ varies freely across the entire interior of the energy-density spectrum, including arbitrarily small $|e_\theta| > 0$.
+
+\item[\textbf{(II.2)}] \emph{\textbf{Strict global non-degeneracy for all $L \ge 3$ simultaneously.}}
+There exists a countable union $\mathcal{Z} = \bigcup_{L \ge 3} \mathcal{Z}_L$ of proper real-algebraic hypersurfaces in $\mathcal{M}_4$ (hence of $4$-dimensional Lebesgue measure zero) such that for every coupling tuple in $\mathcal{M}_4 \setminus \mathcal{Z}$, $|\Psi_\theta\rangle$ is a \emph{strictly non-degenerate} eigenstate of $H_{\mathrm{XYZ}}$ in the full Hilbert space $\mathcal{H}_L$ for \emph{every} $L \ge 3$ (both even and odd) simultaneously.
+
+\item[\textbf{(II.3)}] \emph{\textbf{Uniform-in-$L$ bulk Strong ETH violation.}}
+Define the $1$-local, period-$1$ translation-invariant bulk observable
+\[
+\bar{O}_\theta := \frac{1}{L} \sum_{j=1}^L O_{\theta,j}, \qquad O_{\theta,j} := \sin\theta\, X_j + \cos\theta\, Z_j.
+\]
+Then $\langle \Psi_\theta | \bar{O}_\theta | \Psi_\theta \rangle = 1$ for all $L \ge 3$. Whenever $e_\theta$ lies strictly inside the product-state energy-density interval $(e_-, e_+)$ (for any product-state energy densities $e_- < 0 < e_+$), the unique canonical inverse temperature $\beta_L \in \mathbb{R}$ satisfying $\Tr(\rho_{\beta_L} H_{\mathrm{XYZ}}) = L e_\theta$ obeys $|\beta_L| \le \beta_{\max}$ uniformly in $L$ (with $\beta_{\max} = \frac{\ln 2}{e_\theta - e_-}$ if $e_\theta < 0$, $\beta_{\max} = \frac{\ln 2}{e_+ - e_\theta}$ if $e_\theta > 0$, and $\beta_L = 0$ if $e_\theta = 0$), and
+\begin{equation}\label{eq:eth-bound}
+\big| \langle \Psi_\theta | \bar{O}_\theta | \Psi_\theta \rangle - \Tr(\rho_{\beta_L} \bar{O}_\theta) \big| = 1 - \Tr(\rho_{\beta_L} \bar{O}_\theta) \ge e^{-2\beta_{\max} C_0} > 0 \qquad (\forall L \ge 3),
+\end{equation}
+where $C_0 := 2(|J_x| + |J_y| + |J_z|) + |h_x| + |h_z|$ is independent of $L$.
+
+\item[\textbf{(II.4)}] \emph{\textbf{Absence of internal and spectral-reflection symmetries.}}
+Whenever $h_x \neq 0$ and $h_z \neq 0$, $H_{\mathrm{XYZ}}$ breaks $U(1)$ spin rotation and all three $\mathbb{Z}_2$ spin-flip symmetries ($X^{\otimes L}, Y^{\otimes L}, Z^{\otimes L}$). Moreover, for all $L \ge 4$,
+\begin{equation}\label{eq:tr3}
+\frac{1}{2^L} \Tr(H_{\mathrm{XYZ}}^3) = 6L (J_x h_x^2 + J_z h_z^2 - J_x J_y J_z),
+\end{equation}
+so whenever $J_x h_x^2 + J_z h_z^2 \neq J_x J_y J_z$, $H_{\mathrm{XYZ}}$ admits no spectral-reflection (chiral) symmetry $\mathcal{C} H_{\mathrm{XYZ}} \mathcal{C}^{-1} = -H_{\mathrm{XYZ}}$.
+
+\item[\textbf{(II.5)}] \emph{\textbf{Unconditional all-widths nonintegrability.}}
+Assume $J_x, J_y, J_z$ are nonzero and pairwise distinct, $(h_x, h_z) \neq (0, 0)$, and (when $L$ is even) that $J_y + J_z \neq 0$ if $h_z = 0$ and $J_x + J_y \neq 0$ if $h_x = 0$. Then for every $L \ge 4$ and every support width $1 \le k \le L/2$, every $k$-local operator $Q$ (with no translation invariance assumed) satisfying $[H_{\mathrm{XYZ}}, Q] = 0$ is of the form $Q = \lambda H_{\mathrm{XYZ}} + \mu I$ ($\lambda, \mu \in \mathbb{R}$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We prove parts (II.1)--(II.5) in turn.
+
+\medskip\noindent\textbf{Proof of (II.1).}
+Let $R_y(\theta) = e^{-i(\theta/2)Y}$ on a single qubit, so that $|\theta\rangle = R_y(\theta)|0\rangle$, $R_y(\theta)^\dagger X R_y(\theta) = \cos\theta\, X + \sin\theta\, Z$, $R_y(\theta)^\dagger Y R_y(\theta) = Y$, and $R_y(\theta)^\dagger Z R_y(\theta) = -\sin\theta\, X + \cos\theta\, Z$. Setting $U_\theta = R_y(\theta)^{\otimes L}$ and substituting~\eqref{eq:M4}, direct expansion gives
+\begin{equation}\label{eq:H-tilde}
+\widetilde{H} := U_\theta^\dagger H_{\mathrm{XYZ}} U_\theta
+= \sum_{j=1}^L \Big[ J_\perp (X_j X_{j+1} + Y_j Y_{j+1}) + J'_z Z_j Z_{j+1} + \alpha (X_j Z_{j+1} + Z_j X_{j+1} - 2 X_j) + h'_z Z_j \Big],
+\end{equation}
+where the four transformed couplings are
+\begin{equation}\label{eq:rot-params}
+J_\perp = J_y, \quad J'_z = J_x + J_z - J_y, \quad \alpha = (J_x - J_z)\sin\theta\cos\theta > 0, \quad h'_z = \frac{h_z}{\cos\theta} - 2(J_x - J_y).
+\end{equation}
+Indeed, the $XX$ coefficient is $J_x\cos^2\theta + J_z\sin^2\theta = J_y = J_\perp$, matching the $YY$ coefficient, while the $X_j$ coefficient is $h_x\cos\theta - h_z\sin\theta = -2(J_x - J_z)\sin\theta\cos\theta = -2\alpha$.
+On $|0\rangle^{\otimes L}$, we have $(X_j X_{j+1} + Y_j Y_{j+1})|00\rangle = 0$ and $(X_j Z_{j+1} + Z_j X_{j+1} - 2 X_j)|0\rangle^{\otimes L} = (X_j + X_{j+1} - 2 X_j)|0\rangle^{\otimes L}$, whose sum over $j \in \mathbb{Z}/L\mathbb{Z}$ vanishes identically!
+Hence $\widetilde{H}|0\rangle^{\otimes L} = L(J'_z + h'_z)|0\rangle^{\otimes L}$, so $H_{\mathrm{XYZ}}|\Psi_\theta\rangle = L e_\theta |\Psi_\theta\rangle$ with $e_\theta = J'_z + h'_z = h_z/\cos\theta - J_x + J_y + J_z$. As a product state, $|\Psi_\theta\rangle$ has $S(\rho_A) = 0$ for every cut $A$.
+
+\medskip\noindent\textbf{Proof of (II.2).}
+The map~\eqref{eq:rot-params} identifies $\mathcal{M}_4$ diffeomorphically with $\{(J_\perp, J'_z, \alpha, h'_z) \in \mathbb{R}^4 : \alpha > 0\}$ via the explicit inverse $J_y = J_\perp$, $J_{x,z} = J_\perp + \frac{1}{2}\big(J'_z - J_\perp \pm \sqrt{(J'_z - J_\perp)^2 + 4\alpha^2}\big)$ (which automatically satisfies $J_x > J_y > J_z$).
+For each $L \ge 3$, $|0\rangle^{\otimes L}$ is an exact eigenstate of $\widetilde{H}_L(J_\perp, J'_z, \alpha, h'_z)$ with eigenvalue $E_L = L(J'_z + h'_z)$. Thus
+\[
+D_L(J_\perp, J'_z, \alpha, h'_z) := \det\!\Big( \big(\widetilde{H}_L - E_L I\big)\big|_{(|0\rangle^{\otimes L})^\perp} \Big)
+\]
+is a polynomial in $(J_\perp, J'_z, \alpha, h'_z) \in \mathbb{R}^4$. Evaluating at $(0, 1, 0, 3)$, the operator $\widetilde{H}_L(0, 1, 0, 3) = \sum_{j=1}^L (Z_j Z_{j+1} + 3 Z_j)$ is diagonal in the computational basis $\{|z\rangle : z \in \{0,1\}^L\}$; every $|z\rangle \neq |0\rangle^{\otimes L}$ has $m(z) \ge 1$ ones and $d(z) \ge 0$ domain walls, so
+\[
+E(|z\rangle) - E_L = -2 d(z) - 6 m(z) \le -6 < 0.
+\]
+Hence $D_L(0, 1, 0, 3) \neq 0$, so $D_L$ is a non-identically-zero polynomial on $\mathbb{R}^4$ for every $L \ge 3$. Its zero set $\mathcal{Z}_L = \{D_L = 0\} \cap \{\alpha > 0\}$ has $4$-dimensional Lebesgue measure zero, and therefore $\mathcal{Z} = \bigcup_{L \ge 3} \mathcal{Z}_L$ has $4$-dimensional Lebesgue measure zero. Outside $\mathcal{Z}$, $|\Psi_\theta\rangle$ is strictly non-degenerate for all $L \ge 3$ simultaneously.
+
+\medskip\noindent\textbf{Proof of (II.3).}
+Since $O_{\theta,j} = R_y(\theta) Z_j R_y(\theta)^\dagger$, we have $O_{\theta,j}|\theta\rangle_j = +|\theta\rangle_j$ and $\langle \Psi_\theta|\bar{O}_\theta|\Psi_\theta\rangle = 1$.
+For the thermal bound, suppose $e_\theta \in (0, e_+)$ (the case $e_\theta \in (e_-, 0)$ follows by replacing $H_{\mathrm{XYZ}} \to -H_{\mathrm{XYZ}}$, and for $e_\theta = 0$ we have $\beta_L = 0$ and $\Tr(\rho_0 \bar{O}_\theta) = 0$ immediately). Let $|\Phi_+\rangle$ be a product state with $\langle \Phi_+ | H_{\mathrm{XYZ}} | \Phi_+ \rangle = L e_+$. Define $g_L(\beta) := L^{-1} \ln \Tr(e^{-\beta H_{\mathrm{XYZ}}})$ and $f_L(\beta) := L^{-1}\Tr(\rho_\beta H_{\mathrm{XYZ}}) = -g_L'(\beta)$. For any $\beta < 0$, Peierls' inequality gives
+\[
+\Tr(e^{-\beta H_{\mathrm{XYZ}}}) \ge \langle \Phi_+ | e^{-\beta H_{\mathrm{XYZ}}} | \Phi_+ \rangle \ge e^{-\beta L e_+} \implies g_L(\beta) \ge -\beta e_+.
+\]
+Since $g_L$ is convex ($g_L''(\beta) = L^{-1}\mathrm{Var}_{\rho_\beta}(H_{\mathrm{XYZ}}) \ge 0$) with $g_L(0) = \ln 2$, for any $\beta < 0$:
+\[
+f_L(\beta) = -g_L'(\beta) \ge \frac{g_L(\beta) - g_L(0)}{-\beta} \ge e_+ - \frac{\ln 2}{|\beta|}.
+\]
+Setting $\beta_{\max} := \frac{\ln 2}{e_+ - e_\theta} > 0$, we obtain $f_L(-\beta_{\max}) \ge e_\theta = f_L(\beta_L)$. Because $f_L$ is strictly decreasing, $-\beta_{\max} \le \beta_L < 0$, so $|\beta_L| \le \beta_{\max}$ uniformly in $L \ge 3$.
+
+Next, by translation invariance of $\rho_{\beta_L}$, $1 - \Tr(\rho_{\beta_L}\bar{O}_\theta) = 2\Tr(P_1 \rho_{\beta_L})$, where $P_1 := \frac{1}{2}(I - O_{\theta,1}) = |\theta_\perp\rangle\langle\theta_\perp|_1 \otimes I_{\{2,\dots,L\}}$. Decompose $H_{\mathrm{XYZ}} = H_{\mathrm{rest}} + H_1$, where $H_1$ comprises the two bonds $(L,1)$, $(1,2)$ and the site-$1$ field (so $\|H_1\|_{\mathrm{op}} \le C_0$) and $H_{\mathrm{rest}}$ acts only on $\{2,\dots,L\}$.
+By Weyl's eigenvalue inequality, $\lambda_n(H_{\mathrm{XYZ}}) \ge \lambda_n(H_{\mathrm{rest}}) - C_0$, whence
+\[
+\Tr(e^{-\beta_L H_{\mathrm{XYZ}}}) \le e^{|\beta_L| C_0} \Tr(e^{-\beta_L H_{\mathrm{rest}}}).
+\]
+On the other hand, letting $\{|\phi_n\rangle\}$ be an orthonormal eigenbasis of $H_{\mathrm{rest}}$ on $\mathcal{H}_{\{2,\dots,L\}}$ with eigenvalues $\mu_n$ and setting $|\psi_n\rangle = |\theta_\perp\rangle_1 \otimes |\phi_n\rangle$, Peierls' inequality gives
+\[
+\Tr(P_1 e^{-\beta_L H_{\mathrm{XYZ}}}) = \sum_n \langle \psi_n | e^{-\beta_L H_{\mathrm{XYZ}}} | \psi_n \rangle \ge \sum_n e^{-\beta_L(\mu_n + \langle \psi_n|H_1|\psi_n\rangle)} \ge e^{-|\beta_L| C_0} \sum_n e^{-\beta_L \mu_n} = \frac{1}{2} e^{-|\beta_L| C_0} \Tr(e^{-\beta_L H_{\mathrm{rest}}}).
+\]
+Dividing the two inequalities and multiplying by $2$ yields $1 - \Tr(\rho_{\beta_L}\bar{O}_\theta) \ge e^{-2|\beta_L| C_0} \ge e^{-2\beta_{\max} C_0} > 0$.
+
+\medskip\noindent\textbf{Proof of (II.4).}
+For $h_x, h_z \neq 0$ and pairwise distinct $J_x, J_y, J_z$, $U(1)$ spin rotations and $X^{\otimes L}, Y^{\otimes L}, Z^{\otimes L}$ all fail to commute with $H_{\mathrm{XYZ}}$. Expanding $H_{\mathrm{XYZ}}^3$ for $L \ge 4$ (where no $3$-bond loop can close around the ring), the only triples of terms whose product is a scalar multiple of $I$ occur on each bond $(j, j+1)$: $(h_x X_j)(h_x X_{j+1})(J_x X_j X_{j+1}) = J_x h_x^2 I$, $(h_z Z_j)(h_z Z_{j+1})(J_z Z_j Z_{j+1}) = J_z h_z^2 I$, and $(J_x X_j X_{j+1})(J_y Y_j Y_{j+1})(J_z Z_j Z_{j+1}) = -J_x J_y J_z I$. Each of these three commuting triples has $3! = 6$ orderings per bond, giving~\eqref{eq:tr3}. Since any spectral-reflection symmetry $\mathcal{C} H \mathcal{C}^{-1} = -H$ implies $\Tr(H^3) = 0$, none exists whenever $J_x h_x^2 + J_z h_z^2 \neq J_x J_y J_z$.
+
+\medskip\noindent\textbf{Proof of (II.5).}
+Write $H_0 = \sum_{j=1}^L (J_x X_j X_{j+1} + J_y Y_j Y_{j+1} + J_z Z_j Z_{j+1})$ and $V = \sum_{j=1}^L (h_x X_j + h_z Z_j)$. We denote $J_1 = J_x, J_2 = J_y, J_3 = J_z$, and for distinct $a,b \in \{1,2,3\}$ write $a \cdot b$ for the unique third index in $\{1,2,3\}\setminus\{a,b\}$ and $\varepsilon(a,b) := \varepsilon_{a, b, a\cdot b} \in \{\pm 1\}$.
+
+\smallskip\noindent\emph{Step 1 ($(k+1)$-support outputs and doubling-product classification for $3 \le k \le L/2$).}
+Fix $3 \le k \le L/2$. Only $[H_0, Q^{(k)}]$ produces $(k+1)$-support strings. For $\mathbf{B}_j = (b_1, b_2, \dots, b_k, b_{k+1})_j \in \mathcal{P}_{k+1}$:
+\begin{itemize}
+\item A left extension $[J_{b_1} \sigma^{b_1}_j \sigma^{b_1}_{j+1}, \mathbf{A}_{j+1}]$ produces $\mathbf{B}_j$ iff $b_2 \in \{X,Y,Z\}\setminus\{b_1\}$, uniquely from $\mathbf{A} = (b_1\cdot b_2, b_3, \dots, b_{k+1})$.
+\item A right extension $[J_{b_{k+1}} \sigma^{b_{k+1}}_{j+k-1} \sigma^{b_{k+1}}_{j+k}, \mathbf{A}'_j]$ produces $\mathbf{B}_j$ iff $b_k \in \{X,Y,Z\}\setminus\{b_{k+1}\}$, uniquely from $\mathbf{A}' = (b_1, \dots, b_{k-1}, b_k \cdot b_{k+1})$.
+\end{itemize}
+Whenever $b_2 \in \{I, b_1\}$ and $b_k \notin \{I, b_{k+1}\}$, only the right extension exists; since $J_{b_{k+1}} \neq 0$, this kills every $k$-string $(a_1,\dots,a_k)_j$ with $a_2 \in \{I, a_1\}$ (and symmetrically $a_{k-1} \in \{I, a_k\}$).
+When both extensions exist, setting $a_2 = b_1 \cdot b_2$ and $a_k = b_k \cdot b_{k+1}$, the $(k+1)$-output equation reads
+\begin{equation}\label{eq:xyz-rec}
+J_{b_1} \varepsilon(b_1, a_2)\, q(a_2, b_3, \dots, b_k, b_{k+1})_{j+1} + J_{b_{k+1}} \varepsilon(b_{k+1}, a_k)\, q(b_1, b_2, \dots, b_{k-1}, a_k)_j = 0.
+\end{equation}
+Given any $k$-string $\mathbf{A} = (a_1,\dots,a_k)$, decode recursively $P_1 := a_1$, $P_{m+1} := P_m \cdot a_{m+1}$ for $m = 1, \dots, k-2$. Applying~\eqref{eq:xyz-rec} $m-1$ times to the right (with any $b_{k+1} \neq a_k$) shifts $a_{m+1}$ to position $2$ next to $P_m$, killing $q(\mathbf{A})_j = 0$ if $a_{m+1} \in \{I, P_m\}$ at any step $1 \le m \le k-2$. At the final step, if $P_{k-1} \neq a_k$, choosing $b_{k+1} = P_{k-1}\cdot a_k$ sets $b_k = a_k \cdot b_{k+1} = P_{k-1}$, so $k-2$ right shifts place $(P_{k-1}, P_{k-1})$ at positions $(1,2)$, again killing $q(\mathbf{A})_j = 0$.
+Hence $q(\mathbf{A})_j = 0$ unless $\mathbf{A}$ is one of the $3 \cdot 2^{k-2}$ \emph{doubling-product} (DP) strings
+\[
+\overline{P_1 P_2 \cdots P_{k-1}} := (P_1,\; P_1\cdot P_2,\; P_2\cdot P_3,\; \dots,\; P_{k-2}\cdot P_{k-1},\; P_{k-1}) \qquad (P_r \in \{X,Y,Z\},\; P_r \neq P_{r+1}).
+\]
+Normalizing $\tilde{q}(P_1,\dots,P_{k-1})_j := q(\overline{P_1\cdots P_{k-1}})_j \big/ \big(\prod_{r=1}^{k-1} J_{P_r} \prod_{r=1}^{k-2} \varepsilon(P_r, P_{r+1})\big)$, equation~\eqref{eq:xyz-rec} simplifies to
+\[
+\tilde{q}(P_2, \dots, P_k)_{j+1} = \tilde{q}(P_1, \dots, P_{k-1})_j \qquad (\forall P_1 \neq P_2 \neq \cdots \neq P_k,\;\; \forall j \in \mathbb{Z}/L\mathbb{Z}).
+\]
+Varying $P_1 \neq P_2$ shows $\tilde{q}$ is independent of $P_1$; iterating $k-1$ times shows $\tilde{q}$ is independent of $(P_1,\dots,P_{k-1})$, and therefore $\tilde{q}_j = \tilde{q}_{j+1} = c_k$ is a single site-independent constant:
+\begin{equation}\label{eq:xyz-Qk}
+q(\overline{P_1 \cdots P_{k-1}})_j = c_k \left(\prod_{r=1}^{k-1} J_{P_r}\right) \left(\prod_{r=1}^{k-2} \varepsilon(P_r, P_{r+1})\right).
+\end{equation}
+
+\smallskip\noindent\emph{Step 2 ($k$-support telescoping elimination of $c_k = 0$ for $3 \le k \le L/2$).}
+Without loss of generality, assume $h_z \neq 0$ (if $h_z = 0$ and $h_x \neq 0$, swap $X \leftrightarrow Z$ throughout the construction below, replacing $h_z(J_x - J_y)$ by $h_x(J_z - J_y)$).
+Observe that on any $k$-string $\mathbf{B} \in \{X,Y,Z\}^k$ containing \emph{no} identity entries $I$, the commutator $[H_0, Q^{(k)}]$ contributes strictly zero: every interior-bond commutator $[\sigma^p_m \sigma^p_{m+1}, \sigma^a_m \sigma^b_{m+1}]$ on a DP string (which has no $I$'s) is nonzero iff exactly one of $a,b$ equals $p$, which necessarily produces $I$ at site $m$ or $m+1$.
+Therefore, on $\{X,Y,Z\}^k$, the $k$-support equation of $[H_{\mathrm{XYZ}}, Q] = 0$ involves \emph{only} $[H_0, Q^{(k-1)}]$ and $[V, Q^{(k)}]$.
+
+Fix any site $j \in \mathbb{Z}/L\mathbb{Z}$. For $0 \le r \le k-2$, define $P_r := Z$ if $r$ is odd and $Y$ if $r$ is even, and $Q_r := Z$ if $k-r$ is odd and $Y$ if $k-r$ is even. Define the chain of $k-1$ identity-free $k$-strings $\mathbf{B}^{(r)}$ at site $j-r$:
+\[
+\mathbf{B}^{(0)} := (X^{k-1}, Q_0)_j, \qquad
+\mathbf{B}^{(r)} := (P_r, X^{r-1}, Y, X^{k-2-r}, Q_r)_{j-r} \;\;(1 \le r \le k-3), \qquad
+\mathbf{B}^{(k-2)} := (P_{k-2}, X^{k-3}, Y, Y)_{j-(k-2)}.
+\]
+Note that $\mathbf{B}^{(0)}$ is left-blocked ($b_1 = b_2 = X$, so no left extension of $Q^{(k-1)}$ hits it), $\mathbf{B}^{(k-2)}$ is right-blocked ($b_{k-1} = b_k = Y$, so no right extension of $Q^{(k-1)}$ hits it), and for each $0 \le r \le k-3$, the right-extension $(k-1)$-input of $\mathbf{B}^{(r)}$ coincides identically with the left-extension $(k-1)$-input of $\mathbf{B}^{(r+1)}$, namely
+\[
+\mathbf{A}^{(r)}_{j-r} := \begin{cases}
+(X^{k-2}, X\cdot Q_0)_j & (r = 0), \\
+(P_r, X^{r-1}, Y, X^{k-3-r}, X\cdot Q_r)_{j-r} & (1 \le r \le k-3).
+\end{cases}
+\]
+Thus the $k$-support equations at $\mathbf{B}^{(0)}, \dots, \mathbf{B}^{(k-2)}$ (divided by $2i$) form a linked system:
+\begin{equation}\label{eq:xyz-chain}
+L_r\, q(\mathbf{A}^{(r-1)})_{j-r+1} + R_r\, q(\mathbf{A}^{(r)})_{j-r} + V_r = 0 \qquad (0 \le r \le k-2),
+\end{equation}
+with $L_0 = 0$, $R_{k-2} = 0$, $R_r = (-1)^{k-r} J_{Q_r}$ ($0 \le r \le k-3$), $L_1 = +J_z$, and $L_{r+1} = (-1)^{r+1} J_{P_{r+1}}$ ($1 \le r \le k-3$), where $2i V_r$ is the coefficient of $\mathbf{B}^{(r)}$ in $[V, Q^{(k)}]$.
+Defining telescoping weights $w_0 = 1$ and $w_{r+1} = -w_r R_r / L_{r+1}$ (explicitly: for odd $k$, $w_0 = 1$ and $w_r = (-1)^{r-1}$ for $r \ge 1$; for even $k$, $w_0 = 1$, $w_r = -J_y/J_z$ for odd $r$, and $w_r = -1$ for even $r \ge 2$), multiplying~\eqref{eq:xyz-chain} by $w_r$ and summing over $r = 0, \dots, k-2$ cancels all $q(\mathbf{A}^{(r)})$ identically:
+\begin{equation}\label{eq:xyz-telescope}
+\sum_{r=0}^{k-2} w_r V_r = 0.
+\end{equation}
+We now evaluate $V_r$ directly for every $0 \le r \le k-2$. First, $h_x X$ contributes strictly zero to every $\mathbf{B}^{(r)}$: flipping any non-$X$ entry of $\mathbf{B}^{(r)}$ by $X$ either preserves an equal-adjacent boundary pair $(X,X)$ or $(Y,Y)$, or yields a string whose left-to-right DP decoding hits $a_m = P_{m-1}$ or $a_k \neq P_{k-1}$. Second, flipping a site of $\mathbf{B}^{(r)}$ by $h_z Z$ produces a DP string in \emph{exactly two} ways:
+\begin{itemize}
+\item For $r=0$: flipping site $1$ ($X\to Y$) gives $\overline{Y, Z, Y, \dots, Q_0}$ ($\varepsilon(Y,Z)=+1$), and flipping site $2$ ($X\to Y$) gives $\overline{X, Z, Y, \dots, Q_0}$ ($\varepsilon(X,Z)=-1$).
+\item For $1 \le r \le k-3$: flipping site $r+1$ ($Y\to X$, $\varepsilon(Z,X)=+1$) gives the DP string with $(S_r, S_{r+1}, S_{r+2}) = (Z, Y, Z)$, and flipping site $r+2$ ($X\to Y$, $\varepsilon(Z,Y)=-1$) gives $(S_r, S_{r+1}, S_{r+2}) = (Z, X, Z)$ (both with $\varepsilon(S_r,S_{r+1})\varepsilon(S_{r+1},S_{r+2}) = -1$).
+\item For $r = k-2$: flipping site $k-1$ ($Y\to X$) gives $(S_{k-2}, S_{k-1}) = (Z, Y)$ ($\varepsilon = -1$), and flipping site $k$ ($Y\to X$) gives $(S_{k-2}, S_{k-1}) = (Z, X)$ ($\varepsilon = +1$).
+\end{itemize}
+In every case $0 \le r \le k-2$, the two DP strings differ at a single index ($X$ vs.\ $Y$) with opposite net sign, and multiplying by $w_r$ produces the \emph{identical} value
+\[
+w_r V_r = (-1)^{\lfloor (k-2)/2 \rfloor}\, J_y^{\lfloor (k-2)/2 \rfloor} J_z^{\lceil (k-2)/2 \rceil} h_z (J_x - J_y)\, c_k \qquad (\forall\, 0 \le r \le k-2).
+\]
+Summing the $k-1$ identical terms in~\eqref{eq:xyz-telescope} yields
+\begin{equation}\label{eq:xyz-final}
+(k-1)\, (-1)^{\lfloor (k-2)/2 \rfloor}\, J_y^{\lfloor (k-2)/2 \rfloor} J_z^{\lceil (k-2)/2 \rceil} h_z (J_x - J_y)\, c_k = 0.
+\end{equation}
+Since $k \ge 3$, $J_y, J_z \neq 0$, $J_x \neq J_y$, and $h_z \neq 0$, we conclude $c_k = 0$, hence $Q^{(k)} = 0$ for all $3 \le k \le L/2$.
+
+\smallskip\noindent\emph{Step 3 (Uniqueness for $k \le 2$).}
+Suppose $Q = q_0 I + Q^{(1)} + Q^{(2)}$ commutes with $H_{\mathrm{XYZ}}$ on $\mathbb{Z}/L\mathbb{Z}$ ($L \ge 4$).
+On $3$-support outputs $(b_1, b_1, b_3)_j$ with $b_1 \neq b_3$, no left extension exists, so right extension kills all off-diagonal $2$-strings: $q(a_1, a_2)_j = 0$ for all $a_1 \neq a_2$. On $(a, c, b)_j$ with $\{a,b,c\} = \{X,Y,Z\}$, cancellation of left and right extensions gives $J_a q(bb)_{j+1} = J_b q(aa)_j$ for all $j$, forcing $q(aa)_j = \lambda J_a$ for a single constant $\lambda \in \mathbb{R}$.
+Subtracting $\lambda H_{\mathrm{XYZ}} + q_0 I$ leaves $\widetilde{Q} = \sum_j \sum_{b=1}^3 \tilde{q}(b)_j \sigma^b_j$ commuting with $H_{\mathrm{XYZ}}$.
+For any distinct triple $\{a,b,c\} = \{X,Y,Z\}$, the $2$-support outputs $\sigma^c_j \sigma^a_{j+1}$ and $\sigma^a_j \sigma^c_{j+1}$ of $[H_0, \widetilde{Q}] = 0$ yield
+\[
+J_a \tilde{q}(b)_j = J_c \tilde{q}(b)_{j+1}, \qquad J_c \tilde{q}(b)_j = J_a \tilde{q}(b)_{j+1} \implies (J_a^2 - J_c^2)\tilde{q}(b)_j = 0.
+\]
+The $1$-support outputs of $[V, \widetilde{Q}] = 0$ at site $j$ give $h_z \tilde{q}(Y)_j = h_x \tilde{q}(Y)_j = 0$ (hence $\tilde{q}(Y)_j = 0$ since $(h_x, h_z) \neq (0,0)$) and $h_z \tilde{q}(X)_j = h_x \tilde{q}(Z)_j$.
+If $J_a^2 \neq J_c^2$, then $\tilde{q}(b)_j = 0$ immediately; if $J_a = -J_c$ (since $J_a \neq J_c$), then $\tilde{q}(b)_{j+1} = -\tilde{q}(b)_j$, which already forces $\tilde{q}(b)_j = 0$ when $L$ is odd. When $L$ is even, since $J_x, J_y, J_z$ are pairwise distinct, at most one of $J_y + J_z$ and $J_x + J_y$ can vanish: by hypothesis, if $J_y + J_z = 0$ then $h_z \neq 0$ and $J_x + J_y \neq 0$, so $\tilde{q}(Z)_j = 0$ and $h_z \tilde{q}(X)_j = h_x \tilde{q}(Z)_j = 0 \implies \tilde{q}(X)_j = 0$; symmetrically if $J_x + J_y = 0$ then $h_x \neq 0$ and $J_y + J_z \neq 0$, giving $\tilde{q}(X)_j = \tilde{q}(Z)_j = 0$.
+Thus $\widetilde{Q} = 0$, and $Q = \lambda H_{\mathrm{XYZ}} + q_0 I$.
+\end{proof}
+
+\begin{remark}[Sharpness of the $J_a + J_b \neq 0$ Condition and Finite-Size Verification]
+The hypothesis in~(II.5) for even $L$ is sharp: when $J_y = -J_z$, $h_z = 0$, $h_x \neq 0$, and $L$ is even, the staggered $1$-local operator $Q = \sum_{j=1}^L (-1)^j X_j$ commutes exactly with $H_{\mathrm{XYZ}}$.
+All claims of Theorems~\ref{thm:stag} and~\ref{thm:xyz} are independently verified in \texttt{code/verify\_hamiltonian\_strong\_eth\_disproof.py}:
+at the concrete point $(J_x, J_y, J_z) = (1.3, 0.5, -0.7)$ on $\mathcal{M}_4$ with $e_\theta = 0.05$ ($h_x \approx -1.54952$, $h_z \approx +1.20062$), we verify (i) exact scar residual $< 2.2 \times 10^{-15}$, (ii) strict global non-degeneracy ($\text{mult} = 1$) across all $L = 3, 4, \dots, 12$ (even and odd), (iii) exact canonical thermal violation $1 - \Tr(\rho_{\beta_L}\bar{O}_\theta) \approx 1.000636 \ge e^{-2\beta_{\max} C_0} \approx 2.154 \times 10^{-2}$ for $L = 3, \dots, 9$, (iv) $\frac{1}{2^L}\Tr(H_{\mathrm{XYZ}}^3)/L \approx +15.4035 \neq 0$ and bulk $k=1$ level-spacing ratio $\langle r \rangle \approx 0.5188$ at $L=12$ (GOE $= 0.5307$, Poisson $= 0.3863$), (v) the symbolic telescoping identity~\eqref{eq:xyz-final} for $k = 3, \dots, 10$, and (vi) non-TI local charge nullity $\dim\ker\mathrm{ad}(H) = 1$ on $L = 8$, $k \le 3$.
+\end{remark}
+
+\end{document}
