@@ -2840,3 +2840,34 @@ of width 1, 3 or 5. Strong ETH is false, at every h, on 𝒟.
 from p·ω_h inside 𝒟. Current constraints on such a state: not a block product with cell ≤ 4 and period ≤ 4 (R2.60); no 2-site zero
 other than the scar's (R2.66); not Gibbsian (R2.65); if its 2×2 components are edge-ergodic it is of class D or class Z (R2.62),
 and class Z (Z on one sublattice, Y on the other) is the only algebraic room for a single-site violation.
+
+## R2.68 Search for a single-site ("class Z") scar: staggered observables inside the degenerate eigenspace
+
+**Why this was untested.** R2.56 compressed T-invariant observables to 𝒦_k = ker(U − λ) ∩ {momentum k} for k = 0 and k = π
+separately. But 𝒦_0 and 𝒦_π have the *same* U-eigenvalue, so every vector of 𝒦_0 ⊕ 𝒦_π is an exact U-eigenvector, and a
+staggered observable Σ_j(−1)^jA_j lives entirely in the off-diagonal block 𝒦_0 → 𝒦_π. That block was never looked at.
+
+**Two computations** (h = 1.1 unless stated).
+(i) `code/sublattice_observables_invariant_states.py`: maximum of sublattice averages over *all* density matrices commuting with
+U² and T² (top eigenvalue inside each joint eigenspace). Scar check (XX on even bonds): 0.612, 0.602, 0.593 at L = 8, 10, 12
+→ |cos 2h| = 0.589. Sublattice ⟨Z⟩: 0.351, 0.348, 0.291. Sublattice ⟨X⟩: 0.395, 0.333, 0.205.
+(ii) `code/chiral_eigenspace_staggered_blocks.py`: largest singular value of the 𝒦_0 → 𝒦_π block, scar multiplet removed
+(two values = the two eigenvalues λ±):
+
+| L | dim | Z_stag, h = 1.1 | YZ_stag, h = 1.1 | Z_stag, h = 0.4 |
+|---|---|---|---|---|
+| 10 | 7 | 0.216, 0.241 | 0.262, 0.266 | 0.176, 0.274 |
+| 12 | 15 | 0.193, 0.147 | 0.303, 0.289 | 0.180, 0.217 |
+| 14 | 31 | 0.159, 0.166 | 0.241, 0.238 | 0.252, 0.233 |
+
+Random-subspace scale at L = 14: ≈ 0.02. (With the multiplet kept, YZ_stag → (1 − cos 2h)/4 = 0.397: the scar, as it must.)
+
+**Reading.**
+- Finite-size fact: on even rings there are exact U_h-eigenvectors (in 𝒦_0 ⊕ 𝒦_π, orthogonal to the scar multiplet) with
+  sublattice magnetisation 0.15–0.25 at L = 14, an order of magnitude above the random scale. So single-site strong ETH for
+  *U-eigenvectors that are not T-eigenvectors* is badly violated at accessible sizes.
+- Thermodynamic limit: undecided. At h = 1.1 the values fall slowly (roughly L^{-0.7}, the same slow decay as the certified
+  width-W bounds 0.31, 0.24, 0.227); at h = 0.4 they do not fall between L = 10 and 14. A non-zero limit would be a class-Z
+  scar and a single-site disproof; a slow decay to zero is equally consistent. L = 16, 18 would discriminate and were not run.
+- This is where the remaining non-thermal weight of the degenerate eigenspace sits: not in T-invariant observables (R2.56) but
+  in the k = 0 ↔ π coherences.
