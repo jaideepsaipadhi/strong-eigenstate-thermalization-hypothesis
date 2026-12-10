@@ -2911,3 +2911,50 @@ first place such a lemma could fail.
 
 **Not achieved.** No unit cell n ≥ 3 is closed, infinite centre is restricted (Corollaries 2–3) but not excluded, and everything
 is conditional on (E_c), which is as hard as (F).
+
+## R2.70 Larger unit cells: the exclusion method has no power on light-ray-constant labels; spectral test for time period p
+
+**1. Labels are functions of one light-cone coordinate.** In the central exclusion theorem (R2.69) the leg-0 label is attached to a
+Φ-class and the leg-1 label to a Φ₊-class. With φ_b := φ∘τ^b and λ(a,b), λ′(a,b) the labels of φ_b at site a:
+ label(ψ∘Φ, a) = label(ψ, a) ⇒ λ(a,b) = λ(a−1,b+1) (constant on a+b), λ′(a,b) = λ′(a+1,b+1) (constant on a−b).
+So the whole pattern is two binary sequences u (leg 0) and v (leg 1). Class D and class Z are the two relative phases of
+(u, v) = (alternating, alternating); T-invariant states are (constant, constant).
+
+**2. Why the boundary automaton cannot see them (hand computation).** With left boundary kinds as in the collaborator's note:
+a left edge of kind Z(X|Y) moves under τ and τ⁻¹ along one diagonal and is killed only by leg-1 labels on that diagonal — where
+λ′ is constant; a left edge of kind Y(X|Z) moves along one anti-diagonal and is killed only by leg-0 labels there — where λ is
+constant. Mirror statements for right edges. So an edge that starts alive stays alive: the kills never fire along its path.
+
+**3. Machine check** (`code/light_ray_label_scan.py`, the collaborator's three-stage automaton with the leg-0 Y-clause index
+corrected from a−1 to a+1; the correction does not change his n = 3 survivor set):
+
+| n | light-ray-constant patterns | survive all three stages |
+|---|---|---|
+| 2 | 16 | 4 (= class D, class Z and translates) |
+| 3 | 64 | 36 = (2³−2)² |
+| 4 | 256 | 196 = (2⁴−2)² |
+| 5 | 1024 | 900 = (2⁵−2)² |
+
+Every pattern with both sequences non-constant survives. With the opposite (wrong) orientation almost nothing does (n = 3: 0;
+n = 4: only the 4 period-2 patterns), which confirms that the survival is caused by the alignment in §2. The collaborator's
+unresolved n = 3 residue after linear closure is 36 branches in 4 orbits — the same count and orbit structure; set equality
+not checked.
+
+**Consequence.** For n = 2 the pattern space is so small that exclusion plus linear closure leaves only D and Z. For n ≥ 3
+the exclusion dichotomy carries no information that bounds the unit cell: every non-constant (u, v) is admissible. The route
+"central exclusion ⇒ only period 2" is dead. What must be used instead is the content of the surviving strings (positivity,
+the frozen-line mechanism), not which strings survive.
+
+**4. Finite-ring spectral test for time period p** (`code/floquet_power_coincidences.py`). If U^p v = λv and no two distinct
+U-eigenvalues have equal p-th powers, then v is a U-eigenvector. Count of coincidences in spec(U^p) beyond those of spec(U):
+
+| L | p = 2 | 3 | 4 | 5 | 6 |
+|---|---|---|---|---|---|
+| 6, 8, 10 (h = 1.1; 8, 10 also h = 0.37) | 1 | 0 | 1 | 0 | 1 |
+| 7, 9, 11 (h = 1.1; 9 also h = 0.37) | 0 | 0 | 0 | 0 | 0 |
+
+The single extra coincidence for even p on even rings is the scar pair ±√c. So on rings up to L = 11, every vector that is
+periodic under U with period ≤ 6 is either U-invariant (as a state) or lies in the dimer-scar multiplet: **no time-period 3 or 5
+structure, and nothing of period 2, 4, 6 beyond the scar.** (Exact scars only; a scar that is not exact on finite rings would not show.)
+Spatial symmetry breaking with time period 1 is not tested by this (spec(U) has many symmetry-forced degeneracies); the
+k = 0 ↔ π part of it is R2.68.
