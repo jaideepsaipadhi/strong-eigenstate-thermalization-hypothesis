@@ -3013,3 +3013,50 @@ ergodically on the centre and P′H ⊂ cl(𝒵Ω), then tracial. R2.70 is a neg
 **Net effect.** The conditional architecture collapses to unconditional identities (U1, W2, W3) plus one thing we cannot
 compute: the T-spectral measure of the Φ-invariant vectors. (F) = "P′ = 0 in factor states"; (S) = "P′H is the sign
 representation of T² and the state is ω_h". The weakest missing lemma is now W4's binary support-process statement.
+
+## R2.72 Literature pass: what it closes, what it does not
+
+**Sources read (via summaries; equation numbers not checked against the PDFs).**
+Bertini–Kos–Prosen, *Exact correlation functions for dual-unitary lattice models in 1+1 dimensions* (arXiv:1904.02140);
+the 2025 review *Exact solvability and quantum many-body dynamics in dual-unitary circuits* (arXiv:2505.11489);
+Logarić–Dooley–Pappalardi–Goold, *Quantum many-body scars in dual-unitary circuits* (arXiv:2307.06755);
+Faulkner–Hollands–Swingle–Wang, *Approximate recovery and relative entropy I* (arXiv:2006.08002);
+*Ergodic properties of translation-invariant Clifford QCAs* (arXiv:2601.00511); Richter–Werner, *Ergodicity of quantum cellular
+automata* (cond-mat/9504001); the bipermutative-CA preprint arXiv:2604.10124 (R2.63).
+
+**Closed.**
+1. *Parry sufficiency step (R2.64 §3, W7).* FHSW Theorem 1 with Corollary 1: for a von Neumann subalgebra B ⊂ A and normal states
+   ρ, σ with support of ρ below that of σ (σ need not be faithful), S_A(ρ|σ) − S_B(ρ|σ) ≥ −2∫ln F(ρ, ρ∘ι∘α^t_σ)p(t)dt. Equality
+   forces exact recovery by the rotated Petz maps. Our pair has ω ≤ 2φ, so the support condition holds; faithfulness is not needed.
+2. *Light-ray property (R2.65 input i).* In dual-unitary circuits operators of finite support are exactly left- or right-moving
+   and infinite-temperature correlations vanish off the light-cone edges (BKP; review §V.B). Citation replaces my spot check.
+3. *Trace mixing for every sin 2h ≠ 0 (R2.65 input ii; replaces P1 and its countable exceptional set).*
+   **Lemma.** Under Φ the right edge of a Pauli string never moves right and the left edge never moves right. Hence for
+   V_s := span{strings supported in [−s, 0]} and M_s := Π_{V_s}ΦΠ_{V_s}: tr(q*Φ^t(q′)) = ⟨q, M_s^t q′⟩ for q, q′ ∈ V_s (a component that
+   leaves the window never returns). ‖M_s‖ ≤ 1, and a unimodular eigenvalue of M_s gives ‖ΠΦv‖ = ‖Φv‖, i.e. an exact local
+   eigenoperator of Φ, which does not exist for sin 2h ≠ 0 (collaborator's theorem). So the spectral radius of M_s on traceless
+   operators is < 1 and tr(q*Φ^t q′) → 0 exponentially for all local traceless q, q′; same for Φ₊. ∎
+   Check (`code/window_compression_spectrum.py`): radius 0.5885 = |cos 2h| at h = 1.1 for s = 2, 3, 4; 0.964 at h = 0.2; ≈ 0 at π/4;
+   exactly 1 (7 unimodular eigenvalues) at h = 0 and π/2.
+   **Consequences.** (a) ℓ²-rigidity (R2.65 §1) and its Gibbs corollary hold for every h ∉ (π/2)ℤ, with no unspecified exceptional
+   set. (b) The (⇒) direction of R2.33 holds for every h ∉ (π/2)ℤ. Both still rest on the collaborator's local-eigenoperator theorem.
+4. *Weak ETH (new here, not found stated in the review).* For any h, any L, any orthonormal eigenbasis {n} of U_h and any traceless
+   A on w sites: ⟨n|A|n⟩ = ⟨n|A_T|n⟩ for the time average A_T over T steps, so
+   2^{−L}Σ_n|⟨n|A|n⟩|² ≤ 2^{−L}tr(A_T²) = T^{−2}Σ_{t,t′<T}c(t−t′), c(k) := 2^{−L}tr(Aτ^k(A)). By item 2, c(k) = 0 for w ≤ |k| while the
+   light cone has not wrapped (2T + w ≤ L). Hence **2^{−L}Σ_n|⟨n|A|n⟩|² ≤ (2w − 1)c(0)/T ≈ 4w·c(0)/L.** All but a fraction O(w/(Lε²)) of
+   eigenvectors have |⟨A⟩| < ε — at every h, Clifford points included; it uses only dual unitarity. The review says results on
+   dual-unitary dynamics "avoided the use of eigenstates"; I did not find this bound stated, but it is the standard variance
+   argument and may well be known.
+
+**Status of the scar in the literature.** The review's section on the self-dual kicked Ising model lists solvable (thermalising)
+product states and the Clifford/matchgate points and mentions no non-thermalising state at generic h. Scars in dual-unitary
+circuits appear only as embedded by construction (Logarić et al.). The review also reports the expectation that in ergodic
+dual-unitary circuits relaxation "is expected to be asymptotically true for all states" (attributed to Foligno–Bertini); ψ_h is a
+counterexample to that for this model. I cannot certify novelty from summaries.
+Convention check needed: the review quotes universality of the spatial gate set (Ho–Choi) for h ∉ ℤπ/8 and calls h ∈ πℤ/8
+Clifford; our exceptional set is (π/4)ℤ. Either the normalisation of h differs by 2 or h = π/8 is special in a way we have not seen.
+
+**Not closed by anything found.**
+- (F), in any form: no quantum analogue of the bipermutative Pinsker lemma; the Clifford-QCA paper classifies no invariant
+  states and discusses no entropy; Richter–Werner concerns non-unitary automata.
+- Class Z, non-product class D, unit cells ≥ 3, infinite centre, the binary support-process lemma.
