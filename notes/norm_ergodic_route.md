@@ -2958,3 +2958,58 @@ periodic under U with period ≤ 6 is either U-invariant (as a state) or lies in
 structure, and nothing of period 2, 4, 6 beyond the scar.** (Exact scars only; a scar that is not exact on finite rings would not show.)
 Spatial symmetry breaking with time period 1 is not tested by this (spec(U) has many symmetry-forced degeneracies); the
 k = 0 ↔ π part of it is R2.68.
+
+## R2.71 Weakening pass: every conditional result restated with the least input it actually uses
+
+**W1. Edge ergodicity (E_gen, E^n, E_c) → an unconditional identity.** The proofs of R2.31, R2.61, R2.69 use the hypothesis only to
+evaluate one limit. Without it: for every n ≥ 1, every Φ^n-invariant state ω (no T-invariance, no extremality), every site a and
+all Pauli A ∈ 𝒜_a, B ∈ ℬ_a,
+ **Re⟨π(A)Ω, P^{(n)}π(B)Ω⟩ = 0**, P^{(n)} := projection onto U_Φ^n-fixed vectors. (U1)
+(The Cesàro mean of the purely imaginary ω(AΦ^{nt}B) converges to this by the mean ergodic theorem.) Mirror statement for Φ₊.
+R2.31/61/69 are U1 plus "P^{(n)} is as small as possible". Everything downstream (the collaborator's all-width closure, class D/Z)
+can be re-read with U1 in place of the kill sets: the "killed" quantity is not ω(A)ω(B) but ω(A)ω(B) + Re⟨π(A)Ω, P′π(B)Ω⟩, P′ := P^{(n)} − |Ω⟩⟨Ω|.
+
+**W2. Two unconditional zeros (take B = A in U1).** If A ∈ 𝒜_a ∩ ℬ_a then ‖P_Φπ(A)Ω‖² = 0. This holds for A = X_a and A = Y_aY_{a+1}:
+ **P_Φπ(X_a)Ω = 0 and P_Φπ(Y_aY_{a+1})Ω = 0 for every Φ-invariant state**, hence ω(X_a) = ω(Y_aY_{a+1}) = 0 and neither has a glider.
+Only Φ-invariance is used (not T, not τ separately, not ergodicity). Mirror for Φ₊: X_a and Y_{a−1}Y_a. Consistent with ω_h
+(X = 0, YY = 0) and with the h = 0 Gibbs states.
+
+**W3. Spectral form of R2.31 (input: T- and Φ-invariance only).** For a killable string A with witness shift j,
+ **ω(A)² = −∫cos(jθ) dμ_A(θ)**, μ_A := spectral measure of U_T in the vector P′π(A)Ω (‖μ_A‖ = ‖P′π(A)Ω‖² ≤ 1 − ω(A)²).
+So ω(A) ≠ 0 forces the Φ-invariant vector P′π(A)Ω to oscillate under translation where cos(jθ) < 0. Consequences:
+- E_gen can be replaced by: "spec(U_T) on P′H ⊂ {cos jθ ≥ 0} for the relevant j" — e.g. Φ-invariant vectors T-invariant.
+- If U_T² = 1 on P′H (pure period-2 breaking), every killable string with even j vanishes and only odd-j strings can live —
+  this is exactly the scar's disproved set (R2.67), now derived rather than computed.
+- A string with even j can be non-zero only through spectral weight of U_T away from {0, π}: unit cell ≥ 3 or continuous spectrum.
+  This is the first statement that ties *which observables* can violate to the unit cell.
+
+**W4. Theorem K and the entropy criterion (R2.63).**
+- "Z₀-glider only" → all chiral gliders. For B in the chiral half-chain 𝒞_{≥0} = B₊ ∩ A_{≤0}, Q_B is central in π(B₊)″ and
+  T^m(Q_{B′}) ∈ π(B₊)″ for m ≥ 0 (T^mB₊ ⊂ B₊). Hence {T^mQ_B : m ∈ ℤ, B ∈ 𝒞_{≥0}} is one abelian family, and Theorem K holds for the
+  whole field. (Gliders of B ∉ B₊, e.g. the anti-chiral part of A_{≤0}, are not covered.)
+- "Factor state" → trivial remote past of the glider process (what the proof uses). Cannot be weakened to T-mixing.
+- The missing lemma G2 ("the glider field has zero entropy") → **"the support process e_m := 1[q_m ≠ 0] has zero entropy"**.
+  A K-process gives positive entropy to every non-trivial partition; if the two-set partition {q₀ = 0} is trivial then either
+  q₀ = 0 a.s. (done) or q₀ ≠ 0 a.s., which with q₀q₁ = 0 and stationarity is impossible. So it suffices to control a binary
+  hard-core process (no two adjacent 1s). Any single non-trivial zero-entropy function of the field would do.
+
+**W5. Frozen-line rigidity (R2.58).** τ_h²-invariance is used once per dimer. Least input: ρ(P_m) = ρ(Q_m) = 1 with P_m = Z_{2m}B_{2m+1},
+Q_m = (cZ − sX)_{2m}Y_{2m+1} forces the marginal on dimer m to be the pure dimer vector and ρ to factorise there — for any state
+and any subset of dimers. Invariance enters only as ρ(Q_m) = ρ(P_{m−1}). The stability version (R2.59) weakens the same way.
+
+**W6. ℓ²-rigidity (R2.65).** By the mean ergodic theorem on H_TI the statement is an equivalence:
+ no non-trivial fixed vector of α_h in H_TI ⇔ Cesàro_t Σ_j tr(τ^t(q) T^j q′) = 0 for all traceless local q, q′.
+The light-ray property and P1 are a sufficient pair, not needed separately; any proof that TI correlation sums Cesàro-vanish suffices.
+
+**W7. Quantum Parry lemma (R2.64).** Saturation of monotonicity needs only Φ₊-invariance of ω. The step to sufficiency does not
+need faithfulness: equality with finite relative entropy implies sufficiency under the support condition s(ω) ≤ s(φ), which
+holds here (ω ≤ 2φ) — but this is from the literature on Petz's theorem beyond the faithful case and I have not checked the
+exact hypotheses of a specific reference.
+
+**W8. Not weakenable.** R2.66 (zero ⇒ scar) is numerical; a soft compactness argument would turn an exact version into
+"small ⇒ close", but there is no exact version yet. R2.69 Corollary 2 needs E_c only through U1, so it becomes: if Φ, Φ₊ act
+ergodically on the centre and P′H ⊂ cl(𝒵Ω), then tracial. R2.70 is a negative result and has no hypotheses to weaken.
+
+**Net effect.** The conditional architecture collapses to unconditional identities (U1, W2, W3) plus one thing we cannot
+compute: the T-spectral measure of the Φ-invariant vectors. (F) = "P′ = 0 in factor states"; (S) = "P′H is the sign
+representation of T² and the state is ω_h". The weakest missing lemma is now W4's binary support-process statement.
