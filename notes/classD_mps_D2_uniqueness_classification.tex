@@ -1,0 +1,141 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Zbb}{\mathbb{Z}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\spec}{\mathrm{spec}}
+
+\title{Complete Classification of Injective Class~D Period-$2$ Matrix Product States up to Bond Dimension $D_0 = 2$ in the Self-Dual Kicked Ising Model}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that for every $h \notin (\pi/4)\Zbb$, the bond-dimension-$2$ injective matrix product state (MPS) scar $\varphi^{(2)}_h$ (with dimer Kraus matrices $K_h^{(a,b)} = \frac{1}{2} i^{a\oplus b} e^{-2ih a Z} H e^{2ih b Z}$) is the \emph{unique} pure, injective, $(T^2, \tau_h^2)$-invariant Class~D MPS of bond dimensions $(2, 4)$ in the one-dimensional self-dual kicked Ising model, up to its $4$-element $(T, \tau_h)$-orbit.
+Together with the unconditional dimer-product classification for $D_0 = 1$, this completely classifies all pure, injective, $(T^2, \tau_h^2)$-invariant Class~D MPS with $D_0 \le 2$ for every $h \notin (\pi/4)\Zbb$: the complete list consists of the dimer-product scars $\psi_h, R(\psi_h)$ ($D_0 = 1$) and the entangled Hadamard-phase scar $\varphi^{(2)}_h$ ($D_0 = 2$).
+The proof is purely algebraic in $\mathbb{Q}(i, \sqrt{2}, e^{ih}, b)$ with zero floating-point approximation.
+\end{abstract}
+
+\section{Main Classification Theorem}
+We retain the notation of \texttt{notes/injective\_mps\_period2\_scar\_and\_staggered\_traciality.tex}: $\tau_h$ is the self-dual kicked Ising automorphism on $\A = \overline{\bigotimes_{j\in\Zbb} M_2(\C)}^{C^*}$, $s = e^{ih}$, $t = s^2 = e^{2ih}$, and $H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix}$.
+By Theorem~3.1 of that note, any pure, injective, $T^2$-invariant MPS $|\Psi_0\rangle$ of bond dimensions $(D_0, D_1)$ in Class~D $(S,E)/(E,S)$ with $\phi_1 = \phi_0 \circ \tau_h \in \text{Class~D}\ (E,S)/(S,E)$ satisfies $D_1 = 2D_0$, has flat Schmidt spectrum $\Lambda_0 = I_{D_0}/D_0$, and admits even-odd dimer Kraus matrices
+\begin{equation}\label{eq:kraus}
+K^{(a,b)} = \frac{1}{2}\, i^{a\oplus b}\, u_L^a\, Q\, u_R^b \qquad (a,b \in \{0,1\}), \qquad Q, u_L, u_R \in U(D_0).
+\end{equation}
+Setting $\ell_0 = t u_{L,0}$ and $r_0 = t u_{R,0}$, one step of $U_h$ preserves Class~D if and only if $X_{r_0} = r_0 + r_0^\dagger$ and $X_{\ell_0} = \ell_0 + \ell_0^\dagger$ commute with both $r_0$ and $\ell_0$, and on every joint eigenspace $V_{\alpha,\beta}$ the involutions $S_{r_0}, S_{\ell_0}$ satisfy $\sin\alpha \sin\beta \{S_{r_0}, S_{\ell_0}\} = 0$, with update
+\begin{equation}\label{eq:update}
+Q_1 = \frac{i}{2 t} A Q, \qquad
+u_{L,1} = \frac{\ell_0 + \ell_0^\dagger}{2} - r_0 \frac{\ell_0 - \ell_0^\dagger}{2}, \qquad
+u_{R,1} = Q^\dagger \!\left(\frac{r_0 + r_0^\dagger}{2} - \frac{r_0 - r_0^\dagger}{2} \ell_0\right)\! Q,
+\end{equation}
+where $A = (I - r_0) - (I + r_0)\ell_0$.
+
+\begin{theorem}[Complete classification of injective Class~D period-$2$ MPS for $D_0 \le 2$]\label{thm:main}
+Let $h \notin (\pi/4)\Zbb$, and let $\phi_0$ be the thermodynamic-limit state of any pure, injective, $T^2$-invariant, $\tau_h^2$-invariant MPS of bond dimensions $(D_0, 2D_0)$ in Class~D with $D_0 \le 2$. Then:
+\begin{enumerate}
+    \item If $D_0 = 1$, then $\phi_0$ belongs to the $(T, \tau_h)$-orbit of $\psi_h$ or $R(\psi_h)$.
+    \item If $D_0 = 2$, then $\phi_0$ belongs to the unique $4$-element $(T, \tau_h)$-orbit of $\varphi^{(2)}_h$ (defined by $Q_0 = H$, $u_{L,0} = \diag(t^{-1}, t)$, $u_{R,0} = \diag(t, t^{-1})$).
+\end{enumerate}
+\end{theorem}
+
+\section{Proof of Theorem~\ref{thm:main}}
+Case~(1) ($D_0 = 1$) is already established unconditionally (even without Class~D or $E^2$) for all $h \notin (\pi/2)\Zbb$ by the dimer-product classification. We therefore assume $D_0 = 2$ and $h \notin (\pi/4)\Zbb$ (so $t^2 = s^4 \neq \pm 1$, equivalently $\sin(4h) \neq 0$).
+By spatial translation $T$ if necessary, we assume $\phi_0$ has Class~D pattern $(S,E)/(E,S)$ and $\phi_1 = \phi_0 \circ \tau_h$ has pattern $(E,S)/(S,E)$.
+
+At each time step $k \in \{0, 1\}$, the $1$-step criterion on $\C^2$ divides $(\ell_k, r_k)$ into two mutually exclusive types:
+\begin{itemize}
+    \item \textbf{Type~A (anticommuting):} $X_{r_k} = 2\cos\alpha_k I_2$, $X_{\ell_k} = 2\cos\beta_k I_2$ with $\sin\alpha_k \sin\beta_k \neq 0$ and $\{S_{r_k}, S_{\ell_k}\} = 0$. In particular, $\spec(\ell_k) = \{e^{i\beta_k}, e^{-i\beta_k}\}$ and $\spec(r_k) = \{e^{i\alpha_k}, e^{-i\alpha_k}\}$ are non-real complex-conjugate pairs.
+    \item \textbf{Type~C (commuting):} $[\ell_k, r_k] = 0$, so $\ell_k, r_k$ are simultaneously diagonalizable in an orthonormal basis $\{e_1, e_2\}$, and on each basis vector $e_j$ at least one of $\ell_k, r_k$ has eigenvalue $\pm 1$.
+\end{itemize}
+
+\begin{lemma}[No Type~A--Type~A orbits]\label{lem:noAA}
+For $h \notin (\pi/2)\Zbb$, $(\ell_0, r_0)$ and $(\ell_1, r_1)$ cannot both be of Type~A.
+\end{lemma}
+\begin{proof}
+If $(\ell_0, r_0)$ is of Type~A, then~\eqref{eq:update} gives $\spec(u_{L,1}) = \spec(\ell_0) = \{e^{i\beta_0}, e^{-i\beta_0}\}$, hence $\spec(\ell_1) = \{e^{i(2h+\beta_0)}, e^{i(2h-\beta_0)}\}$. For this to be a complex-conjugate pair, we must have $e^{i(2h+\beta_0)} e^{i(2h-\beta_0)} = e^{4ih} = 1$, forcing $h \in (\pi/2)\Zbb$, a contradiction.
+\end{proof}
+
+\begin{lemma}[No Type~C--Type~C injective orbits]\label{lem:noCC}
+For $h \notin (\pi/2)\Zbb$, no injective $D_0 = 2$ Class~D period-$2$ MPS can have both $(\ell_0, r_0)$ and $(\ell_1, r_1)$ of Type~C.
+\end{lemma}
+\begin{proof}
+Work in the common eigenbasis $\{e_1, e_2\}$ of $(u_{L,0}, u_{R,0})$. By~\eqref{eq:update}, $u_{L,1}$ is diagonal, while $u_{R,1} = Q_0^\dagger D_R Q_0$ for a diagonal unitary $D_R$. Since $(\ell_1, r_1)$ is of Type~C, $[u_{L,1}, u_{R,1}] = 0$.
+\emph{Case 1:} $u_{L,1}$ has distinct eigenvalues. Then $u_{R,1}$ is also diagonal. If $D_R$ has distinct eigenvalues, then $Q_0$ must permute $\{e_1, e_2\}$ up to phases: if $Q_0$ is diagonal then all $K^{(a,b)}$ are diagonal (reducible, not injective); if $Q_0$ is anti-diagonal then all $K^{(a,b)}$ are anti-diagonal, so the transfer matrix $\E$ has eigenvalue $-1$ (period-$2$ in dimers, contradicting injectivity). If $D_R$ is scalar, then $u_{R,1}$ is scalar, handled by Case~2 (by $L \leftrightarrow R$ symmetry).
+\emph{Case 2:} $u_{L,1} = \lambda I_2$ is scalar. Then $\ell_1 = \lambda t I_2$ is scalar. If $\ell_1 = \pm I_2$, then~\eqref{eq:update} gives $u_{L,2} = \pm I_2$; by period-$2$ invariance $\phi_2 = \phi_0$, $u_{L,0} = \pm I_2$, so $\ell_0 = \pm t I_2 \neq \pm I_2$, forcing $r_0 = \pm I_2$ (scalar) and hence $u_{R,0} = \pm t^{-1} I_2$ (scalar), making $K^{(a,b)} \propto Q_0$ a rank-$1$ product state (reducible to $D_0 = 1$). If instead $\ell_1 \neq \pm I_2$, then Type~C forces $r_1 = \pm I_2$ (scalar), which by the symmetric argument forces $u_{R,0} = \pm I_2$ and $u_{L,0} = \pm t^{-1} I_2$ (both scalar), again reducible to $D_0 = 1$.
+\end{proof}
+
+By Lemmas~\ref{lem:noAA} and~\ref{lem:noCC}, after replacing $\phi_0$ by $\phi_1 = \phi_0 \circ \tau_h$ if necessary, $(\ell_0, r_0)$ is of Type~C and $(\ell_1, r_1)$ is of Type~A.
+In the common eigenbasis $\{e_1, e_2\}$ of $(\ell_0, r_0)$, we cannot have $\ell_0 = \diag(s_1, s_2)$ with $s_1, s_2 \in \{\pm 1\}$: otherwise~\eqref{eq:update} gives $u_{L,1} = \diag(s_1, s_2)$ and $\spec(\ell_1) = \{s_1 t, s_2 t\}$, which is a conjugate pair iff $s_1 s_2 t^2 = 1 \implies t^2 = \pm 1 \implies h \in (\pi/4)\Zbb$. Symmetrically, $r_0$ cannot have both eigenvalues in $\{\pm 1\}$.
+
+Hence, after relabeling $\{e_1, e_2\}$ if needed,
+\[
+\ell_0 = \diag(s_1, \beta), \qquad r_0 = \diag(\alpha, s_2), \qquad s_1, s_2 \in \{+1, -1\}.
+\]
+By~\eqref{eq:update}, $u_{L,1} = \diag(s_1, \beta^{\sigma_2})$ and $Q_0 u_{R,1} Q_0^\dagger = \diag(\alpha^{\sigma_1}, s_2)$, where $\sigma_j = -1$ if $s_j = +1$ and $\sigma_j = +1$ if $s_j = -1$.
+Requiring $\spec(\ell_1) = \{s_1 t, t \beta^{\sigma_2}\}$ and $\spec(r_1) = \{t \alpha^{\sigma_1}, s_2 t\}$ to be conjugate pairs uniquely determines
+\begin{equation}\label{eq:alpha_beta}
+\beta = s_1 t^{2 s_2}, \qquad \alpha = s_2 t^{2 s_1}.
+\end{equation}
+Then $S_{\ell_1} = Z$ (up to sign), while $S_{r_1} = Q_0^\dagger Z Q_0$ (up to sign). Requiring $\{S_{\ell_1}, S_{r_1}\} = 0$ forces $Q_0^\dagger Z Q_0 = \cos\theta\, X + \sin\theta\, Y$, so up to a diagonal gauge transformation $D = \diag(1, e^{i\phi})$ (which commutes with $u_{L,0}, u_{R,0}$ and preserves~\eqref{eq:kraus}) and a global phase of $Q_0$, we may write without loss of generality
+\begin{equation}\label{eq:Q0_b}
+Q_0 = H\,\diag(1, b), \qquad |b| = 1.
+\end{equation}
+
+We now apply~\eqref{eq:update} twice symbolically in $\mathbb{Q}(i, \sqrt{2}, s, b)$ to obtain $(Q_2, u_{L,2}, u_{R,2})$.
+Since $\phi_2 = \phi_0$ and $[u_{L,0}, u_{R,0}] = 0$, we must have $[u_{L,2}, u_{R,2}] = 0$.
+Exact algebraic evaluation of the $(0,1)$-entry of $[u_{L,2}, u_{R,2}]$ yields the factorizations:
+\begin{align*}
+(s_1, s_2) = (+1, +1)\text{ or }(-1, -1):&\quad [u_{L,2}, u_{R,2}]_{0,1} = \frac{(b^2 - 1)(s^4 - 1)^2}{4 s^4}, \\
+(s_1, s_2) = (+1, -1):&\quad [u_{L,2}, u_{R,2}]_{0,1} = \frac{(b^2 - s^8)(s^4 - 1)^2}{4 s^8}, \\
+(s_1, s_2) = (-1, +1):&\quad [u_{L,2}, u_{R,2}]_{0,1} = \frac{(b^2 s^8 - 1)(s^4 - 1)^2}{4 s^8}.
+\end{align*}
+Since $s^4 \neq 1$ for $h \notin (\pi/2)\Zbb$, vanishing of $[u_{L,2}, u_{R,2}]$ restricts $(s_1, s_2, b)$ to exactly $8$ discrete candidates:
+\[
+(+1,+1,\pm 1),\quad (+1,-1,\pm s^4),\quad (-1,+1,\pm s^{-4}),\quad (-1,-1,\pm 1).
+\]
+Next, $\phi_2 = \phi_0$ requires $u_{L,2} = V u_{L,0} V^\dagger$ and $u_{R,2} = V u_{R,0} V^\dagger$ for some $V \in U(2)$, hence $\Tr(u_{L,2}) = \Tr(u_{L,0})$ and $\Tr(u_{R,2}) = \Tr(u_{R,0})$.
+Exact symbolic evaluation gives:
+\begin{center}
+\begin{tabular}{@{}ccc@{}}
+\toprule
+$(s_1, s_2, b)$ & $\Tr(u_{L,2}) - \Tr(u_{L,0})$ & $\Tr(u_{R,2}) - \Tr(u_{R,0})$ \\
+\midrule
+$(+1, -1, \pm s^4)$ & $+(s^8 - 1)/s^6$ & $0$ \\
+$(-1, +1, \pm s^{-4})$ & $0$ & $+(s^8 - 1)/s^6$ \\
+$(-1, -1, \pm 1)$ & $-(s^8 - 1)/s^6$ & $-(s^8 - 1)/s^6$ \\
+$(+1, +1, \pm 1)$ & $0$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+Since $(s^8 - 1)/s^6 = 2 i e^{-2ih}\sin(4h) \neq 0$ for every $h \notin (\pi/4)\Zbb$, all $6$ candidates with $(s_1, s_2) \neq (+1, +1)$ are eliminated.
+
+Finally, for the two remaining candidates $(+1, +1, \pm 1)$, period-$2$ invariance requires $Q_2 = e^{i\gamma} V Q_0 V^\dagger$ for some $V \in U(2)$ and $\gamma \in \R$, so $|\Tr(Q_2)|^2 = |\Tr(Q_0)|^2$.
+For $(+1, +1, -1)$, $Q_0 = H\diag(1, -1)$ has $|\Tr(Q_0)|^2 = 2$, whereas exact evaluation gives
+\[
+|\Tr(Q_2)|^2 = \frac{(s^4 + 1)^2}{2 s^4} = 2\cos^2(2h) \implies |\Tr(Q_2)|^2 - |\Tr(Q_0)|^2 = -2\sin^2(2h) \neq 0,
+\]
+eliminating $b = -1$.
+This leaves uniquely $(s_1, s_2, b) = (+1, +1, +1)$, which is $\varphi^{(2)}_h$. \qed
+
+\begin{remark}
+All symbolic factorizations, trace obstructions, and $|\Tr(Q_2)|^2 - |\Tr(Q_0)|^2 = -2\sin^2(2h)$ are independently verified in $\mathbb{Q}(i, \sqrt{2}, s, b)$ by \texttt{code/verify\_classD\_mps\_D2\_uniqueness.py}.
+\end{remark}
+
+\end{document}
