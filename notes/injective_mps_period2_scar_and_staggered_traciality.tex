@@ -1,0 +1,270 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\tr}{\mathrm{tr}}
+\newcommand{\Tr}{\mathrm{Tr}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\E}{\mathcal{E}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Zbb}{\mathbb{Z}}
+\newcommand{\diag}{\mathrm{diag}}
+\newcommand{\spec}{\mathrm{spec}}
+
+\title{An Exact Bond-Dimension-$2$ Injective MPS Period-$2$ Scar in the Self-Dual Kicked Ising Model: Refutation of Conjecture (S) and Staggered Traciality under $E^2$}
+\date{\today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three structural results for the one-dimensional self-dual kicked Ising model (KIM) $\tau_h$ on the infinite spin-$1/2$ chain $\A = \overline{\bigotimes_{j\in\Zbb} M_2(\C)}^{C^*}$.
+First, as an immediate consequence of the all-width $n=2$ sublattice-exclusion closure, we prove that for every $h \notin (\pi/2)\Zbb$ under the single-step exclusion hypothesis $E^2$, every $(T^2,\tau_h)$-invariant state and every $(T,\tau_h^2)$-invariant state on $\A$ is the trace $\tr$ on all of $\A$; in particular, every weak-$*$ limit point of exact $U_h$-eigenvectors in $\mathcal{K}_0 \oplus \mathcal{K}_\pi$ satisfying $E^2$ is tracial.
+Second, we determine the exact canonical tensor structure of any pure, injective, $T^2$-invariant matrix product state (MPS) of arbitrary bond dimensions $(D_0, D_1)$ belonging to Class~D: its entanglement spectrum is flat ($\Lambda_0 = I_{D_0}/D_0$, $D_1 = 2D_0$), its even-odd dimer Kraus matrices take the exact unitary factorized form $K^{(a,b)} = \frac{1}{2} i^{a\oplus b} u_L^a Q u_R^b$ ($Q,u_L,u_R \in U(D_0)$), and one step of $U_h$ preserves Class~D if and only if $r = e^{2ih}u_R$ and $\ell = e^{2ih}u_L$ decompose into commuting real parts and anticommuting involutions.
+Third, using this exact $U_h$-action, we construct an explicit, exact, injective bond-dimension-$2$ (bond dimensions $(2,4)$) period-$2$ quantum many-body scar $\varphi^{(2)}_h$ for every $h \in \R$, with dimer Kraus matrices $K_h^{(a,b)} = \frac{1}{2} i^{a\oplus b} e^{-2ih a Z} H e^{2ih b Z}$.
+On every periodic chain of even length $L = 2M \ge 2$, the corresponding MPS satisfies the exact $h$-independent eigenvalue equation $U_h^2 |\Psi^{(2)}_h(L)\rangle = (-1)^{L/2} |\Psi^{(2)}_h(L)\rangle$, proved algebraically via the explicit gauge unitary $V_h = e^{-ih X} e^{ih Z} \in SU(2)$.
+In the thermodynamic limit, for every $h \notin (\pi/2)\Zbb$, $\varphi^{(2)}_h$ is a pure, injective, reflection-symmetric, exponentially mixing $(T^2,\tau_h^2)$-invariant factor state in Class~D with transfer matrix spectrum $\{1, \cos(2h), -\cos(2h), -\cos^2(2h)\}$ and entanglement entropies $(S_{\mathrm{OE}}, S_{\mathrm{EO}}) = (1, 2)$ bits.
+Its $(T,\tau_h)$-invariant average $\omega^{(2)}_h$ is linearly independent of $\{\tr, \omega_h\}$ at every $h \notin (\pi/2)\Zbb$, witnessed both at width~$2$ ($\det = \frac{1}{16}(1+\cos 2h)\sin^2 2h > 0$) and by the universal width-$4$ witness $\omega^{(2)}_h(X_0 X_3) = -\frac{1}{4}\sin^4(2h) < 0$ (whereas $\omega_h(X_0 X_3) = \tr(X_0 X_3) = 0$).
+This unconditionally refutes both Refined Conjecture~(S) (that all $(T,\tau_h)$-invariant states lie on $[\tr,\omega_h]$) and the Class~D uniqueness conjecture (Class~D $\implies \{\tr,\psi_h,R(\psi_h)\}$) at all $h \notin (\pi/2)\Zbb$, while leaving Conjecture~(F) (that every $(T,\tau_h)$-invariant factor state is $\tr$) intact.
+\end{abstract}
+
+\section{Setup and Conventions}
+On the quasi-local $C^*$-algebra $\A = \overline{\bigotimes_{j\in\Zbb} M_2(\C)}^{C^*}$ with spatial translation $T(O_j) = O_{j+1}$, let $c = \cos(2h)$, $s = \sin(2h)$, $A_j = c X_j - s Y_j$, and $B_j = s X_j + c Y_j$.
+The self-dual kicked Ising automorphism $\tau_h \in \mathrm{Aut}(\A)$ acts on single-site Pauli generators by
+\begin{equation}\label{eq:tau}
+\tau_h(X_j) = -Z_{j-1} A_j Z_{j+1}, \qquad
+\tau_h(Y_j) = -Z_j, \qquad
+\tau_h(Z_j) = -Z_{j-1} B_j Z_{j+1}.
+\end{equation}
+On a finite periodic chain of even length $L = 2M$, $\tau_h(O) = U_h^\dagger O U_h$ is implemented by the Floquet unitary
+\begin{equation}\label{eq:Uh}
+U_h = \left(\bigotimes_{j=0}^{L-1} u_1^{(j)}\right) \left(\prod_{j=0}^{L-1} e^{i\frac{\pi}{4} Z_j Z_{j+1}}\right), \qquad u_1 = e^{-i\frac{\pi}{4} X} e^{-i h Z},
+\end{equation}
+where site indices are read modulo $L$. Indeed, $u_1^\dagger Y u_1 = -Z$, $u_1^\dagger X u_1 = A$, $u_1^\dagger Z u_1 = B$, and conjugating $A_j, B_j$ by $e^{i\frac{\pi}{4} Z_{j-1} Z_j} e^{i\frac{\pi}{4} Z_j Z_{j+1}}$ multiplies each by $-Z_{j-1} Z_{j+1}$ while commuting with $-Z_j$.
+
+Recall the period-$2$ dimer-product scar $\psi_h$ on even-odd dimers $(2m, 2m+1)$ with stabilizers $Y_{2m} Z_{2m+1} = +1$ and $Z_{2m} B_{2m+1} = +1$, its spatial reflection $R(\psi_h)$ with stabilizers $Z_{2m} Y_{2m+1} = +1$ and $B_{2m} Z_{2m+1} = +1$, and the $(T,\tau_h)$-invariant orbit average
+\[
+\omega_h = \frac{1}{4}\bigl(\psi_h + \psi_h \circ T + \psi_h \circ \tau_h + \psi_h \circ T\tau_h\bigr).
+\]
+Refined Conjecture~(S) posited that for $h \notin (\pi/2)\Zbb$, every $(T,\tau_h)$-invariant state on $\A$ lies on the segment $[\tr, \omega_h]$; Conjecture~(F) posits that every $(T,\tau_h)$-invariant \emph{factor} state on $\A$ is $\tr$.
+
+\section{Exact $(T^2,\tau_h)$ and $(T,\tau_h^2)$ Traciality under $E^2$}
+In the all-width $n=2$ sublattice-exclusion closure, any $(T^2,\tau_h^2)$-invariant state $\phi_0$ (with $\phi_1 = \phi_0 \circ \tau_h$) satisfying the single-step exclusion hypothesis $E^2$ assigns to each spacetime sublattice $(b, r) \in \{0,1\}^2$ one of four local kill types $\{S, E, Z, Y\}$. Out of all $4^4 = 256$ exclusion patterns, $252$ force $\phi_0 = \phi_1 = \tr$ on all of $\A$ (every width $w \ge 1$) for all $h \notin (\pi/2)\Zbb$, leaving exactly $4$ surviving patterns:
+\begin{itemize}
+    \item \textbf{Class D:} $(S, E) / (E, S)$ and $(E, S) / (S, E)$;
+    \item \textbf{Class Z:} $(Z, Y) / (Y, Z)$ and $(Y, Z) / (Z, Y)$.
+\end{itemize}
+Here row $b \in \{0,1\}$ records the spatial pair $(\text{even}, \text{odd})$ for $\phi_b$.
+
+\begin{theorem}[Exact $(T^2,\tau_h)$ and $(T,\tau_h^2)$ traciality under $E^2$]\label{thm:staggered}
+Let $h \notin (\pi/2)\Zbb$, and let $\phi$ be a state on $\A$ satisfying the single-step exclusion hypothesis $E^2$.
+\begin{enumerate}
+    \item If $\phi$ is $(T^2,\tau_h)$-invariant ($\phi \circ T^2 = \phi$ and $\phi \circ \tau_h = \phi$), then $\phi = \tr$ on all of $\A$.
+    \item If $\phi$ is $(T,\tau_h^2)$-invariant ($\phi \circ T = \phi$ and $\phi \circ \tau_h^2 = \phi$), then $\phi = \tr$ on all of $\A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+In case~(1), $\phi_1 = \phi_0 \circ \tau_h = \phi_0$, so the two temporal rows of the $2\times 2$ exclusion matrix are identical. In case~(2), $\phi_b \circ T = \phi_b$ for $b \in \{0,1\}$, so the two spatial columns are identical. Every one of the four surviving patterns of the all-width $n=2$ closure (Class~D and Class~Z) has both distinct rows and distinct columns. Consequently, all $4$ survivors are excluded, and the remaining $252$ patterns force $\phi = \tr$ on all of $\A$.
+\end{proof}
+
+\begin{corollary}[Weak-$*$ limits in $\mathcal{K}_0 \oplus \mathcal{K}_\pi$]\label{cor:k0kpi}
+Let $h \notin (\pi/2)\Zbb$, and let $\phi$ be any weak-$*$ limit point of states $\langle \psi_L | \cdot | \psi_L \rangle$ where $|\psi_L\rangle$ are exact eigenvectors of $U_h$ lying in the momentum-$0$/momentum-$\pi$ subspace $\mathcal{K}_0 \oplus \mathcal{K}_\pi$ on periodic chains of even length $L \to \infty$. Then $\phi$ is $(T^2,\tau_h)$-invariant. In particular, if $\phi$ satisfies $E^2$, then $\phi = \tr$ on all of $\A$, ruling out both Class~Z and Class~D staggered-weight limits.
+\end{corollary}
+
+\begin{proof}
+Since $T^2$ acts as the identity on $\mathcal{K}_0 \oplus \mathcal{K}_\pi$ and $U_h |\psi_L\rangle = e^{i\theta_L} |\psi_L\rangle$, each finite-volume state is invariant under $T^2$ and $\tau_h$ on local observables of fixed support as $L \to \infty$, so any weak-$*$ limit point $\phi$ is $(T^2,\tau_h)$-invariant. Theorem~\ref{thm:staggered}(1) applies immediately.
+\end{proof}
+
+\section{Exact Unitary Kraus Structure of Injective Class~D MPS}
+We now analyze pure, injective, $T^2$-invariant matrix product states (MPS) in Class~D of arbitrary bond dimensions $(D_0, D_1)$, where $D_0$ is the virtual bond dimension across odd-even cuts $(2m-1 | 2m)$ and $D_1$ is the virtual bond dimension across even-odd cuts $(2m | 2m+1)$.
+
+\begin{theorem}[Canonical unitary Kraus form and $1$-step $U_h$ update for Class~D MPS]\label{thm:classD_mps}
+Let $|\Psi_0\rangle$ be a pure, injective, $T^2$-invariant MPS of bond dimensions $(D_0, D_1)$ whose thermodynamic-limit state $\phi_0$ belongs to Class~D $(S,E)/(E,S)$ (killing every Pauli string starting at an odd site or ending at an even site) and satisfies $\phi_1 = \phi_0 \circ \tau_h \in \text{Class~D}\ (E,S)/(S,E)$. Then:
+\begin{enumerate}
+    \item \textbf{Flat entanglement spectrum and bond doubling:} Across every odd-even cut $(2m-1|2m)$ the reduced density matrix has flat spectrum $\Lambda_0 = I_{D_0}/D_0$ ($S_{\mathrm{OE}}(\phi_0) = \log_2 D_0$), across every even-odd cut $(2m|2m+1)$ it has flat spectrum $\Lambda_1 = I_{2D_0}/(2D_0)$ ($D_1 = 2D_0$, $S_{\mathrm{EO}}(\phi_0) = \log_2 D_0 + 1$), and in canonical gauge the even-odd dimer Kraus matrices $K^{(a,b)} \in M_{D_0}(\C)$ ($a,b \in \{0,1\}$) take the exact unitary factorized form
+    \begin{equation}\label{eq:unitary_kraus}
+    K^{(a,b)} = \frac{1}{2}\, i^{a\oplus b}\, u_L^a\, Q\, u_R^b \qquad (a,b \in \{0,1\}), \qquad Q, u_L, u_R \in U(D_0).
+    \end{equation}
+    \item \textbf{Exact $1$-step Class~D criterion:} Set $r := e^{2ih} u_R \in U(D_0)$ and $\ell := e^{2ih} u_L \in U(D_0)$. Then $|\Psi_1\rangle = U_h |\Psi_0\rangle$ lies in Class~D $(E,S)/(S,E)$ with the same unitary Kraus form~\eqref{eq:unitary_kraus} on odd-even dimers $(2m+1, 2m+2)$ if and only if the four matrices
+    \begin{align}\label{eq:ABCD}
+    A &= (I - r) - (I + r)\ell, & B &= -(I - r) - (I + r)\ell, \nonumber\\
+    C &= -(I + r) + (I - r)\ell, & D &= -(I + r) - (I - r)\ell
+    \end{align}
+    satisfy $A^\dagger A = B^\dagger B = C^\dagger C = D^\dagger D = 4 I_{D_0}$ and $D = \frac{1}{4} C A^\dagger B$.
+    Equivalently, the Hermitian parts $X_r = r + r^\dagger$ and $X_\ell = \ell + \ell^\dagger$ commute with both $r$ and $\ell$, and on every joint eigenspace $V_{\alpha,\beta} = \{v : X_r v = (2\cos\alpha)v,\; X_\ell v = (2\cos\beta)v\}$ ($\alpha,\beta \in [0,\pi]$), writing $r = \cos\alpha\, I + i\sin\alpha\, S_r$ and $\ell = \cos\beta\, I + i\sin\beta\, S_\ell$ ($S_r^2 = S_\ell^2 = I$), we have $\sin\alpha \sin\beta\, \{S_r, S_\ell\} = 0$.
+    \item \textbf{Exact $1$-step update:} Whenever these conditions hold, the odd-even dimer Kraus matrices of $|\Psi_1\rangle = U_h |\Psi_0\rangle$ are given (up to a global per-dimer phase) by~\eqref{eq:unitary_kraus} with
+    \begin{equation}\label{eq:step_map}
+    Q_1 = \frac{i}{2} e^{-2ih} A Q, \qquad
+    u_{L,1} = \frac{\ell + \ell^\dagger}{2} - r\frac{\ell - \ell^\dagger}{2}, \qquad
+    u_{R,1} = Q^\dagger\!\left(\frac{r + r^\dagger}{2} - \frac{r - r^\dagger}{2}\ell\right)\!Q.
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $\phi_0$ kills every Pauli string ending at an even site $2m$, the conditional expectation onto the half-chain $(-\infty, 2m]$ traces out site $2m$ maximally, forcing the Schmidt spectrum across $(2m|2m+1)$ to satisfy $\spec(\Lambda_1) = \frac{1}{2}\spec(\Lambda_0) \oplus \frac{1}{2}\spec(\Lambda_0)$, hence $D_1 = 2D_0$ and $S_{\mathrm{EO}}(\phi_0) = S_{\mathrm{OE}}(\phi_0) + 1$.
+Similarly, $\phi_1 \in \text{Class~D}\ (E,S)/(S,E)$ satisfies $S_{\mathrm{OE}}(\phi_1) = S_{\mathrm{EO}}(\phi_1) + 1$.
+In $U_h = U_1 U_{ZZ}^{\mathrm{odd\text{-}even}} U_{ZZ}^{\mathrm{even\text{-}odd}}$, each nearest-neighbor two-qubit gate $e^{i\frac{\pi}{4} Z_j Z_{j+1}}$ changes the entanglement entropy across bond $(j|j+1)$ by at most $1$ bit. Therefore
+\[
+S_{\mathrm{OE}}(\phi_0) + 1 \ge S_{\mathrm{OE}}(\phi_1) = S_{\mathrm{EO}}(\phi_1) + 1 \ge S_{\mathrm{EO}}(\phi_0) = S_{\mathrm{OE}}(\phi_0) + 1,
+\]
+forcing equality throughout. In particular, $U_{ZZ}^{\mathrm{even\text{-}odd}} = \prod_m e^{i\frac{\pi}{4} Z_{2m} Z_{2m+1}}$ must strictly halve the Schmidt rank across $(2m|2m+1)$ from $2D_0$ to $D_0$.
+Since $e^{i\frac{\pi}{4} Z_0 Z_1} |a,b\rangle = e^{i\frac{\pi}{4}} (-i)^{a\oplus b} |a,b\rangle$, the $2D_0 \times 2D_0$ block matrix $M'_{ab} = (-i)^{a\oplus b} K^{(a,b)}$ has rank $D_0$, hence factors as $M'_{ab} = L^{(a)} R^{(b)}$ with $L^{(a)}, R^{(b)} \in M_{D_0}(\C)$.
+The Class~D left/right-canonical killing of single-site $Z$-strings and odd-start/even-end strings forces $\sum_a (L^{(a)})^\dagger L^{(a)} = I$, $\sum_b R^{(b)} (R^{(b)})^\dagger = I$, and $(L^{(0)})^\dagger L^{(0)} = (L^{(1)})^\dagger L^{(1)} = \frac{1}{2} I$, $R^{(0)} (R^{(0)})^\dagger = R^{(1)} (R^{(1)})^\dagger = \frac{1}{2} I$, which makes $\Lambda_0 = I_{D_0}/D_0$ and each $L^{(a)}, R^{(b)} \in \frac{1}{\sqrt{2}} U(D_0)$. Absorbing $L^{(0)}, R^{(0)}$ into $Q := 2 L^{(0)} R^{(0)} \in U(D_0)$ and setting $u_L := L^{(1)} (L^{(0)})^{-1}$, $u_R := (R^{(0)})^{-1} R^{(1)} \in U(D_0)$ yields~\eqref{eq:unitary_kraus}.
+
+(2)--(3) Applying $U_{ZZ}^{\mathrm{even\text{-}odd}}$ to~\eqref{eq:unitary_kraus} produces $e^{i\frac{\pi}{4}} \cdot \frac{1}{2} u_L^a Q u_R^b$ per dimer, which regroups on odd-even dimers $(2m+1, 2m+2)$ as $\frac{1}{2} u_R^b u_L^{a'} Q$.
+Applying $e^{i\frac{\pi}{4} Z_{2m+1} Z_{2m+2}}$, then $u_1 \otimes u_1$, and factoring out $e^{-i\frac{\pi}{4} Z_{2m+1} Z_{2m+2}}$ to put the result in the form~\eqref{eq:unitary_kraus} acts on the $4$-tuple $(I, u_L, u_R, u_R u_L) Q$ by the matrix
+\[
+W_h = \diag(1,-i,-i,1)\,(u_1 \otimes u_1)\,\diag(1,-i,-i,1)
+= \frac{1}{2}\begin{pmatrix}
+e^{-2ih} & -1 & -1 & -e^{2ih} \\
+-e^{-2ih} & -1 & 1 & -e^{2ih} \\
+-e^{-2ih} & 1 & -1 & -e^{2ih} \\
+-e^{-2ih} & -1 & -1 & e^{2ih}
+\end{pmatrix}.
+\]
+Substituting $r = e^{2ih} u_R$ and $\ell = e^{2ih} u_L$ gives the four disentangled odd-even blocks $\frac{i}{4} e^{-2ih} (A, B, C, D) Q$ (including the factor $e^{i\pi/4} e^{i\pi/4} = i$ from the two $U_{ZZ}$ layers).
+Requiring the form~\eqref{eq:unitary_kraus} for $|\Psi_1\rangle$ is equivalent to $A,B,C,D \in 2 U(D_0)$ and rank $D_0$, i.e.\ $D = C A^{-1} B = \frac{1}{4} C A^\dagger B$, yielding $Q_1 = \frac{i}{2} e^{-2ih} A Q$, $u_{L,1} = \frac{1}{4} C A^\dagger$, and $u_{R,1} = \frac{1}{4} Q^\dagger A^\dagger B Q$.
+Now $A^\dagger A + B^\dagger B = 8I$ reduces to $\ell^\dagger(r+r^\dagger)\ell = r+r^\dagger$, while $B^\dagger B - A^\dagger A = 0$ reduces to $(r - r^\dagger)\ell = \ell^\dagger (r - r^\dagger)$.
+Symmetrically, $A A^\dagger \pm C C^\dagger$ yields $r(\ell+\ell^\dagger)r^\dagger = \ell+\ell^\dagger$ and $r(\ell-\ell^\dagger) = (\ell-\ell^\dagger)r^\dagger$.
+Hence $X_r$ and $X_\ell$ commute with both $r$ and $\ell$, so every joint eigenspace $V_{\alpha,\beta}$ is invariant under $r$ and $\ell$. Substituting $r = \cos\alpha\, I + i\sin\alpha\, S_r$ and $\ell = \cos\beta\, I + i\sin\beta\, S_\ell$ into $(r-r^\dagger)\ell = \ell^\dagger(r-r^\dagger)$ gives $-2\sin\alpha\sin\beta\, S_r S_\ell = 2\sin\alpha\sin\beta\, S_\ell S_r$, i.e.\ $\sin\alpha\sin\beta\,\{S_r, S_\ell\} = 0$.
+Finally, expanding $A^\dagger B$ and $C A^\dagger$ using these two identities directly produces~\eqref{eq:step_map}.
+\end{proof}
+
+\section{The Exact Bond-Dimension-$2$ Injective MPS Period-$2$ Scar $\varphi^{(2)}_h$}
+Guided by Theorem~\ref{thm:classD_mps}, we set $D_0 = 2$ and define, for every $h \in \R$, the four $2\times 2$ even-odd dimer Kraus matrices on $(2m, 2m+1)$:
+\begin{equation}\label{eq:scar2_kraus}
+K_h^{(a,b)} := \frac{1}{2}\, i^{a\oplus b}\, e^{-2ih a Z}\, H\, e^{2ih b Z} \qquad (a,b \in \{0,1\}), \qquad H = \frac{1}{\sqrt{2}}\begin{pmatrix} 1 & 1 \\ 1 & -1 \end{pmatrix},
+\end{equation}
+that is, $Q_0 = H$, $u_{L,0} = \diag(e^{-2ih}, e^{2ih})$, and $u_{R,0} = \diag(e^{2ih}, e^{-2ih})$.
+For any even chain length $L = 2M \ge 2$ with periodic boundary conditions, define the MPS
+\begin{equation}\label{eq:psi2_L}
+|\Psi^{(2)}_h(L)\rangle := \sum_{a_1,b_1,\dots,a_M,b_M \in \{0,1\}} \Tr\!\left(K_h^{(a_1,b_1)} K_h^{(a_2,b_2)} \cdots K_h^{(a_M,b_M)}\right) |a_1 b_1 \cdots a_M b_M\rangle.
+\end{equation}
+
+\begin{theorem}[Exact finite-chain and thermodynamic-limit $D_0=2$ period-$2$ scar]\label{thm:scar2}
+For every $h \in \R$:
+\begin{enumerate}
+    \item \textbf{Exact $2$-step Floquet eigenvalue:} On every periodic chain of even length $L = 2M \ge 2$,
+    \begin{equation}\label{eq:Uh2_eig}
+    U_h^2 \, |\Psi^{(2)}_h(L)\rangle = (-1)^{L/2} \, |\Psi^{(2)}_h(L)\rangle.
+    \end{equation}
+    Consequently, $|\Psi^{(2)}_h(L)\rangle \pm U_h|\Psi^{(2)}_h(L)\rangle$ (for $4 \mid L$) are exact eigenstates of $U_h$ with eigenvalues $\pm 1$, and $|\Psi^{(2)}_h(L)\rangle \pm i U_h|\Psi^{(2)}_h(L)\rangle$ (for $L \equiv 2 \pmod 4$) are exact eigenstates of $U_h$ with eigenvalues $\mp i$.
+    \item \textbf{Transfer matrix and injectivity:} The dimer transfer matrix $\E_h := \sum_{a,b \in \{0,1\}} K_h^{(a,b)} \otimes \overline{K_h^{(a,b)}}$ has exact spectrum
+    \begin{equation}\label{eq:transfer_spec}
+    \spec(\E_h) = \bigl\{\, 1,\; \cos(2h),\; -\cos(2h),\; -\cos^2(2h) \,\bigr\},
+    \end{equation}
+    with unique left and right unit-eigenvalue fixed point $I_2$ for all $h \notin (\pi/2)\Zbb$.
+    \item \textbf{Pure, injective, reflection-symmetric Class~D factor state:} For every $h \notin (\pi/2)\Zbb$, the normalized states $|\Psi^{(2)}_h(L)\rangle / \|\Psi^{(2)}_h(L)\|$ converge in the weak-$*$ topology as $L \to \infty$ to a pure, injective, $T^2$-invariant, exponentially mixing factor state $\varphi^{(2)}_h$ on $\A$ with correlation length $\xi(h) = 2 / |\ln|\cos(2h)||$, entanglement entropies $S_{\mathrm{OE}} = 1$ bit and $S_{\mathrm{EO}} = 2$ bits, exact $\tau_h^2$-invariance ($\varphi^{(2)}_h \circ \tau_h^2 = \varphi^{(2)}_h$), exact reflection symmetry ($\varphi^{(2)}_h \circ R = \varphi^{(2)}_h$), and Class~D $(S,E)/(E,S)$ exclusion pattern.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Set $s = e^{ih}$ and $t = s^2 = e^{2ih}$. We apply Theorem~\ref{thm:classD_mps} twice in exact $2\times 2$ matrix algebra over $\mathbb{Q}(i, \sqrt{2}, s)$.
+
+\emph{Step 1 ($U_h$ on $|\Psi^{(2)}_h(L)\rangle$):} We have $\ell_0 = t u_{L,0} = \diag(1, t^2)$ and $r_0 = t u_{R,0} = \diag(t^2, 1)$. Since $\ell_0 = 1$ on $e_1$ and $r_0 = 1$ on $e_2$, Theorem~\ref{thm:classD_mps}(2) holds identically, with
+\[
+A_0 = \diag(-2t^2, -2t^2) = -2t^2 I_2, \quad B_0 = \diag(-2, -2t^2), \quad C_0 = \diag(-2t^2, -2), \quad D_0 = \diag(-2, -2).
+\]
+Clearly $A_0^\dagger A_0 = B_0^\dagger B_0 = C_0^\dagger C_0 = D_0^\dagger D_0 = 4 I_2$ and $\frac{1}{4} C_0 A_0^\dagger B_0 = D_0$. By~\eqref{eq:step_map}, the odd-even dimer Kraus matrices of $U_h |\Psi^{(2)}_h(L)\rangle$ have
+\begin{equation}\label{eq:step1_exact}
+Q_1 = \frac{i}{2 t} A_0 H = -i t H, \qquad
+u_{L,1} = \diag(1, t^{-2}), \qquad
+u_{R,1} = H \diag(t^{-2}, 1) H = t^{-1}\bigl(\cos(2h) I_2 - i\sin(2h) X\bigr).
+\end{equation}
+
+\emph{Step 2 ($U_h$ on $U_h |\Psi^{(2)}_h(L)\rangle$):} Now $\ell_1 = t u_{L,1} = \diag(t, t^{-1}) = \cos(2h) I_2 + i\sin(2h) Z$ and $r_1 = t u_{R,1} = \cos(2h) I_2 - i\sin(2h) X$. Since $Z$ and $-X$ anticommute ($\{Z, -X\} = 0$), Theorem~\ref{thm:classD_mps}(2) holds identically again! Direct multiplication of~\eqref{eq:ABCD} and~\eqref{eq:step_map} yields the even-odd dimer Kraus parameters $(Q_2, u_{L,2}, u_{R,2})$ of $U_h^2 |\Psi^{(2)}_h(L)\rangle$:
+\begin{align*}
+u_{L,2} &= \frac{1}{4 t^2}\begin{pmatrix} -t^4+2t^3+2t+1 & -(t^2-1)^2 \\ (t^2-1)^2 & t^4+2t^3+2t-1 \end{pmatrix}, \\
+u_{R,2} &= \frac{1}{4 t^2}\begin{pmatrix} t^4+2t^3+2t-1 & (t^2-1)^2 \\ -(t^2-1)^2 & -t^4+2t^3+2t+1 \end{pmatrix}.
+\end{align*}
+Define the $SU(2)$ gauge unitary
+\begin{equation}\label{eq:gauge_Vh}
+V_h := e^{-i h X} e^{i h Z} = \begin{pmatrix} \cos h & -i\sin h \\ -i\sin h & \cos h \end{pmatrix}\begin{pmatrix} s & 0 \\ 0 & s^{-1} \end{pmatrix} \in SU(2).
+\end{equation}
+Direct $2\times 2$ matrix multiplication in $\mathbb{Q}(i, \sqrt{2}, s)$ verifies identically:
+\begin{equation}\label{eq:gauge_identities}
+V_h^\dagger \, u_{L,2} \, V_h = u_{L,0}, \qquad
+V_h^\dagger \, u_{R,2} \, V_h = u_{R,0}, \qquad
+V_h^\dagger \, Q_2 \, V_h = -Q_0.
+\end{equation}
+Hence the dimer Kraus matrices of $U_h^2 |\Psi^{(2)}_h(L)\rangle$ satisfy $K_2^{(a,b)} = -V_h K_h^{(a,b)} V_h^\dagger$. Substituting into the periodic trace~\eqref{eq:psi2_L} over $M = L/2$ dimers cancels $V_h$ and produces the exact factor $(-1)^M = (-1)^{L/2}$, proving~\eqref{eq:Uh2_eig}.
+
+(2)--(3) Computing the $4\times 4$ transfer matrix $\E_h = \sum_{a,b} K_h^{(a,b)} \otimes \overline{K_h^{(a,b)}}$ in the Pauli basis $\{I, X, Y, Z\}$ gives the exact eigenvalues $\{1, \cos(2h), -\cos(2h), -\cos^2(2h)\}$ with fixed point $I_2$. For $h \notin (\pi/2)\Zbb$, $|\cos(2h)| < 1$, so the MPS is strictly injective and converges weak-$*$ to a pure, $T^2$-invariant, exponentially mixing factor state $\varphi^{(2)}_h$ with correlation length $2/|\ln|\cos(2h)||$ (in units of sites, i.e.\ $1/|\ln|\cos(2h)||$ dimers), flat Schmidt spectra $\Lambda_0 = I_2/2$ and $\Lambda_1 = I_4/4$, and $\varphi^{(2)}_h \circ \tau_h^2 = \varphi^{(2)}_h$. Reflection symmetry $\varphi^{(2)}_h \circ R = \varphi^{(2)}_h$ follows directly from $H^T = H$ and $u_{L,0} = u_{R,0}^\dagger = \overline{u_{R,0}}$, so $(K_h^{(a,b)})^T = K_h^{(b,a)}$ under $Z$-conjugation.
+\end{proof}
+
+\section{Unconditional Refutation of Conjecture~(S) and R2.62(ii)}
+Define the $(T, \tau_h)$-invariant orbit average of $\varphi^{(2)}_h$:
+\begin{equation}\label{eq:omega2}
+\omega^{(2)}_h := \frac{1}{4}\Bigl(\varphi^{(2)}_h + \varphi^{(2)}_h \circ T + \varphi^{(2)}_h \circ \tau_h + \varphi^{(2)}_h \circ T\tau_h\Bigr).
+\end{equation}
+
+\begin{theorem}[Unconditional refutation of Refined Conjecture~(S) and R2.62(ii)]\label{thm:refutation}
+For every $h \notin (\pi/2)\Zbb$:
+\begin{enumerate}
+    \item \textbf{Width-$2$ linear independence:} On the width-$2$ observables $X_0 X_1$ and $Y_0 Z_1$,
+    \begin{align*}
+    \omega_h(X_0 X_1) &= \frac{1}{2}\cos(2h), & \omega_h(Y_0 Z_1) &= \frac{1}{4}\bigl(1 + \cos(2h)\bigr), \\
+    \omega^{(2)}_h(X_0 X_1) &= \frac{1}{4}\bigl(3\cos^2(2h) - 1\bigr), & \omega^{(2)}_h(Y_0 Z_1) &= \frac{1}{4}\cos(2h)\bigl(1 + \cos(2h)\bigr),
+    \end{align*}
+    yielding the strictly positive $2\times 2$ determinant
+    \begin{equation}\label{eq:det_w2}
+    \det\begin{pmatrix} \omega_h(X_0 X_1) & \omega_h(Y_0 Z_1) \\ \omega^{(2)}_h(X_0 X_1) & \omega^{(2)}_h(Y_0 Z_1) \end{pmatrix}
+    = \frac{1}{16}\bigl(1 + \cos(2h)\bigr)\sin^2(2h) > 0.
+    \end{equation}
+    Hence $\omega^{(2)}_h \notin \mathrm{span}\{\tr, \omega_h\}$, and in particular $\omega^{(2)}_h \notin [\tr, \omega_h]$.
+    \item \textbf{Universal width-$4$ witness:} On $X_0 X_3$,
+    \begin{equation}\label{eq:witness_w4}
+    \omega^{(2)}_h(X_0 X_3) = -\frac{1}{4}\sin^4(2h) < 0, \qquad \text{whereas} \qquad \omega_h(X_0 X_3) = \tr(X_0 X_3) = 0.
+    \end{equation}
+    \item \textbf{Exact Clifford stabilizer limit at $h = \pi/4$:} At $h = \pi/4$, $\varphi^{(2)}_{\pi/4}$ has zero correlation length ($\spec(\E_{\pi/4}) = \{1, 0, 0, 0\}$), is maximally mixed ($\frac{1}{4} I_4$) on every $2$-site block, and is the unique stabilizer state on $\A$ stabilized by the commuting width-$4$ Pauli generators
+    \begin{equation}\label{eq:stab_pi4}
+    g^{(1)}_m = -X_{2m} X_{2m+3}, \qquad g^{(2)}_m = -Z_{2m} X_{2m+1} X_{2m+2} Z_{2m+3} \qquad (m \in \Zbb).
+    \end{equation}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) For any Class~D $(S,E)/(E,S)$ state $\phi_0$ with $\phi_1 = \phi_0 \circ \tau_h$, only $\phi_0$ and $\phi_1 \circ T$ are supported on the even-odd dimer $(0,1)$, so $\omega(O_{01}) = \frac{1}{4}(\phi_0(O_{01}) + \phi_1(T(O_{01})))$.
+Evaluating $\frac{1}{2}\Tr\bigl(\sum P_{ab,a'b'} (K^{(a,b)})^\dagger K^{(a',b')}\bigr)$ for $(Q_0, u_{L,0}, u_{R,0})$ and $(Q_1, u_{L,1}, u_{R,1})$ from~\eqref{eq:scar2_kraus}--\eqref{eq:step1_exact} gives
+\[
+\varphi^{(2)}_h(X_0 X_1) = \cos^2(2h), \quad \varphi^{(2)}_h(\tau_h(X_1 X_2)) = \cos(4h), \quad
+\varphi^{(2)}_h(Y_0 Z_1) = \cos(2h), \quad \varphi^{(2)}_h(\tau_h(Y_1 Z_2)) = \cos^2(2h).
+\]
+Averaging yields $\omega^{(2)}_h(X_0 X_1) = \frac{1}{4}(\cos^2 2h + \cos 4h) = \frac{1}{4}(3\cos^2 2h - 1)$ and $\omega^{(2)}_h(Y_0 Z_1) = \frac{1}{4}\cos(2h)(1+\cos 2h)$.
+For the dimer scar $\psi_h$, $\psi_h(X_0 X_1) = \psi_h(\tau_h(X_1 X_2)) = \cos(2h)$, $\psi_h(Y_0 Z_1) = 1$, and $\psi_h(\tau_h(Y_1 Z_2)) = \cos(2h)$, giving the stated values and determinant~\eqref{eq:det_w2}, which is strictly positive whenever $h \notin (\pi/2)\Zbb$ (since $\sin 2h \neq 0$ and $\cos 2h > -1$).
+
+(2) For the dimer scar $\psi_h$, sites $(0,1)$ and $(2,3)$ are unentangled dimers with maximally mixed single-site marginals, so $\psi_h(X_0 X_3) = \psi_h(X_0)\psi_h(X_3) = 0$ and hence $\omega_h(X_0 X_3) = 0$. For $\varphi^{(2)}_h$, direct contraction over two dimers yields $\varphi^{(2)}_h(X_0 X_3) = -\sin^4(2h)$ and $\varphi^{(2)}_h(\tau_h(X_1 X_4)) = 0$, giving~\eqref{eq:witness_w4}.
+
+(3) At $h = \pi/4$, $e^{2ih Z} = i Z$, so $K_{\pi/4}^{(a,b)} = \frac{1}{2} i^{a\oplus b} (-i Z)^a H (i Z)^b$. Direct computation of the $4$-site reduced density matrix on $(0,1,2,3)$ shows rank $4$ with nonzero Pauli expectations exclusively $I^{\otimes 4} = +1$, $X_0 X_3 = -1$, $Z_0 X_1 X_2 Z_3 = -1$, and $Y_0 X_1 X_2 Y_3 = g^{(1)}_0 g^{(2)}_0 = -1$. Since $g^{(1)}_m, g^{(2)}_m$ mutually commute for all $m \in \Zbb$ and form two independent generators per $2$-site unit cell, they uniquely determine the pure stabilizer state $\varphi^{(2)}_{\pi/4}$.
+\end{proof}
+
+\begin{remark}[Updated status of Conjectures~(S) and~(F)]
+Theorem~\ref{thm:refutation} unconditionally refutes both Refined Conjecture~(S) and the Class~D uniqueness conjecture (R2.62(ii)) at every $h \notin (\pi/2)\Zbb$.
+Crucially, however, $\omega^{(2)}_h$ has a $4$-dimensional center ($\C^4$) because it is an equal mixture of four mutually singular pure factor states $\{\varphi^{(2)}_h, \varphi^{(2)}_h \circ T, \varphi^{(2)}_h \circ \tau_h, \varphi^{(2)}_h \circ T\tau_h\}$; it is \emph{not} a $(T,\tau_h)$-factor state.
+Thus \textbf{Conjecture~(F)}---that every $(T,\tau_h)$-invariant \emph{factor} state on $\A$ is $\tr$ for $h \notin (\pi/2)\Zbb$---remains completely open and is now cleanly isolated as the central conjecture, reinforced by Theorem~\ref{thm:staggered}.
+\end{remark}
+
+\section{Computational Verification}
+All symbolic and finite-chain assertions above are independently verified by the script \texttt{code/verify\_mps\_scar\_refutation\_and\_staggered\_traciality.py}:
+\begin{enumerate}
+    \item \emph{Suite 1:} Confirms $0/256$ survivors for both $(T^2,\tau_h)$-invariant and $(T,\tau_h^2)$-invariant exclusion patterns under $E^2$.
+    \item \emph{Suite 2:} Exact symbolic verification in $\mathbb{Q}(i,\sqrt{2},s)$ of~\eqref{eq:step1_exact}, \eqref{eq:gauge_identities}, \eqref{eq:transfer_spec}, \eqref{eq:det_w2}, and~\eqref{eq:witness_w4}.
+    \item \emph{Suite 3:} Direct finite-chain Floquet evolution on periodic chains of length $L \in \{4,6,8,10,12\}$ at $h \in \{0.37, \pi/4, 1.1, 1.3\}$ verifies $\|U_h^2 |\Psi^{(2)}_h(L)\rangle - (-1)^{L/2} |\Psi^{(2)}_h(L)\rangle\| \le 8.83 \times 10^{-16}$, along with exact $U_h$-eigenstates of eigenvalues $\pm 1$ ($4 \mid L$) and $\mp i$ ($L \equiv 2 \pmod 4$).
+    \item \emph{Suite 4:} Verifies all $8$ commuting stabilizer generators $g^{(1)}_m, g^{(2)}_m = +1$ of $|\Psi^{(2)}_{\pi/4}(8)\rangle$ to $< 10^{-14}$.
+\end{enumerate}
+
+\end{document}
