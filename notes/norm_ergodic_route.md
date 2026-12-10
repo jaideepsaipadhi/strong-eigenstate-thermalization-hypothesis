@@ -3215,3 +3215,23 @@ which is outside the range of the conjectures.
   (Z₀Y₃ is not a class-Z signature — it is allowed in class D — and may be converging to a value carried by the bond-dimension-2 scar.)
 - Reading: class Z looks like a Clifford-point phenomenon; at generic h there is no sign of it in exact period-2 vectors up to L = 12.
   Three sizes; not a proof.
+
+## R2.78 The period-2 subspace for the whole CZ + single-qubit-gate class (Dec 9)
+
+**Setting.** $U=\big(\bigotimes_j M_j\big)\,D$, $D=\prod_j e^{-i\frac{\pi}{4}Z_jZ_{j+1}}$ on an even ring, $M_j\in SU(2)$ arbitrary with $M_{j+L/2}=M_j$. The kicked Ising chain at $J=\pi/4$ with any kick $b$ and field $h$ is the case $M_j=e^{-ibX}e^{-ihZ}$, and since a $Z$-rotation commutes with $D$, the uniform case covers every translation-invariant "CZ layer + one single-qubit gate" Floquet circuit.
+
+**Theorem.** $\dim\ker\big(U^2-(-i)^L\big)\ge 2^{L/2}$.
+
+*Proof.* (i) $D^2=\prod_j(-iZ_jZ_{j+1})=(-i)^L=:c$. (ii) Each $M_j$ is a rotation about some axis $m_j$; pick the equatorial Pauli $q_j=\cos\theta_jX+\sin\theta_jY=Ye^{-i\theta_j' Z}$ perpendicular to $m_j$, so $q_jM_jq_j=M_j^{-1}$, with $q_{j+L/2}=q_j$. $Q=\bigotimes q_j$ flips every $Z$, hence commutes with $D$, and $Q^2=1$. (iii) $R:=T^{L/2}D^{-1}Q$ commutes past $D$ and inverts $\bigotimes M_j$, so $RUR^{-1}=D^{-1}(\bigotimes M_j^{-1})D\cdot$ rearranged $=c\,U^{-1}$, and $R^2=c^{-1}$. Hence $\hat A=\sqrt c\,R$ and $B=RU$ are involutions with $U=\sqrt c\,\hat AB$. (iv) $U\psi=\pm\sqrt c\,\psi$ on $E^{s}_{\hat A}\cap E^{\pm s}_{B}$, and $\dim(E^s_{\hat A}\cap E^{s'}_B)\ge\tfrac12(s\,\mathrm{tr}\hat A+s'\mathrm{tr}B)$, so $\dim\ker(U^2-c)\ge|\mathrm{tr}\hat A|$. (v) $\mathrm{tr}(T^{L/2}D^{-1}Q)$ is supported on configurations $z=(x,\bar x)$: zero magnetisation kills the $\theta_j$ phases (half-periodicity), $\prod z_j=(-1)^{L/2}$, and $\sum z_jz_{j+1}=2S(x)$ with $S$ the bond sum of an antiperiodic ring of $n=L/2$ sites, which has an odd number $d$ of domain walls: $i^{S}=i^{n}(-1)^{d}=-i^n$. So $|\mathrm{tr}\hat A|=2^{L/2}$. $\square$
+
+This replaces the self-dual-only argument of R2.74 (which used $\sigma_1k=Y$): the kick strength never enters. Corrects R2.74/summary claim that the kick must be $\pi/4$.
+
+**Numerics** (`code/cz_single_qubit_class_degeneracy.py`): random half-periodic $SU(2)$ gates, $L=6,8,10$: $\|RUR^{-1}-cU^{-1}\|\sim10^{-14}$ and $\dim=8,16,32$, i.e. the bound is attained. Uniform gate: 12, 30, 56 for four different $(b,h)$ (`code/period2_degeneracy_parameter_scan.py`). Lost for fully random fields (1) and for $J=0.6$ (2).
+
+**Scars at general kick** (`code/general_kick_dimer_scar_form.py`, $L=8$, three $(h,b)$): exact 2-site-block product eigenvectors of $U^2$ exist; each block is $e^{\pm i\frac\pi4 ZZ}(|\theta_L\rangle\otimes|\theta_R\rangle)$ with both factors **equatorial**, $\theta_L+\theta_R=-2h$, $\theta_R=\delta(b,h)$ with $\delta(\pi/4,h)=0$ ($\delta=-0.2540$ at $(h,b)=(1.1,0.6)$, $0.5588$ at $(0.37,1.0)$). Closed form of $\delta$ and proof not done.
+
+**Basis-free test** (`code/cz_class_period2_subspace_local_observables.py`): largest $|{\rm eig}|$ of $P_{\mathcal P}Z_0P_{\mathcal P}$ for random half-periodic gates is 0.79, 0.86, 0.83 at $L=6,8,10$ while the random-subspace scale $2\sqrt{\dim/2^L}$ falls 0.71, 0.50, 0.35. Suggests nonthermal vectors in $\mathcal P$ across the class; three sizes, one seed.
+
+**Literature (Dec 9).** No paper found with these states. Nearest: Logarić et al. (engineered DU scars, PRL 132 010401); Polvara–Witczak-Krempa arXiv:2611.29754 (singlet covers in 2D TFIM; their balance condition fails on a nearest-neighbour ring); Mizuta–Takasan–Kawakami arXiv:2004.04431 (exact Floquet scars, PXP type). Caveat: the BKP random-matrix theorem for the KIM needs averaging over random $h_j$, for which $\mathcal P$ is absent; it does not cover the clean model.
+
+**Open.** (a) closed form + proof of the general-kick product scar; (b) prove a nonthermal vector in $\mathcal P$ for all gates (basis-free violation $P AP\not\approx 0$); (c) no local conserved charges off the self-dual point.
