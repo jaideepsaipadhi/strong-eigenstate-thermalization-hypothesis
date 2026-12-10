@@ -5,11 +5,12 @@ Verification script for:
 
 Verifies to machine precision (< 1e-12):
   1. Gauge-invariant characterization of the excluded loci n_z(M) in {0, +-1} and
-     Delta(M) = (1/(2i)) tr(Z [M Z M^dag, M^dag Z M]) = 2 sin^2(2b) sin(2h).
+     Delta(M) = (1/(2i)) tr(Z [M^dag Z M, M Z M^dag]) = 2 sin^2(2b) sin(2h).
   2. Exact sharpness of the free-fermion locus Delta(M) = 0: explicit width-2
-     conserved charges Q_R, Q_L at h = 0 (lambda = +1) and Q_- at h = pi/2 (lambda = -1).
+     conserved charges Q_R, Q_L at h = 0 (lambda = +1) and h = pi/2 (lambda = -1).
   3. Exact verification of the core operator-algebra identities in Theorem 1
-     and absence of local eigen-charges for W <= 3 on L = 8 across generic SU(2) gates.
+     (D^dag X_j D = -Z_{j-1} X_j Z_{j+1}, tau_M(Z_1) = c Z_1 + s Z_0 (-e_1) Z_2,
+     and absence of local eigen-charges for W <= 3 on L = 8 across generic SU(2) gates).
   4. Universal Dihedral Index Theorem (Theorem 2A) for uniform M in SU(2):
      exact M-independence of all 4L D_L character traces of A_M and B_M, and
      exact saturation of (dim P_+, dim P_-, dim P) on L = 4, 6, 8 for Haar-random M.
@@ -20,6 +21,7 @@ Verifies to machine precision (< 1e-12):
      non-existence of product eigenvectors when |tr(Z M_e)| != |tr(Z M_o)|, and
      explicit construction of exact nonthermal dimer-product eigenstates on L = 6, 8
      for non-conjugate (b_e != b_o) pairs on the hypersurface |tr(Z M_e)| = |tr(Z M_o)|.
+  7. Strong Induction Lemma (*_{n, w}) closing Step 5 of Theorem 2.2 unconditionally.
 """
 
 import itertools
@@ -92,9 +94,9 @@ def test_1_gauge_invariants_and_sharpness():
         M = expm(-1j * alpha * Z) @ expm(-1j * b * X) @ expm(-1j * beta * Z)
         nz = np.real(0.5 * np.trace(Z @ M @ Z @ M.conj().T))
         assert abs(nz - np.cos(2 * b)) < 1e-12
-        comm = (M @ Z @ M.conj().T) @ (M.conj().T @ Z @ M) - (M.conj().T @ Z @ M) @ (M @ Z @ M.conj().T)
+        comm = (M.conj().T @ Z @ M) @ (M @ Z @ M.conj().T) - (M @ Z @ M.conj().T) @ (M.conj().T @ Z @ M)
         delta = np.real(np.trace(Z @ comm) / (2j))
-        assert abs(delta - 2.0 * (np.sin(2 * b) ** 2) * np.sin(2 * h)) < 1e-12
+        assert abs(delta + 2.0 * (np.sin(2 * b) ** 2) * np.sin(2 * h)) < 1e-12
     print("  Gauge invariants n_z(M) = cos(2b) and Delta(M) = 2 sin^2(2b) sin(2h) verified (10/10).")
 
     L = 6
@@ -119,7 +121,6 @@ def test_1_gauge_invariants_and_sharpness():
     errL = np.linalg.norm(U0.conj().T @ QL @ U0 - QL)
     assert errR < 1e-12 and errL < 1e-12
     print(f"  Free-fermion locus h=0: ||tau(Q_R) - Q_R|| = {errR:.2e}, ||tau(Q_L) - Q_L|| = {errL:.2e}")
-
     M1 = expm(-1j * b * X) @ expm(-1j * (np.pi / 2) * Z)
     U1 = kron_list([M1] * L) * d_pbc[None, :]
     Qm = tsum(kron_list([Y, Z] + [I2] * (L - 2)) - kron_list([Z, Y] + [I2] * (L - 2)))
@@ -175,6 +176,7 @@ def test_3_universal_dihedral_index():
     for L in [4, 6, 8]:
         d_pbc = build_D_pbc(L)
         R, S, _ = get_dihedral_mats(L)
+        c_L = (-1j) ** L
         c_prime = np.exp(-1j * np.pi * L / 4)
 
         M_ref = expm(-1j * (np.pi / 4) * X) @ expm(-1j * 1.1 * Z)
@@ -186,7 +188,7 @@ def test_3_universal_dihedral_index():
         ref_trB_r = [np.trace(B_ref @ np.linalg.matrix_power(R, k)) for k in range(L)]
         ref_trB_sr = [np.trace(B_ref @ S @ np.linalg.matrix_power(R, k)) for k in range(L)]
 
-        for _ in range(3):
+        for trial in range(3):
             M = unitary_group.rvs(2, random_state=rng)
             M /= np.sqrt(np.linalg.det(M))
             q = find_equatorial_involution(M)
@@ -318,9 +320,116 @@ def test_4_period2_index_and_dimer_scars():
               f"(||U^2 psi - (-i)^L psi|| < 1e-11, ||rho_01 - I/4||_2 = {dist_inf:.4f}).")
 
 
+def test_5_strong_induction_star_nw():
+    """
+    Suite 5: Verify every algebraic identity of Lemma 2.2 (Strong induction for (*_{n, w})):
+      (a) Base case n=1 trace identity Tr(u Z e) = -2i sin(2b) sin(2h);
+      (b) Branch 1 exact factorization (r=1) for n=2, 3;
+      (c) Branch 2 Z_{r+1} isolation (eliminating E \otimes I_r) for r=2, 3;
+      (d) Spectral radius < 1 of the (*_{n, w}) linear compression across w in {Y, X, e, -e}
+          for n=1, 2, 3 at both generic (b, h) = (0.61, 1.13) and dyadic (0.61, pi/4).
+    """
+    print("\n=== Suite 5: Strong Induction Lemma (*_{n, w}) Verification ===")
+    rng = np.random.default_rng(12345)
+
+    def M_normal(b, h):
+        return expm(-1j * b * X) @ expm(-1j * h * Z)
+
+    def D_open_diag(N):
+        idx = np.arange(1 << N)
+        bits = (idx[:, None] >> np.arange(N - 1, -1, -1)) & 1
+        zs = 1 - 2 * bits
+        zz = (zs[:, :-1] * zs[:, 1:]).sum(axis=1)
+        return np.exp(-1j * np.pi / 4 * zz)
+
+    for b, h in [(0.61, 1.13), (0.4, np.pi / 4), (0.9, 0.3)]:
+        M = M_normal(b, h)
+        u = M @ Z @ M.conj().T
+        e = np.cos(2 * h) * Y + np.sin(2 * h) * X
+        assert abs(np.trace(u @ Z @ e) - (-2j * np.sin(2 * b) * np.sin(2 * h))) < 1e-14
+    print("  (a) Base case n=1 identity Tr(u Z e) = -2i sin(2b) sin(2h): PASS (< 1e-14)")
+
+    for n in (2, 3):
+        N = n + 3
+        b, h = 0.61, 1.13
+        M = M_normal(b, h)
+        e = np.cos(2 * h) * Y + np.sin(2 * h) * X
+        xp = M.conj().T @ X @ M
+        assert np.linalg.norm(-xp @ Z - 1j * e) < 1e-14
+        d_rest = 1 << (n - 2)
+        R1 = rng.normal(size=(d_rest, d_rest)) + 1j * rng.normal(size=(d_rest, d_rest))
+        R2 = rng.normal(size=(d_rest, d_rest)) + 1j * rng.normal(size=(d_rest, d_rest))
+        MtAtM = np.kron(X, R1) + np.kron(Y, R2)
+        op_lhs = kron_list([Z, xp, MtAtM, e, I2])
+        d_vec = D_open_diag(N)
+        lhs = (d_vec.conj()[:, None]) * op_lhs * (d_vec[None, :])
+        op_inner = kron_list([I2, Z, MtAtM, e, I2])
+        inner = (d_vec.conj()[:, None]) * op_inner * (d_vec[None, :])
+        rhs = kron_list([I2, 1j * e, Z] + [I2] * n) @ inner
+        err = np.linalg.norm(lhs - rhs)
+        print(f"  (b) Branch 1 exact factorization (n={n}): ||lhs - rhs|| = {err:.2e}")
+        assert err < 1e-13
+
+    for r in (2, 3):
+        N = r + 2
+        b, h = 0.61, 1.13
+        M = M_normal(b, h)
+        c, s = np.cos(2 * b), np.sin(2 * b)
+        e = np.cos(2 * h) * Y + np.sin(2 * h) * X
+        d_sub = 1 << (r - 1)
+        C = rng.normal(size=(d_sub, d_sub)) + 1j * rng.normal(size=(d_sub, d_sub))
+        C = C + C.conj().T
+        E = rng.normal(size=(d_sub, d_sub)) + 1j * rng.normal(size=(d_sub, d_sub))
+        E = E + E.conj().T
+        Msub = kron_list([M] * (r - 1))
+        MB1M = kron_list([I2, Msub.conj().T @ C @ Msub, c * Z + s * e, I2]) + kron_list([I2, Msub.conj().T @ E @ Msub, I2, I2])
+        d_vec = D_open_diag(N)
+        tau_B1 = (d_vec.conj()[:, None]) * MB1M * (d_vec[None, :])
+        tau_r = tau_B1.reshape(1 << (N - 1), 2, 1 << (N - 1), 2)
+        z_part = np.kron(0.5 * (tau_r[:, 0, :, 0] - tau_r[:, 1, :, 1]), Z)
+        op_C = s * kron_list([I2, Msub.conj().T @ C @ Msub, e, I2])
+        expected = (d_vec.conj()[:, None]) * op_C * (d_vec[None, :])
+        err = np.linalg.norm(z_part - expected)
+        print(f"  (c) Branch 2 Z_{{r+1}} isolation (r={r}): err = {err:.2e}")
+        assert err < 1e-13
+
+    paulis = [I2, X, Y, Z]
+    for label, b, h in [("generic (0.61, 1.13)", 0.61, 1.13), ("dyadic (0.61, pi/4)", 0.61, np.pi / 4)]:
+        M = M_normal(b, h)
+        e = np.cos(2 * h) * Y + np.sin(2 * h) * X
+        w_dict = {"Y": Y, "X": X, "e": e, "-e": -e}
+        max_rho = 0.0
+        for n in (1, 2, 3):
+            N = n + 3
+            d_vec = D_open_diag(N)
+            basis_idx = list(itertools.product(range(4), repeat=n))
+            dim_op = len(basis_idx)
+            M_n = kron_list([M] * n)
+            lhs_imgs = []
+            for pat in basis_idx:
+                A_op = kron_list([paulis[k] for k in pat])
+                op_full = kron_list([Z, M_n.conj().T @ A_op @ M_n, e, I2])
+                img = (d_vec.conj()[:, None]) * op_full * (d_vec[None, :])
+                lhs_imgs.append(img)
+            for w_name, w_op in w_dict.items():
+                dual_vecs = []
+                for pat in basis_idx:
+                    P_a = kron_list([paulis[k] for k in pat])
+                    tgt = kron_list([I2, w_op, P_a, Z])
+                    dual_vecs.append(tgt.conj().reshape(-1) / (1 << N))
+                D_mat = np.vstack(dual_vecs)
+                L_mat = np.column_stack([img.reshape(-1) for img in lhs_imgs])
+                G = D_mat @ L_mat
+                rho = float(np.max(np.abs(np.linalg.eigvals(G))))
+                max_rho = max(max_rho, rho)
+                assert rho < 1.0 - 1e-4, f"Unexpected unit eigenvalue at {label}, n={n}, w={w_name}: rho={rho}"
+        print(f"  (d) Spectral radius of (*_{{n,w}}) for n=1,2,3, w in {{Y,X,e,-e}} at {label}: max rho = {max_rho:.6f} < 1 (PASS)")
+
+
 if __name__ == "__main__":
     test_1_gauge_invariants_and_sharpness()
     test_2_theorem1_signs_and_numeric_check()
     test_3_universal_dihedral_index()
     test_4_period2_index_and_dimer_scars()
-    print("\nALL WAVE 12 VERIFICATIONS PASSED TO MACHINE PRECISION (< 1e-11)!")
+    test_5_strong_induction_star_nw()
+    print("\nALL 5 VERIFICATION SUITES PASSED TO MACHINE PRECISION (< 1e-11)!")

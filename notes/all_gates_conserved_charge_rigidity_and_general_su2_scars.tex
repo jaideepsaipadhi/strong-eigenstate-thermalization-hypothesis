@@ -1,6 +1,7 @@
 \documentclass[11pt]{article}
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm}
+\usepackage{booktabs}
 \usepackage{hyperref}
 
 \newtheorem{theorem}{Theorem}[section]
@@ -22,19 +23,21 @@
 \newcommand{\supp}{\operatorname{supp}}
 \newcommand{\diam}{\operatorname{diam}}
 \newcommand{\cP}{\mathcal{P}}
+\newcommand{\cK}{\mathcal{K}}
 
-\title{Unconditional Absence of Local Conserved Charges, Universal Dihedral Index Bounds, and Period-2 Dimer-Scar Characterization for the $\mathrm{CZ} + SU(2)$ Floquet Class}
+\title{Unconditional Absence of Local Conserved Charges, Universal Dihedral Index Bounds, Period-2 Dimer-Scar Characterization, and Chiral-Class Thermalization Scaling}
 \date{}
 
 \begin{document}
 \maketitle
 
 \begin{abstract}
-We establish three unconditional results for the one-dimensional Floquet unitary family $U_M = M^{\otimes L} D$ (and its period-$2$ generalization $U_{M_e, M_o} = (M_e \otimes M_o)^{\otimes L/2} D$), where $D = \prod_j e^{-i\frac{\pi}{4} Z_j Z_{j+1}}$ is the Clifford Ising coupling layer and $M, M_e, M_o \in SU(2)$ are arbitrary single-qubit gates:
+We establish three unconditional analytical results for the one-dimensional Floquet unitary family $U_M = M^{\otimes L} D$ (and its period-$2$ generalization $U_{M_e, M_o} = (M_e \otimes M_o)^{\otimes L/2} D$), where $D = \prod_j e^{-i\frac{\pi}{4} Z_j Z_{j+1}}$ is the Clifford Ising coupling layer and $M, M_e, M_o \in SU(2)$ are arbitrary single-qubit gates, together with an exact $L=8, 12$ resolution of diagonal thermalization in the index-protected subspace of generic $C$-odd chiral drives:
 \begin{enumerate}
-\item \textbf{All-gates, all-widths absence of local conserved charges (zero measure-zero exceptions):} For \emph{every} single-qubit gate $M \in SU(2)$ satisfying $n_z(M) := \frac{1}{2}\Tr(Z M Z M^\dagger) \notin \{0, \pm 1\}$ and $\Delta(M) := \frac{1}{2i}\Tr(Z [M Z M^\dagger, M^\dagger Z M]) \neq 0$, no power $U_M^k$ ($k \ge 1$) admits a nonzero traceless finite-range translation-invariant conserved charge of any width $W \ge 1$ on $\Z$ (or width $W \le (L-3)/2$ on a periodic ring of length $L$), and the tracial state $\omega_\infty$ is the unique faithful finite-range translation-invariant $\tau_M^k$-invariant KMS state. Both excluded loci ($n_z = \pm 1$ and $\Delta = 0$) are explicitly sharp.
+\item \textbf{All-gates, all-widths absence of local conserved charges (zero measure-zero exceptions):} For \emph{every} single-qubit gate $M \in SU(2)$ satisfying $n_z(M) := \frac{1}{2}\Tr(Z M Z M^\dagger) \notin \{0, \pm 1\}$ and $\Delta(M) := \frac{1}{2i}\Tr(Z [M Z M^\dagger, M^\dagger Z M]) \neq 0$, no power $U_M^k$ ($k \ge 1$) admits a nonzero traceless finite-range translation-invariant conserved charge of any width $W \ge 1$ on $\Z$ (or width $W \le (L-3)/2$ on a periodic ring of length $L$), and the tracial state $\omega_\infty$ is the unique faithful finite-range translation-invariant $\tau_M^k$-invariant KMS state. The proof closes unconditionally at all widths via strong induction on the generalized boundary-intertwining equation~$(\star_{n, w})$, with both excluded loci ($n_z = \pm 1$ and $\Delta = 0$) explicitly sharp.
 \item \textbf{Universal Dihedral Index Theorem across $SU(2)$ and period-$2$ $D_{L/2}$ index:} For \emph{every} uniform $M \in SU(2)$ and every even $L \ge 2$, the canonical involution factorization $U_M = c'_L \hat{A}_M B_M$ ($c'_L = e^{-i\pi L/4}$) has $M$-independent $D_L$ character traces identical to the self-dual kicked Ising point, yielding $\dim \cP_\pm(L) \ge I_{D_L}^\pm(L)$ and $\dim \cP(L) \ge I_{D_L}(L) = (2 - 2/L) 2^{L/2} + O(2^{L/4})$ across all of $SU(2)$. For period-$2$ gates $(M_e, M_o) \in SU(2)^2$ on rings with $4 \mid L$, the same factorization yields an $M$-independent $D_{L/2}$ index bound saturating exact chiral splits $(0,4,4)$ at $L=4$ and $(4,16,20)$ at $L=8$.
 \item \textbf{Exact necessary and sufficient criterion for period-$2$ dimer-product scars:} For any $(M_e, M_o) \in SU(2)^2$ with $n_z(M_e), n_z(M_o) \neq \pm 1$, the two-site transfer gate $G_{eo} = g(M_e \otimes M_o)g$ ($g = e^{-i\frac{\pi}{4} Z\otimes Z}$) is unitarily similar to $-i (M_e Z) \otimes (M_o Z)$ and admits a product eigenvector $|b\rangle \otimes |a\rangle$ if and only if $|\Tr(Z M_e)| = |\Tr(Z M_o)|$, in which case $\pm i \in \spec(G_{eo})$ has multiplicity $\ge 2$ and yields an exact nonthermal dimer-product eigenstate of $U_{M_e, M_o}^2$ with eigenvalue $(-i)^L$ for every even $L \ge 2$ (including $L \equiv 2 \pmod 4$ and non-conjugate pairs with $n_z(M_e) \neq n_z(M_o)$).
+\item \textbf{Chiral-class index degeneracy vs.\ local ETH at $L=8, 12$:} Using exact $T^2$-momentum-block diagonalization for generic $C$-odd chiral drives $U = e^{-i H_2} e^{-i H_1}$ ($\dim \cK = 2^{L/2} = 16$ at $L=8$ and $64$ at $L=12$), the maximum local expectation value $\|P_\cK A P_\cK\|$ across three independent realizations of 3-body drives decays from $0.440\text{--}0.502$ at $L=8$ to $0.262\text{--}0.308$ at $L=12$, tracking the Haar-random subspace scaling $2 \cdot 2^{-L/4}$ ($0.500 \to 0.250$). Thus chiral index degeneracy alone does not generically prevent local thermalization, contrasting sharply with the $L$-independent $O(1)$ dimer-product scars of the $\mathrm{CZ} + SU(2)$ class.
 \end{enumerate}
 \end{abstract}
 
@@ -73,7 +76,7 @@ and the invariants~\eqref{eq:invariants} evaluate to
 n_z(M) = \cos(2b) = c, \qquad
 \Delta(M) = 2 \sin^2(2b) \sin(2h).
 \end{equation}
-Thus $n_z(M) \notin \{0, \pm 1\}$ is equivalent to $c \neq 0$ and $s \neq 0$, while $\Delta(M) \neq 0$ (given $s \neq 0$) is equivalent to $\sin(2h) \neq 0$, i.e., $e \neq Y e Y = \cos(2h) Y - \sin(2h) X$.
+Thus $n_z(M) \notin \{0, \pm 1\}$ is equivalent to $c \neq 0$ and $s \neq 0$, while $\Delta(M) \neq 0$ (given $s \neq 0$) is equivalent to $\sin(2h) \neq 0$. Note also that for any unit equatorial Pauli $w = w_x X + w_y Y$ ($w_x, w_y \in \R$, $w_x^2 + w_y^2 = 1$), we have $w^\dagger = w$, $w^2 = I$, $w Z w = -Z$, and $w e w$ is again a unit equatorial Pauli.
 
 \section{Unconditional All-Gates Absence of Local Conserved Charges}
 
@@ -85,6 +88,111 @@ If $n_z(M) \neq 0$, there is no nonzero traceless local operator $H_0 \in \A_{\m
 
 \begin{proof}
 Suppose $H_0 \neq 0$ is traceless and local with $\tau_M(H_0) = T(H_0)$, and let $\ell$ be the leftmost site in $\supp(H_0)$. Since $\tau_M(H_0) = T(H_0)$ has leftmost site $\ell + 1$, every Pauli string in $M^\dagger H_0 M$ that is nontrivial at site $\ell$ must have $Z_\ell$ at site $\ell$ and an equatorial operator ($X_{\ell+1}$ or $Y_{\ell+1}$) at site $\ell + 1$ so that $D^\dagger(\cdot)D$ cancels $Z_\ell$ and places an equatorial operator at site $\ell + 1$. Hence the site-$\ell$ factor of $H_0$ is purely proportional to $u_\ell = M Z_\ell M^\dagger = c Z_\ell - s Y_\ell$, whereas the site-$(\ell+1)$ factor of $T(H_0)$ is purely equatorial ($\in \mathrm{span}\{X_{\ell+1}, Y_{\ell+1}\}$). Comparing $T(H_0)$ with the shift of $H_0$ forces $c = n_z(M) = 0$, a contradiction.
+\end{proof}
+
+To close the all-width proof without any exception or assumption on the rightmost support of $A Z_1 A^\dagger$, we prove nonexistence for the following one-parameter family of boundary-intertwining equations indexed by $n \ge 1$ and an arbitrary unit equatorial Pauli $w$.
+
+\begin{lemma}[Strong induction nonexistence for $(\star_{n, w})$]\label{lem:star_nw}
+Let $M = e^{-ib X} e^{-ih Z}$ with $c = \cos(2b) \neq 0$, $s = \sin(2b) \neq 0$, and $\sin(2h) \neq 0$. Then for every integer $n \ge 1$, every unit equatorial Pauli $w \in \mathrm{span}_{\R}\{X, Y\}$ ($w^2 = I$), and every scalar $\mu \in \C$ with $|\mu| = 1$, there exists no unitary operator $A$ supported on $[1, n]$ satisfying
+\begin{equation}\label{eq:star_nw}
+\tag{$\star_{n, w}$}
+D^\dagger\bigl(Z_0 \otimes (M^\dagger A M) \otimes e_{n+1}\bigr) D = \mu\, w_1 \otimes T(A) \otimes Z_{n+2}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We proceed by strong induction on $n \ge 1$.
+
+\smallskip
+\noindent\emph{Base case $n = 1$.}
+Suppose a single-qubit unitary $A$ on site $1$ satisfies $(\star_{1, w})$:
+\[
+D^\dagger\bigl(Z_0 \otimes (M^\dagger A M)_1 \otimes e_2\bigr) D = \mu\, w_1 \otimes T(A)_2 \otimes Z_3.
+\]
+Expand $(M^\dagger A M)_1$ in the Pauli basis $\{I_1, X_1, Y_1, Z_1\}$. Under $D^\dagger(\cdot)D$, the $I_1$ and $Z_1$ terms retain $Z_0$ at site $0$, whereas the $X_1$ and $Y_1$ terms cancel $Z_0$ and leave $I_0$ at site $0$. Since the right-hand side carries $I_0$ at site $0$, $(M^\dagger A M)_1$ must be purely equatorial, i.e., $\Tr(Z (M^\dagger A M)) = 0$ and $\Tr(M^\dagger A M) = 0$. Consequently $D^\dagger(Z_0 (M^\dagger A M)_1) D = -(M^\dagger A M)_1 Z_2$, while $D^\dagger(e_2) D = -Z_1 e_2 Z_3$, so the left-hand side factors as
+\[
+D^\dagger\bigl(Z_0 \otimes (M^\dagger A M)_1 \otimes e_2\bigr) D
+= \bigl((M^\dagger A M)_1 Z_1\bigr) \otimes (Z_2 e_2) \otimes Z_3.
+\]
+Comparing the site-$2$ tensor factors of both sides (which are nonzero pure tensors on $\{1, 2, 3\}$) forces $T(A)_2 = \gamma Z_2 e_2$ for some scalar $\gamma \in \C$ with $|\gamma| = 1$ (since $A$ and $Z e$ are unitary). Thus $A = \gamma Z e$. Substituting $A = \gamma Z e$ into $\Tr(Z M^\dagger A M) = 0$ and using $u Z = (c Z - s Y) Z = c I - i s X$ yields
+\[
+0 = \gamma \Tr(u Z e)
+= \gamma \Tr\bigl((c I - i s X)(\cos(2h) Y + \sin(2h) X)\bigr)
+= -2 i \gamma s \sin(2h),
+\]
+contradicting $|\gamma| = 1$, $s \neq 0$, and $\sin(2h) \neq 0$.
+
+\smallskip
+\noindent\emph{Inductive step ($n \ge 2$).}
+Assume that $(\star_{m, w'})$ has no unitary solution for every $1 \le m < n$, every unit equatorial Pauli $w'$, and every $|\mu'| = 1$. Suppose for contradiction that a unitary $A$ on $[1, n]$ satisfies~\eqref{eq:star_nw} for some unit equatorial $w$ and $|\mu| = 1$.
+
+Set $U_A := D^\dagger(Z_0 \otimes (M^\dagger A M) \otimes e_{n+1}) D = \mu\, w_1 \otimes T(A) \otimes Z_{n+2}$, which is unitary. Since $Z_0 = M^\dagger u_0 M$ and $e_{n+1} = M^\dagger (M e_{n+1} M^\dagger) M$, conjugating $\tau_M(O)$ by both expressions for $U_A$ yields the intertwining identity
+\begin{equation}\label{eq:intertwine}
+\tau_M\bigl(\Phi_A(O)\bigr) = \Psi_A\bigl(\tau_M(O)\bigr) \qquad (\forall O \in \A),
+\end{equation}
+where $\Phi_A := \Ad\bigl(u_0 \otimes A \otimes (M e_{n+1} M^\dagger)\bigr)$ and $\Psi_A := \Ad\bigl(w_1 \otimes T(A) \otimes Z_{n+2}\bigr)$.
+
+Evaluate~\eqref{eq:intertwine} at $O = Z_1$, and define the traceless Hermitian unitary involution $B_1 := \Phi_A(Z_1) = A Z_1 A^\dagger$, which is supported on $[1, n]$. Since $\tau_M(Z_1) = c Z_1 - s Z_0 e_1 Z_2$, $w_1 Z_1 w_1 = -Z_1$, $2 \in [2, n+1]$ (as $n \ge 2$), and $T(A) Z_2 T(A)^\dagger = T(A Z_1 A^\dagger) = T(B_1)$, equation~\eqref{eq:intertwine} gives
+\begin{equation}\label{eq:B1_eq}
+\tau_M(B_1) = -c Z_1 - s\, Z_0 (w e w)_1 \otimes T(B_1).
+\end{equation}
+Because $B_1$ is traceless and $B_1^2 = I$, $\supp(B_1)$ is nonempty; let $r := \max\supp(B_1) \in \{1, \dots, n\}$. We analyze the two exhaustive cases $r = 1$ and $2 \le r \le n$.
+
+\smallskip
+\noindent\emph{Branch 1 ($r = 1$).}
+Here $B_1$ is a traceless Hermitian unitary involution supported on site $1$, so $T(B_1)$ is supported on site $2$. Since $s \neq 0$, $-s Z_0 (w e w)_1 \otimes T(B_1)$ is the only term on the right-hand side of~\eqref{eq:B1_eq} reaching site $2$, while $\tau_M(B_1)$ can place only $I_2$ or $Z_2$ at site $2$. Because $T(B_1)$ is traceless, it must be proportional to $Z_2$, so $B_1 = \pm Z_1$. Matching the $I_2$ components of~\eqref{eq:B1_eq} gives $\pm c Z_1 = -c Z_1$, whence $B_1 = -Z_1$ (as $c \neq 0$), i.e., $A Z_1 A^\dagger = -Z_1$.
+
+On the other hand, matching the $Z_0$ component of~\eqref{eq:star_nw} (exactly as in the base case) forces $M^\dagger A M$ to be purely equatorial at site $1$, meaning $(M^\dagger A M) Z_1 (M^\dagger A^\dagger M) = -Z_1$, or equivalently $A u_1 A^\dagger = -u_1$. Since $u_1 = c Z_1 - s Y_1$ and $s \neq 0$, combining $A Z_1 A^\dagger = -Z_1$ and $A u_1 A^\dagger = -u_1$ forces $A Y_1 A^\dagger = -Y_1$. Expanding $A$ at site $1$ in the Pauli basis, anticommutation with both $Z_1$ and $Y_1$ eliminates the $I_1, Y_1, Z_1$ components, forcing
+\[
+A = X_1 \otimes \tilde{A}
+\]
+for a unitary operator $\tilde{A}$ supported on $[2, n]$. Let $x' := M^\dagger X M = \cos(2h) X - \sin(2h) Y$, which is a unit equatorial Pauli satisfying $-x' Z = i e$. Substituting $A = X_1 \otimes \tilde{A}$ into~\eqref{eq:star_nw} gives
+\begin{equation}\label{eq:branch1_sub}
+D^\dagger\bigl(Z_0 \otimes x'_1 \otimes (M^\dagger \tilde{A} M) \otimes e_{n+1}\bigr) D
+= \mu\, w_1 \otimes X_2 \otimes T(\tilde{A}) \otimes Z_{n+2}.
+\end{equation}
+Decompose $M^\dagger \tilde{A} M = Q_{\mathrm{comm}} + Q_{\mathrm{anti}}$ into its $Z_2$-commuting and $Z_2$-anticommuting parts. Because $Z_2$ commutes with $D$, $Z_0$, $x'_1$, and $e_{n+1}$ (as $n + 1 \ge 3 > 2$), conjugating~\eqref{eq:branch1_sub} by $Z_2$ preserves the $Q_{\mathrm{comm}}$ contribution and negates both the $Q_{\mathrm{anti}}$ contribution and the right-hand side (since $Z_2 X_2 Z_2 = -X_2$). Hence $Q_{\mathrm{comm}} = 0$, so $M^\dagger \tilde{A} M$ anticommutes with $Z_2$.
+
+Now factor the left-hand side of~\eqref{eq:branch1_sub}: since $Z_0 x'_1$ and $(M^\dagger \tilde{A} M) \otimes e_{n+1}$ have disjoint supports $\{0, 1\}$ and $[2, n+1]$, $D^\dagger(Z_0 x'_1) D = -x'_1 Z_2$, and $Z_1$ commutes with $D$ and with $(M^\dagger \tilde{A} M) \otimes e_{n+1}$, we have
+\begin{align*}
+D^\dagger\bigl(Z_0 \otimes x'_1 \otimes (M^\dagger \tilde{A} M) \otimes e_{n+1}\bigr) D
+&= (-x'_1 Z_2) Z_1 \cdot D^\dagger\bigl(Z_1 \otimes (M^\dagger \tilde{A} M) \otimes e_{n+1}\bigr) D \\
+&= (i e_1) \otimes \Bigl(Z_2 \cdot D^\dagger\bigl(Z_1 \otimes (M^\dagger \tilde{A} M) \otimes e_{n+1}\bigr) D\Bigr),
+\end{align*}
+where in the last step we used $-x'_1 Z_1 = i e_1$ and the fact that $D^\dagger(Z_1 \otimes (M^\dagger \tilde{A} M) \otimes e_{n+1}) D$ has $I_1$ at site $1$ (since $M^\dagger \tilde{A} M$ anticommutes with $Z_2$, so $e^{i\frac{\pi}{4} Z_1 Z_2}(Z_1 (M^\dagger \tilde{A} M)) e^{-i\frac{\pi}{4} Z_1 Z_2} = i Z_2 (M^\dagger \tilde{A} M)$ cancels $Z_1$). Comparing the site-$1$ tensor factors with~\eqref{eq:branch1_sub} gives $e_1 = \eta\, w_1$ for some $\eta \in \{\pm 1\}$; cancelling site $1$ and multiplying both sides on the left by $Z_2$ (using $Z_2 X_2 = i Y_2$) yields
+\[
+D^\dagger\bigl(Z_1 \otimes (M^\dagger \tilde{A} M) \otimes e_{n+1}\bigr) D
+= (\eta \mu)\, Y_2 \otimes T(\tilde{A}) \otimes Z_{n+2}.
+\]
+Shifting all site indices left by $1$ (setting $A' := T^{-1}(\tilde{A})$ on $[1, n-1]$) produces a unitary solution of $(\star_{n-1, Y})$ with $1 \le n - 1 < n$, contradicting the induction hypothesis.
+
+\smallskip
+\noindent\emph{Branch 2 ($2 \le r \le n$).}
+Here $\supp(T(B_1)) \subseteq [2, r+1]$ with site $r + 1 \ge 3$ genuinely present. Since $s \neq 0$ and $-c Z_1$ has $I_{r+1}$ at site $r + 1$, the site-$(r+1)$ factor of the right-hand side of~\eqref{eq:B1_eq} comes solely from $-s Z_0 (w e w)_1 \otimes T(B_1)$. On the left-hand side, $\tau_M(B_1) = D^\dagger(M^\dagger B_1 M) D$ has $\supp(M^\dagger B_1 M) \subseteq [1, r]$ and can therefore place only $I_{r+1}$ or $Z_{r+1}$ at site $r + 1$. Consequently $B_1$ can carry only $I_r$ and $Z_r$ at site $r$:
+\[
+B_1 = C \otimes Z_r + E \otimes I_r,
+\]
+where $C, E$ are Hermitian operators supported on $[1, r-1]$ and $C \neq 0$ (since $r = \max\supp(B_1)$). Substituting $M^\dagger B_1 M = (M^\dagger C M) \otimes (c Z_r + s e_r) + (M^\dagger E M) \otimes I_r$ into~\eqref{eq:B1_eq}:
+\begin{itemize}
+\item both $(M^\dagger C M) \otimes c Z_r$ and $(M^\dagger E M) \otimes I_r$ commute with $e^{-i\frac{\pi}{4} Z_r Z_{r+1}}$ and are supported on $[1, r]$, so their images under $D^\dagger(\cdot)D$ have zero $Z_{r+1}$ component;
+\item $(M^\dagger C M) \otimes s e_r$ anticommutes with $Z_r$, so $D^\dagger((M^\dagger C M) \otimes s e_r) D$ is purely of the form $(\text{operator on } [0, r]) \otimes Z_{r+1}$;
+\item on the right-hand side of~\eqref{eq:B1_eq}, $-c Z_1$ and $-s Z_0 (w e w)_1 \otimes T(E) \otimes I_{r+1}$ have zero $Z_{r+1}$ component, leaving only $-s Z_0 (w e w)_1 \otimes T(C) \otimes Z_{r+1}$.
+\end{itemize}
+Equating the $Z_{r+1}$ components of~\eqref{eq:B1_eq} eliminates $E$ completely; dividing by $s \neq 0$ yields
+\begin{equation}\label{eq:branch2_iso}
+D^\dagger\bigl((M^\dagger C M) \otimes e_r\bigr) D = - Z_0 (w e w)_1 \otimes T(C) \otimes Z_{r+1}.
+\end{equation}
+Squaring both sides of~\eqref{eq:branch2_iso} (using $e_r^2 = I_r$ on the left, and the pairwise disjointness of $\{0\}, \{1\}, [2, r], \{r+1\}$ on the right together with $Z_0^2 = (w e w)_1^2 = Z_{r+1}^2 = I$) gives
+\[
+\tau_M(C^2) = D^\dagger\bigl(M^\dagger C^2 M\bigr) D = T(C^2).
+\]
+Write $C^2 = \gamma I + H_0$ with $\gamma := 2^{-(r-1)}\Tr(C^2) > 0$ (since $C \neq 0$ is Hermitian) and $H_0$ traceless on $[1, r-1]$. By Lemma~\ref{lem:no_glider} (using $c = n_z(M) \neq 0$), $H_0 = 0$, so $C^2 = \gamma I$. Setting the unitary operator $C_0 := \gamma^{-1/2} C$ on $[1, r-1]$ and multiplying both sides of~\eqref{eq:branch2_iso} on the left by $\gamma^{-1/2} Z_0$ (which commutes with $D^\dagger$, $D$, and $(M^\dagger C_0 M) \otimes e_r$) yields
+\[
+D^\dagger\bigl(Z_0 \otimes (M^\dagger C_0 M) \otimes e_r\bigr) D = -(w e w)_1 \otimes T(C_0) \otimes Z_{r+1}.
+\]
+Since $w e w$ is a unit equatorial Pauli and $1 \le r - 1 \le n - 1 < n$, this is a unitary solution of $(\star_{r-1, w e w})$, contradicting the induction hypothesis.
+
+Both branches yield a contradiction, completing the induction.
 \end{proof}
 
 \begin{theorem}[All-gates, all-widths absence of local conserved charges]\label{thm:all_gates_rigidity}
@@ -151,30 +259,8 @@ Multiply~\eqref{eq:star} on the right by its adjoint. Since $Z_0^2 = I_0$, $e_{n
 Applying Lemma~\ref{lem:no_glider} to the traceless part $H_0 := A A^\dagger - 2^{-n}\Tr(A A^\dagger) I$ (using $n_z(M) \neq 0$) forces $H_0 = 0$. Rescaling $A$ by a positive constant, $A$ is a unitary operator on $[1, n]$.
 
 \smallskip
-\noindent\emph{Step 5 (Intertwining on $Z_1$ closes the contradiction).}
-Set $U_A := D^\dagger(Z_0 \otimes (M^\dagger A M) \otimes e_{n+1}) D = -\lambda\, Y_1 \otimes T(A) \otimes Z_{n+2}$, which is unitary. For any operator $O \in \A$, conjugating $\tau_M(O)$ by both sides of~\eqref{eq:star} yields the intertwining identity
-\begin{equation}\label{eq:intertwine}
-\tau_M\bigl(\Phi_A(O)\bigr) = \Psi_A\bigl(\tau_M(O)\bigr),
-\end{equation}
-where $\Phi_A := \Ad\bigl(u_0 \otimes A \otimes (M e_{n+1} M^\dagger)\bigr)$ and $\Psi_A := \Ad\bigl(Y_1 \otimes T(A) \otimes Z_{n+2}\bigr)$.
-
-Evaluate~\eqref{eq:intertwine} at $O = Z_1$, and define the traceless unitary involution $B_1 := \Phi_A(Z_1) = A Z_1 A^\dagger$, which is supported on $[1, n]$. Since $\tau_M(Z_1) = c Z_1 - s Z_0 e_1 Z_2$, $Y_1 Z_1 Y_1 = -Z_1$, $2 \in [2, n+1]$, and $T(A) Z_2 T(A)^\dagger = T(A Z_1 A^\dagger) = T(B_1)$, equation~\eqref{eq:intertwine} gives
-\begin{equation}\label{eq:B1_eq}
-\tau_M(B_1) = -c Z_1 - s\, Z_0 \tilde{e}_1 \otimes T(B_1), \qquad \tilde{e} := Y e Y = \cos(2h) Y - \sin(2h) X.
-\end{equation}
-Let $r \in \{1, \dots, n\}$ be the rightmost site in $\supp(B_1)$. Because $s \neq 0$, the rightmost site on the right-hand side of~\eqref{eq:B1_eq} is $r + 1$. On the left-hand side, $\tau_M(B_1) = D^\dagger(M^\dagger B_1 M) D$ can place only $Z_{r+1}$ at site $r + 1$. Hence the site-$(r+1)$ factor of $T(B_1)$ is purely $Z_{r+1}$, so $B_1 = C \otimes Z_r$ for a unitary involution $C$ supported on $[1, r-1]$ (with $C = \pm 1$ if $r = 1$). Substituting $M^\dagger B_1 M = (M^\dagger C M) \otimes (c Z_r + s e_r)$ into~\eqref{eq:B1_eq}, the $s e_r$ term produces $Z_{r+1}$ at site $r+1$ while the $c Z_r$ term produces $I_{r+1}$ at site $r+1$. Matching the $I_{r+1}$ components of~\eqref{eq:B1_eq} gives
-\[
-c\, D^\dagger\bigl((M^\dagger C M) \otimes Z_r\bigr) D = -c Z_1.
-\]
-Since $c = \cos(2b) \neq 0$, dividing by $c$ and conjugating by $D$ yields
-\[
-(M^\dagger C M) \otimes Z_r = -Z_1.
-\]
-If $r \ge 2$, the left-hand side carries $Z_r$ at site $r \ge 2$ while the right-hand side carries $I_r$, a contradiction. If $r = 1$, then $C = -1$, so $B_1 = -Z_1$; matching the $Z_2$ components of~\eqref{eq:B1_eq} then yields
-\[
-s\, D^\dagger(-e_1) D = -s\, Z_0 \tilde{e}_1 (-Z_2) \implies s\, Z_0 e_1 Z_2 = s\, Z_0 \tilde{e}_1 Z_2 \implies e = \tilde{e},
-\]
-forcing $\sin(2h) = 0$, contradicting $\Delta(M) \neq 0$.
+\noindent\emph{Step 5 (Closure via Lemma~\ref{lem:star_nw}).}
+With $A$ unitary on $[1, n]$ ($n \ge 1$), equation~\eqref{eq:star} is precisely $(\star_{n, Y})$ with $\mu = -\lambda \in U(1)$, contradicting Lemma~\ref{lem:star_nw}.
 \end{proof}
 
 \begin{proposition}[Exact sharpness of both excluded loci]\label{prop:sharpness}
@@ -293,5 +379,26 @@ For \emph{every} uniform single-qubit gate $M \in SU(2)$ with $n_z(M) \notin \{0
 \item no power $U_M^k$ ($k \ge 1$) admits any nonzero traceless strictly local translation-invariant conserved charge of any width $W \ge 1$ on $\Z$ or $W \le (L-3)/2$ on $\Z/L\Z$ (by Theorem~\ref{thm:all_gates_rigidity}).
 \end{enumerate}
 \end{corollary}
+
+\section{Chiral-Class Index Degeneracy vs.\ Local Thermalization at $L = 8, 12$}
+
+For arbitrary $T^2$-invariant local Hamiltonians $H_1, H_2$ anticommuting with the chiral operator $C = \prod_{\mathrm{even}\, j} X_j \prod_{\mathrm{odd}\, j} Z_j$ on rings with $4 \mid L$, the involution $\Sigma = T^{L/2} C$ satisfies $\Sigma U \Sigma = U^\dagger$ for $U = e^{-i H_2} e^{-i H_1}$ and $\Tr(\Sigma) = 2^{L/2}$, guaranteeing an index-protected eigenspace $\cK := \ker(U^2 - I)$ of dimension $\dim \cK \ge 2^{L/2}$. A decisive question is whether $\cK$ generically contains a nonthermal state with $\max_{|\psi\rangle \in \cK} |\langle \psi | A | \psi \rangle| = \|P_\cK A P_\cK\|_{\mathrm{op}}$ bounded away from $0$ uniformly in $L$, or whether $\|P_\cK A P_\cK\|_{\mathrm{op}}$ decays at the Haar-random subspace rate $2 \sqrt{\dim \cK / 2^L} = 2 \cdot 2^{-L/4}$.
+
+Using exact $T^2$-momentum-block diagonalization (\texttt{code/chiral\_class\_L12\_eth\_test.py}, decomposing $\C^{2^{12}}$ into $6$ blocks of dimension $\approx 682$), we compute the exact subspace $\cK$ ($\dim \cK = 16$ at $L = 8$ and $\dim \cK = 64$ at $L = 12$) across three independent random realizations of $2$-body and $3$-body $C$-odd drives:
+
+\begin{center}
+\begin{tabular}{@{}lccccccccc@{}}
+\toprule
+Ensemble & $\dim \cK$ & $2 \cdot 2^{-L/4}$ & $X_0$ & $Z_0$ & $X_1$ & $Z_1$ & $Z_0 Z_1$ & $X_0 X_1$ & $Z_0 Z_2$ \\
+\midrule
+$L = 8$, $2$-body (3-seed mean)  & 16 & 0.500 & 0.481 & 0.565 & 0.537 & 0.658 & 0.569 & 0.444 & 0.602 \\
+$L = 8$, $3$-body (3-seed mean)  & 16 & 0.500 & 0.502 & 0.474 & 0.490 & 0.475 & 0.440 & 0.466 & 0.450 \\
+$L = 12$, $2$-body (3-seed mean) & 64 & 0.250 & 0.307 & 0.434 & 0.417 & 0.479 & 0.450 & 0.311 & 0.368 \\
+$L = 12$, $3$-body (3-seed mean) & 64 & 0.250 & 0.289 & 0.308 & 0.296 & 0.294 & 0.268 & 0.283 & 0.262 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For generic $3$-body $C$-odd drives, every single-site and two-site local observable decays cleanly from $0.440\text{--}0.502$ at $L = 8$ to $0.262\text{--}0.308$ at $L = 12$ (with 3-seed maxima $0.269\text{--}0.332$), closely tracking the Haar-random subspace scaling $2 \cdot 2^{-L/4}$ ($0.500 \to 0.250$). Thus exponential index degeneracy $\dim \cK = 2^{L/2}$ alone does not generically produce $O(1)$ local ETH violations; the $L$-independent nonthermal dimer-product scars of Theorem~\ref{thm:period2_dimer} (together with the unconditional absence of local conserved charges of Theorem~\ref{thm:all_gates_rigidity}) represent a genuinely distinct mechanism of Strong ETH violation.
 
 \end{document}
