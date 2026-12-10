@@ -2708,3 +2708,43 @@ m' < m) or via a classical-quantum state on G₋ ⊗ A_{≥1}, G₋ := vN(q_m : 
 **Status.** Proved: G1, G0, Theorem K, entropy criterion (all for the Z₀-glider; general gliders Q_B need G1 for B, unchecked).
 Open: G2. This replaces "why can a factor state not trap the count" by a sharper question with a proved classical model.
 It also retracts R2.48's conclusion that entropy can only give caps: with the K-property, zero entropy gives an exact zero.
+
+## R2.64 Attack on G2: a Clifford model of branch (ii), and the quantum Parry lemma (equality in monotonicity)
+
+**1. Branch (ii) of the entropy criterion is realised at Clifford points — by factor states.**
+At h = 0: τ(Y_jZ_{j+1}) = (−Z_j)(−Z_jY_{j+1}Z_{j+2}) = Y_{j+1}Z_{j+2}, so every term of H := Σ_m Y_mZ_{m+1} is Φ-invariant and
+τ(H) = T(H) = H formally. The β-Gibbs state of H (unique KMS state of a finite-range chain, hence a factor state; Araki) is
+(T,τ₀)-invariant, non-tracial, of positive entropy, with ω_β(Y₀Z₁) ≠ 0. So at Clifford h there is a continuum of *factor*
+non-thermal states, and their glider fields have positive entropy. Consequences:
+- Theorem K's alternative (ii) is not vacuous; G2 cannot follow from soft structure (K-property, dual unitarity, G1).
+- G2 at generic h is a "no generalised Gibbs state" statement: at field h the same density is transported as
+  τ_h(Y_jZ_{j+1}) = B_{j+1}(h)Z_{j+2}, rotated by 2h per step (R2.58). Any proof must use sin 2h ≠ 0 at this point.
+- The classical row-given-field conditioning fails here for the same reason as in R2.63: Y_mZ_{m+1} anticommutes with its
+  neighbours and with site operators; the entropy the field carries is *subtracted* from the row entropy, not free.
+
+**2. Quantum Parry lemma (proved).** Let M := A_{≥1}, N := alg(Z₀) ⊗ M, α := Φ₊ = Tτ_h, W := B₁Z₂. Then
+ α(M) ⊂ M, α(Z₀) = −Z₀W, so α(N) ⊂ N and α: N → α(N) is a *-isomorphism.
+Let ω be Φ₊-invariant and φ := (uniform bit) ⊗ ω|_M on N, i.e. φ(m₀ + Z₀m₁) := ω(m₀). Then φ∘α = φ on N
+(φ(α(Z₀m)) = −φ(Z₀Wα(m)) = 0) and ω ≤ 2φ, so D := S(ω|_N ‖ φ) ≤ log 2 is finite and
+ **S(ω|_{α^n(N)} ‖ φ|_{α^n(N)}) = S(ω|_N ‖ φ) for every n ≥ 0**
+(invariance of both states under the isomorphism α). Monotonicity of relative entropy under restriction to α^n(N) ⊂ N is
+therefore saturated: no information distinguishing ω from φ is lost on the decreasing chain N ⊃ α(N) ⊃ α²(N) ⊃ ⋯.
+In classical-quantum terms D = log 2 − H(p) + χ, where p is the law of Z₀ and χ the Holevo quantity of the ensemble
+{conditional states of ω on A_{≥1} given Z₀ = ±}. This is the quantum form of step (a) of R2.63 ("the conditional weight
+of x₀ given the half-row is invariant"): the only qubit-degree of freedom for which Φ₊ is 'permutative' over A_{≥1} is the
+classical bit Z₀ — Φ₊(X₀), Φ₊(Y₀) do not close (half-qubit shift), which is why the lemma is about Z₀ and not about C₀.
+
+**3. What saturation gives (by Petz's sufficiency theorem; technical hypotheses on supports not checked).**
+α^n(N) is sufficient for the pair (ω, φ): the functional δ(m) := ω(Z₀m) on A_{≥1} satisfies δ = δ∘K^n, where K is a
+contraction built only from ω|_{A≥1} (the ω-adjoint of the inclusion α(M) ⊂ M, twisted by W and Φ₊⁻¹). So
+ *every correlation between Z₀ and the right half-line factors through the Φ₊-tail* ∩_n π(Φ₊^n A_{≥1})″.
+Corollary (conditional): if Φ₊ is exact on (π(A_{≥1})″, ω) — trivial tail — then ω(Z₀m) = ω(Z₀)ω(m) for all m ∈ A_{≥1}; with
+z = 0 this kills every string beginning with Z, i.e. family (a) of R2.33 without τ-relations.
+
+**4. Where this leaves G2.** Not proved. The cq route (gliders left of a cut ⊗ right half-chain) produced the Parry lemma
+instead: it identifies *which* tail must be trivial (the Φ₊-tail of the half-line algebra, an "exactness" statement for a
+one-sided endomorphism) and shows the Z₀-conditional data live there. Theorem K says the Φ-invariant part of the analogous
+chiral tail is a K-process in factor states. Missing link, now precise:
+ (X) for sin 2h ≠ 0, the Φ₊-tail of (π(A_{≥1})″, ω) is trivial for factor invariant ω — or at least carries no Z₀-information.
+At h = 0 (X) fails (the Gibbs states above), through the invariant density Y_mZ_{m+1}; at generic h that density precesses by
+2h per step and the collaborator's theorem excludes local invariants. (X) is the non-local version of his theorem.
