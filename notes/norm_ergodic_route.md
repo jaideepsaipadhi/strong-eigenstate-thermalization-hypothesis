@@ -3378,3 +3378,18 @@ It no longer claims the all-range theorem of a262dba; the flawed Step 5 is gone.
 Cross-check against R2.84–86 (derived independently): his (I) is the mirror image of $(\star)$; his form of $q^{(\ell)}$ agrees with $u_0AZ+Z_0Bu$ ($L=-sA$, $R=-sB$, $C=c(A+B)$); involution and $\lambda=\pm1$ agree with R2.86; $\ell\le4$ agrees with my $n=1,2$; his tower is the antisymmetrised form of the unique $h=0$ solution $A=X^{\otimes n}$ found in R2.86 §4; his trace identity is my (N2) plus the orthogonality $\langle R,P\rangle=0$ that I had not used. His numerics reach $\ell=7$, mine $W=6$.
 
 **Correction to R2.86 §3.** The trace identity pins the norm of the "$R$" (and by reflection the "$\beta$") component to a strictly positive value for every solution. So "show $\beta=0$" is not a useful target: any solution has $\beta\ne0$, and proving $\beta=0$ is the same as proving there is no solution. What R2.86 §3 legitimately gives is only the implication, not a simplification. The open problem is unchanged: no solution of (I)/$(\star)$ for general width.
+
+## R2.88 The dimer scar under detuning of the coupling (Dec 9)
+
+`code/dimer_scar_under_coupling_detuning.py`, $(h,b)=(1.1,0.6)$, $J=\pi/4+\varepsilon$, momentum-resolved eigenvectors, scar observable $O=|\beta\rangle\langle\beta|_{01}-\frac14$ (value $0.75$ in $\psi$, $0$ thermal):
+
+| $\varepsilon$ | $L=8$: max$\langle O\rangle$ | $L=10$: max$\langle O\rangle$ |
+|---|---|---|
+| $10^{-3}$ | 0.227 | 0.140 |
+| $10^{-2}$ | 0.226 | 0.138 |
+| $3\times10^{-2}$ | 0.225 | 0.132 |
+| $10^{-1}$ | 0.210 | 0.140 |
+| $3\times10^{-1}$ | 0.133 | 0.136 |
+
+The value is flat in $\varepsilon$ down to $10^{-3}$ and falls with $L$. Reading: the scar lives in the $\ge2^{L/2}$-fold degenerate space $\mathcal P$, so an arbitrarily small detuning already selects (at first order) a basis of $\mathcal P$ in which the scar is spread over exponentially many vectors. It is not that the scar hybridises once $\varepsilon\gtrsim2^{-L/2}$; it has no stability at all. The degeneracy that makes the existence proof two lines is the reason the state cannot be continued off $J=\pi/4$. Minimum half-chain entropy among eigenstates stays within about one unit of the Page value at both sizes.
+Together with R2.81 (the product-eigenvector condition is sign-definite off $\pi/4$; no degeneracy of any $U^k$, $k\le8$, at seven other couplings; block-product searches negative) this is the evidence that the coupling tuning cannot be removed for this family.
