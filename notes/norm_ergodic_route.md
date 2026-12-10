@@ -3135,3 +3135,32 @@ L = 4, 6, 8, 10, 12, split equally between V′ = ±1, same at h = 1.1 and 0.37.
 
 **Reformulated problem for the symmetry-breaking side.** Classify the thermodynamic limits of vectors in 𝒫, equivalently the
 τ_h²-invariant states ψ; on finite rings these are exactly the states on which σ and υ "commute" in the sense of §2.
+
+## R2.75 Inside the period-2 subspace: the scars are isolated
+
+**1. Freezing one dimer forces the dimer scar (finite rings, no further hypothesis).** Compress the projector |A_h⟩⟨A_h| on one bond to 𝒫
+(`code/period2_subspace_frozen_dimer.py`, h = 1.1):
+
+| L | dim 𝒫 | eigenvalue 1 | next eigenvalue |
+|---|---|---|---|
+| 8 | 30 | once | 0.531 |
+| 10 | 56 | once | 0.514 |
+| 12 | 120 | once | 0.489 |
+
+Same for the reflected dimer and for either bond parity; freezing two dimers gives the same single vector. So in 𝒫 there is exactly
+one vector with a given bond in the dimer state — the dimer scar — and every other period-2 vector has dimer fidelity ≤ ≈ ½ on that
+bond. 𝒫 has no local tensor structure ("scar here, something else there" does not exist), and the frozen-line theorem (R2.58) has a
+finite-ring version with a gap.
+
+**2. The bond-dimension-2 class-D family contains nothing else.** Search over K^{(a,b)} = ½ i^{a⊕b} u_L^a Q u_R^b with u_L, Q, u_R ∈ U(2)
+for members of 𝒫 at L = 8, then test the same tensors at L = 10, 12 (`code/classD_bond2_family_search.py`, h = 1.1, 40 starts, 18 hits):
+- half-ring entropy 0: the dimer scar and its reflection (stay in 𝒫 at L = 10, 12; a few L = 8-only accidents drop out);
+- entropy ≈ 1 bit, continuously varying invariants: superpositions of the dimer scar and its reflection (block-diagonal, non-injective);
+- entropy 1.406: the collaborator's state, three hits with identical invariants, in 𝒫 to 10⁻¹⁵ at L = 10, 12.
+No continuous family of injective scars at bond dimension 2. At bond dimension 3 (14 starts) only products and scar/mirror
+superpositions were found; this is a thin search and says little.
+
+**Reading.** 𝒫 is large, typical vectors in it are thermal (R2.74), and the low-entanglement vectors found so far are three
+isolated objects: dimer scar, its reflection, the bond-dimension-2 state (each with its T, U orbit). Whether there are
+finitely many, a sequence in the bond dimension, or more, is open; the collaborator's step map on (u_L, Q, u_R) is the tool
+to settle it for class-D matrix-product states.
