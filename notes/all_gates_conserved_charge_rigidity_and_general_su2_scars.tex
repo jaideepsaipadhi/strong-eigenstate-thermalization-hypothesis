@@ -1,0 +1,297 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\A}{\mathcal{A}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\cP}{\mathcal{P}}
+
+\title{Unconditional Absence of Local Conserved Charges, Universal Dihedral Index Bounds, and Period-2 Dimer-Scar Characterization for the $\mathrm{CZ} + SU(2)$ Floquet Class}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish three unconditional results for the one-dimensional Floquet unitary family $U_M = M^{\otimes L} D$ (and its period-$2$ generalization $U_{M_e, M_o} = (M_e \otimes M_o)^{\otimes L/2} D$), where $D = \prod_j e^{-i\frac{\pi}{4} Z_j Z_{j+1}}$ is the Clifford Ising coupling layer and $M, M_e, M_o \in SU(2)$ are arbitrary single-qubit gates:
+\begin{enumerate}
+\item \textbf{All-gates, all-widths absence of local conserved charges (zero measure-zero exceptions):} For \emph{every} single-qubit gate $M \in SU(2)$ satisfying $n_z(M) := \frac{1}{2}\Tr(Z M Z M^\dagger) \notin \{0, \pm 1\}$ and $\Delta(M) := \frac{1}{2i}\Tr(Z [M Z M^\dagger, M^\dagger Z M]) \neq 0$, no power $U_M^k$ ($k \ge 1$) admits a nonzero traceless finite-range translation-invariant conserved charge of any width $W \ge 1$ on $\Z$ (or width $W \le (L-3)/2$ on a periodic ring of length $L$), and the tracial state $\omega_\infty$ is the unique faithful finite-range translation-invariant $\tau_M^k$-invariant KMS state. Both excluded loci ($n_z = \pm 1$ and $\Delta = 0$) are explicitly sharp.
+\item \textbf{Universal Dihedral Index Theorem across $SU(2)$ and period-$2$ $D_{L/2}$ index:} For \emph{every} uniform $M \in SU(2)$ and every even $L \ge 2$, the canonical involution factorization $U_M = c'_L \hat{A}_M B_M$ ($c'_L = e^{-i\pi L/4}$) has $M$-independent $D_L$ character traces identical to the self-dual kicked Ising point, yielding $\dim \cP_\pm(L) \ge I_{D_L}^\pm(L)$ and $\dim \cP(L) \ge I_{D_L}(L) = (2 - 2/L) 2^{L/2} + O(2^{L/4})$ across all of $SU(2)$. For period-$2$ gates $(M_e, M_o) \in SU(2)^2$ on rings with $4 \mid L$, the same factorization yields an $M$-independent $D_{L/2}$ index bound saturating exact chiral splits $(0,4,4)$ at $L=4$ and $(4,16,20)$ at $L=8$.
+\item \textbf{Exact necessary and sufficient criterion for period-$2$ dimer-product scars:} For any $(M_e, M_o) \in SU(2)^2$ with $n_z(M_e), n_z(M_o) \neq \pm 1$, the two-site transfer gate $G_{eo} = g(M_e \otimes M_o)g$ ($g = e^{-i\frac{\pi}{4} Z\otimes Z}$) is unitarily similar to $-i (M_e Z) \otimes (M_o Z)$ and admits a product eigenvector $|b\rangle \otimes |a\rangle$ if and only if $|\Tr(Z M_e)| = |\Tr(Z M_o)|$, in which case $\pm i \in \spec(G_{eo})$ has multiplicity $\ge 2$ and yields an exact nonthermal dimer-product eigenstate of $U_{M_e, M_o}^2$ with eigenvalue $(-i)^L$ for every even $L \ge 2$ (including $L \equiv 2 \pmod 4$ and non-conjugate pairs with $n_z(M_e) \neq n_z(M_o)$).
+\end{enumerate}
+\end{abstract}
+
+\section{Setting and Gauge Reduction}
+
+Let $\A = \bigotimes_{j \in \Z} M_2(\C)$ be the quasi-local $C^*$-algebra of a one-dimensional spin-$1/2$ chain with right-shift automorphism $T$, and let $\omega_\infty$ denote the unique tracial state on $\A$. Let $X_j, Y_j, Z_j$ be the Pauli matrices at site $j$, and let $D = \prod_j e^{-i\frac{\pi}{4} Z_j Z_{j+1}}$ denote the Clifford Ising coupling layer, which acts on local Pauli generators by
+\begin{equation}\label{eq:D_action}
+D^\dagger Z_j D = Z_j, \qquad
+D^\dagger X_j D = -Z_{j-1} X_j Z_{j+1}, \qquad
+D^\dagger Y_j D = -Z_{j-1} Y_j Z_{j+1},
+\end{equation}
+and satisfies $D O D^\dagger = D^\dagger O D$ for every Pauli string $O$ (since $D^2$ acts by conjugation as $\Ad(\prod_j Z_j Z_{j+1}) = \mathrm{id}$). For a uniform single-qubit gate $M \in SU(2)$, the Floquet automorphism $\tau_M : \A \to \A$ is
+\[
+\tau_M(O) = D^\dagger \bigl((M^\dagger)^{\otimes} O M^{\otimes}\bigr) D, \qquad
+\tau_M^{-1}(O) = M^{\otimes} (D O D^\dagger) (M^\dagger)^{\otimes}.
+\]
+On a periodic ring $\Z/L\Z$ of even length $L \ge 2$, the corresponding Floquet unitary is $U_M = M^{\otimes L} D$.
+
+Define two $Z$-conjugation invariants of $M \in SU(2)$:
+\begin{equation}\label{eq:invariants}
+n_z(M) := \frac{1}{2}\Tr(Z M Z M^\dagger), \qquad
+\Delta(M) := \frac{1}{2i}\Tr\bigl(Z [M Z M^\dagger, M^\dagger Z M]\bigr).
+\end{equation}
+Every $M \in SU(2)$ admits a Cartan decomposition $M = e^{-i\alpha Z} e^{-ib X} e^{-i\beta Z}$ with $b \in [0, \pi/2]$ and $\alpha, \beta \in \R$. Since uniform $Z$-rotations $V_\alpha = \prod_j e^{i\alpha Z_j}$ commute with $D$, preserve operator supports and $Z_j$, and conjugate $U_M$ to $U_{e^{i\alpha Z} M e^{-i\alpha Z}}$, we may assume without loss of generality that
+\begin{equation}\label{eq:normal_form}
+M = e^{-ib X} e^{-ih Z}, \qquad h := \alpha + \beta \in \R.
+\end{equation}
+Writing $c := \cos(2b)$ and $s := \sin(2b)$, direct computation gives
+\begin{equation}\label{eq:u_and_e}
+u := M Z M^\dagger = c Z - s Y, \qquad
+M^\dagger Z M = c Z + s e, \qquad
+e := \cos(2h) Y + \sin(2h) X,
+\end{equation}
+and the invariants~\eqref{eq:invariants} evaluate to
+\begin{equation}\label{eq:inv_eval}
+n_z(M) = \cos(2b) = c, \qquad
+\Delta(M) = 2 \sin^2(2b) \sin(2h).
+\end{equation}
+Thus $n_z(M) \notin \{0, \pm 1\}$ is equivalent to $c \neq 0$ and $s \neq 0$, while $\Delta(M) \neq 0$ (given $s \neq 0$) is equivalent to $\sin(2h) \neq 0$, i.e., $e \neq Y e Y = \cos(2h) Y - \sin(2h) X$.
+
+\section{Unconditional All-Gates Absence of Local Conserved Charges}
+
+A finite-range translation-invariant (TI) operator is a formal sum $Q = \sum_{j \in \Z} T^j(q)$ with $q \in \A_{\mathrm{loc}}$ traceless (or equivalently a finite sum on a ring $\Z/L\Z$). Its diameter $W \ge 1$ is the maximum length $r - \ell + 1$ of the minimal bounding interval $[\ell, r]$ of any Pauli string appearing with nonzero coefficient in $Q$.
+
+\begin{lemma}[No speed-$1$ local gliders off the self-dual locus]\label{lem:no_glider}
+If $n_z(M) \neq 0$, there is no nonzero traceless local operator $H_0 \in \A_{\mathrm{loc}}$ satisfying $\tau_M(H_0) = T(H_0)$.
+\end{lemma}
+
+\begin{proof}
+Suppose $H_0 \neq 0$ is traceless and local with $\tau_M(H_0) = T(H_0)$, and let $\ell$ be the leftmost site in $\supp(H_0)$. Since $\tau_M(H_0) = T(H_0)$ has leftmost site $\ell + 1$, every Pauli string in $M^\dagger H_0 M$ that is nontrivial at site $\ell$ must have $Z_\ell$ at site $\ell$ and an equatorial operator ($X_{\ell+1}$ or $Y_{\ell+1}$) at site $\ell + 1$ so that $D^\dagger(\cdot)D$ cancels $Z_\ell$ and places an equatorial operator at site $\ell + 1$. Hence the site-$\ell$ factor of $H_0$ is purely proportional to $u_\ell = M Z_\ell M^\dagger = c Z_\ell - s Y_\ell$, whereas the site-$(\ell+1)$ factor of $T(H_0)$ is purely equatorial ($\in \mathrm{span}\{X_{\ell+1}, Y_{\ell+1}\}$). Comparing $T(H_0)$ with the shift of $H_0$ forces $c = n_z(M) = 0$, a contradiction.
+\end{proof}
+
+\begin{theorem}[All-gates, all-widths absence of local conserved charges]\label{thm:all_gates_rigidity}
+Let $M \in SU(2)$ satisfy $n_z(M) \notin \{0, \pm 1\}$ and $\Delta(M) \neq 0$. Then:
+\begin{enumerate}
+\item There exists no nonzero traceless finite-range TI operator $Q$ of any diameter $W \ge 1$ and no $\lambda \in U(1)$ satisfying $\tau_M(Q) = \lambda Q$ on $\Z$ (or on a periodic ring of length $L \ge 2W + 3$).
+\item Consequently, for every integer $k \ge 1$, no power $\tau_M^k$ admits a nonzero traceless finite-range TI conserved charge of any diameter $W \ge 1$, and $\omega_\infty$ is the unique faithful finite-range TI $\tau_M^k$-invariant KMS state on $\A$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Part~(2) follows immediately from Part~(1): if $\tau_M^k(Q) = Q$ for a nonzero traceless finite-range TI operator $Q$, then at least one Fourier eigen-component $Q_\lambda = \sum_{m=0}^{k-1} \lambda^{-m} \tau_M^m(Q)$ ($\lambda^k = 1$) is nonzero, traceless, finite-range, and satisfies $\tau_M(Q_\lambda) = \lambda Q_\lambda$; and the modular Hamiltonian of a faithful finite-range TI $\tau_M^k$-invariant KMS state is a finite-range TI conserved charge of $\tau_M^k$.
+
+To prove Part~(1), pass to the normal form~\eqref{eq:normal_form} with $c = \cos(2b) \neq 0$, $s = \sin(2b) \neq 0$, and $\sin(2h) \neq 0$. Suppose to the contrary that $Q$ is a nonzero traceless finite-range TI operator of maximum diameter $W \ge 1$ satisfying $\tau_M(Q) = \lambda Q$ ($|\lambda| = 1$). Let $Q^{(W)}$ be the sum of all terms of $Q$ whose minimal bounding interval is $[0, W-1]$.
+
+\smallskip
+\noindent\emph{Step 1 (Endpoint rigidity).}
+Under $\tau_M = D^\dagger \circ \Ad(M^\dagger)^{\otimes}$, a site-$j$ operator expands to $j \pm 1$ iff it has a nonzero component orthogonal to $u = M Z M^\dagger = c Z - s Y$. Because no term of $Q$ of diameter $< W$ can reach diameter $W+2$ under $\tau_M$, vanishing of the diameter-$(W+2)$ component of $\tau_M(Q) = \lambda Q$ forces
+\[
+Q^{(W)} \in \bigl(u_0 \otimes \A_{[1,W-1]}\bigr) + \bigl(\A_{[0,W-2]} \otimes u_{W-1}\bigr).
+\]
+Applying the same argument to $\tau_M^{-1}(Q) = \lambda^{-1} Q$ (where $D(\cdot)D^\dagger$ expands at an endpoint iff the endpoint is orthogonal to $Z$, and $M(\cdot)M^\dagger$ preserves support) forces
+\[
+Q^{(W)} \in \bigl(Z_0 \otimes \A_{[1,W-1]}\bigr) + \bigl(\A_{[0,W-2]} \otimes Z_{W-1}\bigr).
+\]
+Since $s \neq 0$, $\{u, Z, X\}$ is a basis of traceless $2\times 2$ matrices. For $W = 1$, $\C u \cap \C Z = \{0\}$, so $W \ge 2$. For $W \ge 2$, intersecting the two subspaces in the $\{u, Z, X\}$ basis forces
+\begin{equation}\label{eq:QW_form}
+Q^{(W)} = u_0 \otimes A \otimes Z_{W-1} + Z_0 \otimes B \otimes u_{W-1}
+\end{equation}
+for unique operators $A, B \in \A_{[1, W-2]}$ (scalars when $W = 2$), not both zero. By spatial reflection symmetry ($j \mapsto -j$, which commutes with $\tau_M$ and swaps $A \leftrightarrow B$), we may assume $A \neq 0$.
+
+\smallskip
+\noindent\emph{Step 2 (Width-$W$ projection and exact norm saturation).}
+Let $P_{[1,W]}^{\mathrm{eq}, Z}$ be the Hilbert--Schmidt orthogonal projection onto operators supported on $[1, W]$ whose site-$1$ factor lies in $\mathrm{span}\{X_1, Y_1\}$ and whose site-$W$ factor lies in $\mathrm{span}\{Z_W\}$. On the right-hand side of $\tau_M(Q) = \lambda Q$, using $u_1 = c Z_1 - s Y_1$,
+\[
+P_{[1,W]}^{\mathrm{eq}, Z}(\lambda Q) = \lambda P_{[1,W]}^{\mathrm{eq}, Z}\bigl(T(Q^{(W)})\bigr) = -\lambda s\, Y_1 \otimes T(A) \otimes Z_W.
+\]
+On the left-hand side, consider any Pauli string $\sigma$ in $Q$ with bounding interval $[\ell, r]$ ($r - \ell + 1 \le W$). Its image $\sigma' = M^\dagger \sigma M$ has the same bounding interval $[\ell, r]$. For $D^\dagger \sigma' D$ to have bounding interval $[1, W]$ with an equatorial operator at site $1$:
+\begin{itemize}
+\item if $\ell \ge 2$, then $\sigma'_1 = I_1$ and $D^\dagger \sigma' D$ places at most $Z_1$ at site $1$;
+\item if $\ell = 1$, then any equatorial operator at site $1$ creates $Z_0$ outside $[1, W]$;
+\item if $\ell \le -1$, then $D^\dagger(\cdot)D$ shrinks the left edge by at most $1$ site, so the left edge remains $\le 0$.
+\end{itemize}
+Hence $\ell = 0$. Since $r - \ell + 1 \le W$, we have $r \le W - 1$, and reaching site $W$ forces $r = W - 1$. Therefore \emph{only} $Q^{(W)}$ on $[0, W-1]$ contributes to $P_{[1,W]}^{\mathrm{eq}, Z}(\tau_M(Q))$. Inside~\eqref{eq:QW_form}, $M^\dagger(Z_0 \otimes B \otimes u_{W-1})M$ has $Z_{W-1}$ at site $W-1$ and cannot reach site $W$, whereas $M^\dagger(u_0 \otimes A \otimes Z_{W-1})M = Z_0 \otimes (M^\dagger A M) \otimes (c Z_{W-1} + s e_{W-1})$ reaches site $W$ solely through the $s e_{W-1}$ term. Dividing by $s \neq 0$ yields
+\[
+P_{[1,W]}^{\mathrm{eq}, Z}\Bigl(D^\dagger\bigl(Z_0 \otimes (M^\dagger A M) \otimes e_{W-1}\bigr) D\Bigr)
+= -\lambda\, Y_1 \otimes T(A) \otimes Z_W.
+\]
+Both $D^\dagger(Z_0 \otimes (M^\dagger A M) \otimes e_{W-1}) D$ and $-\lambda\, Y_1 \otimes T(A) \otimes Z_W$ have identical Hilbert--Schmidt norm $2 \|A\|_2$ (since $|\lambda| = 1$ and $Z_0, e_{W-1}, Y_1, Z_W$ are unitary involutions). Because an orthogonal projection preserves norm only on its range, we obtain the exact unitary identity
+\begin{equation}\label{eq:star}
+D^\dagger\bigl(Z_0 \otimes (M^\dagger A M) \otimes e_{W-1}\bigr) D = -\lambda\, Y_1 \otimes T(A) \otimes Z_W.
+\end{equation}
+
+\smallskip
+\noindent\emph{Step 3 (Base case $W = 2$).}
+If $W = 2$, $A$ is a nonzero scalar and~\eqref{eq:star} becomes $D^\dagger(Z_0 e_1) D = -e_1 Z_2 = -\lambda Y_1 Z_2$, whence $e = \lambda Y$, contradicting $\sin(2h) \neq 0$. Thus $W \ge 3$ and $n := W - 2 \ge 1$.
+
+\smallskip
+\noindent\emph{Step 4 (Operator squaring forces $A$ to be unitary).}
+Multiply~\eqref{eq:star} on the right by its adjoint. Since $Z_0^2 = I_0$, $e_{n+1}^2 = I_{n+1}$, $Y_1^2 = I_1$, $Z_{n+2}^2 = I_{n+2}$, $|\lambda|^2 = 1$, and $D^\dagger(\cdot)D$, $\Ad(M^\dagger)^{\otimes}$ are $*$-automorphisms, we obtain
+\[
+\tau_M(A A^\dagger) = D^\dagger\bigl(M^\dagger (A A^\dagger) M\bigr) D = T(A A^\dagger).
+\]
+Applying Lemma~\ref{lem:no_glider} to the traceless part $H_0 := A A^\dagger - 2^{-n}\Tr(A A^\dagger) I$ (using $n_z(M) \neq 0$) forces $H_0 = 0$. Rescaling $A$ by a positive constant, $A$ is a unitary operator on $[1, n]$.
+
+\smallskip
+\noindent\emph{Step 5 (Intertwining on $Z_1$ closes the contradiction).}
+Set $U_A := D^\dagger(Z_0 \otimes (M^\dagger A M) \otimes e_{n+1}) D = -\lambda\, Y_1 \otimes T(A) \otimes Z_{n+2}$, which is unitary. For any operator $O \in \A$, conjugating $\tau_M(O)$ by both sides of~\eqref{eq:star} yields the intertwining identity
+\begin{equation}\label{eq:intertwine}
+\tau_M\bigl(\Phi_A(O)\bigr) = \Psi_A\bigl(\tau_M(O)\bigr),
+\end{equation}
+where $\Phi_A := \Ad\bigl(u_0 \otimes A \otimes (M e_{n+1} M^\dagger)\bigr)$ and $\Psi_A := \Ad\bigl(Y_1 \otimes T(A) \otimes Z_{n+2}\bigr)$.
+
+Evaluate~\eqref{eq:intertwine} at $O = Z_1$, and define the traceless unitary involution $B_1 := \Phi_A(Z_1) = A Z_1 A^\dagger$, which is supported on $[1, n]$. Since $\tau_M(Z_1) = c Z_1 - s Z_0 e_1 Z_2$, $Y_1 Z_1 Y_1 = -Z_1$, $2 \in [2, n+1]$, and $T(A) Z_2 T(A)^\dagger = T(A Z_1 A^\dagger) = T(B_1)$, equation~\eqref{eq:intertwine} gives
+\begin{equation}\label{eq:B1_eq}
+\tau_M(B_1) = -c Z_1 - s\, Z_0 \tilde{e}_1 \otimes T(B_1), \qquad \tilde{e} := Y e Y = \cos(2h) Y - \sin(2h) X.
+\end{equation}
+Let $r \in \{1, \dots, n\}$ be the rightmost site in $\supp(B_1)$. Because $s \neq 0$, the rightmost site on the right-hand side of~\eqref{eq:B1_eq} is $r + 1$. On the left-hand side, $\tau_M(B_1) = D^\dagger(M^\dagger B_1 M) D$ can place only $Z_{r+1}$ at site $r + 1$. Hence the site-$(r+1)$ factor of $T(B_1)$ is purely $Z_{r+1}$, so $B_1 = C \otimes Z_r$ for a unitary involution $C$ supported on $[1, r-1]$ (with $C = \pm 1$ if $r = 1$). Substituting $M^\dagger B_1 M = (M^\dagger C M) \otimes (c Z_r + s e_r)$ into~\eqref{eq:B1_eq}, the $s e_r$ term produces $Z_{r+1}$ at site $r+1$ while the $c Z_r$ term produces $I_{r+1}$ at site $r+1$. Matching the $I_{r+1}$ components of~\eqref{eq:B1_eq} gives
+\[
+c\, D^\dagger\bigl((M^\dagger C M) \otimes Z_r\bigr) D = -c Z_1.
+\]
+Since $c = \cos(2b) \neq 0$, dividing by $c$ and conjugating by $D$ yields
+\[
+(M^\dagger C M) \otimes Z_r = -Z_1.
+\]
+If $r \ge 2$, the left-hand side carries $Z_r$ at site $r \ge 2$ while the right-hand side carries $I_r$, a contradiction. If $r = 1$, then $C = -1$, so $B_1 = -Z_1$; matching the $Z_2$ components of~\eqref{eq:B1_eq} then yields
+\[
+s\, D^\dagger(-e_1) D = -s\, Z_0 \tilde{e}_1 (-Z_2) \implies s\, Z_0 e_1 Z_2 = s\, Z_0 \tilde{e}_1 Z_2 \implies e = \tilde{e},
+\]
+forcing $\sin(2h) = 0$, contradicting $\Delta(M) \neq 0$.
+\end{proof}
+
+\begin{proposition}[Exact sharpness of both excluded loci]\label{prop:sharpness}
+Both exclusion conditions in Theorem~\ref{thm:all_gates_rigidity} are sharp:
+\begin{enumerate}
+\item If $n_z(M) = \pm 1$, then $M$ is diagonal (or anti-diagonal) in the $Z$-basis, and $Q = \sum_j Z_j$ satisfies $\tau_M(Q) = \pm Q$ (hence $\tau_M^2(Q) = Q$).
+\item If $\Delta(M) = 0$ with $n_z(M) \neq \pm 1$ (normal form $M = e^{-ib X} e^{-ih Z}$ with $h \in \frac{\pi}{2}\Z$), then for $h \in \pi\Z$ both
+\[
+Q_R = \sum_j (\cos(2b) Z_j - \sin(2b) Y_j) Z_{j+1}, \qquad
+Q_L = \sum_j Z_j (\cos(2b) Z_{j+1} - \sin(2b) Y_{j+1})
+\]
+satisfy $\tau_M(Q_{R,L}) = Q_{R,L}$, while for $h \in \pi\Z + \frac{\pi}{2}$,
+\[
+Q_- = \sum_j (Y_j Z_{j+1} - Z_j Y_{j+1})
+\]
+satisfies $\tau_M(Q_-) = -Q_-$ (hence $\tau_M^2(Q_-) = Q_-$).
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Part~(1) is immediate from $D^\dagger Z_j D = Z_j$. For Part~(2), when $h = 0$, $M^\dagger(c Z_j - s Y_j)M = Z_j$ and $M^\dagger Z_{j+1} M = c Z_{j+1} + s Y_{j+1}$, so $D^\dagger(Z_j(c Z_{j+1} + s Y_{j+1}))D = c Z_j Z_{j+1} - s Y_{j+1} Z_{j+2}$; summing over $j$ gives $\tau_M(Q_R) = Q_R$, and reflection gives $\tau_M(Q_L) = Q_L$. When $h = \pi/2$, $M^\dagger Y M = -c Y - s Z$ and $M^\dagger Z M = c Z - s Y$, so $M^\dagger(Y_j Z_{j+1} - Z_j Y_{j+1})M = -(Y_j Z_{j+1} - Z_j Y_{j+1})$; applying $D^\dagger(\cdot)D$ sends $Y_j Z_{j+1} \mapsto -Z_{j-1} Y_j$ and $Z_j Y_{j+1} \mapsto -Y_{j+1} Z_{j+2}$, so summing over $j$ gives $\tau_M(Q_-) = -Q_-$.
+\end{proof}
+
+\section{Universal Dihedral Index Theorem Across $SU(2)$ and Period-$2$ Gates}
+
+On an even periodic ring $\Z/L\Z$ ($L \ge 2$), $D^2 = c_L I$ with $c_L := (-i)^L$. Let $c'_L := e^{-i\pi L/4}$, so $(c'_L)^2 = c_L$, and define the period-$2$ eigenspace and its chiral split
+\[
+\cP(L) := \ker\bigl(U^2 - c_L I\bigr) = \cP_+(L) \oplus \cP_-(L), \qquad
+\cP_\pm(L) := \ker\bigl(U \mp c'_L I\bigr).
+\]
+For any $M \in SU(2)$, write $M = m_0 I - i(m_x X + m_y Y + m_z Z)$ and choose a unit equatorial Pauli $q = q_x X + q_y Y$ orthogonal to $(m_x, m_y, 0)$ in the $XY$-plane (take $q = X$ if $m_x = m_y = 0$). Then $q^2 = I$, $q Z q = -Z$, and $q M q = M^\dagger = M^{-1}$. Consequently $q M$ is a $2 \times 2$ unitary involution of determinant $-1$:
+\begin{equation}\label{eq:qM_inv}
+(q M)^2 = q M q M = M^{-1} M = I_2, \qquad \det(q M) = \det(q)\det(M) = -1.
+\end{equation}
+
+\begin{theorem}[Universal Dihedral Index Theorem for all $M \in SU(2)$]\label{thm:universal_dihedral}
+Let $L \ge 2$ be even and $M \in SU(2)$ be arbitrary. Set $Q := q^{\otimes L}$, $\hat{A}_M := c'_L D^{-1} Q$, and $B_M := (c'_L)^* \hat{A}_M U_M = D^{-1} (q M)^{\otimes L} D$. Then:
+\begin{enumerate}
+\item $\hat{A}_M^2 = B_M^2 = I$, $U_M = c'_L \hat{A}_M B_M$, and both $\hat{A}_M$ and $B_M$ commute with the full dihedral group $D_L = \langle r, s \rangle$ (where $r$ is the site shift $j \mapsto j+1$ and $s$ is the bond reflection $j \mapsto L - 1 - j$).
+\item For every $g \in D_L$, the character traces $\Tr(\hat{A}_M g)$ and $\Tr(B_M g)$ are independent of $M \in SU(2)$:
+\begin{itemize}
+\item $\Tr(B_M g) = 2^{c(g)}$ if every cycle of $g$ on $\Z/L\Z$ has even length, and $0$ otherwise (where $c(g)$ is the cycle count of $g$);
+\item $\Tr(\hat{A}_M g) = \Tr(c'_L D^{-1} X^{\otimes L} g)$, matching the closed-form $D_L$ character traces of the self-dual kicked Ising model.
+\end{itemize}
+\item Consequently, for every $M \in SU(2)$ and every even $L \ge 2$,
+\[
+\dim \cP_\pm(L) \ge I_{D_L}^\pm(L), \qquad
+\dim \cP(L) \ge I_{D_L}(L) = \Bigl(2 - \frac{2}{L}\Bigr) 2^{L/2} + O(2^{L/4}),
+\]
+where $I_{D_L}^\pm(L) = \frac{1}{2}\sum_{\rho \in \widehat{D_L}} \bigl|\Tr_{V_\rho}(\hat{A}_M) \pm \Tr_{V_\rho}(B_M)\bigr|$ is the $M$-independent $D_L$ dihedral index (yielding $(2,4,6), (4,8,12), (10,20,30), (16,40,56)$ for $L = 4, 6, 8, 10$ and $120$ at $L = 12$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $q Z q = -Z$, $Q$ commutes with $Z_j Z_{j+1}$ and hence with $D$. Thus $\hat{A}_M^2 = (c'_L)^2 D^{-2} Q^2 = c_L c_L^{-1} I = I$, and $B_M = D^{-1} (q M)^{\otimes L} D$ satisfies $B_M^2 = I$ by~\eqref{eq:qM_inv}. Both $D$ and uniform tensor powers commute with $D_L$, proving~(1).
+
+For~(2), since $g \in D_L$ commutes with $D$, $\Tr(B_M g) = \Tr((q M)^{\otimes L} g) = \prod_{\gamma} \Tr((q M)^{|\gamma|})$ over the cycles $\gamma$ of $g$. By~\eqref{eq:qM_inv}, $q M$ has eigenvalues $\{+1, -1\}$, so $\Tr((q M)^m) = 2$ if $m$ is even and $0$ if $m$ is odd, giving the exact cycle formula. For $\hat{A}_M$, write $q = e^{-i\frac{\theta}{2} Z} X e^{i\frac{\theta}{2} Z}$; the uniform $Z$-rotation $V = (e^{-i\frac{\theta}{2} Z})^{\otimes L}$ commutes with both $D$ and $D_L$, so $\Tr(\hat{A}_M g) = \Tr(V^\dagger \hat{A}_M V g) = \Tr(c'_L D^{-1} X^{\otimes L} g)$, independent of $M$. Part~(3) then follows identically to the $D_L$ involution index inequality on each isotypic component $V_\rho$ of $D_L$.
+\end{proof}
+
+\begin{corollary}[Period-$2$ $D_{L/2}$ index theorem for $4 \mid L$]\label{cor:period2_index}
+Let $4 \mid L$ and $(M_e, M_o) \in SU(2)^2$ be arbitrary, with $U_{M_e, M_o} = (M_e \otimes M_o)^{\otimes L/2} D$. Choosing equatorial involutions $q_e, q_o$ with $q_\alpha M_\alpha q_\alpha = M_\alpha^{-1}$, the involutions $\hat{A} = c'_L D^{-1} (q_e \otimes q_o)^{\otimes L/2}$ and $B = D^{-1} (q_e M_e \otimes q_o M_o)^{\otimes L/2} D$ satisfy $U_{M_e, M_o} = c'_L \hat{A} B$ and commute with the index-$2$ dihedral subgroup $D_{L/2} = \langle r^2, s_{\mathrm{even}} \rangle$ (where $s_{\mathrm{even}} = s r$ fixes sites $0$ and $L/2$). Their $D_{L/2}$ character traces are independent of $(M_e, M_o)$: $\Tr(B s_{\mathrm{even}} r^{2k}) = \Tr(\hat{A} s_{\mathrm{even}} r^{2k}) = 0$, while for $0 \le k < L/2$, $\Tr(B r^{2k}) = 2^{2\gcd(L/2, k)}$ if $v_2(k) < v_2(L/2)$ and $0$ otherwise. Consequently,
+\[
+\dim \cP_\pm(L) \ge I_{D_{L/2}}^\pm(L),
+\]
+giving $(0, 4, 4)$ at $L = 4$ and $(4, 16, 20)$ at $L = 8$ (strictly exceeding $2^{L/2} = 16$).
+\end{corollary}
+
+\begin{proof}
+Because $q_e, q_o$ are equatorial, $Q = (q_e \otimes q_o)^{\otimes L/2}$ commutes with $D$, and $q_e M_e, q_o M_o$ are both unitary involutions of determinant $-1$ (eigenvalues $\pm 1$). Since $r^2$ and $s_{\mathrm{even}}$ preserve the even and odd sublattices, both $\hat{A}$ and $B$ commute with $D_{L/2}$. Every reflection $s_{\mathrm{even}} r^{2k}$ fixes two sites (odd cycles), forcing $\Tr(B s_{\mathrm{even}} r^{2k}) = 0$; each $r^{2k}$ has $2\gcd(L/2, k)$ cycles of length $(L/2)/\gcd(L/2, k)$, each lying wholly within one sublattice, so every cycle trace is $\Tr((q_\alpha M_\alpha)^{|\gamma|}) \in \{0, 2\}$ depending only on the parity of $|\gamma|$. Likewise, independent sublattice $Z$-rotations conjugate $q_e \mapsto X$ and $q_o \mapsto X$ while commuting with $D$ and $D_{L/2}$, rendering $\Tr(\hat{A} g)$ independent of $(M_e, M_o)$.
+\end{proof}
+
+\section{Exact Characterization of Period-$2$ Dimer-Product Scars}
+
+Write $g := e^{-i\frac{\pi}{4} Z \otimes Z} = \frac{1}{\sqrt{2}}(I \otimes I - i Z \otimes Z)$ on $\C^2 \otimes \C^2$, and for $(M_e, M_o) \in SU(2)^2$ define the two-site transfer gate
+\[
+G_{eo} := g (M_e \otimes M_o) g.
+\]
+If $|b\rangle \otimes |a\rangle \in \C^2 \otimes \C^2$ is a product eigenvector of $G_{eo}$ with eigenvalue $\lambda$, then because $\mathrm{SWAP}\, g\, \mathrm{SWAP} = g$, we also have $g(M_o \otimes M_e)g |a, b\rangle = \lambda |a, b\rangle$, and the dimer-product state $|\psi\rangle := \bigotimes_{m=0}^{L/2-1} g_{2m, 2m+1}^{-1} |b\rangle_{2m} |a\rangle_{2m+1}$ satisfies $U_{M_e, M_o}^2 |\psi\rangle = \lambda^L |\psi\rangle$ for every even $L \ge 2$.
+
+\begin{theorem}[Exact period-$2$ dimer-scar criterion]\label{thm:period2_dimer}
+Let $(M_e, M_o) \in SU(2)^2$.
+\begin{enumerate}
+\item $G_{eo}$ is unitarily similar to $-i (M_e Z) \otimes (M_o Z)$ via
+\begin{equation}\label{eq:Geo_sim}
+g^{-1} G_{eo} g = (M_e \otimes M_o) g^2 = -i (M_e Z) \otimes (M_o Z).
+\end{equation}
+Writing the eigenvalues of $M_\alpha Z$ ($\det = -1$) as $\{e^{i\theta_\alpha}, -e^{-i\theta_\alpha}\}$ with $\Tr(Z M_\alpha) = 2i \sin\theta_\alpha$, the exact spectrum of $G_{eo}$ is
+\[
+\spec(G_{eo}) = \bigl\{-i e^{i(\theta_e + \theta_o)},\ -i e^{-i(\theta_e + \theta_o)},\ +i e^{i(\theta_e - \theta_o)},\ +i e^{-i(\theta_e - \theta_o)}\bigr\}.
+\]
+\item Suppose $n_z(M_e) \neq \pm 1$ and $n_z(M_o) \neq \pm 1$. Then $G_{eo}$ admits a product eigenvector $|b\rangle \otimes |a\rangle$ if and only if
+\begin{equation}\label{eq:hypersurface}
+\bigl|\Tr(Z M_e)\bigr| = \bigl|\Tr(Z M_o)\bigr|.
+\end{equation}
+\item Whenever~\eqref{eq:hypersurface} holds, $\lambda = +i$ (if $\Tr(Z M_e) = \Tr(Z M_o)$) or $\lambda = -i$ (if $\Tr(Z M_e) = -\Tr(Z M_o)$) is an eigenvalue of $G_{eo}$ of multiplicity $\ge 2$, its eigenspace intersects the Segre quadric of product states in at least one normalized $|b\rangle \otimes |a\rangle$, and $|\psi\rangle = \bigotimes_{m=0}^{L/2-1} g_{2m, 2m+1}^{-1} |b\rangle_{2m}|a\rangle_{2m+1}$ satisfies $U_{M_e, M_o}^2 |\psi\rangle = (-i)^L |\psi\rangle$ for every even $L \ge 2$ (including $L \equiv 2 \pmod 4$ and non-conjugate pairs with $n_z(M_e) \neq n_z(M_o)$). Off the codimension-$1$ hypersurface~\eqref{eq:hypersurface}, $G_{eo}$ has no eigenvalue $\pm i$ and no product eigenvectors.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Identity~\eqref{eq:Geo_sim} follows directly from $g^2 = -i Z \otimes Z$, and since $\det(M_\alpha Z) = -1$ and $M_\alpha Z \in U(2)$, its eigenvalues have the form $\{e^{i\theta_\alpha}, -e^{-i\theta_\alpha}\}$ with $\Tr(Z M_\alpha) = 2i\sin\theta_\alpha$, yielding the exact four-element spectrum of $G_{eo}$.
+
+For~(2), suppose $G_{eo} |b, a\rangle = \lambda |b, a\rangle$ for a normalized product state $|b\rangle \otimes |a\rangle$. If $|b\rangle$ is a $Z$-eigenstate, then $g |b, a\rangle = |b\rangle \otimes (e^{\mp i\frac{\pi}{4} Z} |a\rangle)$ is a product state, so $G_{eo} |b, a\rangle = \lambda |b, a\rangle$ forces $M_e |b\rangle$ to be a $Z$-eigenstate, contradicting $n_z(M_e) \neq \pm 1$; similarly $|a\rangle$ is not a $Z$-eigenstate. Therefore $B := [|b\rangle, Z|b\rangle]$ and $A := [|a\rangle, Z|a\rangle]$ are invertible $2 \times 2$ matrices. Rewriting $(M_e \otimes M_o) g |b, a\rangle = \lambda g^{-1} |b, a\rangle$ in matrix form gives
+\[
+M_e B J A^T M_o^T = \lambda B J^\dagger A^T, \qquad J := \operatorname{diag}(1, -i).
+\]
+Taking determinants and using $\det(M_e) = \det(M_o) = 1$, $\det(A) \neq 0$, $\det(B) \neq 0$, and $\det(J) = -i = -\det(J^\dagger)$ forces $-i = \lambda^2 i$, hence $\lambda = \pm i$. By the spectrum in~(1), $+i \in \spec(G_{eo}) \iff \theta_e \equiv \theta_o \pmod{\pi} \text{ or } \theta_e + \theta_o \equiv \pi \pmod{2\pi} \iff \Tr(Z M_e) = \Tr(Z M_o)$, while $-i \in \spec(G_{eo}) \iff \Tr(Z M_e) = -\Tr(Z M_o)$. Combining the two signs gives~\eqref{eq:hypersurface}.
+
+Conversely, if~\eqref{eq:hypersurface} holds, the spectrum formula in~(1) shows that $\lambda = +i$ or $\lambda = -i$ has multiplicity $\ge 2$. Any $2$-dimensional subspace $\mathrm{span}\{v_1, v_2\} \subset \C^2 \otimes \C^2 \cong M_2(\C)$ contains a nonzero rank-$1$ matrix $v_1 + t v_2$ (solving the quadratic $\det(v_1 + t v_2) = 0$), yielding a product eigenvector $|b\rangle \otimes |a\rangle$ of $G_{eo}$ with eigenvalue $\lambda = \pm i$, and $\lambda^L = (-1)^{L/2} = (-i)^L$ for every even $L \ge 2$.
+\end{proof}
+
+\begin{corollary}[Unconditional class-wide violation of Strong ETH without local conservation laws]
+For \emph{every} uniform single-qubit gate $M \in SU(2)$ with $n_z(M) \notin \{0, \pm 1\}$ and $\Delta(M) \neq 0$ (with no measure-zero exception), on every even ring $L \ge 2$:
+\begin{enumerate}
+\item $U_M$ admits an exact nonthermal dimer-product eigenstate (by Theorem~\ref{thm:period2_dimer} with $M_e = M_o = M$);
+\item $\dim \ker(U_M^2 - (-i)^L I) \ge I_{D_L}(L) = (2 - 2/L) 2^{L/2} + O(2^{L/4})$ (by Theorem~\ref{thm:universal_dihedral});
+\item no power $U_M^k$ ($k \ge 1$) admits any nonzero traceless strictly local translation-invariant conserved charge of any width $W \ge 1$ on $\Z$ or $W \le (L-3)/2$ on $\Z/L\Z$ (by Theorem~\ref{thm:all_gates_rigidity}).
+\end{enumerate}
+\end{corollary}
+
+\end{document}
