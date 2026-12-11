@@ -518,7 +518,15 @@ Caveats:
 * The remaining route is direct: Galois-ring Gauss sums plus a Weil bound on the Artin–Schreier–Witt cover of the conic.
   The constant 2 indicates the relevant cover has genus 1 per character. **Open; the only gap in Theorem N.**
 
-**Char-2 KR: the curve is found [structure lemma numerically identified; Weil step proved].**
+**RETRACTION (same session).** The "structure lemma" below is **false**. hfit.py computed matrix ranks with
+np.linalg.matrix_rank on galois arrays stacked by np.hstack, which gives ranks over the reals, not over F₂. So
+"solvable" meant nothing. A brute force over all β ∈ F_{Q²} at Q = 32 (beta2.py) finds **no** β with
+h_v(c) = Tr(β c) + const, for any of 10 tested v. The bullets below are kept only as a record. What survives:
+the conditional Weil computation (*if* the phase were an additive character, the bound would be exactly 2√Q),
+and the numerics (max·√Q → 1.99). The phase is genuinely of Galois-ring (Z/4) type. Status reverts to
+"char-2 KR conjectured, constant 2, open".
+
+**Char-2 KR: (retracted) curve identification.**
 * Because the odd part of the phase is constant, τ(c) := tr(U_cW(v))/tr(U_c) = κ_v·(−1)^{h_v(c)} with h_v: C → F₂.
 * **Structure lemma (fit):** h_v(c) = Tr_{F_{Q²}/F₂}(β_v·c) + const for some β_v ∈ F_{Q²}.
   The fit is an F₂-linear solve with ≈ 2k+1 unknowns. On C, c^{−1} = c^Q, so the c^{−1} term is redundant.
@@ -532,7 +540,7 @@ Caveats:
   **This matches the observed constant (max·√Q → 1.99) exactly.**
 * Numerics at Q = 8 and 16: (Q+1)⟨P⟩ takes values in Q(ζ_{Q+1}) (e.g. ±√3, ±3√3 at Q = 8), consistent with
   character sums over C.
-**Status of Theorem N:** reduced to the structure lemma, a purely algebraic statement about one Clifford trace.
+**Status of Theorem N:** (retracted) reduction to the structure lemma. Theorem N remains conditional on the char-2 KR bound.
 
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
