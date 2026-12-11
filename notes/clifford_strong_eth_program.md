@@ -442,6 +442,48 @@ the glider gives nothing, and one needs the non-glider sub-blocks: Weil (pairs, 
 Applies to the 4-layer circuit on all odd rings, including the self-reciprocal primes n = 11, 13, 19 (ord_n 2 even),
 for all O outside ker u^T.
 
+**Piece decomposition.** Assume g is semisimple and multiplicity-free on a block. This holds for all blocks f
+not dividing disc_λ χ_M(λ, y), i.e. for all but finitely many f. Then the block splits into irreducible
+F₂[g]-pieces of two kinds:
+* (a) self-dual pieces W ≅ F_{Q²}, with g = multiplication by ζ, ζ^{Q+1} = 1;
+* (b) pairs of mutually dual pieces, forming a Lagrangian pair: the monomial picture applies.
+For an irreducible piece, (★) is automatic: an invariant alternating form would make the piece self-dual.
+
+**Pair pieces are always good [proved].** Take a pair piece with label field F_{Q'} and g of order o.
+Lemma L gives ratio ≤ 2o/Q'. The Weil coset sums give a per-vector bound ≤ (2√Q' + 2)/o. So
+min(2o/Q', 2√Q'/o) ≤ 2Q'^{−1/4} for every o.
+
+**Self-dual pieces: char-2 Kurlberg–Rudnick bound [numerically verified; proof sketched].**
+* SL₂(F_Q) ⊂ Sp(W), and the Clifford representation restricted to it is the Steinberg representation (dim Q,
+  character −1 on non-split torus elements). It is linear for Q ≥ 8, since the Schur multiplier is trivial.
+* Steinberg restricted to the non-split torus C (order Q+1) contains each nontrivial character once.
+* A diagonal element ⟨ψ_χ|W(v)|ψ_χ⟩ = (Q+1)^{−1} Σ_{c∈C} χ̄(c)·tr(U_c W(v)). For c ≠ 1,
+  tr(U_c W(v)) = −i^{q_c(v)}, a Cayley-transform quadratic phase.
+* Writing i^{q} through two additive characters turns this into Weil sums on the conic C, giving
+  |⟨ψ_χ|W(v)|ψ_χ⟩| ≤ ~2/√Q. Still to do: the explicit algebraic form of the odd part of q_c.
+* Numerics (unitary_torus/kr.py, the exact Clifford for multiplication by a generator of C, all eigenvectors, all Paulis):
+  max |⟨P⟩| = 0.616, 0.577, 0.447, 0.334, 0.241 at Q = 4, 8, 16, 32, 64, against 2/√Q = 1, 0.707, 0.5, 0.354, 0.25.
+  The spectrum is nondegenerate. The bound holds and is nearly saturated.
+* If ⟨g⟩ ⊊ C, the g-eigenspaces are sums of C-character lines, so per-vector bounds in the C-eigenbasis still hold.
+
+**Theorem N (generic TI Clifford QCA, every odd ring) [proved modulo the char-2 KR step].**
+Assume χ_M(λ,y) is squarefree over F₂(y) and has no root λ = 1 (no local conserved quantity).
+Let d = the smallest degree of a factor of y^n − 1 other than y+1, and assume d is larger than s + O(1) and larger than
+the degrees of the finitely many bad factors.
+Then **there is an eigenbasis of U in which every eigenvector satisfies |⟨O⟩| ≤ C·L³·2^{−d/4} for every
+non-identity Pauli of width s.** The basis is built as follows:
+* Eigenspaces with d_E ≥ L³: Haar-typical vectors, controlled by Lemma K + good pieces + Lévy.
+* Eigenspaces with d_E < L³: the product basis, controlled per vector. Every piece meeting O then has order
+  o ≥ Q/L³, because a small-order piece would force d_E ≥ Q/o. So the per-vector Weil/KR bounds apply.
+For n prime, d = ord_n(2) ≥ log₂ n, so the error → 0 on all large prime rings.
+**Contrast with the no-go:** on power-of-two rings every eigenbasis fails at some finite range. On odd rings (generic
+M) a thermal eigenbasis exists. Ring arithmetic decides strong ETH for TI Clifford circuits.
+Caveats:
+* "Some eigenbasis", not every one.
+* Non-generic M (repeated eigenvalues, an eigenvalue 1) is excluded.
+* The char-2 KR step needs its algebraic write-up.
+* For the 4-layer circuit, check squarefreeness of χ_M (the glider factor λ + y is simple; the rest is untested).
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
