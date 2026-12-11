@@ -107,7 +107,7 @@ For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t 
 * Open lemmas: (A) invisibility of the low-codim cosets to light Paulis; (B) codim(M^t − I) ≥ 2log₂T + Ω(L)
   for all other t (2-adic rank pattern 2, L/2+2, L+2, … on power-of-two rings).
 
-### C7'. Proof of typical-eigenbasis strong ETH on power-of-two rings (added later in session)
+### C7'. Proof of typical-eigenbasis strong ETH on power-of-two rings (added later in session; unconditional for unipotent QCAs, Lemma C)
 Setting: translation-invariant Clifford QCA M ∈ Sp(R_q), R_q = F₂[y]/(y^q−1), q = 2^a cells, L = mq sites.
 c_t := codim Fix(M^t) = rank(M^t − I). Clifford trace formula: |tr C|² ∈ {0, 2^{dim Fix S}}; tr C ≠ 0 iff C fixes
 every symplectically fixed Pauli with sign +, so the Paulis O with tr(U^t O) ≠ 0 form one coset Q_t + Im(M^t − I).
@@ -130,7 +130,24 @@ d_E ≥ (1−S₀)2^L/T and |tr(P_E O)|/d_E ≤ T·2^{−(q−s)/2}/(1−S₀). 
 plus a union bound give, w.h.p., |⟨ψ|O|ψ⟩| ≤ C q 2^{−(q−s)/2} for every eigenvector and every Pauli of width
 s ≤ (1−ε)q cells.
 * S₀ ≈ 0.50 exactly for V_a/V_b and the 4-layer circuit at L = 32, 64, 128 (the half-period term gives 1/2).
-  A general proof needs the ranks at the top 2-adic levels. **[open]**
+
+**Lemma C (S₀ bound, unipotent case) [proved].** Assume χ_M|_{y=1} = (λ+1)^{2m}. Then for q ≥ 4log₂(4L)+8,
+S₀ ≤ 2^{−1/2} + 4L·2^{−q/4} < 0.8, so the Theorem above holds unconditionally.
+*Proof.* Work over the DVR A = F₂[[u]], u = y−1 (R_q = A/u^q; M is defined over F₂[y^±] ⊂ A, independent of q).
+N = M − I. Let g(k) := min valuation of the entries of N^k. Entries of a product give g(k₁+k₂) ≥ g(k₁)+g(k₂).
+(1) Period: N mod u is nilpotent (unipotence), so N^{2m} ≡ 0 mod u, g(2m) ≥ 1, g(2mj) ≥ j; with
+    (I+N)^{2^b} = I + N^{2^b} this gives T ≤ 4mq = 4L, T a power of two, g(T) ≥ q and g(T/2) < q.
+(2) Rank from one entry: if some entry of N^k has valuation g < q, the column x = N^k e_j has annihilator
+    u^{q−g} in R_q^{2m}, so dim_F₂ (R_q·x) = q − g and rank_F₂(N^k mod u^q) ≥ q − g.
+(3) Top levels: superadditivity gives g(T/2^k) ≤ g(T/2)/2^{k−1} < q/2^{k−1}, so for k ≥ 2,
+    c_t ≥ q(1 − 2^{1−k}) ≥ q/2 for every t with v₂(t) = log₂T − k (c_t depends only on v₂(t), Lemma B).
+(4) Sum: level k contains 2^{k−1} values of t. Level 1 contributes 2^{−c_{T/2}/2} ≤ 2^{−1/2}; levels k ≥ 2
+    contribute ≤ Σ_k 2^{k−1}2^{−q/4} ≤ T·2^{−q/4} ≤ 4L·2^{−q/4}. ∎
+This explains the observed rank pattern (2, ≳L/2, ≳L, …): the half-period level is the only one that can be
+small, and the "halving" of g is forced by submultiplicativity. Matches V_a/V_b and the 4-layer circuit.
+Remaining for the general (non-unipotent) case: split R^{2m} over A by Hensel into the unipotent part and the
+part with eigenvalues ≠ 1 mod u; on the latter M^t − I is invertible unless an odd order divides t, which
+should only multiply T by a bounded odd factor. Not yet written out. **[expected routine; open]**
 * For other ring sizes T can be exponentially large (4088 at L = 28). Numerics are fine, but a proof would
   need Weil-type cancellation (cf. Tsuji). **[open]**
 * Caveat: Lemma A makes even a conserved local Pauli average to ≈ 0 in every eigenspace. Typical-basis ETH
