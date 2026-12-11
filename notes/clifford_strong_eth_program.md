@@ -648,6 +648,35 @@ was checked exactly at Q = 8, 16 via homomorphy.
 every odd ring whose nontrivial cyclotomic factors all have degree ≥ d ≫ s + log L, an eigenbasis in which all
 width-s Paulis satisfy |⟨O⟩| ≤ C L³ 2^{−d/4}. On power-of-two rings, every eigenbasis fails (C6).
 
+**Honest reframing of Theorems J/M/N ("some eigenbasis").** When eigenspaces are large, a Haar basis is thermal
+as soon as tr(P_E O)/d_E is small. Even U = I passes: the whole space is one eigenspace. So "∃ thermal eigenbasis"
+carries real content only in the small eigenspaces. The physically meaningful target is Tsuji's: **every**
+eigenbasis, i.e. ‖P_E O P_E‖ small for every E. The same remark covers the conserved-Pauli case: a typical basis
+can hide a conservation law (as noted at C7'), so "item 2" is not a good iff-question for the weak notion.
+
+**Toward every-eigenbasis strong ETH on prime rings (Theorem O, conditional).**
+* Off-diagonal KR (numerics, offd.py): on the norm-one torus piece, max_{χ≠χ'} |⟨ψ_χ|P|ψ_χ'⟩|·√Q =
+  1.87, 1.94, 1.97, 1.98 at Q = 16, 32, 64, 128. So off-diagonal elements also obey ≤ 2/√Q. Proof open: it is a
+  two-variable character sum.
+* Piece structure for 2m = 4 on self-reciprocal blocks. Irreducible self-dual unitary pieces have **odd** K-degree
+  (unitary tori of type q₀^{n_i} + 1 need n_i odd). So a block splits as [1, 3], [1, 1, 1, 1], [2, 2] (dual pairs),
+  and so on. A single-piece block is impossible. Random 4-layer circuits at n = 11, 13, 19 show exactly these patterns
+  (irr.py).
+* For a [1, 3] block (K-dims 1 and 3, torus orders o₁ | q₀+1 and o₃ | q₀³+1):
+  d_E ≤ 2^m · o₁ · m₁ · m₃, where the m_i = (q₀^{k_i} + 1)/o_i are the piece multiplicities.
+  For O with nonzero 3-piece component, every product-basis matrix element in E is ≤ 2q₀^{−3/2}. Hence
+  ‖P_E O P_E‖ ≤ 2^{m+1}·m₁m₃·(q₀+1)·q₀^{−3/2} ≈ 2^{m+1}·m₁m₃·q₀^{−1/2} → 0, **for every eigenvector of every eigenbasis**.
+* Example (o13.py): a random 4-layer circuit at n = 29 (d = 28, q₀ = 2^{14}) has orders o₁ = (q₀+1)/5 and
+  o₃ = (q₀³+1)/5, so m₁ = m₃ = 5. The bound ≈ 2^{3}·25·2^{−7} ≈ 1.6 is not yet effective at n = 29. It becomes
+  effective once q₀ ≫ (2^{m+1}·m₁m₃)², i.e. on larger prime rings, if the multiplicities stay bounded.
+* Conditions still to be secured:
+  (a) a proof of off-diagonal KR;
+  (b) bounded piece multiplicities along a ring family (an arithmetic condition on the orders of the eigenvalues);
+  (c) a rank check that every width-s Pauli has a nonzero 3-piece component. The exceptional O live in the
+      1-piece; gliders are an example.
+If (a)–(c) hold, this answers Tsuji's open question (a translation-invariant model with strong ETH in every eigenbasis)
+**positively** for TI Clifford QCAs on suitable prime rings, while the power-of-two rings stay negative (C6).
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
