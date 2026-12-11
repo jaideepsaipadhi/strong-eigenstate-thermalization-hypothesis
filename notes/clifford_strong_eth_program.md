@@ -561,6 +561,18 @@ and the numerics (max·√Q → 1.99). The phase is genuinely of Galois-ring (Z/
 **Status:** char-2 KR, and with it Theorem N, is proved *modulo the structure lemma*, which is now a clean,
 exactly-verified identity for a single Clifford trace.
 
+**Structure lemma, fully explicit [exact fits].** Only g_v := γ_v + γ̄_v ∈ F_Q is determined, because
+γ ↦ Tr(γt) on T₁ = {t : t + t̄ = 1} is fixed modulo F_Q. Extracting it for 15 v's at Q = 32 gives **g_v = N(v)
+exactly** (gv.py; ratios against N^{−1}, N², √N and v² + v̄² are all non-constant). Equivalently:
+  tr(U_c W(v)) = tr(U_c)·κ_v·(−1)^{ω(θ₀ t v, v)},   t = c/(1+c),  ω(x,y) = Tr(x ȳ),  any θ₀ with θ₀ + θ̄₀ = 1.
+So the even part of the trace phase is the symplectic form evaluated on the Cayley-transformed vector. This is
+the exact char-2 analogue of the odd-characteristic formula ψ(½ω(κ(g)v, v)).
+The odd part is ω(tv, v) = Tr_{F_Q}(N(v)), constant (proved earlier). The even part is ω(θ₀tv, v), where θ₀ picks out
+the "half" that char 2 cannot divide by.
+Proof plan: a lift of g ↦ U_g with this Cayley trace formula should be exactly the Gurevich–Hadani char-2 Weil
+representation (0808.1664), restricted to the torus. Their formula for tr(ρ(g)π(v)) for g − 1 invertible would
+then finish it. Not yet checked against their paper.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
