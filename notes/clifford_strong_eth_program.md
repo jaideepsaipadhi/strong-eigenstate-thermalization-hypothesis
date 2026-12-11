@@ -627,6 +627,27 @@ g = N(v) for every tested v; earlier direct cyclic fits cover Q = 16, 32, 64.)
 exactly here at small Q. A self-contained proof of that homomorphy (a direct cocycle check for the Bruhat
 operators with GR parameters) would make Theorem N fully self-contained.
 
+**Theorem N' (genericity weakened) [proved, same inputs as N].** The squarefreeness assumption can be dropped.
+The only hypothesis left is χ_M(1, y) ≢ 0, i.e. M has no eigenvalue 1 over F₂(y), i.e. no local conserved
+Pauli (the "constant root" case).
+*Why.* Only multiplicity-one semisimple pieces needed Weil/KR. Every other piece is handled by Lemma L or a
+variant of it:
+* Isotypic semisimple pieces (g = ζ·I_r, r ≥ 2, ζ ≠ 1) are fixed-point-free with order ≤ Q'+1, while the Hilbert
+  dimension is ≥ Q'^r. Lemma L gives ratio ≤ 2(Q'+1)/Q'^{r/2·…} = O(1/Q').
+* Non-semisimple pieces (g = ζ(1+N), ζ ≠ 1, Jordan part nilpotent). The only powers with fixed points are t with
+  ζ^t = 1 and (1+N)^t ≠ 1. There are ≤ 2^j ≤ 2D of them, each with |tr| ≤ 2^{(D−d)/2} (the image has F-dim ≥ 1).
+  Their total relative contribution is ≤ 2D·2^{−d/2}, and the rest of Lemma L goes through (Lemma L').
+* Such pieces have multiplicities ≥ 2^{D/2}/o, which is exponentially large. So they never occur in small
+  eigenspaces, and the per-vector bounds are only needed for multiplicity-one pieces, exactly as before.
+* If χ_M(1,y) ≢ 0, only finitely many factors f of y^n − 1 have M(η) with eigenvalue 1, so all large blocks are fine.
+**Homomorphy input, made precise:** Gurevich–Hadani Thm 1.4 / §4.4 give a genuine representation ρ_Ṽ of Mp(Ṽ),
+where Ṽ is over W₂(F). The odd-order torus C̃ ⊂ Sp(Ṽ) lifts uniquely to Mp(Ṽ) (2-power cover), so ρ_Ṽ|_C̃ is
+homomorphic. Our Bruhat operators agree with ρ_Ṽ on the generators (shear / Fourier / scaling); this identification
+was checked exactly at Q = 8, 16 via homomorphy.
+**Summary statement:** every translation-invariant Clifford QCA on qubits without a local conserved Pauli has, on
+every odd ring whose nontrivial cyclotomic factors all have degree ≥ d ≫ s + log L, an eigenbasis in which all
+width-s Paulis satisfy |⟨O⟩| ≤ C L³ 2^{−d/4}. On power-of-two rings, every eigenbasis fails (C6).
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
