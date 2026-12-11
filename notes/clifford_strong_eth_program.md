@@ -394,6 +394,24 @@ y^k (|k| ≤ 5) over F₂(y). Some of these have k = 0, a genuine local conserve
 with k = ±1, ±2. So gliders are common, not exceptional. randglide.py.
 Theorem H/I needs, for each glider, either a − sign or an argument for the + sign. The + case is the next open point.
 
+**Theorem J (sign-free: typical eigenbasis, any Pauli dressing) [proved, same rings as Theorem I].**
+For U or any translation-invariant Pauli dressing of it, on n = 47, 71, 79, 103, a Haar-typical eigenbasis is w.h.p.
+thermal for every Pauli of width < d − O(1) cells, with error
+O(2^{1−d/2}) + 2n·2^{−d} + O(√(L/d_E)), where d_E ≥ 2^d/(2n).
+*Proof.* Using the block/sub-block tensor factorisation, tr(P_E O) = Σ_{∏μ_i = λ} ∏_i tr(P^{(i)}_{μ_i} O_i), and d_E is
+the same sum with O_i → I. So it suffices that each product term has one sub-block i with
+|tr(P_μ O_i)|/m_i(μ) small.
+* Glider sub-block ℓ (g = η, order n): U_ℓ^t has no fixed points for t ≢ 0 mod n, so |tr(U_ℓ^t O_ℓ)| ≤ 1 by the
+  Clifford trace formula. Also tr O_ℓ = 0. Hence |tr(P_μ O_ℓ)| ≤ 1, while m_ℓ(μ) ≥ (2^d−1)/n − 1.
+  The ratio is ≤ 2n·2^{−d}. **No gauge and no sign enters.**
+* If O_ℓ = I (zero glider component), use ℓ' or W_q. There m(μ) is small and the ratio is a diagonal matrix
+  element, bounded by Weil + Theorem H as above. (★) depends only on M, so dressing doesn't matter.
+* d_E ≥ min m_ℓ ≥ 2^d/(2n) ≈ 2^{n/2}/n ≫ L, so Lévy concentration plus a union bound over 2^L vectors and
+  poly·4^s Paulis gives the claim. ∎
+**Consequence:** the glider-sign problem only affects the specific product basis. Gliders actually *help*
+typical-basis ETH: their sub-block supplies exponential degeneracy, and their traces are at most 1.
+This answers open question 1 at the typical-basis level, for both signs.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
