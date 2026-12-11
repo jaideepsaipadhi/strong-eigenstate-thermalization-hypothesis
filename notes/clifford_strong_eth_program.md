@@ -107,6 +107,35 @@ For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t 
 * Open lemmas: (A) invisibility of the low-codim cosets to light Paulis; (B) codim(M^t − I) ≥ 2log₂T + Ω(L)
   for all other t (2-adic rank pattern 2, L/2+2, L+2, … on power-of-two rings).
 
+### C7'. Proof of typical-eigenbasis strong ETH on power-of-two rings (added later in session)
+Setting: translation-invariant Clifford QCA M ∈ Sp(R_q), R_q = F₂[y]/(y^q−1), q = 2^a cells, L = mq sites.
+c_t := codim Fix(M^t) = rank(M^t − I). Clifford trace formula: |tr C|² ∈ {0, 2^{dim Fix S}}; tr C ≠ 0 iff C fixes
+every symplectically fixed Pauli with sign +, so the Paulis O with tr(U^t O) ≠ 0 form one coset Q_t + Im(M^t − I).
+
+**Lemma A [proved].** If c_t ≤ q − s − 1, then tr(U^t O) = 0 for every non-identity Pauli O of width ≤ s cells.
+*Proof.* Fix(M^t) and Im(M^t−I) = Fix(M^t)^⊥ are R_q-submodules. The sign character of U^t on Fix(M^t) is
+translation invariant (U commutes with τ), so τQ_t − Q_t ∈ Im(M^t−I). Hence, for O in the coset,
+τO − O ∈ Im(M^t−I). A nonzero vector w of width ≤ s+1 generates R_q·w of F₂-dimension
+q − deg gcd(y^q−1, w) ≥ q − s > c_t. So τO = O, and a translation-invariant O of width < q is the identity. ∎
+Consequence: for every t, either tr(U^t O) = 0, or c_t ≥ q − s and |tr(U^t O)| ≤ 2^{L−(q−s)/2}.
+
+**Lemma B [proved].** det(λ²−A²) = χ_A(λ)², so over F₂ χ_{A²}(μ) has the squared coefficients. Iterating,
+χ_{M^q} has coefficients c_k(y)^q = c_k(y^q) = c_k(1) on R_q. By Cayley–Hamilton, M^q is annihilated by the
+constant polynomial χ_M|_{y=1}, so the period T = O(q) (T | 4q if χ_M|_{y=1} = (λ+1)⁴). In the unipotent case,
+M^{2^b s} − I = N^{2^b}·(unit) with N = M − I and s odd, so c_t depends only on v₂(t). Light cone:
+c_{2^b} ≥ q − 2r2^b − 1 (no constant root, so no local Pauli is fixed).
+
+**Theorem [proved, conditional on S₀ ≤ 1 − δ].** With S₀ := Σ_{t≠0: tr U^t ≠ 0} 2^{−c_t/2}, every eigenspace has
+d_E ≥ (1−S₀)2^L/T and |tr(P_E O)|/d_E ≤ T·2^{−(q−s)/2}/(1−S₀). For a Haar-typical eigenbasis, Lévy concentration
+plus a union bound give, w.h.p., |⟨ψ|O|ψ⟩| ≤ C q 2^{−(q−s)/2} for every eigenvector and every Pauli of width
+s ≤ (1−ε)q cells.
+* S₀ ≈ 0.50 exactly for V_a/V_b and the 4-layer circuit at L = 32, 64, 128 (the half-period term gives 1/2).
+  A general proof needs the ranks at the top 2-adic levels. **[open]**
+* For other ring sizes T can be exponentially large (4088 at L = 28). Numerics are fine, but a proof would
+  need Weil-type cancellation (cf. Tsuji). **[open]**
+* Caveat: Lemma A makes even a conserved local Pauli average to ≈ 0 in every eigenspace. Typical-basis ETH
+  can hold despite local conservation laws, so it is physically weaker than nondegenerate strong ETH.
+
 ### C8. Can the window be made arbitrarily large? **[open]**
 * Best certified window: 5 (C5).
 * Depth-6 survivors have no detected obstruction to window 6, but their single-site observables already have
@@ -116,7 +145,11 @@ For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t 
   ≈ 2k. That is the starting point for a perturbative "uniform local non-purity" result (not pursued yet).
 
 ## D. Novelty check (2026-12-11)
-* **Tsuji, arXiv:2611.22391** (Nov 2026): strong ETH for *Singer-cycle* brickwork Clifford circuits
+* **Tsuji, arXiv:2611.22391** (Nov 2026; read in full): not translation invariant (an endpoint gate, L-dependent
+  coefficients); nondegenerate spectrum (Singer cycle, U^{2^L+1} = I); Pauli matrix elements ≤ 2√D/(D+1) via
+  mixed character sums (Weil). He lists a translation-invariant strong-ETH model as an **open question** (his
+  Sec. VI). Our C6 answers it in the negative for Clifford QCAs. He has no typical-eigenbasis result.
+  Strong ETH for *Singer-cycle* brickwork Clifford circuits
   (symplectic matrix irreducible of maximal order 2^L+1; not translation invariant). Closest prior work.
   Our results concern translation-invariant QCAs, where strong ETH provably fails (C6). This is complementary;
   their setting avoids the degeneracies that drive our counterexamples.
