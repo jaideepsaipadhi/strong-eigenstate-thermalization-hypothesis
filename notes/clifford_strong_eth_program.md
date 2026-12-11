@@ -590,6 +590,19 @@ It builds GR(4,k) by a Graeffe lift, uses Teichmüller phases i^{Tr₄(γ̂â²)
   Then μ̃ + μ̃' = 1 + 2μ exactly, the quadratic coefficient becomes 1 + 2τ₀, and the trace ratio reduces to checking
   that Tr₄(μ̃ŷ₀²) − Tr₄(τ̂₀²ŷ₀²) − 2Tr(τ₀^{3/2}y₀) is affine in τ₀. That is a finite Galois-ring identity, still to do.
 
+**Structure lemma = (A) + (B) [A proved; B exact numerically].**
+* Lift comparison [proved]. g = c has no fixed vectors, so every lift W(p)U^B_c of g equals ±W(q)U^B_cW(q) with
+  q = (1+c)^{−1}p. Such a conjugation multiplies the trace ratio by (−1)^{ω(q,v)} and leaves tr(U) unchanged. So for
+  the cyclic (homomorphic) lift U_c ∝ W(p_c)U^B_c:
+    τ_c(v) = ± τ^B_c(v)·(−1)^{ω(q_c, v)},  with q_c = (1+c)^{−1}p_c.
+* (A) τ^B_c(v) is affine in τ₀. Proved by the Bruhat/Galois-ring computation above; exact numerics at Q = 8, 16.
+* (B) **q_c is F₂-affine in τ₀.** Exact: 0 affine violations at Q = 8 and Q = 16 (qtest.py). p_c itself is *not*
+  affine; dividing by 1+c is what makes it affine. q_c is not F_Q-semilinear (it is not a single Frobenius twist
+  of τ₀), just F₂-affine.
+* (A) + (B) ⇒ structure lemma ⇒ (Weil, proved) char-2 KR ⇒ Theorem N.
+* **Remaining:** prove (B). It says the 2-cocycle of the Bruhat lifts on C is the coboundary of a cochain that is
+  affine in the Cayley coordinate. The natural proof is the GR(4,2k) homomorphic lift (Gurevich–Hadani-type).
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
