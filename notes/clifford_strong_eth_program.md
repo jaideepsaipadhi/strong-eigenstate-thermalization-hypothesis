@@ -518,6 +518,22 @@ Caveats:
 * The remaining route is direct: Galois-ring Gauss sums plus a Weil bound on the Artin–Schreier–Witt cover of the conic.
   The constant 2 indicates the relevant cover has genus 1 per character. **Open; the only gap in Theorem N.**
 
+**Char-2 KR: the curve is found [structure lemma numerically identified; Weil step proved].**
+* Because the odd part of the phase is constant, τ(c) := tr(U_cW(v))/tr(U_c) = κ_v·(−1)^{h_v(c)} with h_v: C → F₂.
+* **Structure lemma (fit):** h_v(c) = Tr_{F_{Q²}/F₂}(β_v·c) + const for some β_v ∈ F_{Q²}.
+  The fit is an F₂-linear solve with ≈ 2k+1 unknowns. On C, c^{−1} = c^Q, so the c^{−1} term is redundant.
+  It is overdetermined at Q = 32 (32 equations) and Q = 64 (64 equations; four v's), and solvable in every case.
+  hfit.py. (Q = 16 is underdetermined and not evidence.) **Proof of the structure lemma: open.**
+  It should follow from the Cayley-form expression of tr(U_gW(v)) together with the constant odd part.
+* **Given the lemma, the char-2 KR bound follows:** (Q+1)·⟨ψ_χ|W(v)|ψ_χ⟩ = κ'·Σ_{c∈C∖1} χ̄(c)·ψ(Tr_{F_Q}(β c + β̄ c^{−1})).
+  This is a twisted Kloosterman sum on the anisotropic torus. On the conic C ≅ P¹_{F_Q}, the phase function
+  βc + β̄/c has two simple poles (the conjugate pair at infinity), and χ is tamely ramified at the same two points.
+  So Weil gives |Σ| ≤ (1 + 1 + 2 − 2)√Q = 2√Q, hence |⟨ψ_χ|W(v)|ψ_χ⟩| ≤ (2√Q + 1)/(Q+1).
+  **This matches the observed constant (max·√Q → 1.99) exactly.**
+* Numerics at Q = 8 and 16: (Q+1)⟨P⟩ takes values in Q(ζ_{Q+1}) (e.g. ±√3, ±3√3 at Q = 8), consistent with
+  character sums over C.
+**Status of Theorem N:** reduced to the structure lemma, a purely algebraic statement about one Clifford trace.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
