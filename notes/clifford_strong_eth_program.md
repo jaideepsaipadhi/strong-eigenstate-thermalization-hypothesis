@@ -282,12 +282,35 @@ typical-basis averaging), except those whose pair factor is the trivial-characte
 * If d_E is small, *every* eigenbasis is fine: |⟨Ψ|O|Ψ⟩| ≤ ‖P_E O P_E‖ ≤ d_E·max entry.
 
 **Status.** For m ≥ 2, the open core now reduces to:
-(a) a rigorous gauge lemma (Z/4 lifting in characteristic 2);
+(a) gauge lemma: now proved, see below;
 (b) self-reciprocal (unitary-torus) blocks, which need the analogous sums over norm-one tori
     (Gauss-sum evaluations should work);
 (c) whether local O can have b' = 0, which would make the trivial-character vectors genuine non-thermal
-    exceptions. Each ring has only O(2^m) such vectors.
+    exceptions (see the correction below: they are a ~1/o fraction).
 Numerics are not informative at reachable sizes: the smallest pair ring is n = 7 with d = 3, where 3/√8 ≈ 1.
+
+**Gauge lemma [proved] (replaces the sketch above).** Let 𝒬 be the Z/4-module of Z/4-valued quadratic functions
+on the label space V. Diagonal Cliffords are e^{iθ}·i^{Q(x)} with Q ∈ 𝒬. A pair-block Clifford is
+U|x⟩ = ω(x)|gx + b⟩. Since g − I is invertible, conjugating by X^c with (g−I)c = b removes b, leaving
+U = e^{iθ} D_Q Perm_g. Conjugating by D_r replaces Q with Q + (r∘g − r).
+The group ⟨g⟩ has odd order o, and o is invertible mod 4. So the averaging idempotent e = o^{−1}Σ_k (g^*)^k splits
+𝒬 = 𝒬^g ⊕ (g^* − 1)𝒬, and Q can be gauged to its invariant part Q^g. Structure of Q^g:
+* Its mod-2 part is a g-invariant linear form. That form is 0, because g has no eigenvalue 1.
+* So Q^g = 2q with q a g-invariant F₂ quadratic form, i.e. (−1)^{q} is **constant on orbits**.
+* Hence U ≅ e^{iθ}·(orbit-constant sign)·Perm_g, and D_Q^g commutes with Perm_g.
+* Invariant alternating forms exist exactly when ζ_iζ_j = 1 for some pair of eigenvalues. This happens in the
+  split m = 1 case (ζ, ζ^{−1}), but the residual sign is orbit-constant, so it doesn't matter.
+Proposition G therefore holds without the sketch: eigenvectors are characters on orbits (twisted by the orbit
+sign), and the matrix elements are the same Weil/Kloosterman sums.
+
+**Correction (exceptional vectors).** The trivial-character vectors are ψ_{1,C} for each orbit C, tensored with
+*anything* in the other blocks. So they are a fraction ≈ 1/o of all eigenvectors, not O(2^m).
+On them, ⟨X^aZ^{b'}⟩ = (1/o)·Σ_{y∈C, y+a∈C}(−1)^{b'·y}, which is ≈ 1 when b' = 0.
+Here b' = b + B_r(a,·), where r = gauge solution (r is not local).
+**Open (decisive):** is b + B_r(a,·) ≠ 0 for every local (a,b)? If yes, Prop. G gives thermal product eigenbases on
+those rings. If some local O has b' = 0, those vectors are genuine non-thermal eigenstates in the product basis.
+Even then they need not violate strong ETH for every basis: it depends on whether they sit in large eigenspaces
+that can be rotated.
 
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
