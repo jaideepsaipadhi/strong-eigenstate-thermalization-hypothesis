@@ -603,6 +603,30 @@ It builds GR(4,k) by a Graeffe lift, uses Teichmüller phases i^{Tr₄(γ̂â²)
 * **Remaining:** prove (B). It says the 2-cocycle of the Bruhat lifts on C is the coboundary of a cochain that is
   affine in the Cayley coordinate. The natural proof is the GR(4,2k) homomorphic lift (Gurevich–Hadani-type).
 
+**STRUCTURE LEMMA PROVED (modulo homomorphy of the Galois-ring Bruhat lift).** Code: grhom.py.
+*Lift.* Take the Teichmüller lift c̃ = ã + θ̃b̃ ∈ GR(4,2k) = GR(4,k)[θ̃] of c; it equals (any lift)^{Q²}. Then
+U_c := F·P_{μ̃}·F·S_λ·P_{μ̃'}·F, where μ̃ = ã/b̃, μ̃' = μ̃ + 1, λ = b^{−1} are taken in GR(4,k) and
+P_γ = diag(i^{Tr₄(γ â²)}).
+Exact checks at Q = 8, 16: it implements g (6/6) and is homomorphic on C up to scalars (8/8 random products).
+This is the expected restriction of the Gurevich–Hadani homomorphism Sp(Ṽ) → ASp(V) over W₂ (0808.1664, §1.5).
+By H¹(C, V) = 0 (|C| odd), any homomorphic lift equals the cyclic lift up to one fixed Pauli conjugation, which
+multiplies τ_c(v) by a c-independent sign.
+*Computation.* Write v = (x₀, y₀), so N(v) = x₀² + x₀y₀ + ny₀², and set τ₀ = (1+a)/b.
+* tr(U_cW(v)) ∝ Σ_a i^{E(a)} with E(a) = Tr₄((μ̃ + μ̃' + 2λ̂)â²) + 2Tr(a(x₀ + (λ+μ')y₀)) + Tr₄(μ̃'ŷ₀²).
+* μ̃ + μ̃' + 2λ̂ = 1 + 2τ̂₀, so the quadratic part is Tr₄(â²) + 2Tr(√τ₀·a). Completing the square
+  (Tr₄((a+e)^²) = Tr₄(â²) + Tr₄(ê²) + 2Tr(ae)) gives the phase i^{−Tr₄(ê²)} with e = x₀ + (1+τ₀)y₀ + √τ₀.
+* Divide by the v = 0 value i^{−Tr₄(τ̂₀)}.
+* Use the exact GR norm relation ã(ã+b̃) + ñb̃² = 1. It gives μ̃ = (τ̃₀² − ñ)(1 + 2τ̃₀), hence
+  μ̃' = 1 + τ̃₀² − ñ + 2(τ₀³ + nτ₀). Also τ̃₀² = τ̂₀² mod 4.
+* All τ̂₀²ŷ₀² terms cancel, and all τ₀³y₀² terms cancel (2 ≡ −2). What is left is
+    τ_c(v) = const_v · (−1)^{Tr_{F_Q}(N(v)·τ₀)}.
+This is exactly the numerically found g_v = N(v). ∎ (Numerics confirm the final formula: grhom.py at Q = 8, 16 gives
+g = N(v) for every tested v; earlier direct cyclic fits cover Q = 16, 32, 64.)
+**⇒ char-2 Kurlberg–Rudnick:** |⟨ψ_χ|W(v)|ψ_χ⟩| ≤ 2√Q/(Q+1), by Weil on the conic (see above).
+**⇒ Theorem N holds.** Its remaining external input is the homomorphy of the GR lift: GH's construction, verified
+exactly here at small Q. A self-contained proof of that homomorphy (a direct cocycle check for the Bruhat
+operators with GR parameters) would make Theorem N fully self-contained.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
