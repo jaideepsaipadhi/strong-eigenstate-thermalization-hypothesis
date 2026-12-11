@@ -484,6 +484,25 @@ Caveats:
 * The char-2 KR step needs its algebraic write-up.
 * For the 4-layer circuit, check squarefreeness of χ_M (the glider factor λ + y is simple; the rest is untested).
 
+**Char-2 KR step: what was established [partial].**
+* |⟨ψ_χ|W(v)|ψ_χ⟩| depends on v only through N(v) ∈ F_Q*. Reason: C acts transitively on each norm circle, and the
+  conjugation signs do not depend on c.
+* The odd part of the trace phase is constant in c. Writing tr(U_cW(v)) via W(u)U_cW(u)† with u = (c^{−1}−1)^{−1}v,
+  the odd part of the Pauli cocycle is the symplectic form ⟨c^{−1}u, u⟩ = Tr_{F_Q}(N(u)(c + c^{−1})).
+  Since N(u) = N(v)/(c + c^{−1}), this equals Tr_{F_Q}(N(v)), independent of c.
+* Numerics (phase.py, Q = 32) agree: tr(U^jW(v))/tr(U^j) = ±i·(−1)^{Tr(N(v)/(c+c^{−1}))}·(residual sign).
+  The residual sign is **not** an F_Q-additive character of any simple rational function of s = c + c^{−1}
+  (brute force over β·w(s) for six candidate w). It is a genuinely Z/4 (Galois-ring) phase.
+* So the needed estimate is a mixed character sum over the conic C of the form Σ_c χ̄(c)·i^{Tr₄ R(ĉ)},
+  with R rational in Teichmüller coordinates of GR(4, k).
+  - Route: the Schrödinger model on L²(F_Q) w.r.t. the Lagrangian F_Q ⊂ F_{Q²}, Bruhat-decomposed kernels with
+    Galois-ring Gauss sums, then a Weil bound for Artin–Schreier–Witt covers of the conic (cf. Kumar–Helleseth–
+    Calderbank for polynomial sums over GR(4, k)).
+* Literature check: Gurevich–Hadani prove the KR bounds only in odd characteristic (math-ph/0404074,
+  math/0612765). They construct the char-2 Weil representation (0808.1664), but I found no char-2 bound.
+  **This lemma appears to be new, and it is the one remaining gap in Theorem N.**
+  Numerically it holds and is nearly saturated up to Q = 64.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
