@@ -249,6 +249,51 @@ precise form of the obstacle, and it is the same object Tsuji controls for Singe
 Within the TI Clifford world, this is the last missing piece between the proved cases and typical-basis ETH on
 every ring.
 
+### C7''''. Singer/Kloosterman pair blocks: Weil gives thermal eigenvectors directly
+Correction to C7''' (ii). "Fourier near-uniformity of block spectra" is just the trace sum again: ν̂(k) = tr U^k.
+The right object is the block *eigenvectors*, not the block spectra.
+
+**Gauge lemma [sketch].** On a pair block with Z-label space V_f, U = D_φ ∘ Perm_g with D_φ a diagonal Clifford
+(Z/4-valued quadratic phase). Conjugating by D_r changes φ to φ + r − r∘g^{−1}. The induced action of g on
+quadratic forms has eigenvalues ζ_i^{−(2^a+2^b)}. If none of them is 1 (true when the orbit orders are large),
+φ can be gauged to a constant, so U ≅ c·Perm_g. A local Pauli X^aZ^b becomes X^aZ^{b'} with b' = b + B_r(a,·)
+(still a Pauli; it may be nonlocal).
+
+**Proposition G [proved modulo the gauge lemma; Weil bounds are standard].**
+(1) *Irreducible (Singer-type) case.* Suppose χ_g is irreducible of degree 2m over F_Q, Q = 2^d. Then V_f ≅ F = F_{Q^{2m}},
+g = multiplication by ζ of order o, and the orbits are the cosets of ⟨ζ⟩. Eigenvectors: ψ_{χ,C} ∝ Σ_{y∈C} χ(y)|y⟩.
+Matrix elements:
+  ⟨ψ_{χ,C}|X^aZ^{b'}|ψ_{χ',C'}⟩ = (1/o)·Σ_{y∈C, y+a∈C'} χ̄'(y+a)χ(y)(−1)^{Tr(β y)}.
+Complete this over F* with characters of F*/⟨ζ⟩ and apply Weil (Perel'muter / Castro–Moreno: multiplicative
+character of a degree-2 rational function times an additive linear character). The result is
+≤ (2√|F| + 1)/o, unless χ = χ', a = 0 and β = 0 (the trivially non-thermal case O_pair = I).
+The single exceptional eigenvector (χ trivial, b' = 0) is noted below.
+(2) *Split case, m = 1* (the n ≡ 7 mod 8 numerics, T_pair = 2^d − 1). V = L₁ ⊕ L₂ and g(y₁,y₂) = (ζy₁, ζ^{−1}y₂).
+Orbits lie on the hyperbolas y₁y₂ = const, and matrix elements are **twisted Kloosterman sums**
+Σ_{x∈F*_Q} χ(x)ψ(αx + β/x), which are ≤ 2√Q. Normalised by 1/o = 1/(Q−1) this gives ≤ 3/√Q.
+
+**Consequence (any ring with one good pair block of degree d > s).** By C7''' the eigenvectors can be taken to be
+product vectors ⊗_i ψ_i, with the pair-block factor from (1) or (2). A width-s Pauli O = ⊗O_i has O_pair ≠ I because
+d > s. So in this **product eigenbasis every eigenvector has |⟨O⟩| ≤ 3·o^{−1}√|F|** (all of them, no
+typical-basis averaging), except those whose pair factor is the trivial-character vector with b' = 0.
+* |tr(P_E O)|/d_E is an average of such diagonal entries, so it obeys the same bound without any S₀ hypothesis.
+  This bypasses the borderline of C7''.
+* Typical bases inside each E then follow from Lévy concentration, provided d_E is large.
+* If d_E is small, *every* eigenbasis is fine: |⟨Ψ|O|Ψ⟩| ≤ ‖P_E O P_E‖ ≤ d_E·max entry.
+
+**Status.** For m ≥ 2, the open core now reduces to:
+(a) a rigorous gauge lemma (Z/4 lifting in characteristic 2);
+(b) self-reciprocal (unitary-torus) blocks, which need the analogous sums over norm-one tori
+    (Gauss-sum evaluations should work);
+(c) whether local O can have b' = 0, which would make the trivial-character vectors genuine non-thermal
+    exceptions. Each ring has only O(2^m) such vectors.
+Numerics are not informative at reachable sizes: the smallest pair ring is n = 7 with d = 3, where 3/√8 ≈ 1.
+
+Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
+block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
+with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
+n ≡ 7 mod 8?**
+
 ### C8. Can the window be made arbitrarily large? **[open]**
 * Best certified window: 5 (C5).
 * Depth-6 survivors have no detected obstruction to window 6, but their single-site observables already have
