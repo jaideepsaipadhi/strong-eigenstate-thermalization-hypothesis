@@ -312,6 +312,31 @@ those rings. If some local O has b' = 0, those vectors are genuine non-thermal e
 Even then they need not violate strong ETH for every basis: it depends on whether they sit in large eigenspaces
 that can be rotated.
 
+**Theorem H (the b' question, resolved in the generic case) [proved].** Pair block W = V_f ⊕ V_{f*}, g = M|_{V_f}.
+Assume (★): no two eigenvalues of g (over the algebraic closure) satisfy ζ_iζ_j = 1.
+(★) holds for generic M. The symplectic condition only relates M(η) to M(η^{−1}), i.e. it ties the f-block to the
+f*-block; it puts no constraint inside V_f. (★) fails in the split m = 1 case.
+Then **b' ≠ 0 for every Pauli O whose V_f-component v_f is nonzero; in particular for every non-identity Pauli
+of width s < deg f.**
+*Proof.*
+(1) (★) ⇔ there are no nonzero g-invariant alternating forms on the labels. So Q^g has zero polarisation, and
+    the gauged U = phase·Perm_g up to a character, which still normalises the label-shift group.
+(2) Hence the shift group is P(Λ_U) for an M-invariant Lagrangian Λ_U transverse to V_f.
+(3) An invariant transverse Lagrangian is the graph of a g-equivariant map V_{f*} → V_f. Such a map is nonzero
+    only if g and g^{−T} share an eigenvalue, which (★) excludes. So Λ_U = V_{f*}.
+(4) b' = 0 means O_pair ∈ P(Λ_U) = P(V_{f*}), i.e. v_f = 0. A local v of width s < deg f with v ≡ 0 mod f in every
+    component is v = 0. ∎
+**Corollary (strong ETH in the product eigenbasis) [proved under (★)].** Every orbit-character eigenvector
+(trivial characters included) has |⟨O_pair⟩| ≤ (2√|F| + 2)/o_min, by Weil / Gauss periods with b' ≠ 0.
+For a single Singer orbit, the trivial-character vector is (√(o+1)·S − |0⟩)/√o with S the stabiliser state of
+V_{f*}; there ⟨S|O|S⟩ = 0 and the bound is ≤ 3/o.
+**So on any ring with a pair block f of degree d > s satisfying (★) and o_min ≫ √|F|·poly(d), the product eigenbasis
+of U is thermal for every Pauli of width s, with error O(√|F|/o_min).** This is a translation-invariant Clifford
+circuit with strong ETH in an eigenbasis. Note it is a *chosen* basis: whether every eigenbasis works depends on
+the eigenspace sizes, since the other blocks add degeneracy.
+Still open: (★)-violating blocks (split m = 1, self-reciprocal unitary tori), and verifying o_min ≫ √|F| for an
+explicit circuit and ring. The latter needs the order of M(η), which is computable (polynomial in d).
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
