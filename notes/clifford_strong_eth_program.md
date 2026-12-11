@@ -573,6 +573,23 @@ Proof plan: a lift of g ↦ U_g with this Cayley trace formula should be exactly
 representation (0808.1664), restricted to the torus. Their formula for tr(ρ(g)π(v)) for g − 1 invertible would
 then finish it. Not yet checked against their paper.
 
+**Structure lemma: Galois-ring Bruhat computation [partial].** Code: unitary_torus/galois_ring_bruhat.py.
+It builds GR(4,k) by a Graeffe lift, uses Teichmüller phases i^{Tr₄(γ̂â²)}, and works in L²(F_Q).
+* Coordinates. V = F_Q ⊕ θF_Q with θ + θ̄ = 1, n = N(θ). Then ω = Tr(xy' + yx'), and the Cayley coordinate is
+  t = θ + τ₀ with τ₀ = (1+a)/b for c = a + θb.
+* Bruhat: g_c = R(a/b)·D(1/b)·J·R((a+b)/b), so U_c ∝ F·P_μ·F·S_λ·P_{μ'}·F.
+* Key simplifications from a(a+b) + nb² = 1: λ = τ₀² + τ₀ + n and μ' = τ₀² + n + 1, and the quadratic Gauss-sum
+  coefficient collapses (w = √n is constant).
+* With *Teichmüller* parameters this gives a phase of tr(U_cW(v))/tr(U_c) that is affine in τ₀. Verified exactly:
+  the operators implement g (12/12 checks), and the phase is affine for every tested v at Q = 8, 16.
+* **But** that lift is not a homomorphism on C. Its Pauli defect p_c (with U_{ζ^j} ∝ W(p_c)·U^B_c) is far from
+  affine in τ₀ (28464 affine violations at Q = 16). So this does not yet prove the lemma for the cyclic
+  (homomorphic) lift.
+* Fix (in progress): use the homomorphic lift of Gurevich–Hadani type. Lift c to the Teichmüller norm-one torus in
+  GR(4, 2k) and Bruhat-decompose with the *Galois-ring* entries μ̃, λ̃, μ̃' (not Teichmüller lifts of μ, λ, μ').
+  Then μ̃ + μ̃' = 1 + 2μ exactly, the quadratic coefficient becomes 1 + 2τ₀, and the trace ratio reduces to checking
+  that Tr₄(μ̃ŷ₀²) − Tr₄(τ̂₀²ŷ₀²) − 2Tr(τ₀^{3/2}y₀) is affine in τ₀. That is a finite Galois-ring identity, still to do.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
