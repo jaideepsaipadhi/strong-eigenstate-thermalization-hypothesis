@@ -367,6 +367,33 @@ Caveats:
 * Weil bookkeeping for subgroup-coset sums with ≤ 3 cosets is routine but not written out.
 * If the glider sign were +, U τ^{−1} would conserve a local operator and this argument would fail.
 
+**Weil bookkeeping for Theorem I [proved; simultaneous gauge for ⟨g, τ⟩ sketched].**
+Each sub-block is a field F (|F| = Q), with g and τ acting as multiplication by elements generating a subgroup
+G ≤ F* of index e. Orbits are cosets C of G (plus 0). Joint eigenvectors on C are (1/√|C|)Σ_{y∈C} χ(y)|y⟩ for a
+character χ of G. Matrix element of X^aZ^{b'}:
+  S/|C|,  S = Σ_{y∈C, y+a∈C'} χ(y) χ̄'(y+a) ψ(Tr(b'y)).
+Write 1_C(y) = e^{−1}Σ_θ θ(y/c) over characters θ of F*/G, and extend χ, χ' to F*. Then S is an average of
+complete sums Σ_y X(y)X'(y+a)ψ(Tr(b'y)), each bounded as follows.
+* a ≠ 0, and not (X, X' trivial and b' = 0): ≤ 2√Q (Weil; Jacobi sums give √Q when b' = 0).
+* a ≠ 0, X and X' trivial, b' ≠ 0: ≤ 2.
+* a = 0: a Gauss sum, ≤ √Q when b' ≠ 0; 0 when b' = 0 and χ ≠ χ'.
+The only large term, Q − 2, needs b' = 0, which Theorem H excludes. So |S|/|C| ≤ (2√Q + 2)/|C| ≤ (2√Q + 2)·e/(Q − 1).
+For this circuit e ≤ 3, so the stated bound 2^{1−d/2} holds up to a constant.
+Gauge: G is abelian of odd order and the coefficients form a 2-group, so the averaging idempotent over G splits
+the phase module. This is the same argument as the single-element gauge lemma. Full write-up of the projective
+twist (U^o = Pauli) still to do.
+
+**Glider sign is not intrinsic [checked].** U can be dressed by a translation-invariant Pauli layer without changing M.
+This flips the glider sign by (−1)^{⟨p, v(1)⟩}. Here v(1) ≠ 0 (11 X/Y entries), so the dressed circuit Z^{⊗L}·U has
+U O U† = +τ O τ†. Then U τ^{−1} conserves a local operator, and Theorem I's glider case fails. Whether strong ETH
+(in some basis) survives for the dressed circuit is open. So **Theorem I is a statement about the specific circuit,
+signs included.**
+
+**How common are gliders? [numerical]** In 40 random 4-layer brickwork circuits (m = 2), 15 have M with an eigenvalue
+y^k (|k| ≤ 5) over F₂(y). Some of these have k = 0, a genuine local conserved quantity; the rest are moving gliders
+with k = ±1, ±2. So gliders are common, not exceptional. randglide.py.
+Theorem H/I needs, for each glider, either a − sign or an argument for the + sign. The + case is the next open point.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
