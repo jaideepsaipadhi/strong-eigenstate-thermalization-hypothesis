@@ -735,6 +735,32 @@ checked exactly at Q = 64 (coset.py): max row sums 0.18 and 0.37, against bounds
 * Multiplicity 1 is not automatic (n = 139 has 9 and 27). An infinite family needs an arithmetic input, e.g. full
   torus orders: no unwanted coincidences between ζ's order and the factors of q₀^k + 1.
 
+**Coset lemma with multiplicity [proved].** Suppose g generates only G₃ ⊊ C₃ (index m₃), and similarly G₁ ⊂ C₁
+(index m₁).
+* Refine every U-eigenspace using the full tori: each U_3-eigenspace is the sum of the m₃ C₃-character lines
+  extending it. The full torus has a homomorphic Clifford lift (GH) commuting with U_3, and Steinberg-type
+  multiplicity-freeness means each nontrivial C₃-character occurs once.
+* So P_E is still a sum of rank-one product projectors over tuples (χ₁, χ₃, φ) with χ₁|_{G₁}·χ₃|_{G₃}·λ_φ = λ.
+* For a fixed row i = (χ₁, χ₃, φ) and a fixed φ', the admissible χ₃' form one coset S' of the subgroup
+  {χ : χ|_{G₃} ∈ μ_{o₁}}, of size o₁m₃. Its projector averages U_h over the annihilator H' of order
+  |H'| = (q₀³+1)/(o₁m₃) ≥ q₀²/m₃.
+* The diagonal-KR argument gives row ≤ 2^m·(m₃/q₀² + (2√Q+1)/(Q+1)), using Σ_{χ₁'} a₁ ≤ 1.
+* Also d_E ≤ 2^m(q₀+1)m₁m₃. Hence
+  **‖P_E O P_E‖ ≤ ≈ (32·m₁m₃)^{1/2}·q₀^{−1/4}·(1 + O(m₃q₀^{−1/2}))**.
+Applied to the same circuit (with the rank ranges from fam2.py):
+| n | (m₁, m₃) | q₀ | every-eigenbasis bound | widths |
+| 29 | (5,5) | 2^14 | ≈ 2.5 (useless) | ≤ 6 |
+| 59 | (3,3) certified | 2^29 | **≈ 0.11** | ≤ 14 cells |
+| 61 | (1,1) | 2^30 | ≈ 0.031 | ≤ 15 cells |
+| 107 | (1,1) | 2^53 | ≈ 5.8×10⁻⁴ | ≤ 26 cells |
+| 139 | (9,27) (small-factor lower bound; true m could be larger) | 2^69 | **≈ 5.6×10⁻⁴** | ≤ 26 cells (kernel 1 at 34) |
+So multiplicity costs only a factor √(m₁m₃). Every [1,3] prime ring with m₁m₃ ≪ q₀^{1/2} is covered.
+**Remaining for an infinite family:** infinitely many primes n with 2 primitive mod n, pattern [1,3], and
+m₁m₃ = q₀^{o(1)}. The pattern and the multiplicities depend on how M(η)'s characteristic polynomial factors mod the
+cyclotomic factor. That is a Chebotarev-type question for the splitting field of χ_M(λ, y) over F₂(y). By
+Chebotarev for function fields, the [1,3] pattern should occur for a positive density of degrees d. The
+multiplicity bound is a "large order" problem (like Artin's conjecture), likely needing heuristics or GRH-type input.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
