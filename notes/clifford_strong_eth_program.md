@@ -412,6 +412,36 @@ the same sum with O_i → I. So it suffices that each product term has one sub-b
 typical-basis ETH: their sub-block supplies exponential degeneracy, and their traces are at most 1.
 This answers open question 1 at the typical-basis level, for both signs.
 
+**Lemma K (one good block suffices) [proved].** Write the spectral data blockwise:
+tr(P_E O) = Σ_{∏μ_i=λ} ∏_i tr(P^{(i)}_{μ_i}O_i) and d_E = Σ ∏_i m_i(μ_i).
+Suppose one block j has |tr(P^{(j)}_μ O_j)| ≤ ε·m_j(μ) for every μ. Since ‖O_i‖ = 1 gives |tr(P^{(i)}_μ O_i)| ≤ m_i(μ),
+we get |tr(P_E O)| ≤ ε·d_E. **No control is needed on any other block.** In particular, the self-reciprocal
+unitary-torus blocks can be ignored whenever some other block (or sub-block) is good for O.
+
+**Lemma L (small-order fixed-point-free pieces are good; trace formula only) [proved].** Let W be a g-invariant
+nondegenerate symplectic piece of F₂-dim D, with Hilbert factor of dimension 2^{D/2}. Suppose g|_W has order o and
+g^t|_W has no nonzero fixed vector for 0 < t < o. Then:
+* |tr(U_W^t)| ≤ 1 and |tr(U_W^t O_W)| ≤ 1 for t ≢ 0, and tr O_W = 0 for O_W ≠ I;
+* m(μ) ≥ (2^{D/2} − (o−1))/o and |tr(P_μ O_W)| ≤ 1;
+* so the ratio is ≤ 2o·2^{−D/2} once o ≤ 2^{D/2−1}.
+
+**Theorem M (circuits with a glider, odd rings) [proved].** Suppose M has an eigenvalue y^k, k ≠ 0, over F₂(y), with
+right and left eigenvectors w, u ∈ F₂[y]^{2m}; take the eigenvalue simple. Ring: n odd. In each block f the glider
+line ℓ_f is a nondegenerate piece:
+* in a pair block, ℓ_f ⊕ ℓ_{f*} is a Lagrangian pair;
+* in a self-reciprocal block, the eigenvalue η^k is self-paired (σ(η^k) = η^{−k}), so its simple eigenline is
+  nondegenerate.
+Its order is n/gcd(k,n), and all nontrivial powers are fixed-point-free, so Lemma L applies with D = 2d or d.
+A local O = P(v) has a nonzero ℓ_f component iff f ∤ u^T v. Take deg(u^T v) < d with u^T v ≢ 0.
+**Then a Haar-typical eigenbasis is thermal for O with error ≤ 2n·2^{−d/2} + concentration.** This holds for both
+block types and every Pauli dressing, with no Weil input. Here d = the smallest degree of a factor of y^n − 1 other
+than y+1.
+Uncovered: O with u^T v ≡ 0 (a codimension-(s+w) subspace of width-s Paulis, i.e. a ~2^{−s} fraction). For these
+the glider gives nothing, and one needs the non-glider sub-blocks: Weil (pairs, Theorem J) or the unitary tori
+(self-reciprocal, still open).
+Applies to the 4-layer circuit on all odd rings, including the self-reciprocal primes n = 11, 13, 19 (ord_n 2 even),
+for all O outside ker u^T.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
