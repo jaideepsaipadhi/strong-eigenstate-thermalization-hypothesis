@@ -503,6 +503,21 @@ Caveats:
   **This lemma appears to be new, and it is the one remaining gap in Theorem N.**
   Numerically it holds and is nearly saturated up to Q = 64.
 
+**Char-2 KR lemma: sharper evidence and failed proof routes.**
+* Numerics (kr2.py), one v per norm class N(v) ∈ F_Q* (justified above):
+  max·√Q = 1.975 at Q = 128 and 1.991 at Q = 256, on top of the earlier 1.23, 1.63, 1.79, 1.89, 1.93 at Q = 4…64.
+  This is the signature of a curve point count with |error| ≤ 2√Q (genus-1 / Kloosterman type).
+  **Precise conjecture:** |⟨ψ_χ|W(v)|ψ_χ⟩| ≤ 2√Q/(Q+1) for all χ and all v ≠ 0.
+* Routes tried and abandoned:
+  (i) A 4th-moment / additive-energy bound. Computing the energy via Σ_c ρ(c) ⊗ ρ(c)^{−1} just returns
+      (Q+1)³Σ|f|⁴, which is circular. A genuine energy bound needs the same arithmetic geometry.
+  (ii) Identifying the representation as Steinberg of SL₂(F_Q). The lift g ↦ U_g is only defined up to Paulis
+      (Clifford/Pauli extension). With the naive lift, unipotents have |tr| = √Q, which is impossible for a linear
+      rep of SL₂(F_Q) of dimension Q. Only the cyclic torus has a canonical lift. The Steinberg description
+      therefore needs a careful Pauli-twisted lift (cf. Gurevich–Hadani's char-2 group ASp ⊃ Sp), so it isn't free.
+* The remaining route is direct: Galois-ring Gauss sums plus a Weil bound on the Artin–Schreier–Witt cover of the conic.
+  The constant 2 indicates the relevant cover has genus 1 per character. **Open; the only gap in Theorem N.**
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
