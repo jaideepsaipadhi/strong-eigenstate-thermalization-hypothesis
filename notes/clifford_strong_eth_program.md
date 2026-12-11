@@ -107,7 +107,7 @@ For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t 
 * Open lemmas: (A) invisibility of the low-codim cosets to light Paulis; (B) codim(M^t − I) ≥ 2log₂T + Ω(L)
   for all other t (2-adic rank pattern 2, L/2+2, L+2, … on power-of-two rings).
 
-### C7'. Proof of typical-eigenbasis strong ETH on power-of-two rings (added later in session; unconditional for unipotent QCAs, Lemma C)
+### C7'. Proof of typical-eigenbasis strong ETH on power-of-two rings (added later in session; unconditional for all qubit Clifford QCAs, Lemmas C–D)
 Setting: translation-invariant Clifford QCA M ∈ Sp(R_q), R_q = F₂[y]/(y^q−1), q = 2^a cells, L = mq sites.
 c_t := codim Fix(M^t) = rank(M^t − I). Clifford trace formula: |tr C|² ∈ {0, 2^{dim Fix S}}; tr C ≠ 0 iff C fixes
 every symplectically fixed Pauli with sign +, so the Paulis O with tr(U^t O) ≠ 0 form one coset Q_t + Im(M^t − I).
@@ -145,9 +145,27 @@ N = M − I. Let g(k) := min valuation of the entries of N^k. Entries of a produ
     contribute ≤ Σ_k 2^{k−1}2^{−q/4} ≤ T·2^{−q/4} ≤ 4L·2^{−q/4}. ∎
 This explains the observed rank pattern (2, ≳L/2, ≳L, …): the half-period level is the only one that can be
 small, and the "halving" of g is forced by submultiplicativity. Matches V_a/V_b and the 4-layer circuit.
-Remaining for the general (non-unipotent) case: split R^{2m} over A by Hensel into the unipotent part and the
-part with eigenvalues ≠ 1 mod u; on the latter M^t − I is invertible unless an odd order divides t, which
-should only multiply T by a bounded odd factor. Not yet written out. **[expected routine; open]**
+
+**Lemma D (general case) [proved].** Every translation-invariant Clifford QCA on qubits, power-of-two ring,
+q ≥ q₀(m, o): S₀ ≤ 2^{−1/2} + 4L·2^{−q/4} + 4oL·2^{−q/2} < 1, where o depends only on M (not on q).
+*Proof.* Mod u, the eigenvalues ζ of M̄ = M mod u lie in finite fields of characteristic 2, so each ζ ≠ 0 has
+odd multiplicative order. Let o := lcm of these orders. Then M̄^o has only the eigenvalue 1, so M' := M^o is a
+unipotent QCA (still symplectic, still defined over F₂[y^±]). Lemma C applies to M', with period T' ≤ 4L, and
+M^{oT'} = I, so T | oT' ≤ 4oL.
+Hensel: χ̄ factors into pairwise coprime powers of irreducibles, which lifts to an M-invariant splitting
+A^{2m} = ⊕_ζ V_ζ (one block per Galois orbit). On a block, M^t − I is invertible over A iff ζ^t ≠ 1.
+(a) If o ∤ t, some ζ has ζ^t ≠ 1. Its block (A-rank ≥ 1) lies in Im(M^t − I), so c_t ≥ q.
+    There are at most T ≤ 4oL such t, contributing ≤ 4oL·2^{−q/2}.
+(b) If o | t, write t = o·t' with t' ≢ 0 mod T'. Then c_t = codim Fix(M'^{t'}).
+    Sum over one period of M; each residue mod T appears at least once among t' mod T'.
+    So this part is ≤ S₀(M') ≤ 2^{−1/2} + 4L·2^{−q/4} by Lemma C. ∎
+
+**Corollary [proved, unconditional].** Let U be a translation-invariant Clifford QCA on qubits, on a ring of
+q = 2^a cells with q ≥ q₀. Take a Haar-typical orthonormal eigenbasis (random within each eigenspace). Then
+w.h.p. every eigenvector satisfies |⟨ψ|O|ψ⟩| ≤ C(M)·q·2^{−(q−s)/2} for every non-identity Pauli O of width
+s ≤ (1−ε)q cells (Lemma A + Theorem + Lemma D; T ≤ 4oL keeps the union bound polynomial).
+Caveat as before: this is typical-basis ETH. It holds even with local conserved quantities, unlike Tsuji's
+nondegenerate strong ETH, and is consistent with our no-go for every eigenbasis.
 * For other ring sizes T can be exponentially large (4088 at L = 28). Numerics are fine, but a proof would
   need Weil-type cancellation (cf. Tsuji). **[open]**
 * Caveat: Lemma A makes even a conserved local Pauli average to ≈ 0 in every eigenspace. Typical-basis ETH
