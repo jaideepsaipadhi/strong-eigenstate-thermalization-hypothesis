@@ -1,0 +1,10 @@
+import numpy as np,sys
+sys.argv=['x','1.1','3','n','0']; exec(open('red.py').read().split('rng=')[0])
+rng=np.random.default_rng(5)
+res=minimize(cost,rng.normal(size=8*D*D+1),method='L-BFGS-B',options={'maxiter':500})
+Pp,Pm,k=unpack(res.x); M=op(Pp,Pm,k); u,s,vh=np.linalg.svd(M); sol=vh[-1].conj()
+P=sol[:D*D].reshape(D,D); Q=sol[D*D:].reshape(D,D)
+print('sigma',s[-3:],'inj',inj(Pp,Pm))
+print('rank Pi+,Pi-',np.linalg.matrix_rank(Pp,1e-6),np.linalg.matrix_rank(Pm,1e-6))
+print('norms P Q',np.linalg.norm(P),np.linalg.norm(Q))
+print('P Pi+',np.linalg.norm(P@Pp),'Q Pi-',np.linalg.norm(Q@Pm),' P Pi-',np.linalg.norm(P@Pm),'Q Pi+',np.linalg.norm(Q@Pp))

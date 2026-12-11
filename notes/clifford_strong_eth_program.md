@@ -1,0 +1,140 @@
+# Strong ETH in Clifford Floquet circuits: session log (2026-12-11)
+
+Status legend: **[proved]** written argument, checked numerically; **[certified]** exact computer-assisted
+certificate (finite-field arithmetic, no floating point in the logic); **[sketch]** complete chain of
+arguments with every step numerically verified, not yet written as a careful proof; **[numerical]** evidence
+only; **[open]**.
+
+All "every eigenstate" statements include arbitrary vectors inside degenerate eigenspaces. Code is in
+`code/clifford_eth/` (see the README there; scripts were run from `/tmp/cl`, `/tmp/cc`, `/tmp/th`).
+
+---
+
+## A. Earlier part of the session (scar / odd-ring programme, SDKIM)
+
+* Lemma 1: anticommuting rays extend to (T^p, τ^m)-invariant states with ⟨X_j⟩ = ⟨Z_jZ_{j+1}⟩ = ⟨Y_jY_{j+1}⟩ = 0. **[proved]**
+* Defect/teleportation theorems: window transfer operator T_w; T_1 = (i/2)·𝟙 exactly for all h (sympy);
+  edge functional f(q) = −i⟨−|Kq⟩ with A + iB = i√2 exactly; ‖T_w^k‖ = min(1, 2^{−(k−m)}). **[proved]**
+  Ψ₄ defect: T_1 = ½·unitary in infinite volume. **[numerical]**
+* Odd-ring theorem: U_0^{2L} = −X^{⊗L} for odd L (Jordan–Wigner/Spin(2L) argument), hence
+  𝒫(0) = 0 and 𝒫(h) = 0 for all but finitely many h per odd L. **[proved]**
+  Exception found: h = π/4, L = 7 (dim 𝒫 = 14). Uniformity in L **[open]**.
+* Scars are Bell-pair states in the alignment complementary to Piroli et al.'s solvable states.
+* Several PL-MPS classification steps duplicated existing repo notes (lesson: read repo notes first).
+* Scratch scripts: `code/clifford_eth/session_scratch_scar_program/`.
+
+## B. Review of commit 9447a5a (collaborator)
+
+* Theorem 1 (V₀ single-site O(L^{-1/2}) for every eigenstate): correct, a genuine result.
+* Theorem 2 (open ball, single site): correct, but ε does not go to 0 at fixed parameters (δ ~ ε⁵); not strong ETH.
+* Non-dual-unitary paper: a.c. spectrum / zero Drude / no LIOMs on special loci — operator statements, not eigenstate statements.
+* Title/abstract overclaims ("resolving", "generic").
+* **Conflicts with findings below:**
+  - V₀ fails 2-site strong ETH (eigenstates with ⟨Z₀Z₁⟩ = 1).
+  - The V_a/V_b abstract claims elimination of all commuting 2- and 3-site Pauli survivors. The gapped
+    observable Z₀I₁Y₂ has a fully commuting U²-orbit, and there are eigenstates with ⟨Z₀Y₂⟩ ≥ 1/2 on rings of
+    16–128 sites. Either "3-site" means full-support strings only, or the claim is false.
+
+## C. Clifford programme
+
+### C1. Reduction
+For a Floquet eigenstate ψ, ⟨ψ|O(t)|ψ⟩ = ⟨ψ|O|ψ⟩ for all t. For Clifford U and Pauli O, O(t) is ± a Pauli
+string, so any K pairwise-anticommuting strings in the orbit give |⟨ψ|O|ψ⟩| ≤ 1/√K. More generally,
+|⟨O⟩|² ≤ ϑ(G_S)/|S| (Lovász ϑ of the anticommutation graph on a time set S; Xu–Schwonnek–Winter). **[proved]**
+
+### C2. Commutation sequences are automatic
+a(d) := [O, O(d)] ∈ F₂. With N = y^r M and Q = det(I − zN), a(d) is a sum of ray coefficients
+[y^{rd+e} z^d] P/Q. Since Q² = Q(y², z²) over F₂, the "ray Cartier" closure (P, e) ↦ (Λ_{ε,β}(PQ), (rβ+e−ε)/2) is finite.
+This gives an exact DFAO for a(d): Furstenberg + Christol, constructive. **[proved]**
+Implementations: `certr.py` (Python, any radius), `cart.c` (C, millions of states), `lazy*.py` (lazy closure for cliques).
+
+### C3. V₀ (his first circuit)
+Fails 2-site strong ETH: eigenstates with ⟨Z₀Z₁⟩ = 1 (bond-reflection symmetry forces commuting orbits). **[proved]**
+
+### C4. V_a/V_b = U_odd((SH⊗SH)·iSWAP)·U_even((I⊗SH)·iSWAP)
+* **CORRECTION.** An earlier claim of "strong ETH for all ≤4-local observables" only covered full-support
+  Pauli strings. With gapped strings included:
+* Strong ETH for every observable on windows of ≤ 2 adjacent sites, rate C/√(log L): exact automata plus
+  geometric anticommuting cliques {c·b^j} verified by pumping. **[certified]**
+* Power-law rate for all single sites and 16/18 adjacent full-support Pauli pairs, via Lovász-ϑ interval
+  certificate + no rational Fourier atoms (simple eigenvalue 2 of B(0); Dekking height 1) +
+  Byszewski–Konieczny–Müllner Theorem A. Sharp exponent conjectured (1 − log₂|r*|)/2 ≈ 0.119, with r* the real
+  root of x³ + x² + 2 (checked to N = 2²¹). **[sketch / numerical exponent]**
+* X₀Y₁: a(4n) = a(n) and a(d) = 0 whenever v₂(d) is odd (certified automaton); the geometric clique at times
+  3·4^j gives a 1/√(log L) bound. **[certified]**
+* **Fails at window 3:** Z₀I₁Y₂ has a commuting U²-orbit; exact stabilizer construction gives eigenstates with
+  ⟨Z₀Y₂⟩ ≥ 1/2 on rings of 16, 32, 64 and 128 sites. **[certified]**
+* 5-site full-support obstruction X₁X₂X₃X₄X₅: ⟨·⟩ ≥ 1/4 on all rings L ≡ 0 (mod 8) tested (8–128). **[certified]**
+
+### C5. A 4-layer circuit with strong-ETH window 5
+Gates (stim conjugation tables; even, odd, even, odd bonds):
+```
+layer 0: X0->-XX, X1->+YY, Z0->-Y_, Z1->+YZ
+layer 1: X0->+ZY, X1->-XZ, Z0->+ZX, Z1->-YZ
+layer 2: X0->-_Z, X1->-ZZ, Z0->-XX, Z1->-YZ
+layer 3: X0->+_Y, X1->-X_, Z0->-XZ, Z1->-YY
+```
+(also `code/clifford_eth/circuits/four_layer_window5_circuit.pkl`)
+* All 1,416 Pauli strings (gaps included) in windows ≤ 5 have certified cliques, so strong ETH holds for
+  windows ≤ 5 with rate C/√(log L). **[certified]**
+* Fails at window 6: X·I·Y·Y·Z·Y and Y·X·I·Y·Y·Z have commuting U⁴-orbits, and there are eigenstates with
+  ≥ 1/4 on rings of 32–256 sites. **[certified]**
+
+### C6. No-go: every 1D translation-invariant Clifford QCA on qubits fails strong ETH at some finite range
+1. Cartier criterion: the U^{2^J}-orbit of v commutes ⟺ Λ^J(Q_v) ∈ K := {P : CT_y(P/D̃) ≡ 0}, with
+   D̃ = t^{2m}χ_M(1/t). Verified 726/726. **[proved]**
+2. Log-derivative lemma: D_odd ∈ K (lift D̃ = 1 + X to ℤ; CT(y∂_y log(1+X)) = 0; reduce mod 2). **[proved]**
+3. Chevalley–Warning: there is v on ≤ dim C + 1 sites with Λ^J(Q_v) = 0 (C = the Cartier core). Then O commutes
+   with all translates by multiples of p = 2^J of its orbit. **[proved]**
+4. Doubling lemma: v' = v + τ^s v (with p | s) makes every orbit relation have sign +, so −I ∉ G. **[proved]**
+5. Multiplicity lemma: on large rings with 2^a cells, O'(j) ∉ ±G for 0 < j < p (roots of λ^j + c(λ^p) have
+   multiplicity ≤ p/2), so ⟨O'⟩ = 1/p exactly. Checked 269/269. **[sketch]**
+6. Constant-root case: a periodic local Pauli plus the character trick give a conserved local operator. **[proved]**
+
+Scope: translation-invariant QCAs, any cell size or depth on qubits (checked numerically on 2- and 3-qubit
+cells). Qudits argued on paper only. Rings with a power-of-two number of cells. Infinite-chain version (a
+U-invariant non-tracial state) **[proved]**.
+Not in conflict with Tsuji's Singer-cycle circuits (arXiv:2611.22391), which are not translation invariant.
+
+### C7. Strong ETH in a typical eigenbasis **[numerical; two lemmas open]**
+For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t and |tr C|² ∈ {0, 2^{dim Fix(S)}}:
+* Only a few t have small codim(M^t − I). At t = T/2 the codim is exactly 2, and the only Paulis with
+  tr(U^{T/2}O) ≠ 0 have weights {0, L/2, L/2, L}, on every ring L = 12–128 tested. Other low-codim times
+  see only Paulis of weight ≳ L/4.
+* The remaining times contribute Σ 2^{−codim/2} = O(2^{−cL}) (e.g. 3×10⁻⁷ at L = 48).
+* Consequence: in a typical eigenbasis every eigenvector has |⟨ψ|P|ψ⟩| ≤ C·2^{−cL} for every Pauli of weight
+  ≲ L/4 (≲ L/2 on power-of-two rings).
+* Open lemmas: (A) invisibility of the low-codim cosets to light Paulis; (B) codim(M^t − I) ≥ 2log₂T + Ω(L)
+  for all other t (2-adic rank pattern 2, L/2+2, L+2, … on power-of-two rings).
+
+### C8. Can the window be made arbitrarily large? **[open]**
+* Best certified window: 5 (C5).
+* Depth-6 survivors have no detected obstruction to window 6, but their single-site observables already have
+  minimal automata of about 9.6×10⁵ states. No clique-type certificate; the interval certificate decays
+  numerically (0.71 → 0.39 over N = 64 → 1024). Certification needs a new kind of certificate.
+* Every local Pauli (up to window 7) in both certified circuits has an anticommuting partner within time
+  ≈ 2k. That is the starting point for a perturbative "uniform local non-purity" result (not pursued yet).
+
+## D. Novelty check (2026-12-11)
+* **Tsuji, arXiv:2611.22391** (Nov 2026): strong ETH for *Singer-cycle* brickwork Clifford circuits
+  (symplectic matrix irreducible of maximal order 2^L+1; not translation invariant). Closest prior work.
+  Our results concern translation-invariant QCAs, where strong ETH provably fails (C6). This is complementary;
+  their setting avoids the degeneracies that drive our counterexamples.
+* **LFSR circuits, arXiv:2509.04410:** ETH for almost all eigenstates (a specific eigenbasis, via character sums).
+* **Gütschow–Uphoff–Werner–Zimborás (0906.3195):** periodic/glider/fractal classification; they suspect the
+  tracial state is the only (translation-invariant) invariant state for fractal CQCAs. Our C6 states are
+  *not* translation invariant, so there is no conflict. The translation-invariant question is still open.
+* **arXiv:2601.00511** (Clifford–Floquet chaos): thermalization of initial states (TI stabilizer, SRE states), not eigenstates.
+* **Kurlberg–Rudnick** (Hecke QUE for cat maps), **Faure–Nonnenmacher–De Bièvre** (cat-map scars), Kelmer
+  (higher-dimensional arithmetic QUE): the exact single-particle analogue of our picture. Degeneracies give
+  non-equidistributed eigenfunctions; a canonical (Hecke) or typical basis gives QUE. Our C6 + C7 is the
+  many-body translation-invariant Clifford analogue. Conceptually expected, technically new as far as found.
+* No prior result found on (i) certified finite-window strong ETH for TI Clifford circuits, (ii) the general
+  TI Clifford no-go, (iii) typical-eigenbasis strong ETH for TI Clifford QCAs. Tsuji's paper must be read in
+  full before claiming (iii).
+
+## E. Next steps
+1. Read Tsuji 2611.22391 in full (degenerate-eigenspace treatment, overlap with C7).
+2. Prove lemmas (A) and (B) of C7 (F₂[u]/(u^q) linear algebra).
+3. Write C6 carefully (steps 3 and 5 especially).
+4. Gap-inclusive certification at larger windows; a new certificate for high-complexity automata.
