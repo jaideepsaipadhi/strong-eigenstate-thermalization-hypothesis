@@ -220,6 +220,35 @@ on every ring where y^n − 1 has few low-degree factors (e.g. n prime with ord_
 * m ≥ 2, other rings: partial unitary/GL tori make the trace bound borderline, so phase cancellation in
   Σ_t λ^{−t} tr U^t is needed. This is the genuine Weil/Kloosterman core; same flavour as Tsuji. **[open]**
 
+### C7'''. Attacking the m ≥ 2 Weil core
+**Tensor factorisation [proved].** The F₂ symplectic form ⟨v,w⟩ = [y⁰] v(y^{−1})^T J w(y) pairs V_f with V_{f*}.
+So R_q^{2m} = ⊥_i V_i is an orthogonal sum of M-invariant nondegenerate pieces: one V_f for each self-reciprocal f,
+and one V_f ⊕ V_{f*} for each pair. The Pauli group is a central product of the P(V_i), so H = ⊗_i H_i. U normalises
+each tensor-factor algebra span P(V_i), so U = phase · ⊗_i U_i with U_i a Clifford on H_i.
+The spectrum of U is the multiplicative convolution of the block spectra:
+d_E(λ) = Σ_{∏μ_i = λ} ∏_i m_i(μ_i).
+
+**Pair blocks are monomial [proved].** V_f and V_{f*} are complementary Lagrangians, with M = g ⊕ g^{−T}. Take
+H_pair = L²(V_f) (Z-basis). Then U_pair|x⟩ = phase(x)|gx + b⟩ is a monomial matrix, so its spectrum comes from
+orbits. U^o = c·Z^a (o = ord of the affine map) splits the points into two holonomy classes (a·x = 0 or 1).
+Each class's free orbits contribute exactly once to every eigenvalue of that class. Only *prime* divisors enter
+(Möbius over maximal subgroups, not all t):
+  #non-free points ≤ Σ_{p | o} 2^{D − c_{o/p}} ≤ log₂(o)·2^{D−d}   (c ≥ d since the K-rank is ≥ 1).
+So every eigenvalue that occurs has m(μ) ≥ (2^{D−1} − log₂(o)·2^{D−d})/o, and m(μ) ≤ that + log₂(o)·2^{D−d}.
+This kills the "partial torus" borderline found in C7'' (e.g. g = g₁ ⊕ g₂ with coprime orders): a trace-sum bound
+over all t is borderline there, but positivity of orbits needs only the ~log o prime levels.
+
+**What remains [open, now sharply posed].**
+(i) Self-reciprocal blocks are Weil representations of anisotropic unitary tori, with no invariant Lagrangian in
+general, so orbit positivity is unavailable. The Gérardin character χ(g) = ±(−q₀)^{dim ker(g−1)} gives exact signs;
+we need its restriction to ⟨g⟩ to be roughly equidistributed. Howe/Gérardin decompositions of ω|U_n should give it.
+(ii) Singer-like blocks (o ≈ 2^D): per-block multiplicities are O(1), so d_E comes only from the convolution over
+many blocks. Typical-basis ETH then needs equidistribution of ∏μ_i over the eigenvalue circle, i.e. near-uniformity
+of the block spectral measures in Fourier space. This is a character-sum (Weil/Kloosterman) statement. It is the
+precise form of the obstacle, and it is the same object Tsuji controls for Singer cycles.
+Within the TI Clifford world, this is the last missing piece between the proved cases and typical-basis ETH on
+every ring.
+
 ### C8. Can the window be made arbitrarily large? **[open]**
 * Best certified window: 5 (C5).
 * Depth-6 survivors have no detected obstruction to window 6, but their single-site observables already have
