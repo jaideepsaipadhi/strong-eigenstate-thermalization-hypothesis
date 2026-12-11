@@ -761,6 +761,26 @@ cyclotomic factor. That is a Chebotarev-type question for the splitting field of
 Chebotarev for function fields, the [1,3] pattern should occur for a positive density of degrees d. The
 multiplicity bound is a "large order" problem (like Artin's conjecture), likely needing heuristics or GRH-type input.
 
+**[2,2] rings (fam22.py, cert22.py) [analysed; every-eigenbasis question left open there].**
+* Even-degree pieces are not self-dual, so [2,2] = one dual pair V_p ⊕ V_{p*}. That is a Lagrangian pair: the
+  monomial picture applies, with label field F_{Q'}, Q' = q₀⁴. (★) is automatic, and the bounds are purely classical
+  (Weil / Gauss), with no GH and no KR needed.
+* Rank checks: no local Pauli of width ≤ (n−1)/4 cells lies in V_p or V_{p*}, at n = 19, 53, 67, 83, 131.
+  So b' ≠ 0, and the fixed-label state is harmless.
+* **But the orbit multiplicity is structurally ≈ q₀.** Exact factorisations of 2^{2d} − 1 give m_p = q₀+1 at n = 83, 131
+  and m_p = 5(q₀+1) at n = 67. So ζ has order (q₀−1)(q₀²+1) instead of q₀⁴−1, a constraint inherited from the
+  self-reciprocal (unitary) block.
+  Also, all of F_{q₀⁴}* acts by monomial Cliffords commuting with U. That gives a large abelian symmetry and
+  eigenspaces of dimension ≈ 4q₀.
+* Consequences:
+  - In the joint eigenbasis of that symmetry (Singer characters), every vector has |⟨O⟩| ≤ 2/√Q' + … = O(q₀^{−2}).
+    So there is a thermal eigenbasis with exponentially small error, classically proved.
+  - The coset/HS argument gives only ‖P_E O P_E‖_HS² ≲ d_E·row ≈ 4q₀·8/q₀ = O(1), which is not small. So
+    every-eigenbasis ETH on [2,2] rings is **undetermined**. Its failure is plausible: degenerate superpositions across
+    ≈ q₀ orbits could align O.
+* So for this circuit the every-eigenbasis results are the [1,3] rings (n = 59, 61, 107, 139). The [2,2] rings have a
+  hidden commuting symmetry that blocks the method, and possibly the statement itself.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
