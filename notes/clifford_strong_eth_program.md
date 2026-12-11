@@ -171,6 +171,41 @@ nondegenerate strong ETH, and is consistent with our no-go for every eigenbasis.
 * Caveat: Lemma A makes even a conserved local Pauli average to ≈ 0 in every eigenspace. Typical-basis ETH
   can hold despite local conservation laws, so it is physically weaker than nondegenerate strong ETH.
 
+### C7''. Ring sizes that aren't powers of two **[partly proved, partly sketched]**
+Write q = 2^a·n with n odd. By CRT, R_q = ⊕_f F₂[y]/f^{2^a} over the irreducible factors f of y^n − 1. Each summand
+is a local ring with residue field F_{2^{d_f}}, and M splits into blocks M_f. Write g_f = M(η_f) for a root η_f of f.
+Factors come in two kinds: self-reciprocal (f = f*) or reciprocal pairs (f ≠ f*).
+
+**Factorisation of S₀ [proved].** Bound each block weight by w_f(t) ≤ Σ_S ε_f(S)·1[o_S | t], summing over the
+g_f-invariant sets S of eigenvalues fixed by t. Use lcm(a_i b_i) ≤ lcm(a_i)·∏b_i. This gives
+1 + S₀ ≤ ∏_f (1 + η_f), with η_f := Σ_{S ≠ all} ε_f(S)·o_f/o_S.
+
+**Heavy subgroup [proved].** Let the small blocks have total F₂-dimension K. The t at which only small blocks move
+form a subgroup H. Summing that subgroup exactly turns its part into |H|·(a spectral projector of W = U^{T/|H|}).
+Since W = W_small ⊗ (a Pauli), each of its eigenspaces has dim ≥ 2^{L−K/2−1}. So we need
+∏_{large f}(1+η_f) − 1 ≤ 2^{−K/2−2}, not S₀ < 1. Small blocks (e.g. f = y+1, y²+y+1) are then harmless.
+
+**Self-reciprocal blocks [sketch].** On a self-reciprocal block, y ↦ y^{−1} acts as Frobenius^{d/2}. The
+symplectic condition M(y^{−1})^T J M(y) = J then makes g_f fixed by a Frobenius-twisted symplectic involution.
+By Lang's theorem, a twisted form of Sp over a finite field is split, so g_f is conjugate into Sp_{2m}(q₀) with
+q₀ = 2^{d/2}. Torus orders in Sp_{2j}(q₀) are ≤ q₀^j + 1. A moving set of rank j costs weight q₀^{−j}·(order)
+≲ q₀^{−j/2}, so η_f ≲ 4^m·2m·2^{−d_f/4}.
+* Numerics (m = 1, M = [[0,1],[1,1+y+y^{−1}]]): period exactly q₀ ± 1, e.g. q = 13: T = 63 = 2⁶−1; q = 19:
+  T = 513 = 2⁹+1. S₀ = 0.01 and 0.0013 respectively.
+  At q = 5, 9, 15, 21, 23, S₀ ≥ 1 comes entirely from the f = y+1 block (c_t = 2), which the heavy-subgroup step removes.
+
+**Reciprocal pairs = Tsuji/Weil regime [open].** For f ≠ f*, the symplectic condition only links g_f to g_{f*}, so
+g_f can be any element of GL_{2m}(2^{d_f}). A Singer-type g_f has η_f ≈ 1 − q^{−2m}: the trace bound is borderline,
+and cancellation of the phases λ^{−t} would be needed. For m = 1 the extra 2×2 symplecticity gives order | 2^d ± 1
+(q = 23: T_pair = 2047), and η_f ≈ 2^{−d}. For general m this is genuinely Tsuji's setting.
+
+**Resulting statement [proved modulo the Lang-descent sketch].** Typical-eigenbasis strong ETH holds on rings
+q = 2^a·n where n divides 2^j + 1 for some j (so every factor of y^n − 1 is self-reciprocal) and the small-degree
+part is o(q). On the local rings, combine the descent with Lemma C's valuation argument; this combination is
+not yet written out.
+Rings with reciprocal-pair factors (e.g. n prime ≡ 7 mod 8) remain open: that is where a Weil-type input is needed.
+Code: code/clifford_eth/nonpow2/{per.py, s0.py}.
+
 ### C8. Can the window be made arbitrarily large? **[open]**
 * Best certified window: 5 (C5).
 * Depth-6 survivors have no detected obstruction to window 6, but their single-site observables already have
