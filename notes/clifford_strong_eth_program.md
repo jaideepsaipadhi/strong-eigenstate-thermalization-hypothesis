@@ -337,6 +337,36 @@ the eigenspace sizes, since the other blocks add degeneracy.
 Still open: (★)-violating blocks (split m = 1, self-reciprocal unitary tori), and verifying o_min ≫ √|F| for an
 explicit circuit and ring. The latter needs the order of M(η), which is computable (polynomial in d).
 
+**Explicit instance: the 4-layer window-5 circuit on prime rings n ≡ 7 mod 8 [computed + proved modulo Weil
+bookkeeping].** Code: code/clifford_eth/prime_rings/ (mpoly.py extracts M(y), star.py, glide.py, gcheck.py,
+quad.py, quad2.py).
+* M(y) extracted from the stim tableau, m = 2.
+* For n = 7, 23, 31, 47, 71, 79, 103, the pair block f satisfies (★). Its characteristic polynomial over K = F_{2^d}
+  always has a linear factor with root η, of order n.
+* **Discovery: an exact local glider.** M(y) has eigenvalue y over F₂(y). Its eigenvector is a 13-site Pauli on 8 cells
+  with U O U† = −τ O τ† (checked in stim). The glider module has local generators from width ≈ 5 cells on.
+  The minus sign forces ⟨O⟩ = 0 in every joint (U, τ) eigenvector.
+* For n = 47, 71, 79, 103 the rest of the f-block splits into a Singer line ℓ' (order 2^d − 1, |F| = 2^d) and an
+  irreducible quadratic W_q (root order ≈ 2^{2d}, |F| = 2^{2d}).
+* Rank computations (n = 47, 71): every local Pauli of width ≤ 4 cells has nonzero W_q component. At width s ≥ 8 the
+  local Paulis with zero non-glider component form exactly the glider module (dims 4, 8, 12 at s = 8, 12, 16).
+* A local v of width < d − deg M lying in the glider line mod f is a global glider, since (M(y) − y)v(y) has
+  degree < d and is divisible by f.
+**Theorem I (this circuit, these rings).** Take the joint (U, τ) product eigenbasis: orbit characters of the
+abelian group ⟨g, η⟩ on each sub-block (ℓ, ℓ', W_q, f*-side, y+1 block). Then every eigenvector satisfies
+|⟨O⟩| ≤ 2^{1−d/2} for every non-identity Pauli of width s < d − O(1) cells.
+* Glider Paulis give exactly 0.
+* Every other Pauli has a nonzero ℓ' or W_q component, so a Weil / Gauss-period factor is ≤ (2√|F| + 2)/o.
+* (★) and Theorem H rule out b' = 0.
+d ≈ (n−1)/2 here, so the error is ≈ 2^{−L/8}, with L = 2n qubits.
+**So this translation-invariant Clifford circuit satisfies strong ETH (in an eigenbasis) on these prime rings.**
+It violates it on every eigenbasis of the power-of-two rings (no-go, C6). Ring arithmetic decides.
+Caveats:
+* This is one chosen eigenbasis. Eigenspaces are degenerate, so other eigenbases can be non-thermal (e.g. glider
+  stabilizer states).
+* Weil bookkeeping for subgroup-coset sums with ≤ 3 cosets is routine but not written out.
+* If the glider sign were +, U τ^{−1} would conserve a local operator and this argument would fail.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
