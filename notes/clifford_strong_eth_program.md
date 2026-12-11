@@ -718,6 +718,23 @@ This gives a concrete translation-invariant Clifford circuit on a 122-qubit ring
 (error ≤ 3.1%, width ≤ 6 cells), i.e. a TI instance of Tsuji's open question. On power-of-two rings the same
 class provably fails (C6).
 
+**Theorem O' survey over primes with 2 primitive (fam2.py, cert107.py, same circuit).** The coset lemma was also
+checked exactly at Q = 64 (coset.py): max row sums 0.18 and 0.37, against bounds 0.34 and 0.46.
+| n | pattern | mult (m₁, m₃) | widths with nonzero 3-piece component | every-eigenbasis bound |
+| 5, 11 | [1,3] | small ring | fails already at small widths | – |
+| 13, 37, 101 | [1,1,1,1] | – | – | method fails |
+| 19, 53, 67, 83, 131 | [2,2] | – | – | not analysed |
+| 29 | [1,3] | (5,5) | ≤ 6 | – (multiplicity > 1) |
+| 59 | [1,3] | (3,3) certified | ≤ 14 | – (multiplicity > 1) |
+| **61** | [1,3] | **(1,1) certified** | **≤ 15 cells** | **≤ 0.031** |
+| **107** | [1,3] | **(1,1) certified (full factorisation of q₀^k+1)** | **≤ 26 cells** | **≤ √32·2^{−53/4} ≈ 5.8×10⁻⁴** |
+| 139 | [1,3] | (9,27) | ≤ 26 | – |
+* The rank kernel is trivial up to width ≈ (n−1)/4 cells and fails at (n−1)/2, consistent with the F₂-dimension count.
+* **n = 107 (214 qubits): every eigenbasis of this TI circuit is thermal to within 5.8×10⁻⁴ for every Pauli of
+  width ≤ 26 cells (52 qubits).** The only external input is GH homomorphy.
+* Multiplicity 1 is not automatic (n = 139 has 9 and 27). An infinite family needs an arithmetic input, e.g. full
+  torus orders: no unwanted coincidences between ζ's order and the factors of q₀^k + 1.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
