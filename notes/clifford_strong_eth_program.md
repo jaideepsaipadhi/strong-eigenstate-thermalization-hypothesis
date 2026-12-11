@@ -697,6 +697,27 @@ Caveats:
 * Width > 6 cells is not yet rank-checked (cheap to extend).
 * Bounded multiplicity along an infinite family is not proved, only certified at n = 59, 61.
 
+**Off-diagonal KR is not needed: coset row-sum lemma [proved, from diagonal KR only].**
+Let the 3-piece torus have order o₃ = Q+1 (multiplicity 1), Q = q₀³, and let o₁ | o₃. The vectors of E paired with
+a fixed ψ_χ range over a coset S of the subgroup of order o₁ in the character group. So P_S is the spectral projector
+of U_h, h ∈ H := the subgroup of order |H| = o₃/o₁ = q₀² − q₀ + 1:
+  P_S = |H|^{−1} Σ_{h∈H} χ̄_S(h)·U_h.
+Then Σ_{χ'∈S} |⟨ψ_χ|W(v)|ψ_χ'⟩|² = tr(P_χ W P_S W†) = |H|^{−1} Σ_{h∈H} χ̄_S(h)χ(h)·(±)·⟨ψ_χ|W((1+h^{−1})v)|ψ_χ⟩.
+The h = 1 term is 1/|H|. Every other term is a *diagonal* element, ≤ (2√Q+1)/(Q+1) by the proved KR. Hence
+  Σ_{χ'∈S} |⟨ψ_χ|W|ψ_χ'⟩|² ≤ 1/|H| + (2√Q+1)/(Q+1) ≈ 2q₀^{−3/2}.
+**Theorem O' (n = 61, 122 qubits) [proved; external input only the GH homomorphy behind diagonal KR].**
+* Write A = P_E O P_E in the product basis. Using a₁, a_y ≤ 1 and at most 2^m targets in the y+1 block, every row has
+  ℓ²-norm² ≤ 2^m·(1/|H| + (2√Q+1)/(Q+1)) ≈ 8q₀^{−3/2}.
+* Hence ‖A‖ ≤ ‖A‖_HS ≤ (d_E · max row)^{1/2} ≤ (4(q₀+1) · 8q₀^{−3/2})^{1/2} ≈ √32·q₀^{−1/4} = 0.031 at q₀ = 2^{30}.
+* **So for every eigenbasis, every eigenvector satisfies |⟨O⟩| ≤ 0.031 for every Pauli of width ≤ 6 cells**
+  (rank-checked range). The exponent is weaker than the conditional 5×10⁻⁴, but the bound is unconditional apart
+  from GH.
+* At n = 59 (m₃ = 3) this lemma needs bounds on ‖P_χWP_χ‖ for rank-3 projectors, which is not covered. n = 61 is the
+  clean case.
+This gives a concrete translation-invariant Clifford circuit on a 122-qubit ring with strong ETH in every eigenbasis
+(error ≤ 3.1%, width ≤ 6 cells), i.e. a TI instance of Tsuji's open question. On power-of-two rings the same
+class provably fails (C6).
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
