@@ -542,6 +542,25 @@ and the numerics (max·√Q → 1.99). The phase is genuinely of Galois-ring (Z/
   character sums over C.
 **Status of Theorem N:** (retracted) reduction to the structure lemma. Theorem N remains conditional on the char-2 KR bound.
 
+**Char-2 KR: corrected structure lemma (exact brute-force fits) + Weil ⇒ sharp bound.**
+* Why the retracted fit had to fail: τ(c^{−1}) = conj τ(c) = −τ(c), because τ ∈ {±i}·const. So h(1/c) = h(c) + 1:
+  h is *antisymmetric* under inversion, and no function of s = c + c^{−1} (nor any Tr(βc)) can fit it.
+  The natural antisymmetric coordinate is the char-2 Cayley transform t = c/(1+c), which satisfies t(1/c) = 1 + t(c).
+* **Structure lemma [exact, brute force over all γ, every equation checked; no rank computations]:**
+  for c ∈ C∖{1}, tr(U_cW(v))/tr(U_c) = κ_v·(−1)^{Tr_{F_{Q²}/F₂}(γ_v·c/(1+c))}.
+  Verified for 5 v's at Q = 16, 4 v's at Q = 32, 5 v's at Q = 64. At Q = 64 that is 64 equations against a function
+  space of dimension ≈ k+1, so a chance fit is impossible. fitt.py, fitz4.py.
+  **Proof: open.** Note u = (c^{−1}+1)^{−1}v = t·v is exactly the vector in the W(u)U_cW(u)† trick, so the phase is a
+  function of t·v. A proof should show its even part is F₂-linear in t.
+* **Weil step [proved].** Tr_{F_{Q²}/F₂}(γt) = Tr_{F_Q/F₂}(F(c)) with F(c) = Tr_{Q²/Q}(γt) = (γc + γ̄)/(1 + c).
+  On the conic C ≅ P¹_{F_Q}, F has a single simple pole (at c = 1, which is excluded since tr W(v) = 0 there).
+  χ (a character of the norm-one torus) is tamely ramified at the two conjugate points at infinity.
+  The Weil bound for mixed sums on P¹ is (Σ_poles(ord+1) + #tame points − 2)√Q = (2 + 2 − 2)√Q = 2√Q.
+  If γ ∈ F_Q, F is constant and the sum is O(1).
+  **Hence |⟨ψ_χ|W(v)|ψ_χ⟩| ≤ 2√Q/(Q+1)**, exactly the observed constant (max·√Q = 1.975, 1.991 at Q = 128, 256).
+**Status:** char-2 KR, and with it Theorem N, is proved *modulo the structure lemma*, which is now a clean,
+exactly-verified identity for a single Clifford trace.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
