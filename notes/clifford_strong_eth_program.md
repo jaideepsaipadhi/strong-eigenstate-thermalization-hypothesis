@@ -677,6 +677,26 @@ can hide a conservation law (as noted at C7'), so "item 2" is not a good iff-que
 If (a)–(c) hold, this answers Tsuji's open question (a translation-invariant model with strong ETH in every eigenbasis)
 **positively** for TI Clifford QCAs on suitable prime rings, while the power-of-two rings stay negative (C6).
 
+**Theorem O instance: every-eigenbasis strong ETH at n = 59 and n = 61 [conditional on off-diagonal KR; GH homomorphy].**
+Circuit: circuits/random_4layer_13split.pkl (a random 4-layer brickwork, m = 2). Rings with 2 primitive mod n, so
+y^n − 1 = (y+1)·f with one self-reciprocal block of degree d = n − 1. Scripts fam.py, cert.py.
+| n  | pattern of M(η) over K | multiplicities m₁, m₃ (exact, via full factorisation of q₀^k+1) | rank check | bound on ‖P_E O P_E‖ |
+| 29 | [1,3] | 5, 5 (lower bounds) | ok, s ≤ 6 | 3.1 (not effective) |
+| 37 | [1,1,1,1] | n/a | – | method fails (four small pieces) |
+| 53, 67, 83 | [2,2] (dual pairs) | – | – | not analysed |
+| 59 | [1,3] | **3, 3 (certified)** | ok, s ≤ 6 | **6.2×10⁻³** |
+| 61 | [1,3] | **1, 1 (certified; both torus orders full)** | ok, s ≤ 6 | **4.9×10⁻⁴** |
+Bound used: d_E ≤ 2^m·(q₀+1)·m₁m₃, since o₁ | o₃ so the number of (μ₁, μ₃) pairs is ≤ o₁. Every matrix element in the
+product basis has a 3-piece factor ≤ (2√Q+1)/(Q+1) with Q = q₀³.
+**Claim (n = 61, L = 122 qubits):** for every eigenbasis of U and every Pauli of width ≤ 6 cells, every eigenvector has
+|⟨O⟩| ≤ 5×10⁻⁴. This is strong ETH in Tsuji's sense for a translation-invariant circuit. It is conditional on
+(a) the off-diagonal KR bound (numerics only, to Q = 128) and (b) the GH homomorphy input (exact at small Q).
+The diagonal KR step is proved.
+Caveats:
+* The ring family matters. Patterns [1,1,1,1] and [2,2] occur at other primes for the same circuit.
+* Width > 6 cells is not yet rank-checked (cheap to extend).
+* Bounded multiplicity along an infinite family is not proved, only certified at n = 59, 61.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
