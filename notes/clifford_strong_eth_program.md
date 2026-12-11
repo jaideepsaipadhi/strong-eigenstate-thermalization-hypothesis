@@ -185,26 +185,40 @@ form a subgroup H. Summing that subgroup exactly turns its part into |H|·(a spe
 Since W = W_small ⊗ (a Pauli), each of its eigenspaces has dim ≥ 2^{L−K/2−1}. So we need
 ∏_{large f}(1+η_f) − 1 ≤ 2^{−K/2−2}, not S₀ < 1. Small blocks (e.g. f = y+1, y²+y+1) are then harmless.
 
-**Self-reciprocal blocks [sketch].** On a self-reciprocal block, y ↦ y^{−1} acts as Frobenius^{d/2}. The
-symplectic condition M(y^{−1})^T J M(y) = J then makes g_f fixed by a Frobenius-twisted symplectic involution.
-By Lang's theorem, a twisted form of Sp over a finite field is split, so g_f is conjugate into Sp_{2m}(q₀) with
-q₀ = 2^{d/2}. Torus orders in Sp_{2j}(q₀) are ≤ q₀^j + 1. A moving set of rank j costs weight q₀^{−j}·(order)
-≲ q₀^{−j/2}, so η_f ≲ 4^m·2m·2^{−d_f/4}.
-* Numerics (m = 1, M = [[0,1],[1,1+y+y^{−1}]]): period exactly q₀ ± 1, e.g. q = 13: T = 63 = 2⁶−1; q = 19:
-  T = 513 = 2⁹+1. S₀ = 0.01 and 0.0013 respectively.
-  At q = 5, 9, 15, 21, 23, S₀ ≥ 1 comes entirely from the f = y+1 block (c_t = 2), which the heavy-subgroup step removes.
+**Correction to the descent sketch.** On a self-reciprocal block, set K = F_{2^d} and σ = Frob^{d/2}
+(σ(η) = η^{−1}). Evaluating M(y^{−1})^T J M(y) = J at η gives (g^σ)^T J g = J. The form h(v,w) = (v^σ)^T J w is
+**Hermitian** over K/K₀, K₀ = F_{q₀}, q₀ = 2^{d/2}. So g ∈ U_{2m}(q₀), a unitary group, not Sp(q₀); the earlier
+claim was wrong. For m ≥ 2, unitary tori on an orthogonal piece of dimension j have order ≈ q₀^j. A moving piece
+of rank j costs weight q₀^{−j}, so partial pieces contribute ≈ 1 each and the trace bound is borderline,
+exactly as for reciprocal pairs. **So for m ≥ 2 both block types are in the Weil regime.**
 
-**Reciprocal pairs = Tsuji/Weil regime [open].** For f ≠ f*, the symplectic condition only links g_f to g_{f*}, so
-g_f can be any element of GL_{2m}(2^{d_f}). A Singer-type g_f has η_f ≈ 1 − q^{−2m}: the trace bound is borderline,
-and cancellation of the phases λ^{−t} would be needed. For m = 1 the extra 2×2 symplecticity gives order | 2^d ± 1
-(q = 23: T_pair = 2047), and η_f ≈ 2^{−d}. For general m this is genuinely Tsuji's setting.
+**Lemma E (one qubit per cell, det M = 1) [proved].** Let m = 1 and det M = 1 (no net shift).
+* A self-reciprocal block has g ∈ SU₂(q₀) ≅ SL₂(q₀). A pair block (f ≠ f*) has g ∈ SL₂(2^d).
+* In SL₂ over a field of characteristic 2, g^t ≠ I has rank(g^t − I) = 2 unless g^t is a transvection. A transvection
+  power occurs only when g has a unipotent part, and then for at most 2 residues of t.
+* Element orders are ≤ Q+1, where Q is the field size of the SL₂ (q₀ or 2^d).
+* Weights: full rank costs 2^{−d} (self-reciprocal) or 2^{−2d} (pair); a transvection costs 2^{−d/2} (resp. 2^{−d}).
+* Hence η_f ≤ (2^{d/2}+1)2^{−d} + 2·2^{−d/2} ≤ 4·2^{−d/2}, and similarly for pairs.
+* With a 2-adic factor (q = 2^a n), run Lemma C's valuation argument inside each block over F_{2^d}[[π]]. Every
+  level has c ≥ d (K-rank ≥ 1), so the level-1 term is ≤ 2^{−d/2}; the same η_f = O(2^{−d/2}) bound holds, up to
+  poly(q) factors on the deeper levels.
+Matches numerics: T = 63 (q = 13), 513 (q = 19), T_pair = 2047 (q = 23).
 
-**Resulting statement [proved modulo the Lang-descent sketch].** Typical-eigenbasis strong ETH holds on rings
-q = 2^a·n where n divides 2^j + 1 for some j (so every factor of y^n − 1 is self-reciprocal) and the small-degree
-part is o(q). On the local rings, combine the descent with Lemma C's valuation argument; this combination is
-not yet written out.
-Rings with reciprocal-pair factors (e.g. n prime ≡ 7 mod 8) remain open: that is where a Weil-type input is needed.
-Code: code/clifford_eth/nonpow2/{per.py, s0.py}.
+**Theorem F (m = 1, general ring) [proved].** Choose a degree threshold D and call blocks with d_f < D small.
+Let K = 2^{a+1}·Σ_{small} d_f be their F₂-dimension, and suppose Σ_{d_f ≥ D} 2^{−d_f/2} ≤ c·2^{−K/2}.
+Heavy subgroup H: d_E ≥ (|H|/T)·2^{L−K/2−2}.
+By Lemma A, tr(U^t O) ≠ 0 forces c_t ≥ q − s. So |tr(P_E O)| ≤ (2^L/T)·Σ_{c_t ≥ q−s} 2^{−c_t/2}
+≤ (2^L/T)·2^{−ε(q−s)}·∏_f(1+η_f^{(ε)}), where η^{(ε)} uses weights 2^{−c(1/2−ε)} and is still O(2^{−d(1/2−2ε)}).
+**T cancels:** |tr(P_E O)|/d_E ≤ C·2^{K/2}·2^{−ε(q−s)}/|H|. T ≤ poly(q)·2^{L/2} keeps d_E ≥ 2^{L/2 − K/2 − O(log q)},
+so Lévy concentration plus a union bound still work.
+Conclusion: in a typical eigenbasis, w.h.p. |⟨ψ|O|ψ⟩| ≤ C·2^{K/2 − ε(q−s)} + 2^{−Ω(L)} for all Paulis of width s,
+on every ring where y^n − 1 has few low-degree factors (e.g. n prime with ord_n(2) ≫ a + log n).
+
+**Status after C7''.**
+* m = 1 (one qubit per cell): typical-basis ETH on essentially all rings **[proved]**.
+* m ≥ 2, power-of-two rings: **[proved]** (Lemmas C–D).
+* m ≥ 2, other rings: partial unitary/GL tori make the trace bound borderline, so phase cancellation in
+  Σ_t λ^{−t} tr U^t is needed. This is the genuine Weil/Kloosterman core; same flavour as Tsuji. **[open]**
 
 ### C8. Can the window be made arbitrarily large? **[open]**
 * Best certified window: 5 (C5).
