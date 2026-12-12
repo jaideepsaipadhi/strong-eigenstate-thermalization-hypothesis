@@ -21,7 +21,7 @@ A. Finite-window strong ETH (specific circuits)
        automaton certificates); explicit violations at window 6 on power-of-two rings.            (C1–C5)
   [O]  Whether the window can be made arbitrarily large.                                           (C8)
 B. No-go, power-of-two rings  (CORRECTED WORDING; see the note below)
-  [P]  Every TI Clifford QCA on qubits has, at some finite range, eigenvectors with ⟨O'⟩ = 1/p on rings with
+  [P]  (fully proved Dec 11 evening, see C6') Every TI Clifford QCA on qubits has, at some finite range, eigenvectors with ⟨O'⟩ ≥ 1/p on rings with
        2^a cells. So strong ETH in Tsuji's sense ("every eigenvector of every eigenbasis is thermal") fails.
        It does NOT fail in every eigenbasis: by C, a typical eigenbasis is thermal there.
        Ingredients: Cartier criterion, log-derivative lemma, Chevalley–Warning reachability, doubling and
@@ -189,6 +189,22 @@ Caveat: the doubling argument uses far-apart copies O_v·τ^sO_v. For large t th
 so the reordering sign Σ_{i<k}⟨w_i, y^s w_k⟩ must be checked. **[O, small]**: prove −I ∉ G_H for the doubled
 operator (e.g. via an s with y^s acting so that this sign form vanishes on Γ), or else fall back to (MULT) + Lemma Q.
 Numerics: the 269/269 ring-value-1/p checks correspond to H = pZ with consistent signs.
+**Doubling lemma on finite rings, all times [proved] — closes the no-go.**
+Take v'_d = (1 + y^s)v' with p | s, e.g. s = p. Write O'_d = O'·τ^sO'τ^{−s} for its Pauli (the two factors commute,
+since ⟨v', y^s v'⟩ = 0 by isotropy of Γ ∋ y^s v'). Let K = ⟨U^h (h ∈ H), τ^p⟩. Every generator of G_H for v'_d is
+kO'_dk† = A_k·τ^sA_kτ^{−s}, with A_k = kO'k† a Pauli of vector a_k ∈ Γ (k commutes with τ).
+Consider a relation among the generators, ∏_i (A_iB_i) with B_i = τ^sA_iτ^{−s}.
+* Reordering to (∏A_i)(∏B_i) costs the sign Σ_{i<j}⟨a_j, y^s a_i⟩. This is 0 because y^s ∈ F₂[y^p] maps Γ into Γ and
+  Γ is isotropic. **No far-apart assumption is needed**, so overlap at large times is harmless.
+* Let a = Σa_i. Then ∏A_i = ε·P(a) and ∏B_i = τ^s(∏A_i)τ^{−s} = ε·P(y^s a), where P is the standard Hermitian Pauli,
+  which translations map exactly.
+* The relation says (1+y^s)a = 0, so y^s a = a and the product is ε²P(a)² = +I.
+Hence −I ∉ G_H(v'_d), and Lemma P' applied to v'_d gives an eigenvector with ⟨O'_d⟩ ≥ 1/p.
+O'_d is local, with width ≤ width(v') + p, and nonzero, since (1+y^s)v' ≠ 0 for local v' on large rings.
+**NO-GO NOW FULLY PROVED [P].** Every TI Clifford QCA on qubits, on rings with 2^a cells (a large), has an eigenvector
+φ (in some eigenbasis) and a local Pauli O'_d with ⟨φ|O'_d|φ⟩ ≥ 1/p. Inputs: Cartier criterion + log-derivative
+lemma + Chevalley–Warning (Γ isotropic), the constant-root case, Lemma P' and the doubling lemma.
+(MULT) and Lemma Q are no longer needed.
 
 ### C7. Strong ETH in a typical eigenbasis **[numerical; two lemmas open]**
 For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t and |tr C|² ∈ {0, 2^{dim Fix(S)}}:
