@@ -1426,3 +1426,21 @@ wrapping once and three times around the ring. B_{pk} indeed carries a monomial 
 sparsity.
 Remaining to prove R' (⇐): (a) non-glider parts of R_k contribute nothing to class sums mod 2^{a−J} when CT = 0;
 (b) glider wraps give ≤ 2 exceptional k per period, with sign/combinatorics as in setval.py (value 1/(2p)).
+
+### Ring commutation automaton — exact for ALL rings of 2^a cells at once (2026-12-12) [P]
+Iterating the descent lemma digit by digit: for an M-recurrent sequence S with initial tuple s = (S_0..S_3), put
+D_d(s) = (ΛS_d, ΛS_{d+2}, ΛS_{d+4}, ΛS_{d+6}) (again M-recurrent, by the lemma with p = 2). Then
+  ω_ring(O, U^n O) on 2^a cells = [ (D_{n_{a−1}} ∘ … ∘ D_{n_0})(B_0..B_3) ]_{⌊n/2^a⌋} evaluated at y = 1,
+n_i the binary digits of n. The D_d contract degree spread, so the reachable tuples form a finite automaton
+(windows/ringauto.py). Check vs direct ring orbits: 0 mismatches over all n < T for XYZXY, XXZXIX, ZZZXY on 32 and
+64 cells (ringauto_chk.py).
+**Theorem (XXZXIX@1, all scales).** Starting from n ≡ 0 mod 4 the automaton has 2 states. Every path containing a
+1-digit gives ring value 0 for every high part; the all-zero path gives (0,1,0,1) for ⌊n/2^a⌋ = 0..3. So on every
+ring of q = 2^a cells (a ≥ 2): O anticommutes with U^{4k}O iff 4k ≡ q or 3q (mod 4q). Hence S = {t ≡ 0 mod 4 :
+t mod 2q < q} is a commuting set of size q/2 per 4q steps, at every scale. With the sign condition (−I ∉ G, all
+s(t) = +1 on S; checked exactly by stim to 256 sites) this gives ‖Ō‖ ≥ 1/8. The sign step is the only part not
+yet proved for all a.
+**Consequence for R1 on power-of-two rings.** For any local O, the commutation graph Cay(Z_T, D_q) is given at every
+scale by one finite automaton. So thermality along the 2^a family is decided by a 2-automatic graph family. What
+remains is graph theory (independent sets vs ϑ on 2-automatic circulants) plus signs, with no more analysis of
+light cones.
