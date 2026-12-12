@@ -1,0 +1,6 @@
+chunk 0 X {'clique': 3046, 'ext': 20, 'none': 6} unresolved [('XIIIZIZ', 0), ('XIYXYZZ', 0), ('XXIZXIZ', 0), ('XXZXYYZ', 0), ('XXZYZZY', 0), ('XZZXZIX', 0)] [290s]
+chunk 0 Y {'clique': 3036, 'ext': 34, 'none': 2} unresolved [('YIZZYXZ', 0), ('YZIYYXX', 0)] [288s]
+chunk 0 Z {'clique': 3039, 'ext': 29, 'none': 4} unresolved [('ZIIYZYX', 0), ('ZIZXIZZ', 0), ('ZYIYYIZ', 0), ('ZZYIXZZ', 0)] [290s]
+chunk 1 X {'clique': 3048, 'none': 5, 'ext': 19} unresolved [('XIIXIIZ', 1), ('XIZZZYX', 1), ('XXYYXIY', 1), ('XYZIYXY', 1), ('XZXYIZY', 1)] [290s]
+chunk 1 Y {'clique': 3041, 'ext': 23, 'none': 8} unresolved [('YIIYIXY', 1), ('YIYXZZX', 1), ('YIZZXIY', 1), ('YYIXXYX', 1), ('YYIZIZY', 1), ('YYXXYIX', 1), ('YYXYIZZ', 1), ('YZYIXZZ', 1)] [291s]
+chunk 1 Z {'clique': 3038, 'ext': 29, 'none': 5} unresolved [('ZIIZIXX', 1), ('ZIYYYYX', 1), ('ZIZYXIX', 1), ('ZYXYZXX', 1), ('ZYYIIZZ', 1)] [292s]
