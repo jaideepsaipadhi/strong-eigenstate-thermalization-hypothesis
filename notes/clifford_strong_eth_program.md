@@ -988,6 +988,26 @@ would also re-derive the [2,2] and [1,3] results.
   function-field / finite-field questions, where Weil's RH is already a theorem. GRH is not their bottleneck;
   they need a Chebotarev-type count over a *thin* set of places, which is a separate problem.
 
+**Literature scoping for the open items (Dec 11, late), assuming Alpöge's Dec 7 ERH claim.**
+* Artin for 2: ERH ⇒ Hooley. Lenstra (Invent. 1977) gives Artin primes with prescribed Frobenius conditions in a
+  fixed Galois extension. **Closed** (conditional on ERH).
+* Thin-set pattern question (item 1): function-field Artin (Bilharz 1937; complete version Hochfilzer–Waxman
+  arXiv:2306.04297; Kim–Murty 2020) and function-field Chebotarev / Sato–Tate (Xi, arXiv:2406.10106) count
+  places by degree or in progressions, not the cyclotomic family Φ_n. **Not closed.** Route: engineer M so the
+  pattern is a splitting condition, then apply Lenstra-under-ERH.
+* Eigenvalue orders (item 2): we need ord(R(η)) ≫ q₀² for explicit algebraic R at roots of unity. Related
+  literature: Corvaja–Zannier gcd(u−1, v−1) in char p (JEMS 15, 2013); Gao, "Elements of provable high orders".
+  As far as I know, the provable orders are far below what we need. **Not closed; likely the hardest input.**
+  Moment-method attempts to replace the order condition by √d_E-type bounds reduce to multivariable sums over
+  index-m_p subgroups, which hit the same obstruction.
+* [1,1,1,1] moments (item 3): torus sums are Kloosterman sums, so Katz / Niederreiter quantitative Sato–Tate
+  (Chebyshev moment bound ≤ (k+1)√p/2, uniform in k) controls the *additive-relation counts*. But the moment
+  identity also needs cancellation among the o^{2k} terms with Σs ≢ 0 (each of modulus ≤ 1). The crude bound gives
+  tr((AA†)^k) ≤ 1 + …, i.e. no decay. **Not closed**: a 2k-variable phase-cancellation estimate is needed.
+* GH homomorphy: closed by citation (Gurevich–Hadani 0808.1664).
+Net: with ERH, literature closes only the Artin input. Items 1–3 need new arguments (1 looks doable by
+engineering; 2 and 3 are hard).
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
