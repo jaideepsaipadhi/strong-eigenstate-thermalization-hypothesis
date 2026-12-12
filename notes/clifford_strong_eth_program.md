@@ -1008,6 +1008,34 @@ would also re-derive the [2,2] and [1,3] results.
 Net: with ERH, literature closes only the Artin input. Items 1–3 need new arguments (1 looks doable by
 engineering; 2 and 3 are hard).
 
+**Attack on the open pieces (Dec 11, late night).**
+*Item 1 is dispensable.* For m = 2 on self-reciprocal (Artin) rings, the possible patterns are exactly [1,3], [2,2]
+and [1,1,1,1]. This follows from the odd-degree rule; no other pattern was observed in 27 primes. So if [1,1,1,1]
+is settled (item 3), every Artin ring is covered and no thin-set Chebotarev is needed.
+*Why engineering a congruence fails.* A pattern governed by a congruence on n would need the splitting field of
+χ_M over F₂(y) to be (essentially) a constant-field extension. Then the eigenvalues are constants or monomials
+c·y^k (gliders). Both give eigenvalue orders ≤ 2^c or ≈ n, which destroys the large-order mechanism every bound
+relies on. For any circuit with large orders, the pattern is a geometric Frobenius at torsion points of G_m, and no
+congruence description should exist.
+*Item 2, sharp form.* What we need: index m_p = [F* : ⟨ζ(η)⟩] ≪ q₀² ([2,2]), resp. m₁m₃ ≪ q₀^{1/2} ([1,3]),
+for infinitely many Artin n. Equivalently, ζ(η) is not a D-th power in F_{q₀⁴}* for any D ≥ q₀^{2−ε}.
+* Per ring there is only one Galois orbit of η, so this is a question about the thin family {Φ_n}.
+* Function-field RH (Weil) gives effective Chebotarev for Kummer extensions of degree D only up to D ≪ q^{deg/2},
+  i.e. about q₀ here. We need D up to q₀⁴. This is beyond any RH-range Chebotarev, ERH included.
+* So item 2 is an "Artin with very large index" problem along a thin family. **Conclusion: beyond current
+  techniques; state it as a named hypothesis (H_ord).** It is verified exactly at n = 59, 61, 67, 83, 107, 131
+  (certified factorisations).
+*Item 3 status.* The moment identity reduces [1,1,1,1] to cancellation among ≈o^{2k} unimodular Clifford-trace
+terms. The additive-relation counts are controlled by Kloosterman Sato–Tate, but the cancellation is not.
+This is the one remaining **Clifford-internal** problem.
+*Resulting form of "the whole theory".*
+  (T1) power-of-two rings: every-eigenbasis strong ETH fails [P];
+  (T2) all odd rings: a thermal eigenbasis exists [P*, GH];
+  (T3) every Artin ring with pattern [2,2] or [1,3] satisfying (H_ord): every-eigenbasis strong ETH [P / P*];
+  (T4) infinitely many such rings: ERH (Artin for 2) + (H_ord) + [1,1,1,1] (or a positive density of non-[1,1,1,1]
+       patterns, which needs a thin-set Chebotarev);
+  (T5) windows on 2^a rings [O].
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
