@@ -927,6 +927,22 @@ not the circuit-specific inputs (gauge, Theorem H, rank checks), which were prov
 d_E·entry and Hilbert–Schmidt bounds both fail. A random-subspace heuristic, ‖P_EOP_E‖ ~ 2√(d_E/2^L) ~ q₀^{−1/2},
 suggests every-eigenbasis ETH may still hold, but a proof would need high-moment / trace methods. **Open.**
 
+**Pattern statistics over Artin primes (pattern_stats.py, same circuit, primes 20 < n < 400 with 2 primitive).**
+* [1,3]: 9 (29, 59, 61, 107, 139, 173, 269, 347, 379)
+* [1,1,1,1]: 10
+* [2,2]: 8 (53, 67, 83, 131, 179, 197, 373, 389)
+Never [4] and never [1,1,2], consistent with the odd-degree rule for self-dual pieces: degree-2 factors come only
+as a dual pair. The three patterns occur with roughly equal frequency, suggesting a Chebotarev-type
+equidistribution in a small Galois group attached to χ_M(λ, y).
+**Conjecture (infinite family).** For this circuit, infinitely many prime rings n carry every-eigenbasis strong ETH.
+Specifically, the [2,2] Artin primes, with error ~ m_p/q₀² → 0. This would follow from:
+(i) Artin's conjecture for 2 (known under GRH, Hooley);
+(ii) Chebotarev-type equidistribution of the pattern along the places Φ_n(y), a thin set of places;
+(iii) the index c = m_p/(q₀+1) being q₀^{o(1)} (observed 1 or 5);
+(iv) the rank checks, which hold up to width (n−1)/4 in all computed cases and should follow from the dimension
+count for generic circuits.
+Items (ii) and (iii) are genuine number-theory inputs, not Clifford questions.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
