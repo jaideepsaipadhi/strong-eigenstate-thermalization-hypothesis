@@ -1579,3 +1579,22 @@ the ring automaton is the 2-state machine for every chain-condition string, so t
 sign arguments above, which are per-circuit finite checks. That would make R' (⇐) a theorem modulo finite checks.
 Also note: the convention of circuits/four_layer_window5_circuit.pkl is the mirror (y ↔ y⁻¹) of /tmp/cl/M.pkl
 (the `ln` layers); both are self-consistent and give the same 3 window-6 strings.
+
+### Self-Similarity Conjecture REFUTED; replaced by a bounded-exception statement (2026-12-12)
+* **Linear structure** (ctspace*.py). Consider M-recurrent descended tuples s with CT R_k = 0 for all k, Hermitian
+  symmetry R_{−k}(y) = R_k(y⁻¹) and R₀ symmetric. In all 3 circuits this space grows with the support bound W
+  (dim 3, 5, 7 at W = 10, 14, 18 for the 4-layer circuit). But **imposing R₀ = 0 leaves exactly one nonzero element
+  s*, and it is self-similar** (W ≤ 18, all 3 circuits). The descended states of the window ≤ 7 strings were all
+  0 (rigid) or this same s* (glider-wrap): e.g. XXZXIX@1 and XIIIZIZ@0 have identical descended sequences.
+  So self-similarity ⇔ R₀ = Λ²B₀ = 0, i.e. O commutes with all its translates by 4j cells.
+* **Counterexamples at window 9** (4-layer circuit, gen_ss3.py): 9 strings, e.g. ZIXIZIYXX@1 and ZIZZYZZYX@1, satisfy
+  the chain condition (checked n < 1200) but have R₀ = y + y⁻¹, so they are not self-similar. Their descended
+  states are the other symmetric solutions. (Windows ≤ 8: 56/56, 17/17, 6/6 self-similar in the 3 circuits;
+  window 9: the 4-layer circuit has 52/61, the other two 4/4 and 18/18.)
+* **But the ring behaviour is still benign** (sA.py, automaton at 2^5…2^9 cells): the anticommuting multiples of 4
+  are exactly {q−4, q, q+4, 3q−4, 3q, 3q+4} (ZIXIZIYXX) or {q±4, 3q±4} (ZIZZYZZYX), independent of scale. They are
+  glider wraps with O(1) dispersion. A commuting set of density ≈ 1/8 survives, so these are presumably non-thermal
+  too (rank/sign not yet done).
+**Revised conjecture (Bounded Exceptions).** If c(4k) = 0 for all k on the chain, then on 2^a rings the set
+{k : O anticommutes with U^{4k}O} is contained in {q, 3q} + [−C, C] with C independent of a. With the per-circuit
+rank and sign checks this gives R' (⇐). Evidence: all chain-condition strings found, through window 9, on 3 circuits.
