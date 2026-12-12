@@ -1960,9 +1960,9 @@ non-thermal strings exist there, and their theorems stand.
   resultants mod 2). The step-3 commutation is a property of the CT-level sequence c(n), not of a translation-like
   eigenline.
 * **General structure [P].** c(n) is 2-automatic (ring/chain automaton), so "∃s ∀k c(sk) = 0" is a sentence of Büchi
-  arithmetic ⟨ℕ, +, V₂⟩. **R'' is therefore decidable for every (U, O).** Moreover, an ultimately periodic 2-automatic set
-  recognised by an N-state automaton has periods whose odd part divides 2^j − 1 for some j ≤ N. So only finitely many
-  odd o need to be tried per string, and per circuit (with the box automaton) only o | 2^j − 1 for j ≤ |closure|.
+  arithmetic ⟨ℕ, +, V₂⟩. **R'' is therefore decidable for every (U, O).** (Correction: an earlier draft of this line claimed that the odd part o of a witnessing step must divide 2^j − 1
+  with j ≤ #states. That is not justified, since every ultimately periodic set is 2-automatic by Cobham, so the bound
+  is withdrawn. Which o to try is decided per string by the Büchi sentence; per circuit it remains open.)
 * **One odd power suffices for the dichotomy.** If for U^o every physical cycle class either meets Q (⇒ non-thermal for
   U^o at some 2^J, hence for U at step o·2^J, given the transfer) or has a pumping clique (⇒ thermal for U^o, hence
   for U, since cliques in the U^o-orbit are cliques in the U-orbit), then every string falls into one of the two cases.
