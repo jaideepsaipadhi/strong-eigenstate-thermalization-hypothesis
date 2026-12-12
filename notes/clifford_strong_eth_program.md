@@ -84,6 +84,21 @@ Also: the measured-group construction (a random stabiliser state over a commutin
 own A-measurement statistics) reproduces ⟨P⟩_ψ on A exactly. So ‖Ō‖ ≥ max_A T^{−1}Σ_{t∈A} ⟨O(t)⟩_ψ for the top
 eigenvector ψ, which is the sharpest stabiliser lower bound.
 
+**Attack on T5 (windows) via Theorem 4 [numerical, Dec 11 late].** Code: windows/hf.py, chk4.py. 4-layer circuit.
+* Hoffman bound (−λ_min/(λ_max−λ_min))^{1/2} on rings of 32–512 cells, for window-5 Paulis (XYZXY, XZIYX) and the
+  earlier "window-6 violators" (XIYYZY, YXIYYZ, XXZXIX): all decay slowly and similarly (≈0.5 → 0.3). The largest
+  nontrivial Fourier atom of the commutation sequence decays ≈0.3 → 0.07 for all of them. At these sizes Hoffman
+  does not discriminate.
+* **Key finding:** XIYYZY's commutation sequence has c(16k) ≡ 0 at 64 cells, but **not** at 256 cells (18
+  anticommuting entries among multiples of 16). That is because the operator wraps the ring at times ~T.
+  So the earlier "window-6 violations" (⟨O⟩ ≥ 1/4 on rings of 32–256 *sites*) are **finite-ring effects**. They need
+  not persist on large 2^a rings.
+* **Consequence for T5:** the window must be defined asymptotically, as the largest w such that every width-≤w
+  Pauli has ‖Ō‖ → 0 along 2^a rings. The no-go guarantees failure only for the Chevalley–Warning operator O'_d,
+  whose width is set by the Cartier core (≤ dim C + 1 + p). **The asymptotic window of the 4-layer circuit may
+  exceed 6.** The upper bound is the CW-core width, to be computed. The window-5 certificate (C5) is unaffected:
+  its cliques are asymptotic.
+
 **What remains:**
   (R1) [now: Theorem 4 sandwich; an exact iff is not expected in general] close the gap between Theorems 2 and 3: is "no biased isotropic substructure" equivalent to "orbit sums
        cancel"? This would give an exact criterion;
