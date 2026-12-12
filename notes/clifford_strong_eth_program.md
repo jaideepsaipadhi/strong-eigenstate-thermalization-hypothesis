@@ -132,6 +132,18 @@ width-17 operators produce). The guaranteed violation strength is ⟨O'⟩ ≥ 1
 The CW zero itself cannot be found by brute force (2^{34} candidates, expected ≈ 4 zeros). One would need a
 structured search (e.g. a linear-algebra reduction of the quadratic system) to check its signs.
 
+**T5 lower side: window 6 [numerical evidence; rigorous at finite scales].** Code: windows/fastc.py (infinite-chain
+commutation sequence via bitset Laurent polynomials; matches stim), gclq.py, all6.py, grow.py.
+* A clique bound: K pairwise-anticommuting orbit elements O(t₁), …, O(t_K), with t_i < cells/2 (pre-wrap), force
+  |⟨ψ|O|ψ⟩| ≤ 1/√K for every eigenvector on every 2^a ring with ≥ 2·max t cells (Theorem 4 / XSW with a clique).
+* **All 2304 window-6 strings** (endpoints at sites 0 and 5, gaps allowed) have greedy anticommuting cliques of size
+  ≥ 7 within t < 512. The median is 10.
+* For the former "violators" (XIYYZY, YXIYYZ, XXZXIX) and the weakest strings, clique sizes keep growing with W:
+  6 → 9 → 12 → 14 for W = 64 → 4096. This is the same growth as the certified window-5 string XYZXY.
+* So no window-6 string shows a commuting-orbit obstruction on the infinite chain, and the evidence says
+  **W ≥ 6 asymptotically**. Rigorous all-scale certification needs the pumping (geometric/repunit) certificates of C5,
+  run on window 6. The bracket is now 6 (evidence) ≤ W ≤ 17 sites (+2p).
+
 **What remains:**
   (R1) [now: Theorem 4 sandwich; an exact iff is not expected in general] close the gap between Theorems 2 and 3: is "no biased isotropic substructure" equivalent to "orbit sums
        cancel"? This would give an exact criterion;
