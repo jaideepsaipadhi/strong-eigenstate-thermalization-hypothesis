@@ -20,8 +20,10 @@ A. Finite-window strong ETH (specific circuits)
   [P*] V_a/V_b: window ≤ 2 sites (fails at 3). 4-layer circuit: every Pauli of window ≤ 5 certified (clique /
        automaton certificates); explicit violations at window 6 on power-of-two rings.            (C1–C5)
   [O]  Whether the window can be made arbitrarily large.                                           (C8)
-B. No-go (every eigenbasis), power-of-two rings
-  [P]  Every TI Clifford QCA on qubits fails strong ETH at some finite range on rings with 2^a cells.
+B. No-go, power-of-two rings  (CORRECTED WORDING; see the note below)
+  [P]  Every TI Clifford QCA on qubits has, at some finite range, eigenvectors with ⟨O'⟩ = 1/p on rings with
+       2^a cells. So strong ETH in Tsuji's sense ("every eigenvector of every eigenbasis is thermal") fails.
+       It does NOT fail in every eigenbasis: by C, a typical eigenbasis is thermal there.
        Ingredients: Cartier criterion, log-derivative lemma, Chevalley–Warning reachability, doubling and
        multiplicity lemmas. Careful write-up still owed.                                           (C6)
 C. Typical (Haar-within-eigenspace) eigenbasis
@@ -44,8 +46,14 @@ E. EVERY eigenbasis (Tsuji's question), odd prime rings, explicit circuit (circu
        (multiplicities not certified).
   [O]  [1,1,1,1] rings (d_E ~ q₀³; needs moment methods).
   [O]  Infinite families: Artin (2 primitive mod n), Chebotarev (pattern of M(η)), large-order (multiplicities).
-  Picture: the same TI circuit fails strong ETH in every eigenbasis on 2^a rings, but satisfies it in every
-  eigenbasis on [2,2] and good [1,3] prime rings. Ring arithmetic decides.
+  Picture: on 2^a rings the same TI circuit has non-thermal eigenvectors (in some eigenbasis), so every-eigenbasis
+  strong ETH fails. On [2,2] and good [1,3] prime rings, every eigenvector of every eigenbasis is thermal.
+  Ring arithmetic decides.
+  WORDING CORRECTION (Dec 11, evening): earlier session text and replies said the no-go means "fails in every
+  eigenbasis". That is wrong and contradicts C (typical-basis ETH on 2^a rings). The no-go constructs specific
+  degenerate eigenvectors ψ = Σ_j λ^{−j}U^j|S⟩, with |S⟩ a stabiliser state of the U^p-invariant group G. These
+  satisfy ⟨ψ|O'|ψ⟩ = (1/p)(1 + Σ_{0<j<p}⟨S|O'(−j)|S⟩) = 1/p, by the multiplicity lemma: O'(j) ∉ ±G for 0 < j < p.
+  So the precise statement is ∃ eigenbasis containing non-thermal vectors.
 F. Structural facts found along the way
   - Exact local glider in the 4-layer circuit (U O U† = −τOτ†, 13-site Pauli). Gliders are common in random
     brickwork (15/40 had eigenvalue y^k, some with k = 0 conserved). Their sign is Pauli-dressing dependent.
