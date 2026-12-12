@@ -2239,3 +2239,19 @@ In EVERY circuit, every physical cycle class either (i) meets Q (non-thermal at 
 Bounded Exceptions fails exactly in the circuits that have step-3 classes (rand_20, 22, 28, 40), as expected: there the window
 mechanism is what applies. Together with the earlier 6 circuits, that is 18 unipotent circuits with the full classification
 verified by exact finite computations. The step-3 classes also appear only in circuits with D₀-period P ∈ {1, 2}.
+
+### Why the odd step is 3: the digit maps generate S₃ = GL₂(F₂) (2026-12-12)
+mod3.py: for an unpumped (step-3) class x, take the module V_x = span{D_w x} and the restrictions of D₀, D₁.
+* rand_31, rand_40: dim V_x = 2, D₀ = [[1,1],[0,1]] and D₁ = [[0,1],[1,0]]: two DISTINCT involutions of GL₂(F₂) ≅ S₃, so they generate
+  all of S₃ and D₀D₁ has order 3. Reading the binary digits of n through two involutions that generate S₃ with D₀x = x
+  computes n mod 3: the weights 2^i ≡ ±1 mod 3 alternate exactly like composing alternating transpositions. So c(n) depends only
+  on n mod 3, which is the step-3 chain condition.
+* rand_20 (dim 3) and rand_22 (dim 8): larger, non-invertible modules, but the same mod-3 quotient appears (carry closure proves
+  c(3k) = 0 for all k).
+**Structural picture.** An odd period o of a 2-automatic commutation sequence needs the digit action to realize the affine group
+ℤ_o ⋊ ⟨2⟩. For o = 3 this is S₃ = GL₂(F₂), which already fits in a 2-dim F₂-module, the smallest possible. Hence step 3 is the
+generic odd step in small circuits. o = 7 (ℤ₇ ⋊ ℤ₃ ⊂ GL₃(F₂)) needs a 3-dim module, and o = 5 (ℤ₅ ⋊ ℤ₄) needs dim 4. Those can occur
+in larger circuits but were not seen in the 18 tested.
+**Heuristic for the dichotomy:** a cycle class either has its digit action factor through a finite affine group ℤ_o ⋊ ⟨2⟩
+(periodic sequence ⇒ chain condition at step o or a 2-power step) or it does not (and then the geometric pumping finds
+anticommutation at k(2^{mL}−1) for all m). Making "does not factor ⇒ pumps" rigorous is the remaining core of R1.
