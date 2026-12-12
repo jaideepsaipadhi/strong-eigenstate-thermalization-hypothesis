@@ -10,6 +10,50 @@ All "every eigenstate" statements include arbitrary vectors inside degenerate ei
 
 ---
 
+## CONSOLIDATED STATUS (Dec 11 2026, end of session) — read this first
+Setting: translation-invariant (TI) Clifford QCA on qubits, m qubits per cell, symplectic matrix M(y) over F₂[y^±],
+ring of q = 2^a·n cells (n odd). Status tags: [P] proved, [P*] proved modulo a cited theorem or an exact finite check,
+[N] numerical only, [O] open. Detailed derivations are in the sections below, in session order; two retractions
+are marked there.
+
+A. Finite-window strong ETH (specific circuits)
+  [P*] V_a/V_b: window ≤ 2 sites (fails at 3). 4-layer circuit: every Pauli of window ≤ 5 certified (clique /
+       automaton certificates); explicit violations at window 6 on power-of-two rings.            (C1–C5)
+  [O]  Whether the window can be made arbitrarily large.                                           (C8)
+B. No-go (every eigenbasis), power-of-two rings
+  [P]  Every TI Clifford QCA on qubits fails strong ETH at some finite range on rings with 2^a cells.
+       Ingredients: Cartier criterion, log-derivative lemma, Chevalley–Warning reachability, doubling and
+       multiplicity lemmas. Careful write-up still owed.                                           (C6)
+C. Typical (Haar-within-eigenspace) eigenbasis
+  [P]  Power-of-two rings, every QCA: Lemma A (TI coset), Lemma B (Frobenius period), Lemmas C–D (S₀ bound).
+       Error ~ q·2^{−(q−s)/2}.                                                                       (C7')
+  [P]  One qubit per cell, essentially all odd rings (Lemma E, Theorem F).                          (C7'')
+  [P]  Tensor factorisation over CRT blocks and pieces; Lemma K (one good piece suffices); Lemma L/L'.  (C7''')
+  Caveat: "some/typical eigenbasis" statements are weak for highly degenerate U (U = I passes).
+D. Thermal eigenbasis exists (all odd rings)
+  [P*] Theorem N/N': every QCA with no local conserved Pauli, on odd rings with large cyclotomic degrees, has an
+       eigenbasis with |⟨O⟩| ≲ L³·2^{−d/4}. Inputs:
+       - char-2 Kurlberg–Rudnick bound |⟨ψ_χ|W|ψ_χ⟩| ≤ 2√Q/(Q+1), proved via the char-2 Cayley trace formula
+         tr(U_cW(v))/tr(U_c) = ±(−1)^{Tr(N(v)·(1+c)/b)};
+       - homomorphy of the Galois-ring Bruhat lift (Gurevich–Hadani Thm 1.4; exact check at Q = 8, 16).
+E. EVERY eigenbasis (Tsuji's question), odd prime rings, explicit circuit (circuits/random_4layer_13split.pkl)
+  [P]  [2,2] rings (dual pair, monomial, Singer basis, classical Weil only): ‖P_E O P_E‖ ≲ 8m_p/q₀². Here n = 19,
+       53, 67, 83, 131, with errors 0.016 … 2×10⁻¹⁹ for widths ≤ (n−1)/4 cells. Toy-model numerics agree.
+  [P*] [1,3] rings via the coset row-sum lemma (diagonal KR only): ‖P_E O P_E‖ ≲ √(32·m₁m₃)·q₀^{−1/4}.
+       n = 59: 0.11; n = 61: 0.031; n = 107: 5.8×10⁻⁴ (multiplicities certified); n = 139: 5.6×10⁻⁴
+       (multiplicities not certified).
+  [O]  [1,1,1,1] rings (d_E ~ q₀³; needs moment methods).
+  [O]  Infinite families: Artin (2 primitive mod n), Chebotarev (pattern of M(η)), large-order (multiplicities).
+  Picture: the same TI circuit fails strong ETH in every eigenbasis on 2^a rings, but satisfies it in every
+  eigenbasis on [2,2] and good [1,3] prime rings. Ring arithmetic decides.
+F. Structural facts found along the way
+  - Exact local glider in the 4-layer circuit (U O U† = −τOτ†, 13-site Pauli). Gliders are common in random
+    brickwork (15/40 had eigenvalue y^k, some with k = 0 conserved). Their sign is Pauli-dressing dependent.
+  - Unitary (self-reciprocal) blocks: irreducible self-dual pieces have odd K-degree.
+  - Novelty context: Tsuji 2611.22391 (non-TI Singer circuits) leaves the TI question open. No char-2 KR bound
+    in the literature (GH prove odd characteristic only).
+
+
 ## A. Earlier part of the session (scar / odd-ring programme, SDKIM)
 
 * Lemma 1: anticommuting rays extend to (T^p, τ^m)-invariant states with ⟨X_j⟩ = ⟨Z_jZ_{j+1}⟩ = ⟨Y_jY_{j+1}⟩ = 0. **[proved]**
