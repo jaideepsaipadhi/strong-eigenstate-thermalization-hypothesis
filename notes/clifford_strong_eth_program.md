@@ -1933,3 +1933,24 @@ CT₀∘D_{digits}. The claim is that these affine subspaces cover all physical 
 covering check over a 29-dim space (C enumeration with popcounts, ~10^11 bit-ops), not done.
 **Status of the classification on power-of-two rings:** 4-layer and hillclimb: full iff [P]. Survivor (step p·3):
 (⇐) [P modulo the t²+t+1-factor condition], (⇒) [sampled evidence].
+
+### Universality test on random circuits; the criterion needs odd steps too (2026-12-12)
+mkrand.py: 12 random 4-layer circuits (random 2-qubit Cliffords, offsets 0,1,0,1); unipotent at y = 1: rand_1, 3, 4, 7.
+Pipeline (box 4ρ):
+| circuit | V_sym dim | V_inv dim, D₀-period | R1 pumping (orbit-aware, L' ∈ {P, 2P, 4P}, k < 64) |
+| rand_7 | 16 | 3, 2 | 0 proved, 2 without pumping, 1 hits Q |
+| rand_4 | 29 | 3, 2 | all physical classes hit Q |
+| rand_1 | 55 | 6, 4 | 16/16 proved |
+| rand_3 | 55 | 5, 4 | 14/14 proved |
+Bounded Exceptions (CT box enumeration) passes for rand_7 and rand_3; rand_4 and rand_1 have dim Q = 38, 69, so
+enumeration is impossible and a linear-algebra version of the slenderness test is needed.
+**The two unpumped rand_7 classes are NOT thermal.** Strings like XX@0, Y@1, XXY@0, YXZ@0 fail the chain condition at
+every power of 2, but anticommute exactly at n ≢ 0 mod 3 (2731 of n ≤ 4096; r7b.py). They commute at every multiple of
+3, so the U³-sub-orbit is isotropic, and the Lovász bound stays at 0.41 ≈ 1/√6 on 32…256 cells (r7.py) while the true
+thermal strings decay.
+**Corrected general criterion R'':** O is non-thermal along 2^a rings ⇔ there is a step s ≥ 1 (s = 2^J·o, o odd) with
+c(s·k) = 0 for all k on the chain. Power-of-two steps alone are not enough, even for circuits unipotent at y = 1 (the
+odd order here comes from the y-dependence, not from M(1)). In the automaton picture, odd steps are not visible to
+the Cartier descent (which sees 2-adic structure), so the pipeline must be run for U^o for each odd o dividing the
+relevant orders. For the 4-layer and hillclimb circuits all physical cycle classes were pumped, so no odd-step
+non-thermal strings exist there, and their theorems stand.
