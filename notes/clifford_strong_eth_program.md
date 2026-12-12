@@ -1292,3 +1292,19 @@ cmax=160. Unresolved: exactly XIYYZY@1, YXIYYZ@1, XXZXIX@1 (the former wraparoun
 certificate even at cmax=1000 (windows/g6b.py). Finite-chain cliques for these grow (14 at W=4096) but slowly,
 so the growth may be sub-polynomial and not automatic-certifiable. Status: W ≥ 6 is a theorem for all but
 these three strings; those three are the whole remaining lower-side question at window 6.
+
+### T5 — the window is exactly 5 (2026-12-12); RETRACTS the "wraparound artifact" verdict
+The three uncertifiable window-6 strings all sit at site offset 1. At that offset their commutation sequences
+c(n)=ω(v,g^n v) vanish on every multiple of 4 (windows/d4.py: zero hits up to n=4096; offset-0 versions have
+hundreds). The earlier wraparound check (wrap.py) looked at the offset-0 sequences, so its verdict was wrong.
+
+Theorem (XIYYZY at offset 1). c(4k)=0 for all k on the infinite chain. Proof: the exact lazy Cartier automaton
+(agrees with the chain sequence for n<300) reading n LSB-first, started after the digits 0,0, has a closed
+reachable set of 13,350 states, none with output 1 (windows/iso4.py). So the U^4-orbit of O is isotropic, and
+the biased-isotropic-group bound (Theorem 3 / Lemma P' with p=4) gives eigenvectors with ⟨O⟩ ≥ 1/4.
+Ring check (w6ring.py): exactly 0.25 on rings of 32, 64, 128, 256 sites, both single and doubled.
+YXIYYZ@1: same vanishing up to 4096 and ring value 0.25 at all tested sizes; closure not finished (>2e5 states).
+XXZXIX@1: c(4k)=0 on the chain up to 4096, but noncommuting on rings ≥ 64 sites; status open, irrelevant to W.
+
+Conclusion for the 4-layer circuit: every string supported on ≤5 consecutive sites is certified thermal at all
+scales (window-5 certificates), and XIYYZY at offset 1 (6 sites) is not. So W = 5 exactly. T5 is closed.
