@@ -1754,3 +1754,19 @@ left is, in the r < 2q case, c ≥ 0 and c_ring(q) = 0, a finite automaton check
 ⇒ every chain-condition string of width ≤ 9 on depth6_hillclimb is non-thermal on all large 2^a rings.
 (depth6_survivor: Bounded Exceptions with E = 0 always holds, but χ(t;1) = (t²+t+1)² is not unipotent, so the ring
 module is not u-local and the rank/sign lemmas need the multi-factor version: open.)
+
+### Non-unipotent circuit (depth6_survivor): sign frustration on U⁴, cured by U¹² (2026-12-12) [numerical]
+χ(t;1) = (t²+t+1)², so M(1) has semisimple part of order 3, and the orbit period on 2^a rings is T = 3q.
+Every chain-condition string here is rigid (E = 0, Bounded Exceptions theorem), so the U⁴-sub-orbit commutes.
+Theorem 3 with G = ⟨U^{4k}OU^{−4k}⟩ (surv.py, rings 16…128 cells):
+* IYXXZZZ, ZXYZYZY, IYXYXZZXXY: −I ∉ G, value exactly 1/4 at every size.
+* IZXYXXIZ, XXZYXIIY: **−I ∈ G at every size** (also for steps 8 and 16). But with step 12 = 4·3: −I ∉ G and
+  value exactly 1/12; step 24 gives 1/24 and step 48 gives 1/48 (surv2.py).
+Structure (sign homomorphism): the relation ideal R = {h : h(t⁴)v = 0} ⊂ F₂[s], s = t⁴, is principal, R = (μ'(s)). The
+sign map σ: R → ±1 (sign of Π O(4k)^{h_k}) is a homomorphism invariant under h ↦ s·h (conjugate by U⁴). So it factors
+through R/(s+1)R ≅ F₂, and −I ∈ G is decided by the single sign σ(μ'). Over a non-unipotent block, μ' carries
+factors from the order-3 part. Passing to s' = t¹² removes them, which is why step 12 works.
+**Refined R' for non-unipotent circuits:** the natural step is p·o, with o the order of the semisimple part of M(1).
+The chain condition c(4k) = 0 ∀k still detects non-thermality, but the lower bound comes from the U^{4o}-sub-orbit
+(here 1/12 instead of 1/4). Proof of the all-scale statement in the non-unipotent case: open (needs the multi-factor
+rank law).
