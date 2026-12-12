@@ -1804,3 +1804,16 @@ If c_ring(q) = 1 there, then U^{2q}OU^{−2q} = −O and Ō = 0 exactly (O would
 ⇒ On the 4-layer circuit, every chain-condition string of width ≤ 10 is non-thermal on all large 2^a rings [P,
 finite checks per string]. The general statement reduces exactly to: chain condition and r ≤ 2q ⇒ c_ring(q) = 0.
 (For E = 0 strings this is automatic, since q is a multiple of 4.)
+
+### λ_{2q} vanishes on the whole fixed space (4-layer circuit) (2026-12-12)
+lam2q.py computes ker(M+1)^{2q} = ker(1+M^{2q}) on rings of 16, 32, 64 cells (dims 62, 126, 254 = 4q−2) and evaluates
+λ_{2q}(x) = ω(x, M^q x) (linear on this space) on random combinations. Result: **identically 0** (0/60 at each size;
+on random elements of im(1+M^{2q}) also 0/40 at 32, 64, 128 cells).
+So U^{2q} fixes every Pauli it fixes as a vector with sign +, and in particular c_ring(q) = 0 for EVERY O with
+orbit rank ≤ 2q, chain condition or not. This explains the window-9/10 scan.
+Proof status: λ_{2q} vanishes on im N^{2q} for all a [P], since λ_{4q} = 0 gives λ_{2q}(N^{2q}x) = c_ring(2q)(x) = 0.
+λ_{2q} is linear, translation- and M-invariant on F = ker N^{2q}, so λ_{2q} = ω(z, ·) with z translation invariant,
+z = z₀·(1,…,1), z₀ ∈ F₂⁴, i.e. λ_{2q}(x) = ω(z₀, x(1)). Showing z₀ ⊥ F(1) for all a needs one more invariant
+(z₀ could a priori depend on a). Verified at q = 16, 32, 64.
+**Status of R' (⇐) on the 4-layer circuit:** proved for all widths ≤ 10 [finite per-string checks]; for arbitrary
+width it reduces to "z₀ ⊥ F(1) for all a" (one statement about the circuit, true for q ≤ 64).
