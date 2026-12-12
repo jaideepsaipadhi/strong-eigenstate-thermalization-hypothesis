@@ -10,6 +10,53 @@ All "every eigenstate" statements include arbitrary vectors inside degenerate ei
 
 ---
 
+## STREAMLINED THEORY (Dec 11, 23:30) — supersedes most of the machinery below
+**Setting.** U is any Clifford (in particular any TI Clifford QCA) on L qubits, with symplectic part g and period T
+(U^T ∝ I). O = W(v) is a Pauli. Ō := T^{−1} Σ_{t<T} U^t O U^{−t}, a Hermitian average of the orbit Paulis O(t) = ±W(g^t v).
+**Strong ETH (Tsuji sense) means:** sup over all eigenvectors of all eigenbases of |⟨ψ|O|ψ⟩| → 0.
+
+**Theorem 1 (exact identity) [proved].** sup_{eigenvectors ψ} |⟨ψ|O|ψ⟩| = ‖Ō‖.
+*Proof.* Averaging over the full period is the pinching onto eigenspaces: Ō = Σ_E P_E O P_E, because
+T^{−1}Σ_t (λ_E/λ_{E'})^t = δ_{EE'}. So ‖Ō‖ = max_E ‖P_E O P_E‖. Each P_E O P_E is Hermitian, so its norm is attained as
+max_{ψ∈E} |⟨ψ|O|ψ⟩|, and every unit vector of E belongs to some eigenbasis. ∎
+Checked numerically: exact agreement to 6 digits (exact_identity_check.py).
+**Consequence: strong ETH for TI Clifford circuits is exactly the statement ‖Ō‖ → 0** for local Paulis O.
+No spectral data, eigenbasis choices, CRT pieces or torus characters are needed.
+
+**Theorem 2 (upper bound: orbit sums) [proved].** For every k ≥ 1,
+  ‖Ō‖^{2k} ≤ 2^{−L} Σ_{a∈F₂^{2L}} (S(a)/T)^{2k},   S(a) = Σ_{t<T} (−1)^{ω(a, g^t v)}.
+(Theorem U above: ‖Ō‖^{2k} ≤ tr Ō^{2k}, followed by Pauli traces and character orthogonality.)
+
+**Theorem 3 (lower bound: biased isotropic structure) [proved].** Let G be an abelian group of signed Paulis with
+−I ∉ G, and let s(t) = ±1 when O(t) ∈ ±G (and s(t) = 0 otherwise). Then ‖Ō‖ ≥ T^{−1}|Σ_t s(t)|.
+*Proof.* Take a random stabiliser state S with Stab(S) ⊇ G (+ signs on G), a random Lagrangian completion, and
+random signs off G. Then E⟨S|O(t)|S⟩ = s(t), so E⟨S|Ō|S⟩ = T^{−1}Σ_t s(t), and some S attains at least that. ∎
+
+**Corollary A (no-go, power-of-two rings) [proved].** Theorem 3 with G = G_H for the doubled operator O'_d
+(Cartier + Chevalley–Warning make Γ isotropic; the doubling lemma gives −I ∉ G_H) yields ‖Ō'_d‖ ≥ |H|/T ≥ 1/p.
+So strong ETH fails.
+**Corollary B (positive side, any cell size m).** Strong ETH for O holds iff Theorem 2's right side → 0 along the
+ring family, which needs:
+  (i)  r = dim span{g^t v} > L (the orbit spans more than half of phase space);
+  (ii) a power saving |S(a)| ≤ T^{1−δ} for a ∉ Γ^⊥.
+On odd rings, (ii) splits over the CRT/eigen-pieces of M(η) into exponential sums over the cyclic group ⟨ζ_i⟩ in finite
+fields. These are Weil, Bourgain–Glibichuk–Konyagin or Bourgain–Chang sums (sparse/multilinear for several pieces),
+which apply once ord ζ ≥ |F|^δ plus subfield/gcd non-degeneracy. Nothing depends on m beyond (i).
+
+**What the streamlined theory no longer needs (removed from the critical path):** the gauge lemma; Theorem H;
+the Singer and coset lemmas; char-2 KR and the Galois-ring structure lemma; Gurevich–Hadani homomorphy; the
+[1,3]/[2,2]/[1,1,1,1] case split; Lemmas K/L/L'; the S₀ machinery. These remain valid, but are only needed for the
+weaker "typical / some eigenbasis" statements (C7–C7''', Theorem N), which are secondary.
+
+**What remains:**
+  (R1) close the gap between Theorems 2 and 3: is "no biased isotropic substructure" equivalent to "orbit sums
+       cancel"? This would give an exact criterion;
+  (R2) (H_ord⁻) along infinite ring families (frontier: explicit high-order elements in finite fields);
+  (R3) generic verification of (i) and the non-degeneracy conditions (finite checks so far);
+  (R4) the window question on power-of-two rings (quantify Corollary A's p, which comes from the
+       Chevalley–Warning core).
+Inputs assumed: ERH (Alpöge, Dec 7) only for Artin-for-2 in infinite families.
+
 ## CONSOLIDATED STATUS (Dec 11 2026, end of session) — read this first
 Setting: translation-invariant (TI) Clifford QCA on qubits, m qubits per cell, symplectic matrix M(y) over F₂[y^±],
 ring of q = 2^a·n cells (n odd). Status tags: [P] proved, [P*] proved modulo a cited theorem or an exact finite check,
