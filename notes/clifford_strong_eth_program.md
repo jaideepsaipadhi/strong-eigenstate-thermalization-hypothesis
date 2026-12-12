@@ -2146,3 +2146,17 @@ chain condition (996/996, plus all earlier circuits); whether it can is open.
   no antiperiodic chain string exists in these ranges.
 **Status:** R''' = R'' except possibly for slow strings (rank ≤ q). For those the extra condition is the single value
 c_ring(Δ/2), and the shift-q character is genuinely nonzero, so the extra condition is not vacuous in general.
+
+### Slow chain strings exist: glider eigen-strings (2026-12-12)
+The 4-layer circuit's glider eigenvector u (M u = y u, a Laurent polynomial of width 9 cells) is a finite Pauli string G.
+On rings of 16, 32, 64 cells (glid.py, stim): **U G U† = +T G exactly** (T = one-cell translation, sign +). So the U-orbit of G is
+its translates, with period q and no sign flips. Properties:
+* rank ≤ q: a **slow** string (no slope-1/2 component), the case left open above;
+* chain condition holds at every step p ≥ ~2·width, since far translates commute;
+* not antiperiodic (U^q G U^{−q} = +G).
+So G is non-thermal: the window S = {translates by pj} gives ⟨G⟩ ≳ 1/p. It is consistent with R'' and does not trigger the
+antiperiodic clause. **General fact [P]:** whenever χ_M has a factor t − y^k (a rational glider eigenvalue), the eigenvector is a
+local Pauli string G with U G U† = ±T^k G, and its orbit is translates up to signs. With sign + it is non-thermal ("Clifford
+gliders are scar operators"). With sign − the signs alternate (−1)^n and the R''' antiperiodicity clause is exactly what
+decides it.
+Remaining question: can a slow chain string have sign −? It needs a glider whose Clifford lift carries a sign. Not seen.
