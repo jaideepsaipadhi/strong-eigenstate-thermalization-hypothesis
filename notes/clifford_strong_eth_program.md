@@ -1680,3 +1680,25 @@ WITHDRAWN. What survives, correctly:
 * ε₀ = +1 is proved for the E = 0, 2 self-similar families (halving + Lucas; there the halving recursion's
   commutations are at exception-free times). In general the halving recursion meets the bounded exception set, so
   ε₀ is the one remaining item. All numerics so far give ε₀ = +1.
+
+### ε₀: sign recursion, U^{4q} ∝ I, and what's left (2026-12-12)
+**Sign recursion [P].** Let λ_N be the sign character of U^N on ker(M+1)^N (additive notation). For x in it, with
+y = M^{N/2}x and z = (1+t)^{N/2}x: P_z ∝ P_xP_y, and conjugating gives
+  λ_N(x) = λ_{N/2}(z) + ω(x, M^{N/2}x).
+Iterating to N = 1:
+  λ_N(x) = λ₁((1+t)^{N−1}x) + Σ_{d = N/2, …, 1} Σ_{e ∈ exps((t+t⁻¹)^{N−2d})} c_ring(d+e)   (mod 2),
+with the multiset of exponents reduced mod 2 (epsform2.py). Checked against direct stim signs on 150 random
+strings: all agree. (All were +1, so the check does not discriminate. The derivation is the proof.)
+**U^{4q} ∝ I numerically (upow.py).** On rings of 4…64 cells, U^{4q} fixes every single-site X, Z with sign +, so
+U^{4q} = phase·I. If this holds for all a, then ε₀ = +1 whenever the shift 4Δ is a multiple of 4q, i.e.
+Δ ≥ q ⇔ r ≥ 2q (Δ = smallest power of 2 above r/4).
+**Coverage of chain strings, windows 6–9, 4-layer (cE.py: exceptions E vs rank − 2q on 64 cells):**
+* E = 0 (63 strings, any rank): ε₀ = +1 [P]. The halving terms all sit at exception-free multiples of 4, and
+  W = (1+t)^{N−1}x has u-valuation ≥ q − O(1). So it is 2^{O(1)}-periodic, and its U-sign is a (q/period)-th power of a
+  4th root of unity, = 1 for large q (the Lucas argument, in general form).
+* E > 0 and r ≥ 2q (78 with E = 2, 4 with E = 6, 2 with E = 4): ε₀ = +1 ⇐ U^{4q} ∝ I [numeric to 64 cells].
+* E = 4 and r < 2q (3 strings): ε₀ = sign of U^{2q} on O. Numerically +1 (setval3 analogues). The recursion's
+  exception terms sit at fixed offsets from q, so they are computable at all scales, but this is not done.
+Remaining for R' (⇐) on the 4-layer circuit: (i) U^{4q} = +phase·I for all a (one fact about the circuit,
+reducible via the recursion to ring commutation values of single-site Paulis, which are automaton-computable),
+(ii) the 3-string family above.
