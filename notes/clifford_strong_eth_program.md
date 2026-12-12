@@ -1970,3 +1970,27 @@ non-thermal strings exist there, and their theorems stand.
   All 15 physical classes: 3 meet Q, **12/12 others have proved pumping cliques**. So on rand_7 every local string is
   either thermal or non-thermal through a step 3·2^J sub-orbit. The (⇐) half for the U³ classes still needs the sign
   and transfer steps written out, as for survivor.
+
+### GENERAL THEOREM (circuit-independent form of Idea 1) (2026-12-12) [P, with the standard non-archimedean input]
+Setting: any TI Clifford QCA with 2-qubit cells, unipotent at y = 1, so that over Λ = F₂[[u]]⁴ (u = y+1) N = M+1 is
+nilpotent mod u.
+1. **Frobenius Cayley–Hamilton.** F₂[[u]][N] is commutative of characteristic 2, so χ_N(N)^{2^b} = 0 gives
+   Σ a_i^{2^b} N^{i·2^b} = 0. In particular N⁴ ≡ 0 mod u and N^{4q} ≡ 0 mod u^q, i.e. **M^{4q} = I on every 2^a ring**, for
+   every such circuit.
+2. **Newton-polygon growth.** Let σ be the smallest slope of the Newton polygon of χ_N over F₂[[u]] (σ ≥ 1/4, since N₀⁴ = 0).
+   Over a finite ramified extension N is triangularizable with eigenvalues of valuation ≥ σ, and the change of basis
+   has bounded denominators. Hence **N^n Λ ⊆ u^{⌈σn⌉ − C}Λ for all n**, with C depending only on the circuit (the conductor).
+   (Examples: 4-layer and hillclimb have σ = 1/2 and C = 2; survivor's U³ has σ = 3/2, C = 0, matching the measured
+   valuation laws.)
+3. **Pauli × short-period transvections.** Take n* = 2^b ≥ q/σ. Then im(M^{n*} − 1) on the ring lies in u^{q−C}Λ/u^qΛ:
+   vectors killed by u^C, i.e. P-periodic with P = 2^{⌈log₂ C⌉}. This image is isotropic (M^{n*} symplectic), so
+   M^{n*} is a product of transvections along P-periodic vectors, realized by a P-periodic Clifford T. Then
+   **U^{n*} = phase · P_z · T with z P-periodic.**
+4. **Signs reduce to finitely many witnesses.** On F = ker(M^{n*} − 1), T acts with sign +, so λ_{n*}(x) = ω(z, x) depends only
+   on x mod (u^P), a space of dimension ≤ 4P independent of q. So λ_{n*} ≡ 0 on F for all large a iff it vanishes on a finite
+   set of local witnesses spanning F mod u^P, and each witness is checked at all scales by the ring automaton (closed
+   form λ = c_ring(n*/2)).
+**Consequence.** For every unipotent circuit, the sign step of R'' (⇐) is a finite computation (σ, C, witnesses). The
+4-layer and hillclimb proofs are instances (P = 1 after the finer valuation offset). Together with the decidability of
+R'' this makes "the (⇐) half of R'' for a given circuit" a terminating algorithm, except for Bounded Exceptions, which is
+still a per-circuit enumeration.
