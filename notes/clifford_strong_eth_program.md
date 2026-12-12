@@ -1663,3 +1663,20 @@ independent, and its extras are among those of S₀.
 the 2^a ring family whenever c(4k) = 0 for all k on the chain. R' (⇐) is PROVED for these two circuits.
 (Constants are worse than the sharp 1/8, 1/4 from the explicit constructions, but there are no assumptions left.)
 For depth6_survivor, Lemma B needs the non-unipotent version (μ with several prime factors); open.
+
+### CORRECTION to the "sign-free lower bound" entry above (2026-12-12): Lemma B is wrong as stated
+The extras are not O(1). By Lucas, g^{4j}v ∈ span(S₀) iff j has no binary digit in positions [b, P], where
+2^P ≤ r/4 < 2^{P+1}. So j = low + m·2^{P+1} with low < 2^b: every element of S₀ recurs, shifted by multiples of
+Δ := 2^{P+1}. That is a positive fraction of the orbit, not O(1). The Theorem/Corollary of that entry are
+WITHDRAWN. What survives, correctly:
+* t^{Δ} ≡ 1 mod μ' (Δ ≥ ⌈r/4⌉ is a power of 2 and t^Δ + 1 = (t+1)^Δ), so g^{4(low+mΔ)}v = g^{4·low}v as vectors.
+  Their signs are (−1)^{m·λ(x_low)}, where λ is the character "sign of U^{4Δ}" on its fixed space (an automorphism
+  preserves products, so λ is linear).
+* λ is constant on the U-orbit: U commutes with U^{4Δ}, so λ(Mx) = λ(x). Hence ALL extras have sign ε₀^m with the
+  single sign ε₀ := sign of U^{4Δ}OU^{−4Δ} relative to O.
+* So for unipotent circuits, R' (⇐) is equivalent, given Bounded Exceptions [P] and the linear rank (Lemma A [P]), to
+  **ε₀ = +1** (one sign per string per scale). ε₀ = +1 gives ‖Ō‖ ≥ (2^b/(E+1))/T·(#m) ≥ c_O > 0. ε₀ = −1 would make
+  the extras cancel.
+* ε₀ = +1 is proved for the E = 0, 2 self-similar families (halving + Lucas; there the halving recursion's
+  commutations are at exception-free times). In general the halving recursion meets the bounded exception set, so
+  ε₀ is the one remaining item. All numerics so far give ε₀ = +1.
