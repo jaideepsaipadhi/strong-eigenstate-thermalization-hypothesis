@@ -1562,3 +1562,20 @@ anticommuting orbit cliques of size growing with the scale. Clique times stay in
 size ∝ q, so the chain commutation pattern equals the ring pattern for them, giving ‖Ō‖ ≤ K(q)^{−1/2} → 0.
 So R' (both directions) is a theorem for this circuit through window 7. In general R' remains open: (⇒) is R1,
 and (⇐) needs the self-similarity D₀s = s, D₁s = 0 from the chain condition.
+
+### Self-similarity across circuits (2026-12-12)
+windows/gen_ss.py: a generic pipeline for any 2-qubit-cell layered circuit. It builds M from the stim layers
+(Mmat_cells, reordered to (X0,X1,Z0,Z1); agrees with direct stim orbits), gets χ automatically, scans for the chain
+condition c(4k) = 0 (n < 256), and tests whether the descended tuple s = D₀D₀(B₀..B₃) satisfies D₀s = s, D₁s = 0.
+| circuit | chain-condition strings (window ≤ 7) | self-similar |
+| four_layer_window5 | 3 at window 6 (+30 at window 7, earlier) | all |
+| depth6_survivor | YXXZZZ@1, ZXYZYZY@0, ZXYXXIZ@1 | 3/3 |
+| depth6_hillclimb | ZIIYZZY@0, ZIXYZZZ@0, XXZXIZX@1, YIYIXYX@1, ZZIZIIY@1 | 5/5 |
+41/41 chain-condition strings over 3 circuits are self-similar.
+**Self-Similarity Conjecture.** For any TI Clifford QCA, c(4k) = 0 ∀k on the chain ⇒ D₀s = s and D₁s = 0. (In
+coefficient form: ω(y^{8j}v, M^{8k+4}v) = 0 and ω(y^{8j}v, M^{8k}v) = ω(y^{4j}v, M^{4k}v) for all j, k.) Given it,
+the ring automaton is the 2-state machine for every chain-condition string, so the ring commutation pattern is
+(0,0,0,0) or (0,1,0,1) at all scales. The lower bounds then follow from the rank law (rescaled recurrence) and the
+sign arguments above, which are per-circuit finite checks. That would make R' (⇐) a theorem modulo finite checks.
+Also note: the convention of circuits/four_layer_window5_circuit.pkl is the mirror (y ↔ y⁻¹) of /tmp/cl/M.pkl
+(the `ln` layers); both are self-consistent and give the same 3 window-6 strings.
