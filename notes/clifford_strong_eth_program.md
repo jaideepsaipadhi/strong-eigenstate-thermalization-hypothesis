@@ -956,6 +956,24 @@ Items (ii) and (iii) are genuine number-theory inputs, not Clifford questions.
   Every-eigenbasis ETH on [1,1,1,1] rings stays **open**, and a proof would need a moment or trace method
   beyond the d_E·entry and HS bounds.
 
+**[1,1,1,1]: moment-method framework [identity proved; estimates open].**
+Set A = P_E O P_E with O = ⊗_{i≤4} O_i. In the torus-character basis, label piece i's characters by x ∈ Z/o_i.
+E is the set of tuples with Σ_i e_i x_i ≡ L (mod o), up to the y+1 factor. Imposing the constraint by Fourier
+(1/o)Σ_s e(s(·)/o) turns every moment into products of single-piece Clifford traces:
+  tr((AA†)^k) = o^{−2k} Σ_{s∈(Z/o)^{2k}} e(−L·Σs/o) ∏_{i=1}^{4} T_i(s),
+  T_i(s) = tr(U_i^{e_is₁} O_i U_i^{e_is₂} O_i† ⋯ U_i^{e_is_{2k}} O_i†)   (up to fixed phases).
+Each T_i is the trace of a Clifford with symplectic part g_i^{e_iΣs}.
+* If Σs ≢ 0, the Clifford is fixed-point-free, so |T_i| ≤ 1.
+* If Σs ≡ 0, the Clifford is a Pauli up to phase, so T_i = q₀ when the Pauli is ±I (and 0 otherwise). That happens
+  iff the additive relation Σ_r ±ζ_i^{e_i S_r} v_i = 0 holds, where S_r are the partial sums of s.
+**So ‖A‖ is controlled by counting solutions of additive relations among 2k elements of the norm-one torus**
+(a subgroup of F_{q₀²}* of order o ≈ q₀). Trivial (pairing) solutions give the semicircle-type main term,
+heuristically ‖A‖ ≈ 2·(HS²/d_E)^{1/2} ≈ 2q₀^{−1/2}. Nontrivial solutions should number ≈ o^{2k}/q₀², and can be bounded
+by Weil-type counts on Fermat-like varieties Σ_r x_r = 0, x_r^{o} = 1.
+The k = 2 moment alone gives only ‖A‖ ≲ q₀^{1/2} (useless). One needs k ~ log q₀, i.e. uniform control of
+nontrivial-solution counts for 2k ~ log q₀ terms. This is the concrete open problem for [1,1,1,1]. The same framework
+would also re-derive the [2,2] and [1,3] results.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
