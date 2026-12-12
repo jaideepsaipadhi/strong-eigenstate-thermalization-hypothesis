@@ -1742,3 +1742,15 @@ For the 5 E = 4 strings of windows ≤ 9 (e4.py): c ∈ {0, 1, 3} and c_ring(q) 
 ‖Ō‖ ≥ c_O > 0 on all 2^a rings (a large), with no unproved inputs. With the window ≤ 7 thermal certificates, R' holds
 in both directions through window 7, and its (⇐) half through window 9. For arbitrary width the only per-string input
 left is, in the r < 2q case, c ≥ 0 and c_ring(q) = 0, a finite automaton check.
+
+### R' (⇐) also proved for depth6_hillclimb through window 9 (2026-12-12) [P]
+* N⁴ ≡ 0 mod u (hill.py), so M^{4q} = I on 2^a rings. Single-site Paulis commute with their U^{2q} images on the
+  whole D₀-cycle of the ring automaton (all four), so **U^{4q} ∝ I** on every 2^a ring, by the same proof.
+* χ_N(t) has coefficient valuations a₀: 4, a₁: 2, a₂: 1, a₃: 1, with the same mod-u reductions as the 4-layer circuit
+  (a₃/u ≡ a₂/u ≡ a₁/u² ≡ 1, a₁/u ≡ a₀/u² ≡ 0). So the rescaled-recurrence argument is identical.
+* Chain strings, windows 6–9 (e4h.py): the 16 with E = 0 are covered by halving/Lucas. All 13 with E = 2 satisfy
+  val(N^n v) = ⌊(n−1)/2⌋ exactly (checked n < 100; the law at n = 5, 6 forces z₂+z₃+z₄ ≠ 0 and z₄ ≠ 0, and the mod-u
+  recurrence propagates it). So r = 2q+1 ≥ 2q, and ε₀ = +1 by U^{4q} ∝ I.
+⇒ every chain-condition string of width ≤ 9 on depth6_hillclimb is non-thermal on all large 2^a rings.
+(depth6_survivor: Bounded Exceptions with E = 0 always holds, but χ(t;1) = (t²+t+1)² is not unipotent, so the ring
+module is not u-local and the rank/sign lemmas need the multi-factor version: open.)
