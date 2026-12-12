@@ -148,6 +148,36 @@ cells). Qudits argued on paper only. Rings with a power-of-two number of cells. 
 U-invariant non-tracial state) **[proved]**.
 Not in conflict with Tsuji's Singer-cycle circuits (arXiv:2611.22391), which are not translation invariant.
 
+### C6'. No-go, careful version (Dec 11 evening)
+Notation: Γ := F₂[y^{±p}, M^p]·v', the span of all U^p-orbit elements of O' and their translates by multiples of
+p. By steps 3–4 of C6, Γ is isotropic and G = ⟨Paulis of Γ, signs +⟩ is abelian with −I ∉ G.
+**Lemma P (pinching + random stabiliser) [proved].** Suppose (MULT): M^j v' ∉ Γ for every j ≢ 0 mod p. Then U has an
+eigenvector φ with ⟨φ|O'|φ⟩ ≥ 1/p.
+*Proof.*
+(1) Let T be the period of U, B = T^{−1}Σ_{t<T} U^tO'U^{−t}, and P_E the eigenprojectors.
+    For any state S: ⟨S|B|S⟩ = Σ_E ⟨S|P_E O' P_E|S⟩ = Σ_E ‖P_E S‖²·⟨φ_E|O'|φ_E⟩, with φ_E = P_E S/‖P_E S‖ a genuine
+    eigenvector. So some φ_E has ⟨O'⟩ ≥ ⟨S|B|S⟩.
+(2) Choose S to be a random stabiliser state: a uniformly random Lagrangian Λ ⊇ Γ, signs + on Γ, independent uniform
+    signs on a complement of Γ in Λ.
+    - For t ≡ 0 mod p, O'(t) ∈ G, so ⟨S|O'(t)|S⟩ = 1.
+    - For t ≢ 0 mod p, M^t v' ∉ Γ by (MULT). So either M^tv' ∉ Λ, giving 0, or M^tv' ∈ Λ∖Γ with a uniformly random
+      sign. Either way the expectation is 0.
+    So E_S⟨S|B|S⟩ = 1/p, and some S attains ≥ 1/p. ∎
+No U^p-invariance of Λ, and no orthogonality of the U^kS, is needed. This replaces the earlier "⟨O'⟩ = 1/p exactly"
+heuristic with a clean ≥ 1/p.
+**Lemma Q (root multiplicities) [proved].** Over any field of characteristic 2, for p = 2^J and 0 < j < p, the
+polynomial h(λ) = λ^j + c(y^p, λ^p) = λ^j + c(y,λ)^p (Frobenius) has every root of multiplicity ≤ p/2.
+*Proof.* Write j = 2^e j' with j' odd and e < J. Then h = (λ^{j'} + c^{p/2^e})^{2^e}. The inner polynomial has
+derivative j'λ^{j'−1}, so it is squarefree away from λ = 0, and 0 is a root of multiplicity ≤ j' if at all. Hence
+every root of h has multiplicity ≤ 2^e·max(1, ·) ≤ p/2 for the nonzero roots. (λ = 0 is not an eigenvalue of M.) ∎
+**Reduction of (MULT).** If M^jv' = c(y^p, M^p)v', then the minimal polynomial μ_{v'} of M on v' divides h. So
+(MULT) holds whenever μ_{v'} has a root of multiplicity > p/2.
+On power-of-two rings, work over the DVR F₂[[u]] (u = y − 1) and its fraction field F₂((u)) by inverse limit. There
+the unipotent structure makes M − 1 topologically nilpotent, and the expected root of high multiplicity is the
+(possibly inseparable) eigenvalue cluster near 1. **[O]** To prove: μ_{v'} over F₂((u)) has a root of multiplicity > p/2
+for the p produced by steps 3–4. Numerically consistent with the 269/269 checks of ring value 1/p.
+**Status of the no-go:** steps 1–4 and 6 proved; Lemmas P and Q proved; one structural claim about μ_{v'} open.
+
 ### C7. Strong ETH in a typical eigenbasis **[numerical; two lemmas open]**
 For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t and |tr C|² ∈ {0, 2^{dim Fix(S)}}:
 * Only a few t have small codim(M^t − I). At t = T/2 the codim is exactly 2, and the only Paulis with
