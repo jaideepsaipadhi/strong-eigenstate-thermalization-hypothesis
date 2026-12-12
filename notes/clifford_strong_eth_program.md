@@ -99,6 +99,21 @@ eigenvector ψ, which is the sharpest stabiliser lower bound.
   exceed 6.** The upper bound is the CW-core width, to be computed. The window-5 certificate (C5) is unaffected:
   its cliques are asymptotic.
 
+**T5 step 1: Chevalley–Warning core for the 4-layer circuit [computed] (windows/cw4.py).**
+* Λ-iteration image dims on boxes of half-width 12/16/20 (t-degree ≤ 4): they stabilise at **core dim 18** after
+  4–5 iterations, independent of the box. The codimension of K in the core is **r = 16**, so the CW bound is
+  k* ≤ r + 1 = **17**.
+* Sanity check: V_a/V_b gives core 10, r = 7, k* ≤ 8, compatible with its actual failure at window 3.
+* The Λ-stabilisation depth J ≈ 4–5 gives p = 2^J ≈ 16–32. The doubling lemma (needed only for sign consistency) adds
+  ≤ p cells.
+* **Asymptotic window bracket for the 4-layer circuit:** 5 ≤ W ≤ 17 (if the CW operator is sign-consistent), and in
+  any case W ≤ 17 + p ≲ 49 cells. The window-6 "violations" are finite-ring effects, so the true W is somewhere in
+  this bracket.
+* Narrowing the bracket needs:
+  - (lower side) asymptotic certificates for widths ≥ 6; candidates are dyadic Fourier decay via a joint spectral
+    radius, or Hoffman on the infinite automatic sequence;
+  - (upper side) explicitly constructing the CW operator and checking its signs.
+
 **What remains:**
   (R1) [now: Theorem 4 sandwich; an exact iff is not expected in general] close the gap between Theorems 2 and 3: is "no biased isotropic substructure" equivalent to "orbit sums
        cancel"? This would give an exact criterion;
