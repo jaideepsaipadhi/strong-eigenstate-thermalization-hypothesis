@@ -1036,6 +1036,42 @@ This is the one remaining **Clifford-internal** problem.
        patterns, which needs a thin-set Chebotarev);
   (T5) windows on 2^a rings [O].
 
+**THEOREM U (universal orbit-sum criterion) [proved; elementary].** Let U be any Clifford with symplectic part g,
+period T, on L qubits (D = 2^L, phase space V = F₂^{2L}). Let O = W(v) be a Pauli, and
+S(a) := Σ_{t<T} (−1)^{ω(a, g^t v)} for a ∈ V. Then for every eigenspace E and every k ≥ 1:
+  ‖P_E O P_E‖^{2k} ≤ 2^{−L} Σ_{a∈V} (S(a)/T)^{2k}.
+*Proof.*
+(1) Pinching: for ψ, φ ∈ E, ⟨ψ|U^tOU^{−t}|φ⟩ = ⟨ψ|O|φ⟩, so P_EOP_E = P_E Ō P_E with Ō = T^{−1}Σ_t U^tOU^{−t}, and
+    ‖P_EOP_E‖ ≤ ‖Ō‖.
+(2) Ō is Hermitian, so ‖Ō‖^{2k} ≤ tr(Ō^{2k}) = T^{−2k} Σ_{t₁..t_{2k}} tr(O(t₁)⋯O(t_{2k})). Each trace is a Pauli trace:
+    modulus D if Σ_r g^{t_r}v = 0, and 0 otherwise. So tr ≤ D·N_{2k}, with N_{2k} = #{(t_r) : Σ g^{t_r}v = 0}.
+(3) Orthogonality of characters on V: N_{2k} = |V|^{−1} Σ_a S(a)^{2k}. ∎
+No Clifford phases, no GH, no KR and no gauge lemma are needed. Every-eigenbasis strong ETH becomes a pure
+exponential-sum problem over the cyclic orbit {g^t v}.
+*Reading the bound.* Let Γ = span_{F₂}{g^t v} (the cyclic F₂[g]-module of v), with r = dim Γ.
+* The a ∈ Γ^⊥ give S(a) = T, and they contribute exactly 2^{L−r}. So we need **r > L**: the orbit must span more
+  than half of phase space.
+* For a ∉ Γ^⊥ we need a power saving |S(a)| ≤ T^{1−δ}. Then k ≈ L/(δ·log₂T) makes the rest ≤ 2^{L}·T^{−2kδ}·… small.
+*Consistency with the no-go:* on 2^a rings the bad O' has an isotropic orbit span Γ (r ≤ L), and Lemma P' produces
+bad eigenvectors. Conjecturally this is an iff: **every-eigenbasis ETH for O ⟺ r > L and the orbit sums have a
+power saving.**
+*Corollaries on Artin rings (m = 2, block = K⁴ or a dual pair).* S(a) splits into a sum over t of
+ψ(Σ_i Tr(a_i ζ_i^t)), over the pieces where v has a component.
+* [2,2] (dual pair; ζ ∈ F_{q₀⁴}, order o): r = 4d > L = 2d. S(a) is a Gauss period over ⟨ζ⟩. Weil gives power
+  saving when o ≫ q₀². **Bourgain–Glibichuk–Konyagin / Bourgain–Chang (arbitrary finite fields) give a power
+  saving whenever o ≥ |F|^δ**, under the subfield-coset condition (⟨ζ⟩ not concentrated on proper subfields).
+  So (H_ord) weakens to **(H_ord⁻): ord ζ(η) ≥ |F|^δ for a fixed δ > 0**, plus that subfield condition.
+* [1,3]: the 3-piece alone has r = 3d > 2d. S(a) is a sum over a subgroup of the norm-one torus of F_{q₀⁶}.
+  Same conclusion; this removes the GH and coset-lemma inputs entirely.
+* [1,1,1,1]: needs v nontrivial on ≥ 3 of the 4 lines (r ≥ 3d > 2d). Then S(a) = Σ_{x∈⟨γ⟩⊂C} ψ(Tr(Σ_i a_i x^{e_i})),
+  a **sparse-polynomial sum over a multiplicative subgroup of K = F_{q₀²}**, whose exponents e_i can be large.
+  Weil fails for large e_i. **Bourgain's sparse-polynomial / multilinear bounds in arbitrary finite fields** are the
+  right tool: power saving under gcd conditions on e_i, e_i − e_j and subfield conditions.
+  **[1,1,1,1] reduces to verifying those conditions** (and the r ≥ 3 rank check).
+So all three patterns are now handled by one mechanism. The only arithmetic inputs left are:
+  (a) orbit orders ≥ |F|^δ along the ring family, i.e. (H_ord⁻);
+  (b) the gcd and subfield non-degeneracy conditions of the BGK / Bourgain–Chang theorems.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
