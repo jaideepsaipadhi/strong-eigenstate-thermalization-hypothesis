@@ -2160,3 +2160,6 @@ local Pauli string G with U G U† = ±T^k G, and its orbit is translates up to 
 gliders are scar operators"). With sign − the signs alternate (−1)^n and the R''' antiperiodicity clause is exactly what
 decides it.
 Remaining question: can a slow chain string have sign −? It needs a glider whose Clifford lift carries a sign. Not seen.
+* Sign-− gliders are non-thermal too: if U G U† = −T^k G, the orbit is (−1)^n T^{kn} G. Use the window S = {2pj} (even
+  multiples): all its signs are +, odd translates are linearly independent of even ones on 2^a rings, and U^q G U^{−q} =
+  (−1)^q G = +G for even q, so G is not antiperiodic. ⇒ ⟨G⟩ ≳ 1/(2p). **Every glider eigen-string is non-thermal on 2^a rings.**
