@@ -1881,3 +1881,12 @@ D₀-cycle of V_sym outside Q: one linear-dynamical statement about (D₀, D₁)
 Equivalently: O is non-thermal iff its U^p-orbit commutes on the chain for some p. Both directions are proved (⇐: chain
 condition ⇒ non-thermal, earlier entries; ⇒: this entry). All circuit inputs are exact finite computations. **R1 is
 settled for this circuit on power-of-two rings** (thermal rate (log q)^{−1/2}).
+
+### depth6_hillclimb: Idea 1 goes through (R' (⇐) for all widths) (2026-12-12) [P]
+idea1cp.py / wit.py: single-site valuation offsets c ∈ {−1, −2} ⇒ im(1+M^{2q}) is translation invariant. It is the
+Lagrangian span{(0,0,1,1), (1,1,0,1)}·(1…1) (checked 16…64 cells). F(1) = that span. Witnesses: the single-cell strings
+ZZ and XY have x(1) equal to the two generators, and c_ring(q) = 0 on their whole D₀-cycles (length 63) ⇒ λ_{2q} ≡ 0 on F
+at all scales. Together with U^{4q} ∝ I, Bounded Exceptions and linear rank: **R' (⇐) holds for all widths on
+depth6_hillclimb.** (The witnesses are circuit-specific: for the 4-layer circuit they were the single-site Y's.)
+R1 for hillclimb: V_sym (box 20) has dim 68, Fitting part V_inv dim 12, D₀-period 126 on V_inv; the pumping
+enumeration over 2^12 states is running.
