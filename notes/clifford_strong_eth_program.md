@@ -1817,3 +1817,11 @@ z = z₀·(1,…,1), z₀ ∈ F₂⁴, i.e. λ_{2q}(x) = ω(z₀, x(1)). Showing
 (z₀ could a priori depend on a). Verified at q = 16, 32, 64.
 **Status of R' (⇐) on the 4-layer circuit:** proved for all widths ≤ 10 [finite per-string checks]; for arbitrary
 width it reduces to "z₀ ⊥ F(1) for all a" (one statement about the circuit, true for q ≤ 64).
+* Structure found (lam2q.py): dim ker N^{2q} = 4q−2, so im N^{2q} is only 2-dimensional, and F(1) := {x mod u : x ∈ F} =
+  span{(0,1,0,1), (1,0,1,0)} (as (X0,X1,Z0,Z1) parities) at q = 16, 32, 64. Every chain string with r < 2q at
+  windows ≤ 9 has v(1) ∈ {0, (0,1,0,1)} (span1.py).
+* Planned all-a proof: λ_{2q} is translation-invariant and kills im N^{2q} [P]. Local witnesses v (any local string with
+  r ≤ 2q at all scales and c_ring(q) = 0 on the D₀-cycle) and their translates are killed too [P per witness]. It
+  would suffice that F = im N^{2q} + span{translates of witnesses} for all a. The obstacle: q is a 2-power and we are
+  in characteristic 2, so a translation-invariant functional need not be represented by a translation-invariant z
+  (averaging fails), and the module structure of F must be pinned down instead. Open.

@@ -48,3 +48,29 @@ for q in (16,32,64):
     for _ in range(q): mq=st(mq)
     bad+=frm(x,mq)
   print(q,'cells: dim ker',len(ker),'| random kernel vectors with lambda=1:',bad,'/60',flush=True)
+print('--- F(1) = image of kernel mod u:')
+for q in (16,32,64):
+  st=ringops(q);n=4*q;cols=[]
+  for i in range(n):
+    w=[0]*4;w[i//q]=1<<(i%q);m2=w
+    for _ in range(2*q): m2=st(m2)
+    x=[a^b for a,b in zip(w,m2)]
+    cols.append(sum(((x[k]>>j)&1)<<(k*q+j) for k in range(4) for j in range(q)))
+  piv={};ker=[]
+  for i in range(n):
+    a,b=cols[i],1<<i
+    while a:
+      h=a.bit_length()-1
+      if h in piv: pa,pb=piv[h];a^=pa;b^=pb
+      else: piv[h]=(a,b);break
+    if a==0: ker.append(b)
+  imgs=set()
+  for kv in ker:
+    imgs.add(tuple(bin((kv>>(k*q))&((1<<q)-1)).count('1')%2 for k in range(4)))
+  B=[int(''.join(map(str,t)),2) for t in imgs];pv={};r=0
+  for b in B:
+    while b:
+      h=b.bit_length()-1
+      if h in pv: b^=pv[h]
+      else: pv[h]=b;r+=1;break
+  print(q,'F(1) spanned by',sorted(imgs),'dim',r,flush=True)
