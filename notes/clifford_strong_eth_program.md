@@ -121,6 +121,17 @@ came from wraparound (δ = 48 > 32). This confirms that the old window-6 violati
 Upper side still to do: explicitly constructing the CW operator needs the Q_v map from crit.py (the Cartier
 criterion Λ^J(Q_v) ∈ K). Also, the CW "k*" unit (cells vs. monomials) must be pinned before reading 17 as a width.
 
+**T5: CW unit pinned [derived from crit.py].** Q_v is quadratic in v. It is built from b_k = ω(v, M^k v), k ≤ 3,
+convolved with the coefficients of the characteristic polynomial D(t, y). Modulo K, the core map v ↦ Λ^J(Q_v) ∈ C/K
+is a system of r = 16 quadratic forms over F₂. Each site contributes 2 variables (x and z bits). Chevalley–Warning
+(Σ degrees = 32 < #variables) gives a nonzero common zero once 2·w > 32, i.e. **w ≥ 17 sites**. So "k* ≤ 17" is in
+**sites** (≈ 8.5 cells). This agrees with V_a/V_b (r = 7 ⇒ 15 variables needed ⇒ ≤ 8 sites, actual failure at 3).
+**Asymptotic window bracket (4-layer circuit), in sites: 5 ≤ W ≤ 17, plus the doubling overhead 2p sites if the CW
+operator is not already sign-consistent.** Here p = 2^J with J ≈ Λ-stabilisation depth (4–6 for the boxes that
+width-17 operators produce). The guaranteed violation strength is ⟨O'⟩ ≥ 1/p ≈ 1/16 – 1/64.
+The CW zero itself cannot be found by brute force (2^{34} candidates, expected ≈ 4 zeros). One would need a
+structured search (e.g. a linear-algebra reduction of the quadratic system) to check its signs.
+
 **What remains:**
   (R1) [now: Theorem 4 sandwich; an exact iff is not expected in general] close the gap between Theorems 2 and 3: is "no biased isotropic substructure" equivalent to "orbit sums
        cancel"? This would give an exact criterion;
