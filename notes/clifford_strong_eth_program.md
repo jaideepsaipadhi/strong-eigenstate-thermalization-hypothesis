@@ -1308,3 +1308,15 @@ XXZXIX@1: c(4k)=0 on the chain up to 4096, but noncommuting on rings ≥ 64 site
 
 Conclusion for the 4-layer circuit: every string supported on ≤5 consecutive sites is certified thermal at all
 scales (window-5 certificates), and XIYYZY at offset 1 (6 sites) is not. So W = 5 exactly. T5 is closed.
+
+### T5 follow-up — what the U^4-isotropy of XIYYZY@1 is NOT (2026-12-12)
+* charpoly of M: t^4+(y^2+y+1+y^-2)t^3+(y^3+y^-3)t^2+(y^2+1+y^-1+y^-2)t+1 — no unipotent/finite-order piece, so
+  no global mechanism in M itself (windows/cp.py).
+* Not shift-isotropic: ω(y^j v, M^{4k} v) ≠ 0 for many j≠0 (windows/shiftiso.py). The vanishing is a pure
+  constant-term (CT_y) phenomenon, i.e. exactly the Cartier-criterion/CW-core type, not a module identity.
+* v is not in the image of 1+M, 1+M^2 or M+M^-1 over F2[y^±] (windows/img.py), so no "square" structure
+  v=p(M)u explains it.
+* v=XIYYZY@1 and v'=YXIYYZ@1 have identical c-sequences to n=1024; not related by y^j M^a (rel.py); the product
+  automaton for c_v=c_v' did not close at 6e5 states (eqab.py).
+Verdict: the only explanation available is the Cartier criterion itself (Λ-iterates of Q_v); predicting W
+for other circuits means running the CW/Cartier test, there is no shortcut identity.
