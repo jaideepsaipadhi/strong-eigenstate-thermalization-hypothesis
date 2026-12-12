@@ -2100,3 +2100,19 @@ So "no refocusing" is false as a support statement. Clifford orbits on 2^a rings
 window sign step must be algebraic: control the signs of extras through the relation module of {g^n v} (the
 σ-homomorphism structure used for survivor), not through light-cone support. The numerics (996/996 with value ≥
 |S|/T) say the signs always work out. Status: open, with a precise target.
+
+### Toward the algebraic window sign step (2026-12-12)
+**Lemma (odd powers generate) [P].** Unipotent circuit, 2^a ring, orbit annihilator (t+1)^r. For odd o, τ := t^o satisfies
+τ + 1 = (t+1)·(1 + t + … + t^{o−1}) and the second factor ≡ o ≡ 1 mod (t+1), so it is a unit. Hence (τ+1) and (t+1) generate the same
+ideal and F₂[τ] → F₂[t]/(t+1)^r is surjective (equal (t+1)-adic filtrations). **The U-orbit span equals the U^o-orbit span on
+every 2^a ring.** Consequences:
+* An odd-step window S = {o·2^J·j} for U is a power-of-two window for U' = U^o, which is again unipotent. So the transvection
+  theorem, U'^{4q} ∝ I and the closed-form sign λ = c_ring apply to U'.
+* What is NOT covered: U-orbit elements at times n ≢ 0 mod o that happen to lie in ⟨S⟩ (they are in the U^o-span by the lemma,
+  but in ⟨S⟩ only if their τ-expansion is supported on the window). Their signs are not controlled by the U'-characters.
+**Sign-character structure.** For relations p (vector identities Σ p_i g^i v = 0) whose terms pairwise commute, σ(p) := sign of
+Π O(i)^{p_i} is shift-invariant (U-conjugation) and multiplicative on mutually commuting relations. The generator μ = (t+1)^r
+of the relation ideal has terms spread over [0, r] ≈ [0, 2q], which leave the window. So σ(μ) is not defined, and the
+survivor-style "one sign decides everything" argument does not transfer directly. A proof needs either (i) a generator of
+the window's relation module with commuting support, or (ii) the λ-character route applied to the products
+O(n)·Π_{j∈J}O(sj) via a fixed-Pauli argument. Neither is done. Numerics: 996/996.
