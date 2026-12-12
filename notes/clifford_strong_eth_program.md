@@ -1495,3 +1495,22 @@ R' is the right one.
 The same valuation-rescaling argument gives a general [P] tool: if val(a_i) ≥ (4−i)/2 (Newton slope 1/2) and the
 mod-u rescaled recurrence never hits 0 from the initial four vectors (finite check), then r = 2q + const on all
 2^a rings.
+
+### The non-thermal strings at windows 6–7: a complete dichotomy (2026-12-12)
+Chain condition c(4k) = 0 (checked n < 384 at window 6, n < 256 at window 7; p = 8 adds nothing): window 6 →
+exactly {XIYYZY@1, YXIYYZ@1, XXZXIX@1}; window 7 → 30 strings (chscan2.py). For all 33:
+* **Ring automaton [P, all a]** (auto30.py): from n ≡ 0 mod 4 the automaton has exactly 2 states. Any path with a
+  1-digit gives 0. The all-zero path gives one of two patterns: (0,0,0,0) [13 strings: exactly the residue-rigid
+  ones] or (0,1,0,1) [20 strings: anticommute only at n ≡ q, 3q mod 4q]. In both cases the descended tuple s
+  satisfies D₀s = s and D₁s = 0. (That self-similarity implies the chain condition, and on these 33 it is what the
+  chain condition produces.)
+* **u-adic offset** (val33.py): val(N^n v) = ⌊(n+c)/2⌋ eventually, with c = −1 for all 20 exception-type strings and
+  c ∈ {0, 2, 5, 6} for the 13 rigid ones. So the type is decided by the orbit rank: r = 2q+1 (period 4q, glider-wrap
+  exceptions) versus r ≤ 2q (period 2q, no exceptions).
+* **Theorem [P].** For all 20 exception-type strings, val(N^n v) = ⌊(n−1)/2⌋ for every n ≥ 1, by the rescaled
+  recurrence (circuit-wide coefficient valuations 6, 2, 1, 1) plus the finite mod-u check, which passes 20/20
+  (z20.py). The XXZXIX argument then applies verbatim: ⟨O⟩ ≥ 1/8 in some eigenbasis on every 2^a ring (exact 0.125
+  confirmed on 3 of them to 256 sites, setval2.py).
+* **Rigid type (13 strings):** ⟨O⟩ ≥ 1/4 with ring values exactly 0.25 to 256 sites. The sign step for the rigid
+  family is not yet written out (needs the rank-≤2q analogue of the X-fixed argument).
+So R' (⇐) holds for every string of window ≤ 7 on this circuit, proved for 20 + 3, with signs numeric for the rest.
