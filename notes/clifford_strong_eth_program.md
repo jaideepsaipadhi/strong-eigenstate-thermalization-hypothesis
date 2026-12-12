@@ -943,6 +943,19 @@ Specifically, the [2,2] Artin primes, with error ~ m_p/q₀² → 0. This would 
 count for generic circuits.
 Items (ii) and (iii) are genuine number-theory inputs, not Clifford questions.
 
+**[1,1,1,1] rings: heuristics and a toy check [O].**
+* Test vector. Take a product of Pauli eigen-stabiliser states φ = ⊗φ_i and project it onto E.
+  ⟨φ|P_E|φ⟩ ≈ 1/o and ⟨φ|P_EOP_E|φ⟩ ≈ 1/o², because stabiliser overlaps across fixed-point-free powers are
+  ≤ q₀^{−1/2} per piece. So this natural candidate for a bad vector gives only ⟨O⟩ ≈ 1/o ≈ 1/q₀: no counterexample.
+* Toy (four_lines_toy.py): four norm-one-torus pieces built with the exact KR Cliffords, random Paulis on each piece,
+  and exact ‖P_EOP_E‖ on sampled eigenspaces:
+  - q₀ = 4: d_E ≈ 51, max norm 1.00;
+  - q₀ = 8: d_E ≈ 455, max norm 0.58 (q₀^{−1/2} = 0.35).
+  q₀ = 16 was too slow (d_E ≈ 3900).
+  Two points are too few to call. The norms decrease, but more slowly than the random-subspace guess 2√(d_E/2^L).
+  Every-eigenbasis ETH on [1,1,1,1] rings stays **open**, and a proof would need a moment or trace method
+  beyond the d_E·entry and HS bounds.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
