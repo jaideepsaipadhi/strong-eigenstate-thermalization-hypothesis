@@ -2091,3 +2091,12 @@ so ⟨S⟩ is the folding of a chain group that is free on S when the chain orbi
 the window cone, and such orbit elements at times outside S would give a chain relation. The gap is to rule out
 "refocusing" orbit elements at large times whose ring support collapses into the window.
 **This reduces R'' (⇐) in general to a single no-refocusing / sign statement.**
+
+### The support-based route to the window sign step fails: refocusing exists (2026-12-12)
+refocus.py: with window W = q/8 (cone ≈ q/4), many orbit elements at intermediate times n ∈ [W, T−W] have ring support
+no larger than the window cone. rand_7 XX@0: min support 8, 18, 37 at q = 64, 128, 256, with 14, 24, 48 such times.
+The 4-layer XXZXIX@1 / XIYYZY@1: 3–8 such times. (With W = q/2 the cone covers the whole ring, so the test is vacuous.)
+So "no refocusing" is false as a support statement. Clifford orbits on 2^a rings genuinely refocus. Any proof of the
+window sign step must be algebraic: control the signs of extras through the relation module of {g^n v} (the
+σ-homomorphism structure used for survivor), not through light-cone support. The numerics (996/996 with value ≥
+|S|/T) say the signs always work out. Status: open, with a precise target.
