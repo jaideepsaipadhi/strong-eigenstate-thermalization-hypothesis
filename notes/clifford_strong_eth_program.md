@@ -1862,3 +1862,22 @@ That gives anticommuting geometric families {k·2^{jLP}} of size ∝ a, hence �
 eventually periodic (finite automaton), so for each s this is decidable. A uniform proof needs it for every x on every
 D₀-cycle of V_sym outside Q: one linear-dynamical statement about (D₀, D₁) on the 42-dim V_sym, but the states are
 2^42, so it needs the linear structure (cycle decomposition of D₀ on V_sym/Q), not enumeration. Next step.
+
+### NEW IDEA 2 (works): Fitting decomposition of the descent map ⇒ R1 on power-of-two rings for the 4-layer circuit (2026-12-12) [P]
+* **Linear structure.** On the Hermitian-symmetric box space V_sym (radius 12, dim 42), D₀ is linear and preserves
+  symmetry. Rank of D₀^k: 25, 15, 11, 9, 9, … So V_sym = V_nil ⊕ V_inv (Fitting) with **dim V_inv = 9, and D₀ has period 4
+  on V_inv** (quot.py). Every descended state s of a local string enters the box (contraction lemma) and then V_inv after
+  ≤ 4 more D₀-steps. Its D₀-orbit is eventually a cycle x → … → x of length dividing 4.
+* **Chain condition in these terms.** c(4·2^i k) = 0 ∀k ⇔ D₀^i s ∈ Q (CT-vanishing). "Fails for every p" ⇔ the cycle of
+  x avoids Q.
+* **Pumping cliques, proved by finite enumeration** (pump3.py). For all 2⁹ states of V_inv: 256 have CT(R₀) ≠ 0, which is
+  impossible for a real string (ω(v,v) = 0, and Λ preserves CT); 1 has its cycle in Q (s*); and **every one of the remaining
+  254 has a pumping clique**. That is: there are k < 2^{L'} and L' ∈ {4, 8} with CT(R^x_{k(2^{mL'}−1)}) = 1 for ALL m ≥ 1.
+  This is proved by reading the block digit pattern of k(2^{mL'}−1) through the automaton until the state repeats.
+* **Consequence.** The times {4·2^{i₀}·k·2^{jL'}}_{j<J} pairwise anticommute on the chain, and on the 2^a ring while
+  below the light-cone wrap, so J ≍ a/L'. The clique bound gives ‖Ō‖ ≤ J^{−1/2} = O((log q)^{−1/2}) → 0.
+**THEOREM (4-layer circuit, rings of 2^a cells, all local Pauli strings of any width).** O satisfies strong ETH
+(sup over all eigenvectors of |⟨O⟩| → 0) **iff** for every p = 2^J there is k with c(pk) = 1 on the infinite chain.
+Equivalently: O is non-thermal iff its U^p-orbit commutes on the chain for some p. Both directions are proved (⇐: chain
+condition ⇒ non-thermal, earlier entries; ⇒: this entry). All circuit inputs are exact finite computations. **R1 is
+settled for this circuit on power-of-two rings** (thermal rate (log q)^{−1/2}).
