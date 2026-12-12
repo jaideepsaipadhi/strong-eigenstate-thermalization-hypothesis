@@ -1786,3 +1786,21 @@ sympy determinant was too slow for M³).
   σ((s+1)h) = σ(sh)σ(h) = +1, so σ(μ'g) = σ(μ')^{g(1)}: one sign, the sign of Π_{k ⊆ m} O'(4k) (Lucas submasks of m).
   For m = 2^c it is the sign of U'^{4m} on O, which the halving recursion with base U'⁴ handles (E = 0 ⇒ all middle
   terms vanish). For general m it is open. Numerically always +.
+
+### ε₀ in closed form; R' (⇐) through window 10 on the 4-layer circuit (2026-12-12) [P]
+**Lemma (fixed-vector signs are periodic).** Unipotent circuit with det N = u^e·unit (4-layer: e = 6). If w is
+M-fixed on a 2^a ring, then w ∈ u^{q−e}·lattice: from adj(N)·N = det N, val(N w₀) ≤ e for primitive w₀. So w is killed
+by u^e, hence by u^{2^{⌈log e⌉}} = 1 + y^{2^{⌈log e⌉}}, i.e. it is 2^{⌈log e⌉}-periodic (8 for the 4-layer circuit). The
+U-sign of a P-periodic Pauli is a (q/P)-th power of a 4th root of unity, so λ₁ ≡ 0 on ker(M+1) once 4P | q.
+**Closed form.** Use the sign recursion. On the ring (t+t⁻¹)^k = t^{−k}(t+1)^{2k}, so any level whose factor contains
+(t+1)^{N} with M^N x = x vanishes. Then:
+* If M^{2q}x = x (orbit rank r ≤ 2q): **λ_{2q}(x) = ω_ring(x, M^q x) = c_ring(q)** (levels d ≤ q/2 contain (t+1)^{≥2q}).
+* For every x: λ_{4q}(x) = c_ring(2q), and U^{4q} ∝ I ⇒ c_ring(2q) = 0 for every Pauli.
+No valuation-law input is needed.
+**Consequence.** For a chain string, ε₀ = +1 is automatic when r > 2q (shift 4q). When r ≤ 2q, ε₀ = (−1)^{c_ring(q)}.
+If c_ring(q) = 1 there, then U^{2q}OU^{−2q} = −O and Ō = 0 exactly (O would be thermal despite the chain condition).
+**Scan** (w10.py, all chain strings, rank on 64 cells, c_ring(q) on the full D₀-cycle):
+  window 9: r ≥ 2q: 47, r < 2q: 14; window 10: r ≥ 2q: 190, r < 2q: 38. **No string with r < 2q has c_ring(q) = 1.**
+⇒ On the 4-layer circuit, every chain-condition string of width ≤ 10 is non-thermal on all large 2^a rings [P,
+finite checks per string]. The general statement reduces exactly to: chain condition and r ≤ 2q ⇒ c_ring(q) = 0.
+(For E = 0 strings this is automatic, since q is a multiple of 4.)
