@@ -1770,3 +1770,19 @@ factors from the order-3 part. Passing to s' = t¹² removes them, which is why 
 The chain condition c(4k) = 0 ∀k still detects non-thermality, but the lower bound comes from the U^{4o}-sub-orbit
 (here 1/12 instead of 1/4). Proof of the all-scale statement in the non-unipotent case: open (needs the multi-factor
 rank law).
+
+### depth6_survivor via U' = U³ (2026-12-12)
+gen_ss.py now takes QCA_POWER (env), replacing M by M^k, and computes χ by summing principal minors (no sympy; the
+sympy determinant was too slow for M³).
+* M' = M³ is unipotent at y = 1 (χ(t;1) = (t²+t+1)² ⇒ M(1)³ = 1 + nilpotent), N'⁴ ≡ 0 mod u, so M^{12q} = I on 2^a rings.
+  Single-site Paulis commute with their U'^{2q} = U^{6q} images on the whole D₀-cycle (cycle lengths 31/62; hill2.py).
+  The same proof then gives **U^{12q} = phase·I on every 2^a ring** [P].
+* Step-12 sub-orbit, all chain strings tested (surv3.py): −I ∉ G and Theorem 3 value exactly 1/12 on 32…256 sites,
+  including the two strings that are frustrated at step 4.
+* No extras from U-times ≢ 0 mod 3 (structural): modulo the nilradical, F₂[t]/μ_v ≅ F₂ × F₄ whenever μ_v contains the
+  t²+t+1 factor, and t ↦ (1, ω) ∉ image of F₂[t³]. So U^r O(12j) ∉ ±G for r ≢ 0 mod 3. (If μ_v is a pure power of t+1,
+  the orbit is effectively unipotent and the step-4 theory applies.)
+* Sign homomorphism: −I ∈ G' ⇔ σ(μ') = −1, where μ' = (s+1)^m (s = U'-time 4) generates the relation ideal.
+  σ((s+1)h) = σ(sh)σ(h) = +1, so σ(μ'g) = σ(μ')^{g(1)}: one sign, the sign of Π_{k ⊆ m} O'(4k) (Lucas submasks of m).
+  For m = 2^c it is the sign of U'^{4m} on O, which the halving recursion with base U'⁴ handles (E = 0 ⇒ all middle
+  terms vanish). For general m it is open. Numerically always +.

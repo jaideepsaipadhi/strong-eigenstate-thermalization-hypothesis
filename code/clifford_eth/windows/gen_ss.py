@@ -5,13 +5,39 @@ name=sys.argv[1];K=int(sys.argv[2])
 raw=pickle.load(open('/tmp/cl/circuits/%s.pkl'%name,'rb'))
 lay=[(stim.Tableau.from_conjugated_generators(xs=[stim.PauliString(x) for x in xs],zs=[stim.PauliString(z) for z in zs]),o) for xs,zs,o in raw]
 M0=Mmat_cells(2,lay);pp=[0,2,1,3];M=[[set(M0[pp[i]][pp[j]]) for j in range(4)] for i in range(4)]
-import sympy as sp
-y,t=sp.symbols('y t')
-A=sp.Matrix(4,4,lambda r,c: sum(y**e for e in M[r][c]))
-ch=sp.expand((t*sp.eye(4)+A).det()*y**60)
-Pp=sp.Poly(ch,t,y,modulus=2)
-coef={k:set() for k in range(5)}
-for (a,b),c in zip(Pp.monoms(),Pp.coeffs()): coef[a]^={b-60}
+import os
+PW=int(os.environ.get('QCA_POWER','1'))
+def _mm(A,B):
+  R=[[set() for _ in range(4)] for _ in range(4)]
+  for i in range(4):
+    for j in range(4):
+      for k in range(4):
+        for a in A[i][k]:
+          for b in B[k][j]: R[i][j]^={a+b}
+  return R
+_M1=M
+for _ in range(PW-1): M=_mm(M,_M1)
+import itertools as _it
+def _pm(a,b):
+  r=set()
+  for x in a:
+    for z in b: r^={x+z}
+  return r
+def _det(idx):
+  if len(idx)==0: return {0}
+  tot=set()
+  for perm in _it.permutations(idx):
+    p={0}
+    for i,j in zip(idx,perm):
+      p=_pm(p,M[i][j])
+      if not p: break
+    tot^=p
+  return tot
+coef={4:{0}}
+for k in range(1,5):
+  e=set()
+  for sub in _it.combinations(range(4),k): e^=_det(sub)
+  coef[4-k]=e
 print(name,'charpoly coeffs:',{k:sorted(v) for k,v in coef.items()})
 P={'I':(0,0),'X':(1,0),'Y':(1,1),'Z':(0,1)}
 OFF=1500
