@@ -1514,3 +1514,18 @@ exactly {XIYYZY@1, YXIYYZ@1, XXZXIX@1}; window 7 → 30 strings (chscan2.py). Fo
 * **Rigid type (13 strings):** ⟨O⟩ ≥ 1/4 with ring values exactly 0.25 to 256 sites. The sign step for the rigid
   family is not yet written out (needs the rank-≤2q analogue of the X-fixed argument).
 So R' (⇐) holds for every string of window ≤ 7 on this circuit: fully proved for the 20 exception-type strings (XXZXIX@1 among them); for the 13 rigid ones the commutation structure is proved at all scales and only the sign step is numeric.
+
+### Rigid family (13 strings): sign step reduced to one sign ε (2026-12-12)
+* Rank [P] (rigid13.py): the rescaled recurrence with offset c (k_n = ⌊(n+c)/2⌋ from n₀) passes the mod-u check for
+  all 13 strings. c = 0 (7 strings), 2 (4), 5 (ZIYYYYX@1), 6 (XZZXZIX@0). So the orbit annihilator on 2^a rings is
+  (t+1)^{2q−c} (for 2q−c ≥ n₀).
+* Independence [P]: S = {g^{4k}v : 0 ≤ k < q/2}. Relations need (t+1)^m | h with m = ⌈(2q−c)/4⌉ and deg h < q/2.
+  For c ∈ {0, 2}, m = q/2, so S is independent and no other orbit element lies in its span (non-multiples of 4 are
+  excluded by the residue argument, which only needs ⌊r/4⌋ ≥ 1). For c ∈ {5, 6}, m = q/2 − 1: one relation per
+  period, costing at most 2 in Σ s(t).
+* Period and sign: (t+1)^{2q−c} v = 0 gives U^{2q} O U^{−2q} = ε O. If ε = +1, the vector period is the Pauli
+  period T = 2q, −I ∉ G, all generator signs can be set to +, and ‖Ō‖ ≥ 1/4 (c ∈ {0,2}), resp. ≥ 1/4 − 1/q
+  (c ∈ {5,6}). ε = +1 for all 13 strings on rings of 8…128 cells (eps13.py).
+* ε at all scales is open. Note: ε is a character on ker(M^{2q} − 1). A halving recursion (O·U^qOU^{−q} is
+  M^q-fixed with the same ε) reduces it to the sign of U on a U-fixed Pauli, but intermediate commutations at times
+  not ≡ 0 mod 4 are not controlled. So: rigid family proved modulo ε(a) = +1.
