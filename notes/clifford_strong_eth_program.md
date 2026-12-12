@@ -114,6 +114,13 @@ eigenvector ψ, which is the sharpest stabiliser lower bound.
     radius, or Hoffman on the infinite automatic sequence;
   - (upper side) explicitly constructing the CW operator and checking its signs.
 
+**T5: the finite-ring-effect claim checked against the light cone (windows/wrap.py).** For XIYYZY, the first
+anticommuting multiples of 8 in c(δ) are δ = 24, 48, 56, … on rings of 256 and 1024 cells, all well before wrap
+(~cells/2). So on the infinite chain its U^8- and U^16-orbits do **not** commute. The zero c(16k) seen at 64 cells
+came from wraparound (δ = 48 > 32). This confirms that the old window-6 violations are small-ring artifacts.
+Upper side still to do: explicitly constructing the CW operator needs the Q_v map from crit.py (the Cartier
+criterion Λ^J(Q_v) ∈ K). Also, the CW "k*" unit (cells vs. monomials) must be pinned before reading 17 as a width.
+
 **What remains:**
   (R1) [now: Theorem 4 sandwich; an exact iff is not expected in general] close the gap between Theorems 2 and 3: is "no biased isotropic substructure" equivalent to "orbit sums
        cancel"? This would give an exact criterion;
