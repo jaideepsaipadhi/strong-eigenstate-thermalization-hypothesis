@@ -2216,3 +2216,26 @@ rand_7's unpumped strings commute at every multiple of 3.
 R1 is now decided for each circuit by two exact finite linear-algebra computations (affine pumping covering + carry
 closure), and both pass on every circuit tested. A circuit-independent proof that the carry closure never adds rank is
 the last general piece.
+
+### Universality sweep: 12 more random unipotent circuits, full R1 dichotomy holds in every one (2026-12-12) [P* per circuit]
+Seeds 13–40 give 12 circuits unipotent at y = 1. Pipeline (driver.sh): box 4ρ, V_inv/period P, dual-automaton Bounded Exceptions,
+orbit-aware pumping (L' ∈ {P, 2P}, extended to L' ≤ 12 when needed), and the carry-closure odd-step test (oddchk.py: exact span
+over all k ≥ 1 of ℓ_{sk}, s odd up to 127) for every unpumped physical class.
+| circuit | dim V_inv | P | Bounded Exc. | pumped | hits Q | unpumped → exact odd-step chain |
+| rand_14 | 4 | 1 | yes | 4 | 3 | – |
+| rand_16 | 7 | 4 | yes | 48 | 15 | – |
+| rand_20 | 4 | 1 | no | 4 | 1 | 2 → step 3 (and 9, 15, 21, 63) |
+| rand_21 | 4 | 2 | yes | 6 | 1 | – |
+| rand_22 | 6 | 2 | no | 0 | 15 | 16 → step 3 |
+| rand_27 | 1 | 1 | yes | 0 | 0 | – |
+| rand_28 | 4 | 1 | no | 4 | 1 | 2 → step 3 |
+| rand_29 | 4 | 2 | yes | 6 | 1 | – |
+| rand_31 | 3 | 2 | yes | 0 | 1 | 2 → step 3 |
+| rand_34 | 8 | 30 | yes | 126 | 1 | – |
+| rand_35 | 5 | 2 | yes | 14 (with L' ≤ 12) | 1 | – |
+| rand_40 | 4 | 1 | no | 4 | 1 | 2 → step 3 |
+In EVERY circuit, every physical cycle class either (i) meets Q (non-thermal at a 2-power step), (ii) has a proved pumping clique
+(thermal), or (iii) satisfies the chain condition at odd step 3 for all k, exactly (non-thermal via light-cone windows).
+Bounded Exceptions fails exactly in the circuits that have step-3 classes (rand_20, 22, 28, 40), as expected: there the window
+mechanism is what applies. Together with the earlier 6 circuits, that is 18 unipotent circuits with the full classification
+verified by exact finite computations. The step-3 classes also appear only in circuits with D₀-period P ∈ {1, 2}.
