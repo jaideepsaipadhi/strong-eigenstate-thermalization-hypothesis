@@ -1921,3 +1921,15 @@ The non-unipotent depth6_survivor still needs the σ(μ') sign for general m (an
   the U-orbit).
 * R1 for U' needs the box automaton at radius ≈ 4ρ' = 72 (ρ' = 18). Radius 30 is not invariant. That is a ~580-dim
   linear-algebra problem: it needs a bit-packed implementation, not done.
+
+### Survivor R1 via U³: bit-packed box automaton (2026-12-12) [numerical, sampled]
+bigbox.py: box radius 72 = 4ρ' (D₀-invariant on V_sym, checked), V dim 580, V_sym dim 237, ranks of D₀^k on V_sym:
+140, 84, 56, 42, 35, 31, 29, 29, 29 ⇒ dim V_inv = 29, and the D₀-period on V_inv is 2108 (= 4·17·31; lcm over samples).
+bigpump.py: random states of V_inv, pumping cliques with L' = 2108 (so D₀^{L'}x = x) and k < 40, proved for all m
+by cycle detection. Sample of 256: 130 unphysical (CT R₀ ≠ 0), **127/127 physical states have pumping cliques**.
+Full enumeration (2^28 physical states) is out of reach this way. A complete proof would use linearity: for each k the
+pumping set is an affine subspace {x : Φ_k x = 1}, with Φ_k the eventually periodic family of functionals
+CT₀∘D_{digits}. The claim is that these affine subspaces cover all physical states whose cycle avoids Q. That is a
+covering check over a 29-dim space (C enumeration with popcounts, ~10^11 bit-ops), not done.
+**Status of the classification on power-of-two rings:** 4-layer and hillclimb: full iff [P]. Survivor (step p·3):
+(⇐) [P modulo the t²+t+1-factor condition], (⇒) [sampled evidence].
