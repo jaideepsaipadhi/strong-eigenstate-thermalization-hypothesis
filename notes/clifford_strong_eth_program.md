@@ -974,6 +974,20 @@ The k = 2 moment alone gives only ‖A‖ ≲ q₀^{1/2} (useless). One needs k 
 nontrivial-solution counts for 2k ~ log q₀ terms. This is the concrete open problem for [1,1,1,1]. The same framework
 would also re-derive the [2,2] and [1,3] results.
 
+**Status of the GRH input (checked Dec 11 2026, web).**
+* RH and GRH for Dirichlet L-functions (Alpöge–Claude, Nov 20 2026): Lean-certified. MIT's Sutherland's checks
+  cover the Dirichlet case, not broader families.
+* ERH for totally real and CM fields: Swaminathan (AxiomMath), preprint, Nov 29 2026.
+* Full ERH (all Dedekind zeta functions): announced by Alpöge with a collaborator on Dec 7 2026. Lean formalisation
+  "soon to be released"; not yet independently verified.
+* What we need: Hooley's proof of Artin's conjecture for 2 uses ERH for the Dedekind zeta functions of the
+  Kummer fields Q(ζ_n, 2^{1/n}). These are non-abelian, and neither totally real nor CM, so **Dirichlet GRH and the
+  totally-real/CM ERH do not suffice. The Dec 7 full-ERH claim does.**
+  Once that is verified, item (i) (infinitely many primes with 2 primitive) becomes unconditional via Hooley.
+* Items (ii)–(iii) (piece pattern and eigenvalue orders along cyclotomic places) live over F₂(y). They are
+  function-field / finite-field questions, where Weil's RH is already a theorem. GRH is not their bottleneck;
+  they need a Chebotarev-type count over a *thin* set of places, which is a separate problem.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
