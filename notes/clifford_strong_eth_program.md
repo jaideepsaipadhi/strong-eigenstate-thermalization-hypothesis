@@ -1529,3 +1529,23 @@ So R' (⇐) holds for every string of window ≤ 7 on this circuit: fully proved
 * ε at all scales is open. Note: ε is a character on ker(M^{2q} − 1). A halving recursion (O·U^qOU^{−q} is
   M^q-fixed with the same ε) reduces it to the sign of U on a U-fixed Pauli, but intermediate commutations at times
   not ≡ 0 mod 4 are not controlled. So: rigid family proved modulo ε(a) = +1.
+
+### ε = +1 PROVED for the rigid family (2026-12-12) [P] — R' (⇐) complete through window 7
+**Halving.** Let x be the vector of O on a ring of q = 2^a cells, with M^{2q}x = x, and let V = U^d. If x is
+M^{2d}-fixed and ω(x, M^d x) = 0, put w = (1+t^d)x = (1+t)^d x. Then w is M^d-fixed, and from
+V²P_xV⁻² = εP_x and P_xP_{M^d x} = ±P_w we get V P_w V† = εP_w. So ε passes to (w, U^{d/2}...).
+Iterating from d = q down to d = 4 needs ω(w_j, M^{d_j} w_j) = 0 at each level. With the adjoint t* = t⁻¹ and
+(1+t)(1+t⁻¹) = t+t⁻¹, this commutator equals a sum of ring values c(d + e), where e runs over the exponents of
+(t+t⁻¹)^{2q−2d}, all multiples of 2d. So every time involved is ≡ d mod 2d, hence ≡ 0 mod 4 while d ≥ 4. Those
+vanish for rigid strings (automaton pattern 0000) [P].
+**End of the recursion.** ε = sign of U⁴ on P_W, with W = (1+t)^{2q−4}x = N^{2q−4}v. By the valuation law
+N^{2q−4}v ≡ u^{q−2+⌊c/2⌋} z mod u^q, and Lucas gives (1+y)^{q−2} = Σ_{j even} y^j and (1+y)^{q−1} = Σ_j y^j. So:
+c = 0 ⇒ W is 2-cell periodic; c = 2 ⇒ W is translation invariant; c = 5, 6 ⇒ W = 0 (checked: wper.py).
+For a translation-invariant circuit, the sign of U⁴ on a 2-periodic Pauli is the product of q/2 identical block
+contributions and pairwise phases, each a 4th root of unity raised to a multiple of q/2. That is 1 for q ≥ 8.
+For W = 0 the sign is trivially +.
+⇒ **ε = +1 on every ring of 2^a ≥ 8 cells**, consistent with stim to 512 cells (eps13b.py).
+**Theorem.** On the 4-layer circuit, every string of window ≤ 7 satisfying the chain condition c(4k) = 0 for all k
+(33 strings: 13 rigid, 20 glider-wrap) has, on every ring of 2^a ≥ 8 cells, an eigenbasis vector with
+⟨O⟩ ≥ 1/4 − 1/q (rigid) or ≥ 1/8 (glider-wrap). R' (⇐) is proved for this circuit through window 7.
+Note: if ε had been −1, Ō would vanish identically. So the sign step was genuinely necessary.
