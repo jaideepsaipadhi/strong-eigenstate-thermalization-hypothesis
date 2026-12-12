@@ -1513,4 +1513,4 @@ exactly {XIYYZY@1, YXIYYZ@1, XXZXIX@1}; window 7 → 30 strings (chscan2.py). Fo
   confirmed on 3 of them to 256 sites, setval2.py).
 * **Rigid type (13 strings):** ⟨O⟩ ≥ 1/4 with ring values exactly 0.25 to 256 sites. The sign step for the rigid
   family is not yet written out (needs the rank-≤2q analogue of the X-fixed argument).
-So R' (⇐) holds for every string of window ≤ 7 on this circuit, proved for 20 + 3, with signs numeric for the rest.
+So R' (⇐) holds for every string of window ≤ 7 on this circuit: fully proved for the 20 exception-type strings (XXZXIX@1 among them); for the 13 rigid ones the commutation structure is proved at all scales and only the sign step is numeric.
