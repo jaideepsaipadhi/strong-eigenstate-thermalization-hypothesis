@@ -48,6 +48,24 @@ the Singer and coset lemmas; char-2 KR and the Galois-ring structure lemma; Gure
 [1,3]/[2,2]/[1,1,1,1] case split; Lemmas K/L/L'; the S₀ machinery. These remain valid, but are only needed for the
 weaker "typical / some eigenbasis" statements (C7–C7''', Theorem N), which are secondary.
 
+**Toward (R1): partial results [proved].**
+* (R1a) *Isotropic orbit ⇒ maximal failure.* If Γ = span{g^t v} is isotropic, all O(t) commute. After doubling
+  (O_d = O·τ^sOτ^{−s}, p | s, as in C6') the group they generate has −I ∉ G. A stabiliser state with all O_d(t) = +1
+  exists, so ‖Ō_d‖ = 1.
+* (R1b) *Radical fraction.* Let R = Γ ∩ Γ^⊥ (the radical) and f_R = #{t : g^t v ∈ R}/T. The Paulis over R are central
+  in the algebra of the orbit, and after doubling sign-consistent. Theorem 3 with G = P(R) gives ‖Ō_d‖ ≥ f_R.
+  **Necessary condition for ETH: f_R → 0.**
+* (R1c) *Commuting-pair bound.* Anticommuting pairs cancel in Ō², so Ō² = T^{−2}Σ_{[O(t),O(t')]=0} O(t)O(t').
+  Hence ‖Ō‖² ≤ κ := #{δ : ω(v, g^δ v) = 0}/T, the density of commuting differences.
+  **ETH holds if κ → 0.** Iterating this argument gives Theorem 2.
+* The gap. Pairwise-anticommuting families give ‖Ō‖ ~ T^{−1/2}, while stabilisers give only 1/T, so no linear
+  equivalence between Theorems 2 and 3 is possible. The question is only whether "‖Ō‖ ≥ c" forces a stabiliser bias
+  ≥ c'(c) > 0.
+  Plausible route: from ‖Ō‖ ≥ c, (R1c) gives κ ≥ c², i.e. a positive density of commuting differences. Iterating at
+  scale 2^j produces a dense set of differences on which the orbit Paulis generate an abelian group. Then a
+  Cayley-graph density-increment argument on Z_T (Roth/Sárközy-type) would extract a structured (Bohr-set)
+  subfamily that is commuting and sign-consistent, giving a stabiliser bias. **Not yet carried out.**
+
 **What remains:**
   (R1) close the gap between Theorems 2 and 3: is "no biased isotropic substructure" equivalent to "orbit sums
        cancel"? This would give an exact criterion;
