@@ -781,6 +781,29 @@ multiplicity bound is a "large order" problem (like Artin's conjecture), likely 
 * So for this circuit the every-eigenbasis results are the [1,3] rings (n = 59, 61, 107, 139). The [2,2] rings have a
   hidden commuting symmetry that blocks the method, and possibly the statement itself.
 
+**[2,2] rings: every-eigenbasis strong ETH PROVED (classical Weil only). This corrects the previous entry.**
+The O(1) Hilbert–Schmidt estimate above came from working in the coset (G-orbit) basis, where the entries carry an
+index factor. Work instead in the **Singer basis**: characters χ̃ of the full F_{Q'}* on the label space, Q' = q₀⁴.
+* After the gauge lemma, U_pair = phase·Perm_ζ commutes with every Perm_κ, κ ∈ F*. So every U-eigenspace E is a
+  direct sum of Singer lines, plus at most the fixed label 0, tensored with y+1-block states.
+* d_E ≤ 2^m·(m_p + 1), with m_p = [F* : ⟨ζ⟩] = q₀+1 (or 5(q₀+1) at n = 67).
+* Every entry ⟨χ̃⊗φ|O|χ̃'⊗φ'⟩ has a pair factor (Q'−1)^{−1}·Σ_y χ̃̄(y+a)χ̃'(y)ψ(Tr(b'y)), which is a complete sum.
+  By Weil / Jacobi / Gauss it is ≤ (2√Q' + 2)/(Q'−1) ≈ 2q₀^{−2}. The only exception is χ̃ = χ̃' trivial with
+  b' = 0, which Theorem H excludes. Entries involving the 0-label are ≤ q₀^{−2}, and ⟨0|O|0⟩ = 0 because a ≠ 0
+  (the rank checks put local v outside both Lagrangians).
+* Hence **‖P_E O P_E‖ ≤ d_E·max entry ≲ 2^m(m_p+1)·2q₀^{−2} ≈ 8·(m_p/q₀)·q₀^{−1}.**
+| n | q₀ | m_p (exact) | every-eigenbasis bound | widths |
+| 19 | 2^9 | ≥ 513 = q₀+1 | ≈ 0.016 | ≤ 4 cells (kernel 2 at 9) |
+| 67 | 2^33 | 5(q₀+1) | ≈ 4.7×10⁻⁹ | ≤ 16 cells |
+| 83 | 2^41 | q₀+1 | ≈ 3.6×10⁻¹² | ≤ 20 cells |
+| 131 | 2^65 | q₀+1 | ≈ 2×10⁻¹⁹ | ≤ 32 cells |
+(n = 53: m_p ≈ 3q₀, so ≈ 3.6×10⁻⁷, widths ≤ 13.)
+**This is unconditional:** classical Weil bounds + gauge lemma + Theorem H + finite rank checks. No KR and no GH.
+The F*-symmetry that looked like an obstruction is exactly what makes the Singer basis available.
+**Updated dichotomy for this circuit:** every-eigenbasis strong ETH holds on [2,2] rings (unconditionally, error
+~q₀^{−1}) and on [1,3] rings with small multiplicity (modulo GH, error ~q₀^{−1/4}). It fails on power-of-two rings.
+[1,1,1,1] rings remain untreated.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
