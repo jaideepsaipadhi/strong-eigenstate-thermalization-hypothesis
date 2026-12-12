@@ -2273,3 +2273,13 @@ tm.py checks the digit-map sequences c(n) = ℓ·D_{digits(n)}x directly.
   Clifford QCA?** None arises in the 18 circuits tested. Either rule it out via the symplectic pairing (c(n) = ω(v, M^n v) is
   antisymmetric-compatible: c(n) = c(−n)), or such a class is a genuinely new middle regime (thermal or not to be decided by the
   value computation, not by R'').
+
+### Search for Thue–Morse-type classes in 1-qubit-per-cell TI Cliffords (2026-12-12)
+tmsearch1q.py: 600 random 2×2 TI Clifford QCAs, built as products of 2–4 palindromic shears [[1,f],[0,1]] and [[1,0],[f,1]] with
+deg f ≤ 2, and two seed strings v. Exact Laurent arithmetic (no truncation; an earlier truncated run gave spurious "no-chain" hits).
+For c(n) = CT ω(v, Mⁿv), n ≤ 48:
+* 311 sequences are nonzero, and **all 311 have a chain step s ≤ 12** (c(sk) = 0 for all sk ≤ 48).
+* **Zero Thue–Morse-type sequences.** This is consistent with the conjecture that the symplectic/TI structure excludes them.
+Next: the 2×2 case should be provable by hand. M ∈ SL₂(F₂[y^±]) with palindromic structure; χ_M = t² + τt + 1 with τ = tr M
+palindromic, and the Chebyshev-type recurrence B_{n+1} = τB_n + B_{n−1}. Aim: show the constant-term sequence of a
+palindromic Chebyshev recurrence always vanishes on some sℕ.
