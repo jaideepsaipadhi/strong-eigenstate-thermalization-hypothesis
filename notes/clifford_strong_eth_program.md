@@ -2134,3 +2134,15 @@ the o > 1 bookkeeping follows the same pattern, and numerics agree.)
 AND O is not antiperiodic (c_ring(Δ/2) = 0 at the relevant Δ). Both conditions are single automaton computations per string,
 so the classification is exact and decidable per string. Numerically the antiperiodic case never occurred together with the
 chain condition (996/996, plus all earlier circuits); whether it can is open.
+
+### When can a chain string be antiperiodic? (2026-12-12)
+* **Sign characters λ_Δ on Fix(M^Δ)** (4-layer, lamD.py; q = 32, 64): λ ≡ 0 for Δ = 4q, 2q, q/2, q/4, but **λ ≢ 0 for Δ = q**
+  (about half of the random fixed vectors give λ = 1). So antiperiodicity at shift q is real for some Paulis.
+* **Which Δ is relevant for a string:** Δ = smallest power of 2 above the orbit rank r (copies in the window analysis).
+  r > q ⇒ Δ ≥ 2q ⇒ ε₀ = +1 by λ_{2q} ≡ 0 on Fix(M^{2q}), proved via the Idea-1 witnesses. So **antiperiodicity is impossible for
+  every string with rank > q** [P, per circuit via the witness check].
+* r ≤ q means the string's vector has no component of Newton slope 1/2 (it lives in the slope ≥ 1 part, e.g. glider-type
+  directions). Scans (anti.py): every chain string has r > q (4-layer windows ≤ 7: 103/103; rand_7 windows ≤ 5: 727/727), so
+  no antiperiodic chain string exists in these ranges.
+**Status:** R''' = R'' except possibly for slow strings (rank ≤ q). For those the extra condition is the single value
+c_ring(Δ/2), and the shift-q character is genuinely nonzero, so the extra condition is not vacuous in general.
