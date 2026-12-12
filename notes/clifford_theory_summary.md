@@ -1,0 +1,37 @@
+# Strong ETH for translation-invariant Clifford QCAs: theory summary (2026-12-12)
+
+The detailed derivations, the retractions and the code pointers are in `clifford_strong_eth_program.md`.
+Tags: [P] proved; [P*] proved modulo exact finite computations that were done; [N] numerical; [O] open.
+
+## 1. General identities (any Clifford U, any observable O = Pauli)
+* sup over eigenvectors of |<O>| = ||Ō||, where Ō is the full-period average (pinching). [P]
+* Orbit-sum upper bound (Theorem U), biased-isotropic-group lower bound (Theorem 3), graph sandwich
+  α₊/T ≤ ||Ō|| ≤ (ϑ(Cay(Z_T, D))/T)^{1/2}, and the clique bound 1/√K. [P]
+
+## 2. Power-of-two rings (q = 2^a cells)
+**Tools [P]:** residue-rigidity lemma; Cartier descent lemma; the ring commutation automaton (exact commutation pattern
+on all 2^a rings at once); contraction to a finite box; the Fitting decomposition of the descent map D₀; the u-adic
+rescaled recurrence (orbit ranks); the sign recursion λ_N(x) = λ_{N/2}((1+t)^{N/2}x) + ω(x, M^{N/2}x) and its closed
+form; and the structure U^{2q} = Pauli × translation-invariant transvections.
+
+**Criterion R''.** A local Pauli string O is non-thermal along 2^a rings ⇔ ∃ s ≥ 1 with c(sk) = 0 ∀k on the infinite chain,
+where c(n) = [O anticommutes with U^nOU^{−n}].
+* Decidable for every (U, O) (Büchi arithmetic; c is 2-automatic). [P]
+* **Full iff proved, for all widths:** 4-layer circuit and depth6_hillclimb (here only s = 2^J occur). [P*]
+* depth6_survivor (non-unipotent; steps 3·2^J): U^{6q} ∝ I [P*]; (⇐) [P* modulo the t²+t+1-factor condition];
+  (⇒) [N, 127/127 sampled classes].
+* rand_7 (steps 3·2^J): dichotomy over all classes via U³ [P*]; the (⇐) sign/transfer for U³ is not written out.
+* Refuted along the way: "rigidity is necessary", the Self-Similarity Conjecture, and "powers of 2 suffice".
+* Window for the 4-layer circuit: exactly 5 sites. [P*]
+
+## 3. Odd rings (Artin-type ring families)
+* (⇐)-type thermalisation for all eigenbases reduces, via Theorem U and Bourgain–Glibichuk–Konyagin / Bourgain–Chang
+  sums, to the orbit-order hypothesis (H_ord⁻) and its ratio version (H_ord⁺). R3 reduces to K_v ≢ 0 plus (H_ord⁺). [P reduction]
+* Assumes ERH (Alpöge) only for Artin's conjecture for 2 in infinite families.
+
+## 4. Open
+1. A circuit-independent proof of the two key structural steps (transvection structure of U^{2q}; pumping on the
+   invertible part of D₀). At present each is an exact finite check per circuit.
+2. A linear-algebra test for Bounded Exceptions when the CT box space is too large to enumerate (rand_1: dim 69).
+3. A per-circuit bound on the odd steps that can occur.
+4. (H_ord⁻)/(H_ord⁺): the planned route is density-one sets of ring sizes (Kurlberg–Rudnick style).
