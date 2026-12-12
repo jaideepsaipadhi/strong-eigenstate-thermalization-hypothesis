@@ -1702,3 +1702,26 @@ U^{4q} = phase·I. If this holds for all a, then ε₀ = +1 whenever the shift 4
 Remaining for R' (⇐) on the 4-layer circuit: (i) U^{4q} = +phase·I for all a (one fact about the circuit,
 reducible via the recursion to ring commutation values of single-site Paulis, which are automaton-computable),
 (ii) the 3-string family above.
+
+### U^{4q} ∝ I PROVED; ε₀ = +1 in all cases; R' (⇐) complete for the 4-layer circuit through window 9 (2026-12-12) [P]
+**(a) Symplectic part.** N = M+1 satisfies N⁴ ≡ 0 mod u (computed earlier), so N⁴ = uK with K integral and
+N^{4q} = u^q K^q ≡ 0 on the 2^a ring. Hence M^{4q} = I, and U^{4q} = phase·P_z with z M-fixed and translation invariant.
+**(b) Signs.** By the sign recursion with N = 4q and x = a single-site basis vector e: for levels d ≤ q,
+x_d = N^{4q−2d}e has u-valuation k ≥ q − d/2 (from N⁴ = uK). The ring pairing is Hermitian, so
+ω(x_d, M^d x_d) = ⟨a, ū^k u^k M^d a⟩ with ū^k u^k = y^{−k}u^{2k}, and 2k ≥ q kills it. The end term W = N^{4q−1}e is
+u^{q−1}·(const), a translation-invariant Pauli, whose U-sign is a q-th power of a 4th root of unity, = 1 for 4 | q.
+So λ_{4q}(e) = ω_ring(e, M^{2q}e), the ring commutation value of a single-site Pauli at time 2q. The ring automaton
+(u4q.py) gives value 0 on the whole D₀-cycle for each of X, Z at both sites, i.e. for every a ≥ 1.
+⇒ **U^{4q} = phase·I on every ring of 2^a ≥ 4 cells.**
+**(c) ε₀ for r < 2q** (Δ = q/2, shift 2q). Recursion with N = 2q: if val(N^n x) ≥ ⌊(n+c)/2⌋ with c ≥ 0 (lower bound
+for all n by the integrality half of the rescaled-recurrence argument), all levels d ≤ q/2 vanish by the same
+ū^k u^k argument. W = N^{2q−1}x is translation invariant or 0, so its sign is +. The only remaining term is c_ring(q).
+For the 5 E = 4 strings of windows ≤ 9 (e4.py): c ∈ {0, 1, 3} and c_ring(q) = 0 on the whole D₀-cycle ⇒ ε₀ = +1 for all a.
+**Assembly, 4-layer circuit.** For every chain-condition string of window ≤ 9:
+* Bounded Exceptions [P] (finite automaton on the CT box space; holds for any width);
+* linear rank (Lemma A) [P];
+* ε₀ = +1 [P]: E = 0 via halving/Lucas, r ≥ 2q via U^{4q} ∝ I, r < 2q via (c).
+**Theorem.** On the 4-layer circuit, every local Pauli string of width ≤ 9 satisfying c(4k) = 0 for all k on the chain has
+‖Ō‖ ≥ c_O > 0 on all 2^a rings (a large), with no unproved inputs. With the window ≤ 7 thermal certificates, R' holds
+in both directions through window 7, and its (⇐) half through window 9. For arbitrary width the only per-string input
+left is, in the r < 2q case, c ≥ 0 and c_ring(q) = 0, a finite automaton check.
