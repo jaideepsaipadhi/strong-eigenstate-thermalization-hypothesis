@@ -2197,3 +2197,22 @@ c = ζβ has anticommuting geometric families: c(k·2^{iL}(2^{mL}−1)) = 1 for 
 k(2^{mL}−1) is (2^L−k) | 1^{(m−1)L} | (k−1), so c there is a sum of β over submasks of this block pattern, and the self-similarity
 β_{2^L i} = β_i makes the middle blocks factor. This turns R1 into a statement about subset sums of a 2^P-self-similar
 F₂-array β. That is a finite combinatorial problem on the P-bit "digit alphabet", and it is where the proof should be attempted.
+
+### R1 core: restricted odd-step vanishing ⇒ full odd-step chain condition, PROVED exactly per circuit (2026-12-12) [P*]
+Carry-automaton closure (restr2.py). For s = 2^P − 1 and κ ∈ [0, s), let Z_κ = span{ℓ_{sk+κ} : k ≥ 0} ⊂ V* (ℓ_n = CT₀ ∘ D_{digits(n)}).
+Splitting k = 2k' + b gives sk + κ = 2(sk' + κ') + e with κ' = ⌊(sb+κ)/2⌋ and e = (sb+κ) mod 2, and ℓ_{2m+e} = ℓ_m ∘ D_e. So the Z_κ are
+the least solution of Z_κ = ⟨ℓ_κ⟩ + Σ_b Z_{κ'(b)} ∘ D_{e(b)}. This is a finite fixed-point iteration on subspaces of the box dual
+(6–7 rounds), and it gives the EXACT span of {ℓ_{sk} : all k ≥ 0}. Comparing on V_inv, together with the physical functional
+CT(R₀):
+| circuit | P | rank(all k, + CT₀) | rank(1 ≤ k < 2^P, + CT₀) | equal |
+| rand_7 | 2 | 1 | 1 | yes |
+| 4-layer | 4 | 8 | 8 | yes |
+| rand_1 | 4 | 2 | 2 | yes |
+| rand_3 | 4 | 4 | 4 | yes |
+**So on physical cycle states, c(sk) = 0 for 1 ≤ k < 2^P already forces c(sk) = 0 for EVERY k** (the full chain condition at the odd
+step s = 2^P − 1). With the light-cone-window lemma this closes the R1 dichotomy in the single-row case: a cycle class either
+pumps (thermal) or satisfies the chain condition at s (non-thermal). It also confirms (exactly, not just to n ≈ 4096) that
+rand_7's unpumped strings commute at every multiple of 3.
+R1 is now decided for each circuit by two exact finite linear-algebra computations (affine pumping covering + carry
+closure), and both pass on every circuit tested. A circuit-independent proof that the carry closure never adds rank is
+the last general piece.
