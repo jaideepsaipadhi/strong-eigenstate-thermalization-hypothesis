@@ -1552,8 +1552,8 @@ Note: if ε had been −1, Ō would vanish identically. So the sign step was gen
 
 ### Window 7 fully classified — R' holds on every string of window ≤ 7 (2026-12-12)
 Pumping-clique certificates (lazy Cartier closure, cmax 32/160; windows/g7.py, all words incl. I-free, both
-offsets, 6 chunks, results in g7_results.txt): of 18,432 window-7 strings, 18,276 have a clique certificate,
-125 more need the extended cap, and **exactly 30 are uncertified: precisely the 30 chain-condition strings**
+offsets, 6 chunks, results in g7_results.txt): of 18,432 window-7 strings, 18,248 have a clique certificate,
+154 more need the extended cap, and **exactly 30 are uncertified: precisely the 30 chain-condition strings**
 (6+2+4+5+8+5). Combined with windows ≤ 6 (all certified except the 3 chain-condition strings at window 6):
 **Theorem (4-layer circuit, windows ≤ 7, rings of 2^a cells).** A local Pauli string O of width ≤ 7 is
 non-thermal along the 2^a ring family iff c(4k) = 0 for all k on the infinite chain. ⇐: the 33-string theorem
