@@ -1072,6 +1072,20 @@ So all three patterns are now handled by one mechanism. The only arithmetic inpu
   (a) orbit orders ≥ |F|^δ along the ring family, i.e. (H_ord⁻);
   (b) the gcd and subfield non-degeneracy conditions of the BGK / Bourgain–Chang theorems.
 
+**Theorem U: numerical check [done] (theorem_U_check.py).**
+Toy: a dual-pair block with labels F_256, U = multiplication by ζ of index m ∈ {1, 3, 5, 15, 17}, random X^aZ^b.
+Exact max_E ‖P_EOP_E‖ against the Theorem U bound, minimised over k:
+| m | actual | best bound |
+| 1 | 0.12 | 0.33 |
+| 3 | 0.21 | 0.51 |
+| 5 | 0.29 | 0.56 |
+| 15 | 0.45 | 1.00 |
+| 17 | 0.44 | 1.00 |
+The bound holds in all 10 cases. It is weak at this size: the Γ^⊥ term (including w = 0) contributes 2^{L−r} before
+taking the 2k-th root, so k must be balanced. It is not tight, but valid, and the asymptotics are as stated.
+Note: glider pieces (eigenvalue η^k, order n ~ log|F|) violate (H_ord⁻). Every-eigenbasis results via Theorem U need O
+to have enough non-glider support for r > L.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
