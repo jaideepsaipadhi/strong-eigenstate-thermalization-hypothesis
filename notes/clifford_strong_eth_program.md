@@ -177,6 +177,18 @@ the unipotent structure makes M − 1 topologically nilpotent, and the expected 
 (possibly inseparable) eigenvalue cluster near 1. **[O]** To prove: μ_{v'} over F₂((u)) has a root of multiplicity > p/2
 for the p produced by steps 3–4. Numerically consistent with the 269/269 checks of ring value 1/p.
 **Status of the no-go:** steps 1–4 and 6 proved; Lemmas P and Q proved; one structural claim about μ_{v'} open.
+**Lemma P' (MULT can be bypassed) [proved, given sign consistency].**
+Let H = {t mod T : M^t v' ∈ Γ}. H is a subgroup containing pZ/T: if M^a v', M^b v' ∈ Γ then
+M^{a+b}v' = M^a·c(y^p, M^p)v' = c·M^a v' ∈ Γ, because Γ is an F₂[y^p, M^p]-module.
+Let G_H = ⟨O'(t), t ∈ H, and their p-translates⟩. Its vectors span Γ, which is isotropic, so G_H is abelian.
+**If −I ∉ G_H (sign consistency)**, take S random with Stab(S) ⊇ G_H (+ signs) and random signs off Γ. Then
+⟨S|O'(t)|S⟩ = 1 for t ∈ H and has expectation 0 otherwise. So E⟨S|B|S⟩ = |H|/T ≥ 1/p, and Lemma P's pinching step
+gives an eigenvector with ⟨O'⟩ ≥ 1/p. **No multiplicity statement is needed.**
+*Sign consistency is what the doubling lemma (step 4) is for*, applied to all of H rather than only pZ.
+Caveat: the doubling argument uses far-apart copies O_v·τ^sO_v. For large t the evolved copies overlap on the ring,
+so the reordering sign Σ_{i<k}⟨w_i, y^s w_k⟩ must be checked. **[O, small]**: prove −I ∉ G_H for the doubled
+operator (e.g. via an s with y^s acting so that this sign form vanishes on Γ), or else fall back to (MULT) + Lemma Q.
+Numerics: the 269/269 ring-value-1/p checks correspond to H = pZ with consistent signs.
 
 ### C7. Strong ETH in a typical eigenbasis **[numerical; two lemmas open]**
 For a Haar-random basis inside each eigenspace, with P_E = (1/T)Σ λ^{−t}U^t and |tr C|² ∈ {0, 2^{dim Fix(S)}}:
