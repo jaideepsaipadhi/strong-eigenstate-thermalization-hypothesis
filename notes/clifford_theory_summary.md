@@ -15,16 +15,16 @@ rescaled recurrence (orbit ranks); the sign recursion λ_N(x) = λ_{N/2}((1+t)^{
 form; and the structure U^{2q} = Pauli × translation-invariant transvections.
 
 **Criterion R'.** A local Pauli string O is non-thermal along 2^a rings ⇔ ∃ s with c(sk) = 0 ∀k on the infinite chain, where s ranges
-over divisors of the ring periods (powers of 2 for unipotent circuits; 3·2^J for survivor);
+over all positive integers (odd steps act through light-cone windows; see rand_7);
 where c(n) = [O anticommutes with U^nOU^{−n}].
 * Decidable for every (U, O) (Büchi arithmetic; c is 2-automatic). [P]
 * **Full iff proved, for all widths:** 4-layer circuit and depth6_hillclimb (here only s = 2^J occur). [P*]
 * depth6_survivor (non-unipotent; steps 3·2^J): U^{6q} ∝ I [P*]; (⇐) [P* modulo the t²+t+1-factor condition];
   (⇒) [P*: linear pumping covers all of V_inv except one s*-type state].
-* rand_7: on 2^a rings the odd-step strings (XX@0, Y@1, …) have neither ring-isotropic sub-orbits nor pumping cliques;
-  status open, and they are a genuine R1 test case. (An earlier claim that odd steps make them non-thermal is withdrawn.)
-* Refuted along the way: "rigidity is necessary" and the Self-Similarity Conjecture. (The claim that odd steps are needed
-  on 2^a rings for unipotent circuits was itself withdrawn: see rand_7.)
+* rand_7: the odd-step strings (XX@0, Y@1, …) are non-thermal on 2^a rings, with ⟨O⟩ ≥ 0.172 [N, exact signs to 128 cells],
+  via light-cone-window commuting sets (step-3 progressions inside windows < q). These are not subgroup orbits.
+* Refuted along the way: "rigidity is necessary" and the Self-Similarity Conjecture. (Odd steps are genuinely needed:
+  rand_7.)
 * Window for the 4-layer circuit: exactly 5 sites. [P*]
 
 ## 3. Odd rings (Artin-type ring families)

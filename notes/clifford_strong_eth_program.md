@@ -2043,3 +2043,20 @@ half (U^{6q} ∝ I etc.), the survivor iff holds modulo the t²+t+1-factor condi
   the exact ‖Ō‖ at q = 4, 6, 8 (exactnorm.py) is 0.50 / 0.27 / 0.42 (not decisive). **These are genuine test cases for
   the gap between Theorem 3 and Theorem 2, i.e. for R1 itself.** The 4-layer, hillclimb and survivor theorems are
   unaffected: there every physical class is pumped or meets Q.
+
+### rand_7 resolved: the odd-step strings ARE non-thermal (light-cone-window mechanism); R'' reinstated (2026-12-12)
+* Exact independence numbers of Cay(Z_T, D) (MILP, alpha.py): XX@0: α/T = 0.188, 0.188, 0.172, 0.172 at T = 32…256;
+  Y@1 the same. Theorem 3 with G = span(maximum independent set), with exact stim signs (alpha2.py): **⟨O⟩ ≥ 0.1719** at
+  32, 64 and 128 cells (−I ∉ G, all signs +). So these strings are non-thermal on 2^a rings, and the previous entry's
+  "status open" is resolved in that direction.
+* **Mechanism** (alpha3.py, T = 256): the optimal set is S = {0, 3, …, 57} ∪ {122, …, 185} ∪ {250, 253}. These are
+  step-3 progressions inside windows of length < q, where chain = ring (no light-cone wrap yet). In between there are
+  bands where the wrapped contributions anticommute (3k ∈ [66, 123]). So the odd-step chain condition does survive on the
+  ring, as a commuting set that is not a subgroup orbit. Bounded Exceptions fails (the bands have positive density), but
+  the independent set still has density ≈ 1/6.
+* **General light-cone-window lemma [P for the commutation part].** If c(sk) = 0 ∀k on the chain and the ring shows the chain
+  pattern for |n| < W (W ≍ q/v, v = light-cone speed), then S = {sj : sj < W} is pairwise commuting on the ring. Since
+  T = O(q) (M^{4q} = I for unipotent circuits), |S|/T ≥ c/s > 0. Remaining for a proof: independence/extras and the sign
+  bias for S (numerically exact here).
+* **Criterion R'' is reinstated** (steps s of any form, including odd ones). Its (⇐) direction is supported by this
+  mechanism in general, and by the bounded-exception machinery for powers of 2.
