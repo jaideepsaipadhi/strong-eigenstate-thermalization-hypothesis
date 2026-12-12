@@ -1890,3 +1890,17 @@ at all scales. Together with U^{4q} ∝ I, Bounded Exceptions and linear rank: *
 depth6_hillclimb.** (The witnesses are circuit-specific: for the 4-layer circuit they were the single-site Y's.)
 R1 for hillclimb: V_sym (box 20) has dim 68, Fitting part V_inv dim 12, D₀-period 126 on V_inv; the pumping
 enumeration over 2^12 states is running.
+
+### R1 for depth6_hillclimb; pumping criterion made orbit-aware (2026-12-12) [P]
+* **Precision fix.** The pumping clique {k·2^{jL'}} needs the scale-j state D₀^{jL'}x to be the same state for every j,
+  i.e. the condition must hold for every z in the D₀^{L'}-orbit of x. For the 4-layer circuit (period 4, L' ∈ {4, 8})
+  that orbit is {x}, so the earlier result stands. Re-run with the orbit-aware check (pump5p.py): 254/254 proved,
+  0 failures.
+* **Hillclimb** (box 20, V_sym dim 68, V_inv dim 12, D₀-period 126 on V_inv). With L' ≤ 8 the orbit-aware check fails,
+  because the orbits are long. With L' = 126 (so D₀^{L'}x = x) and k < 64 (pump6p.py): of 4095 nonzero states, 2048 are
+  unphysical (CT R₀ ≠ 0), 1 is the s*-type class whose cycle meets Q, and **all 2046 others have proved pumping cliques**.
+  The clique size is ≍ a/126, so ‖Ō‖ = O((log q)^{−1/2}) with a worse constant.
+**THEOREM (depth6_hillclimb, 2^a rings, all local Pauli strings).** Same iff as for the 4-layer circuit: strong ETH for O
+⇔ for every p = 2^J the U^p-orbit of O anticommutes somewhere on the chain. Both directions proved.
+So the complete local-observable classification on power-of-two rings now holds for 2 of the 3 test circuits.
+The non-unipotent depth6_survivor still needs the σ(μ') sign for general m (and the U³ route for R1).
