@@ -1641,3 +1641,25 @@ on 4Z_T has bounded degree, and α ≥ c_O·T.
 [P*: the finite checks are exact, and the box is radius 4ρ by the lemma.]
 **What remains for R' (⇐) on these circuits:** only the sign step (−I ∉ G and sign bias for the commuting set).
 It is proved for the E = 0, 2 self-similar families via rank law + halving/Lucas, and numeric otherwise.
+
+### Sign-free lower bound: R' (⇐) for unipotent circuits (2026-12-12) [P]
+Setting: a TI Clifford QCA with χ_M(t; y=1) = (t+1)^{2m} ("unipotent at y = 1"): 4-layer ✓, depth6_hillclimb ✓
+(t⁴+1), depth6_survivor ✗ (χ(t;1) = (t²+t+1)²). Ring of q = 2^a cells, u = y+1, y^q+1 = u^q.
+**Lemma A (rank is linear).** With N = M+1 nilpotent mod u, the annihilator of v in F₂[t] is (t+1)^r. Since
+val_u(N w) ≤ val_u(w) + σ, where σ is the largest Newton slope of χ_N, we get val_u(N^n v) ≤ σn + C_v and
+r ≥ (q − C_v)/σ. (Our circuits have explicit r = 2q − c by the rescaled recurrence.)
+**Lemma B (independent sub-orbit with few extras).** Let μ' = (t+1)^{⌈r/4⌉} and choose 2^b with r/8 < 2^b ≤ r/4.
+Put S₀ = {4k : 0 ≤ k < 2^b}. A relation among {g^{4k}v}_{k<2^b} is h(t)⁴ ≡ 0 mod (t+1)^r ⇔ μ' | h with
+deg h < 2^b < deg μ', which is impossible. So S₀ is independent, hence −I ∉ ⟨S₀⟩ and generator signs are free.
+Extras: g^{4j}v ∈ span(S₀) ⇔ t^j ≡ (deg < 2^b) mod μ' ⇔ C(j,i) even for all 2^b ≤ i < ⌈r/4⌉ (expand in powers of
+t+1). By Lucas, since [2^b, 2^{b+1}) ⊆ [2^b, r/4], this forces j ≡ 0 mod 2^{b+1}. Non-multiples of 4 are never in
+the span (residue argument). So the extras in one period number ≤ T/(4·2^{b+1}) = O(1) (T ≤ 8q, 2^b > r/8 ≥ cq).
+**Lemma C (commuting subset).** Bounded Exceptions (proved by the finite automaton for these circuits) says the
+commutation graph on 4Z_T has degree ≤ E. So S₀ contains a commuting subset S of size ≥ 2^b/(E+1). It is still
+independent, and its extras are among those of S₀.
+**Theorem.** Theorem 3 with G = ⟨S⟩ (signs + on S) gives ‖Ō‖ ≥ (|S| − #extras)/T ≥ (2^b/(E+1) − O(1))/(8q)
+≥ c_O > 0 for all large a. No sign assumption is needed: the uncontrolled signs are O(1) in number.
+**Corollary.** For the 4-layer circuit and depth6_hillclimb: a local Pauli string O of any width is non-thermal along
+the 2^a ring family whenever c(4k) = 0 for all k on the chain. R' (⇐) is PROVED for these two circuits.
+(Constants are worse than the sharp 1/8, 1/4 from the explicit constructions, but there are no assumptions left.)
+For depth6_survivor, Lemma B needs the non-unipotent version (μ with several prime factors); open.
