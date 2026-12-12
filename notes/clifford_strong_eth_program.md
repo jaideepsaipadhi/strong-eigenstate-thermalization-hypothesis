@@ -1320,3 +1320,26 @@ scales (window-5 certificates), and XIYYZY at offset 1 (6 sites) is not. So W = 
   automaton for c_v=c_v' did not close at 6e5 states (eqab.py).
 Verdict: the only explanation available is the Cartier criterion itself (Λ-iterates of Q_v); predicting W
 for other circuits means running the CW/Cartier test, there is no shortcut identity.
+
+### R3 + T5 mechanism (2026-12-12)
+**R3(i), rank condition — reduction [P].** Krylov determinant K_v(y) = det[v, Mv, M²v, M³v] ∈ F₂[y^±] is a single
+Laurent polynomial per operator. On a CRT block with root η, v is cyclic for M(η) over F₂(η) iff K_v(η) ≠ 0. Since
+every root of K_v in F̄₂ is a root of unity, K_v(η)=0 happens for at most #(irreducible factors of K_v) odd n
+(n = ord of y mod the factor). F₂-cyclicity on the block then also needs the F₂-pieces non-isomorphic, i.e. no
+eigenvalue equals a Frobenius conjugate of another: ζ_i^{2^e}/ζ_j ≠ 1. Ring check (krylov.py, XZ, odd n<40): the
+rank deficiencies are exactly at n with gcd(K_v, yⁿ−1) ≠ 1 (n=5,15,25,35) plus collapse rings (7,9,17,21,27,33),
+and r ≥ 0.75·4n in all cases, far above L=2n.
+**R3(ii) merges with (i).** For cyclic H=⟨ζ⟩, the Bourgain–Chang subfield condition is |H ∩ F'| = gcd(o, 2^e−1)
+small, i.e. ord(ζ^{2^e}/ζ) ≥ |F|^ε; Bourgain's multilinear gcd conditions are ord(ζ_i/ζ_j) ≥ |F|^ε. So both
+non-degeneracy conditions and the collapse condition of (i) follow from one hypothesis:
+  **(H_ord⁺): every ratio of distinct Galois-conjugate eigenvalues of M(η) on the block has order ≥ |F|^δ.**
+R3 is therefore: K_v ≢ 0 (or Krylov rank ≥ 3) + (H_ord⁺), outside a finite exceptional set of n. (H_ord⁺) is
+the same frontier type as (H_ord⁻), applied to a finite list of algebraic functions of η.
+
+**T5 mechanism: gliders.** χ_M(t) = (t+y)(t+y⁻¹)(t²+st+1), s = y²+1+y⁻¹+y⁻²: the 4-layer circuit has an exact
+glider eigenline ℓ, M u = y u, u explicit (line.py). The two U⁴-isotropic window-6 strings XIYYZY@1 and YXIYYZ@1
+both have Krylov rank 3 and span the same invariant 3-space ℓ^⊥ (their ℓ-generators differ by y²). Krylov-rank-<4
+strings by window (kscan.py): 1, 0, 7, 12, 44 for windows 2..6, and most of those are certified thermal; so lying in
+ℓ^⊥ is the structural ingredient (it is what a K_v ≡ 0 failure of R3(i) looks like locally), and the Cartier test on
+the remaining 2-dim quotient decides the rest. A direct Chebyshev reduction (glide4.py) did not close, because the
+Hermitian self-pairing ω(u,u) of the glider line is nonzero, so ℓ is not inside ℓ^⊥ and there are cross terms.
