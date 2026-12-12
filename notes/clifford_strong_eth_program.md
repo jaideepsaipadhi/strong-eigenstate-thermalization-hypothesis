@@ -1444,3 +1444,22 @@ yet proved for all a.
 scale by one finite automaton. So thermality along the 2^a family is decided by a 2-automatic graph family. What
 remains is graph theory (independent sets vs ϑ on 2-automatic circulants) plus signs, with no more analysis of
 light cones.
+
+### Sign step for XXZXIX@1 — reduced to one rank statement (2026-12-12)
+Ring of q = 2^a cells, t ↔ M, orbit vectors g^s v. Input (R): the annihilator of v in F₂[t] is (t+1)^{2q+1}
+(orbit rank r = 2q+1; checked q = 4…256, windows/cyc.py). Given (R) and the automaton theorem:
+1. Since (t+1)^{2q} = (t⁴+1)^{q/2} splits over residues mod 4, no orbit element g^s v with s ≢ 0 mod 4 lies in the
+   span of {g^{4k}v}.
+2. Take S' = {4k : 0 ≤ k < q/4} ∪ {2q}. A relation h(t)⁴ ≡ 0 needs (t+1)^{q/2+1} | h. With h = h₁ + c t^{q/2},
+   deg h₁ < q/4, reducing mod (t+1)^{q/2} forces h₁ = c, and then (t+1) | c forces c = 0. So S' is linearly
+   independent: −I ∉ G = ⟨S'⟩, and the signs of the generators can all be set to +.
+3. The other orbit elements in ±G: mod (t+1)^{q/2+1}, t^{q/2} ≡ 1 + (t+1)^{q/2} and t^{q/2+m} ≡ t^m + (t+1)^{q/2}. So
+   g^{4j}v ∈ span(S') iff j ∈ [0,q/4) ∪ [q/2, 3q/4), i.e. exactly the commuting set S. The extras satisfy
+   O(2q+4m) = σ_m O(4m)·O(2q)·O(0).
+4. Put X = O(0)O(2q). Its vector is (t^{2q}+1)v = (t+1)^{2q}v, and (t+1)·that = 0 by (R), so U X U† = ε₁X and
+   U⁴ X U⁻⁴ = X. Then O(4m)O(4m+2q) = U^{4m}XU^{−4m} = X, which gives σ_m = +1 for every m (also ε₁ = +1 directly,
+   checked to 128 cells, epsx.py).
+Hence Σ_t s(t) = |S| = T/8 and ‖Ō‖ ≥ 1/8 on every 2^a ring, matching the exact value 0.125.
+**Status:** XXZXIX@1 non-thermal at all scales [P modulo (R)]. (R) is a single rank identity; it reduces to
+(M^{2q}+1)v ≠ 0 and M fixing (M^{2q}+1)v on the ring. On the ring M^{2q} satisfies χ(t;1) = (t+1)⁴, which bounds the
+nilpotency but does not yet pin r = 2q+1.
