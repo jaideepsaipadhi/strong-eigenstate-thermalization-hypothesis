@@ -1284,3 +1284,11 @@ n ≡ 7 mod 8?**
 2. Prove lemmas (A) and (B) of C7 (F₂[u]/(u^q) linear algebra).
 3. Write C6 carefully (steps 3 and 5 especially).
 4. Gap-inclusive certification at larger windows; a new certificate for high-complexity automata.
+
+### T5 — window-6 pumping certificates (2026-12-12)
+Revived the lazy Cartier-closure pipeline (gaps.py → windows/g6.py) on the 4-layer circuit at window 6, all
+start offsets, gaps included: 3150 strings; 3126 certified by a pumping clique with cmax=32, 21 more with
+cmax=160. Unresolved: exactly XIYYZY@1, YXIYYZ@1, XXZXIX@1 (the former wraparound "violators"); no
+certificate even at cmax=1000 (windows/g6b.py). Finite-chain cliques for these grow (14 at W=4096) but slowly,
+so the growth may be sub-polynomial and not automatic-certifiable. Status: W ≥ 6 is a theorem for all but
+these three strings; those three are the whole remaining lower-side question at window 6.
