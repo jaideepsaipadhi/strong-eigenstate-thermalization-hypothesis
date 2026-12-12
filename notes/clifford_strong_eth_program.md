@@ -1954,3 +1954,19 @@ odd order here comes from the y-dependence, not from M(1)). In the automaton pic
 the Cartier descent (which sees 2-adic structure), so the pipeline must be run for U^o for each odd o dividing the
 relevant orders. For the 4-layer and hillclimb circuits all physical cycle classes were pumped, so no odd-step
 non-thermal strings exist there, and their theorems stand.
+
+### Odd steps: where they come from, and how to handle them (2026-12-12)
+* **Not from eigenvalues.** For rand_7, χ = t⁴ + (1+y)t³ + (1+y⁻¹)t + 1 shares no root with t^o − y^m (o ≤ 7, |m| ≤ 4;
+  resultants mod 2). The step-3 commutation is a property of the CT-level sequence c(n), not of a translation-like
+  eigenline.
+* **General structure [P].** c(n) is 2-automatic (ring/chain automaton), so "∃s ∀k c(sk) = 0" is a sentence of Büchi
+  arithmetic ⟨ℕ, +, V₂⟩. **R'' is therefore decidable for every (U, O).** Moreover, an ultimately periodic 2-automatic set
+  recognised by an N-state automaton has periods whose odd part divides 2^j − 1 for some j ≤ N. So only finitely many
+  odd o need to be tried per string, and per circuit (with the box automaton) only o | 2^j − 1 for j ≤ |closure|.
+* **One odd power suffices for the dichotomy.** If for U^o every physical cycle class either meets Q (⇒ non-thermal for
+  U^o at some 2^J, hence for U at step o·2^J, given the transfer) or has a pumping clique (⇒ thermal for U^o, hence
+  for U, since cliques in the U^o-orbit are cliques in the U-orbit), then every string falls into one of the two cases.
+* **rand_7 with o = 3** (QCA_POWER=3): U³ is unipotent at y = 1 (ρ = 3, box 12), V_sym dim 42, V_inv dim 5, D₀-period 6.
+  All 15 physical classes: 3 meet Q, **12/12 others have proved pumping cliques**. So on rand_7 every local string is
+  either thermal or non-thermal through a step 3·2^J sub-orbit. The (⇐) half for the U³ classes still needs the sign
+  and transfer steps written out, as for survivor.
