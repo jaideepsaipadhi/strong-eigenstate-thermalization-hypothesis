@@ -50,3 +50,9 @@ N4=mm(N3,N)
 print('N^4 mod u:',low(N4))
 D=[[ (N4[r][c]^cm(0b10,N2[r][c])) for c in range(4)] for r in range(4)]
 print('valuation of N^4 - u N^2 entries:',[[ (x&-x).bit_length()-1 if x else 'inf' for x in row] for row in D])
+w=vecu('IXXZXIX');Z=[]
+for n in range(1,5):
+  w=[ __import__('functools').reduce(lambda a,b:a^b,[cm(N[r][c],w[c]) for c in range(4)],0) for r in range(4)]
+  k=(n-1)//2;Z.append([ (x>>k)&1 for x in w])
+A,B,C,D=Z
+print('z1..z4 mod u:',Z,' B+C+D mod u:',[b^c^d for b,c,d in zip(B,C,D)])

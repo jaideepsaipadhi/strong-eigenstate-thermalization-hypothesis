@@ -1477,3 +1477,21 @@ nilpotent Jordan block (N₀⁴ = 0, N₀³ ≠ 0), and det N = u⁶·y⁻³. Th
 growth of a ramified eigenvalue pair. A proof needs the Newton polygon of χ(t+1) over F₂[[u]], together with the
 offset fixed by v's position relative to the non-split lattice. Not done; (R) remains [verified q ≤ 256].
 (Other strings: XIYYZY@1 has f(n) = ⌊n/2⌋+1 pattern shifted; XYZXY has offset 2.)
+
+### (R) PROVED — XXZXIX@1 is non-thermal on every 2^a ring (2026-12-12) [P]
+χ_N(t) = χ_M(t+1) = t⁴ + a₃t³ + a₂t² + a₁t + a₀ with (times the unit y³, in u = y+1, windows/np.py):
+a₀ = u⁶, a₁ = u⁴+u², a₂ = u⁶+u⁵+u⁴+u³+u, a₃ = u⁵+u³+u²+u; valuations 6, 2, 1, 1.
+Write w_n = N^n v = u^{k_n} z_n with k_n = ⌊(n−1)/2⌋ (n ≥ 1). The recurrence w_{n+4} = Σ a_i w_{n+i} becomes
+  n odd:  z_{n+4} = (a₃/u) z_{n+3} + (a₂/u) z_{n+2} + (a₁/u²) z_{n+1} + (a₀/u²) z_n,
+  n even: z_{n+4} = a₃ z_{n+3} + (a₂/u) z_{n+2} + (a₁/u) z_{n+1} + (a₀/u²) z_n,
+with all coefficients integral, so every z_n lies in the lattice. Mod u (y ≡ 1): odd: z_{n+4} ≡ z_{n+3}+z_{n+2}+z_{n+1};
+even: z_{n+4} ≡ z_{n+2}. From z₁..z₄ this gives z_odd ≡ z₂+z₃+z₄ and z_even ≡ z₄ for all n ≥ 5. Exact values
+(val.py): z₁ = (1,0,1,0), z₂ = z₄ = (0,1,0,1), z₃ = (1,1,1,1), z₂+z₃+z₄ = (1,1,1,1); all nonzero. Hence
+val_u(N^n v) = ⌊(n−1)/2⌋ for every n ≥ 1, so on a ring of q = 2^a cells (y^q+1 = u^q) the annihilator of v is
+exactly (t+1)^{2q+1}. That is (R), and with the automaton theorem and the sign argument:
+**Theorem.** For the 4-layer circuit, O = XXZXIX at site offset 1 has, on every ring of 2^a cells (a ≥ 2), an
+eigenbasis vector with ⟨O⟩ ≥ 1/8. It is NOT residue-rigid. So rigidity is not necessary, and the chain condition of
+R' is the right one.
+The same valuation-rescaling argument gives a general [P] tool: if val(a_i) ≥ (4−i)/2 (Newton slope 1/2) and the
+mod-u rescaled recurrence never hits 0 from the initial four vectors (finite check), then r = 2q + const on all
+2^a rings.
