@@ -1409,3 +1409,20 @@ persist.py): at a fixed ring, many window-4/5 strings have |D ∩ pZ| ≤ 2 for 
 with the ring (16 → 64 → 128 → none), i.e. they are the scale-dependent no-go of Corollary A. XIYYZY@1 and
 XXZXIX@1 keep p = 4 at every size. Open part of R': the ⇐ direction needs control of the global wrap terms
 (here exactly two, at T/4 and 3T/4); the ⇒ direction is R1.
+
+### Cartier descent lemma — reduces R' (⇐) to a p = 1 problem on smaller rings (2026-12-12) [P]
+Λ = Cartier operator in y (keep even exponents, halve them); Λ(c(y)^2 F) = c(y) Λ F for c over F₂.
+**Lemma.** Let p = 2^J and R_k := Λ^J B_{pk}. Then R_k satisfies the order-2m recurrence with the ORIGINAL
+coefficients of χ_M. *Proof.* B_{pk} satisfies the recurrence with coefficients c_i(y)^p = c_i(y^p) (residue
+rigidity lemma), and Λ^J pulls out c_i(y^p) as c_i(y). ∎
+**Ring formula.** On a ring of q = 2^a cells, ω_ring(O, U^n O) = Σ_{j≡0 mod q} [y^j]B_n = (Λ^a B_n)(1). Hence for
+n = pk: ω_ring(O, U^{pk} O) = (Λ^{a−J} R_k)(1). That is a commutation value of a "descended" M-recurrent sequence
+at time k on a ring of 2^{a−J} cells. The chain condition of R' (c(pk) = 0 ∀k) says CT R_k = 0 ∀k.
+So R' (⇐) is a statement about p = 1: an M-recurrent sequence with vanishing constant terms has vanishing 2-adic
+class sums on rings except at O(1) times. For the 4-layer circuit, M has the glider eigenvalue y, and the two
+exceptions of XXZXIX@1 sit at pk = q and 3q (k = ring size of the descended problem and 3×). That is a glider
+wrapping once and three times around the ring. B_{pk} indeed carries a monomial at j = n for n = 16, 32, 64, 80,
+112, 128, 144, 160 (windows/rk.py); the light cone is otherwise dense, so the exceptions are not visible from
+sparsity.
+Remaining to prove R' (⇐): (a) non-glider parts of R_k contribute nothing to class sums mod 2^{a−J} when CT = 0;
+(b) glider wraps give ≤ 2 exceptional k per period, with sign/combinatorics as in setval.py (value 1/(2p)).
