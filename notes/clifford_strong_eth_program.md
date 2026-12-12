@@ -1618,3 +1618,26 @@ set S = {t ≡ 0 mod 4 : t mod 2q ≤ q−8} gives Theorem 3 values 0.094, 0.109
 E = 0 and E = 2 self-similar families above; numeric for E = 4, 6). General proof for all strings and circuits:
 open. The finite symmetric CT-space (ctspace*.py) is the candidate mechanism: every realized descended state
 found lies in it and has a ≤ 5-state closure.
+
+### THEOREM: Bounded Exceptions for every chain-condition string of ANY width (3 circuits) (2026-12-12) [P*]
+**Contraction lemma.** Let ρ = max |exponent| of the coefficients of χ_M. If a tuple s = (R₀..R₃) has support
+radius r, then R₄…R₇ have radius ≤ r+4ρ, and D_d(s) has radius ≤ (r+4ρ)/2. So every closure path enters the box
+of radius 4ρ after O(log r) digits. D_d preserves "CT R_k = 0 for all k" (CT Λ F = CT F). Hence every state the
+ring automaton of a chain-condition string ever visits, after a bounded transient, lies in Q = {CT-vanishing
+M-recurrent tuples supported in radius 4ρ}. Q is a finite F₂-space; D₀, D₁ and the value map f are linear on it.
+**Finite verification** (windows/qauto.py). Compute Q (as the superset with CT R_k = 0 for k < 300, which is safe),
+check D-invariance, build the full automaton on all 2^{dim Q} states, and take strongly connected components of
+the live part (states that can reach a nonzero value).
+| circuit | ρ | box | dim Q | live states | cyclic SCCs | branching SCCs | max cyclic SCCs on a path |
+| 4-layer | 3 | 12 | 19 | 524,287 | 4 | 0 | 1 |
+| depth6_hillclimb | 5 | 20 | 10 | 1,023 | 2 | 0 | 1 |
+| depth6_survivor | 6 | 24 | 17 | 0 | – | – | – |
+No branching SCC and at most one cycle per path ⇒ the language of digit strings with nonzero ring value is slender:
+its number of words of each length is bounded. With the bounded transient (≤ 2^{O(log r)} prefixes), this gives:
+**Theorem.** For each of the 3 circuits and every local Pauli string O (any width) with c(4k) = 0 for all k on the
+chain, the number of k with O anticommuting with U^{4k}O on the 2^a ring is bounded independently of a.
+(depth6_survivor: always 0, i.e. every chain-condition string is ring-rigid.) Consequently the commutation graph
+on 4Z_T has bounded degree, and α ≥ c_O·T.
+[P*: the finite checks are exact, and the box is radius 4ρ by the lemma.]
+**What remains for R' (⇐) on these circuits:** only the sign step (−I ∉ G and sign bias for the commuting set).
+It is proved for the E = 0, 2 self-similar families via rank law + halving/Lucas, and numeric otherwise.
