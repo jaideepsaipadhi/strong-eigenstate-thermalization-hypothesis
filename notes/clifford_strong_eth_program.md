@@ -2255,3 +2255,21 @@ in larger circuits but were not seen in the 18 tested.
 **Heuristic for the dichotomy:** a cycle class either has its digit action factor through a finite affine group ℤ_o ⋊ ⟨2⟩
 (periodic sequence ⇒ chain condition at step o or a 2-power step) or it does not (and then the geometric pumping finds
 anticommutation at k(2^{mL}−1) for all m). Making "does not factor ⇒ pumps" rigorous is the remaining core of R1.
+
+### CORRECTION to the S₃ entry + Thue–Morse obstruction to the dichotomy (2026-12-12)
+tm.py checks the digit-map sequences c(n) = ℓ·D_{digits(n)}x directly.
+* **S₃ module, MSB-first reading:** every ℓ gives a sequence of period 3. **LSB-first reading with ℓ = (1,0):** the sequence is
+  NOT periodic (001011001101101011…). So "D₀,D₁ generate S₃ ⇒ mod 3" holds only for one reading order or for special ℓ. The
+  step-3 explanation must use the actual reading order and output functional of the carry automaton, not the group alone.
+  (The carry-closure proofs of c(3k)=0 for rand_20/22/31/40 stand.)
+* **A finite group image does not imply periodicity.** Take D₀ = I, D₁ = swap, x = e₁, ℓ = e₁. This gives exactly the
+  Thue–Morse sequence t(n) = s₂(n) mod 2, whose image group is ℤ₂. It vanishes on no progression sℕ (t(21)=1, and in general t
+  is not 0 on any sℕ), so the chain test fails. The pumping clique {2^{jL}} has c(2^{jL}−2^{iL}) = (j−i)L mod 2, so there is no
+  anticommuting clique of size 3. **The heuristic "not periodic ⇒ pumps" is therefore false as stated for abstract 2-automatic
+  sequences.** A Thue–Morse-type class is neither chain-type nor pumpable.
+* **Consequence for R1.** Exhaustiveness of (Q / pumping / chain) cannot be a purely automata-theoretic fact. It must use
+  physics: symplectic/Hermitian structure of B_n, the Fitting split, the TI constraints. The concrete open question is:
+  **can a Thue–Morse-type digit module (non-periodic, finite or infinite image, no clique) arise as an unpumped class of a TI
+  Clifford QCA?** None arises in the 18 circuits tested. Either rule it out via the symplectic pairing (c(n) = ω(v, M^n v) is
+  antisymmetric-compatible: c(n) = c(−n)), or such a class is a genuinely new middle regime (thermal or not to be decided by the
+  value computation, not by R'').
