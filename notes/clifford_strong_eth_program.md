@@ -2076,3 +2076,18 @@ subgroups of size exp(c√d) in F_{2^d}, no cancellation theorem is known. So:
   statement. It is open in this generality.
 * The density-one route would need ord ζ(η) ≥ 2^{δd} for almost all n. That is a function-field analogue of
   Kurlberg–Pomerance-type results; no reference found.
+
+### Light-cone-window lower bound: broad verification (2026-12-12) [N, exact signs]
+lcw.py, rand_7, ALL strings of width ≤ 4 (both offsets) with c(sk) = 0 for some s ≤ 32 (checked n < 300): 332 strings,
+smallest steps s ∈ {1, 2, 3, 4, 6, 8, 12, 16, 24} (power-of-2 AND odd-part steps). For each string, the window set
+S = {sj : sj < q/2} on rings of 16, 32, 64 cells:
+* S is pairwise commuting on the ring in every case (996/996): the commuting part of the lemma.
+* −I ∉ ⟨S⟩ in every case, and the exact Theorem-3 value (stim signs) is ≥ |S|/T in **all 996 checks** (min 0.0078,
+  i.e. ≈ 1/(8s) as predicted by T ≈ 4q).
+So "chain condition at step s ⇒ ⟨O⟩ ≥ ≈1/(8s) on all 2^a rings" holds uniformly, with no exceptions. This one
+mechanism covers power-of-two and odd steps alike, without Bounded Exceptions. The only unproved piece is why the
+signs never hurt: −I ∉ ⟨S⟩ and no negative extras. Proof sketch: S lies inside the light-cone window, where ring = chain,
+so ⟨S⟩ is the folding of a chain group that is free on S when the chain orbit is F₂-free. Extras must have support in
+the window cone, and such orbit elements at times outside S would give a chain relation. The gap is to rule out
+"refocusing" orbit elements at large times whose ring support collapses into the window.
+**This reduces R'' (⇐) in general to a single no-refocusing / sign statement.**
