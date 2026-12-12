@@ -1373,3 +1373,22 @@ window-5 thermal certificates), and the first rigid strings are the two at windo
 sides, and the non-thermal observables at windows 6–7 are listed explicitly.
 (An earlier run of this scan had a shift-range bug (j-range not aligned to p) that gave spurious p=8 hits; fixed
 before recording.)
+
+### Is rigidity also necessary? (R1 on power-of-two rings) (2026-12-12)
+**Conjecture R (single strings, rings of 2^a cells).** sup over eigenvectors of |⟨O⟩| stays ≥ ε > 0 along the ring
+family ⇔ O is p-rigid for some p = 2^J (the U^p + translation-by-p group is isotropic on O).
+⇐ is proved (residue rigidity lemma + Theorem 3). Evidence for ⇒ (windows/mind.py): smallest d | T for which the
+U^d-orbit of O on the ring is isotropic (this is what Theorem 3 can use, lower bound ~1/d):
+| string | rigid | d on rings of 32…1024 cells |
+| XIYYZY@1 | yes (p=4) | 4 at every size |
+| XXZXIX@1 | no | T/2 at every size |
+| XYZXY@0 (thermal, certified) | no | T/8 |
+| ZZZXY@0 | no | 8, 64, 128, 128, 128, 1024 (grows) |
+So XXZXIX@1, the one window-6 string with no clique certificate, behaves like the thermal strings: no persistent
+isotropic sub-orbit. Greedy ring cliques (ringclq.py) are not discriminating (≈4–15 for all strings).
+What blocks a proof of ⇒: the ring commutation sums only the coefficients at j ≡ 0 mod q, and for fixed k this
+vanishes once q exceeds the light cone, so ring isotropy for all a gives CT(R_k) = 0 for the residue-0 part, not
+R_k ≡ 0. The gap is "CT-vanishing of the whole residue class ⇒ vanishing", i.e. exactly the chain-vs-rigid
+distinction that XXZXIX exhibits on the chain (c(4k) = 0 up to 4096 but not rigid). Closing it needs either a
+lower bound for non-rigid strings stronger than Theorem 3 can see, or the orbit-sum upper bound (Theorem 2)
+evaluated on non-rigid strings; that is R1 itself.
