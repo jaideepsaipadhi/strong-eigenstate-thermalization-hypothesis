@@ -1598,3 +1598,23 @@ Also note: the convention of circuits/four_layer_window5_circuit.pkl is the mirr
 **Revised conjecture (Bounded Exceptions).** If c(4k) = 0 for all k on the chain, then on 2^a rings the set
 {k : O anticommutes with U^{4k}O} is contained in {q, 3q} + [−C, C] with C independent of a. With the per-circuit
 rank and sign checks this gives R' (⇐). Evidence: all chain-condition strings found, through window 9, on 3 circuits.
+
+### Bounded Exceptions holds for every chain-condition string through window 9, on all 3 circuits (2026-12-12) [P per string]
+For each chain-condition string, take its descended state s and run the ring automaton (D₀, D₁) closure. The
+number of anticommuting multiples of 4 per period on the 2^a ring is count(a) = Σ over length-(a−2) digit paths of
+the values. It is computed exactly by dynamic programming over the closure (windows/bexc_all.py, a = 5…24).
+| circuit | chain strings, windows 6–9 | (closure size, exception count) |
+| 4-layer | 150 | (1, 0) ×63 · (2, 2) ×78 · (5, 6) ×4 · (5, 4) ×5 |
+| depth6_survivor | 24 | (2, 0) ×13 · (1, 0) ×11 |
+| depth6_hillclimb | 29 | (1, 0) ×16 · (2, 2) ×13 |
+**Proof for all a.** count(a) = uᵀAⁿw for the closure's transition matrix A of size N ≤ 5, so it satisfies a linear
+recurrence of order ≤ N. It is constant on 20 > N+1 consecutive values of a, so it is constant forever. So for
+every one of these 203 strings the exception count is a fixed number E ∈ {0, 2, 4, 6} at every scale. The
+commutation graph restricted to 4Z_T is then a circulant with ≤ E edges per vertex, so α ≥ (T/4)/(E+1), and with
+the sign condition ‖Ō‖ ≥ 1/(4(E+1)). For ZIXIZIYXX@1 and ZIZZYZZYX@1 (the non-self-similar ones), the explicit
+set S = {t ≡ 0 mod 4 : t mod 2q ≤ q−8} gives Theorem 3 values 0.094, 0.109, 0.117, 0.121 on 32…256 sites
+(= |S|/T → 1/8, all signs +; setval3.py).
+**Status of R' (⇐).** Proved per string by finite automaton + count recurrence, modulo the sign step (proved for the
+E = 0 and E = 2 self-similar families above; numeric for E = 4, 6). General proof for all strings and circuits:
+open. The finite symmetric CT-space (ctspace*.py) is the candidate mechanism: every realized descended state
+found lies in it and has a ≤ 5-state closure.
