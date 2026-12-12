@@ -1086,6 +1086,21 @@ taking the 2k-th root, so k must be balanced. It is not tight, but valid, and th
 Note: glider pieces (eigenvalue η^k, order n ~ log|F|) violate (H_ord⁻). Every-eigenbasis results via Theorem U need O
 to have enough non-glider support for r > L.
 
+**(H_ord⁻) analysed: it is an explicit-pseudorandom-element problem [frontier].**
+* Theorem U needs N_{2k} (additive relations among {g^t v}) ≲ (2k)^k T^k + T^{2k}2^{−D'} for k ~ L/log T, where
+  D' = dim of the piece (≈ 2L for [2,2]). If that holds, even small orders T ≳ L^{1+ε} would suffice.
+* Any proof must control the sparse F₂-multiples of the minimal polynomial of ζ(η) (weight ≤ 2k, degree < T), or
+  equivalently exponential sums over ⟨ζ⟩. Below the BGK range |⟨ζ⟩| ≥ |F|^δ, no method gives this. Inside the range,
+  we need ord ζ ≥ |F|^δ.
+* ζ(η) is computable in polynomial time from η. So proving (H_ord⁻) for a fixed circuit along the Artin family
+  would produce **explicit elements of exponentially large provable order in F_{2^{4d}}**. Constructing such
+  elements deterministically is a well-known open problem: as far as I know, the best provable orders are
+  subexponential.
+* Char-p diophantine tools (Corvaja–Zannier gcd(u−1, v−1)) do not help: in char p these gcds can be large.
+**Conclusion:** the infinite-family every-eigenbasis theorem is at least as hard as an open explicit-construction
+problem in finite fields. Treat (H_ord⁻) as a named hypothesis. Everything else in the theory is either proved, or
+reduces to the literature (BGK / Bourgain–Chang / Bourgain multilinear) plus finite checks.
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
