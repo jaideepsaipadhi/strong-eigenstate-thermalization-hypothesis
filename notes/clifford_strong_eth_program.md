@@ -1392,3 +1392,20 @@ R_k ≡ 0. The gap is "CT-vanishing of the whole residue class ⇒ vanishing", i
 distinction that XXZXIX exhibits on the chain (c(4k) = 0 up to 4096 but not rigid). Closing it needs either a
 lower bound for non-rigid strings stronger than Theorem 3 can see, or the orbit-sum upper bound (Theorem 2)
 evaluated on non-rigid strings; that is R1 itself.
+
+### Conjecture R is FALSE as stated: XXZXIX@1 is non-thermal without rigidity (2026-12-12)
+* Ring Lovász bound (windows/theta.py): sqrt(ϑ/T) for XXZXIX@1 = 0.3536 = 1/√8 exactly on rings of 128…512 cells,
+  while thermal XYZXY decays 0.35 → 0.14. ϑ = T/8 pointed to a commuting set of density 1/8.
+* Structure: on rings of 64…1024 cells, D ∩ 4Z_T = {T/4, 3T/4} only. So S = {t ≡ 0 mod 4 : t mod T/2 < T/4}
+  (|S| = T/8) is pairwise commuting, and it is not a subgroup orbit.
+* Theorem 3 with G = span(S) (windows/setval.py, exact stim signs): −I ∉ G and ‖Ō‖ ≥ T⁻¹Σ s(t) = **0.125 exactly**
+  on rings of 32, 64, 128, 256 sites. So XXZXIX@1 is a third non-thermal window-6 observable (W = 5 unaffected).
+* It is not residue-rigid. The anticommutations at T/4 and 3T/4 are global (wrap) terms. On the chain, c(4k) = 0
+  (checked to 4096), which is the property that matters.
+**Refined Conjecture R'.** O is non-thermal along 2^a-cell rings ⇔ there is p = 2^J with c(pk) = 0 for all k on the
+infinite chain (chain-CT isotropy of the U^p-orbit). Rigidity ⇒ R' condition, and both window-6 mechanisms fit.
+Checks: no string of window ≤ 5 has c(pk) = 0 for all pk < 384, p ≤ 32 (chscan.py). Ring scan (ringscan.py,
+persist.py): at a fixed ring, many window-4/5 strings have |D ∩ pZ| ≤ 2 for p = 16, but the minimal such p grows
+with the ring (16 → 64 → 128 → none), i.e. they are the scale-dependent no-go of Corollary A. XIYYZY@1 and
+XXZXIX@1 keep p = 4 at every size. Open part of R': the ⇐ direction needs control of the global wrap terms
+(here exactly two, at T/4 and 3T/4); the ⇒ direction is R1.
