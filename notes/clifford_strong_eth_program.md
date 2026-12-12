@@ -1463,3 +1463,17 @@ Hence Σ_t s(t) = |S| = T/8 and ‖Ō‖ ≥ 1/8 on every 2^a ring, matching the
 **Status:** XXZXIX@1 non-thermal at all scales [P modulo (R)]. (R) is a single rank identity; it reduces to
 (M^{2q}+1)v ≠ 0 and M fixing (M^{2q}+1)v on the ring. On the ring M^{2q} satisfies χ(t;1) = (t+1)⁴, which bounds the
 nilpotency but does not yet pin r = 2q+1.
+
+### Correction + (R) as a valuation law (2026-12-12)
+**Correction.** χ_M(t) = (t+y)·(t³ + (y²+1+y⁻²)t² + (y+y⁻¹+y⁻³)t + y⁻¹) (exact division, remainder 0). There is ONE
+glider eigenvalue y. The earlier line "χ = (t+y)(t+y⁻¹)(t²+st+1)" was wrong (c₁ ≠ c₃, so χ is not palindromic in
+that sense; under the Hermitian involution y ↦ y⁻¹ the root y is paired with itself). The glider eigenline u with
+Mu = yu (line.py) stands. The Chebyshev remarks built on the wrong factorization are void.
+**(R) reformulated.** Put u = y+1. On a ring of q = 2^a cells, F₂[y]/(y^q+1) = F₂[u]/(u^q), so with N = M+1,
+(R) ⇔ val_u(N^{2q}v) < q ≤ val_u(N^{2q+1}v). Computing N over F₂[[u]] (windows/val.py), for XXZXIX@1:
+  f(n) := val_u(N^n v) = ⌊(n−1)/2⌋ for all 1 ≤ n < 120.
+This gives r = 2q+1 for every q < 60, not only powers of two (direct rank checks: q ≤ 256). N₀ = N mod u is a single
+nilpotent Jordan block (N₀⁴ = 0, N₀³ ≠ 0), and det N = u⁶·y⁻³. The law f(n) = ⌊(n−1)/2⌋ is the "u^{1/2} per step"
+growth of a ramified eigenvalue pair. A proof needs the Newton polygon of χ(t+1) over F₂[[u]], together with the
+offset fixed by v's position relative to the non-split lattice. Not done; (R) remains [verified q ≤ 256].
+(Other strings: XIYYZY@1 has f(n) = ⌊n/2⌋+1 pattern shifted; XYZXY has offset 2.)
