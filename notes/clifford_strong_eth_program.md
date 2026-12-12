@@ -1825,3 +1825,23 @@ width it reduces to "z₀ ⊥ F(1) for all a" (one statement about the circuit, 
   would suffice that F = im N^{2q} + span{translates of witnesses} for all a. The obstacle: q is a 2-power and we are
   in characteristic 2, so a translation-invariant functional need not be represented by a translation-invariant z
   (averaging fails), and the module structure of F must be pinned down instead. Open.
+
+### NEW IDEA 1 (works): U^{2q} = Pauli × translation-invariant transvections ⇒ λ_{2q} ≡ 0 at all scales (2026-12-12) [P]
+* **Structure of M^{2q}.** For each single-site basis vector e, val_u(N^n e) ≥ ⌊(n−2)/2⌋ for all n. This is the integrality
+  half of the rescaled recurrence: exact offsets c = −1 (X0, Z0) and −2 (X1, Z1), checked n < 130 (idea1c.py). Hence
+  N^{2q}e ∈ u^{q−1}·lattice, i.e. it is translation invariant, and M^{2q} = 1 + A with im A ⊆ {TI vectors}. The leading
+  vectors are the TI all-Y strings Y₀^TI = (1,0,1,0)·(1…1) and Y₁^TI. So im A = span{Y₀^TI, Y₁^TI}
+  (dbg4.py/idea1.py: exactly these, at 8…128 cells).
+* **Clifford consequence.** A symplectic map 1 + A with isotropic TI image is a product of transvections along TI
+  vectors, realised by a TI Clifford T (exponentials of TI Pauli strings). So U^{2q} = phase·P_z·T with P_z a TI Pauli,
+  z = z₀·(1…1). On F = ker A = {x : ω(Y_i^TI, x) = 0}, T acts with sign +, so λ_{2q}(x) = ω(z₀, x(1)), where x(1) is the
+  cell sum. And F(1) = {Y₀, Y₁}^⊥ ∩ F₂⁴ = span{Y₀, Y₁} (matches the computed F(1)).
+* **Two witnesses close it.** The single-site Y on qubit 0 and on qubit 1 lie in F. By the closed form,
+  λ_{2q}(Y_i) = c_ring(q)(Y_i), and the ring automaton gives 0 on the whole D₀-cycle for both (idea1c.py). So
+  ω(z₀, Y₀) = ω(z₀, Y₁) = 0 and **λ_{2q} ≡ 0 on F for every a ≥ 5**.
+* **Consequence.** For every Pauli O with orbit rank ≤ 2q, c_ring(q) = 0 and ε₀ = +1. With U^{4q} ∝ I (r > 2q case),
+  Bounded Exceptions (any width), linear rank and the corrected Lemma B extras structure:
+  **THEOREM. On the 4-layer circuit, every local Pauli string O of ANY width with c(4k) = 0 for all k on the chain is
+  non-thermal along the 2^a ring family (‖Ō‖ ≥ c_O > 0 for all large a).** R' (⇐) is proved for this circuit.
+  (All circuit-level inputs are exact finite checks: N⁴ ≡ 0 mod u, coefficient valuations, single-site
+  automaton cycles, the CT-box automaton.)
