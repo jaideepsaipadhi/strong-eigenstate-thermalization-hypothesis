@@ -1994,3 +1994,20 @@ nilpotent mod u.
 4-layer and hillclimb proofs are instances (P = 1 after the finer valuation offset). Together with the decidability of
 R'' this makes "the (⇐) half of R'' for a given circuit" a terminating algorithm, except for Bounded Exceptions, which is
 still a per-circuit enumeration.
+
+### Bounded Exceptions via the dead-subspace quotient (2026-12-12) [P*]
+linbe.py: Q = largest (D₀, D₁)-invariant subspace of ker CT₀ in the box (bit-packed; this equals the CT-vanishing space,
+since CT(R_k) = CT₀ of the state after reading k's digits). N = largest invariant subspace of ∩_h ker φ_h (φ_h = parity of
+component h = the ring value), i.e. the states that can never produce an exception. Exceptions only depend on x mod N,
+so the slenderness test (no branching SCC, no two cycles on one path) runs on Q/N (linbe2.py).
+(An earlier run returned dim Q = 0: the reduction routine was not a canonical normal form. Fixed: reduce by every
+pivot in descending order. The dims now match the earlier independent computation: 19, 10, 38, 69, 14, 6.)
+| circuit | dim Q | dim N | dim Q/N | result |
+| 4-layer | 19 | 0 | 19 | bounded |
+| depth6_hillclimb | 10 | 0 | 10 | bounded |
+| rand_4 | 38 | 32 | 6 | bounded |
+| rand_1 | 69 | 64 | 5 | bounded |
+| rand_3 | 14 | 0 | 14 | bounded |
+| rand_7 | 6 | 0 | 6 | bounded |
+**Bounded Exceptions now holds for all 6 unipotent circuits tested**, including the two that were out of reach by
+enumeration. The dead subspace absorbs almost all of Q in the generic random circuits.

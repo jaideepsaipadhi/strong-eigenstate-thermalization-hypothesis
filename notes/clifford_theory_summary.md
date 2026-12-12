@@ -32,6 +32,7 @@ where c(n) = [O anticommutes with U^nOU^{−n}].
 ## 4. Open
 1. Pumping on the invertible part of D₀ in circuit-independent form. The transvection step is now general: for every
    unipotent circuit, U^{n*} = Pauli × short-period transvections, via Frobenius Cayley–Hamilton and the Newton polygon.
-2. A linear-algebra test for Bounded Exceptions when the CT box space is too large to enumerate (rand_1: dim 69).
+2. (Done for all unipotent circuits tested: the dead-subspace quotient Q/N is small, 5 to 19 dims.) A proof that Q/N stays
+   slender for every circuit is open.
 3. A per-circuit bound on the odd steps that can occur.
 4. (H_ord⁻)/(H_ord⁺): the planned route is density-one sets of ring sizes (Kurlberg–Rudnick style).
