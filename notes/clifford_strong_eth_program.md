@@ -804,6 +804,19 @@ The F*-symmetry that looked like an obstruction is exactly what makes the Singer
 ~q₀^{−1}) and on [1,3] rings with small multiplicity (modulo GH, error ~q₀^{−1/4}). It fails on power-of-two rings.
 [1,1,1,1] rings remain untreated.
 
+**Sanity check of the [2,2] mechanism (pair_block_sanity.py).** Toy model: a pair piece with label field F_{4096}, U
+the multiplication by ζ of index m, tensored with a random 2-qubit Clifford (standing in for the y+1 block), and
+random Paulis with a ≠ 0. Eigenspaces are built exactly in the Singer basis. Max ‖P_E O P_E‖:
+* m = 3: 0.021 against the bound 0.095;
+* m = 13: 0.112 against 1.65;
+* m = 63: 0.080 against 2.0.
+The bound holds. The actual norms are much smaller than d_E·(max entry): they look like √d_E·entry, as for random
+signs. So the true decay is likely ~q₀^{−3/2}·… rather than q₀^{−1}. This checks the eigenspace/Singer-basis logic,
+not the circuit-specific inputs (gauge, Theorem H, rank checks), which were proved or checked separately.
+[1,1,1,1] rings: four self-dual K-lines, each with torus order ≤ q₀+1 and Hilbert dim q₀, so d_E ~ q₀³. The
+d_E·entry and Hilbert–Schmidt bounds both fail. A random-subspace heuristic, ‖P_EOP_E‖ ~ 2√(d_E/2^L) ~ q₀^{−1/2},
+suggests every-eigenbasis ETH may still hold, but a proof would need high-moment / trace methods. **Open.**
+
 Relation to Tsuji: this is his Singer/Weil mechanism, appearing inside translation-invariant QCAs via the CRT
 block decomposition. It shows that the TI no-go (proved on power-of-two rings) does not obviously extend to rings
 with good pair blocks. **Open question: does a TI Clifford QCA satisfy (product-basis) strong ETH on prime rings
