@@ -1359,3 +1359,17 @@ p = 8 too). So **YXIYYZ@1 is now proved as well**, by a 4-term check instead of 
 thermal XYZXY fail the check (XXZXIX's chain-CT vanishing is a weaker, non-rigid phenomenon, matching its
 noncommuting ring values). This lemma replaces the Cartier-automaton search for no-go certificates by a
 2m-term computation, and it is the general mechanism behind W: W is set by the shortest string passing it.
+
+### Rigidity scan, windows 4–7, p ∈ {4, 8, 16} (2026-12-12) (windows/rscan.py)
+Exact residue-rigidity certificate (4 terms B_0, B_p, B_2p, B_3p, all shifts ≡ 0 mod p) on every string, both
+site offsets:
+| window | rigid at p=4 | p=8 | p=16 |
+| ≤5 | 0 | 0 | 0 |
+| 6 | 2 (XIYYZY@1, YXIYYZ@1) | same 2 | same 2 |
+| 7 | 11 | same 11 | same 11 |
+Every obstruction found is already present at p = 4, and passing at p = 4 is inherited by p = 8, 16, as it must be.
+So the obstruction side and the certificate side meet exactly: nothing rigid at window ≤ 5 (consistent with the
+window-5 thermal certificates), and the first rigid strings are the two at window 6. W = 5 is confirmed from both
+sides, and the non-thermal observables at windows 6–7 are listed explicitly.
+(An earlier run of this scan had a shift-range bug (j-range not aligned to p) that gave spurious p=8 hits; fixed
+before recording.)
