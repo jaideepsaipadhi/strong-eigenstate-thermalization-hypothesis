@@ -2177,3 +2177,23 @@ odd-step chain property, then non-thermal by windows). For the single-row case t
 {x : CT(R^x_{k(2^P−1)}) = 0 ∀ k < 2^P}, i.e. a chain condition at the odd step 2^P − 1 restricted to k < 2^P. This is the
 mechanism linking pumping failure to odd-step commutation. A general proof would have to show that this restricted odd-step
 vanishing upgrades to the full chain condition (all k). That is the precise remaining core of R1.
+
+### NEW IDEA 3: the Lucas / Boolean-cube representation of Clifford orbits (2026-12-12) [P]
+**Lemma (Lucas).** With M = 1+N, M^t = Σ_i C(t,i) N^i, and C(t,i) ≡ [i ⊆ t] bitwise mod 2. So for every t,
+  g^t v = Σ_{i ⊆ t} N^i v   (on the chain; on a 2^a ring the sum stops at i < r since N^r v = 0).
+Checked exactly on rings of 16 and 32 cells for XXZXIX@1 and XYZXY@0 (lucas.py).
+**Consequence: commutation is a Boolean function of the bits of time.** Put β_i := ω(v, N^i v). Then
+  c(t) = ω(v, g^t v) = Σ_{i ⊆ t} β_i,
+i.e. c is the subset-sum (zeta) transform of β over the Boolean lattice of binary digits, and β = Möbius transform of c:
+β_i = Σ_{n ⊆ i} c(n). β is the ANF (algebraic normal form) of the Boolean function t ↦ c(t).
+**Chain condition, exactly:** c(2^J k) = 0 ∀k ⇔ the ANF of c vanishes on the subcube {low J bits = 0} ⇔
+  **β_i = 0 for every i ≡ 0 mod 2^J.**
+Descent is relabelling: c(2^s n) = Σ_{i ⊆ n} β_{2^s i}, so the Cartier descent D₀^s is β ↦ β^{(s)} := (β_{2^s i})_i, and a D₀-cycle of
+period P means β_{2^P i} = β_i. Q (CT-vanishing) = {β ≡ 0 on 2^J ℤ for some J}.
+Theorem U becomes Boolean analysis: for any a, ω(a, g^t v) = Σ_{i⊆t} α_i(a) with α_i(a) = ω(a, N^i v), so the orbit sums S(a) are
+biases of Boolean functions on {0,1}^b (T = 2^b) with prescribed ANF support {i < r}. a ↦ α is linear and onto F₂^r.
+**R1 restated combinatorially:** for β with β_{2^P i} = β_i (cycle) and β ≢ 0 on 2^J ℤ for every J, show that the zeta transform
+c = ζβ has anticommuting geometric families: c(k·2^{iL}(2^{mL}−1)) = 1 for all i < j. For k < 2^L, the binary expansion of
+k(2^{mL}−1) is (2^L−k) | 1^{(m−1)L} | (k−1), so c there is a sum of β over submasks of this block pattern, and the self-similarity
+β_{2^L i} = β_i makes the middle blocks factor. This turns R1 into a statement about subset sums of a 2^P-self-similar
+F₂-array β. That is a finite combinatorial problem on the P-bit "digit alphabet", and it is where the proof should be attempted.
