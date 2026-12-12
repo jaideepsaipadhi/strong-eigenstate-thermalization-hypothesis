@@ -2025,3 +2025,21 @@ for all m) or is w.**
 ⇒ **R1 for depth6_survivor:** if no step 3·2^J sub-orbit commutes on the chain, O is thermal on 2^a rings. With the (⇐)
 half (U^{6q} ∝ I etc.), the survivor iff holds modulo the t²+t+1-factor condition in the U³→U transfer and the exact
 (rather than k < 150) Q-membership of w.
+
+### Corrections and new checks (2026-12-12, late)
+* **Survivor:** w ∈ Q holds EXACTLY (largest invariant subspace of ker CT₀ at box 72: dim Q = 41; wexact.py). That caveat
+  is removed.
+* **Exact Bounded-Exceptions test (dual functional automaton).** "#exceptions bounded for all x" ⇔ the number of digit
+  words w with φ∘A_w ≠ 0 on Q/N is bounded. This is a slenderness test on the finite set of distinct functional tuples
+  φ∘A_w (linbe4.py; 20–160 states). 4-layer, hillclimb, rand_3: bounded (all states at once). This avoids the 2^{dim}
+  enumeration entirely.
+* **rand_7, CORRECTION of the "R'' with odd steps" entry.** On 2^a rings the orbit period of these strings is T = 2q or 4q,
+  a power of 2 (r7c.py). So "commute at every multiple of 3 on the chain" has no ring counterpart: 3 is invertible
+  mod T, and the only isotropic ring sub-orbit is the trivial step T/2. Consistently, the exceptions of U³ at multiples of
+  4 grow like 2^a/6 (bx7.py, 218 of the U³-chain strings), and the U³ dual automaton is not slender. **So these
+  strings are NOT shown non-thermal on 2^a rings, and R'' as stated is withdrawn for power-of-two rings.** Odd steps
+  matter only when T has odd factors (e.g. survivor, T = 3q). For rand_7 on 2^a rings the strings XX@0, Y@1, XXY@0,
+  YXZ@0 have neither a ring-isotropic sub-orbit nor a pumping clique. The Lovász bound stays ≈ 0.41 (32…256 cells) and
+  the exact ‖Ō‖ at q = 4, 6, 8 (exactnorm.py) is 0.50 / 0.27 / 0.42 (not decisive). **These are genuine test cases for
+  the gap between Theorem 3 and Theorem 2, i.e. for R1 itself.** The 4-layer, hillclimb and survivor theorems are
+  unaffected: there every physical class is pumped or meets Q.
