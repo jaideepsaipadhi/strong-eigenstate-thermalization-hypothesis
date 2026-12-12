@@ -2116,3 +2116,21 @@ of the relation ideal has terms spread over [0, r] ≈ [0, 2q], which leave the 
 survivor-style "one sign decides everything" argument does not transfer directly. A proof needs either (i) a generator of
 the window's relation module with commuting support, or (ii) the λ-character route applied to the products
 O(n)·Π_{j∈J}O(sj) via a fixed-Pauli argument. Neither is done. Numerics: 996/996.
+
+### Window sign step: exact reduction to ONE commutation value, and the antiperiodic case (2026-12-12) [P for unipotent U^o]
+Work with U' = U^o (unipotent; same orbit span by the odd-powers lemma) and a dyadic window S = {s·j : j < 2^b} in U'-time,
+s = 2^J. In the (τ+1)-adic basis, τ^k lies in span{τ^{sj}} iff C(k, i) is even for every i in [2^b, ⌈r'/s⌉) (Lucas). So the
+U'-orbit elements in ⟨S⟩ are exactly the copies of S shifted by multiples of Δ = s·2^{P+1}, where 2^{P+1} > ⌈r'/s⌉. Since the
+vector period is ≤ 2r', at most one nontrivial copy fits per period (m ∈ {0, 1}).
+Each copy is O(t+Δ) = ε₀·O(t) with ONE sign ε₀ = sign of U'^Δ on O, the same for all t (λ is U-invariant). By the closed form
+(fixed vector, levels below vanish), **ε₀ = (−1)^{c_ring(Δ/2)}**.
+* ε₀ = +1 ⇒ Theorem 3 value ≥ |S|/T (no cancellation), i.e. the window lower bound.
+* ε₀ = −1 ⇒ O(t+Δ) = −O(t) for all t, so **Ō = 0 identically**: O is exactly thermal (every eigenvector has ⟨O⟩ = 0), whatever
+  the chain says.
+U-times n ≢ 0 mod o: by the odd-powers lemma, O(n) lies in the U'-span. Its membership in ⟨S⟩ is the same τ-expansion
+condition, so the same Lucas count applies, with signs again governed by U-invariant characters. (Written out for o = 1;
+the o > 1 bookkeeping follows the same pattern, and numerics agree.)
+**Corrected criterion (R'''), power-of-two rings, unipotent circuits:** O is non-thermal ⇔ ∃ s with c(sk) = 0 ∀k on the chain
+AND O is not antiperiodic (c_ring(Δ/2) = 0 at the relevant Δ). Both conditions are single automaton computations per string,
+so the classification is exact and decidable per string. Numerically the antiperiodic case never occurred together with the
+chain condition (996/996, plus all earlier circuits); whether it can is open.
