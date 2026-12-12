@@ -1904,3 +1904,20 @@ enumeration over 2^12 states is running.
 ⇔ for every p = 2^J the U^p-orbit of O anticommutes somewhere on the chain. Both directions proved.
 So the complete local-observable classification on power-of-two rings now holds for 2 of the 3 test circuits.
 The non-unipotent depth6_survivor still needs the σ(μ') sign for general m (and the U³ route for R1).
+
+### depth6_survivor through U' = U³ (2026-12-12)
+* For N' = M³+1: val_u(N'^n e) = 3⌊n/2⌋ for all single sites (slope 3/2, idea1cp.py with QCA_POWER=3). So
+  N'^{2q} ≡ 0 and **M^{6q} = I** on 2^a rings (im(1+M'^{2q}) = 0 at 16…64 cells). U^{6q} is then a translation-
+  invariant Pauli times a phase. The single-site X, Z on both qubits (and the Y's) have c'_ring(q) = 0 on their whole
+  D₀-cycles (wit2.py; cycle lengths 31/62), so by the closed form **U^{6q} = phase·I** on every 2^a ring [P].
+* (⇐) for survivor, via U'. Every x is M'^{2q}-fixed, so ε₀(U') = λ'_{2q}(x) = 0 for all strings. Together with E = 0
+  (Bounded Exceptions), linear rank and the extras structure, ‖Ō_{U'}‖ ≥ c. Transfer to U: in Theorem 3 with G' =
+  ⟨U^{12k}OU^{−12k}⟩, the U-times ≢ 0 mod 3 contribute 0 (F₂ × F₄ argument, when μ_v has the t²+t+1 factor), and the
+  times 12k+4, 12k+8 likewise. So ‖Ō_U‖ ≥ ‖Ō_{U'}‖/3 [P modulo the t²+t+1 factor being present; matches the
+  numerical 1/12].
+* **Correct criterion for non-unipotent circuits:** non-thermal ⇔ ∃p: c(p·o·k) = 0 ∀k, with o = 3 the order of the
+  semisimple part of M(1). The chain condition at p alone is not the right test here, since U-anticommutations at
+  times ≢ 0 mod 3 are invisible to the U'-witness. R1 transfers from U' to U (a clique in the U'-orbit is a clique in
+  the U-orbit).
+* R1 for U' needs the box automaton at radius ≈ 4ρ' = 72 (ρ' = 18). Radius 30 is not invariant. That is a ~580-dim
+  linear-algebra problem: it needs a bit-packed implementation, not done.
