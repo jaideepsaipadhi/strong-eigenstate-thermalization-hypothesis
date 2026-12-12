@@ -1845,3 +1845,20 @@ width it reduces to "z₀ ⊥ F(1) for all a" (one statement about the circuit, 
   non-thermal along the 2^a ring family (‖Ō‖ ≥ c_O > 0 for all large a).** R' (⇐) is proved for this circuit.
   (All circuit-level inputs are exact finite checks: N⁴ ≡ 0 mod u, coefficient valuations, single-site
   automaton cycles, the CT-box automaton.)
+
+### Idea 2 prototype: R1 as a statement about the descent dynamics on the box space (2026-12-12)
+quot.py, 4-layer circuit, box radius 12: V = all tuples (dim 100), V_sym = Hermitian-symmetric ones (dim 42; D₀
+preserves it, D₁ does not), Q = CT-vanishing (dim 19 in V). Preimages under D₀ (chain condition at p = 8, 16 after
+failing at 4):
+  in V:     dim{s ∈ Q} = 19, {D₀s ∈ Q} = 54, {D₀²s ∈ Q} = 71;
+  in V_sym: 4 → 20 → 29.
+So in the state space, failing at p = 4 does not imply failing at p = 8 (the realised strings of width ≤ 10 never land in
+these classes, but nothing forbids it). R' must quantify over p, and R1 must handle states whose D₀-orbit eventually
+enters Q (then they are non-thermal by R' (⇐), consistent).
+**Reduction of R1 (power-of-two rings, unipotent circuits).** Let s be the descended state of O after the transient.
+R1 ⇔ if D₀^i s ∉ Q for all i, then ϑ(Cay(Z_T, D_a))/T → 0. A sufficient, checkable condition is a pumping clique:
+a D₀-cycle state x and k such that the chain value of x at k(2^{mL}−1) is 1 for all m in an arithmetic progression.
+That gives anticommuting geometric families {k·2^{jLP}} of size ∝ a, hence ‖Ō‖ = O(a^{−1/2}). The values along m are
+eventually periodic (finite automaton), so for each s this is decidable. A uniform proof needs it for every x on every
+D₀-cycle of V_sym outside Q: one linear-dynamical statement about (D₀, D₁) on the 42-dim V_sym, but the states are
+2^42, so it needs the linear structure (cycle decomposition of D₀ on V_sym/Q), not enumeration. Next step.
