@@ -19,7 +19,7 @@ where c(n) = [O anticommutes with U^nOU^{−n}].
 * Decidable for every (U, O) (Büchi arithmetic; c is 2-automatic). [P]
 * **Full iff proved, for all widths:** 4-layer circuit and depth6_hillclimb (here only s = 2^J occur). [P*]
 * depth6_survivor (non-unipotent; steps 3·2^J): U^{6q} ∝ I [P*]; (⇐) [P* modulo the t²+t+1-factor condition];
-  (⇒) [N, 127/127 sampled classes].
+  (⇒) [P*: linear pumping covers all of V_inv except one s*-type state].
 * rand_7 (steps 3·2^J): dichotomy over all classes via U³ [P*]; the (⇐) sign/transfer for U³ is not written out.
 * Refuted along the way: "rigidity is necessary", the Self-Similarity Conjecture, and "powers of 2 suffice".
 * Window for the 4-layer circuit: exactly 5 sites. [P*]
@@ -30,7 +30,7 @@ where c(n) = [O anticommutes with U^nOU^{−n}].
 * Assumes ERH (Alpöge) only for Artin's conjecture for 2 in infinite families.
 
 ## 4. Open
-1. Pumping on the invertible part of D₀ in circuit-independent form. The transvection step is now general: for every
+1. Pumping on the invertible part of D₀ in circuit-independent form (it is now a linear covering computation per circuit). The transvection step is now general: for every
    unipotent circuit, U^{n*} = Pauli × short-period transvections, via Frobenius Cayley–Hamilton and the Newton polygon.
 2. (Done for all unipotent circuits tested: the dead-subspace quotient Q/N is small, 5 to 19 dims.) A proof that Q/N stays
    slender for every circuit is open.

@@ -2011,3 +2011,17 @@ pivot in descending order. The dims now match the earlier independent computatio
 | rand_7 | 6 | 0 | 6 | bounded |
 **Bounded Exceptions now holds for all 6 unipotent circuits tested**, including the two that were out of reach by
 enumeration. The dead subspace absorbs almost all of Q in the generic random circuits.
+
+### Linear pumping ⇒ R1 for depth6_survivor (via U³) (2026-12-12) [P*]
+**Reformulation.** For fixed k and block length L, the pumping condition is ℓ_{k,m}(x) = 1 for all m, where
+ℓ_{k,m} = CT₀ ∘ D_{digits(k−1)} ∘ (D₁^L)^{m−1} ∘ D_{digits(2^L−k)} is a linear functional on the box. The functionals are
+computed exactly in the dual (bit-packed; D₁^L by repeated squaring), and the m-sequence is eventually periodic, so the
+pumping set for k is an affine subspace. Covering is then linear algebra, not enumeration.
+**Survivor U³** (box 72, V_inv dim 29, L = 2108 = D₀-period; linpump.py): for every k < 40 the m-sequence has a
+single functional (g ∘ D₁^L = g), so pumping for k ⇔ ℓ_k(x) = 1, an affine hyperplane. The 39 functionals have rank 28
+on V_inv. So the only non-pumped states form W = {0, w}. And w is physical, D₀-fixed, and in Q (CT R_k = 0 for k < 150;
+wcheck.py): it is the s*-type non-thermal class. **Every physical state of V_inv either has a pumping clique (proved
+for all m) or is w.**
+⇒ **R1 for depth6_survivor:** if no step 3·2^J sub-orbit commutes on the chain, O is thermal on 2^a rings. With the (⇐)
+half (U^{6q} ∝ I etc.), the survivor iff holds modulo the t²+t+1-factor condition in the U³→U transfer and the exact
+(rather than k < 150) Q-membership of w.
