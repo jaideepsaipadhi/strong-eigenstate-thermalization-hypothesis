@@ -10,6 +10,23 @@ All "every eigenstate" statements include arbitrary vectors inside degenerate ei
 
 ---
 
+## STATUS UPDATE (Dec 12, 12:40) — power-of-two rings: the local-observable classification
+Details are in the dated Dec 12 entries at the end of this file. Summary:
+* **Window W = 5 exactly** for the 4-layer circuit (both directions) [P].
+* **Tools [P]:** residue-rigidity lemma; Cartier descent lemma; the **ring commutation automaton** (exact
+  commutation pattern on all 2^a rings at once); contraction to a finite CT-box space; the u-adic rescaled
+  recurrence (exact orbit rank); the sign recursion λ_N(x) = λ_{N/2}((1+t)^{N/2}x) + ω(x, M^{N/2}x).
+* **Criterion R'.** A local O is non-thermal along 2^a rings ⇔ ∃p: c(pk) = 0 ∀k on the infinite chain.
+  - (⇐) PROVED on the 4-layer circuit for every string of width ≤ 9 (bounded exceptions for any width on 3
+    circuits; U^{4q} ∝ I; ε₀ = +1). Lower bounds 1/8, 1/4 − 1/q, or c_O.
+  - (⇒) PROVED on the 4-layer circuit through width 7 (pumping-clique certificates). In general = R1 [open].
+  - Refuted along the way: "rigidity is necessary" (XXZXIX@1) and the Self-Similarity Conjecture (width-9 strings).
+* **Odd rings:** R3 reduces to K_v ≢ 0 plus one hypothesis (H_ord⁺) on orders of eigenvalue ratios [P reduction].
+* **Open:** R1 in general; (H_ord⁻)/(H_ord⁺); R' (⇐) for arbitrary width without the per-string check in the r < 2q
+  case; circuits that are not unipotent at y = 1 (depth6_survivor) for the sign step.
+
+---
+
 ## STREAMLINED THEORY (Dec 11, 23:30) — supersedes most of the machinery below
 **Setting.** U is any Clifford (in particular any TI Clifford QCA) on L qubits, with symplectic part g and period T
 (U^T ∝ I). O = W(v) is a Pauli. Ō := T^{−1} Σ_{t<T} U^t O U^{−t}, a Hermitian average of the orbit Paulis O(t) = ±W(g^t v).
