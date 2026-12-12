@@ -2163,3 +2163,17 @@ Remaining question: can a slow chain string have sign −? It needs a glider who
 * Sign-− gliders are non-thermal too: if U G U† = −T^k G, the orbit is (−1)^n T^{kn} G. Use the window S = {2pj} (even
   multiples): all its signs are +, odd translates are linearly independent of even ones on 2^a rings, and U^q G U^{−q} =
   (−1)^q G = +G for even q, so G is not antiperiodic. ⇒ ⟨G⟩ ≳ 1/(2p). **Every glider eigen-string is non-thermal on 2^a rings.**
+
+### General pumping (R1): structure of the covering problem (2026-12-12)
+linpump.py on 5 circuits (L' = D₀-period P, k < min(2^P, 40)):
+* survivor U³: the m-sequence is constant for every k (single affine hyperplane per k). Non-pumped set W = {0, w}, w ∈ Q.
+* rand_7 (P = 2): single-row, but every pumping functional vanishes on V_inv (rank 0), so nothing pumps. This matches: its
+  non-Q physical classes are exactly the odd-step (step-3) non-thermal strings, non-thermal via light-cone windows.
+* 4-layer, rand_1, rand_3, hillclimb: the m-sequences have period > 1, so the pumping sets are affine subspaces of codim > 1.
+  Covering is then a union-of-affine-subspaces problem (it is satisfied: the earlier enumerations proved full coverage).
+**Reformulated R1 conjecture (power-of-two rings):** for every circuit and every physical cycle class x ∈ V_inv (of the
+relevant power U^o), either x is pumped (thermal) or x satisfies the chain condition at some step (Q for 2-power steps, or an
+odd-step chain property, then non-thermal by windows). For the single-row case the non-pumped set is exactly
+{x : CT(R^x_{k(2^P−1)}) = 0 ∀ k < 2^P}, i.e. a chain condition at the odd step 2^P − 1 restricted to k < 2^P. This is the
+mechanism linking pumping failure to odd-step commutation. A general proof would have to show that this restricted odd-step
+vanishing upgrades to the full chain condition (all k). That is the precise remaining core of R1.
