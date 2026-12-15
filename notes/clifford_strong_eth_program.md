@@ -2481,3 +2481,16 @@ respectively.
 B(s; β) = {sk : |k| < βP} ∪ (subgroup cosets). The natural tool is the 2-adic × real ("adelic") limit: low digits → ℤ₂
 (chains), high digits → ℝ/ℤ (windows). The limit p.d. density lives on ℤ₂ × ℝ/ℤ, and positivity near 0 in either factor gives
 (I) or (W).
+
+### Numerical test of the chains-or-windows dichotomy on 120 random automata (2026-12-14)
+bohr.py. At a = 9, compare ϑ/P with the best explicit commuting structure: a window s·[0,W) (density W/P) or an a.e.-chain
+(commuting density > 0.97 on sℤ_P), for s ∈ {1,2,4,8,16,32,3,6,12}.
+* 59/120 cases have ϑ/P > 0.08. All but 8 are explained within a factor 3 by a chain or a window.
+* bohr2.py: the 8 unexplained cases (5, 16, 19, 21, 54, 78, 107, 118) **all decay** in a:
+  e.g. 107: .43 → .22 → .11 → .036;  54: (1.0) → .24 → .23 → .086;  78: .44 → .32 → .29 → .135;  21: .23, .43, .145, .182
+  (parity oscillation, overall down). They are slow transients, not plateaus.
+**Status.** No counterexample to "ϑ/P bounded below ⇔ chain or window" among 120 random automata. The conjecture stands as the
+precise remaining statement. Its proof target is the adelic (ℤ₂ × ℝ/ℤ) Turán problem for automaton-defined sets: a bounded p.d.
+density with positive integral, vanishing on A, forces A to miss a neighbourhood of 0 in one of the two factors. The window
+factor ℝ/ℤ is the easy one, where continuity at 0 comes from the MSB-digit structure being "eventually constant". The ℤ₂
+factor is where finite-stateness must be used.
