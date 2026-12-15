@@ -3306,3 +3306,11 @@ outside.
 **Verdict.** "Every fixed local string is thermal on odd rings with P ≫ q" is a genuine analytic-number-theory problem (a sparse
 sum with algebraic data, r → ∞ terms). Route 3 converts it into a statement about window ranks, which may be provable from
 light-cone and Cartier structure, and that would give an explicit width-dependent near-thermality theorem.
+**Route 3 numerics (wrank.py, q = 31, trial 5, 150 random time pairs).** Rank of the alternating part of the window-compressed form
+W^T J(Mⁿ + M^{n′})W:
+ s = 2 (dim 4): ranks 0/2/4 = 11/66/73;  s = 4 (dim 8): 0/2/4/6/8 = 1/1/18/63/67;  s = 6 (dim 12): …/8/10/12 = …/14/75/57.
+The rank is typically **2s − O(1)**, with a geometric defect distribution exactly like a random alternating matrix. So
+E_v|·| ≈ 2^{−s+O(1)} for most pairs, and **most width-s strings are 2^{−Ω(s)}-close to thermal on odd rings**, conditional on
+proving the window-rank statement. Next: prove rank_W(Mⁿ + M^{n′}) ≥ 2s − O(1) outside a sparse set of pairs. A natural approach is
+the u-adic/Cartier structure of M^d + I restricted to windows; this is linear algebra over F₂[y]/(y^q − 1) with *no character
+sums*.
