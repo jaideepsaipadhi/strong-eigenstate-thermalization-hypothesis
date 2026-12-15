@@ -2979,3 +2979,20 @@ essentially optimal.
    This is the only place ring parity can matter.
 3. The odd-ring frontier is thereby confined to **chain classes**: deciding the value when c_∞ has an a.e.-chain but the ring
    wrap may break it. For 2^a rings that is done. For odd rings it is the remaining open part.
+
+### Chain classes on odd rings: reflection-symmetric case settled on ALL rings, including long orbits (2026-12-15)
+**Lemma (proved).** If M(y^{-1}) = M(y) and v is palindromic, then for every ring size q (any parity),
+c_q(n) = c_∞(n) = ω(v(1), M(1)ⁿ v(1)).
+*Proof.* B_n is palindromic: b_j = b_{−j}. The ring constant term is Σ_{q|j} b_j = b₀ + Σ_{j>0, q|j}(b_j + b_{−j}) = b₀. Also
+B_n(1) = b₀ + Σ_{j>0}(b_j + b_{−j}) = b₀ over F₂, and b₀ = c_∞(n) = B_n(1) by the earlier theorem. ∎
+**Consequence.** The chain step is 2 or 3 (period of M(1) ∈ SL₂(F₂)) **exactly on every ring**, however long the orbit is.
+oddlong.py, q = 31: orbit lengths P = 1023, 2046 (≫ q; these are the long-orbit, small-subgroup cases), with exact chain steps
+{2,4,6} or {3,6} on the whole ring ℤ_P, densities 0.5 / 0.667, plus classes with c ≡ 0. oddchain.py, q = 15…127: short-orbit
+examples with ϑ/P = 1/2 or 1/3 exactly.
+So for reflection-symmetric chain classes **the odd-ring exponential-sum frontier does not arise**: the commuting set is the full
+sublattice sℤ_P (density 1/s), with no window restriction. Non-thermality then follows from the Theorem-3 value argument on an
+exactly commuting sublattice, unless the antiperiodicity clause kills it.
+**Remaining open part of the odd-ring theory (now very specific).** Chain classes that are **not** reflection-symmetric (moving
+circuits, or circuits whose c_∞ has an a.e.-chain) on odd rings with **P/q → ∞**. There the chain may hold only inside the
+light-cone window, |S| ≍ q/s ≪ P, so whether ϑ/P → 0 genuinely depends on ring-scale pseudo-randomness of c_q(n) for n ≫ q.
+That is the small-subgroup equidistribution question, now confined to this sub-case.
