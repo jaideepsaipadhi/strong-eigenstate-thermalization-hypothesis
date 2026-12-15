@@ -3645,3 +3645,24 @@ type are believed (and match the random-like numerics exactly) but are not prova
 a result in additive combinatorics/number theory in its own right, at the level of the cryptographic pseudo-randomness of DH
 values. **This is the natural place to stop the Clifford program's attack:** the remaining gap is identified as a specific
 multilinear DH estimate.
+
+### Final attack round on the corner, and the conditional theorem (2026-12-15)
+**gkc.**
+* *Selective killing by sublattices* (restrict n to mℤ so that λ_P^m = 1 for most P, leaving O(1) terms for Bourgain–Mordell):
+  **killed**. The orders ord λ(P) are typically all ≈ 2^d − 1 (full), so no m separates the components. (Data: the q = 31, 73, 89
+  orbits are full tori.)
+* *Hecke averaging:* not allowed for arbitrary eigenbases (that is the point of the corner).
+* *Averaging over strings:* reduces to the k = 0 core (c6c5c1c). *Averaging over q:* different fields, no large sieve.
+  No new mechanism.
+**Conjecture DH-C (multilinear Diffie–Hellman equidistribution for curve points).** Let X/F₂ be the curve λ² + τ(ζ)λ + 1 = 0
+(τ ∈ F₂[ζ^{±}] fixed, not constant) and a ∈ F₂(X) fixed. For q odd, d = ord_q 2, and G = F_{2^d}^× (resp. the norm-1 torus):
+ max_{χ∈Ĝ} |Σ_{x∈G} χ(x)·ψ(Tr Σ_{P∈X(μ_q), λ(P)∈G} a(P)·x^{ind λ(P)})| ≤ |G|^{1−η}
+for some η > 0 depending only on (τ, a), unless every P is degenerate (α_P = β_P = 0).
+**Conditional theorem (proved modulo the write-ups listed earlier).** Assume DH-C. Then for every TI Clifford QCA and every local
+Pauli string O on odd rings, exactly one holds: (i) O has a chain (Bohr) commuting structure and is non-thermal for some
+eigenbasis (but thermal for Hecke eigenbases); or (ii) ‖Ō‖ ≤ P^{−η/2+o(1)} → 0, i.e. strong ETH for every eigenbasis.
+*Proof outline.* Momentum removal (U^q = U₀^q + Lemma S) → separable static tori → one-torus Fourier bound from DH-C → Hoffman /
+spectral certificate. The chain case comes from the reflection/Bohr analysis. ∎
+**Together with the unconditional results** (2^a rings; Hecke eigenbases on all odd rings; few-coset rings; Mersenne-type rings
+modulo non-resonance), the complete classification of strong ETH for TI Clifford QCAs on all rings is reduced to **one** explicit
+number-theoretic conjecture, DH-C. The data (q = 31…255, 73, 89) match the square-root form of DH-C.
