@@ -3258,3 +3258,32 @@ The setting (line ~174) is already general m. The 2^a-ring chain of results uses
 **Conclusion.** The 2^a-ring classification (R'' via theta + BKM + Bounded Exceptions) should hold verbatim for every m, with
 2m-tuples in the automaton. No step uses m = 2 essentially. **To do:** one m = 3 numerical sanity run of the ring automaton
 finiteness and theta decay, once a 3-qubit-per-cell circuit generator exists (gen_ss.py is m = 2).
+
+### Head-on attack on the odd-ring problem: space-time decoupling, and why it closes up on itself (2026-12-15)
+**Physical normal form (proved, verified).** For a moving circuit U = T^m·U₀ (U₀ static, T translation), on a Mersenne ring
+q = 2^d − 1 with n ↔ (n₁, n₂) ∈ ℤ_{2^d−1} × ℤ_{2^d+1}:
+  c(n) = S(n₁)[m n₁] + N(n₂)[m n₁],
+where S(t)[p] (resp. N(t)[p]) is the commutation, at time t of the static evolution U₀, between O translated by p and the
+split-torus (resp. non-split-torus) projection of O. Both are F₂-valued profiles on ring positions p ∈ ℤ_q. So the momentum
+turns *time* into *position*: the moving circuit reads the static profiles along the space-time diagonal p = m n₁.
+oddring_decouple.py (q = 31, trial 5) builds S and N from the 31 eigen-components in F_{1024} and **reproduces c(n) exactly for
+all 1023 times.**
+**Decoupling lemma (proved).** Cauchy–Schwarz in n₁, using that n₁ ↦ m n₁ is a bijection of ℤ_q (gcd(m, q) = 1), gives
+  |F(k)|² ≤ q·Σ_{p∈ℤ_q}|H_{k₂}(p)|²,  H_{k₂}(p) = Σ_{t∈ℤ_{2^d+1}} e(k₂t/(2^d+1))·(−1)^{N(t)[p]}.
+So the two-torus problem reduces to **one-torus sums at each fixed position, averaged over positions**. (The symmetric version
+with S is also available. Take the minimum.) At q = 31: max_k |F(k)|²/P² = .028 true versus .128 from the bound, a nontrivial
+(< 1) bound losing a factor ≈ 4.6. For the k with 3 ∤ k₂ the bound is exactly 0, because N(t) has period 11 | 33.
+**Asymptotic content.** The bound is o(P²) iff Σ_p|H_{k₂}(p)|² = o(q·(2^d+1)²), i.e. iff most pairs of non-split profiles
+N(t), N(t′) (t ≠ t′) are at Hamming distance ≈ q/2. That is **spatial scrambling of the non-split sector**.
+**Why it closes up on itself.** Expanding Σ_p|H|² gives Σ_{t,t′} Σ_p (−1)^{ω(T^p v′, U₀^{t′}(U₀^{t−t′} + 1)v)}, a character sum over
+the orbit of the joint abelian group ⟨T, U₀⟩ acting on u = (U₀^s + 1)v. Per component this group generates
+⟨ζ, λ_ζ⟩ ≤ F_{2^{2d}}^× (all of it at q = 31). But all components share the same (p, t′), so the joint orbit is the *diagonal*
+image ℤ_q × ℤ_{2^d+1} → Π_ζ F^×, which is again a sparse-exponent sum of exactly the original type (position plays the role of
+momentum). **The irreducible core:** sums Σ_{x∈G}ψ(Tr Σ_ζ a_ζ x^{e_ζ}) over a cyclic G ≅ ℤ_{Q−1}, with ≈ q/d terms whose
+coefficients a_ζ are values of fixed algebraic functions on the curve det(λ − M₀(ζ)) = 0 at the q-th roots of unity, and whose
+exponents e_ζ are the discrete logs of (ζ, λ_ζ). Every averaging available inside the system (time, translation, products) maps
+this family to itself.
+**Assessment.** The head-on attack produced a real reduction (decoupling lemma, physical normal form) but not a proof. Breaking
+the core needs an input from outside the system: an equidistribution theorem for the discrete logs e_ζ of algebraic points
+(ζ, λ(ζ)), jointly with the algebraic coefficients. That is a Deligne/Katz monodromy statement for the family over the curve, or
+a sum-product-type estimate in F_{2^{2d}}. Neither is available off the shelf for ≍ √Q/log Q terms.
