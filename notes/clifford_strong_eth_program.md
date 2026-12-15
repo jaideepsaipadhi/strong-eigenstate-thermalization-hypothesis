@@ -2547,3 +2547,31 @@ the leading digits of every ±-sum lie in a fixed "anticommuting prefix cylinder
 The difficulty is that ±-sums create borrows at the top. Handle it by restricting to δ ∈ {0,1} sums with the largest generator
 always present (a one-sided Riesz / Cantor set), which is still a clique if the prefix cylinder is closed under the borrow-free
 additions.
+
+### Lemma W attack: Riesz certificates cannot do Thue–Morse; a SPECTRAL (Fejér) certificate can (2026-12-15)
+**Obstruction.** The MSB-side mirror of the 2-adic proof works when the most-significant-digit automaton has stable recurrent
+classes. The prefix cylinders are then intervals, and one-sided Riesz products give the clique. But Thue–Morse-like sequences
+(permutation automata, digit maps invertible) are **unstable in both readings**. They have no chain, no window and no clique,
+yet ϑ/P → 0 numerically (tmth.py). So *any* proof of Lemma W must use certificates that are not Riesz products.
+**Spectral certificate lemma (proved).** Let A ⊂ ℤ_P be symmetric, L ≤ P/2, and F_L(k) = Σ_{x∈A, |x|<L} e(xk/P) (real by
+symmetry). Put w = ε·1_{A∩(−L,L)}. Then 1 + ŵ ≥ 0 iff ε ≤ 1/N_L, where N_L = max(0, −min_k F_L(k)). The mass is
+ε·|A∩(−L,L)|. Hence
+  **ϑ/P ≤ N_L / |A ∩ (−L,L)|.**
+So if A has density ≥ d in windows and its **negative Fourier mass** satisfies N_L = o(L) along L → ∞ (with L = o(P) allowed),
+then ϑ/P → 0. A Fejér taper instead of a sharp window improves constants.
+**When is N_L = o(L)?** Write F_L = (Bohr/discrete part) + (rest). For automatic sequences the Fourier–Bohr spectrum is
+contained in rationals with denominators 2^i·(bounded odd) [literature input to verify: Queffélec; Allouche–Mendès France]. The
+"rest" should be o(L) uniformly in θ (a Wiener–Wintner-type uniformity for automatic sequences; also to verify and cite before
+use). The Bohr part at θ = r/s equals (L/s)·Σ_ρ d_ρ e(ρr/s), where d_ρ is the density of A in residue class ρ mod s. It can
+be very negative only if the residue densities are unequal.
+**Reduction.** If some residue densities mod s differ, pass to the sublattice sℤ_P (Lemma S) and recurse. This can only recurse
+along 2-power denominators (the odd parts are bounded), and that 2-adic descent is exactly the regime of the 2-adic theorem
+(087a896). Recursion ends either in (a) a residue class mod s where A has density 0, i.e. an a.e.-chain, or (b) a sublattice
+where the Bohr part is non-negative definite, so N_L = o(L) and the class is thermal by the spectral certificate.
+**Thue–Morse check (heuristic).** TM has no Bohr spectrum except at 0, since its spectral measure is singular continuous apart
+from the atom of the mean. Its Fourier sums are uniformly o(L) (the classic Gelfond bound, ≪ L^{log3/log4}). So N_L = O(L^{0.79})
+and ϑ/P ≲ L^{−0.21}. This is consistent with the observed decay (.43 → .12 over a = 4…10, roughly P^{−0.3}).
+**Status.** The architecture of the full proof of R''(⇐) is now:
+ 2-adic stable classes → Riesz/pumping (proved);  window/unstable classes → spectral certificate + Bohr-spectrum recursion
+ (needs the two literature inputs above, plus bookkeeping);  residual → a.e.-chain or window (non-thermal mechanisms already
+ in the theory).
