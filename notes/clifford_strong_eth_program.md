@@ -4384,3 +4384,49 @@ Each nonprincipal χ is induced from a primitive character of conductor r | δ. 
 **(iii) Fibre product (accidental resonances at level δ).** Take u ≪ δ^{3/8+ε} from (i). The degree bound is 2^{2T}·4T·N·u·D ≤ d^{1/2+3/8+2ε+2η} < d for η, ε small. The rest is as in the prime case.
 
 **Result.** Theorem V and its fibre-product version hold **unconditionally** at every level δ with bounded index. Theorem C is therefore complete, modulo the stated Poonen-gap orbit hypothesis. Theorem B'' (prime q, bounded e) no longer needs GRH for the exponent set.
+
+# Beyond Clifford, step 1 (2026-12-15)
+
+## Theorem G (anticommuting-family criterion, any dynamics)
+
+Let U be **any** unitary (Floquet operator) and O a Hermitian unitary, e.g. a Pauli. Write O(k) = U^{−k}OU^k. Suppose there are times k_1 < … < k_m with
+  ‖{O(k_i), O(k_j)}‖ ≤ η  for all i ≠ j.
+Then **every** eigenvector |E⟩ of U, with degeneracies allowed, satisfies
+  |⟨E|O|E⟩|² ≤ 1/m + η/2.
+
+*Proof.*
+1. ⟨E|O|E⟩ = ⟨E|O(t)|E⟩ for all t, so ⟨E|O|E⟩ = ⟨E|E_{i≤m} O(t + k_i)|E⟩ for every t.
+2. Average over t < T. Then |⟨E|O|E⟩| ≤ sup_t ‖E_i O(t + k_i)‖ = ‖E_i O(k_i)‖, since conjugation by U^t is isometric.
+3. (Σ_i O(k_i))² = m·1 + Σ_{i<j}{O(k_i), O(k_j)}, so ‖Σ_i O(k_i)‖² ≤ m + m(m−1)η/2. ∎
+
+- The Clifford clique lemma is the case η = 0.
+- The general form, which needs no anticommutation, is
+  |⟨E|O|E⟩|² ≤ ‖E_{i,j} O(k_i)O(k_j)‖.
+  For asymptotically **free** families {O(k_i)} this is ≍ 1/m, by the norm of sums of free unitaries. So **strong ETH (Floquet, infinite temperature) holds for any U for which each local O has, at some finite set of times, Heisenberg images that are asymptotically free in operator norm.** That is the non-Clifford target statement.
+
+## Theorem P (perturbative stability, uniform in N)
+
+Let U be a Clifford QCA with range r, V = Σ_x v_x with ‖v_x‖ ≤ h, and U_ε = U e^{iεV}.
+- **Telescoping.** ‖O_ε(k) − O(k)‖ ≤ Σ_{s≤k} ε‖[V, O(s)]‖ ≤ 2εh(k + rk²). This uses only that the unperturbed O(s) is a Pauli with support ≤ 1 + 2rs. It is exact and needs no Lieb–Robinson tails.
+- So an anticommuting clique of the Clifford orbit at times ≤ K yields η ≤ 8εh(K + rK²).
+
+**Theorem P.** Suppose the Clifford orbit of O, on the ring or on the line, has m mutually anticommuting elements at times ≤ K. Then every eigenvector of U e^{iεV}, on every ring where these times do not wrap, satisfies
+  **|⟨E|O|E⟩|² ≤ 1/m + 4εh(K + rK²).**
+This is a rigorous all-eigenstate bound for a **non-Clifford, non-integrable** Floquet operator, uniform in system size.
+
+## Line parity lemma (numerical, 8/8 seeds): c_∞(2n) = 0 on the infinite line
+
+The infinite-line orbit is code line_parity.c. In every run, c_∞(even) ≡ 0: **O commutes with O(2n) for all n**. Hence
+- line cliques have size ≤ 2;
+- the even-time Heisenberg images form an **infinite commuting family**.
+
+Partial derivation. Cayley–Hamilton gives A + A^{−1} = tr(A)·I for A = M^n, hence
+  c(2n) = ω(v, tr(M^n)·M^n v) = CT[t_n·S_n],
+with S_n = v̄^T J M^n v and S_n + S̄_n = t_n·S_0. A full proof of CT[t_n S_n] = 0 is pending.
+
+**Consequences.**
+1. On the line, and therefore on all rings with q ≫ times used, Theorem P gets no cliques: m ≤ 2. **Every anticommuting clique on an odd ring uses wrap-around times K ≳ q/(2D).** Strong ETH for Clifford QCAs on odd rings is therefore a **finite-size / Heisenberg-time effect**. This explains, from first principles, why the program had to restrict to odd rings: even-time commutation is the generic obstruction on the line and on even rings.
+2. Theorem P on odd rings then gives |⟨E|O|E⟩|² ≤ 1/m + O(εq²) with m ≍ log P ≍ d. So Clifford ETH is stable only for **ε ≲ q^{−2}**, not uniformly.
+3. For generic (non-Clifford) dynamics the parity obstruction is gone: O(2n) need not commute with O. The right non-Clifford target is Theorem G's freeness condition at times O(1)–O(N), not at Heisenberg times.
+
+**Next.** Prove the line parity lemma (likely a Frobenius/Cayley–Hamilton identity in char 2). Then attack Theorem G's freeness condition for the simplest non-Clifford family, U_ε with ε fixed: O_ε(2n) and O no longer commute at order ε. Quantify the first-order anticommutator, and see whether order-ε cliques of size → ∞ appear at times K(ε). That would give strong ETH for perturbed Cliffords on the line at fixed ε.
