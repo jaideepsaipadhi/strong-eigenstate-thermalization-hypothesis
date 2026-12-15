@@ -3179,3 +3179,8 @@ count weight-4 multiples of μ_v in F₂[x]/(x^P − 1) using the torus structur
 A weight-4 word x^{t₁} + … + x^{t₄} vanishing at all μ_i is a 4-term relation among the points (μ_i^t) in the product of tori, which
 can be counted by Weil on the *curve* (only 4 terms, so the degrees are bounded). This finally uses curve Weil bounds where they
 apply.
+**Precision (same day).** U²(−1)^c ⁴ = E_{h₁,h₂}[E_n(−1)^{ω(v, Mⁿ u_{h₁,h₂})}]. The terms with u_{h₁,h₂} = 0 (genuine weight-4
+relations) contribute fully. For **u ≠ 0** one still needs the orbit-average of (−1)^{ω(v, Mⁿu)} to be small *on average over u in
+the family {u_{h₁,h₂}}*. So the weight-4 count is necessary but not sufficient. The averaged first moment over the 2-parameter
+family is the actual remaining input. It is an average of character sums over a large family, which is where large-sieve /
+equidistribution-on-average arguments have their best chance.
