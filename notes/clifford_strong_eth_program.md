@@ -3184,3 +3184,20 @@ relations) contribute fully. For **u ≠ 0** one still needs the orbit-average o
 the family {u_{h₁,h₂}}*. So the weight-4 count is necessary but not sufficient. The averaged first moment over the 2-parameter
 family is the actual remaining input. It is an average of character sums over a large family, which is where large-sieve /
 equidistribution-on-average arguments have their best chance.
+
+### U² and the cross sums, measured (2026-12-15)
+* **u2.py.** ‖(−1)^{c_q}‖_{U²} for trials 5 and 13 at q = 31, 63, 127, 255: .241/.235, .142/.145, .118/.116, .074/.071, against the
+  random prediction (3/P)^{1/4} = .233, .138, .116, .069. **They agree to within ≈ 5%.** So U²⁴ ≈ 3/P, which is exactly the
+  diagonal contribution (h₁ = 0, h₂ = 0, h₁ + h₂ = 0). The off-diagonal cross sums average out completely.
+* **cross.py.** The individual off-diagonal cross sums X(h₁,h₂) = Σ_n(−1)^{c(n)+c(n+h₁)+c(n+h₂)+c(n+h₁+h₂)} are *not* zero. They are
+  of size ≈ √P and **quantised in a lattice**: at q = 31 every value seen is ≡ 3 (mod 12) (−9, 15, 27, −21, 3, −33, 39, −45); at
+  q = 63 every value is ≡ 6 (mod 8). Max |X| = P occurs only on degenerate pairs (u_{h₁,h₂} in the commuting subspace).
+**Mechanism reading.** Each X is a point count. X = P − 2·#{n : f_{h}(n) = 1}, where f_h is a trace function on the torus product,
+so #{…} counts points of an Artin–Schreier cover of the tori. The fixed congruences are the 2-adic divisibility of such point
+counts (Ax–Katz type). The √P size is the Weil/Deligne size *per variety*. But the varieties have complexity ≍ (number of
+terms ≈ q/d), so the proved bounds are genus·√Q, which is useless. The numerics show the cross sums behave like independent
+Gauss-period-type values with **mean zero across the family**. That is exactly what makes U² random-like.
+**Sharpest form of the open problem.** Show E_{h₁,h₂} X(h₁,h₂) = o(P) (only the *average* over the 2-parameter family). This is a
+"vertical" equidistribution statement for a family of Artin–Schreier point counts, of Katz–Sarnak / Deligne-equidistribution
+type. It is the natural target for the averaging route (a). It still needs a monodromy computation for the family, which is
+beyond what can be done by computation here.
