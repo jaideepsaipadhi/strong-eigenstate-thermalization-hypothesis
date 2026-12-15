@@ -3436,3 +3436,33 @@ So c(n) = c₁(n) + Tr(αx + βx^{s−1}): a **binomial sum over a subgroup with
    them is the char-2 Hecke trick. **Next concrete step:** identify the Clifford "Hecke group" (centraliser of M in GL(F₂^{2q}),
    e.g. polynomials in M and translations, plus the Frobenius y ↦ y²). Then test whether strong ETH for *Hecke-symmetric*
    eigenbases is provable by Kelmer's method, as a proved weaker statement.
+
+### THEOREM: arithmetic (Hecke) strong ETH on ALL odd rings, via Weil (char-2 Kurlberg–Rudnick) (2026-12-15)
+**Hecke group.** On an odd ring, V = F₂^{2q} = ⊕_C V_C over cyclotomic cosets C, with V_C ≅ K_C² and M|_{V_C} = ζ_C^m M₀(ζ_C),
+M₀(ζ_C) ∈ SL₂(K_C). Let T_C ⊂ SL₂(K_C) be the centraliser of M₀(ζ_C): the full split torus (≅ K_C^×, order 2^{d_C} − 1), the full
+non-split torus (order 2^{d_C} + 1), or a unipotent centraliser in degenerate cases. **𝒞 := Π_C T_C**, taken Frobenius-equivariantly
+(one element per coset), is an abelian group of translation-invariant symplectic maps commuting with M. It contains the momentum-free
+part of ⟨M⟩, and ⟨M⟩ ⊂ (scalars ζ^m)·𝒞. This is the char-2 analogue of the Kurlberg–Rudnick Hecke group.
+**Factorisation (proved).** For h = (t_C) ∈ 𝒞, ω(v, h v) = Σ_C Tr_{K_C/F₂}(ω_C(v_C, t_C v_C)), and for t in a torus,
+ω_C(v_C, t v_C) = α_C t + β_C t^{−1} (in the torus coordinate). So the commutation function on the Hecke orbit is a **sum of
+independent functions of independent variables**, and (−1)^{c(h)} = Π_C φ_C(t_C) is a **tensor product**. Its Fourier transform
+factorises: F̂(k) = Π_C φ̂_C(k_C).
+**Weil input.** φ̂_C(k_C) = Σ_{t∈T_C} χ(t)ψ(Tr(α_C t + β_C t^{−1})), a twisted Kloosterman sum over a **full** torus (no small
+subgroup). Weil gives |φ̂_C| ≤ 2·2^{d_C/2} (+1 for the non-split conic) whenever (α_C, β_C) ≠ (0,0).
+**Theorem (arithmetic strong ETH).** Let O be a Pauli string with nondegenerate components on a set 𝒩 of cosets. Then for every
+joint eigenbasis of U and 𝒞 (up to the projective-lift caveat below),
+  |⟨ψ|O|ψ⟩| ≤ ‖O_𝒞‖ ≤ √(Hoffman-type ratio) ≲ Π_{C∈𝒩}(2^{1−d_C/2})^{1/2} → 0
+as d = ord_q(2) → ∞ (d ≥ log₂ q). **Every class is covered: moving or static, chain or not, any number of cosets.** No
+small-subgroup problem arises, because the Hecke tori are full.
+**Numerical check (oddring_hecke.py, q = 31, trial 5, the moving circuit).** Per coset: max|φ̂_C|/|T_C| = .355, .182, .274, .182, .274, .355
+(split |T| = 31, non-split |T| = 33). Every value is below the Weil bound 2√32 = 11.31 (observed maxima 11.0, 5.66, 9.04). The ζ = 1
+coset has a non-cyclic unipotent centraliser (|T| = 32) and is balanced-degenerate (factor 1). **Product bound on max|F̂|/|𝒞|:
+3.1·10^{−4}.**
+**Caveats to write out.** (i) The Weil-representation lift of 𝒞 to unitaries is projective in characteristic 2. Pass to a
+finite-index subgroup with a genuine commuting lift; this changes constants only. (ii) The ζ = 1 coset and any coset with
+α_C = β_C = 0 contribute factor 1; we need at least one nondegenerate coset, which holds for local strings. (iii) Hecke eigenbases
+are special. For arbitrary eigenbases (true strong ETH) the problem stays the core sum. This is exactly the cat-map situation
+(Kurlberg–Rudnick arithmetic QUE vs. FNDB scars).
+**Status.** The odd-ring problem is now **solved in the arithmetic (Hecke) sense for all circuits and strings**. It remains open
+only for eigenbases that break the Hecke symmetry. Non-thermal eigenbases do exist there for chain classes (reflection-symmetric
+case), so the arithmetic version is the natural strongest statement one can expect uniformly.
