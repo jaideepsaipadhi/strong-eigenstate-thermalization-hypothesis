@@ -3738,3 +3738,29 @@ the following holds for every TI Clifford QCA on the q-ring. Either some pair of
 1. **Verify the char-2 sparse-Mordell statement.** Bourgain 2010 states multilinear sums Σ ψ(x_1⋯x_r) over A_i ⊂ F_q for arbitrary q. The Mordell corollary has to be run through for F_{2^d}, d composite, with the subfield gcd conditions made explicit. This is routine but has to be written out, including the uniform r-dependence (c/r)^{Cr}.
 2. **The DH-C range proper:** primes with index ≫ log d/log log d. Under GRH these form a density-zero set. Here ν is too large for any known Mordell-type bound. This is now a clean, standalone number-theory problem (Mordell with growing number of terms in char 2).
 3. **Composite q.** The divisor levels δ | q give tori whose orders 2^{2 ord_δ(2)}−1 share factors. The CRT separation across levels is the 2007.15482 base case when the gcds are small. Equal-order collisions across levels need the same Mordell treatment. An almost-all statement for composites also needs a Kurlberg–Pomerance-type input on ord_q(2) and the index; the right input is still to be identified.
+
+## Step 1 audit (char-2 Mordell) + unconditional single-coset upgrade (2026-12-15)
+
+**Correction to Theorem B's "routine" label.** Bourgain, "On exponential sums in finite fields" (2010), proves only multilinear sums Σψ(x_1⋯x_r) over product sets. It has no sparse-polynomial/Mordell statement and no subgroup statement. A Mordell sum with ν ≥ 2 exponents is **not** a multilinear sum of that type. So Theorem B for e ≥ 2 rests on an input the literature does not state:
+
+**Lemma M_ν (needed).** Let Q = 2^{2d} and R = F_Q^ν, with λ = (λ_C) ∈ R^* of order P ≥ Q^δ. Suppose the orbit H = ⟨λ⟩ meets every proper subring coset of R (Frobenius-twisted diagonals × subfields) in at most |H|^{1−β} points. Then max_{α≠0} |Σ_{x∈H} ψ(Tr⟨α,x⟩)| ≤ Q^{−ε(ν,δ,β)}·P.
+
+Nearest known results:
+- Bourgain, "Exponential sum estimates in finite commutative rings and applications", J. Anal. Math. 101 (2007). This covers additive characters over multiplicative subgroups of finite commutative rings, and R is one. Its exact hypothesis could not be retrieved here and must be checked against the subring-coset condition above.
+- arXiv:1606.03495, Thm 1.1. This is the prime-field orbit version: |O ∩ P| ≤ |O|^{1−β} for every hyperplane P gives a saving p^{−ε(d,δ,β)}. It is the exact template, but only for F_p.
+
+If Bourgain 2007 covers R = F_Q^ν with these hypotheses, Theorem B and Corollary C hold as stated.
+- **Resonance = chain** is unchanged: the subring-coset hypothesis fails exactly at the twisted-diagonal / subfield locks.
+
+**Unconditional now: the single-coset case e = 1** (q prime, 2 primitive mod q). This uses only Bourgain–Chang (CRAS 2006, Gauss sums in arbitrary finite fields).
+- Here ν = 1 and F(k) = Σ_{x∈⟨λ⟩} ψ(Tr(αx)).
+- Bourgain–Chang gives a saving Q^{−ε} as soon as P ≥ Q^δ, provided ⟨λ⟩ is not concentrated on a proper subfield.
+- Subfield trapping, λ ∈ F_{2^{2d'}}, d' | d proper, means λ(ζ) = λ(ζ^{2^{2d'}}). This is a static Galois symmetry of the curve root. The reflection-symmetric case (λ a function of ζ+ζ⁻¹) is the model instance, and it was settled separately (c_q = c_∞).
+
+**Theorem B₁ (unconditional).** For q prime with 2 primitive mod q, every TI Clifford QCA with orbit order P ≥ 2^{δq} satisfies one of the following:
+- it is subfield-trapped (a static Galois symmetry, handled by the reflection-type analysis);
+- it has strong ETH in every eigenbasis, with ‖Ō‖² ≲ 2^{−ε(δ)q}.
+
+This replaces the completion theorem's requirement P ≫ q·2^{(q+1)/2}, i.e. P ≳ (field)^{1/4}, with any power P ≥ (field)^δ.
+
+**Still open for e = 1: short orbits.** P = 2^{o(q)} but P → ∞. Below the Bourgain–Glibichuk–Konyagin range there is no exponential-sum bound for subgroups of size Q^{o(1)} in any field. This is a known hard regime (sub-polynomial subgroups). For our problem it needs either a structural argument (short λ-orders force low-degree relations on the curve, hence chains) or a direct ϑ certificate.
