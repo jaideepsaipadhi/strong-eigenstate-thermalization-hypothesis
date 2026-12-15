@@ -2888,3 +2888,32 @@ reachable set is finite. **Verified by an existing lemma.**
 (Eisner–Konieczny; Byszewski–Konieczny–Müllner; Lovász/de Gois–Hansenne–Gühne/Xu–Schwonnek–Winter theta bound). Still to do: a
 careful, linear write-up checking constants and uniformities, especially (a) the uniform-part error summed over all label
 cells used by the certificate, and (b) the exceptional non-synchronised words.
+
+### Technical checks (a), (b) done: GUARDED CELL RIESZ PRODUCTS give a cell-spread certificate (2026-12-15)
+**Problem found in 1173288.** "Spread the A′ clique dual over full cells" does *not* preserve positivity. Replacing a point mass
+by the uniform measure on its cell changes ŵ completely. So we need a certificate that is cell-spread from the start.
+**Guarded cells.** Fix a label cell Λ ⊂ A′ with top prefix of the form w·1 (the guard bit). For scales j = 1…J choose cells Λ_j
+with this label, valuations v_j and lengths ℓ_j increasing lacunarily: gaps ≥ m + 1 at the bottom, ≥ K + 1 at the top, and all
+periods respected.
+**Sumset lemma (proved).** Every nonzero signed sum z = Σ_j δ_j z_j with z_j ∈ Λ_j (δ ∈ {−1,0,1}^J) lies in ±Λ-type cells of A′.
+Let j₊ be the largest and j₋ the smallest index with δ ≠ 0.
+* Top: the leading digits come from z_{j₊}. Lower terms can borrow, but at most into the guard bit, so the prefix w is kept
+  (borrow lemma) and the length is unchanged.
+* Bottom: the valuation is v_{j₋}, and the odd part ≡ ±u (mod 2^m) because the gaps are ≥ m + 1.
+* Middle-length and period classes: aligned by choosing every scale step a multiple of the lcm of the periods.
+So z lies in a cell with label in A′ (or its negative).
+**Cell Riesz product.** Let μ_j be the uniform probability on Λ_j and p(k) = Π_j(1 + Re μ̂_j(k)) ≥ 0. Expanding, p = 1 + ŵ′ with
+w′ = Σ_{δ≠0} 2^{−#δ} μ_δ (μ_δ = signed convolution), supported on the sumsets, hence on A′. Lacunarity keeps 0 out of every
+nonzero sumset, so the constant term is exactly 1. Mass 2^J − 1. **This is a cell-spread certificate for A′.**
+**Transfer to A.** Put w_A = Σ_δ 2^{−#δ}·(μ_δ·1_A)/d_δ, where d_δ is the limiting A-density of μ_δ's support (positive, since the
+support is in A′). Then ŵ_A = ŵ′ + E with |E(k)| ≤ Σ_δ 2^{−#δ}|⟨(1_A − d)μ_δ/d, e(k·)⟩| ≤ 2^J·η_P. Here η_P bounds the
+correlation of 1_A − d (the a_uni part plus the non-synchronised remainder) with a convolution density times a phase. μ_δ has
+a piecewise-polynomial (tent-type) density of bounded total variation on each cell, so by summation by parts η_P ≪ sup_θ
+|cell Fourier sum of a_uni|/|cell| + (non-synchronised fraction) ≪ P^{−c} + 2^{−c·(scale gaps)} → 0 (BKM Theorem C + the
+synchronisation estimate). This is check (b).
+**Certificate.** w = t·w_A with t = 1/(1 + 2^Jη_P): 1 + ŵ ≥ 1 − t + t(p − 1) − t·2^Jη_P ≥ 0. Mass ≈ 2^J/(1 + 2^Jη_P). Take
+J = ⌊log₂(1/η_P)⌋ → ∞. Then **ϑ(A)/P ≲ η_P^{1−o(1)} + 2^{−J} → 0**, with a power rate in P whenever the scale budget allows
+J ≍ c·log P.
+**Status.** R''(⇐) on 2^a rings: proof complete at the level of a detailed sketch. All steps are proved here or cited
+(BKM Thm C; Eisner–Konieczny for the invertible special case; theta bound). The structure is: theta bound → zoom/labels →
+Bohr set (non-thermal via Bounded Exceptions + Thm 3 + antiperiodicity) **or** guarded cell Riesz product (thermal).
