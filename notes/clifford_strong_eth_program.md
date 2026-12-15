@@ -3167,3 +3167,15 @@ formula c_q(n) = Σ_{ζ^q=1} v(ζ^{-1})^T J M(ζ)ⁿ v(ζ) **exactly** against t
 non-split torus U of a sparse Laurent polynomial with rotating coefficients a_Cζ_C^{mn₁}. Summing over n₁ averages over these
 rotations, which is a **twisted/bilinear** structure that van der Corput in n₁ may exploit, unlike the earlier single-variable
 attempt.
+**Van der Corput in the bilinear form (n₁, n₂): what it gives.** Cauchy–Schwarz in n₁, then expanding in (n₂, n₂′), leaves the
+inner sums Σ_{n₁} ψ(G(n₁,n₂) + G(n₁,n₂′)) = Σ_{y∈μ_q} ψ(Tr h_{n₂,n₂′}(y)), where h is a polynomial of degree < q whose
+coefficients are A_C(n₂,n₂′) = a_C(λ_C^{n₂} + λ_C^{n₂′}) (and the b-terms). Tr∘h is an essentially *arbitrary* Boolean function on
+μ_q (every Frobenius-closed coefficient set occurs), so a single inner sum need not cancel. Only the **average over (n₂, n₂′)**
+can help, and that average is the Gowers U² norm of (−1)^c. That in turn counts the balance of commutation between O and the
+orbits of u_{h₁,h₂} = (1 + M^{h₁})(1 + M^{h₂})v. So the argument is circular unless an independent input controls the U² norm.
+The natural independent input is the **weight-4 codeword count** of the orbit cyclic code (a95e353): U² small ⇔ few solutions of
+M^{t₁}v + M^{t₂}v + M^{t₃}v + M^{t₄}v = 0 beyond the trivial ones ⇔ the code ⟨μ_v⟩ has few weight-4 words. **Next concrete step:**
+count weight-4 multiples of μ_v in F₂[x]/(x^P − 1) using the torus structure (μ_v = product of minimal polynomials of the μ_i).
+A weight-4 word x^{t₁} + … + x^{t₄} vanishing at all μ_i is a 4-term relation among the points (μ_i^t) in the product of tori, which
+can be counted by Weil on the *curve* (only 4 terms, so the degrees are bounded). This finally uses curve Weil bounds where they
+apply.
