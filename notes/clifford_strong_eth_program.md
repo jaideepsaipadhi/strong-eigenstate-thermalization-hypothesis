@@ -3528,3 +3528,34 @@ r → ∞ tori against a product character**. That is an equidistribution questi
 the eigenvalue family" type (Kronecker/Weyl in a product of finite fields). No current exponential-sum technology handles r → ∞
 with |H| ≈ |one factor|². **I stop pushing this here:** the remaining step is genuine new number theory, and it is precisely
 located.
+
+### NEW IDEA: "casting out 2^d − 1" makes Mersenne-type odd rings DIGITAL again (column automaton) (2026-12-15)
+**Idea.** b_j(n) := [y^j]B_n(y) is a 2-D automatic array (Salon's theorem: Σ_n B_n xⁿ is rational in (x, y), so its coefficients
+form a 2-D 2-automatic array, read synchronously digit by digit). On the Mersenne ring q = 2^d − 1:
+ c_q(n) = Σ_{j ≡ 0 (mod 2^d−1)} b_j(n), and j ≡ Σ_k j_k (mod 2^d − 1) for the d-bit blocks j_k of j ("casting out nines" in base 2^d).
+Since n < P ≤ 2^{2d} and deg B_n ≤ ρn, j has O(1) blocks, so the condition is "block sum ∈ {0, 2^d−1, 2(2^d−1), …}" (O(1) values),
+checkable digit by digit with bounded carries. Read the blocks **in parallel** (column i = digit positions i, i+d, i+2d, …),
+guessing the 2-D automaton states at the block boundaries (finitely many). The parity of the number of accepted j is an F₂-linear
+transfer. **Conclusion (sketch):** c_{2^d−1}(n) = ℓ(Π_{i<d} A_{(n_i, n_{i+d})} x₀) with F₂-linear column maps A_b on a space of
+dimension D **independent of d**: a *column automaton* reading the folded digit pairs (n_i, n_{i+d}). This generalises the Lucas
+folding of the rule-60 toy model (10030f2).
+**Test (colrank9.py; trial 5, the moving circuit).** Hankel test: the F₂-rank of the matrix [c(prefix w ⊕ suffix u)] with t prefix
+columns fixed. Random data gives full rank; a column automaton of dimension D gives rank ≤ D, independent of d.
+ d = 7 (q = 127, P = 16383): rank 54/64, 55/64.  d = 9 (q = 511, P = 262143): rank 94/256, 95/256.  d = 11 (q = 2047, P = 4194303):
+ **rank 102/1024, 102/1024.**
+**Far below full rank, and saturating (55 → 95 → 102)**, consistent with a bounded column automaton of dimension ≈ 10². (Trial 13
+at d = 7 had full rank 64/64. Its D is larger than 64; the test at d = 7 is too small to show saturation.) The plain 2-kernel test
+(2230d0c) missed this because the structure pairs digit i with digit i + d, which is not the LSB-sequential order.
+**Consequence: the many-coset problem becomes a finite transfer-matrix problem for Mersenne-type rings.**
+F(k) = Σ_n e(kn/P)(−1)^{c(n)} = ⟨u, Π_{i<d} 𝕄_i(k) w⟩ (with a cyclic boundary trace). Here 𝕄_i(k) = Σ_{b∈{0,1}²} e(k(b₀2^i + b₁2^{i+d})/P)Π_{A_b}
+acts on ℂ^{F₂^D} (bounded size, independent of d), because e(kn/P) factorises over columns. So thermality for **every eigenbasis**
+on q = 2^d − 1 reduces to a **joint-spectral-radius / non-degeneracy condition** on finitely many bounded matrices (Mauduit–Rivat /
+Drmota–Morgenbesser digital-function method): ‖Π𝕄_i(k)‖ ≤ C·γ^d with γ < 4 uniformly in k unless a unimodular invariant structure
+exists. Any such structure is a chain, by the same dichotomy as on 2^a rings. **This is exactly the 2^a-ring machinery, transported to
+Mersenne rings.**
+**Scope.** The same works for q = 2^d + 1 (y^{2^d} = y^{−1}: alternating block sums) and for q = (2^d − 1)/e with e bounded (check
+the block sum mod q with O(e) extra states). For general odd q with large e = (2^d − 1)/q, the divisibility check costs ≍ q states,
+so the column automaton is no longer bounded and the frontier remains.
+**Next.** (i) Write the folding lemma rigorously (Salon + boundary guessing + carries). (ii) Construct the column automaton
+explicitly for one circuit (D ≈ 100 is computable from the Hankel matrix by Berlekamp–Massey / Ho–Kalman-type realisation over F₂).
+(iii) Check the non-degeneracy condition.
