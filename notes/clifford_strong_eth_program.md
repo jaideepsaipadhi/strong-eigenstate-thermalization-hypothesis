@@ -3099,3 +3099,23 @@ directly.
 **Status.** The odd-ring open problem is now pinned to a clean exponential-sum statement in each regime: a sparse polynomial
 with ≈ √Q/log Q structured terms on F_Q^×, or a small-subgroup Kloosterman sum. Both are beyond current technology in general.
 The numerics show square-root cancellation. The weak o(P) form is all that is needed.
+
+### Odd-ring scaling: the commutation signs behave like a RANDOM ±1 sequence (2026-12-15)
+sqrtq.py. Moving chain-window classes 5 and 13, q = 31, 63, 127, 255. Sign sequence (−1)^{c_q(t)} on ℤ_P:
+| q | P | P/q | max_{k≠0}|F(k)|/√P (trial 5 / 13) |
+| 31 | 1023 | 33 | 3.27 / 3.54 |
+| 63 | 8190 | 130 | 4.31 / 5.35 |
+| 127 | 16383 | 129 | 4.49 / 3.86 |
+| 255 | 131070 | 514 | 7.85 / 4.85 |
+Means are ≈ 0 (|mean| ≤ .02). For a random ±1 sequence of length P, max|F| ≈ √(2P ln P), i.e. ratio ≈ √(2 ln P) = 3.7, 4.2,
+4.4, 4.85 for these P. **The observed values match random behaviour** (trial 5 at q = 255 is a little high at 7.85, still
+≪ √P).
+**Consequence (conditional theorem).** If max_{k≠0}|F_q(k)| ≤ P_q^{1−η} for some η > 0 (anything o(P) suffices), then
+Hoffman gives ϑ/P ≲ P^{−η} → 0, so these classes are thermal, with value ≍ q/P from the light-cone window.
+**Open problem, final form (the only remaining gap in the Clifford theory).** For TI Clifford QCAs on odd rings, prove
+max_{k≠0}|Σ_{t∈ℤ_P}(−1)^{c_q(t)}e(kt/P)| = o(P) for moving classes whose orbit length P ≫ q. Numerically the truth is
+O(√(P log P)), as for a random sequence. Equivalently: a sparse structured Laurent polynomial on F_Q^× (many small cosets), or a
+small-subgroup Kloosterman sum (few large cosets), must not correlate with any multiplicative character beyond o(Q).
+**Possible routes, not yet tried.** (a) Average over q: a large-sieve type argument could give the bound for a density-one set of
+odd ring sizes, which is physically adequate (ETH along most system sizes). (b) Exploit the ×2 Frobenius symmetry of the
+exponents e_C (orbits of length d), which turns the sparse polynomial into a trace of a much smaller one over F_{2^d}.
