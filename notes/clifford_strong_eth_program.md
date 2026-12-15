@@ -2283,3 +2283,14 @@ For c(n) = CT ω(v, Mⁿv), n ≤ 48:
 Next: the 2×2 case should be provable by hand. M ∈ SL₂(F₂[y^±]) with palindromic structure; χ_M = t² + τt + 1 with τ = tr M
 palindromic, and the Chebyshev-type recurrence B_{n+1} = τB_n + B_{n−1}. Aim: show the constant-term sequence of a
 palindromic Chebyshev recurrence always vanishes on some sℕ.
+
+### 1-qubit TI Cliffords: the minimal chain step is always 2 or 3 (2026-12-14)
+tmsearch1q_steps.py, run on the same 600 circuits. Of the 311 nonzero sequences, **251 have minimal step 2 and 60 have minimal step 3.**
+No other step occurs. The step-3 examples have tr M = 1.
+**Proved.** Let τ = tr M. M ∈ SL₂ in char 2, so M² = τM + 1.
+* τ = 1 ⇒ M² + M + 1 = 0 ⇒ M³ = I ⇒ c(3k) = CT ω(v,v) = 0, since ω(x,x) = x̄₀x₁ + x̄₁x₀ has zero constant term.
+* τ = 0 ⇒ M² = I ⇒ c(2k) = 0.
+* For any symplectic 2×2 A: A⁻¹ = tr(A)·I + A. Hence ω(v, A²v) = ω(A⁻¹v, Av) = t̄_A·ω(v,Av) + ω(Av,Av), which gives the
+  **reduction c(2k) = CT[ D_k(τ) · B_k ]**, where D_k(τ) = tr M^k is the Dickson polynomial (palindromic).
+**Remaining lemma (1-qubit case of R1).** For τ ≠ 1: CT[D_k(τ) B_k] = 0 for every k. The data says this always holds. Proving it
+would show that 1-qubit TI Cliffords have no Thue–Morse-type classes: every nonzero class is chain-type with step 2 or 3.
