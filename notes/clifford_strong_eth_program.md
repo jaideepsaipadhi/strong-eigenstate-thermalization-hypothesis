@@ -2357,3 +2357,26 @@ start < 64; q = 16, 32, 64, 128. Max |G| for q = 16→128:
 "no chain ⇒ thermal" is not established for them. **These 5 moving 1-qubit classes are now the sharpest open test of R1.**
 Next: compute their actual ring value directly (the light-cone/value functional used for Theorem 3) for q = 16…128. A value
 → 0 means thermal via a new mechanism; a value bounded below means a genuine third regime and R'' is false as an iff.
+
+### NEW IDEA: a Lovász-theta thermalization certificate (replaces pumping) (2026-12-14)
+**Lemma (de Gois–Hansenne–Gühne, arXiv:2207.02197; Xu–Schwonnek–Winter, arXiv:2308.00753).** For Pauli strings S_i with
+anticommutation (frustration) graph G and any state ρ: Σ_i ⟨S_i⟩²_ρ ≤ ϑ(G).
+**Corollary (value bound).** Let O have exact orbit O, O_1, …, O_{P−1} under U on the ring, with P strings, distinct up to
+sign. The diagonal-ensemble average is Ō = (1/T) Σ_t ±O_t, with T a multiple of P, so each string has |coefficient| ≤ 1/P. By
+Cauchy–Schwarz, for every state ⟨Ō⟩ ≤ (1/P)·√P·√ϑ(G_P), i.e.
+  **‖Ō‖ ≤ √(ϑ(G_P)/P),**
+where G_P = Cayley graph on ℤ_P with connection set {d : c(d) = 1}. For Cayley graphs on abelian groups, ϑ is a **linear
+program** over even functions f on ℤ_P: maximize Σ_d f(d) subject to f(0) = 1, f(d) = 0 where c(d) = 1, and f̂ ≥ 0
+(Delsarte/Schrijver symmetrization). So the certificate is exact and cheap.
+**Consequence.** O is thermal along the 2^a rings if ϑ(G_{P_q})/P_q → 0. Conversely, a chain step s gives an independent set of
+size P/s, so ϑ ≥ P/s. **So the R'' dichotomy becomes: chain step ⇔ ϑ(G_P) = Θ(P); no chain ⇔ ϑ(G_P) = o(P)** (the second is
+conjectured, and is now the precise statement to prove). Pumping cliques were just one way to bound ϑ from above; theta is the
+natural certificate.
+**Computation (all 7 moving 1-qubit classes, q = 16 → 256, P up to 768):** √(ϑ/P) decreases for every one:
+ 26: .51 .34 .33 .26 .24   41: .58 .31 .34 .23 .22   106: .54 .35 .32 .25 .20   119: .43 .35 .29 .23 .19   137: .50 .35 .33 .27 .26
+ controls 71: .35 .35 .27 .26 .19   181: .50 .35 .25 .25 .22
+The decay is roughly ϑ ~ P^{0.5–0.6}, and the 5 "unpumped" candidates behave like the pumped controls. **They are thermal; no
+third regime is visible.** (Hoffman's bound is too weak here and stays at ≈0.35; the LP for theta is needed.)
+**Next (the theorem to prove).** For a 2-automatic ±commutation sequence c on ℤ_P with no uniform chain step, ϑ(Cay(ℤ_P, c^{-1}(1)))
+= o(P). Route: the LP dual is a nonnegative Fourier certificate. Use the Cartier/automaton self-similarity of c to build dual
+certificates recursively in q (a "renormalized Delsarte LP"). This would prove R''(⇐) in full, for all circuits at once.
