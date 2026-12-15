@@ -4266,3 +4266,25 @@ where the effective observable is multiplied by the Dickson value D_h(τ) ∈ B 
 - (b) an iteration of the van der Corput identity that loses only a constant factor per step instead of squaring.
 
 Step (b) is purely operator-theoretic. It is the next thing to try, since it avoids number theory entirely.
+
+## Round 3: lossless iteration (b) and spectral gap (a) (2026-12-15)
+
+**(b) Hecke-algebra form.** Since U^n W(x) U^{−n} = ±W(Λ^n x),
+  Ō_x Ō_y = E_h ε_h(x, y) Ō_{x + Λ^h y}.
+So span{Ō_x} is the Hecke algebra 𝔄 of H-orbits on the symplectic space V = span(Hx), under twisted convolution. ‖Ō_x‖ is the operator norm of the orbit indicator in 𝔄.
+- If (Heis(V) ⋊ H, H) were a Gelfand pair, i.e. 𝔄 were commutative, ‖Ō_x‖ would equal max over spherical functions |φ(x)|, and an iteration would be lossless.
+- But 𝔄 acts on U-eigenspaces of dimension 2^N/P. It is generically **noncommutative** (full matrix blocks), so no spherical-function diagonalisation exists.
+- The Schatten-2m norms of the orbit indicator reproduce exactly 2^r·E_{2m}/P^{2m} (r = rank of ω on V), i.e. the moment route.
+- **Conclusion:** every norm-iteration inside 𝔄 either squares (van der Corput / triangle) or reduces to moments. A lossless iteration would need 𝔄 to be (nearly) commutative, which it is not. Route (b) is closed.
+
+**(a) Spectral gap via the Dickson identity.** In characteristic 2,
+  D_h D_{h'} = D_{h+h'} + D_{h−h'}   (D_h := Λ^h + Λ^{−h}),
+which ties multiplicative and additive structure on the step set S = {D_h(τ)}. Suppose |E_h χ(D_h)| > 1 − η for some χ ≠ 1 on B^× = Π_C F_{2^d}^×. Then D_h ∈ aK (K = ker χ) for a (1 − O(η))-fraction of h. The identity then gives k₁ + k₂ = a k₃ solvable with k_i ∈ K for most pairs.
+- All character orders are odd (≥ 3), so K has index r ≥ 3. But K can have **small index with full coordinate projections**. In that case K + K covers everything and the identity yields no contradiction.
+- A contradiction needs index r ≥ |B|^c, i.e. small K, which is again the small-subgroup regime.
+- So the gap is easy for "large" characters and open for low-order characters spread over many coordinates. Those are exactly characters χ = Π_C χ_C whose restriction to the orbit is nearly constant. That is a multiplicative version of the same rank-one-in-high-rank problem.
+
+**Overall verdict after three rounds of direct attack.**
+- Tried: character sums, incidences, moments/codewords, global units mod 2O_L, 2-adic coincidences, cliques, van der Corput, the Hecke algebra, and random-walk gaps.
+- Every route terminates at the same object: **a rank-one subgroup H = ⟨Λ⟩ of size |ambient|^{1/e}, tested against additive or multiplicative characters of the ambient product ring**. No method I can construct produces cancellation there without new input specific to the curve λ² + τλ + 1.
+- DH-C remains the single open conjecture of the odd-ring theory. It is strongly supported numerically: there are no outliers in 160 classes, and ω ≍ log P.
