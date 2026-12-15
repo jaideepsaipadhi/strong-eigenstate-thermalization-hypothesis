@@ -2421,3 +2421,21 @@ anticommutations at both residues mod 2 on the sublattice, which lets one multip
 c_{2q}(2d) = c_q(d). Step (b) must be redone with the Cartier-twisted relation: c_{2q}(2d) is the commutation for the Cartier
 image state of v on ring q. Monotonicity then holds over the finite family of automaton states (max of ϑ/P over states), which
 suffices.
+
+### Compactness reduction of R''(⇐) to a 2-adic Turán/Delsarte problem (2026-12-14)
+Let θ_a = max over automaton states σ of ϑ(G_{a,σ})/P_a. By Lemma S and Cartier descent (each state's even-time sublattice
+sequence is the ring-q sequence of a successor state), **θ_{a+1} ≤ θ_a**. So the limit θ* exists. Suppose θ* > 0.
+**Limit object.** Take primal optimisers f_a: positive definite, f_a(0) = 1, |f_a| ≤ 1, f_a = 0 on A_a. The normalised measures
+ν_a = P_a^{−1} Σ_x f_a(x) δ_x on ℤ_{P_a} → ℤ₂ (× odd part) have density ≤ 1 and total ≥ θ*. A weak-* limit is
+**g·Haar with g ∈ L^∞, |g| ≤ 1, g positive definite, ∫g ≥ θ* > 0, and g = 0 a.e. on the limit anticommuting set A_∞.**
+For every open subgroup U = 2^bℤ₂: ∫_U g = [ℤ₂:U]^{−1} Σ_{χ⊥U} ĝ(χ) ≥ ĝ(0)/[ℤ₂:U] > 0. So **every subgroup 2^bℤ₂ meets the
+zero set C_∞ in positive measure.** This is necessary for a chain but weaker than one.
+**The remaining statement (2-adic Turán problem for regular sets).** If C ⊂ ℤ₂ is a symmetric set cut out by a finite automaton
+(reading 2-adic digits) and carries a bounded positive-definite density g with ∫g > 0, then C ⊇ 2^bℤ₂ for some b, i.e. a chain
+step 2^b (×odd).
+* This is false for arbitrary measurable C (Steinhaus-type examples), so finite-stateness must be used.
+* Plan: the automaton partitions ℤ₂ into finitely many self-similar pieces. Averaging g over the digit-shift semigroup (as an
+  ergodic average) produces a p.d. g′ that is *constant on automaton cells*. A p.d. function constant on cells of a
+  2-automatic partition is a finite-dimensional object: its Fourier coefficients satisfy the transfer-matrix recurrence. Show
+  that such a g′ with ∫g′ > 0 and g′ = 0 on A forces the cell of 0 to contain a subgroup.
+* Thue–Morse is consistent with this (ϑ/P → 0 numerically, so no such g exists there).
