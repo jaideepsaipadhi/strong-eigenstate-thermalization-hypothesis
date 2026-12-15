@@ -62,3 +62,12 @@ automatic).
 (max Fourier ≈ √(2P ln P), U² = (3/P)^{1/4} to 5%). Every internal averaging closes back onto the same sum.
 **Numerical support.** m = 2: 18+ circuits; 1-qubit moving/odd-ring families; m = 3: 66 classes (reflection-symmetric ⇒ chains,
 including odd step 7; broken reflection ⇒ decay).
+
+**Update (later 2026-12-15): odd rings.**
+* *Arithmetic (Hecke) strong ETH, all odd rings, all circuits and strings:* ‖O_𝒞‖ ≲ Π_C(2^{1−d_C/2})^{1/2}, proved by factorising over
+  cyclotomic cosets and applying Weil to twisted Kloosterman sums on **full** tori (the char-2 Kurlberg–Rudnick). The only
+  exception is when every coset is degenerate (a Kelmer-type invariant isotropic structure).
+* *Strong ETH for all eigenbases* whenever the orbit fills a square-root share of the translation-extended Hecke group
+  (P ≫ q·Π_C 2^{1+d_C/2}); covers few-coset rings, moving or static.
+* *Open:* all eigenbases on many-coset rings. This is a multilinear small-subgroup sum over a cyclic subgroup of a product of r ≍ q/d
+  tori: a char-2 multidimensional quantum-cat-map problem.
