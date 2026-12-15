@@ -2731,3 +2731,19 @@ window-aware (the LP finds one; Hoffman does not).
 mixed case (178e9d0 / 5ddb18a) is needed for Clifford too. The right certificate is a *multiscale* weight (Lemma W_fs style)
 times the uniform part, i.e. the averaged borrow-clique hybrid. Next: extract the LP's optimal dual weight for trial 41 and read
 off its shape (is it concentrated on a leading-digit cell / clique-like?). That will show which certificate class to prove.
+
+### Optimal dual certificate for trial 41 (q = 256, P = 768) (2026-12-15)
+dual41.py solves the dual LP directly: maximise Σ w subject to supp w ⊂ A, w even, 1 + ŵ ≥ 0. It gives mass 19.4, so
+ϑ/P = 1/(1 + mass) = 0.049, matching the primal (LP duality is tight, as expected for Cayley graphs).
+**Shape.** 147 nonzero weights (132 positive, 15 negative). It is **not** clique-like or Riesz-like. Two components:
+* **short range:** d = 1, 4, 5, 6, 28 (weights .15–.25), small differences in A;
+* **ring-scale band:** d/P ∈ [0.20, 0.41] (e.g. 155, 159, 160, 208, 209, 214, 220, 237, 242, 261, 265, 270, 287, 309, 314), with
+  weights .12–.26, spread fairly evenly. The band sits around the dense region of A near 3P/8 that produced the k = 4 negative
+  coefficient. The band weights *add* positive Fourier mass at k = 4 and cancel the dip.
+**Reading.** The certificate is a **two-scale** object: a local Fejér-type piece plus a smooth ring-scale bump whose Fourier
+transform fills in the low-frequency negative lobes. The proof ansatz for the mixed / forward-synchronising Clifford case should
+therefore be
+  w = ε₁·1_A·K_short + ε₂·1_A·Φ(x/P),
+with K_short a Fejér kernel and Φ a smooth bump on the window band, chosen so that the k-small Fourier mass of the second term
+offsets the structured negative coefficient of the first. The uniform part is handled spectrally in both. This replaces the
+borrow-clique hybrid for Clifford, which avoids the dilation obstruction of 178e9d0, since no long dilations appear.
