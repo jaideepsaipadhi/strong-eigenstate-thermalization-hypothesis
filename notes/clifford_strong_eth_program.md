@@ -4108,3 +4108,35 @@ This is a Skolem–Mahler–Lech-type statement for a cyclic orbit meeting a sub
 - Its failure mode is exactly the known non-thermal mechanism (chains).
 
 Next: count n with M^n v ∈ U for U isotropic, using the Frobenius/Cartier structure. If M^n v ∈ U then M^{2n} v ∈ F(U), the Frobenius twist on Laurent coefficients. Combine with the Theorem S''-style K-invariance bootstrap to show that a large incidence set forces U to contain a nonzero M^s-invariant subspace for some bounded s.
+
+## Approximate-chain rigidity: algebraic model, and why it meets the same wall (2026-12-15)
+
+**Model.**
+- Identify the Krylov space W with the ring R (|R| = 2^w, w ≈ 2(q−1)). Under this identification M acts as ×Λ and v ↦ 1.
+- The symplectic form is ω(x, y) = Tr(β(x̄y + xȳ)), where bar is the involution with Λ ↦ Λ^{−1}. This is consistent with c(b−a) = ω(Λ^a, Λ^b).
+- A commuting subfamily {Λ^a : a ∈ A} spans an isotropic U, so dim U ≤ w/2.
+- The orbit is H = ⟨Λ⟩ with |H| = P = |R|^{1/e+o(1)}.
+
+**Structured isotropics are harmless.** Let R₀ = {r̄ = r}. Then u·R₀ is isotropic, since x̄y + xȳ = |u|²(kk' + kk') = 0. But Λ^n ∈ uR₀ ⇔ Λ^{2n} = u/ū, which for P odd has at most one solution. More generally, isotropic subrings of the bar-fixed part meet H only in {1}.
+
+**Incidence identity.** Let D = U^⊥ (functionals), |D| = 2^{w−dim U} ≥ 2^{w/2}, and S_c = Σ_n (−1)^{c(Λ^n)}. Counting zeros coordinatewise gives
+  **|H ∩ U| = (P + Σ_{c∈D∖0} S_c)/|D| ≤ P·2^{−w/2} + max_{c≠0}|S_c|.**
+Here P·2^{−w/2} < 1 for e ≥ 3. So rigidity (|H ∩ U| ≤ P^{o(1)}) follows from exponential-sum bounds over H.
+
+The averaged version is circular: Σ_{c∈D}|S_c|² = |D|·Σ_y |H ∩ (y+U)|². So **approximate-chain rigidity and DH-C are equivalent up to averaging**. Changing from sums to incidences does not move the |R|^{1/e} small-subgroup barrier.
+
+The only extra structure rigidity has over a general subspace incidence is **isotropy relative to a translation-invariant form**: A − A ⊂ Z(c). Any argument that ignores it reduces to DH-C.
+
+**Conclusion of the DH-C attack (this session).**
+1. Settled:
+   - bounded index (Theorem B'', modulo Poonen-gap orbit sizes);
+   - e = 1 short orbits (S, S', S'', V);
+   - near-chains (1/R law);
+   - pairwise conditions uniform in ν (AN ⇐ AN₀).
+2. Empirical: weak DH-C holds with ω ≈ 0.6·2log₂P, i.e. ‖Ō‖² ≲ 1/d.
+3. The open core, in its sharpest form:
+   > For H = ⟨Λ⟩ ⊂ F_Q^e with pairwise non-resonant coordinates and no subfield trap, max_{ξ≠0}|Σ_{x∈H} ψ(Tr ξx)| = o(|H|), uniformly as e → ∞.
+
+   Equivalently: H meets every half-dimensional isotropic subspace in |H|^{o(1)} points. All three routes (multilinear BSG, clique counting, subspace incidences) reduce to this.
+
+   Known technology (Bourgain, BGK, BC) needs |H| ≥ |R|^δ with δ fixed. **This is the new number theory the full odd-ring classification requires.** The natural extra input is the translation-invariant (Cayley) structure of the isotropy condition. That is the place a new idea would enter.
