@@ -4048,3 +4048,33 @@ i.e. **strong ETH in every eigenbasis**. The hypothesis P ≥ Q^δ is the only c
 - But ν(q) ≥ τ(q) − 1 grows with the number of divisors. So for typical composite q we are in the large-ν regime, which is the DH-C regime proper.
 
 **(5) DH-C (ν → ∞) — the true frontier.** It needs Lemma M_ν uniformly in ν ≍ q/d. Both BC's ε(κ₀), with κ₀ < δ/(20ν), and Bourgain's (δ/r)^{Cr} collapse there. No known sum-product technology controls ν ≍ field size/log terms. The pairwise reduction (AN ⇐ AN₀ by second moment) is ν-independent, so the loss is entirely in the BC multilinear step. **A ν-uniform version of BC Thm 3.1 for orbits whose coordinates are pairwise non-resonant is the precise statement to prove.**
+
+## Attack on DH-C: three reformulations, one genuine weakening (2026-12-15)
+
+**R1. DH-C is a small-subgroup problem in a product ring.** Write
+  R = (F_2[Z]/Φ_q)[Λ]/(Λ² + τΛ + 1) ≅ F_Q^e (Q = 2^{2d}),
+so that c(n) = Tr_{R/F_2}(βΛ^n). The orbit H = ⟨Λ⟩ has |H| = P ≤ Q·O(1) = |R|^{1/e+o(1)}. Every coordinate projection of H is large. DH-C asks for cancellation in Σ_{x∈H} ψ(Tr βx)χ(x) for a subgroup of relative size |R|^{1/e}, with e → ∞.
+- Bourgain ("Z_q^*, q arbitrary", J. Anal. 2005) and BC need |H| ≥ |R|^δ with δ fixed. Our δ = 1/e → 0. This is the exact point of failure.
+- After reduction, the obstruction is **not** pairwise: AN ⇐ AN₀ holds uniformly in ν. The failure is purely the δ = 1/e scaling inside the multilinear BSG step.
+
+**R2. DH-C is far stronger than ETH needs: the clique criterion.** The clique lemma (ϑ/P ≤ 1/ω for a vertex-transitive G_P) gives
+  **‖Ō‖² ≤ 1/ω(G_P),**
+where ω is the largest set of *mutually anticommuting* Paulis in the orbit {U^n v U^{−n}}.
+- An anticommuting family on N qubits has size ≤ 2N + 1. So ω ≤ 2qm + 1, and the best this route gives is ‖Ō‖² ≳ 1/q. That is plenty.
+- **Weak DH-C:** ω(G_P) → ∞ along odd q. This alone implies strong ETH in every eigenbasis, at rate 1/ω.
+- Random-model prediction: ω ≈ 2 log₂ P ≈ 2q. This matches the anticommuting-family ceiling, which is consistent with the numerics max|F| ≈ √(2P ln P).
+
+**R3. What weak DH-C needs analytically.** Count k-cliques by Π_{i<j}(1 + (−1)^{c(n_j−n_i)})/2 over (n_i) ∈ Z_P^k. Expanding over edge sets E ⊆ K_k gives the sums
+  Σ_{x∈H^k} ψ(Tr β Σ_{(i,j)∈E} φ(x_j/x_i)), with φ(x) = x + x^{−1}.
+- **Forests E:** the sum factorises into one-point sums Σ_{y∈H} ψ(Tr βφ(y)) = (density bias of S)·P. These are harmless as long as c is not almost constant, which holds by Bounded Exceptions.
+- **E containing a cycle:** the triangle gives **Σ_{x,y∈H} ψ(Tr β(φ(x) + φ(y) + φ(xy)))**. This is a Diffie–Hellman-triple sum (x, y, xy) over H × H — the structure studied by Canetti–Friedlander–Shparlinski and by Bourgain (GAFA 2005, "Diffie–Hellman distributions"). Longer cycles give multilinear DH sums.
+- So **weak DH-C ⇐ a saving o(1)·P^{k−r} for cyclic DH sums of every fixed cycle rank r**, for each fixed k. This is weaker than DH-C in two ways:
+  1. only o(1), not a power, is needed;
+  2. k is fixed while q → ∞, so only finitely many sum shapes are needed for each target clique size.
+- But these sums still range over H^k with |H| = |R|^{1/e}. The small-subgroup obstruction R1 persists. The gain is in the form of the sums and the strength of saving needed, not in the size regime.
+
+**Honest status.** DH-C is not proved. The precise open statement is now one of the following:
+- **(DH-C)** a power saving for one-point sums over H ⊂ F_Q^e, |H| = |R|^{1/e}, with pairwise non-resonant coordinates (enough for everything, including rates); or
+- **(Weak DH-C)** o(1) savings for cyclic DH sums over H^k, k fixed. This suffices for strong ETH, at rate 1/ω.
+
+**Next concrete step.** Weak DH-C for k = 3 gives ω ≥ 3 and hence only ‖Ō‖² ≤ 1/3, which proves nothing toward ETH. A **growing** k is needed, i.e. uniformity of the cyclic-sum saving in k up to k → ∞ slowly. A cheaper route to growing ω is explicit algebraic construction: anticommuting families built from Galois/Frobenius structure. For example, look for n_i with λ^{n_i} in a coset of a small subfield, where Tr β(x/y + y/x) is constant on pairs. That would bypass the analysis entirely, and it is the thing to try next.
