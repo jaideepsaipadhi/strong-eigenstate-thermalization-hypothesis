@@ -4364,3 +4364,23 @@ with R_min the least order of a twisted ratio over within-level and cross-level 
 - Dilated classes go on the exceptional list. They reduce to the base class g on the ring q/m, which is handled by induction on q.
 
 The exceptional list for Theorem C is now: glider, periodic, reflection-symmetric, subfield-trapped, and dilated (reduces to the smaller ring).
+
+## Composite-level Theorem V: closing the Theorem C bookkeeping, unconditionally (2026-12-15)
+
+Fix a level δ | q with bounded index e_δ, so d := d_δ = φ(δ)/e_δ ≥ δ^{1−ε}. Let K = ⟨2⟩ ≤ (Z/δ)^×, and let K^⊥ be the e_δ characters mod δ that are trivial on K.
+
+**(i) Small coset representatives, any modulus.** n lies in the coset uK iff χ(n) = χ(u) for all χ ∈ K^⊥. Then
+  #{n ≤ x : n ∈ uK} = (1/e)Σ_{χ∈K^⊥} χ̄(u) Σ_{n≤x} χ(n).
+Each nonprincipal χ is induced from a primitive character of conductor r | δ. Burgess with r = 2, valid for **every** modulus, gives Σ_{n≤x} χ(n) ≪ x^{1/2} r^{3/16+ε}. Removing the condition gcd(n, δ/r) = 1 costs δ^ε. So every coset of K contains some u ≪ δ^{3/8+ε}. No cube-free hypothesis is needed. The exponent is 3/8 instead of 1/4, and that is still < 1/2.
+
+**(ii) Exponent set without primes, and without GRH.**
+- Theorem V needs exponents n ∈ K, so that ζ^n is a Frobenius conjugate. It also needs n ≤ N = d^{1/2} with small pairwise gcds, so that each AS class has private poles.
+- Primes in K below δ^{1/2} would need GRH. **Note: the prime-q, bounded-e case of Theorem B'' tacitly used this too.** The following replaces it in both places.
+- Let J be the N^ε-rough integers in K ∩ [N/2, N]. The fundamental lemma of the sieve, with level N^{ε²}, combined with (i) on intervals of length N = δ^{1/2+o(1)} > δ^{3/8+ε}, gives |J| ≍_ε N/(e log N).
+- Each n ∈ J has ≤ 1/ε prime factors. Choose J' ⊂ J greedily and pairwise coprime. Each choice excludes ≤ (1/ε)N^{1−ε} elements, so |J'| ≥ c_ε N^ε/(e log N).
+- **Private poles.** For I ⊂ J' pairwise coprime, the bad count is ≤ 2D|I| < n*. The AS independence and the flip argument then go through as before.
+- **Counting.** Distinct powers number ≥ C(|J'|, T) with T = η log d. This is ≥ (N^ε/(eT log N))^T = exp(δ_ε (log d)²).
+
+**(iii) Fibre product (accidental resonances at level δ).** Take u ≪ δ^{3/8+ε} from (i). The degree bound is 2^{2T}·4T·N·u·D ≤ d^{1/2+3/8+2ε+2η} < d for η, ε small. The rest is as in the prime case.
+
+**Result.** Theorem V and its fibre-product version hold **unconditionally** at every level δ with bounded index. Theorem C is therefore complete, modulo the stated Poonen-gap orbit hypothesis. Theorem B'' (prime q, bounded e) no longer needs GRH for the exponent set.
