@@ -3408,3 +3408,31 @@ So c(n) = c₁(n) + Tr(αx + βx^{s−1}): a **binomial sum over a subgroup with
 | static, many cosets | open: separable two-torus sums with many terms |
 | moving, single coset | reduced to a Bourgain–Mordell binomial over a subgroup (char 2) |
 | moving, many cosets | open: the sparse algebraic core |
+
+### Literature map: the odd-ring core IS the quantum-cat-map equidistribution problem, in characteristic 2 (2026-12-15)
+* **Dictionary.** A TI Clifford QCA on an odd ring is a translation-symmetric symplectic linear map of F₂^{2q} = (F₂[y]/(y^q − 1))^{2m},
+  i.e. a *multidimensional quantum cat map* over F₂ (Hannay–Berry type quantisation with N = 2 per mode). The torus decomposition
+  (split / non-split, 22044f0) is exactly the cat-map structure A mod p acting on F_p² ≅ F_{p²} (split or non-split Cartan).
+* **Garaev–Rudnick–Shparlinski** (arXiv:2309.11887) study S(a,h;p) = Σ_x e_p(Σ a_i h_iˣ), i.e. sparse-polynomial sums with exponents
+  growing with p, *explicitly as models for the sums in the quantum cat map*. They note that Weil fails and that Bourgain gave a
+  nontrivial bound, and they prove power savings **after averaging over parameters**. Our core Σ_n ψ(Tr Σ_ζ a_ζ μ_ζⁿ) is the
+  characteristic-2, many-term (t ≍ q/d) version of S(a,h;p).
+* **Bourgain**, Mordell revisited (JAMS 18 (2005)) and C. R. 339 (2004): power saving for t-sparse sums over F_p under
+  essentially optimal exponent conditions, **t fixed**. This applies to our single-coset moving binomial (t = 2), *if* transferred
+  to F_{2^n} (sum-product over finite fields with subfield obstructions: Bourgain–Katz–Tao; Bourgain–Chang).
+* **Kelmer** (Annals 171 (2010)): for symplectic linear maps of the multidimensional torus, arithmetic QUE holds, and super-scars
+  exist *only* when there are invariant rational isotropic subspaces. **Our chain classes play the role of Kelmer's invariant
+  isotropic subspaces** (commuting chain ⇔ isotropic, U^s-invariant span), and our thermal classes play the role of his QUE side.
+  Kelmer works with Hecke eigenbases (arithmetic symmetry). Our strong-ETH-for-all-eigenbases is the harder, *non-arithmetic*
+  version, which for the 2-d cat map is known to fail along short-period sequences (Faure–Nonnenmacher–De Bièvre scars). In our
+  setting short periods give chains (non-thermal), consistent with that.
+**Consequences for the attack.**
+1. The single-coset moving case is the char-2 analogue of 2-d cat-map equidistribution with orbit ≥ Q^ε. Bourgain's
+   cat-map/subgroup machinery (sum-product in F_{2^n}, avoiding subfield concentration) is the right tool. **Target:** a
+   char-2 Bourgain–Mordell bound for Σ_{x∈H} χ(x)ψ(Tr(αx + βx^{s−1})), |H| ≥ Q^ε.
+2. The many-coset case is a multidimensional cat map with the many-term sparse sum. Even in characteristic 0, the known results
+   (Kelmer) need arithmetic (Hecke) averaging. A Hecke-type averaging is the natural *external family* we were missing: the
+   symmetries of F₂[y]/(y^q − 1) commuting with M (the centraliser of M in the unit group) act on eigenspaces, and averaging over
+   them is the char-2 Hecke trick. **Next concrete step:** identify the Clifford "Hecke group" (centraliser of M in GL(F₂^{2q}),
+   e.g. polynomials in M and translations, plus the Frobenius y ↦ y²). Then test whether strong ETH for *Hecke-symmetric*
+   eigenbases is provable by Kelmer's method, as a proved weaker statement.
