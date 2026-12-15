@@ -2642,3 +2642,22 @@ A = {x or −x has leading binary digits w}, ϑ/P for a = 5…10:
 Proof idea: build the dual weight as a sum over shells, w = Σ_j ε_j·1_{A∩S_j}·(Fejér at scale 2^j), with ε_j chosen so that the
 negative lobes of shell j are dominated by the positive Fejér bump at k ≈ 0 of the coarser shells (a multiscale/Littlewood–Paley
 positivity argument). The mass then grows like the number of shells ≈ log P. This would give ϑ/P ≲ 1/log P, possibly better.
+
+### Lemma W_fs PROVED (pure forward-synchronising case) via a leading-digit "borrow clique" (2026-12-15)
+**Lemma (clique ⇒ theta).** If K ⊂ ℤ_P is an anticommuting clique (all nonzero differences in A), then w = (1_K * 1_{−K} − |K|δ₀)/|K|
+is a dual certificate (1 + ŵ = |1̂_K|²/|K| ≥ 0) of mass |K| − 1. Hence **ϑ/P ≤ 1/|K|.**
+**Lemma W_fs.** Let A ⊂ ℤ_P be symmetric. Suppose there are a binary word w, a period p and a residue r such that every x with
+bit-length ℓ(x) ≡ r (mod p) whose leading digits are w lies in A. Then ϑ/P ≤ (|w| + p + 1)/(log₂P − O(1)) → 0.
+*Proof.* Put g = (w, 1, 0^m) in binary, with m chosen so that ℓ(g) ≡ r (mod p). Let L be a multiple of p with L ≥ ℓ(g), and
+K = {g·2^{iL} : 0 ≤ i < J}, J ≈ (log₂P − ℓ(g))/L, so all elements and differences are < P/2. For i < j, the difference
+x = g·2^{iL}(2^{(j−i)L} − 1) = 2^{iL}(g·2^{dL} − g). The binary expansion of g·2^{dL} is w 1 0^m 0^{dL}. Subtracting
+g < 2^{dL} borrows exactly from the marked "1", giving leading digits **w 0 1^m …**. So the leading digits are still w. The bit
+length is ℓ(g) + (i+d)L ≡ r (mod p). Hence x ∈ A, and −x ∈ A by symmetry. So K is a clique of size J. ∎
+**What it covers.** Every forward-synchronising cell (prefix cylinder at a residue class of scales) inside A gives a clique of
+logarithmic size. In particular the leading-digit sets of 00ed2cd are thermal with ϑ/P ≲ 1/log P. (The data decay faster;
+cliques are not optimal certificates.)
+**Remaining: the MIXED case.** When the cells are not pure (1_A = a_str + a_uni with a_uni ≠ 0 on the cell), exact cliques fail.
+Planned hybrid certificate: w = ε·1_A·(1_K * 1_{−K}), the Schur product of the indicator with the clique kernel. Its structured
+part is d·|1̂_K|² ≥ 0. Its uniform part needs Σ_{x ∈ K−K} mult(x)·a_uni(x)·e(xθ) = o(|K|²·…) uniformly in θ, i.e. a_uni must not
+correlate with the Riesz-type weight on K − K. K − K is a J-dimensional "2-power GAP", so one expects Gowers U^{J+1}-type control.
+BKM's *high* uniformity (all orders, power saving) may suffice if J grows slowly (J ≈ log log P suffices for ϑ/P → 0). To check.
