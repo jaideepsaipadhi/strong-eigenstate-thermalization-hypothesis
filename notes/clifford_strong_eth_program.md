@@ -2439,3 +2439,24 @@ step 2^b (×odd).
   2-automatic partition is a finite-dimensional object: its Fourier coefficients satisfy the transfer-matrix recurrence. Show
   that such a g′ with ∫g′ > 0 and g′ = 0 on A forces the cell of 0 to contain a subgroup.
 * Thue–Morse is consistent with this (ϑ/P → 0 numerically, so no such g exists there).
+
+### Random-automaton test of the theta dichotomy: the right notion of chain is "almost everywhere" (2026-12-14)
+* theta_valuation.py: c(d) = [v₂(d) odd] and c(d) = [v₂(d) even] (no chain step) have ϑ/P = .25 → .031 (≈ P^{−1/2}). Thermal, as
+  conjectured.
+* theta_automata.py: 120 random LSB automata (2–4 states), symmetrised AND/OR on ℤ_{2^a}, a = 6, 8, 10. There are **12 cases
+  with no exact chain step and ϑ/P not → 0**. Some stay at exactly 0.5 (e.g. T = [[1,0],[1,0]], out = [1,0], AND, where
+  c = 1_{P/2}). Others decay slowly (.41 → .32 and .39 → .35).
+**Diagnosis.** In these cases c is driven by the *top* digits, i.e. the ring-scale points P/2, P/4, … (a fixed finite digit
+pattern at the MSB end). The anticommuting set has density → 0, but it hits every subgroup sℤ_P at a ring-scale point, which
+kills the exact chain. **So "exact chain ⇔ ϑ = Θ(P)" is FALSE as an abstract statement.** The correct statement is
+measure-theoretic. In the 2-adic limit these exceptional sets are null, g ≡ 1 a.e. is admissible, and the zero set contains a
+subgroup a.e.
+**Corrected conjecture (theta form of R'').** ϑ(G_P)/P → 0 ⇔ there is no **a.e.-chain**, i.e. no s with
+density{k : c(sk) = 1} → 0 along the rings.
+**Link to the Clifford theory.** This is exactly the role of the already-proved **Bounded Exceptions** lemma (dead-subspace
+quotient) and the **antiperiodicity clause**: they say the ring-scale exceptions of a Clifford chain are finitely many shifted
+copies whose sign is controlled by ε₀. So for Clifford circuits, a.e.-chain = R'' chain modulo Bounded Exceptions, and
+antiperiodicity decides whether those exceptional points flip Ō to zero. The full R'' then reads:
+ **thermal ⇔ (no a.e.-chain) or (a.e.-chain but antiperiodic).**
+The 2-adic Turán statement of entry eea00a1 is the correct target in this a.e. form. The new random-automaton cases are not
+counterexamples to it: their limit zero sets contain 2^bℤ₂ up to null sets.
