@@ -3510,3 +3510,21 @@ condition on the string.
 **(3) Remaining open problem (final form).** Arbitrary eigenbases, many cosets (∏_C 2^{d_C/2} ≫ P). Equivalently: cancellation in
 Σ_{h∈H} Π_C φ_C(h_C) over a cyclic subgroup H ≅ ℤ_P of a product of r ≍ q/d full tori, where each φ_C is a Kloosterman character.
 This is a *multilinear* small-subgroup problem in a product of fields (Bourgain-type, product setting), with r → ∞.
+
+### gkc on the multilinear many-coset sum (2026-12-15)
+Target: Σ_{n∈ℤ_P} e(kn/P)·Π_C φ_C(h_Cⁿ) = o(P), with h_C = (ζ_C^m, λ_C) and φ_C Kloosterman characters on full tori, r ≍ q/d factors.
+1. **Partial completion / Cauchy–Schwarz to isolate a pair of cosets: killed.** H ≅ ℤ_P has |H| ≤ Q ≈ |T_C|², so the projection to
+   any pair T_{C₁} × T_{C₂} is at most bijective. Isolating a pair leaves the other r − 2 factors bounded only by 1, which gives a
+   trivial bound.
+2. **Van der Corput / U² (fourth moment): killed (circular).** Differencing replaces α_C by α_C(1 + λ_C^h) but keeps all r factors on
+   the same cyclic H. The averaged cross sums are the same multilinear object.
+3. **Average over the momentum m (a "for most momenta" theorem): killed at the last step.** E_m|S_m(k)|² = Σ_{n,n′} e(k(n−n′))·W(n,n′),
+   with W(n,n′) = q^{−1}Σ_{x∈μ_q}ψ(Tr Σ_C(A_C(n)x^{cn} + A_C(n′)x^{cn′})). If W = o(1) for most pairs, typical m would give
+   |S_m| ≲ P·o(1). But W is again a sparse sum with ≈ 2q/d terms of degree up to q over a group of size ≈ q. Same core, smaller field.
+**Constraint learned.** Every averaging available (time, translation, momentum, Hecke completion, shifts) either (a) completes to a
+product of full tori, which needs |orbit| ≥ √|product| and works only for few cosets, or (b) reproduces a sparse sum with
+≍ q/d terms. The many-coset arbitrary-eigenbasis statement is equivalent to cancellation for **one cyclic orbit in a product of
+r → ∞ tori against a product character**. That is an equidistribution question for (λ_Cⁿ)_C, of "multiplicative independence of
+the eigenvalue family" type (Kronecker/Weyl in a product of finite fields). No current exponential-sum technology handles r → ∞
+with |H| ≈ |one factor|². **I stop pushing this here:** the remaining step is genuine new number theory, and it is precisely
+located.
