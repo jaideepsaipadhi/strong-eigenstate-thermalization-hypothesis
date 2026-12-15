@@ -3138,3 +3138,32 @@ exponents e_C (orbits of length d), which turns the sparse polynomial into a tra
 with ≈ √Q/log Q terms, or a small-subgroup Kloosterman sum. The numerics strongly support square-root cancellation. I see no
 route that uses only Clifford/automaton structure. Everything else in the Clifford theory is reduced to cited theorems plus
 write-up.
+
+### MECHANISM PINNED for odd rings: split torus × non-split torus, coupled by the glider momentum (2026-12-15)
+oddring_mechanism.py, q = 31, trial 5 (moving, m = 1). It evaluates M(ζ) at every 31st root of unity in F_{1024} and verifies the
+formula c_q(n) = Σ_{ζ^q=1} v(ζ^{-1})^T J M(ζ)ⁿ v(ζ) **exactly** against the direct ring computation (40/40 terms).
+**Structure found.**
+1. M(ζ) = ζ^m·M₀(ζ) with M₀(ζ) ∈ SL₂(F_{2^d}) (d = ord_q 2 = 5); det M(ζ) = ζ^{2m} (an earlier root computation wrongly assumed
+   det = 1). The eigenvalues of M₀(ζ) lie either in the **split torus** F_{2^d}^× (order | 2^d − 1 = 31) or in the **non-split
+   torus** U = ker(N: F_{2^{2d}}^× → F_{2^d}^×) (order | 2^d + 1 = 33). This is the standard dichotomy for SL₂(F_{2^d}),
+   determined by whether Tr(1/τ(ζ)²) = 0.
+2. The orders of M(ζ) observed: 31 (split cosets) and 341 = 11·31 (non-split cosets, where ζ^m of order 31 multiplies λ₀ of order
+   11 | 33), and 3 at ζ = 1.
+3. **Orbit length law (explains every P measured so far).** P | (2^{2d} − 1)·(1 or 2): q = 31 → 1023 = 31·33; q = 63 → 8190 =
+   2·63·65; q = 127 → 16383 = 127·129; q = 255 → 131070 = 2·255·257. The factor 2 comes from the unipotent block at ζ = 1. So
+   **P ≈ Q := 2^{2d}**, and for Mersenne-type q, P/q ≈ q.
+**Normal form.** Via CRT, ℤ_{Q−1} ≅ ℤ_{2^d−1} × ℤ_{2^d+1}, n ↔ (n₁, n₂):
+  c_q(n) = F(n₁) + G(n₁, n₂),
+  F(n₁) = Σ_{split C} Tr(a_C(ζ_C^m λ_C)^{n₁} + b_C(ζ_C^m λ_C^{−1})^{n₁})   (function of n₁ only),
+  G(n₁,n₂) = Σ_{non-split C} Tr(a_C ζ_C^{m n₁} λ_C^{n₂} + b_C ζ_C^{m n₁} λ_C^{−n₂}).
+* **Static circuits (m = 0):** G depends on n₂ only, so c = F(n₁) + G(n₂) is **additively separable**. Then (−1)^c is a tensor
+  product on ℤ_{2^d−1} × ℤ_{2^d+1}, its Fourier transform factorises, and thermality reduces to the two one-torus problems
+  separately.
+* **Moving circuits (m ≠ 0):** the **momentum phase ζ^{m n₁} couples the two tori** in the non-split terms. (Separability test on
+  the q = 31 moving example: 552/1023 violations, as predicted.) This coupling is the source of the observed random-like
+  behaviour.
+**Restated open problem (now explicit).** For f₁ (split) and the coupled non-split sum G, prove that
+Σ_{n₁,n₂} e(k₁n₁/(2^d−1) + k₂n₂/(2^d+1))·ψ(F(n₁) + G(n₁,n₂)) = o(Q) for (k₁,k₂) ≠ 0. For fixed n₁ the inner sum is over the
+non-split torus U of a sparse Laurent polynomial with rotating coefficients a_Cζ_C^{mn₁}. Summing over n₁ averages over these
+rotations, which is a **twisted/bilinear** structure that van der Corput in n₁ may exploit, unlike the earlier single-variable
+attempt.
