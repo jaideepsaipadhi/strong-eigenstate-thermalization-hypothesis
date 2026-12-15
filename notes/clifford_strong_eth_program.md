@@ -3708,3 +3708,33 @@ Findings:
 - **Diffie–Hellman triples.** Canetti–Friedlander–Shparlinski (JLMS 1999) and Banks–Friedlander–Konyagin–Shparlinski (2006) bound sums over (g^x, g^y, g^{xy}), the bilinear case. DH-C is the multilinear analogue on a curve, and is not covered.
 
 Verdict: no known mechanism proves DH-C. The literature's own escape route is "almost all moduli". That matches our completion theorem (few cosets ⇒ done) and suggests the natural unconditional statement: **strong ETH for all odd q outside a density-zero set.** This is reachable with Bourgain/KORS-type averaging over q, and should be the next target if DH-C itself stays out of reach. People to ask: Shparlinski, Ostafe, Kurlberg (cat-map/exponential sums); Kapustin (Clifford QCA side).
+
+## Attack on the residue: bounded-index Mordell route + GRH density-one theorem (2026-12-15)
+
+**Reformulation.** Take q prime, d = ord_q(2), and index e = (q−1)/d. Inside one torus, every component root λ_C has the same order P_T, which divides 2^d−1 (split) or 2^d+1 (non-split). Fix a generator g with λ_C = g^{t_C}. The momentum-free correlation sum is then
+
+  F(k) = Σ_{x∈⟨g⟩} ψ( Σ_{C=1}^{ν} Tr(α_C(k) x^{t_C}) ),  with ν = e.
+
+This is a **sparse (Mordell-type) sum over a full torus with ν terms**. In this form, DH-C is exactly "Mordell with ν ≍ q/d terms and arbitrary exponents". The discrete logs t_C play the role of the DH exponents.
+
+**Why the existing route failed, and the fix.** arXiv:2007.15482 needs pairwise-coprime orders, and those are equal here. Bourgain's Mordell theorem (JAMS 2005; CRAS 2004) does not need coprime orders. It only needs gcd(t_C, ·) and gcd(t_C − t_{C'}, ·) ≤ (size)^{1−ε}, with r = ν fixed. Its arbitrary-field version is Bourgain, "On exponential sums in finite fields" (2010; Bourgain–Chang for one term). For fixed characteristic it gives a saving δ' ≥ (cδ/r)^{Cr}, after excluding concentration on subfields via Bourgain–Chang-type gcd conditions relative to every subfield F_{2^{d'}}, d' | d.
+
+**Resonances = chains.** The gcd conditions can fail in two ways:
+- t_C ≡ t_{C'} modulo a large divisor;
+- x^{t_C} is trapped in a subfield coset.
+
+Either failure means two components (or one component and the subfield Frobenius) are locked together on a large subgroup of times. That is a static isotropic invariant, which is the odd-ring chain / Kelmer isotropic subspace, so the class is non-thermal. The open part is then only the dichotomy statement itself, now with an explicit test.
+
+**Hoffman step.** Write S = c⁻¹(1), with |S| ≍ P/2. The eigenvalues of G_P are F(k). So ϑ/P ≤ (−λ_min)/(|S|−λ_min) ≲ max_{k≠0}|F(k)|/P. Any power saving gives ϑ/P → 0, and hence strong ETH for every eigenbasis.
+
+**Theorem B (bounded/slow index; proof status below).** For prime q with d = ord_q(2) → ∞ and
+  e = (q−1)/d ≤ c·log d / log log d,
+the following holds for every TI Clifford QCA on the q-ring. Either some pair of components resonates in the sense above (a chain, non-thermal), or max_{k≠0}|F(k)| ≤ P·2^{−δ'd} with δ' = (c/e)^{Ce}, and ‖Ō‖² ≲ 2^{−δ'd} → 0. That is, strong ETH holds for every eigenbasis.
+(The bound e ≤ c log d/log log d is exactly where (c/e)^{Ce}·d → ∞.)
+
+**Corollary C (GRH).** Under GRH, the primes with ind_p(2) = k have an explicit density D_k with Σ_k D_k = 1 (Hooley; Wagstaff/Murata index distribution). Hence the density of primes with index > K is o(1) as K → ∞. Take K = c log d/log log d → ∞. Then for a **density-one set of prime ring sizes q**, every TI Clifford QCA is either non-thermal via a chain or satisfies strong ETH in every eigenbasis. GRH is the input the user has said to assume (Alpöge).
+
+**What is now genuinely left:**
+1. **Verify the char-2 sparse-Mordell statement.** Bourgain 2010 states multilinear sums Σ ψ(x_1⋯x_r) over A_i ⊂ F_q for arbitrary q. The Mordell corollary has to be run through for F_{2^d}, d composite, with the subfield gcd conditions made explicit. This is routine but has to be written out, including the uniform r-dependence (c/r)^{Cr}.
+2. **The DH-C range proper:** primes with index ≫ log d/log log d. Under GRH these form a density-zero set. Here ν is too large for any known Mordell-type bound. This is now a clean, standalone number-theory problem (Mordell with growing number of terms in char 2).
+3. **Composite q.** The divisor levels δ | q give tori whose orders 2^{2 ord_δ(2)}−1 share factors. The CRT separation across levels is the 2007.15482 base case when the gcds are small. Equal-order collisions across levels need the same Mordell treatment. An almost-all statement for composites also needs a Kurlberg–Pomerance-type input on ord_q(2) and the index; the right input is still to be identified.
