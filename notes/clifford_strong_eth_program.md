@@ -3608,3 +3608,18 @@ bounded e is fine, and large e brings back the "≍ q states" barrier (recognisi
 | r and e both large | — | **open**: needs either a Weil-type bound with ≍ r factors or a digital model with ≍ q states |
 | any q, Hecke eigenbases | Weil on full tori (8342110) | proved |
 The open region is genuinely number-theoretic. Example: q prime with ord_q(2) = (q − 1)/k and 1 ≪ k ≪ q/log q.
+
+### The open corner, tested numerically and probed structurally (2026-12-15)
+**Structural probes (gkc).**
+* *Dilation trick:* Σ_{ζ∈μ_q}B_n(ζ) = e^{−1}Σ_{x∈F_{2^d}^×}B_n(x^e). This is the Mersenne-ring commutation of the *dilated* circuit
+  M(y^e). But the coefficients of B_n(y^e) are automatic only after testing e | j, so the e-state barrier reappears. **Killed.**
+* *Indicator of μ_q:* 1_{μ_q}(x) = 1 + (x^q + 1)^{2^d−1} has ≍ e·q-size support in exponents. Multiplying by it restores sparsity
+  ≍ q/d. **Killed.**
+* **Conclusion:** in the corner (r and e both large), recognising "j ≡ 0 (mod q)" inside the 2-adic digit structure costs ≍ q
+  states under every reformulation. This is the intrinsic barrier.
+**Numerics (oddring_corner.py, corner primes).** q = 73 (ord₂ = 9, r = 8 cosets, e = 7): P = 2^{18} − 1. q = 89 (ord₂ = 11, r = 8,
+e = 23): P = 2^{22} − 1.
+ trial 5: max|F|/√P = 5.06 (q = 73; random prediction √(2 ln P) = 5.00), 5.15 (q = 89; prediction 5.52); means .0016, .0000.
+**Random-like again:** square-root cancellation with Gaussian-maximum constants, P/q = 3.6·10³ and 4.7·10⁴.
+**Status.** The corner is thermal by every numerical measure, and no structural reduction found so far removes the q-state
+barrier. This is the honest end-point of the current attack.
