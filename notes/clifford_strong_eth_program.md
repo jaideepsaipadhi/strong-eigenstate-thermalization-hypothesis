@@ -3119,3 +3119,22 @@ small-subgroup Kloosterman sum (few large cosets), must not correlate with any m
 **Possible routes, not yet tried.** (a) Average over q: a large-sieve type argument could give the bound for a density-one set of
 odd ring sizes, which is physically adequate (ETH along most system sizes). (b) Exploit the ×2 Frobenius symmetry of the
 exponents e_C (orbits of length d), which turns the sparse polynomial into a trace of a much smaller one over F_{2^d}.
+
+### gkc on the final gap (2026-12-15)
+* **Route (b), Frobenius reduction: killed.** The cyclotomic cosets *are* the Frobenius orbits, so the trace already uses the
+  ×2 symmetry. Writing c_q(n) = Tr_{F_{2^d}/F₂}(Φ_n) with Φ_n = Σ_C(a_Cλ_Cⁿ + b_Cλ_C^{−n}) leaves one distinct λ_C per coset.
+  The sparsity (≈ 2q/d terms) is unchanged.
+* **Van der Corput differencing: killed.** |F(k)|² = Σ_h e(kh)·A(h), with autocorrelation A(h) = Σ_n(−1)^{c(n)+c(n+h)} and
+  c(n) + c(n+h) = ω(v, Mⁿ(1 + M^h)v), a cross-commutation sequence of the same sparse type. Differencing does not reduce the
+  number of terms. (When all the relevant eigenvalues lie in *one irreducible component* with P ≈ 2^D, the Gauss-period bound
+  |A(h)| ≤ 2^{D/2} would give square root. That is the single-coset case only; the many-coset product is untouched.)
+* **Route (a), averaging over ring sizes: not killed, but no mechanism yet.** Different q use different fields F_{2^{ord_q 2}}, so
+  a classical large sieve does not apply directly. A possible framework is the Mersenne-type family q | 2^d − 1 with d → ∞, where
+  all components live in F_{2^d} (or its quadratic extension) and the sum over ζ ∈ μ_q becomes a sum over points of the fixed
+  curve X: det(λ − M(ζ)) = 0. Uniformity over that family might come from Deligne-type equidistribution of Frobenius traces on
+  the curve's cohomology. This is speculative, and the obstacle is the *product* (sign of a sum over points) rather than a
+  single sum.
+**Assessment.** The last gap is a genuine analytic-number-theory problem: cancellation for a structured sparse exponential sum
+with ≈ √Q/log Q terms, or a small-subgroup Kloosterman sum. The numerics strongly support square-root cancellation. I see no
+route that uses only Clifford/automaton structure. Everything else in the Clifford theory is reduced to cited theorems plus
+write-up.
