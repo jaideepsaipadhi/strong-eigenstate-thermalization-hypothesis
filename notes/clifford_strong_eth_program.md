@@ -4174,3 +4174,35 @@ This is a cleaner formulation than DH-C. It is a count of sparse polynomials van
 **Feasible next step.** Prove DH-C_mom for k = 1, 2, i.e. E_4. This gives ETH whenever e ≤ 4·(log P)/N-ish, which partly overlaps Theorem B''. The E_4 count is
   #{λ_C^a + λ_C^b = λ_C^c + λ_C^d for all C},
 and it can be attacked by the Theorem S-style weight/code arguments. The coordinate relation "a 4-term vanishing sum at every q-torsion point" is a weight-4 codeword condition, so square-root-bound-type arguments may apply.
+
+## E_4 and the limits of the moment route (2026-12-15)
+
+**Correction.** Each coordinate subgroup H_C = ⟨λ_C⟩ lies in a torus T ⊂ F_Q^× of order 2^d ± 1 ≈ Q^{1/2}. It is not almost the full multiplicative group. So P ≈ |T| ≈ 2^d, log₂ P ≈ d, and the GV radius is k ≈ N/log₂ P ≈ e (not e/2).
+
+**E_4 (k = 2).** Normalising gives E_4 = P·#{(x, y) ∈ H² : 1 + x + y ∈ H}.
+- Project to a single coordinate. The conditions x, y, 1+x+y ∈ T cut out a curve over F_{2^d}, so Weil gives ≤ C·2^d = C·P points.
+- Hence **E_4 ≤ C·P², the pairing size. This is proved.**
+- Plugged into the moment bound, it gives ‖Ō‖⁴ ≤ C·2^N/P², which is nontrivial only for P² > 2^N, i.e. e = 1. That case was already settled by Theorem B₁.
+
+**General k, using r coordinates jointly.** Detect H^{(r)} ⊂ T^r by characters of T^r/H^{(r)}, of which there are P^{r−1}, and apply Deligne on the variety {Σ_{i≤2k} t_i = 0} ⊂ T^{2kr}.
+- The main term is P^{2k−2r}, which is fine.
+- The error is ≲ C·P^{r(k−1)}.
+- We need E_{2k} ≲ P^k and r ≈ e/2 coordinates, so we need r(k−1) ≤ k. That fails for every r ≥ 2.
+
+**Square-root cancellation over the ambient torus is insufficient by a full power.** Completing from H^{(r)} to T^r costs (P^{r−1})^{2k}, and Deligne only returns P^{(r−1)k}. This is the same arithmetic as the failure of the completion theorem with many cosets.
+
+**Verdict.** Every route tried this session either completes to the ambient torus (loss P^{(r−1)k}) or uses sum-product (which needs |H| ≥ |R|^δ):
+- multilinear BC;
+- clique counting;
+- subspace incidences;
+- moments / low-weight codewords;
+- coordinatewise Deligne.
+
+Closing DH-C needs cancellation for a rank-one subgroup in a high-rank torus **beyond** what its ambient variety provides. The additional structure has to come from the curve: all coordinates are values of one function λ at Galois-conjugate q-torsion points. The arithmetic of λ(ζ^a) as a varies over (Z/q)^×/⟨2⟩ is a Gauss-period / Stickelberger-type object. The natural new input would be a **Stickelberger/Gross–Koblitz-style factorisation of λ(ζ^a)** that makes the coordinates multiplicatively "independent with explicit relations". That is a research program in its own right, not a lemma.
+
+**Recommendation.** Treat DH-C as the stated open conjecture. Weak DH-C is numerically solid: ω ≈ 0.6·2log₂P. The rest of the odd-ring theory is proved or reduced to Poonen:
+- bounded index: B'';
+- e = 1: S/S'/S''/V/B₁;
+- near-chains: 1/R law.
+
+An expert check (Shparlinski, Ostafe, Kurlberg) on the precise statement DH-C_mom is the efficient next move.
