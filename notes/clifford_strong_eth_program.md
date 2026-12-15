@@ -3867,3 +3867,29 @@ For the rational-function case y = R(x), with R not a monomial, the bound improv
 The gap between Voloch's exp((log d)²) and Poonen's conjectured |F|^c is a well-known open problem ("elements of high order"; Poonen's conjecture). If Poonen's conjecture held for our curve, the window would close entirely: P ≥ 2^{cq}, and Bourgain–Chang then applies.
 
 So **e = 1 strong ETH reduces exactly to Poonen's conjecture for the curves y² + τ(x)y + 1 = 0 at q-torsion points**. That is a known, named open problem, and the reduction is a clean place to stop for the single-coset case.
+
+## Theorem V (self-contained Voloch-type bound for our curve) — AS bookkeeping done (2026-12-15)
+
+**Setting.** q is prime and 2 is primitive mod q, so d = q − 1. The trace polynomial τ ∈ F_2[x^±] is nonconstant, and F = y² + τ(x)y + 1 is absolutely irreducible (equivalently, the class is not a glider). Let λ be a root at x = ζ, and let P = ord(λ).
+
+**Theorem V.** P ≥ exp(δ(log q)²) for some δ = δ(D) > 0.
+
+**Proof.**
+1. **Frobenius reindexing.** For n coprime to q, 2 primitive gives ζ^n = ζ^{2^{j(n)}}. So λ^{2^{j(n)}} is a root of the equation at x = ζ^n. Take J to be the set of odd primes n ≤ N with n ≠ q, so |J| ≍ N/log N.
+2. **Compositum.** For I ⊂ J, let X_I be the compositum over F̄_2(s) of the curves y_n + y_n^{−1} = τ(s^n), n ∈ I. Then x_0 := (s = ζ, y_n = λ^{2^{j(n)}}) is a point of X_I. Everything is defined over F_2, so the Frobenius orbit of x_0 has at least d points.
+3. **Artin–Schreier independence.** u = y/τ gives u² + u = w := 1/τ, and w(s^n) ≡ the class of w(s^n). Poles of w occur only at the zeros β ∈ F̄* of τ. The extension is nontrivial (F irreducible), so some zero β_0 has a nonzero reduced odd polar part. For odd n, s ↦ s^n is étale at s^n = β_0, so the polar part transports unchanged. Suppose Σ_{n∈I}[w(s^n)] = 0 and let n* = max I. Choose s_0 with s_0^{n*} = β_0 and s_0^{n} ∉ Z(τ) for all other n ∈ I. The bad choices number ≤ 2D·Σ gcd(n, n*) = 2D(|I| − 1), which is < n* for n* > 2D|I|, because the n are distinct primes. At s_0 only the n* term has a pole, a contradiction. So the classes are F_2-independent, and Gal(X_I/F̄(s)) ⊇ (Z/2)^I acts by independent flips y_n ↦ y_n^{−1}.
+4. **Multiplicative independence.** If Π y_n^{e_n} = c is constant, apply the flip at n_0: y_{n_0}^{2e_{n_0}} = 1. Then y_{n_0} is constant, so τ is constant, which is excluded.
+5. **Distinct powers.** For I ≠ I', both of size T, put Φ = Π_I y_n / Π_{I'} y_n. Step 4 makes Φ nonconstant, and deg Φ ≤ 2^{2T}·Σ_n 2nD ≤ 2^{2T}·4TND. If Λ_I(x_0) = Λ_{I'}(x_0), then Φ − 1 vanishes on the Frobenius orbit of x_0, so d ≤ 2^{2T}·4TND. Take N = d^{1/2} and T = η log d with 2^{2T} ≤ d^{1/3}. This is a contradiction for large d. Hence the elements λ^{Σ_{n∈I} 2^{j(n)}}, |I| = T, are pairwise distinct, and P ≥ C(|J|, T) ≥ (d^{1/2}/log² d)^{η log d} = exp(δ(log q)²). ∎
+
+**Remarks.**
+- The bound holds for general index e too, with n restricted to ⟨2⟩ mod q. This is Voloch's coset lemma, now trivial when 2 is primitive.
+- **Why not exp(d^δ).** Voloch's rational case avoids the 2^{2T} compositum degree. For a genuinely quadratic λ the factor 2^{2T} is intrinsic to this method and caps T at O(log d). Going beyond (log d)² for this curve is exactly the step toward Poonen's conjecture. This is open in general, so we do not claim it.
+
+**e = 1 final status.** In the single-coset case, every class is one of:
+- a glider;
+- periodic;
+- subfield-trapped (a static Galois symmetry);
+- **strongly thermal in every eigenbasis** (P ≥ 2^{δq}, Theorem B₁);
+- in the window **exp(δ(log q)²) ≤ P < 2^{δq}**, with ord_{P'}(2) ≥ q^{1−ε} (Theorems S'' and V).
+
+Poonen's conjecture for y² + τy + 1 at q-torsion closes the window.
