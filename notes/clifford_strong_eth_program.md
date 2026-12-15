@@ -3893,3 +3893,15 @@ So **e = 1 strong ETH reduces exactly to Poonen's conjecture for the curves y² 
 - in the window **exp(δ(log q)²) ≤ P < 2^{δq}**, with ord_{P'}(2) ≥ q^{1−ε} (Theorems S'' and V).
 
 Poonen's conjecture for y² + τy + 1 at q-torsion closes the window.
+
+## Note on the GRH input to Corollary C (2026-12-15)
+
+Alpöge's Lean-verified result (20 Nov 2026) covers RH and GRH for **Dirichlet L-functions**.
+
+Corollary C uses Hooley's conditional Artin theorem: index distribution of 2 mod p, Σ_k D_k = 1. That argument needs the Riemann hypothesis for the **Dedekind zeta functions of the Kummer fields Q(ζ_k, 2^{1/k})**. These fields are non-abelian for k ≥ 3, so the Dirichlet case does not cover them.
+
+Corollary C therefore still rests on ERH for these Kummer fields, not on the proved Dirichlet GRH.
+
+**To check:**
+- whether a Dirichlet-only route to "index of 2 is ≤ K for density 1 − o_K(1) of primes" exists. Candidates: Bombieri–Vinogradov-type averaged Artin results, or Heath-Brown's unconditional Artin work, which gives results for one of three bases and does not fix the base 2.
+- whether the Qcm/CM-field ERH preprints apply. They are unverified, and Kummer fields are not CM.
