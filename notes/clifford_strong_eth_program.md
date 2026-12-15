@@ -3623,3 +3623,25 @@ e = 23): P = 2^{22} − 1.
 **Random-like again:** square-root cancellation with Gaussian-maximum constants, P/q = 3.6·10³ and 4.7·10⁴.
 **Status.** The corner is thermal by every numerical measure, and no structural reduction found so far removes the q-state
 barrier. This is the honest end-point of the current attack.
+
+### Attack on the corner: reduction to static circuits, and the Diffie–Hellman nature of the core (2026-12-15)
+**Momentum removal (proved).** On a ring of size q, T^q = I, so U^q = U₀^q (static). The sublattice qℤ_P is a subgroup, so by
+Lemma S, ϑ(ℤ_P)/P ≤ ϑ(qℤ_P)/|qℤ_P|. **It suffices to treat the static circuit U₀^q.** For static circuits the commutation is
+separable over the split × non-split tori (22044f0), so the theta/Fourier problem factorises: F̂(k₁,k₂) = φ̂(k₁)γ̂(k₂). Thermality
+then needs only that **one** of the two single-torus sequences, φ on F_{2^d}^× or γ on the norm-1 torus U, has o(N) Fourier
+coefficients (the product of a small factor and a factor ≤ 1 is small). So the corner reduces to a **single-torus, static,
+sparse** problem on a group of size ≈ 2^d.
+**What that single-torus problem is.** φ(n) = ψ(Σ_{P∈X_split(μ_q)} a(P)λ(P)ⁿ) with λ(P) = g^{s_P}: the Fourier coefficients are
+Σ_{x∈F^×}χ(x)ψ(Σ_P a_P x^{s_P}), where the exponents s_P = ind_g λ(P) are **discrete logarithms of the algebraic points of the curve**
+X: λ² + τ(ζ)λ + 1 = 0 over μ_q. Equivalently, the phases are Diffie–Hellman values g^{s_P·n}.
+* Discrete logs of *single* algebraic values are Weil-tractable (multiplicative characters: Σχ(f(x))).
+* Bilinear Diffie–Hellman sums Σ_{x,y}e(a g^{xy}) have nontrivial bounds (Bourgain's estimates on exponential sums related to the
+  Diffie–Hellman distributions; Canetti–Friedlander–Shparlinski) when both ranges are ≥ p^δ.
+* **Ours is multilinear:** Σ_n χ(n)·Π_{P} ψ(a_P g^{s_P n}), with r ≍ q/d factors and one shared variable n. This is a product over
+  ≍ q/d Diffie–Hellman phases with algebraically related exponents.
+**Assessment.** The corner is equivalent (via Lemma S and separability) to a *multilinear Diffie–Hellman equidistribution*
+statement for the discrete logarithms of the points of a fixed curve over a finite field of characteristic 2. Statements of this
+type are believed (and match the random-like numerics exactly) but are not provable with current methods. Proving them would be
+a result in additive combinatorics/number theory in its own right, at the level of the cryptographic pseudo-randomness of DH
+values. **This is the natural place to stop the Clifford program's attack:** the remaining gap is identified as a specific
+multilinear DH estimate.
