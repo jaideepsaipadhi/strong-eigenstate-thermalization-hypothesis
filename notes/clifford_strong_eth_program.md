@@ -2596,3 +2596,28 @@ exactly the classes where pumping was impossible.
 **Remaining for full Lemma W.** Non-invertible, unstable automata. Plan: Müllner's structure theorem says a general automatic
 sequence is, after passing to a synchronising prefix, a combination of rationally-almost-periodic and uniform parts. The RAP part
 with denominator s triggers the residue recursion via Lemma S. The uniform part feeds the spectral certificate.
+
+### General Lemma W input found: Byszewski–Konieczny–Müllner structure theorem (2026-12-15)
+J. Byszewski, J. Konieczny, C. Müllner, "Gowers norms for automatic sequences", Discrete Analysis 2023:4 (arXiv:2002.09509).
+* Every automatic sequence decomposes as a = a_str + a_uni, with a_uni **highly Gowers uniform** (power-saving U^d bounds for
+  all d) and a_str = F(a_per, a_fs): a function of a **periodic** sequence and a **forward-synchronising** automatic sequence.
+  For strongly connected prolongable automata the structured part is rationally almost periodic.
+* Corollary: automatic sequences orthogonal to all periodic sequences are Gowers uniform.
+* Since sup_α |Ê f(α)| ≤ ‖f‖_{U²} (standard), **a_uni has uniformly power-small Fourier coefficients.** This is exactly the
+  input the spectral certificate needs.
+**The three pieces of BKM match the three regimes of our dichotomy exactly:**
+ a_per → residue structure mod s → Lemma S recursion → **a.e.-chain** or descent (2-adic theorem, 087a896);
+ a_fs (forward-synchronising: the output is determined by the leading digits once synchronised) → **ring-scale / window**
+  structure (entry 13bbf1c);
+ a_uni → spectral (Fejér) certificate → **thermal** (generalises W_inv, f21ff58).
+**Full proof plan for R''(⇐) (each step now has a citable input):**
+1. Apply BKM to the window sequence c̃ = 1_A (real 0/1).
+2. If a_str is not constant on some residue/prefix cell, either (i) a cell has A-density 0, giving an a.e.-chain or a window
+   (non-thermal, handled by Bounded Exceptions / the window lemma), or (ii) restrict via Lemma S / prefix restriction to a cell
+   on which a_str ≡ const = d > 0.
+3. On that cell, 1_A = d + a_uni (+ an o(1)-in-L² error from the cell restriction). The spectral certificate with a Fejér taper
+   gives N_L ≪ L^{1−c}, so ϑ/P → 0.
+**Gap to check carefully.** Step 2(ii) restricts to a prefix cell (an interval of the window, not a subgroup). Lemma S covers
+subgroups only. An *interval* restriction of the dual certificate is still fine: supp w ⊂ cell ∩ A ⊂ A, and the spectral bound
+only needs N_L for the restricted set, whose Fourier sums are again governed by a_uni restricted to an interval. Intervals of
+length ≍ L are harmless for uniform Fourier bounds. So this works, but the bookkeeping must be written out.
