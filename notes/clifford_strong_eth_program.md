@@ -2294,3 +2294,19 @@ No other step occurs. The step-3 examples have tr M = 1.
   **reduction c(2k) = CT[ D_k(τ) · B_k ]**, where D_k(τ) = tr M^k is the Dickson polynomial (palindromic).
 **Remaining lemma (1-qubit case of R1).** For τ ≠ 1: CT[D_k(τ) B_k] = 0 for every k. The data says this always holds. Proving it
 would show that 1-qubit TI Cliffords have no Thue–Morse-type classes: every nonzero class is chain-type with step 2 or 3.
+
+### CORRECTION + THEOREM: 1-qubit reflection-symmetric case (2026-12-14)
+**Correction.** "Step 3 ⇔ tr M = 1" is false. tmsearch1q_trace.py: step 3 occurs for non-constant τ as well. In 600 circuits the
+data split as: τ(1) = 0 → always step 2 (213); τ(1) = 1 → step 3 (60) or step 2 (38). Also, the earlier 600-circuit sample was
+**biased**. It used only palindromic shears, which are reflection-symmetric with zero momentum, and no translation.
+**Theorem (reflection-symmetric 1-qubit TI Cliffords).** Suppose M(y^{-1}) = M(y) and the seed is palindromic, v(y^{-1}) = v(y).
+Then B_n is palindromic. For palindromic B over F₂ the pairs y^k + y^{−k} vanish at y = 1, so CT B = B(1). Hence
+c(n) = ω(v(1), M(1)ⁿ v(1)) with M(1) ∈ SL₂(F₂) ≅ S₃, of order 1, 2 or 3. **So c is periodic with period 1, 2 or 3, and c(0) = 0
+gives the chain step 2 or 3** (or c ≡ 0). This is the first proof that the odd step 3 comes from an order-3 element of SL₂(F₂):
+it is M evaluated at y = 1, i.e. the zero-momentum block. The same mechanism is the natural guess for the 2-qubit GL₂/Sp₄
+picture.
+**With translations (tmsearch1q_shift.py, M → y^m M).** The structure breaks. Among nonzero sequences there are all-ones
+sequences (c(n) = 1 ∀n ≠ 0, an infinite anticommuting clique ⇒ pumped, fine) and irregular sequences such as
+101111101011111101110101110111000001 with no chain step ≤ 12. These moving cases need the clique test and the ring analysis.
+They are the real 1-qubit test bed for the Thue–Morse question. Steps ≥ 5 in that run are only checked to n ≤ 36 and are not
+reliable.
