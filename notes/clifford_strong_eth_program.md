@@ -2524,3 +2524,26 @@ depends on the ring size, i.e. on the top digits. That is exactly the **window (
 window exists. In the limit, a top-digit function on ℝ/ℤ is a "digit-driven" function, and its p.d. densities must be continuous
 at 0 (to be checked). (ii) Link to Clifford: show that the Clifford ring automaton (D_d(s), Cartier descent) is an LSB automaton
 of this form. Its stable/unstable classes should correspond to the Fitting split V_inv ⊕ V_nil of D₀.
+
+### Window half: reduction of unstable classes to ordinary automatic sequences on ℕ (2026-12-14)
+Let Z = δ(·,0) be the zero map and ℓ(x) the bit length of x. For x < 2^{a−t₀}, the LSB run on ℤ_{2^a} reads the digits of x and
+then a − ℓ(x) zeros. So
+  c_a(x) = Out(Z^{a−ℓ(x)} s(x)),  where s(x) is the state after reading x's own digits.
+For t₀ ≥ the pre-period of Z, this depends only on s(x) and the phase (a − ℓ(x)) mod p_Z. **Fix the residue of a mod p_Z.**
+Then on the bottom window [0, 2^{a−t₀}) (and by symmetry the top one), c_a(x) = c̃(x), a **fixed 2-automatic sequence on ℕ**
+(standard, MSB-terminated). More generally, for each top-digit pattern τ ∈ {0,1}^{t₀}, c_a restricted to that block is a fixed
+automatic sequence c̃_τ of the low part. So the ring sequence is a **t₀-level hierarchy of fixed automatic sequences**, which is
+the ℝ/ℤ ("window") coordinate of the adelic picture.
+**Consequences.**
+* Stable classes, i.e. Out constant on the zero-cycles reached, make c̃_τ independent of τ, which brings us back to the 2-adic
+  theorem (087a896).
+* Unstable classes: (i) if c̃_{0^{t₀}} ≡ 0 on ℕ for some residue of a, then [0, 2^{a−t₀}) is a commuting **window**, so ϑ ≥ P/2^{t₀}
+  (non-thermal mechanism W). (ii) Otherwise c̃ has a 1 somewhere, and one needs pumping cliques *inside the bottom window* for a
+  fixed automatic sequence on ℕ.
+**Open lemma (W).** For a symmetric-extended 2-automatic sequence c̃ on ℕ with c̃ ≢ 0 on every sℕ (no chain): the circulant
+theta on [0,N) has ϑ = o(N). Tool: use the MSB-reading automaton of c̃ (reversal closure of automatic sequences). The Riesz
+generators should be placed at the TOP of the window, with spacing ≥ the synchronising length of the reversed automaton, so that
+the leading digits of every ±-sum lie in a fixed "anticommuting prefix cylinder", the mirror image of step 3 of the 2-adic proof.
+The difficulty is that ±-sums create borrows at the top. Handle it by restricting to δ ∈ {0,1} sums with the largest generator
+always present (a one-sided Riesz / Cantor set), which is still a clique if the prefix cylinder is closed under the borrow-free
+additions.
