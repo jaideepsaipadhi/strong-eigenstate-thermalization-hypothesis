@@ -3764,3 +3764,29 @@ If Bourgain 2007 covers R = F_Q^ν with these hypotheses, Theorem B and Corollar
 This replaces the completion theorem's requirement P ≫ q·2^{(q+1)/2}, i.e. P ≳ (field)^{1/4}, with any power P ≥ (field)^δ.
 
 **Still open for e = 1: short orbits.** P = 2^{o(q)} but P → ∞. Below the Bourgain–Glibichuk–Konyagin range there is no exponential-sum bound for subgroups of size Q^{o(1)} in any field. This is a known hard regime (sub-polynomial subgroups). For our problem it needs either a structural argument (short λ-orders force low-degree relations on the curve, hence chains) or a direct ϑ certificate.
+
+## Short-orbit rigidity theorem (e = 1), via a square-root-bound argument (2026-12-15)
+
+**Setting.** q is prime, 2 is primitive mod q, and D is the range of the trace polynomial τ(Z) ∈ F_2[Z^±] (support in [−D, D]). Fix ζ ∈ μ_q primitive. Let λ = λ(ζ) be a root of λ² + τ(ζ)λ + 1 = 0, of order P. Split λ = ζ^a·μ, where μ has order P' prime to q. Then μ ∈ F_2(λ) ⊆ F_{2^{2(q−1)}}. Put f = ord_{P'}(2), so that f | 2(q−1), and G = gcd(f, q−1) ∈ {f, f/2}.
+
+**Theorem S.** Assume
+- (2D+3)^G < q, and
+- the odd-like condition τ(1) ≠ μ + μ^{−1}.
+
+Then τ(Z) ≡ μZ^a + μ^{−1}Z^{−a} identically. Because τ has F_2 coefficients, exactly one of the following holds:
+- a ≢ 0. Then μ = 1 and τ = Z^{a'} + Z^{−a'} with |a'| ≤ D, so λ = Z^{a'}: a **glider** (chain, non-thermal).
+- a ≡ 0. Then τ is constant, τ ∈ {0, 1}: a **periodic** class (unipotent, or of order 3).
+
+**Proof.**
+1. Let g(Z) = τ(Z) + μZ^a + μ^{−1}Z^{−a} ∈ F_{2^f}[Z]/(Z^q − 1). Its weight is w ≤ 2D + 3, and g(ζ) = 0 because τ = λ + λ^{−1}.
+2. Frobenius^f fixes the coefficients, so g vanishes on ζ^K with K = ⟨2^f⟩ ≤ (Z/q)^×. This K has index G.
+3. Pick coset representatives v_1, …, v_G of (Z/q)^×/K and set Π(Z) = ∏_i g(Z^{v_i}). Then Π vanishes at every ζ^k with k ≠ 0, and weight(Π) ≤ w^G.
+4. In F_{2^f}[Z]/(Z^q − 1), an element that vanishes on μ_q \ {1} equals Π(1)·(1 + Z + … + Z^{q−1}), because q is odd. Since Π(1) = g(1)^G ≠ 0 (odd-like), weight(Π) = q. This contradicts w^G < q.
+5. So g ≡ 0 mod Z^q − 1. For q > 2D + 1 there is no wraparound, so comparing coefficients gives the stated identity. ∎
+
+This is the classical square-root-bound argument for quadratic-residue codes (G = 2), generalised to index G. The G = 1 case is the F_2 uncertainty principle F_2[Z]/(Z^q − 1) ≅ F_2 × F_{2^{q−1}}.
+
+**Consequence.** Since P' ≤ 2^f − 1 ≤ 2^{2G} − 1, every orbit of length P ≤ q·q^{c/log(2D+3)} (polynomially short) is a glider, periodic, or even-like. Combined with Theorem B₁ (P ≥ 2^{δq}, via Bourgain–Chang), the **e = 1 classification** now has three remaining holes:
+1. **The even-like locus τ(1) = μ + μ^{−1}.** This is a codimension-one coincidence: at zero momentum, λ(1) equals the twist μ. The standard even-like QR trick (pair with g(Z^{−1}) when −1 ∉ K) should extend the argument; still to be done.
+2. **The middle range** q^{1+c/log D} < P < 2^{δq}. Here G grows like log P, so the bound w^G < q fails. This range needs either a sharper minimum-distance bound for index-G cyclotomic codes of length q over F_{2^f}, or sum-product bounds for sub-polynomial subgroups.
+3. Subfield-trapped classes. These are static Galois symmetries, handled in the reflection-type analysis.
