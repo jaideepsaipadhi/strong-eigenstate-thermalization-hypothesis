@@ -3492,3 +3492,21 @@ the bound.
 | reflection-symmetric | settled (chains) | thermal (Hecke theorem) |
 | few cosets, orbit ≥ q·√|Hecke| | **proved (completion + Weil)** | proved |
 | many cosets / short orbits | open core (cat-map-type sparse sums) | **proved** |
+
+### Cleaning up the Hecke/completion caveats (2026-12-15)
+**(1) The projective lift is not needed for the operator statement.** For h ∈ 𝒞′ choose any Clifford unitary V_h implementing the
+symplectic map h. Then V_h O V_h† = ±P_{hv}. The theta bound (de Gois–Hansenne–Gühne / Xu–Schwonnek–Winter) is
+**sign-independent**: ‖(1/|𝒞′|)Σ_h ε_h P_{hv}‖ ≤ √(ϑ(G_{𝒞′v})/|𝒞′v|) for *any* signs ε_h. So the operator form
+‖O_{𝒞′}‖ ≲ Π_C(2^{1−d_C/2})^{1/2} (Hecke theorem) and the completion form ‖Ō‖ ≲ (q·Π_C 2^{1+d_C/2}/P)^{1/2} (all eigenbases, under
+the orbit condition) are **rigorous as stated**. The completion theorem is about Ō (the U-orbit average) and needs no lift at all,
+because the 𝒞′-sums are only an analytic device to bound the Fourier coefficients of a ℤ_P-sequence. Only the *interpretation* of
+the Hecke theorem as "joint eigenstates of U and the V_h" needs a commuting lift. That holds on the subgroup where the Clifford
+commutator cocycle 𝒞 × 𝒞 → {Paulis, phases} vanishes, and we leave it as a remark.
+**(2) Degenerate cosets.** A coset C with (α_C, β_C) = (0,0) means v_C is ω-orthogonal to its whole torus orbit, i.e. v_C spans an
+isotropic T_C-invariant line in V_C. That is the per-component analogue of Kelmer's invariant isotropic subspaces. If **every**
+coset is degenerate, the Hecke average does not decay. This is the arithmetic super-scar case, and it matches Kelmer exactly. For
+a local O, v_C ≠ 0 for all C. Degeneracy then requires v_C to be an eigenvector of M₀(ζ_C), which is a non-generic algebraic
+condition on the string.
+**(3) Remaining open problem (final form).** Arbitrary eigenbases, many cosets (∏_C 2^{d_C/2} ≫ P). Equivalently: cancellation in
+Σ_{h∈H} Π_C φ_C(h_C) over a cyclic subgroup H ≅ ℤ_P of a product of r ≍ q/d full tori, where each φ_C is a Kloosterman character.
+This is a *multilinear* small-subgroup problem in a product of fields (Bourgain-type, product setting), with r → ∞.
