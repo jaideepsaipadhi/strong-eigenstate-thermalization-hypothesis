@@ -3376,3 +3376,6 @@ local strings, 6 circuits.
 **Conclusion for m = 3.** The same dichotomy as m = 2: reflection-symmetric ⇒ chain classes (non-thermal, with the odd steps the
 affine-group picture predicts, including 7); generic moving ⇒ thermal-looking theta decay. This is consistent with the
 m-independent theory.
+**Slow m = 3 cases extended (slow.py, q = 128, 256):** 200: .052 → .028; 204 (string 2): .078 → .061; 204 (string 3): .080 → .064;
+208: .039 → .027. **All decay.** No m = 3 plateau without a chain. The m = 3 runs (66 classes in total) are fully consistent with
+the chain/thermal dichotomy.
