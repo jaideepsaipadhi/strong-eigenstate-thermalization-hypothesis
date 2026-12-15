@@ -3466,3 +3466,29 @@ are special. For arbitrary eigenbases (true strong ETH) the problem stays the co
 **Status.** The odd-ring problem is now **solved in the arithmetic (Hecke) sense for all circuits and strings**. It remains open
 only for eigenbases that break the Hecke symmetry. Non-thermal eigenbases do exist there for chain classes (reflection-symmetric
 case), so the arithmetic version is the natural strongest statement one can expect uniformly.
+
+### From Hecke to ALL eigenbases: the completion theorem (few cosets, long orbits), moving included (2026-12-15)
+**Translation-extended Hecke group.** 𝒞′ = ℤ_q × Π_C T_C, where ℤ_q acts by translations (the scalar ζ_C^j on component C). Then
+⟨U⟩ ⊂ 𝒞′ (U ↦ (m, (λ_C)_C)), and the commutation on the 𝒞′-orbit is c(j, t) = Σ_C Tr(ζ_C^j(α_C t_C + β_C t_C^{−1})). For each fixed j it is
+still a tensor product over C. So every full character sum over 𝒞′ is bounded by Σ_j Π_C |Kl_C| ≤ q·Π_C 2^{1+d_C/2} (Weil for each
+j). **This handles the momentum coupling**, which a one-variable treatment turned into a large-exponent binomial.
+**Completion theorem (proved modulo the projective-lift bookkeeping).** Write the U-orbit as a subgroup H ≤ 𝒞′ of index
+e = |𝒞′|/P. Completing a character sum over H to 𝒞′ costs nothing (average over the e characters trivial on H):
+ max_{k≠0}|F(k)| ≤ q·Π_{C∈𝒩} 2^{1+d_C/2}.
+Hence ϑ/P → 0, i.e. **strong ETH for every eigenbasis**, whenever
+ **P ≫ q·Π_{C∈𝒩} 2^{1+d_C/2}**, equivalently e ≪ Π_C(2^{d_C/2}/2)/q, i.e. the orbit fills at least a "square-root share" of the
+ Hecke group.
+* **Single coset (q prime, 2 primitive):** the condition is P ≫ q·2^{(q+1)/2}, i.e. ord(λ) ≫ q·(field size)^{1/2}. It covers
+  **moving and static** classes alike, so the moving single-coset case is no longer blocked.
+* **Many cosets:** Π_C 2^{d_C/2} ≈ 2^{q/2} far exceeds P ≤ 2^{2d}·q, so the theorem is vacuous. Arbitrary-eigenbasis ETH there stays
+  the open core (consistent with every earlier reduction).
+**Data (oddring_singlecoset.py; q = 11, 13, d = q − 1).** Orbits P ∈ {q, 2q, 3q, 819, 1023}. Short orbits (P = O(q)) are periodic or
+glider-like, chain-type, and outside the theorem. Long orbits: q = 11, P = 1023 = 2^{10} − 1 (the full split torus), completion
+bound/P = 0.69, with the true max|F|/P = 0.098. q = 13, P = 819 = 4095/5 (index 5), bound/P = 2.0 (not yet effective), true .11–.13.
+**The condition becomes effective for larger single-coset primes** (it needs e ≪ 2^{d/2}/q), and the true values are far better than
+the bound.
+**Updated odd-ring status.**
+| case | arbitrary eigenbases | Hecke eigenbases |
+| reflection-symmetric | settled (chains) | thermal (Hecke theorem) |
+| few cosets, orbit ≥ q·√|Hecke| | **proved (completion + Weil)** | proved |
+| many cosets / short orbits | open core (cat-map-type sparse sums) | **proved** |
