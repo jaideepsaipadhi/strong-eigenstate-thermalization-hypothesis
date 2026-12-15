@@ -3333,3 +3333,19 @@ cyclotomic components, so the relevant question is the balance of a *sum of comp
 **Status of the odd-ring problem, final.** Every route (direct Fourier, U², bilinear decoupling, external averaging over strings)
 reduces to non-trivial cancellation in Σ_{n∈ℤ_P}ψ(Tr Σ_ζ a_ζ μ_ζⁿ), with ≈ q/d components and algebraic data. The weakest form
 needed is the k = 0 balance for local functionals, plus o(P). This is a genuine open problem in exponential sums over finite fields.
+
+### Literature anchor for the odd-ring core: Martin–Odlyzko–Wolfram (1984) and what is (not) known (2026-12-15)
+* Our orbit-length law P | 2^{2d} − 1 (22044f0) is the Clifford/symplectic analogue of the Martin–Odlyzko–Wolfram period law for
+  additive CA on odd rings. For rule 90 the period divides 2^{sord_n(2)} − 1, with sord the multiplicative suborder (order of 2
+  modulo n up to ±1). Wolfram's notes describe this law, and Thomas–Stevens–Lettieri (Rocky Mountain J. Math 36 (2006)) give closed
+  forms for the minimal polynomials.
+* That literature determines **periods, transients and cycle structure**. I found no results on the **statistics along a cycle**
+  (balance of a fixed linear functional, Fourier/discrepancy), which is our core. So the odd-ring core is open in the linear-CA
+  literature as well, not just in our formulation.
+* **Toy model, Pascal/Lucas folding.** For the non-symplectic toy M = 1 + y (rule 60) on q = 2^d − 1, Lucas' theorem gives
+  c_q(n) = g(n_r + n_{r+d} : r ∈ ℤ_d): the constant term depends on n only through its **folded digit histogram** (casting out 2^d − 1).
+  The parity reduction (binom(2,1) even) turns it into a subset-sum-parity problem on powers of two mod 2^d − 1. Here the Fourier
+  transform is a product of elementary symmetric functions of roots of unity over the folded classes, so it is **exactly
+  computable**. A model where the core is solvable might show which structure a proof for genuine symplectic M must find. For
+  symplectic M the analogous folding needs the 2-D automatic array b_j(n) (Salon), and the casting-out condition j ≡ 0 (mod 2^d − 1)
+  costs a carry state of size ≈ q, i.e. the full ring dimension. So the folding is not free. **Status: open.**
