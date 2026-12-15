@@ -4243,3 +4243,26 @@ Step 2 requires the multi-term 2-adic sum to be divisible by 2 in *every* one of
 - 2-adic coincidences of vanishing sums.
 
 No available tool (sum-product, Deligne, subspace theorem with Yu) produces cancellation there. DH-C stands as the conjecture on which the large-index odd-ring theory rests.
+
+## Own attack on DH-C, round 2: falsification scan + van der Corput / random-walk form (2026-12-15)
+
+**Falsification scan** (oddring_clique_scan.c). This looked for a hidden non-thermal mechanism at large index. Setup: 160 random three-shear QCAs at q ∈ {31, 73, 89, 127}, keeping the classes with P > 1000. The statistic is greedy anticommuting clique ω / (2 log₂ P). Its minimum was 0.35 (q = 31, P = 1023); typical values were 0.5–0.6. **No outlier, so no evidence of a new obstruction.** DH-C is consistent with all data.
+
+**van der Corput identity (new, exact).** P_n P_{n+h} = U^n(P_0 P_h)U^{−n}, so Ō_β² = E_h Q̄_h. Here Q_h is the Pauli at x_h = 1 + Λ^h, and its commutation function is
+  c_{x_h}(n) = Tr(β·|x_h|²·(Λ^n + Λ^{−n})), with |x_h|² = x_h x̄_h = D_h(τ).
+Hence
+  **‖Ō_β‖² ≤ E_h ‖Ō_{β·D_h(τ)}‖**,
+where the effective observable is multiplied by the Dickson value D_h(τ) ∈ B = F_{2^d}^e. Iterating k times:
+  ‖Ō_β‖^{2^k} ≤ E_{h_1…h_k} ‖Ō_{β Π_i D_{h_i}(τ)}‖.
+
+**Two consequences.**
+1. **Averaged-observable reduction.** If the products Π_{i≤k} D_{h_i}(τ) equidistribute in B^× for bounded k, DH-C reduces to the **observable-averaged** statement E_{β'∈B} ‖Ō_{β'}‖ → 0. By the moment computation (m = e), that statement is equivalent to the symmetric vanishing-sum count #{Σ_{i≤2e} D_{n_i}(τ) = 0} ≲ (Ce)^e P^e + P^{2e}/2^q. This is (E) again, in B instead of R. **Circular.**
+2. **Random-walk form.** Equidistribution of the products is a random walk on B^× with step set S = {D_h(τ)}. It mixes once max_{χ≠1} |E_h χ(D_h(τ))| ≤ 1 − η. That is only a **fixed spectral gap**, which is much weaker than o(1) cancellation. But mixing takes k ≍ q/η steps, and each van der Corput step squares the norm. So the final bound is ‖Ō‖ ≤ (…)^{2^{−Cq}}, which is useless.
+   - The two halves do not fit together: a gap needs k ≍ q steps, and van der Corput can only afford k = O(1).
+   - A **norm-squaring-free** way to iterate would close DH-C from a spectral gap alone. One candidate is to replace the van der Corput step with a direct operator identity Ō_β Ō_{β'} = …, a "Hecke operator on observables".
+
+**Status.** DH-C is still not proved. The sharpest new lead is **the observable-multiplication operator β ↦ βD_h(τ)**. Strong ETH would follow from:
+- (a) a fixed spectral gap for multiplicative characters over the Dickson values {D_h(τ)}, together with
+- (b) an iteration of the van der Corput identity that loses only a constant factor per step instead of squaring.
+
+Step (b) is purely operator-theoretic. It is the next thing to try, since it avoids number theory entirely.
