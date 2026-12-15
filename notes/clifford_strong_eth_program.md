@@ -2996,3 +2996,22 @@ exactly commuting sublattice, unless the antiperiodicity clause kills it.
 circuits, or circuits whose c_∞ has an a.e.-chain) on odd rings with **P/q → ∞**. There the chain may hold only inside the
 light-cone window, |S| ≍ q/s ≪ P, so whether ϑ/P → 0 genuinely depends on ring-scale pseudo-randomness of c_q(n) for n ≫ q.
 That is the small-subgroup equidistribution question, now confined to this sub-case.
+
+### The last odd-ring case: long-orbit moving chain classes look pseudo-random, hence thermal (2026-12-15)
+oddmov.py, q = 31, moving 1-qubit circuits whose sequence commutes along sℤ inside the light-cone window (small window, q/4 ≈ 7
+points, so "window-chain" is weak evidence), and whose orbits are long: P = 1023 = 2^{10} − 1 ≈ 33q.
+* On the **whole ring**, the anticommuting density along sℤ_P is ≈ 0.43–0.54, i.e. **≈ 1/2: pseudo-random.**
+* ϑ/P = 0.030–0.036. That is about the size of the window commuting set (q/(2ρs))/P ≈ 0.01–0.02 plus the optimisation slack, so
+  these classes are **thermal**, with value ≍ q/P → 0 when P/q → ∞.
+**Conjecture (sharp form of the odd-ring frontier).** For a TI Clifford QCA and an odd-ring family with P_q/q → ∞:
+ϑ(G_q)/P_q ≍ (light-cone window chain density)·q/P_q → 0. Equivalently, outside the light-cone window the ring commutation
+sequence is Delsarte-pseudo-random (no positive-density commuting structure).
+**Why this is exactly the exponential-sum frontier.** On F₂[y]/(y^q − 1) ≅ ⊕ F_{2^d}, c_q(n) = Σ_i Tr(α_i λ_i^n + β_i λ_i^{−n}),
+with λ_i in quadratic extensions. Positive-density commuting structure beyond the window would mean ψ(c_q(n)) correlates with a
+Bohr set in n. That is a large character sum over the cyclic subgroup ⟨(λ_i)_i⟩ of a product of fields, which is the small-subgroup
+equidistribution problem (Bourgain–Glibichuk–Konyagin-type, open below |H| = 2^{δd}).
+**Where things stand overall.** Theta + transplant + BKM give a complete theory (modulo write-up) for 2^a rings, and for all
+thermal classes on all rings. The reflection-symmetric chain classes are settled on all rings. **The single remaining open
+problem of the Clifford theory is the conjecture above:** pseudo-randomness of moving chain classes on odd rings with
+super-linear orbits. It is a genuine small-subgroup equidistribution statement, but in the *weak* (o(P), Delsarte) form, not
+the uniform square-root form.
