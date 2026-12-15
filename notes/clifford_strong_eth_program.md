@@ -3242,3 +3242,19 @@ evolution has a 2-adic (digit) structure. The 2-kernel is bounded, the sequence 
 apply. On odd rings, F₂[y]/(y^q − 1) is semisimple (a product of fields). The time evolution is a product of torus rotations of
 orders dividing 2^{2d} − 1, with no digit structure, and the 2-kernel is full. So the problem genuinely becomes equidistribution
 of torus orbits (character sums), with no automaton to fall back on. **This is the precise mechanism separating the two cases.**
+
+### Audit: dependence on m (qubits per cell) of the 2^a-ring theory (2026-12-15)
+The setting (line ~174) is already general m. The 2^a-ring chain of results uses:
+* **Cartier descent** (R_k = Λ^J B_{pk} satisfies the χ_M recurrence): degree 2m recurrence, so the argument is m-independent.
+* **Ring automaton D_d and contraction to box radius 4ρ:** stated for 4-tuples (2m = 4). The proof only uses that χ_M has degree 2m
+  and that its coefficients have exponents ≤ ρ. Replace 4-tuples by 2m-tuples. **m-independent** (re-check the constant 4ρ →
+  2mρ when writing up).
+* **Finiteness of reachable states:** follows from the contraction. m-independent.
+* **Theta bound, transplant lemma, labels/BKM, guarded cell Riesz products:** purely about the ℤ-sequence c(n). m-independent.
+* **Bounded Exceptions** (dead-subspace quotient Q/N): linear algebra over the 2m-dimensional digit modules. m-independent in
+  form. The concrete pumping/clique checks were run only for m = 2 circuits.
+* **Unipotence at y = 1** (period T | 4q when χ_M|_{y=1} = (λ+1)^4): for general m, T | 2^{⌈log₂ 2m⌉}·q. This changes constants
+  only.
+**Conclusion.** The 2^a-ring classification (R'' via theta + BKM + Bounded Exceptions) should hold verbatim for every m, with
+2m-tuples in the automaton. No step uses m = 2 essentially. **To do:** one m = 3 numerical sanity run of the ring automaton
+finiteness and theta decay, once a 3-qubit-per-cell circuit generator exists (gen_ss.py is m = 2).
