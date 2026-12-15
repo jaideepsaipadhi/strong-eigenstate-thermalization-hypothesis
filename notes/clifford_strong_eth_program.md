@@ -2804,3 +2804,29 @@ using the finite-state self-similarity of C′ under the zoom maps x ↦ 2x (res
 zoom toward 0 along the recurrent part of the zoom dynamics. If no zoom-state's cell structure contains a full neighbourhood of
 0, then some zoom-state has an A′-cell through 0 at every resolution. That gives an explicit clique by the borrow construction
 (W_fs) or the Riesz construction (2-adic), hence θ* = 0, a contradiction.
+
+### Zoom argument written out: the dichotomy is PROVED for the cell closure A′; the transfer A′ → A is the last gap (2026-12-15)
+**Labels.** For x ∈ ℤ_{2^a}, put v = v₂(x), u = odd part mod 2^m, ℓ = bit length, w = top K digits, and t = a − ℓ (tail length).
+Call λ(x) = (v mod p, u, w, ℓ mod p′, t mod p_Z, middle-length mod p_M) the **label** (finitely many values).
+**Label stabilisation lemma (proved, Markov-chain argument).** For v ≥ r₀ and t ≥ t₀ (i.e. x ∈ B(r₀, 2^{−t₀})), the density of
+A in the label cell {x : λ(x) = λ} converges as the middle length grows. The low run descends to the zero-loop (period p); the
+middle digits are uniform and the finite chain converges along classes mod its period p_M; the tail reads t zeros into the
+zero-loop (period p_Z). Hence **A′ ∩ B(r₀, 2^{−t₀}) is a union of label cells**, eventually independent of a.
+**Dichotomy for A′ (proved).**
+* If no label cell in B(r₀, 2^{−t₀}) lies in A′, then C′ ⊇ B(r₀, 2^{−t₀}). This is a Bohr neighbourhood, i.e. chain + window,
+  non-thermal.
+* Otherwise pick a label cell Λ ⊂ A′ inside B. The **combined borrow–Riesz clique** applies. Take g with top prefix w·1, odd
+  part u at valuation v, and lengths in the right classes. For L ≡ 0 (mod lcm(p, p′, p_Z, p_M)) and dL ≥ ℓ(g), each difference
+  2^{iL}(g·2^{dL} − g) has the same top prefix w (borrow lemma), odd part ≡ −u mod 2^m (low digits are −g mod 2^{dL}), and
+  valuation, length, tail and middle-length classes unchanged mod the periods. So it lies in ±Λ ⊂ A′, and K = {g·2^{iL}} is a
+  clique in A′ of size ≍ a/L. **Hence ϑ(A′)/P ≲ L/a → 0.**
+**Remaining gap: transfer from A′ to A.** A′ ⊋ A on cells where A has density δ ∈ (0,1). A clique in A′ is not a certificate for
+A. The averaged Schur weight E_g[1_A·(1_{K_g} ∗ 1_{−K_g})] has structured part δ·E_g|1̂_{K_g}|² ≥ 0. Its error is
+E_g Σ_{pairs}(1_A(m g) − δ)e(θ m g) with m = 2^{iL}(2^{dL} − 1): the **same long-dilation correlation** that killed 178e9d0.
+The adelic cell LP (870948d) avoided dilations numerically because the optimal certificates use *all* points of a cell (no
+clique). That suggests the correct transfer: certify A on each label cell by the **spectral** certificate (uniform part,
+short-range), and use the A′-clique only to organise the *structured* positivity. Concretely, put w = Σ_Λ λ_Λ·1_A·1_Λ with λ_Λ
+taken from the A′-clique dual (supported on the label cells the clique uses). Then ŵ = Σ λ_Λ δ_Λ 1̂_Λ + (uniform error on
+cells), and the first sum is the A′ certificate (positive), while the error involves only cell-restricted Fourier sums (short
+APs, BKM-controlled). **This is the precise statement left to check:** cell-restricted Fourier sums of a_uni over label cells
+inside B(r₀, ε) are o(|cell|) uniformly in θ.
