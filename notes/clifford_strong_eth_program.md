@@ -4354,3 +4354,13 @@ with R_min the least order of a twisted ratio over within-level and cross-level 
 - At composite levels, the Voloch construction needs Burgess-type least coset representatives mod a composite δ. These are available, since Burgess holds for any modulus with a cube-free or bounded-power condition; the cube-full case needs Chang/Heath-Brown. That is the one remaining bookkeeping item.
 
 **Scope.** Bounded ν(q) forces q to have boundedly many prime factors and bounded index at every level. Generic composites have ν(q) → ∞, which is the DH-C regime.
+
+**Fix to Theorem C, Step 4 (the earlier argument was incomplete).** Suppose τ(ζ) = τ(ζ^u) on μ_δ with m := gcd(u, δ) > 1.
+- For η^u = 1 we get τ(ζη) = τ((ζη)^u) = τ(ζ^u) = τ(ζ). So τ is invariant under multiplication by μ_m.
+- Invariance multiplies the monomial Z^k by η^k. So supp(τ) mod δ ⊆ mZ.
+- With supp ⊆ [−D, D] there are two cases:
+  - **m > D:** τ is constant, so the class is **periodic**;
+  - **m ≤ D:** τ(Z) = g(Z^m), a **dilated class**. Its trace sees only the sublattice mZ, and on rings with m | q it decouples into m interleaved copies.
+- Dilated classes go on the exceptional list. They reduce to the base class g on the ring q/m, which is handled by induction on q.
+
+The exceptional list for Theorem C is now: glider, periodic, reflection-symmetric, subfield-trapped, and dilated (reduces to the smaller ring).
