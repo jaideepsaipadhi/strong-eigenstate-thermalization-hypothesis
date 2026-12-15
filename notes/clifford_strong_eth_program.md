@@ -3559,3 +3559,32 @@ so the column automaton is no longer bounded and the frontier remains.
 **Next.** (i) Write the folding lemma rigorously (Salon + boundary guessing + carries). (ii) Construct the column automaton
 explicitly for one circuit (D ≈ 100 is computable from the Hankel matrix by Berlekamp–Massey / Ho–Kalman-type realisation over F₂).
 (iii) Check the non-degeneracy condition.
+
+### Mersenne Folding Lemma: proof sketch, and the reduction to a doubling-map transfer operator (2026-12-15)
+**Lemma (Mersenne folding).** Fix a TI Clifford QCA and a string v. There are a finite F₂-dimension D, a vector x₀, a functional ℓ and
+F₂-linear maps A_b (b ∈ {0,1}²), plus a bounded set of boundary guesses, all independent of d, such that for every d and every
+n ∈ [0, 2^{2d}):
+ c_{2^d−1}(n) = Σ_{guesses g} ℓ_g(A_{(n_{d−1}, n_{2d−1})} ⋯ A_{(n_0, n_d)} x_{0,g})  (over F₂).
+*Proof sketch.* (1) G(x,y) = Σ_n y^{ρn}B_n(y)xⁿ is rational in F₂(x,y), so g_{n,j} = [xⁿy^j]G is a 2-D 2-automatic array read LSB-first
+synchronously (Salon). (2) c(n) = Σ_j g_{n,j}·[j ≡ ρn (mod 2^d − 1)], and j < B·2^d, n < 2^{2d} with B = O(1). (3) Casting out:
+j ≡ ρn (mod 2^d − 1) ⇔ the folded block sums satisfy S_j − ρS_n ∈ (2^d − 1)ℤ, with |S| < B′2^d. That is a digit-by-digit addition across
+blocks with carries ≤ B′, plus a final test "low d bits + high part ∈ {0, 2^d − 1}". The high part is guessed at the start, which
+makes the all-ones test column-local. (4) Simulate the B copies of the 2-D automaton (one per block) in parallel column by column,
+guessing their states at the block boundaries and checking the guesses at the end. (5) The parity of the number of accepted
+j-digit choices is an F₂-linear transfer, summed over the guesses. All state sets are bounded independently of d. ∎
+(The Hankel ranks 55 → 95 → 102 in 23c72d6 are consistent with D ≈ 10², up to the guessing overhead.)
+**Reduction.** Interleave n's folded digit pairs into ñ = Σ_i (n_i + 2n_{i+d})4^i. Then f(ñ) = (−1)^{c(n)} is a **4-automatic**
+sequence in ñ, and e(kn/P) = Π_i e(θ_i(n_i + 2^d n_{i+d})) with θ_i = k2^i/P is a **4-multiplicative** twist whose phases follow the
+doubling orbit θ ↦ 2θ on ℝ/ℤ. So
+ F(k) = Σ_{ñ<4^d} f(ñ)g_k(ñ) = ⟨u, Π_{i<d} 𝕋(2^iθ) w⟩,  𝕋(θ) = Σ_b e(θ(b₀ + 2^d b₁))Π_{A_b},  θ = k/P.
+**This is a Gelfond / Mauduit–Rivat-type sum: an automatic sequence against a q-multiplicative function**, i.e. a transfer operator
+over the doubling map. The standard theory gives |F(k)| ≤ C·4^{d(1−η)} uniformly in θ, unless there is a "resonance": a
+unimodular eigen-structure of 𝕋 along some doubling orbit. By compactness of ℝ/ℤ and finiteness of the A_b, the resonances are
+finitely many rational orbits (periodic points of the doubling map), and these correspond to periodic structure of c, i.e. chains.
+**Net effect.** For Mersenne-type rings (q = 2^d ± 1, or (2^d − 1)/e with e bounded) the remaining step is no longer "new number
+theory". It is a **transfer-operator non-resonance argument of a known type**, with finite data. The genuinely number-theoretic
+frontier shrinks to general odd q with large index (2^{ord_q 2} − 1)/q, where the casting-out condition is divisibility by q and
+needs ≍ q states.
+**Caveat.** The factor 2^d inside 𝕋 (the coupling of digit i with digit i + d) means 𝕋 depends on d through e(θ2^d b₁). Along the
+orbit, θ2^d = 2^{d}k/P, so the d-dependence enters only as a fixed rotation of the second coordinate. This needs care in the
+compactness argument (treat (θ, θ2^d) ∈ 𝕋² jointly). This is the main technical point to check next.
