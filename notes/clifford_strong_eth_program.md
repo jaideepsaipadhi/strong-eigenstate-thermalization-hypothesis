@@ -2747,3 +2747,17 @@ therefore be
 with K_short a Fejér kernel and Φ a smooth bump on the window band, chosen so that the k-small Fourier mass of the second term
 offsets the structured negative coefficient of the first. The uniform part is handled spectrally in both. This replaces the
 borrow-clique hybrid for Clifford, which avoids the dilation obstruction of 178e9d0, since no long dilations appear.
+
+### Testing certificate ansätze on trial 41 against the true theta (2026-12-15)
+True ϑ/P (LP): .049 (P = 768), .030 (P = 1536).
+* **Two-scale ansatz** (ans41.py: ε₁·1_A·Fejér + ε₂·1_A·band bump, best over widths/bands): mass 7.2 → 7.8 → 8.2,
+  ϑ/P ≤ .122 → .114 → .109. **Too weak:** nearly flat in P. Killed as the proof ansatz.
+* **Multiscale flat ansatz** (ans41b.py: free coefficient per dyadic shell × 4 sub-bands, i.e. 21–28 parameters, weights = 1_A
+  on each band): mass 12.5 → 11.9 → 15.7, ϑ/P ≤ .074 → .077 → .060. Better and slowly decaying, but still ≈ 2× the true value
+  and with a much slower rate.
+**Constraint learned.** Weights that are *flat* on 1_A inside spatial bands cannot reach the true decay. The optimal dual
+(a9d23d1) chooses *which* points of A to weight within a band. So the certificate must use the internal (automatic) structure of
+A inside each band. The natural candidate is **weights that are functions of the automaton state**: w(x) = Σ_s λ_{s, band(x)}·
+[state(x) = s]·1_A(x). Its Fourier transform is again a transfer-operator product (5ddb18a), so positivity reduces to a finite
+matrix inequality per scale. Next test: the state-indexed ansatz on a 2-qubit circuit where the ring automaton D_d (ringauto.py)
+is explicit. For 1-qubit moving circuits we do not yet have the automaton.
