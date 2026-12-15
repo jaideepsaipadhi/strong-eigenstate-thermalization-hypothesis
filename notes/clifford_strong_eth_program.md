@@ -3080,3 +3080,22 @@ roots of unity, so they are highly structured (e.g. e_C ↦ 2e_C permutes the te
 supported on t with g^t in a multiplicative coset of a large subgroup, combined across the ×2 symmetry. These are the "Bohr sets
 of the exponent map". Their mass is controlled by how often f(g^t) has trace 1 on such cosets. This is a finite computation for
 each q, and the q = 31, 63, 127 data (781735f) can be revisited with these certificates.
+
+### Odd-ring certificate tests at q = 31 (P = 1023): subgroup certificates killed; the data show square-root cancellation (2026-12-15)
+* **Subgroup / multiplicative-coset certificates (subg31.py): killed.** For H = dℤ_P (d = 3, 11, 31, 33, 93), ϑ(H)/|H| = .05–.50,
+  always *worse* than the whole ring (.031–.033). This is consistent with Lemma S (whole ≤ subgroup) and shows that the
+  certificate must be global.
+* **Hoffman / flat certificate (hof31.py).** The nontrivial Fourier coefficients satisfy max_{k≠0}|F(k)|/P ≈ 0.05, i.e.
+  |F(k)| ≈ 1.6·√P (√P ≈ 32). That is **square-root cancellation**, Gauss-sum-like. The Hoffman bound gives ϑ/P ≤ .087–.093,
+  within a factor ≈ 3 of the true .031–.033.
+**Consequence.** In the many-small-cosets regime with P ≍ Q (full multiplicative group), the plain Hoffman certificate suffices
+if one proves **max_{k≠0}|Σ_{t∈ℤ_P}(−1)^{c_q(t)}e(kt/P)| = o(P)**, i.e. the sparse-Laurent-polynomial sum
+Σ_{x∈F_Q^×}ψ(Tr f(x))·χ_k(x) = o(Q) (χ_k a multiplicative character). Observed size: ≈ 1.6√Q.
+**Why known bounds do not apply.** Weil gives (max exponent)·√Q, but the exponents e_C (λ_C = g^{e_C}) are generic up to Q. So
+Weil gives nothing. Sparse-polynomial bounds (Bourgain; Cochrane–Pinner type) need r = O(1) or r ≪ log Q terms, whereas
+r ≈ 2q/d ≈ √Q/log Q here. The extra structure is that λ_C are the eigenvalues of M(ζ) at ζ ∈ μ_q, i.e. points on the curve
+X: λ² + τ(ζ)λ + 1 = 0, ζ^q = 1. But (−1)^{c(n)} is a *product* over these q points, not a sum, so curve Weil bounds do not apply
+directly.
+**Status.** The odd-ring open problem is now pinned to a clean exponential-sum statement in each regime: a sparse polynomial
+with ≈ √Q/log Q structured terms on F_Q^×, or a small-subgroup Kloosterman sum. Both are beyond current technology in general.
+The numerics show square-root cancellation. The weak o(P) form is all that is needed.
