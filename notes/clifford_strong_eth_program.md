@@ -2661,3 +2661,24 @@ Planned hybrid certificate: w = ε·1_A·(1_K * 1_{−K}), the Schur product of 
 part is d·|1̂_K|² ≥ 0. Its uniform part needs Σ_{x ∈ K−K} mult(x)·a_uni(x)·e(xθ) = o(|K|²·…) uniformly in θ, i.e. a_uni must not
 correlate with the Riesz-type weight on K − K. K − K is a J-dimensional "2-power GAP", so one expects Gowers U^{J+1}-type control.
 BKM's *high* uniformity (all orders, power saving) may suffice if J grows slowly (J ≈ log log P suffices for ϑ/P → 0). To check.
+
+### Mixed case (structured + uniform on a forward-synchronising cell): attempts and constraints (2026-12-15)
+**Useful extension (proved).** The borrow lemma holds for *every* g with prefix w·1 (arbitrary low bits y), provided dL ≥ ℓ(g):
+g·2^{dL} − g = (g−1)·2^{dL} + (2^{dL} − g), and g − 1 still has prefix w (prefix w0… if y = 0). So the whole cylinder
+Cyl = {g : prefix w1, ℓ(g) ≡ r} gives cliques K_g, and averaged kernels S = E_{g∈Cyl}(1_{K_g} * 1_{−K_g}) are positive definite.
+**Attempt 1: hybrid weight w = ε·1_A·S.** The structured part is d·S, which is p.d. ✓. The uniform part needs, for each
+(i, d), sup_θ |E_{g∈Cyl} a_uni(m g) e(θ m g)| = o(1) with m = 2^{iL}(2^{dL} − 1). **Killed.** Cyl is an interval of length
+≤ 2^{ℓ(g)} ≤ 2^L, while m is up to 2^a. Gowers/U² control of a progression of density 1/m costs a factor m, which beats BKM's
+power saving N^{−c} once m > N^c. A clique needs J·L ≲ a with L ≥ ℓ(g), so the cylinder is always too short relative to m.
+**Constraint learned.** Any certificate built on 2-power-geometric cliques must handle a_uni along *dilations by (2^{dL} − 1)·2^{iL}*,
+which are not short-range. Generic Gowers uniformity is the wrong tool.
+**Attempt 2 (promising, not finished): use automaticity instead of uniformity.** The factor 2^{iL} is just iL leading zeros in
+LSB reading, i.e. a descent to the state τ_{iL} (periodic in i). And n ↦ a((2^{dL} − 1)n) is again automatic: its LSB run reads
+the two's complement of n padded to dL digits, then n − 1. So each "difference sequence" b_{i,d}(g) = a_uni(m g) belongs to a
+*finite* family of automatic sequences, uniformly in (i, d) after periodicity. Uniformity of each (BKM: orthogonal to periodic ⇒
+uniform) then needs **only that b_{i,d} is orthogonal to periodic sequences on Cyl**, which is a finite check on the automaton
+(rational Bohr spectrum). If that check passes, the averaged hybrid certificate works with mass ≍ J²·d and error o(J²), giving
+ϑ/P ≲ 1/J ≍ 1/log P.
+**Status.** The pure cases are proved: 2-adic stable (Riesz), invertible (spectral, via Eisner–Konieczny) and pure forward-
+synchronising (borrow clique). The mixed case is reduced to a finite orthogonality check on derived automata (Attempt 2), not
+yet carried out in general.
