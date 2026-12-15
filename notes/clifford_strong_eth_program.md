@@ -2700,3 +2700,21 @@ gkc round on Attempt 2:
   clique certificate). This is a computable joint-spectral-radius condition on finitely many matrices, of Mauduit–Rivat/Müllner
   type, and checkable per circuit. Proving ρ < 2 *uniformly for all TI Cliffords* would use the symplectic structure (c(n) =
   c(−n), Fitting split V_inv ⊕ V_nil). That is the next mathematical target.
+
+### Clifford examples need no structured/mixed machinery: the plain spectral (Hoffman) certificate already decays (2026-12-15)
+cliffdft.py. DFT of the ring commutation indicator for the 5 moving 1-qubit candidates, q = 64 → 256. The three most negative
+Fourier coefficients F(k)/P:
+ 26: −.104 (k/P = 1/2, ±1/24) → −.059 (5/96, 121/128)    41: −.076 → −.077 (1/192: flat)    106: −.090 → −.055
+ 119: −.095 → −.049    137: −.139 → −.093
+* The most negative frequencies have **denominators growing with P** (1/24 → 5/96, 1/64 → 1/192, …). There is no fixed rational
+  frequency carrying persistent negative mass, so **no periodic or forward-synchronising component on the negative side.**
+* Flat-weight certificate (= Hoffman for Cayley graphs): ϑ/P ≤ |min F|/(|A|/P + |min F|/P). For example 26 gives ≈ .18 → .12,
+  decaying. (Correction of reading: the earlier "Hoffman stuck at ≈ .35" table listed √(Hoffman/P); Hoffman/P itself decays
+  .37 → .11.) Trial 41 is the slow one (flat at q = 64 → 256 for the top coefficient) and is worth extending to larger q.
+**Spectral form of R'' for Clifford (conjecture, sharp and checkable).** For a TI Clifford QCA and string O, along 2^a rings:
+ either a chain/window commuting structure exists (non-thermal), or **sup_{k≠0} (−F_P(k))/P → 0**, i.e. the anticommutation
+ Cayley graph has no large negative eigenvalue (thermal by the plain Hoffman certificate).
+In the transfer-operator language (5ddb18a) this is ρ < 2 on the non-structured part, with the structured part forced to be
+positive (chains/windows). Evidence: all 5 candidates plus the pumped controls. Next: prove that the Clifford digit-transfer
+operators have no unimodular eigen-structure on the negative side, using c(n) = c(−n) (real, symmetric spectrum) and the
+Fitting split.
