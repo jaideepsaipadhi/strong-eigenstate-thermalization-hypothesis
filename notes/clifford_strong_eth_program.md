@@ -2954,3 +2954,28 @@ certificate.
 **Next.** Make this precise. Write c_q(n) = Σ_{k mod q} (1/q)·Σ_j [y^j]B_n ζ_q^{kj} (DFT in the ring variable). Then
 determine whether the theta certificate can be built from infinite-line (automatic) cells, which would bypass the
 exponential-sum frontier entirely.
+
+### TRANSPLANT LEMMA: thermality on ALL rings (odd and even) follows from the infinite line (2026-12-15)
+**Lemma (proved).** Let c_∞(d) = CT ω(v, M^d v) be the infinite-line commutation sequence, A_∞ = {d ≠ 0 : c_∞(d) = 1}, and ρ the
+light-cone speed. Let w be an even, finitely supported function on ℤ with supp w ⊂ A_∞ ∩ [−W, W] and 1 + ŵ(θ) ≥ 0 for all
+θ ∈ ℝ/ℤ, with mass M = Σ w. Then for every ring size q with W < q/(2ρ) (any parity of q), and every orbit length P > 2W:
+  **ϑ(G_q)/P ≤ 1/(1 + M).**
+*Proof.* By the light-cone-window lemma, c_q(d) = c_∞(d) for |d| < q/(2ρ), so supp w ⊂ A_q after embedding [−W, W] ↪ ℤ_P.
+The ℤ_P-Fourier transform at k is ŵ(k/P), a sample of the ℤ-transform, so it is ≥ −1. Apply the dual lemma. ∎
+**Consequence.** Define the **line Delsarte number** M_∞ = sup{mass of such w}. If M_∞ = ∞, then O is **thermal on every
+large ring, of any parity**, with ϑ/P ≤ 1/(1 + M(W)) and W ≍ q/(2ρ). **No exponential sums over small subgroups are needed.**
+For the thermal direction this bypasses the odd-ring frontier.
+**Numerics (theta_line.py).** Line certificates for the moving 1-qubit classes, via an LP on a fine θ-grid (to be made rigorous
+by a small margin + Fejér–Riesz):
+ 26: W = 30, 60, 120, 240 → M = 9.1, 11.7, 15.3, 19.6 (ϑ/P ≤ .099, .079, .061, .049)
+ 41: M = 8.2, 8.8, 12.2, 17.0 (ϑ/P ≤ .109, .102, .076, .056)
+M grows like W^{≈0.35–0.45}, and the bounds match the ring LP values (41 at q = 256: .049). So the line certificate is
+essentially optimal.
+**New shape of the whole theory.**
+1. **Thermal side:** M_∞ = ∞ ⇒ thermal on all rings. This is a property of the single 2-automatic sequence c_∞ on ℤ. The
+   label/BKM/guarded-Riesz machinery (865a3c4, beb4198) applies *on ℤ*, which is simpler: no ring wrap, no tail phase.
+2. **Non-thermal side:** M_∞ < ∞ ⇔ (line version of the Bohr dichotomy) A_∞ has density 0 along some sℤ (an a.e.-chain; there
+   are no windows on ℤ). Then ring-specific analysis (Bounded Exceptions, antiperiodicity, Thm 3 windows) decides, ring by ring.
+   This is the only place ring parity can matter.
+3. The odd-ring frontier is thereby confined to **chain classes**: deciding the value when c_∞ has an a.e.-chain but the ring
+   wrap may break it. For 2^a rings that is done. For odd rings it is the remaining open part.
