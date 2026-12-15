@@ -4311,3 +4311,12 @@ Check: the other root comes from the hyperelliptic involution ι: y ↦ y + x² 
 **Status of option 2.** The test family has a clean elliptic model, and its structure is fully computed. But that structure is all *within-coset* structure. It cannot touch DH-C, because the curve has no cross-coset symmetry. The rigidity statement above shows this holds for every non-glider class, not just this family. So no special non-glider family makes DH-C easier by algebraic structure alone.
 
 The missing input is a positive-characteristic, quantitative **Bombieri–Masser–Zannier-type theorem for torsion points of a curve in G_m^{2} along a (Z/q)^×-orbit**. Its char-0 counterpart is known (Maurin; Bombieri–Masser–Zannier). Its char-p analogue is open (cf. Ghioca–Moosa, and Voloch's char-p unlikely intersections).
+
+**Correction to the BMZ framing (same day).** Literal multiplicative independence of the coordinates is **false** once e² ≳ q. Write λ_C = g^{t_C} with ord g = P ≈ 2^d. The relation lattice {m ∈ Z^e : Σ m_C t_C ≡ 0 (mod P)} has determinant P. By Minkowski it contains m ≠ 0 with ‖m‖_∞ ≤ P^{1/e} ≈ 2^{q/e²}. So small-height relations Π λ_C^{m_C} = 1 always exist.
+
+These relations do not obstruct ETH. The numerics at q = 127, e = 18 (e² > q) are random-like.
+
+Consequences:
+- DH-C is **not** a BMZ/independence statement. It is a pure equidistribution statement: the relations exist, but they must be "spread out".
+- No unlikely-intersection theorem, in any characteristic, gives it directly.
+- This closes the option-2 line.
