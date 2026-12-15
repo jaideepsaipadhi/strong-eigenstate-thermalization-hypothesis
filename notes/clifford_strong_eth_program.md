@@ -4140,3 +4140,37 @@ The only extra structure rigidity has over a general subspace incidence is **iso
    Equivalently: H meets every half-dimensional isotropic subspace in |H|^{o(1)} points. All three routes (multilinear BSG, clique counting, subspace incidences) reduce to this.
 
    Known technology (Bourgain, BGK, BC) needs |H| ≥ |R|^δ with δ fixed. **This is the new number theory the full odd-ring classification requires.** The natural extra input is the translation-invariant (Cayley) structure of the isotropy condition. That is the place a new idea would enter.
+
+## Moment route: ETH from additive energy, i.e. low-weight codewords (2026-12-15)
+
+**Direct sign-respecting bound (no ϑ).** Let Ō = P^{−1}Σ_n P_n with P_n = U^n v U^{−n}. Then 2^{−N}tr(P_{n_1}⋯P_{n_{2k}}) = ±1 when Σ_i Λ^{n_i} = 0 in R, and 0 otherwise. So
+  ‖Ō‖^{2k} ≤ tr(Ō^{2k}) ≤ 2^N·E_{2k}(H)/P^{2k},
+where E_{2k}(H) = #{(n_1, …, n_{2k}) : Σ Λ^{n_i} = 0}.
+
+Split E_{2k} into its two parts:
+- pairings: ≤ (2k−1)!!·P^k;
+- "random" solutions: ≈ P^{2k}/|R|, with |R| = 2^w and w ≈ 2N.
+
+This gives
+  ‖Ō‖^{2k} ≲ 2^{N−w} + (Ck)^k·2^N/P^k.
+
+Choose k ≈ (1+η)N/log₂P ≈ (1+η)e/2 (using N = q and log₂P ≈ 2d). Then **‖Ō‖ → 0**, provided
+  **(E) E_{2k}(H) ≤ (Ck)^k P^k + C^k P^{2k}/|R|, for k ≈ e/2.**
+
+**Coding form.** A non-pairing solution is a codeword of weight ≤ 2k in the cyclic code C_Λ = ⟨m_Λ⟩ ⊂ F_2[X]/(X^P−1). The zeros of C_Λ are {λ_C^{2^j}}, and its redundancy is w. So (E) says: **the weight-2k part of the weight enumerator of C_Λ is at most Gilbert–Varshamov size**. The threshold k ≈ w/(2log P) is exactly the GV radius.
+
+**Why this is genuinely weaker than DH-C.**
+1. It needs only **moments** (averages over ξ ∈ R), not max_ξ: E_{2k} = |R|^{−1}Σ_ξ |S_ξ|^{2k}.
+2. It is **coordinatewise Diophantine**. R = Π_C F_Q, so (E) counts exponent tuples solving the e equations Σ λ_C^{n_i} = 0 (one in each F_Q) **simultaneously**. For a single coordinate, H_C = ⟨λ_C⟩ has size Q^{1−o(1)}, i.e. it is almost the full group, and Weil gives E_{2k}(H_C) ≈ P^{2k}/Q + pairings. So every one-coordinate input is classical.
+3. The only missing ingredient is **approximate independence of the e coordinate equations**: |∩_C E_C| ≈ P^{2k}Q^{−e}, where E_C ⊂ Z_P^{2k} is the solution set in coordinate C, of density ≈ 1/Q.
+
+**Open core, Diophantine form (DH-C_mom).**
+> For k ≈ e/2, the e equations Σ_{i≤2k} λ(ζ^{a_C})^{n_i} = 0 (C ranging over the cosets of ⟨2⟩ in (Z/q)^×) have ≲ (Ck)^k P^k + C^k P^{2k}Q^{−e} common solutions in Z_P^{2k}.
+
+Equivalently: the sparse polynomial f = Σ X^{n_i} vanishes at λ(ζ') for **all** ζ' ∈ μ_q^×, i.e. at one point above every q-torsion point of the curve λ² + τλ + 1 = 0. The required statement is that this happens only GV-often.
+
+This is a cleaner formulation than DH-C. It is a count of sparse polynomials vanishing on a full Galois-orbit set of a curve. In char 0 the analogue is controlled by unlikely-intersection / sparse-polynomial results (Bombieri–Masser–Zannier, Lenstra-type gap theorems). **The char-2 analogue of "sparse polynomials vanishing at many torsion-related points" is the precise new input.** Note that the exponents n_i can be up to P ≫ q, so naive degree counts fail. The needed tool is a sparsity (number-of-terms) count, not a degree count.
+
+**Feasible next step.** Prove DH-C_mom for k = 1, 2, i.e. E_4. This gives ETH whenever e ≤ 4·(log P)/N-ish, which partly overlaps Theorem B''. The E_4 count is
+  #{λ_C^a + λ_C^b = λ_C^c + λ_C^d for all C},
+and it can be attacked by the Theorem S-style weight/code arguments. The coordinate relation "a 4-term vanishing sum at every q-torsion point" is a weight-4 codeword condition, so square-root-bound-type arguments may apply.
