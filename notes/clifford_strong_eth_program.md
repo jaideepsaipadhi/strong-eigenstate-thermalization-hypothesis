@@ -2460,3 +2460,24 @@ antiperiodicity decides whether those exceptional points flip Ō to zero. The fu
  **thermal ⇔ (no a.e.-chain) or (a.e.-chain but antiperiodic).**
 The 2-adic Turán statement of entry eea00a1 is the correct target in this a.e. form. The new random-automaton cases are not
 counterexamples to it: their limit zero sets contain 2^bℤ₂ up to null sets.
+
+### a.e.-chain test: automaton #91 plateaus at ϑ/P ≈ 0.32 with no a.e.-chain, via a light-cone WINDOW (2026-12-14)
+ae.py / ae2.py / ae3.py, using the cases of theta_automata.py.
+* #22: anticommuting density along s = 1 → 0 (an a.e.-chain), ϑ/P = 0.5. Consistent.
+* #19: ϑ/P .33 → .21 → .135, decaying. Densities ≈ 0.11 for all s. Consistent (thermal, no a.e.-chain).
+* **#91: anticommuting density ≈ 0.14 along every s ∈ {1,2,4,8,16,3}, so no a.e.-chain. Yet ϑ/P = .41, .34, .322 (a=10),
+  .3224 (a=11): a plateau.** So the corrected a.e.-chain conjecture is **also false** in the abstract.
+* **Structure (ae3.py).** The greedy commuting set has size ≈ P/4 and is the **interval [0, P/4)**. So c vanishes on a
+  ring-scale window: differences of small numbers commute. This is exactly the **light-cone-window** mechanism already in the
+  theory (S = {sj : sj < W} commutes on the ring, Theorem 3 value ≥ |S|/T for rand_7).
+**Refined dichotomy (conjecture).** For ring commutation sequences, ϑ(G_P) = Θ(P) ⇔ there is a positive-density commuting
+structure of one of two types:
+ (I) an **a.e.-chain**: a progression sℤ_P, up to density-0 exceptions (handled by Bounded Exceptions);
+ (W) a **window**: s·[0, βP) with β > 0 (top-digit structure; handled by the light-cone-window lemma).
+More generally the conjectured form is a "Bohr-set" type, s·{k : ‖k·x/P‖ small}, combining both. Both types are already
+non-thermal mechanisms in the Clifford theory, with sign/value control by ε₀/antiperiodicity and by the window lemma
+respectively.
+**Mathematical target.** For automaton-defined c on ℤ_{2^a}: ϑ/P bounded below ⇒ c vanishes a.e. on a Bohr set
+B(s; β) = {sk : |k| < βP} ∪ (subgroup cosets). The natural tool is the 2-adic × real ("adelic") limit: low digits → ℤ₂
+(chains), high digits → ℝ/ℤ (windows). The limit p.d. density lives on ℤ₂ × ℝ/ℤ, and positivity near 0 in either factor gives
+(I) or (W).
