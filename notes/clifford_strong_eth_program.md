@@ -3225,3 +3225,20 @@ vertical equidistribution problem of a053423, and it remains open.
 * Typical (random) strings: thermal on all rings (theorem above).
 * **Open:** specific local strings of moving circuits on odd rings with P ≫ q, i.e. vertical equidistribution of a family of
   Artin–Schreier point counts on split × non-split tori. Numerically they behave exactly like random sequences.
+
+### Is the odd-ring sequence automatic in n? NO. This is the structural reason odd rings are hard (2026-12-15)
+Idea tested: for Mersenne q = 2^d − 1, the ring relation y^{2^d} = y is Frobenius-compatible. So one might hope a Cartier
+automaton computes c_q(n) from the binary digits of n, putting odd rings back into the BKM/transfer-operator machinery.
+kern.py counts distinct 2-kernel subsequences n ↦ c(2^j n + r), r < 2^j, n < P/2^j (no wrap):
+| ring | j = 1…8 (out of 2^j) |
+| q = 64 (2^a) | 2, 3, 5, 7, 8, 3, 2, 1 → **bounded (≤ 8): automatic** |
+| q = 128 (2^a) | 2, 3, 5, 7, 8, 8, 4, 2 → **bounded: automatic** |
+| q = 31 (Mersenne) | 2, 4, …, 32, 62, 73, 8 (the last values are limited by short length) → full |
+| q = 127 (Mersenne) | 2, 4, 8, …, 256 → **full 2^j: not automatic** |
+**Killed:** the Mersenne-Cartier automaton route. The ring Frobenius y ↦ y² does not turn into a digit automaton in the *time*
+variable n, because M^{2n} ≠ M^{(2)}(…)^n: squaring a matrix over F₂[y]/(y^q − 1) is not the Frobenius of its entries.
+**Pinned distinction.** On 2^a rings, y^{2^a} = 1 makes (y+1)^{2^a} = 0, so M is unipotent mod u-adic filtration and the time
+evolution has a 2-adic (digit) structure. The 2-kernel is bounded, the sequence is automatic, and BKM/Delsarte certificates
+apply. On odd rings, F₂[y]/(y^q − 1) is semisimple (a product of fields). The time evolution is a product of torus rotations of
+orders dividing 2^{2d} − 1, with no digit structure, and the 2-kernel is full. So the problem genuinely becomes equidistribution
+of torus orbits (character sums), with no automaton to fall back on. **This is the precise mechanism separating the two cases.**
