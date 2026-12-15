@@ -3905,3 +3905,4 @@ Corollary C therefore still rests on ERH for these Kummer fields, not on the pro
 **To check:**
 - whether a Dirichlet-only route to "index of 2 is ≤ K for density 1 − o_K(1) of primes" exists. Candidates: Bombieri–Vinogradov-type averaged Artin results, or Heath-Brown's unconditional Artin work, which gives results for one of three bases and does not fix the base 2.
 - whether the Qcm/CM-field ERH preprints apply. They are unverified, and Kummer fields are not CM.
+**Update (same day).** OpenAI's Lean formalization of ERH for the Dedekind zeta function of **every** number field passed a verification run on 12 Dec 2026. It has not been refereed. That result covers the Kummer fields Q(ζ_k, 2^{1/k}), so Hooley's theorem applies. Corollary C is therefore conditional only on Lemma M_ν (via Theorem B), with ERH taken as an input as the user directs.
