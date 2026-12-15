@@ -39,3 +39,26 @@ where c(n) = [O anticommutes with U^nOU^{−n}].
    slender for every circuit is open.
 3. A per-circuit bound on the odd steps that can occur.
 4. (H_ord⁻)/(H_ord⁺): the planned route is density-one sets of ring sizes (Kurlberg–Rudnick style).
+
+---
+## STATUS UPDATE (2026-12-15): theta-based theory
+**Main criterion.** For a TI Clifford QCA U and Pauli string O with ring orbit of length P, the commutation sequence is
+c(n) = ω(v, Mⁿv) and G_P = Cay(ℤ_P, c^{-1}(1)). Then ‖Ō‖ ≤ √(ϑ(G_P)/P) (theta bound: de Gois–Hansenne–Gühne;
+Xu–Schwonnek–Winter). ϑ for Cayley graphs is a Delsarte LP with dual certificates p = 1 + ŵ ≥ 0 supported on A = c^{-1}(1).
+**Proved/derived tools.** Subgroup monotonicity (Lemma S). Pumping = Riesz products. Spectral (Fejér) certificate. Borrow clique
+(forward-synchronising cells). Guarded cell Riesz products. **Transplant lemma:** line certificates give theta bounds on every
+ring, of any parity.
+**2^a rings (complete modulo write-up, any m).** ϑ/P ↛ 0 ⇔ c has density 0 on a Bohr neighbourhood (chain ∩ window). Proof: zoom +
+labels + BKM Theorem C (structured = periodic + forward-sync + backward-sync; the rest highly Gowers uniform) + guarded cell Riesz
+products, at rate ϑ/P ≲ 2^{−c√log P}. Bohr case ⇒ non-thermal via Bounded Exceptions + antiperiodicity + light-cone-window
+Theorem 3. Ring automaton finite by box contraction.
+**All rings.** Thermal direction via the transplant lemma (infinite-line Delsarte mass). Reflection-symmetric circuits: c_q = c_∞ =
+ω(v(1), M(1)ⁿv(1)) on every ring, giving exact chain step = ord M(1). Typical (random) strings thermal on all rings (Gauss averages).
+**Odd rings: mechanism.** F₂[y]/(y^q−1) is semisimple. P | (2^{2d} − 1)·(1 or 2) (split × non-split tori; the symplectic analogue
+of Martin–Odlyzko–Wolfram). Normal form c(n) = S(n₁)[mn₁] + N(n₂)[mn₁]; the momentum couples the tori; the 2-kernel is full (not
+automatic).
+**The one open problem.** Specific local strings of moving circuits on odd rings with P ≫ q: need o(P) cancellation in
+Σ_{n∈ℤ_P}ψ(Tr Σ_ζ a_ζ μ_ζⁿ) (≈ q/d components, algebraic data), at least at k = 0 for local functionals. Numerics: random-like
+(max Fourier ≈ √(2P ln P), U² = (3/P)^{1/4} to 5%). Every internal averaging closes back onto the same sum.
+**Numerical support.** m = 2: 18+ circuits; 1-qubit moving/odd-ring families; m = 3: 66 classes (reflection-symmetric ⇒ chains,
+including odd step 7; broken reflection ⇒ decay).
