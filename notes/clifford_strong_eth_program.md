@@ -2621,3 +2621,24 @@ J. Byszewski, J. Konieczny, C. Müllner, "Gowers norms for automatic sequences",
 subgroups only. An *interval* restriction of the dual certificate is still fine: supp w ⊂ cell ∩ A ⊂ A, and the spectral bound
 only needs N_L for the restricted set, whose Fourier sums are again governed by a_uni restricted to an interval. Intervals of
 length ≍ L are harmless for uniform Fourier bounds. So this works, but the bookkeeping must be written out.
+
+### Bookkeeping check of step 2(ii): a real obstruction, and the forward-synchronising piece isolated (2026-12-15)
+**The interval-restriction step in 8056ed8 is WRONG as written.** If the dual weight is supported on a prefix cell J = [x₀, x₀+ℓ)
+(and −J) with x₀ ≠ 0, its constant part is d·2Re Σ_{x∈J} e(xk/P). That is a shifted Dirichlet kernel and reaches ≈ −dℓ at some
+k. So the negative mass is as large as the total mass and the certificate is useless. The constant part is only positive
+definite on cells **centred at 0** (or more generally for weights of the form K·(1_E * 1_{−E}), by Schur products).
+Consequence for the BKM plan:
+* a_per pieces: fine. Residue classes are subgroups (Lemma S) and the sublattice is centred at 0.
+* a_uni: fine (spectral certificate).
+* **a_fs (forward-synchronising) is the genuinely remaining piece.** For x ∈ [2^j, 2^{j+1}), a_fs(x) = φ_{j mod p}(x/2^j), a
+  function of the leading digits that is log-periodic across dyadic scales. Any certificate must live on difference sets E − E,
+  which near 0 span *all* scales. So positivity has to be arranged across scales.
+**Numerical evidence that the a_fs regime is still thermal (theta_leading_digits.py).** Leading-digit sets
+A = {x or −x has leading binary digits w}, ϑ/P for a = 5…10:
+ w = 10: .115 .085 .056 .039 .029 .020;  w = 11: .096 .051 .027 .014 .007 .0035 (≈ halves per doubling);  w = 100: .20 .15 .12 .084
+ .055 .042.  **All → 0.**
+**Target lemma (W_fs).** Let A ⊂ ℤ_P be symmetric and log-periodic (membership of x ∈ [2^j, 2^{j+1}) depends only on
+(j mod p, x/2^j)), with positive density in every dyadic shell. Then ϑ/P → 0.
+Proof idea: build the dual weight as a sum over shells, w = Σ_j ε_j·1_{A∩S_j}·(Fejér at scale 2^j), with ε_j chosen so that the
+negative lobes of shell j are dominated by the positive Fejér bump at k ≈ 0 of the coarser shells (a multiscale/Littlewood–Paley
+positivity argument). The mass then grows like the number of shells ≈ log P. This would give ϑ/P ≲ 1/log P, possibly better.
