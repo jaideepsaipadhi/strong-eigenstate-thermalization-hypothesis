@@ -4011,3 +4011,40 @@ So **strong ETH holds iff R_min → ∞**. Equivalently, strong ETH fails iff so
 **Status of Theorem B / Corollary C.** For bounded index, the classification reads: thermal ⇔ no bounded-power chain. Strong ETH holds whenever the prime is generic in the sense of Theorem V. The inputs are:
 - the routine BC Thm 3.2 extension to F_Q^ν;
 - the orbit-size hypothesis P ≥ Q^δ. For e ≥ 2 this is the same Poonen-gap issue as for e = 1: Theorem V gives P ≥ exp(δ(log q)²) unconditionally.
+
+## Remaining pieces: two closed, two isolated (2026-12-15)
+
+**(1) BC Thm 3.2 for F_Q^ν — closed.**
+- Thm 3.2 is the unnormalised restatement of Thm 3.1 (|A|^{−k}S_k = μ̂_k).
+- The proof of Thm 3.1 uses three ingredients:
+  - Fact 3.1.1 (Hölder);
+  - Prop 2.1, whose proof goes through BSG′ in the appendix;
+  - the ring identity y(R∖R*) = R∖R*.
+- It does not use CRT or the divisor structure; those enter only in their §4.
+- The authors state that §§2–3 generalise verbatim to finite commutative rings with unit carrying a **canonical** additive character, i.e. one where y ↦ e(·y) is an isomorphism R → R̂.
+- On R = F_Q^ν the character e(x) = ψ(Tr Σx_i) is canonical, because the trace form is nondegenerate.
+- Lemma M_ν therefore holds under hypotheses (a)–(c), and **Theorem B' is unconditional apart from the orbit-size hypothesis P ≥ Q^δ.**
+
+**(2) AS independence for the fibre product (near-chain coincidences) — closed.**
+- Let Λ = λ(Z)/λ(Z^u), with u ≡ a_i 2^s/a_j ∉ ⟨2⟩. Take the least positive representative of the coset u⟨2⟩. For bounded index e, Burgess (characters of order | e) gives u ≪ q^{1/4+ε}.
+- Run the Theorem V argument with y1_n, y2_n roots at s^n and s^{un}. Take n prime in (u, N], with N = q^{1/2}.
+- **Private poles.** Bad choices of s₀ number ≤ 2D·2T < n₀, because gcd(um, n₀) = 1 for primes m ≠ n₀ that do not divide u.
+- **Flip.** If [w(s^{n₀})] and [w(s^{un₀})] are independent modulo the others, flipping y1 alone forces τ to be constant. If they are dependent, the joint flip y1, y2 ↦ inverses sends Λ ↦ Λ^{−1}. Then Λ_{n₀}² is constant, which is the identically-true resonance λ(Z) = cλ(Z^u). That case was classified earlier: reflection or periodic.
+- **Degree count.** 2^{2T}·4T·N·u·D ≤ q^{3/4+ε}·2^{2T} < d for T = η log q.
+- **Conclusion.** Every non-identical twisted resonance has R ≥ exp(δ(log q)²).
+
+**Theorem B'' (bounded index e, q prime).** Assume the class is not reflection-symmetric, not periodic, not subfield-trapped, and has orbit P ≥ Q^δ. Then
+  ‖Ō‖² ≲ exp(−δ(log q)²) + Q^{−ε},
+i.e. **strong ETH in every eigenbasis**. The hypothesis P ≥ Q^δ is the only conditional input, and it is the Poonen gap (unconditionally P ≥ exp(δ(log q)²) by Theorem V).
+
+**(3) Poonen gap — isolated.** For e = 1 and bounded e alike, strong ETH for every non-exceptional class follows from Poonen's conjecture for y² + τ(x)y + 1 = 0 at q-torsion points. This is a named open problem, and we do not attack it further here.
+
+**(4) Composite q — structure.**
+- F_2[Z]/(Z^q − 1) = Π_{δ|q} Π_{cosets} F_{2^{ord_δ(2)}}.
+- The total number of components is ν(q) = Σ_{δ|q} φ(δ)/ord_δ(2).
+- Within a torus-order class, the merging lemma and Lemma M_ν apply verbatim.
+- Across different orders, CRT separation (the arXiv:2007.15482 base case) applies when gcd(P_δ, P_δ') is small.
+- So **composite q with bounded ν(q) is covered by Theorem B''**, with the same exceptional list plus cross-level resonances, which the merging lemma also handles.
+- But ν(q) ≥ τ(q) − 1 grows with the number of divisors. So for typical composite q we are in the large-ν regime, which is the DH-C regime proper.
+
+**(5) DH-C (ν → ∞) — the true frontier.** It needs Lemma M_ν uniformly in ν ≍ q/d. Both BC's ε(κ₀), with κ₀ < δ/(20ν), and Bourgain's (δ/r)^{Cr} collapse there. No known sum-product technology controls ν ≍ field size/log terms. The pairwise reduction (AN ⇐ AN₀ by second moment) is ν-independent, so the loss is entirely in the BC multilinear step. **A ν-uniform version of BC Thm 3.1 for orbits whose coordinates are pairwise non-resonant is the precise statement to prove.**
