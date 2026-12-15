@@ -3790,3 +3790,29 @@ This is the classical square-root-bound argument for quadratic-residue codes (G 
 1. **The even-like locus τ(1) = μ + μ^{−1}.** This is a codimension-one coincidence: at zero momentum, λ(1) equals the twist μ. The standard even-like QR trick (pair with g(Z^{−1}) when −1 ∉ K) should extend the argument; still to be done.
 2. **The middle range** q^{1+c/log D} < P < 2^{δq}. Here G grows like log P, so the bound w^G < q fails. This range needs either a sharper minimum-distance bound for index-G cyclotomic codes of length q over F_{2^f}, or sum-product bounds for sub-polynomial subgroups.
 3. Subfield-trapped classes. These are static Galois symmetries, handled in the reflection-type analysis.
+
+## Even-like locus closed; middle range pushed to G ≲ q^{1/4} (2026-12-15)
+
+**Even-like locus is trivial.** Suppose τ(1) = μ + μ^{−1}. Since τ(1) ∈ F_2, the root λ(1) of λ² + τ(1)λ + 1 lies in F_4. Even-like then means μ = λ(1)^{±1} ∈ F_4, so f ≤ 2 and G ≤ 2.
+- **G = 1 (μ = 1).** g vanishes on all of μ_q, including 1, so g ≡ 0 mod Z^q − 1 directly.
+- **G = 2 (μ a primitive cube root).** Here K = ⟨4⟩ is the group of squares. g lies in the even-like quadratic-residue code Q̄ of length q over F_4; 4 is always a QR, so this code is defined. Gleason–Prange gives PSL₂(q) acting on the extended QR code, and this action is transitive on coordinates. So a minimum-weight even-like word can be moved to an odd-like word of weight w − 1. Hence w ≥ d_odd + 1 > √q. For q > (2D+3)², g ≡ 0. Because τ has F_2 coefficients and μ ∉ F_2, this forces a ≡ 0 and τ ≡ 1, a periodic order-3 class.
+
+So **Theorem S holds without the odd-like hypothesis.**
+
+**Middle range: Gauss-period rigidity (Theorem S').** Keep the e = 1 setting, with g(ζ) = 0, i.e. τ(ζ) = μζ^a + μ^{−1}ζ^{−a} in F_2(ζ, μ).
+1. **Descent of μ.** Apply σ^{q−1}. It fixes F_2(ζ) = F_{2^{q−1}} and sends μ to ν = μ^{2^{q−1}}. Then (ν + μ)ζ^a = (ν + μ)(νμ)^{−1}ζ^{−a}, which leaves two cases:
+   - ν = μ. Then μ ∈ F_{2^f} ∩ F_{2^{q−1}} = F_{2^G}.
+   - νμ = ζ^{−2a}. Orders are coprime, so a ≡ 0 and τ(ζ) = θ := μ + μ^{−1} ∈ F_{2^G}.
+2. **Lift to F_2.** Elements of F_{2^G} ⊂ F_2[Z]/Φ_q are traces Tr_{F_{2^{q−1}}/F_{2^G}}(Y(ζ)) = (Σ_{k∈K} Y(Z^k))(ζ), with K = ⟨2^G⟩. So μ = E(ζ) and μ^{−1} = E'(ζ), where E and E' are F_2-combinations of 1 and the Gauss periods η_C = Σ_{k∈C} Z^k over the cosets C of K. Then
+   H(Z) := τ(Z) + Z^a E(Z) + Z^{−a} E'(Z) ∈ F_2[Z]/(Z^q − 1)
+   vanishes at every σ^j(ζ), that is, on all of μ_q \ {1}. So H ≡ c·J, where J is the all-ones vector, and
+   **τ ≡ Z^a E + Z^{−a} E' + cJ (mod Z^q − 1), with weight(τ) ≤ 2D + 1.**
+3. **Additive vs. multiplicative structure.** Let S and S' be the coset-unions supporting E and E' (each up to one constant term).
+   - **Case a ≢ 0.** The weight of the right-hand side is |(S + 2a) Δ S'| ± O(1), or q minus that. Expand the indicator of a coset-union in the G multiplicative characters trivial on K. The coefficients satisfy Σ|ĉ_χ|² ≤ 1, so Σ|ĉ_χ| ≤ √G. Jacobi sums are bounded by √q, which gives
+     |(S + t) ∩ S'| = |S||S'|/q + O(G√q), for t ≠ 0.
+     So if S is a proper nonempty union of cosets (|K| ≤ |S| ≤ q − 1 − |K|), the weight is at least |K| − O(G√q). This exceeds 2D + 3 once (q−1)/G ≫ G√q, i.e. **G ≤ c·q^{1/4}**. Otherwise S is empty or everything, so μ ∈ F_2 and μ = 1, giving a glider τ = Z^{a'} + Z^{−a'}.
+   - **Case a ≡ 0.** The weight is |S Δ S'|, a multiple of |K|, or its complement. So S = S' (μ = μ^{−1}, μ = 1) or τ is constant. The class is periodic.
+
+**Theorem S'.** Let q be prime with 2 primitive mod q, and let q be large in terms of D. Let G be as above. If G ≤ c·q^{1/4}, the class is a glider or periodic. Since μ ∈ F_{2^G}, the twist order satisfies P' < 2^G, so **every orbit of length P ≤ q·2^{c q^{1/4}} is a glider or periodic.** This improves the earlier polynomial range (q^{1+c/log D}).
+
+**Remaining e = 1 gap:** q·2^{c q^{1/4}} < P < 2^{δq} (Bourgain–Chang takes over above). The loss comes from the Jacobi-sum error G√q. To close it we need additive-shift correlations of unions of cosets of a subgroup of size (q−1)/G ≤ q^{3/4}. That is the BGK / Heath-Brown–Konyagin small-subgroup regime in F_q (q prime!), where power-saving bounds for |(S+t) ∩ S'| are known for subgroups of any size q^ε. This is the next step.
