@@ -2782,3 +2782,25 @@ low-frequency conditions. These are finite-dimensional positivity conditions who
 uniform part, which is handled spectrally. So **the mixed-case lemma reduces to a finite LP on the limiting cell densities**,
 plus the error control of the uniform part on (band × residue) cells. Cells are now intervals of residue classes, i.e. arithmetic
 progressions of bounded difference 2^r inside intervals, and BKM's Gowers bounds *do* control these (no long dilations).
+
+### The cell-density LP is theta of the "cell closure"; the dichotomy becomes an adelic Bohr-set statement (2026-12-15)
+**Observation (proved modulo uniform-part error).** In the adelic family w = Σ λ_{b,ρ}·1_A·1_{cell(b,ρ)}, replace 1_A by its
+cell density δ(b,ρ) (the error is the uniform part, controlled on cells by BKM since cells are short-difference APs). Then
+w ≈ g := Σ λ_{b,ρ}·δ(b,ρ)·1_{cell}, and the constraints are 1 + ĝ ≥ 0. Since λ is free, **g ranges over all cell-step functions
+supported on A′ := ∪{cells with δ > 0}.** So the limiting cell LP *is* the theta dual for Cay(ℤ_P, A′), the **cell closure** of
+A. Hence, up to the uniform error:
+  ϑ(A)/P → 0  ⇔  ϑ(A′)/P → 0.
+**Consequence.** The problem is now purely about the *structured* set A′ (finite union of band × residue cells at each
+resolution, self-similar by automaticity). Its complement C′ = {cells where A has density 0}. Conjectured dichotomy, now in
+sharp adelic form:
+  ϑ(A′)/P bounded below ⇔ C′ ⊇ a **Bohr neighbourhood** B(r, ε) = {x ≡ 0 (mod 2^r), |x| < εP}.
+B(r, ε) is a chain (r) and a window (ε) at once, and both are already non-thermal mechanisms in the theory.
+(⇐) is trivial: B is an independent set of size εP/2^r.
+(⇒) **What is proved so far.** For a primal optimiser f (p.d., f = 0 on A′, ∫f ≥ θ*·P) and any symmetric cell U ∋ 0:
+⟨f, 1_U ∗ 1_{−U}⟩ = Σ f̂|1̂_U|² ≥ (∫f)|U|²/P > 0. So C′ meets every U − U in positive measure. That is a Steinhaus-type
+statement, weaker than containment.
+**Remaining (the adelic Turán problem for self-similar cell sets).** Upgrade "C′ meets every U − U" to "C′ ⊇ some B(r, ε)",
+using the finite-state self-similarity of C′ under the zoom maps x ↦ 2x (residue descent) and x ↦ x/2 (scale descent). Plan:
+zoom toward 0 along the recurrent part of the zoom dynamics. If no zoom-state's cell structure contains a full neighbourhood of
+0, then some zoom-state has an A′-cell through 0 at every resolution. That gives an explicit clique by the borrow construction
+(W_fs) or the Riesz construction (2-adic), hence θ* = 0, a contradiction.
