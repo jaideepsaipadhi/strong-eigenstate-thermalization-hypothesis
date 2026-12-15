@@ -2917,3 +2917,21 @@ J ≍ c·log P.
 **Status.** R''(⇐) on 2^a rings: proof complete at the level of a detailed sketch. All steps are proved here or cited
 (BKM Thm C; Eisner–Konieczny for the invertible special case; theta bound). The structure is: theta bound → zoom/labels →
 Bohr set (non-thermal via Bounded Exceptions + Thm 3 + antiperiodicity) **or** guarded cell Riesz product (thermal).
+
+### Scrutiny of the transfer step (865a3c4): two corrections, conclusion survives with a weaker rate (2026-12-15)
+1. **Densities under μ_δ.** The middle digits of z = Σδ_j z_j are a carry-sum of independent uniform digit blocks with heavily
+   overlapping ranges (cells have long middles; the gaps are only m + 1 and K + 1). So they are uniform up to boundary effects of
+   relative size O(2^{−gap}). Hence d_δ = (cell density of A for z's label) + O(2^{−gap}) > 0. ✓
+2. **Partial-interval sums.** Summation by parts against the BV spline density of μ_δ needs Fourier sums of (1_A − d) over
+   *sub-intervals* of a cell, not only aligned blocks. Standard: sup over sub-intervals ≤ O(log N)·sup_θ over the full block. ✓
+3. **Meaning of fs/bs, corrected.** A *backward* (LSB-first) synchronising sequence is determined by the digits read *after*
+   the last synchronising word, i.e. the **top** digits. A *forward* (MSB-first) one is determined by the **low** digits. Either
+   way the dependence is on a bounded number of extreme digits, except on the non-synchronised words, of fraction ≤ 2^{−cK}
+   (resp. 2^{−cm}). The label refinement by (w, u) absorbs both. ✓
+4. **CORRECTION: η_P does not → 0 at fixed resolution.** The non-synchronised fraction 2^{−c·min(K,m)} is independent of P. So
+   at fixed label resolution, η ≈ P^{−c} + 2^{−c·min(K,m)}, and J ≤ log₂(1/η) stays bounded. **Fix:** let the resolution grow,
+   K = m ≍ J/c. Lacunarity then needs J(K + m + L) ≲ log₂P, so J ≍ √(log P). The dichotomy at each resolution K holds as
+   before, and A′_K decreases in K. If A′_K ∩ B is eventually empty for some fixed Bohr neighbourhood, we are in the Bohr case
+   (A has density → 0 there, i.e. a.e.). Otherwise an A′_K cell exists at every resolution and the construction runs.
+**Corrected rate.** ϑ/P ≲ 2^{−c′√(log P)} → 0 (super-polylogarithmic, sub-power). The earlier claim of a "power rate in P" is
+withdrawn in general. The numerics (≈ P^{−0.2…0.3}) suggest better rates are true. The thermal conclusion stands.
