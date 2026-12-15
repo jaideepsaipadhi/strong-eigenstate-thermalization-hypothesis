@@ -2761,3 +2761,24 @@ A inside each band. The natural candidate is **weights that are functions of the
 [state(x) = s]·1_A(x). Its Fourier transform is again a transfer-operator product (5ddb18a), so positivity reduces to a finite
 matrix inequality per scale. Next test: the state-indexed ansatz on a 2-qubit circuit where the ring automaton D_d (ringauto.py)
 is explicit. For 1-qubit moving circuits we do not yet have the automaton.
+
+### Certificate shape found: ADELIC weights (scale band × low-digit residue) nearly attain theta (2026-12-15)
+Test on random automata #19, #78, #107 (AND), a = 8, 9, 10. Optimise over a restricted family of dual weights and compare with
+the true ϑ/P:
+| family | #19 a=10 | #78 a=10 | #107 a=8 / 9 / 10 |
+| true ϑ/P | .135 | .135 | .072 / .108 / .036 |
+| flat 1_A per (dyadic shell × 4 sub-bands) | .173 | .179 | .111 / .209 / .104 |
+| + index by automaton state of x's own digits (stateidx2.py) | .173 | .178 | .110 / .209 / .104 (no gain) |
+| **+ index by x mod 8 (stateidx3.py)** | **.147** | **.150** | **.072 (exact) / .115 / .056** |
+* Indexing by automaton state: **killed** (no gain).
+* **Indexing by low-digit residue mod 8: nearly optimal** (exact at a = 8). The remaining gap at a = 10 shrinks with finer
+  residues (mod 16 expected).
+**Interpretation.** The optimal certificate factors through the **adelic coordinates**: the real scale/band coordinate x/P (the
+window factor ℝ/ℤ) and the 2-adic residue x mod 2^r (the chain factor ℤ₂), exactly as in the ℤ₂ × ℝ/ℤ limit picture (c8a3e3b).
+**Proof ansatz (now data-driven).** w = Σ_{b,ρ} λ_{b,ρ}·1_A·1_{band b}·1_{x ≡ ρ (2^r)}. Then ŵ(k) = Σ λ·(band transform ∗ residue
+transform). The residue indicator has Fourier support on multiples of P/2^r, so 1 + ŵ ≥ 0 splits into 2^r interleaved
+low-frequency conditions. These are finite-dimensional positivity conditions whose coefficients are the *densities of A on
+(band, residue) cells*. For automatic A these densities converge (Lemma: cylinder densities of automatic sets exist), up to the
+uniform part, which is handled spectrally. So **the mixed-case lemma reduces to a finite LP on the limiting cell densities**,
+plus the error control of the uniform part on (band × residue) cells. Cells are now intervals of residue classes, i.e. arithmetic
+progressions of bounded difference 2^r inside intervals, and BKM's Gowers bounds *do* control these (no long dilations).
