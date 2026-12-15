@@ -3816,3 +3816,26 @@ So **Theorem S holds without the odd-like hypothesis.**
 **Theorem S'.** Let q be prime with 2 primitive mod q, and let q be large in terms of D. Let G be as above. If G ≤ c·q^{1/4}, the class is a glider or periodic. Since μ ∈ F_{2^G}, the twist order satisfies P' < 2^G, so **every orbit of length P ≤ q·2^{c q^{1/4}} is a glider or periodic.** This improves the earlier polynomial range (q^{1+c/log D}).
 
 **Remaining e = 1 gap:** q·2^{c q^{1/4}} < P < 2^{δq} (Bourgain–Chang takes over above). The loss comes from the Jacobi-sum error G√q. To close it we need additive-shift correlations of unions of cosets of a subgroup of size (q−1)/G ≤ q^{3/4}. That is the BGK / Heath-Brown–Konyagin small-subgroup regime in F_q (q prime!), where power-saving bounds for |(S+t) ∩ S'| are known for subgroups of any size q^ε. This is the next step.
+
+## Theorem S'': almost-period bootstrap pushes rigidity to G ≤ q^{1−ε} (2026-12-15)
+
+From Theorem S' step 2 we have τ ≡ Z^a E + Z^{−a} E' + cJ. Let T := (S + 2a) Δ S'' be the error set, where S'' ∈ {S', complement of S'}; S'' is K-invariant, with 0 ∉ K-action issues absorbed. Then |T| ≤ m := 2D + 5, the constant terms of E and E' included.
+
+1. **K-averaging.** S and S'' are K-invariant. Multiplying the relation S + 2a ≈ S'' by k ∈ K gives S + 2ak ≈ S''. Hence |S Δ (S + u)| ≤ 2m for every u ∈ U := 2a(K − 1).
+2. **Triangle inequality.** |S Δ (S + u_1 + … + u_r)| ≤ 2rm. So every element of the r-fold sumset rU = 2a(rK − r) is a 2rm-almost period of S.
+3. **Covering.** Bourgain–Glibichuk–Konyagin: for |K| ≥ q^ε (K ≤ F_q^×, q prime) there is r = r(ε) with rK = F_q. Here a ≢ 0. If a ≡ 0 the class is periodic by S'. So rU = Z_q.
+4. **Averaging identity.** Σ_{u∈Z_q} |S Δ (S + u)| = 2|S|(q − |S|). Hence min(|S|, q − |S|) ≤ 4r(ε)m.
+5. **Contradiction.** If S is a proper nonempty union of K-cosets, min(|S|, q − |S|) ≥ |K| ≥ q^ε > 4r(ε)(2D + 5) for q ≥ q_0(ε, D). So S is empty or everything, μ = 1, and the class is a **glider**.
+
+**Theorem S''.** For each ε > 0 and q ≥ q_0(ε, D) prime with 2 primitive: if G = ord_{P'}(2) ≤ q^{1−ε}, the class is a glider or periodic. Recall f = G after descent, so μ ∈ F_{2^G}. The quantitative input is the BGK covering number r(ε) ≤ exp(C/ε^C). So this holds uniformly for ε ≥ C'(log log q / log q)^{c}, i.e. **|K| ≥ exp(C(log q)^{1−c})**.
+
+**e = 1 status.** The remaining classes satisfy all of:
+- **(i)** |K| = (q−1)/ord_{P'}(2) = q^{o(1)}, i.e. the twist μ generates essentially all of F_{2^{q−1}};
+- **(ii)** P = 2^{o(q)}, below the Bourgain–Chang range;
+- not a glider, not periodic, not subfield-trapped.
+
+In this range the coset structure carries no information: for K trivial, μ = λζ^{−a} is unconstrained. What remains is a question about an element λ(ζ), algebraic of degree 2 over F_2(ζ), having multiplicative order 2^{o(q)} while generating a field of degree about q.
+
+Lower bounds on the orders of such elements exist in the literature on "elements of high order" (Gao; Voloch, points on curves; Popovych, F_2[x]/Φ_q) and **rule out the bottom of this window** for non-coset curves. The exact exponent still has to be pinned against Voloch's theorem.
+
+What is left after that is the window exp(c·(lower bound)) < P < 2^{δq}. This window needs exponential sums over subgroups of size Q^{o(1)} in F_Q, which is a genuine frontier (sub-BGK range).
