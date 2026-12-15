@@ -2401,3 +2401,23 @@ Note the self-similar decay: ϑ/P is constant over pairs of doublings (a period-
 automaton gives c_{2^2 q} from c_q via the digit maps. Build p_{4q} = p_q(4·)·r(·), a renormalized Riesz step, where r is a fixed
 nonnegative polynomial supported on A_{4q} ∩ (stuff), so each double-doubling multiplies the mass by a factor > 1 unless the
 automaton has a chain. This is the "renormalized Delsarte LP".
+
+### Subgroup monotonicity of theta, and the renormalization skeleton (2026-12-14)
+**Lemma S (proved).** Let H ≤ Γ be finite abelian groups, A ⊂ Γ symmetric. Then ϑ(Cay(Γ,A))/|Γ| ≤ ϑ(Cay(H, A∩H))/|H|.
+*Proof.* Take a dual certificate on H: an even w supported on A∩H with 1 + ŵ_H ≥ 0. Extend it by zero to Γ. For a character χ
+of Γ, Σ_x w(x)χ(x) = ŵ_H(χ|_H) ≥ −1, so the extension is a Γ-certificate with the same mass. Apply the dual lemma
+(entry e1ff89a). ∎
+**Consequences.**
+(a) A chain-free class needs only *some* subgroup sℤ_P on which the restricted sequence d ↦ c(sd) has small theta. So a
+certificate may be built on the sublattice of times divisible by s, where the automaton is simpler.
+(b) **Renormalization monotonicity.** If the ring family satisfies a descent identity c_{2q}(2d) = c_q(d) (as Thue–Morse does),
+then ϑ_{2q}/P_{2q} ≤ ϑ_q/P_q. So ϑ/P is non-increasing in a. Checked numerically on the Thue–Morse (AND) rings (theta_subgroup.py):
+equality on one step, a strict drop .29 → .19 → .12 on the next.
+**What remains (the Strict Contraction Lemma).** Under descent, show that within a bounded number of doublings ϑ/P drops by a
+factor ≤ ρ < 1 unless the automaton has a uniform chain step. Mechanism to formalize: a non-chain automaton state must emit
+anticommutations at both residues mod 2 on the sublattice, which lets one multiply the lifted certificate by one Riesz factor
+(1 + cos(2πk·g/P)) with g of the new scale, multiplying the mass by ≥ 1 + η.
+**Caveat for the Clifford case.** The Clifford ring sequences satisfy Cartier descent (R_k = Λ^J B_{pk}), not literal
+c_{2q}(2d) = c_q(d). Step (b) must be redone with the Cartier-twisted relation: c_{2q}(2d) is the commutation for the Cartier
+image state of v on ring q. Monotonicity then holds over the finite family of automaton states (max of ϑ/P over states), which
+suffices.
