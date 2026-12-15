@@ -3045,3 +3045,15 @@ size P. **Killed as a route.** It needs far more than square-root cancellation, 
    P/ord·ℤ_P (Lemma S) where λ^t lies in a subfield. On such sublattices the trace sequence reduces to a smaller field,
    possibly with *larger* relative subgroup size. **Next idea to test:** a subfield descent. Restrict to t ∈ eℤ_P with λ^e in
    the smallest possible subfield F_{2^{d′}}, where |⟨λ^e⟩| ≥ 2^{δd′} may hold, and apply Bourgain–Glibichuk–Konyagin there.
+**Correction of the framing (same day).** In the q = 31 examples, P = 1023 = |F_{2^{10}}^×|: each single eigenvalue component
+has *full* order, so there is no small-subgroup problem inside one field. The genuine difficulty is the **product**: c_q(t)
+involves all (q−1)/d components at once, and H = ⟨(λ_i)_i⟩ is a cyclic subgroup of size P inside Π_i F_{2^{2d}}^×, whose size is
+≈ 2^{2q}. So H is tiny *in the product*, and the needed statement is **joint equidistribution of t ↦ (λ_i^t)_i** against the
+specific product character ψ(Σ_i Tr(α_iλ_i^t + β_iλ_i^{−t})). Subfield descent does not help with this (dropped). The open
+problem is: a Delsarte-weak (o(P)) bound for one fixed product character along one cyclic orbit of length P ≫ q, where the
+components are the Galois-conjugate eigenvalue data of a single matrix M(y) at the q-th roots of unity. The Galois structure
+(λ_{σζ} = σ(λ_ζ)) is the extra rigidity to exploit. The components are not independent; they are conjugates, so the product
+character collapses to a trace from one field of degree ≈ ord_q(2)·2, and P is the order of a *single* element. That brings
+it back to a single-field subgroup sum, which in the examples is a full-group (Gauss-type) sum. **To check next:** whether
+c_q(t) = Tr_{F_{2^{2d}}/F₂}(α λ^t + β λ^{−t}) summed over the (q−1)/d orbit representatives really reduces to one field, in
+which case the small-subgroup issue arises only when ord(λ) ≪ 2^{d}.
