@@ -2682,3 +2682,21 @@ uniform) then needs **only that b_{i,d} is orthogonal to periodic sequences on C
 **Status.** The pure cases are proved: 2-adic stable (Riesz), invertible (spectral, via Eisner–Konieczny) and pure forward-
 synchronising (borrow clique). The mixed case is reduced to a finite orthogonality check on derived automata (Attempt 2), not
 yet carried out in general.
+
+### Mixed case for CLIFFORD sequences: linearity turns the orthogonality check into a transfer-operator spectral radius (2026-12-15)
+gkc round on Attempt 2:
+* **Killed: "a_uni ⟂ periodic ⇒ b_{i,d} ⟂ periodic".** Multiplying by the unit (2^{dL} − 1) permutes residues mod odd s, but
+  the cylinder is sparse inside the dilated range, so global orthogonality does not transfer. No general implication.
+* **Killed: generic automata.** The finite check really is automaton-specific. There is no free lemma.
+* **Kept: Clifford linearity.** c(n) = ℓ(D_{w_{a−1}} ⋯ D_{w_0} x) with F₂-linear digit maps (ring automaton D_d), so
+  (−1)^{c(n)} = χ_x(ℓ_n), where ℓ_n = D_{w_0}^T ⋯ D_{w_{a−1}}^T ℓ (dual action, MSB first). Hence every twisted Fourier sum,
+  including those of the dilated sequences b_{i,d} and of cylinder restrictions, is a matrix product
+   Σ_{n<2^a} e(nθ)(−1)^{c(n)} = ⟨χ_x, T_{a−1}(θ) ⋯ T_0(θ) δ_ℓ⟩,  T_k(θ) = Σ_{d∈{0,1}} e(d 2^k θ) Π_{D_d^T}
+  on ℂ^{V*} (|V*| = 2^{dim V}; Π = push-forward of point masses). Dilation by 2^{dL} − 1 and prefix restriction just insert
+  fixed finite matrices into the product.
+* **Precise remaining statement (Clifford mixed case).** Let ρ = lim sup_a sup_θ ‖T_{a−1}(θ)⋯T_0(θ)‖^{1/a} on the subspace
+  orthogonal to the structured (periodic / forward-synchronising) components, which are the invariant subspaces where some
+  orbit of θ under ×2 gives modulus 2. **If ρ < 2, then the mixed case holds** (power saving 2^{−a(1 − log₂ρ)} feeds the averaged
+  clique certificate). This is a computable joint-spectral-radius condition on finitely many matrices, of Mauduit–Rivat/Müllner
+  type, and checkable per circuit. Proving ρ < 2 *uniformly for all TI Cliffords* would use the symplectic structure (c(n) =
+  c(−n), Fitting split V_inv ⊕ V_nil). That is the next mathematical target.
