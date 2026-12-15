@@ -3379,3 +3379,32 @@ m-independent theory.
 **Slow m = 3 cases extended (slow.py, q = 128, 256):** 200: .052 → .028; 204 (string 2): .078 → .061; 204 (string 3): .080 → .064;
 208: .039 → .027. **All decay.** No m = 3 plateau without a chain. The m = 3 runs (66 classes in total) are fully consistent with
 the chain/thermal dichotomy.
+
+### Partial progress on the odd-ring core: the single-coset static case via Weil (twisted Kloosterman), and the moving obstruction made explicit (2026-12-15)
+**Setting.** q prime with 2 a primitive root mod q (ord_q 2 = q − 1). Then F₂[y]/(y^q − 1) = F₂ × K with K = F_{2^{q−1}}, so there is
+**one** nontrivial cyclotomic coset. Let L ⊇ K be the field containing the eigenvalues of M(ζ) (L = K or its quadratic extension),
+Q = |L|.
+**Static circuits (m = 0) — THEOREM (proved modulo routine bookkeeping).** Here M(ζ) ∈ SL₂(K) has eigenvalues λ^{±1} and
+c(n) = c₁(n) + Tr_{L/F₂}(αλⁿ + βλ^{−n}), where c₁ is the ζ = 1 contribution, of bounded period r₀. Put x = λⁿ ∈ H = ⟨λ⟩, of index e in
+L^×. For a character χ of H (the frequency k), extend χ to L^× and complete:
+ Σ_{x∈H}χ(x)ψ(Tr(αx + β/x)) = e^{−1}Σ_{χ′|_H=1} Σ_{x∈L^×} χ̃χ′(x)ψ(Tr(αx + β/x)), so |·| ≤ 2√Q
+(Weil's bound for twisted Kloosterman sums, αβ ≠ 0). Splitting by n mod r₀ costs a factor r₀. Hence
+**max_{k≠0}|F(k)| ≤ 2r₀√Q, so ϑ/P ≲ r₀√Q/P → 0 whenever P ≥ Q^{1/2+ε}.** The orbit length requirement is ord λ ≥ Q^{1/2+ε} (up to
+the bounded r₀). Generic elements have order ≈ Q, but provable lower bounds for orders of such algebraic elements are only
+exp(c√log Q) (von zur Gathen–Shparlinski type). So the theorem covers every static single-coset case **with a long orbit**, which is
+the generic case. Short orbits P ≤ √Q would leave a window of size ≍ q, a vanishing fraction of P, but Weil gives nothing there.
+**Moving circuits (m ≠ 0) — the obstruction, now explicit.** The eigenvalues are ζ^mλ and ζ^mλ^{−1}, with product ζ^{2m}. With
+x = μⁿ (μ = ζ^mλ), the second term is β·ζ^{2mn}·x^{−1}, and ζ^{2mn} = x^s for the CRT exponent s ≡ 2 (mod q), s ≡ 0 (mod ord λ).
+So c(n) = c₁(n) + Tr(αx + βx^{s−1}): a **binomial sum over a subgroup with a large, essentially CRT-random exponent s − 1**
+(size ≍ P). Weil gives (s−1)√Q, which is useless. The right tool is a **Bourgain-type Mordell bound for binomials**,
+Σ_{x∈H}χ(x)ψ(Tr(αx + βx^{s−1})), with gcd conditions on s − 1, ideally in characteristic-2 extension fields. Bourgain's
+"Mordell revisited" handles r = O(1) terms over prime fields. A char-2, subgroup, multiplicatively twisted version would close the
+**single-coset moving case**. This is the cleanest known-literature-adjacent target.
+**Many cosets.** (q − 1)/d → ∞ terms: out of reach (unchanged).
+**Updated map of the odd-ring frontier.**
+| case | status |
+| reflection-symmetric | settled (all rings) |
+| static, single coset, P ≥ Q^{1/2+ε} | **proved (Weil, twisted Kloosterman)** |
+| static, many cosets | open: separable two-torus sums with many terms |
+| moving, single coset | reduced to a Bourgain–Mordell binomial over a subgroup (char 2) |
+| moving, many cosets | open: the sparse algebraic core |
