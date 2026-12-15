@@ -2718,3 +2718,16 @@ In the transfer-operator language (5ddb18a) this is ρ < 2 on the non-structured
 positive (chains/windows). Evidence: all 5 candidates plus the pumped controls. Next: prove that the Clifford digit-transfer
 operators have no unimodular eigen-structure on the negative side, using c(n) = c(−n) (real, symmetric spectrum) and the
 Fitting split.
+
+### Trial 41: a persistent low-frequency negative coefficient (window-type structure), yet theta still decays (2026-12-15)
+c41.py, q = 128 … 1024 (P = 3q). The most negative coefficient sits **at the fixed frequency k = 4** (k/P = 1/96, 1/192, 1/384,
+1/768). Its value F/P = −.105, −.077, −.096, −.082 does **not** decay. So the plain Hoffman certificate fails for trial 41, which
+refutes the "spectral R''" conjecture of 5bb43d1 in its plain form. A fixed low frequency k means a ring-scale modulation:
+A is denser near odd multiples of P/8. That is a forward-synchronising (window-type) structured component, sitting on the
+negative side.
+t41.py, the exact LP: ϑ/P = .049 (q=256) → .0304 (q=512). **Still decays**, so trial 41 is thermal, but the certificate must be
+window-aware (the LP finds one; Hoffman does not).
+**Corrected picture.** The negative side *can* carry forward-synchronising structure in genuine Clifford examples, so the
+mixed case (178e9d0 / 5ddb18a) is needed for Clifford too. The right certificate is a *multiscale* weight (Lemma W_fs style)
+times the uniform part, i.e. the averaged borrow-clique hybrid. Next: extract the LP's optimal dual weight for trial 41 and read
+off its shape (is it concentrated on a leading-digit cell / clique-like?). That will show which certificate class to prove.
