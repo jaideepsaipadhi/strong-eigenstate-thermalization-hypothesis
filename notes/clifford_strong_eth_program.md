@@ -3946,3 +3946,34 @@ Corollary C therefore still rests on ERH for these Kummer fields, not on the pro
 - Apply Bourgain–Chang to the single subgroup ⟨λ_j λ_i^{−2^s}⟩, which has large order by AN₀, through an additive-energy / Fourier count:
   N ≤ P/Q + (1/Q)Σ_{ξ≠0}|Ŝ₂(ξ)|.
 - The danger is circularity: the Fourier count needs the ν = 2 sum. The second-moment trick Σ_y N(c, y)² = #{(n, m) : ...} reduces this to a single-subgroup sum for the ratio, which looks promising.
+
+### AN_{y≠0} follows from AN₀ (second-moment trick) — no Stepanov needed
+
+Set μ = λ_i^{2^s} and ρ = λ_j/μ, with R = ord(ρ). Then
+
+  Σ_y N(c, y)² = #{(n, m) : λ_j^n − λ_j^m = c(μ^n − μ^m)}.
+
+Write m = n + t.
+- **t = 0** contributes P.
+- **t ≠ 0.** Then λ_j^t ≠ 1 (λ_j has order exactly P), and the equation becomes ρ^n = c(μ^t − 1)/(λ_j^t − 1). Each value of ρ^n occurs for exactly P/R values of n mod P.
+
+So Σ_y N² ≤ P + P²/R, and hence
+
+  **max_y N(c, y) ≤ √P + P/√R.**
+
+With P ≥ Q^δ and R ≥ Q^{c'} (AN₀), this gives N ≤ P·Q^{−min(δ/2, c'/2)}. ∎
+
+**Lemma M_ν (bounded ν) now holds** under three conditions:
+- **(a)** P ≥ Q^δ;
+- **(b)** no coordinate is subfield-trapped;
+- **(c) multiplicative non-resonance:** ord(λ_j·λ_i^{−2^s}) ≥ Q^{c'} for all i ≠ j and all s.
+
+The proof uses the BC ring theorem (only the Remark 2.2 extension remains to be checked) together with Tao's Thm 5.4.
+
+Failure of (c):
+- With ratio order 1, this is exact resonance, i.e. a **chain**.
+- With small order R > 1, it is a chain of the power map U^R, a "near-chain". These are non-generic, but they still have to be classified. Rigidity arguments in the spirit of S''/V should apply, because the relation λ(ζ^{a_j})^R = λ(ζ^{a_i})^{2^s R} is an equation between curve values at Galois-related points.
+
+**Consequence.** Theorem B (bounded index) and Corollary C (density-one prime rings, via ERH/Hooley) now rest only on:
+1. a routine check that BC Thm 3.2 runs for F_Q^ν;
+2. classifying near-chains.
