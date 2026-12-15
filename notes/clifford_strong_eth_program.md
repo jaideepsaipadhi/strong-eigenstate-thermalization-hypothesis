@@ -2830,3 +2830,34 @@ taken from the A′-clique dual (supported on the label cells the clique uses). 
 cells), and the first sum is the A′ certificate (positive), while the error involves only cell-restricted Fourier sums (short
 APs, BKM-controlled). **This is the precise statement left to check:** cell-restricted Fourier sums of a_uni over label cells
 inside B(r₀, ε) are o(|cell|) uniformly in θ.
+
+### Closing the A′ → A transfer: cell-restricted Fourier sums reduce to BKM on aligned blocks (2026-12-15)
+**Cell structure.** A label cell at fixed (v, ℓ) is {x = 2^v(u + 2^m y) : y ∈ [y₀, y₀ + 2^M)}, with the top digits w fixed. It is
+an **aligned dyadic block**: y runs over *all* M-digit middle strings. On it, 1_A(x) = a(y) := F(state after reading y's M
+digits from s_in), where s_in is the state after the low part (v zeros, then u) and F is the output after the fixed top digits
+and the tail zeros. So a is an M-digit full-length automatic block sequence, exactly the ring-type object.
+**Error term.** Σ_y (a(y) − δ)·e(θ 2^{v+m} y) is a product of M transfer matrices T(θ′2^k) = Σ_d e(dθ′2^k)Π_d on ℂ^S.
+**Refinement removes the structured part.** Large values occur only where a − δ has structure:
+* dependence on the low middle digits (2-adic) → absorb into u (increase m);
+* dependence on the high middle digits (forward-synchronising) → absorb into w (increase K);
+* odd periodicity (e.g. the S₃ / mod 3 modules) → add x mod s to the label, for the finitely many odd s with
+  ord_s(2) ≤ |S| (residue classes are subgroup cosets, so Lemma S applies).
+After finitely many refinements, the cell sequence a − δ is the **uniform part in the BKM decomposition**. BKM prove its Gowers
+(hence Fourier) bounds with power saving on aligned blocks [k^l, k^{l+1}), which is exactly our cells. So
+sup_θ |cell sum| ≪ |cell|^{1−c}.
+**Conclusion (proof sketch complete for the abstract theorem).** Let c be the ring commutation sequence of a finite LSB automaton
+family (symmetric). Then:
+  ϑ/P ↛ 0  ⇔  A has density 0 on some Bohr neighbourhood B(r, ε) (an a.e.-chain-and-window).
+(⇐) independent set. (⇒) zoom + labels give either the Bohr set, or a label cell Λ ⊂ A′. The A′ borrow–Riesz clique dual with
+weights spread over full cells, w = Σ λ_Λ 1_A 1_Λ, has structured part equal to the A′ certificate (≥ 0, mass → ∞) and error
+≪ Σ|Λ|^{1−c}. Choosing ε in 1 + ŵ ≥ 0 gives ϑ/P → 0.
+**Items still to verify before calling it a theorem.**
+(i) Exact BKM statement: power-saving uniformity on aligned blocks for each cell's uniform part, *uniformly over the finitely
+many (s_in, F) pairs*. This should be fine, since there are finitely many automata.
+(ii) The refinement terminates. Needs: the structured part of a block sequence is captured by finitely many low/high digits plus
+odd residues (BKM: a_str = F(a_per, a_fs), so yes, if a_per has bounded period and a_fs bounded synchronisation delay).
+(iii) The Clifford ring automaton D_d is a finite LSB automaton family of this type. It is, by construction, over F₂ with
+finitely many reachable states (the D_d closure was always finite in the computations). This needs a general finiteness proof,
+which follows from the Cartier contraction to box radius 4ρ (already proved).
+(iv) Bohr-set conclusion ⇒ physical non-thermality: chain part via Bounded Exceptions + antiperiodicity clause; window part via
+the light-cone-window lemma. The combined Bohr case should follow from the same sign analysis.
