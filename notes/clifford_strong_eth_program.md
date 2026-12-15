@@ -4288,3 +4288,26 @@ which ties multiplicative and additive structure on the step set S = {D_h(τ)}. 
 - Tried: character sums, incidences, moments/codewords, global units mod 2O_L, 2-adic coincidences, cliques, van der Corput, the Hecke algebra, and random-walk gaps.
 - Every route terminates at the same object: **a rank-one subgroup H = ⟨Λ⟩ of size |ambient|^{1/e}, tested against additive or multiplicative characters of the ambient product ring**. No method I can construct produces cancellation there without new input specific to the curve λ² + τλ + 1.
 - DH-C remains the single open conjecture of the odd-ring theory. It is strongly supported numerically: there are no outliers in 160 classes, and ω ≍ log P.
+
+## Option 2: test family τ = Z + Z^{−1} + 1, head on (2026-12-15)
+
+**The curve is elliptic.** Set u' = (λ+1)/τ. Then λ² + τλ + 1 = 0 becomes u'² + u' = 1/τ = Z/(Z²+Z+1). Put x = Z and y = (λ+1)x. This gives
+
+  **E : y² + (x² + x + 1) y = x³ + x² + x over F_2,  λ = (x + y)/x.**
+
+Check: the other root comes from the hyperelliptic involution ι: y ↦ y + x² + x + 1, and λ·λ∘ι = (y+x)(y+x²+1)/x² = 1.
+- The Artin–Schreier poles are at the two simple roots of x² + x + 1. So the genus is 1.
+- E(F_2) = {A = (0,0), C = (0,1), ∞₁, ∞₂}, so #E(F_2) = 4 and a_2 = −1, making E ordinary. E is ordinary in characteristic 2, so E[2](F̄) ≅ Z/2 and E(F_2) ≅ Z/4.
+- **div λ = (A) − (C) + (∞₂) − (∞₁)**, with ι swapping A ↔ C and ∞₁ ↔ ∞₂. So λ is a Miller-type function whose divisor is supported on the F_2-rational 4-torsion. Frobenius is the endomorphism π with π² + π + 2 = 0, and π(P_ζ) = P_{ζ²}. This recovers λ(P_ζ)² = λ(P_{ζ²}).
+
+**What this structure gives, and why it stops.**
+- Within a coset (Galois conjugates) everything is governed by π ∈ End(E). This is the part we already control.
+- DH-C is about **cross-coset** points P_{ζ^a}, a ∉ ⟨2⟩. Their x-coordinates are related by x ↦ x^a. This map is not induced by any endomorphism or correspondence of E of bounded degree. The elliptic group law, Miller-function homomorphism properties and pairings (which are degenerate on the p-part anyway) therefore say nothing about λ(P_{ζ^a}) versus λ(P_ζ).
+
+**Rigidity behind this (general, proved).** Let C ⊂ G_m² be the curve λ² + τ(x)λ + 1 = 0. Suppose the power map (x, λ) ↦ (x^a, λ^b) with a ≢ ±2^s (mod q) preserves C, or a component of it. Then C is a coset of a 1-dimensional subtorus. Reason: the subgroup of End(G_m²) preserving an irreducible curve that is not a torus coset is finite. In our setting that forces λ = cx^{a'}, which is a glider.
+- So for **every** non-glider class, the cross-coset values λ(ζ^a) are related by no algebraic symmetry of the curve.
+- **DH-C is therefore exactly a characteristic-2 unlikely-intersection statement.** The torsion points (ζ^a, λ(ζ^a)) of C ⊂ G_m², taken over coset representatives a, have to behave multiplicatively independently. That is the Zilber–Pink / Bombieri–Masser–Zannier philosophy for curves in G_m² (and G_m^{2e} after taking all cosets), but in positive characteristic and with an orbit-size bound instead of finiteness.
+
+**Status of option 2.** The test family has a clean elliptic model, and its structure is fully computed. But that structure is all *within-coset* structure. It cannot touch DH-C, because the curve has no cross-coset symmetry. The rigidity statement above shows this holds for every non-glider class, not just this family. So no special non-glider family makes DH-C easier by algebraic structure alone.
+
+The missing input is a positive-characteristic, quantitative **Bombieri–Masser–Zannier-type theorem for torsion points of a curve in G_m^{2} along a (Z/q)^×-orbit**. Its char-0 counterpart is known (Maurin; Bombieri–Masser–Zannier). Its char-p analogue is open (cf. Ghioca–Moosa, and Voloch's char-p unlikely intersections).
