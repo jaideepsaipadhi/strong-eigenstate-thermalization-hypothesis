@@ -2935,3 +2935,22 @@ Bohr set (non-thermal via Bounded Exceptions + Thm 3 + antiperiodicity) **or** g
    (A has density → 0 there, i.e. a.e.). Otherwise an A′_K cell exists at every resolution and the construction runs.
 **Corrected rate.** ϑ/P ≲ 2^{−c′√(log P)} → 0 (super-polylogarithmic, sub-power). The earlier claim of a "power rate in P" is
 withdrawn in general. The numerics (≈ P^{−0.2…0.3}) suggest better rates are true. The thermal conclusion stands.
+
+### Odd rings through the theta lens: the "small-subgroup" regime is thermal numerically (2026-12-15)
+theta_oddrings.py: the moving 1-qubit candidates on odd rings q = 31, 63, 127, 255, 511. The orbit period is P = 8q, i.e. tiny
+compared with the field sizes 2^{ord_q(2)}, so this is exactly the small-subgroup regime where Bourgain-type exponential-sum
+bounds are unavailable.
+ 26: ϑ/P = .065 .039 .029 .022 .016    41: .063 .049 .032 .023 (q = 511 not reached in the time limit)
+**Decays steadily (≈ q^{−0.4}), like the 2^a rings.**
+**Why this matters for the frontier.** The theta route needs much less than the classical route:
+* the classical route needs *uniform* cancellation of Σ_{x∈H} ψ(αx) over small subgroups H ⊂ F_{2^d}^× (open for
+  |H| = 2^{o(d)});
+* theta needs only that the **negative** Fourier mass of the commutation indicator is o(P) **after** removing structured
+  (Bohr) parts, and it accepts *any* positive-definite certificate (cliques, Riesz products, multiscale weights).
+Since on odd rings P = O(q) and c_q(n) = Σ_{j ≡ 0 (q)} [y^j]B_n is the q-periodisation of the infinite-line 2-automatic sequence's
+generating data, the natural conjecture is: **odd-ring thermality reduces to the same automatic/BKM machinery applied to the
+infinite-line sequence B_n, periodised.** The small-subgroup character sums appear only if one insists on the flat (Hoffman)
+certificate.
+**Next.** Make this precise. Write c_q(n) = Σ_{k mod q} (1/q)·Σ_j [y^j]B_n ζ_q^{kj} (DFT in the ring variable). Then
+determine whether the theta certificate can be built from infinite-line (automatic) cells, which would bypass the
+exponential-sum frontier entirely.
