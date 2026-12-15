@@ -3588,3 +3588,23 @@ needs ≍ q states.
 **Caveat.** The factor 2^d inside 𝕋 (the coupling of digit i with digit i + d) means 𝕋 depends on d through e(θ2^d b₁). Along the
 orbit, θ2^d = 2^{d}k/P, so the d-dependence enters only as a fixed rotation of the second coordinate. This needs care in the
 compactness argument (treat (θ, θ2^d) ∈ 𝕋² jointly). This is the main technical point to check next.
+
+### Caveat resolved (sketch), and the final two-parameter map of the odd-ring frontier (2026-12-15)
+**The (θ, 2^dθ) coupling.** The digit-i step uses phases (2^iθ, 2^iθ′) with θ′ = 2^dθ. So F(k) = ⟨u, Π_{i<d} 𝕋(2^i(θ,θ′)) w⟩ is a
+matrix cocycle over the **product doubling map** x ↦ 2x on 𝕋² (continuous, finite-dimensional fibre ℂ^{F₂^D}). Uniform growth:
+γ* := lim_d sup_{x∈𝕋²}‖Π_{i<d}𝕋(2^ix)‖^{1/d}. Then γ* = max over ×2-invariant probability measures of the top Lyapunov exponent
+(sub-additivity + compactness; the maximising measure exists). γ* = 4 forces, on the support of a maximising measure, exact phase
+alignment of all four terms, i.e. a closed ×2-invariant **resonant set** R ⊂ 𝕋² carrying a unimodular section. **If R = ∅, then
+|F(k)| ≤ C·γ^d ≤ P^{1−η} uniformly in k.** If R ≠ ∅, its points are where c has Bohr structure: rational points ↔ residue/chain
+structure, and θ = 0 ↔ the mean (handled by the positive Fejér part of the theta certificate, as on 2^a rings). That is the same
+chain/window dichotomy. Data: on the Mersenne rings the measured max|F| ≈ √(2P ln P) corresponds to γ ≈ 2, i.e. far from resonance.
+**Why general odd q stays hard.** For q | 2^d − 1 with index e = (2^d − 1)/q: c_q(n) = Σ_{m<e} C(n, mq), with C column-automatic in
+(n, r). Summing over e offsets puts a sum of e automatic terms into the exponent, which is automatic only with D^e states. So
+bounded e is fine, and large e brings back the "≍ q states" barrier (recognising multiples of q in binary).
+**Two-parameter map** (r = (q−1)/d cosets, e = (2^d − 1)/q index):
+| regime | tool | status |
+| r small (few cosets), long orbits | completion + Weil (1cf3702) | proved |
+| e small (Mersenne-type) | folding lemma + doubling-map transfer (5ce0218, this entry) | reduced to non-resonance, same as 2^a |
+| r and e both large | — | **open**: needs either a Weil-type bound with ≍ r factors or a digital model with ≍ q states |
+| any q, Hecke eigenbases | Weil on full tori (8342110) | proved |
+The open region is genuinely number-theoretic. Example: q prime with ord_q(2) = (q − 1)/k and 1 ≪ k ≪ q/log q.
