@@ -2575,3 +2575,24 @@ and ϑ/P ≲ L^{−0.21}. This is consistent with the observed decay (.43 → .1
  2-adic stable classes → Riesz/pumping (proved);  window/unstable classes → spectral certificate + Bohr-spectrum recursion
  (needs the two literature inputs above, plus bookkeeping);  residual → a.e.-chain or window (non-thermal mechanisms already
  in the theory).
+
+### Literature inputs verified for Lemma W; invertible (permutation-automaton) case now PROVED (2026-12-15)
+Source: T. Eisner, J. Konieczny, "Automatic sequences as good weights for ergodic theorems" (arXiv:1710.08643).
+* **Prop 9.2.** An invertible k-automatic sequence (every digit map δ(·,j) a bijection) splits as a = a_per + a_bal, with a_per
+  (k−1)-periodic and a_bal totally balanced. **For k = 2 the periodic part is constant.**
+* **Prop 8.1.** A real totally balanced k-automatic sequence satisfies sup_α |E_{n<N} a(n)e(nα)| ≪ N^{−c} for some c > 0.
+  (Lemma 8.2 extends the bound from N = k^L to all N, with exponent c′ = 2c/3.)
+* Without invertibility the split can fail (e.g. (−1)^{ν₂(n)}). For general automatic sequences one needs Müllner's dichotomy
+  (Besicovitch rationally almost periodic vs uniform; cited as Thm 1.3 of ref. [5] in arXiv:1811.00594). That is to be pulled
+  and checked next.
+**Theorem W_inv (invertible case, proved modulo bookkeeping).** Let the window sequence c̃ (entry 13bbf1c) be 2-automatic and
+invertible with anticommuting density d > 0. Then the class is thermal.
+*Proof.* 1_A = c̃ = d + a_bal by Prop 9.2 with k = 2. With a Fejér taper K_L of width L,
+F(k) = d·(K̂_L-part, which is ≥ 0, a Fejér kernel) + Σ K_L(x) a_bal(x) e(xk/P). The second term is ≪ L^{1−c′} uniformly in k by
+Prop 8.1 + Lemma 8.2 plus partial summation against the Fejér weights. So N_L ≪ L^{1−c′}, while |A ∩ window|_K ≍ dL. The
+spectral certificate gives ϑ/P ≪ L^{−c′} → 0 (taking L = P/4). ∎
+**This covers Thue–Morse rigorously** and every permutation-automaton class: the S₃ modules, the ℤ₂ Thue–Morse module. These were
+exactly the classes where pumping was impossible.
+**Remaining for full Lemma W.** Non-invertible, unstable automata. Plan: Müllner's structure theorem says a general automatic
+sequence is, after passing to a synchronising prefix, a combination of rationally-almost-periodic and uniform parts. The RAP part
+with denominator s triggers the residue recursion via Lemma S. The uniform part feeds the spectral certificate.
