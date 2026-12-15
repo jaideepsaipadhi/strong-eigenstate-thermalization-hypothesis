@@ -2346,3 +2346,14 @@ Exact ring commutation c_q(n) = [y⁰] B_n mod (y^q − 1), for q = 16, 32, 64, 
   certificate is needed: linear/affine pumping covers on the ring, or a direct value computation.
 * **Task.** Run linpump-style affine covers on these 5. If they pass, the 1-qubit case reduces to (palindromic ⇒ step 2/3
   theorem) + (moving ⇒ affine pumping). If not, R''(⇐) needs a new thermalization mechanism.
+
+### Linear-pumping covers on rings fail for the 5 candidates (2026-12-14)
+Greedy search for generator sets G with every nonzero ±-combination anticommuting, i.e. c(Σ δ_g g) = 1 on the ring. Seeds
+start < 64; q = 16, 32, 64, 128. Max |G| for q = 16→128:
+* 26: 1,2,2,2   41: 1,2,2,2   106: 1,2,2,2   119: 2,2,2,2   137: 2,3,2,3
+* controls: 71: 3,3,3,3 (infinite-line pumped, yet flat on rings under greedy); 181: 2,3,5,5 (grows).
+**Reading.** For the 5 candidates no growing linear-pump clique exists on rings, at least under greedy search. Greedy is weak
+(control 71 also stays flat), so this is not a proof. But no pumping certificate is available for these classes, and R''(⇐)
+"no chain ⇒ thermal" is not established for them. **These 5 moving 1-qubit classes are now the sharpest open test of R1.**
+Next: compute their actual ring value directly (the light-cone/value functional used for Theorem 3) for q = 16…128. A value
+→ 0 means thermal via a new mechanism; a value bounded below means a genuine third regime and R'' is false as an iff.
