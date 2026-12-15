@@ -3314,3 +3314,22 @@ E_v|·| ≈ 2^{−s+O(1)} for most pairs, and **most width-s strings are 2^{−�
 proving the window-rank statement. Next: prove rank_W(Mⁿ + M^{n′}) ≥ 2s − O(1) outside a sparse set of pairs. A natural approach is
 the u-adic/Cartier structure of M^d + I restricted to windows; this is linear algebra over F₂[y]/(y^q − 1) with *no character
 sums*.
+
+### Route 3 analysed: the window-rank lemma also reduces to the core, at frequency k = 0 (2026-12-15)
+**Simplification (proved).** The alternating part of W^T J(Mⁿ + M^{n′})W equals W^T J(C_n + C_{n′})W with C_n = Mⁿ + M^{−n} (use
+(Mⁿ)^T J = J M^{−n}). It is a truncated block-Toeplitz section of the symbol C_n(y) + C_{n′}(y), and its rank is governed by the
+**linear complexity** of the coefficient sequence of that symbol over the window (Berlekamp–Massey: section rank = min(s, LC)).
+Full rank fails only if the window coefficients satisfy a short recurrence.
+**Counting reduction (proved).** Let f(n) ∈ F₂^D be the window coefficient vector of C_n (D = O(s²)). Low-LC vectors form a set of
+size ≲ 2^{D−2r} for defect r. By Fourier on F₂^D, #{(n,n′) : f(n) + f(n′) = x} = P²/2^D + O(2^{−D}Σ_{c≠0}|Σ_n ψ(c·f(n))|²). So the
+rank lemma holds for all but a 2^{−2r}+o(1) fraction of pairs **provided Σ_n ψ(c·f(n)) = o(P) for every nonzero local functional c**.
+Those sums are Σ_n(−1)^{ω(a, C_n b)}: balances of commutation between local strings a, b over the orbit. That is **the core at
+frequency k = 0** (no phase twist).
+**Conclusion.** Route 3 is *not* softer. It needs the k = 0 slice of the same sparse algebraic sum. What it does gain: (i) only
+finitely many (2^{O(s²)}) local functionals are needed, all supported in a fixed window, instead of all frequencies k ∈ ℤ_P; (ii) the
+statement is a pure **balance** statement for linear recurring sequences over F₂ along a full period. Balance is exact for
+m-sequences (irreducible characteristic polynomial, maximal period). Here the characteristic polynomial is the product over
+cyclotomic components, so the relevant question is the balance of a *sum of component m-sequences with correlated phases*.
+**Status of the odd-ring problem, final.** Every route (direct Fourier, U², bilinear decoupling, external averaging over strings)
+reduces to non-trivial cancellation in Σ_{n∈ℤ_P}ψ(Tr Σ_ζ a_ζ μ_ζⁿ), with ≈ q/d components and algebraic data. The weakest form
+needed is the k = 0 balance for local functionals, plus o(P). This is a genuine open problem in exponential sums over finite fields.
