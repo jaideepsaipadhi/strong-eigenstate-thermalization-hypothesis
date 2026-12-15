@@ -3362,3 +3362,17 @@ local strings, 6 circuits.
   m = 3 batch shows step 7.
 * Caveat: this generator produces mostly structured (short-period, chain-type) circuits. A thermal-class test at m = 3 needs a
   richer generator (longer shears, more layers). The theory is m-independent (94526f5), and these runs are consistent with it.
+
+### m = 3, richer generators: reflection symmetry ⇒ chains; broken reflection ⇒ theta decays (2026-12-15)
+* **m3b.py** (4 × [Sp₆ layer + palindromic shear with exponents up to ±3], 12 circuits × 3 strings, q = 16, 32, 64). **Every** class
+  has ϑ/P constant in q (.2, .229, .25, .293, .301, .316, .333, .447, .474, .5) and P = c·q. Explanation: these circuits are
+  **reflection-symmetric** (palindromic shears, no translations). So, by the m-independent version of the reflection theorem
+  (6a54a35), c_q(n) = c_∞(n) = ω(v(1), M(1)ⁿv(1)) is periodic with period ord M(1) ∈ Sp₆(F₂) (orders 5, 7, 9, 12, 15, …): exact chain
+  classes on all rings. The constant values are ϑ(ℤ_s)/s for the periodic pattern.
+* **m3c.py** (3 × [Sp₆ + shear + a one-qubit sublattice translation y], breaking reflection symmetry; 10 circuits × 3 strings).
+  **ϑ/P decreases in almost all 30 classes**, e.g. 207: .067 → .045 → .036; 203: .167 → .070 → .048; 201: .092 → .062 → .043.
+  Slow or non-monotone cases (200: .141/.075/.086; 204: .167/.128/.156; 208: .11/.128/.059) need larger q before reading anything into
+  them.
+**Conclusion for m = 3.** The same dichotomy as m = 2: reflection-symmetric ⇒ chain classes (non-thermal, with the odd steps the
+affine-group picture predicts, including 7); generic moving ⇒ thermal-looking theta decay. This is consistent with the
+m-independent theory.
