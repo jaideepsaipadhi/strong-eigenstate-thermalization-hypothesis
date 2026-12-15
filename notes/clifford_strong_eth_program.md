@@ -3977,3 +3977,37 @@ Failure of (c):
 **Consequence.** Theorem B (bounded index) and Corollary C (density-one prime rings, via ERH/Hooley) now rest only on:
 1. a routine check that BC Thm 3.2 runs for F_Q^ν;
 2. classifying near-chains.
+
+## Near-chains classified: merging lemma and sharp 1/R law (2026-12-15)
+
+**Merging lemma.** Suppose ρ = λ_j·λ_i^{−2^s} has order R ≤ Q^{c'}. Split n by its residue r mod R.
+- On a class n ≡ r we have λ_j^n = ρ^r·(λ_i^n)^{2^s}.
+- So Tr(β λ_j^n) = Tr(γ_r λ_i^n), where γ_r := (βρ^r)^{2^{−s}}.
+- Coordinate j merges into coordinate i with coefficient α + γ_r, and the sum runs over the coset λ_i^r·⟨λ_i^R⟩ of size P/R.
+
+For fixed ξ the γ_r are pairwise distinct, because the ρ^r are. So **at most one class r has α + γ_r = 0**.
+- That one class contributes at most P/R, with no cancellation.
+- Every other class is a single-coordinate (or, recursively, (ν−1)-coordinate) sum over a subgroup of size P/R ≥ Q^{δ−c'}. Bourgain–Chang / M_{ν−1} saves Q^{−ε} on each of these.
+
+Merge all resonant pairs at once, using L = lcm of the ratio orders. Choose c' ≤ δ/(2ν) so that L ≤ Q^{δ/2} and the classes still have size ≥ Q^{δ/2}. This gives
+
+  **max_{ξ≠0} |F(ξ)|/P ≤ max_{resonant ρ} 1/ord(ρ) + Q^{−ε}.**
+
+The bound is sharp. Choose ξ so that the coefficients of one class cancel. That class then contributes coherently ≍ P/R, so ‖Ō‖² ≳ 1/R_min.
+
+**Theorem B' (bounded index e, dichotomy).** Setting:
+- q prime, index e ≤ E fixed;
+- orbit P ≥ Q^δ, no subfield trap;
+- the BC ring extension holds.
+
+Define R_min = min over i ≠ j and s of ord(λ(ζ^{a_j})·λ(ζ^{a_i})^{−2^s}). Then
+
+  ‖Ō‖² ≍ 1/R_min + O(Q^{−ε}).
+
+So **strong ETH holds iff R_min → ∞**. Equivalently, strong ETH fails iff some bounded power U^R has a chain: an exact twisted resonance λ(ζ^{a_j})^R = λ(ζ^{a_i})^{2^s R}.
+
+**Identically-true resonances.** If λ(Z) = c·λ(Z^u) holds as functions, with u = a_i 2^s / a_j ∉ ⟨2⟩, then τ(Z) = τ(Z^u) on μ_q. The support of τ lies in [−D, D], and q ≫ D. So the support must be closed under k ↦ uk mod q. This forces u ≡ −1, i.e. the **reflection-symmetric class** (settled earlier: c_q = c_∞), or τ constant (**periodic**). Every other bounded-R resonance is a coincidence at the specific prime q. These are rare by the Voloch-type argument of Theorem V, applied to Λ = λ(Z)/λ(Z^u) on the fibre product. That argument excludes R ≤ exp(δ(log q)²) for non-identical relations once the AS-independence for the degree-4 cover is checked; it is the same bookkeeping as before.
+
+**Status of Theorem B / Corollary C.** For bounded index, the classification reads: thermal ⇔ no bounded-power chain. Strong ETH holds whenever the prime is generic in the sense of Theorem V. The inputs are:
+- the routine BC Thm 3.2 extension to F_Q^ν;
+- the orbit-size hypothesis P ≥ Q^δ. For e ≥ 2 this is the same Poonen-gap issue as for e = 1: Theorem V gives P ≥ exp(δ(log q)²) unconditionally.
