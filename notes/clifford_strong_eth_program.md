@@ -2333,3 +2333,16 @@ tmsearch1q_pump.py takes the same 8 moving circuits and extends c(n) to n ≤ 60
   three checks are needed: (i) larger L, k, and affine/linear pumping (linpump-style covers), not just geometric cliques;
   (ii) whether greedy clique size grows unboundedly with N (thermal) or saturates; (iii) on 2^a rings, the exact ring
   commutation via the automaton, since the infinite-line sequence may not be the operative one for moving circuits.
+
+### Ring check of the 8 moving 1-qubit circuits (2026-12-14)
+Exact ring commutation c_q(n) = [y⁰] B_n mod (y^q − 1), for q = 16, 32, 64, 128 and n ≤ 8q (ring1q_out.txt).
+* **No q-independent chain step for any of the 8.** The steps found (4, 8, 16, …) all scale like q/4 or q/2 and are period
+  artifacts on a fixed ring, not a uniform chain. Trials 26, 41, 119 have no step at all on any ring.
+* Pumped trials 71, 181, 182 have ring period q/2. Trials 106, 137 have periods 8q and q with steps q/4. Trials 26, 41, 119 have
+  period 8q and no step.
+* So on 2^a rings, **R''** puts all 8 on the thermal side (no chain). The 5 "unpumped" ones are therefore not a non-thermal
+  middle regime. They are thermal cases where **geometric pumping is not the certificate**. The real gap is the proof direction
+  "no chain ⇒ thermal". It was proved via pumping or linear pumping. For trials 26, 41, 106, 119, 137 a different thermalization
+  certificate is needed: linear/affine pumping covers on the ring, or a direct value computation.
+* **Task.** Run linpump-style affine covers on these 5. If they pass, the 1-qubit case reduces to (palindromic ⇒ step 2/3
+  theorem) + (moving ⇒ affine pumping). If not, R''(⇐) needs a new thermalization mechanism.
