@@ -4078,3 +4078,33 @@ where ω is the largest set of *mutually anticommuting* Paulis in the orbit {U^n
 - **(Weak DH-C)** o(1) savings for cyclic DH sums over H^k, k fixed. This suffices for strong ETH, at rate 1/ω.
 
 **Next concrete step.** Weak DH-C for k = 3 gives ω ≥ 3 and hence only ‖Ō‖² ≤ 1/3, which proves nothing toward ETH. A **growing** k is needed, i.e. uniformity of the cyclic-sum saving in k up to k → ∞ slowly. A cheaper route to growing ω is explicit algebraic construction: anticommuting families built from Galois/Frobenius structure. For example, look for n_i with λ^{n_i} in a coset of a small subfield, where Tr β(x/y + y/x) is constant on pairs. That would bypass the analysis entirely, and it is the thing to try next.
+
+## Weak DH-C: numerics and a Ramsey reduction (2026-12-15)
+
+**Numerics** (code/clifford_eth/windows/oddring_clique.c, C). Setup: one qubit per site, generic three-shear QCA, local v, corner primes q = 31, 73, 89, 127 (index e = 6, 8, 8, 18).
+
+| q   | P         | density of S | greedy ω | 2 log₂ P | largest subgroup clique |
+|-----|-----------|--------------|----------|----------|-------------------------|
+| 31  | 1023      | .504         | 12       | 18       | 1                       |
+| 73  | 262143    | .500         | 20       | 34       | 7                       |
+| 89  | 4194303   | .500         | 24       | 42       | 1                       |
+| 127 | 16383     | .500         | 16       | 26       | 3                       |
+
+- Seeds giving P = 2 or P = q are periodic classes or gliders, as expected.
+- Greedy clique ≈ 0.6·(2 log₂ P), the random-graph value. So **weak DH-C (ω → ∞) holds empirically, with ω ≍ log P ≍ d.** That gives ‖Ō‖² ≲ 1/d.
+- Subgroup-coset cliques are rare and small. The explicit normal-basis construction is not the mechanism.
+
+**Ramsey reduction.** Let α(G_P) be the largest *commuting* subfamily of the orbit. Since R(k, A) ≤ A^k,
+  **ω(G_P) ≥ log P / log α(G_P).**
+So strong ETH (rate 1/ω) follows from **α(G_P) ≤ P^{o(1)}**: no commuting subfamily of the orbit of polynomial size.
+- A chain is exactly an invariant isotropic subspace. The orbit then lies inside it, so α = P.
+- The needed statement is therefore an **approximate-chain rigidity conjecture**: if the orbit {M^n v} meets some isotropic subspace in P^δ points, then M has a chain (or near-chain of bounded order).
+
+This is a Skolem–Mahler–Lech-type statement for a cyclic orbit meeting a subspace, in characteristic 2. Derksen's char-p SML (zero sets of linear recurrences are p-automatic) governs the infinite-line version, which is consistent with the 2-adic theory. On rings the question becomes how large a "positive-density" intersection with an isotropic subspace can be without coming from invariant structure.
+
+**Why this is a better target than DH-C.**
+- It is purely algebraic: subspace incidences, not exponential sums. So the |R|^{1/e} small-subgroup barrier of R1 does not apply directly.
+- It only needs a P^{o(1)} bound, not a power saving.
+- Its failure mode is exactly the known non-thermal mechanism (chains).
+
+Next: count n with M^n v ∈ U for U isotropic, using the Frobenius/Cartier structure. If M^n v ∈ U then M^{2n} v ∈ F(U), the Frobenius twist on Laurent coefficients. Combine with the Theorem S''-style K-invariance bootstrap to show that a large incidence set forces U to contain a nonzero M^s-invariant subspace for some bounded s.
