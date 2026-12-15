@@ -3015,3 +3015,33 @@ thermal classes on all rings. The reflection-symmetric chain classes are settled
 problem of the Clifford theory is the conjecture above:** pseudo-randomness of moving chain classes on odd rings with
 super-linear orbits. It is a genuine small-subgroup equidistribution statement, but in the *weak* (o(P), Delsarte) form, not
 the uniform square-root form.
+
+### Attack on the odd-ring open problem: the moment method ↔ low-weight codewords of a cyclic code (2026-12-15)
+**Setup.** Orbit vectors x_t = M^t v ∈ F₂^{2q}, t ∈ ℤ_P. Ō = (1/P)Σ_t ε_t O_t (signs ε_t). μ_v = minimal polynomial of M on v,
+of degree D ≤ 2q.
+**Moment bound (proved).** ‖Ō‖^{2k} ≤ 2^q·tr(Ō^{2k})/2^q ≤ 2^q·N_{2k}/P^{2k}, where N_{2k} = #{(t₁…t_{2k}) : Σ x_{t_i} = 0}
+(signs only help). Σ x_{t_i} = 0 ⇔ f(M)v = 0 for f = Σ x^{t_i} (mod x^P − 1) ⇔ **μ_v | f**. So N_{2k} = (trivial pairings
+≈ (2k−1)!!·P^k) + (contributions of codewords of weight ≤ 2k in the cyclic code 𝒞 = ⟨μ_v⟩ ⊂ F₂[x]/(x^P − 1)), whose
+co-dimension is D.
+**If 𝒞 is binomial-like at low weight**, N_w ≲ C(P,w)·2^{−D} + trivial. Then with 2k ≈ D/log₂(P/2k):
+‖Ō‖ ≲ 2^{(q−D)/2k} + O(√(k/P)·2^{q/2k}). For a cyclic vector (D = 2q), ‖Ō‖ ≲ (P/q)^{−1/4} → 0 **exactly when P/q → ∞**. This
+matches the conjectured threshold (781735f) and explains it: the value is governed by low-weight codewords of the orbit code.
+**What binomial-likeness costs (MacWilliams/Krawtchouk).** The dual of 𝒞 is the trace code {(Tr(αλ^t))_t}, whose nonzero
+codewords are commutation-type sequences. If every nonzero dual codeword has weight P/2 ± Δ, then
+|N_w − C(P,w)2^{−D}| ≤ C(P,w)·(2Δ/P)^w roughly. With w ≈ D/log(P/q) this needs **Δ ≲ q**, i.e.
+|Σ_{t∈ℤ_P}(−1)^{Tr(αλ^t)}| ≲ q for all α ≠ 0. That is cancellation down to *logarithmic* size in the field, over a subgroup of
+size P. **Killed as a route.** It needs far more than square-root cancellation, and the known bounds give nothing below
+|H| = 2^{δd}.
+**Constraints learned (gkc).**
+1. The factor 2^q (trace → norm) is the enemy of every moment method. It forces k ≍ q, hence an extremely strong
+   exponential-sum input. Moment methods are dead for this problem.
+2. Theta avoids 2^q entirely (it bounds Σ⟨O_t⟩² directly). So the right target stays the **weak Delsarte statement**: a
+   positive-definite certificate of unbounded mass on the ring anticommuting set beyond the window.
+3. A certificate beyond the window must use pairs (t, t′) with |t − t′| ≫ q. Their commutation is ω(x_t, x_{t′}) = c(t′ − t),
+   i.e. evaluation of the trace sequence. So a certificate is a **positive-definite test function whose average against the
+   trace sequence is large**: Σ_d w(d)c(d) = mass, with 1 + ŵ ≥ 0. Equivalently we need c to have **positive correlation with
+   some p.d.-generated weight of unbounded mass**. Fejér windows around 0 give the window part. Beyond the window, the natural
+   candidates are the **multiplicative** structure of t (t ↦ λ^t is a homomorphism ℤ_P → F^×): w supported on the subgroup
+   P/ord·ℤ_P (Lemma S) where λ^t lies in a subfield. On such sublattices the trace sequence reduces to a smaller field,
+   possibly with *larger* relative subgroup size. **Next idea to test:** a subfield descent. Restrict to t ∈ eℤ_P with λ^e in
+   the smallest possible subfield F_{2^{d′}}, where |⟨λ^e⟩| ≥ 2^{δd′} may hold, and apply Bourgain–Glibichuk–Konyagin there.
