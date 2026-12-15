@@ -2861,3 +2861,30 @@ finitely many reachable states (the D_d closure was always finite in the computa
 which follows from the Cartier contraction to box radius 4ρ (already proved).
 (iv) Bohr-set conclusion ⇒ physical non-thermality: chain part via Bounded Exceptions + antiperiodicity clause; window part via
 the light-cone-window lemma. The combined Bohr case should follow from the same sign analysis.
+
+### Verification items (i)–(iv): status after reading BKM's main theorems (2026-12-15)
+**(i)+(ii) BKM Theorem C (arXiv:2002.09509, Discrete Analysis 2023:4).** Every automatic a = a_str + a_uni, with a_uni highly
+Gowers uniform (‖a_uni‖_{U^d[N]} ≪_d N^{−c_d}) and a_str **weakly structured**: a_str(n) = F(a_per(n), a_fs(n), a_bs(n)), where
+a_per is periodic with **period coprime to k** (so odd for k = 2), a_fs is forward synchronising (MSB-first), and a_bs is
+backward synchronising (LSB-first).
+**This is exactly our label refinement:** a_per ↔ odd residues x mod s; a_fs ↔ top prefix w; a_bs ↔ low digits (v, u).
+Synchronising automata are determined by a bounded number of digits after a synchronising word. The proportion of
+non-synchronised length-ℓ words is ≤ k^{ℓ(1−c)}, an exponentially small exceptional set, which goes into the error term. So
+**the refinement is finite and the leftover is a_uni.** (Status: matches the paper's statements; the per-block form of their
+U^d bounds still needs to be confirmed in §4, where they cover [k^L] by blocks [k^l, k^{l+1}).) **Items (i) and (ii): essentially
+verified.**
+**(iii) Finiteness of the Clifford ring automaton.** The states of D_d are 4-tuples of Laurent supports. The already-proved
+**contraction to box radius 4ρ** puts every state reached after a bounded number of digits inside a fixed finite box. So the
+reachable set is finite. **Verified by an existing lemma.**
+**(iv) Bohr set ⇒ physical non-thermality.**
+* A density-0 set of anticommuting differences inside B(r, ε) is in fact *empty* for small ε. By **Bounded Exceptions**, the
+  exceptions to a Clifford chain are finitely many shifted copies located at *ring-scale* differences (P/2^j·…), and those lie
+  outside B(r, ε) once ε is below the smallest exception scale. So the times in B(r, ε/2) are pairwise exactly commuting.
+* The value bound ⟨Ō⟩ ≥ |S|/T − (sign losses) for an exactly commuting time set S is the argument of Theorem 3
+  (light-cone windows). The only obstruction is a forced sign flip inside the stabiliser group, which is exactly the
+  **antiperiodicity clause**. So Bohr set + not antiperiodic ⇒ non-thermal. **Status:** this follows the existing proofs. It
+  should be written out once for the combined (chain × window) case, but no new mechanism appears.
+**Net status of R''(⇐) on 2^a rings.** Complete proof architecture, each step either proved here or resting on a cited theorem
+(Eisner–Konieczny; Byszewski–Konieczny–Müllner; Lovász/de Gois–Hansenne–Gühne/Xu–Schwonnek–Winter theta bound). Still to do: a
+careful, linear write-up checking constants and uniformities, especially (a) the uniform-part error summed over all label
+cells used by the certificate, and (b) the exceptional non-synchronised words.
