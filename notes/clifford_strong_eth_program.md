@@ -4320,3 +4320,37 @@ Consequences:
 - DH-C is **not** a BMZ/independence statement. It is a pure equidistribution statement: the relations exist, but they must be "spread out".
 - No unlikely-intersection theorem, in any characteristic, gives it directly.
 - This closes the option-2 line.
+
+## Theorem C: composite q with bounded ν(q) (2026-12-15)
+
+**Setup.**
+- F_2[Z]/(Z^q−1) ≅ ⊕_{δ|q} F_{2^{d_δ}}^{e_δ}, with d_δ = ord_δ(2) and e_δ = φ(δ)/d_δ.
+- Components are indexed by (δ, C), and λ_{δ,C} = λ(ζ_δ^{a_C}) ∈ F_{Q_δ}, Q_δ = 2^{2d_δ}, has order P_{δ,C} | 2^{d_δ} ± 1.
+- R = Π_{δ,C} F_{Q_δ} is a product of finite fields of **different** sizes. ν = Σ_δ e_δ.
+
+**Inputs carry over unchanged.**
+- BC Thm 3.1/3.2: any finite commutative ring with canonical character. Π F_{Q_δ} with ψ(Σ Tr ξ_i x_i) qualifies.
+- Tao Thm 5.4: arbitrary products of division rings.
+
+**Step 1: slow coordinates.** Fix c' > 0. Call (δ, C) *slow* if P_{δ,C} ≤ P^{c'}, and let L = lcm of the slow orders. With ν ≤ ν₀ we have L ≤ P^{ν₀c'} ≤ P^{1/2}.
+- Split n by residue mod L. On each class the slow coordinates are constant and contribute a fixed phase.
+- The fast coordinates run over the subgroup H^L, of size ≥ P^{1/2}.
+- So |F| ≤ max over classes of the fast sum.
+
+**Step 2: subring cosets in Π F_{Q_δ}.** Proper subrings are products, over blocks of coordinates, of Frobenius-twisted diagonals over **common** subfields F_{2^{2g}} with g | gcd(d_δ, d_δ'), plus zero blocks. There are two cases.
+- **(a) Different field sizes, or a proper common subfield.** A diagonal lock between i = (δ, C) and j = (δ', C') forces λ_j^n into a subfield of F_{Q_j}. Without a subfield trap, this holds for a proportion ≤ |⟨λ_j⟩ ∩ F_{2^{2g}}^×|/P_j ≤ Q_j^{−c} of n.
+- **(b) Equal fields** (d_δ = d_δ', e.g. δ' | δ with ord_δ'(2) = ord_δ(2)). The twisted ratio ρ = λ_j λ_i^{−2^s} is defined, and AN₀ / AN apply. The second moment now has extra t ≢ 0 with λ_j^t = 1. These contribute P·P/lcm(P_i, P_j) pairs, so
+  **N(c, y) ≤ √(P²/lcm(P_i, P_j)) + P/√ord(ρ) + √P**,
+  which is still a power saving.
+
+**Step 3: merging lemma.** This applies verbatim to resonant pairs, within or across levels, with ratio order R ≤ Q^{c'}.
+
+**Step 4: identical resonances across levels.** Suppose λ(Z) = cλ(Z^u)^{2^s} holds identically on μ_δ, with u = (δ/δ')a' and u **not a unit** mod δ. Then τ(Z) ≡ τ(Z^u) on μ_δ, and the support of τ lies in [−D, D]. Take k ∈ supp τ with k ≠ 0. Then uk mod δ lies in a proper subgroup, and iterating k ↦ uk eventually lands on the δ/gcd-structure, which does not intersect [−D, D]∖{0} once δ ≫ D. So τ is constant, i.e. **periodic**.
+
+**Theorem C.** Let q be odd with ν(q) ≤ ν₀, and let the class not be a glider, periodic, reflection-symmetric, or subfield-trapped. Suppose every coordinate at a level with d_δ ≥ D₀ has order ≥ Q_δ^{δ₀}. This is the per-level Poonen-gap hypothesis; smaller levels are absorbed in Step 1. Then
+  **‖Ō‖² ≲ 1/R_min + Q_max^{−ε}**,
+with R_min the least order of a twisted ratio over within-level and cross-level pairs of fast coordinates. So **strong ETH holds iff R_min → ∞**.
+- Accidental (non-identical) resonances at prime levels are bounded below by exp(δ(log δ)²) by the fibre-product Theorem V.
+- At composite levels, the Voloch construction needs Burgess-type least coset representatives mod a composite δ. These are available, since Burgess holds for any modulus with a cube-free or bounded-power condition; the cube-full case needs Chang/Heath-Brown. That is the one remaining bookkeeping item.
+
+**Scope.** Bounded ν(q) forces q to have boundedly many prime factors and bounded index at every level. Generic composites have ν(q) → ∞, which is the DH-C regime.
