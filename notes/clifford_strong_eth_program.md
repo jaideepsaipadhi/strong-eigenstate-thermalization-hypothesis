@@ -3057,3 +3057,26 @@ character collapses to a trace from one field of degree ≈ ord_q(2)·2, and P i
 it back to a single-field subgroup sum, which in the examples is a full-group (Gauss-type) sum. **To check next:** whether
 c_q(t) = Tr_{F_{2^{2d}}/F₂}(α λ^t + β λ^{−t}) summed over the (q−1)/d orbit representatives really reduces to one field, in
 which case the small-subgroup issue arises only when ord(λ) ≪ 2^{d}.
+
+### The collapse check: c_q is a SPARSE character sum, not a single-field trace (2026-12-15)
+**Exact formula (proved).** For q odd, 1/q = 1 in F₂, so the ring constant term is CT(B mod y^q − 1) = Σ_{ζ^q=1} B(ζ). Grouping
+the q-th roots of unity into cyclotomic cosets C (fields K_C = F_{2^{d_C}}):
+  c_q(n) = Σ_C Tr_{K_C/F₂}( B_n(ζ_C) ),  B_n(ζ) = v̄(ζ)^T J M(ζ)ⁿ v(ζ),  M(ζ) ∈ SL₂(K_C).
+With λ_C, λ_C^{−1} the eigenvalues of M(ζ_C) (in K_C or its quadratic extension):
+  **c_q(n) = Σ_C Tr(a_C λ_Cⁿ + b_C λ_C^{−n}).**
+Galois conjugation acts *within* each coset and is already absorbed by the trace. **Distinct cosets are not conjugate, so there is
+no collapse** (the guess at the end of 3296895 is wrong).
+**Two regimes.**
+* **Many small cosets** (d = ord_q(2) small, e.g. Mersenne-type q). All λ_C live in one field F_Q with Q = 2^{2d} ≈ q², and
+  λ_C = g^{e_C}. Then (−1)^{c_q(n)} = ψ(Tr f(gⁿ)) with f(x) = Σ_C(a_C x^{e_C} + b_C x^{−e_C}), a **sparse Laurent polynomial with
+  r ≈ 2q/d terms** on a cyclic group of order P ≤ Q − 1 (q = 31: Q = 1024, P = 1023, r ≈ 12). Weil is useless (exponents up to Q).
+  Bourgain's sparse-polynomial bounds need r fixed as Q → ∞. Here r ≍ q/d ≫ log Q. **Open.**
+* **Few large cosets** (e.g. ord_q(2) = q − 1). Then c_q(n) = Tr(aλⁿ + bλ^{−n}) over F_{2^{2(q−1)}}: a Kloosterman-type sum
+  over the subgroup ⟨λ⟩. If ord(λ) = P is small compared with 2^{2q}, this is the small-subgroup Kloosterman problem
+  (Bourgain-type bounds need P ≥ Q^δ). **Open below that.**
+**What is needed is weaker than either.** The Delsarte form needs only a p.d. certificate of unbounded mass, i.e. *some*
+correlation structure, not uniform cancellation. In the sparse regime, the exponents e_C come from a single matrix M(y) at the
+roots of unity, so they are highly structured (e.g. e_C ↦ 2e_C permutes the terms). **Candidate certificate to test next:** weights
+supported on t with g^t in a multiplicative coset of a large subgroup, combined across the ×2 symmetry. These are the "Bohr sets
+of the exponent map". Their mass is controlled by how often f(g^t) has trace 1 on such cosets. This is a finite computation for
+each q, and the q = 31, 63, 127 data (781735f) can be revisited with these certificates.
