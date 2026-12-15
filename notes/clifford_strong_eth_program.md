@@ -3839,3 +3839,31 @@ In this range the coset structure carries no information: for K trivial, μ = λ
 Lower bounds on the orders of such elements exist in the literature on "elements of high order" (Gao; Voloch, points on curves; Popovych, F_2[x]/Φ_q) and **rule out the bottom of this window** for non-coset curves. The exact exponent still has to be pinned against Voloch's theorem.
 
 What is left after that is the window exp(c·(lower bound)) < P < 2^{δq}. This window needs exponential sums over subgroups of size Q^{o(1)} in F_Q, which is a genuine frontier (sub-BGK range).
+
+## Bottom of the e = 1 window: Voloch's order bound (2026-12-15)
+
+**Source.** Voloch, "On the order of points on curves over finite fields", Integers 7 (2007) A49.
+
+**Statement.** Let F ∈ F_q[x, y] be absolutely irreducible with F(x, 0) not a monomial, and let F(a, b) = 0 with d = [F_q(a) : F_q] and ord(a) = r < d^{2−ε}. Then ord(b) ≥ exp(δ(log d)²). The statement allows any characteristic, including p = 2.
+For the rational-function case y = R(x), with R not a monomial, the bound improves to ord(b) ≥ exp(d^δ).
+
+**Application.** Take a = ζ, so r = q and d = q − 1, which satisfies r < d^{2−ε}. Take b = λ and F = y² + τ(x)y + 1.
+- **The hypothesis that fails.** F(x, 0) = 1 is a monomial, so the theorem does not apply as stated.
+- **What the hypothesis is for.** In Voloch's proof it is used only for Lemma 3: the pulled-back functions y_n (b on K(x^{1/n})) must be multiplicatively independent.
+- **Replacement argument for our curve.**
+  - Put u = λ/τ. Then u² + u = 1/τ², and 1/τ² ≡ 1/τ mod ℘. So y_n generates the Artin–Schreier extension with class [1/τ(t^{N/n})].
+  - Suppose these classes, for n ∈ J, are F_2-independent modulo ℘(F̄_2(t)). Then the y_n generate a (Z/2)^J extension.
+  - Take a multiplicative relation Π y_n^{e_n} ∈ F̄(t)^×. Apply the automorphism that sends y_{n_0} to 1/y_{n_0} and fixes the others. Comparing the two sides gives y_{n_0}^{2e_{n_0}} ∈ F̄^×, so λ is constant and τ is constant, which is the periodic case.
+  - If F is reducible, λ ∈ F̄(x) is a unit supported at 0 and ∞, i.e. λ = cx^a. That is a glider.
+- **What remains to verify.** The AS classes are distinguished by their reduced pole parts at the zeros of τ(t^{N/n}). The n ∈ J need private poles. Voloch's coset construction picks n with distinct valuations at the relevant places, so this is a bookkeeping check and not a new idea. Note that in characteristic 2 one cannot use "β not a root of unity"; one has to use pole-order/ramification bookkeeping instead.
+
+**Corollary (modulo the AS-independence check).** For q prime with 2 primitive, every class that is not a glider and not periodic has λ-order P ≥ exp(δ(log q)²). Superpolynomial short orbits are therefore impossible. This complements Theorem S'', which handles any P with ord_{P'}(2) ≤ q^{1−ε}.
+
+**The e = 1 open window is now:**
+- exp(δ(log q)²) < P < 2^{δq};
+- ord_{P'}(2) ≥ q^{1−ε} (twist generates almost the whole field);
+- not subfield-trapped.
+
+The gap between Voloch's exp((log d)²) and Poonen's conjectured |F|^c is a well-known open problem ("elements of high order"; Poonen's conjecture). If Poonen's conjecture held for our curve, the window would close entirely: P ≥ 2^{cq}, and Bourgain–Chang then applies.
+
+So **e = 1 strong ETH reduces exactly to Poonen's conjecture for the curves y² + τ(x)y + 1 = 0 at q-torsion points**. That is a known, named open problem, and the reduction is a clean place to stop for the single-coset case.
