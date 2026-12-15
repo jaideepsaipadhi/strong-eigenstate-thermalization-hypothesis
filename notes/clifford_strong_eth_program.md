@@ -4206,3 +4206,40 @@ Closing DH-C needs cancellation for a rank-one subgroup in a high-rank torus **b
 - near-chains: 1/R law.
 
 An expert check (Shparlinski, Ostafe, Kurlberg) on the precise statement DH-C_mom is the efficient next move.
+
+## Head-on: the global (characteristic-0) form of DH-C (2026-12-15)
+
+**Lift.**
+- Lift M(Z) to an integer symplectic M̃(Z) over Z[Z^±], with trace τ̃.
+- Let Λ̃ be a root of X² − τ̃(ζ_q)X + 1. It is an algebraic **unit**, since its norm is 1, in L = Q(ζ_q, Λ̃).
+- 2 splits in Q(ζ_q) into e primes of degree d, so R ≅ O_L/2O_L. The coordinate λ_C = λ(ζ^{a_C}) is the reduction of Λ̃ modulo the prime σ_{a_C}^{−1}(𝔭).
+- The orbit H is the image of ⟨Λ̃⟩ in (O_L/2)^×, and c(n) is the parity of the integer linear recurrence s_n = Tr_{L/Q}(β̃Λ̃^n), up to the different. Equivalently s_n is the constant term of ω̃(v, M̃(Z)^n v) mod (Z^q − 1) over Z.
+
+**So DH-C says: powers of a global unit are equidistributed modulo the highly composite ideal 2O_L**, where 2O_L has e prime factors of equal norm 2^{2d}, and the unit's order is |O_L/2|^{1/e}.
+- Compare Korobov sums Σ_n e(a g^n/m) with fixed g and composite m. Bourgain ("Z_q^*, q arbitrary") handles any m, but only for orders ≥ m^δ. Our order is m^{1/e}.
+- The archimedean data (|σΛ̃| ≤ e^{O(D)}) carries no parity information: s_n mod 2 is determined by the local recurrence. Height arguments of the Fibonacci-mod-p type therefore give nothing.
+
+**Symmetrised moment condition.** If f = Σ_{i≤2k} X^{n_i} vanishes at a branch λ(ζ') for every ζ' ∈ μ_q^×, then
+  f(λ)f(λ^{−1}) = Σ_{i<j} D_{n_i−n_j}(τ(Z))   (diagonal terms cancel in characteristic 2)
+vanishes on all of μ_q^×. Here D_m is the Dickson polynomial.
+
+The condition is therefore: **Σ_{i<j} T(n_i − n_j) ∈ {0, J}** in F_2[Z]/(Z^q−1), where T(m) := D_m(τ(Z)) is the folded trace of M^m. This is a statement about one vector-valued sequence T: Z_P → F_2^q, the "full Krylov trace", evaluated on the difference multiset of a 2k-set. It is the cleanest head-on formulation: no observable, no branch choices.
+
+**What a proof needs.** The sequence T is Galois-equivariant: T(2m) = T(m)(Z²), via Frobenius on Laurent coefficients. One would need to show that difference multisets with Σ T(n_i − n_j) ∈ {0, J} are GV-rare.
+
+In characteristic 0, the analogous statement for traces of powers of a unit is a **unit-equation / subspace-theorem** question: vanishing sums Σ σ(Λ̃)^{m_ij} with many terms, which Evertse–Schlickewei–Schmidt bound by exp(O(k³)) non-degenerate solutions *per field*. Our setting is the reduction mod 2 of such sums. A mod-2 vanishing that does not lift to a characteristic-0 vanishing is a **2-adic coincidence**: 2 | Σ σ(Λ̃)^{m}.
+
+The head-on strategy would be:
+1. Count characteristic-0 vanishing sums via the subspace theorem. These are bounded independently of P.
+2. Count 2-adic coincidences via the size of the 2-adic valuation of Σ σΛ̃^{m}, using linear forms in 2-adic logarithms (Yu's theorem).
+
+Step 2 requires the multi-term 2-adic sum to be divisible by 2 in *every* one of the 2(q−1) conjugate embeddings, i.e. a norm divisible by 2^{2(q−1)}. Archimedean size gives |Norm| ≤ (2k)^{2(q−1)}·e^{O(D)·max|m|·(q−1)}, which beats 2^{2(q−1)} easily. **So divisibility is not excluded by size.** This is the honest obstruction: exponents m up to P ≈ 2^d make the archimedean bound useless, while exponents m ≲ q/log would make the count trivial.
+
+**Status.** This session found no proof of DH-C. The precise obstruction, in every formulation, is a rank-one subgroup of size |ambient|^{1/e}. That covers:
+- character sums;
+- incidences;
+- moments;
+- the global unit modulo a composite ideal;
+- 2-adic coincidences of vanishing sums.
+
+No available tool (sum-product, Deligne, subspace theorem with Yu) produces cancellation there. DH-C stands as the conjecture on which the large-index odd-ring theory rests.
