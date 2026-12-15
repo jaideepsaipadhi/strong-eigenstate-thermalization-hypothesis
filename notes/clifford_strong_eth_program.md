@@ -3287,3 +3287,22 @@ this family to itself.
 the core needs an input from outside the system: an equidistribution theorem for the discrete logs e_ζ of algebraic points
 (ζ, λ(ζ)), jointly with the algebraic coefficients. That is a Deligne/Katz monodromy statement for the family over the curve, or
 a sum-product-type estimate in F_{2^{2d}}. Neither is available off the shelf for ≍ √Q/log Q terms.
+
+### gkc: external averaging families for the odd-ring core (2026-12-15)
+The decoupling analysis showed that every family *inside* the system maps the core to itself. So the families have to come from
+outside.
+1. **Bourgain-type sums over subgroups of tori.** H = ⟨(ζ^mλ_ζ)_ζ⟩ ⊂ Π_ζ F_Q^× has |H| ≈ Q but lives in dimension r ≈ q/d. Bourgain's
+   "Mordell revisited" bounds for Σ_x e(Σ_i a_i x^{k_i}) need r = O(1). **Killed** for r → ∞.
+2. **Average over circuits** (random shear coefficients). This is a genuine external family, but c_M(n) has degree ≍ n in the
+   coefficients, so E_M(−1)^{c_M(n)+c_M(n′)} is not a Gauss average. It would need a "random circuit ⇒ random eigen-data" theorem
+   (equidistribution of (ζ, λ_ζ) as the circuit varies), which is a Chebotarev/Katz statement over the parameter space. **Open,
+   no mechanism.**
+3. **Average over local strings of width s** (v uniform in a window subspace of dimension 2ms). This is an external family, and the
+   Gauss average gives |E_v(−1)^{ω(v,(Mⁿ+M^{n′})v)}| ≤ 2^{−rank_W(Mⁿ+M^{n′})/2}, where rank_W is the rank of the window-compressed
+   form. If rank_W ≥ c·s for most pairs (n, n′), then *most* width-s strings have value ≲ 2^{−cs/4} on every odd ring:
+   **near-thermality improving exponentially with width.** The input needed is a **rank lower bound** for window blocks of
+   Mⁿ + M^{n′}. That is linear algebra (scrambling of operator support), which is *softer* than character-sum cancellation.
+   **Kept: the most promising next target.** Note it gives "most strings, up to 2^{−cs}", not "every string".
+**Verdict.** "Every fixed local string is thermal on odd rings with P ≫ q" is a genuine analytic-number-theory problem (a sparse
+sum with algebraic data, r → ∞ terms). Route 3 converts it into a statement about window ranks, which may be provable from
+light-cone and Cartier structure, and that would give an explicit width-dependent near-thermality theorem.
