@@ -2322,3 +2322,14 @@ n ≤ 160 and runs a greedy anticommuting-clique search in [0,160].
 **Next, to make it a proof.** Show that for M = y^m M₀ with m ≠ 0, a sequence that fails the chain test always admits the
 L-adic Cantor clique. Concretely, c(k·2^{jL}(2^{dL}−1)) = 1 should follow from a Cartier/Frobenius identity on
 B_{2^{L}n} vs B_n. This is the moving-frame analogue of the palindromic y = 1 evaluation.
+
+### Moving 1-qubit circuits: full pumping test (CORRECTION to the previous entry) (2026-12-14)
+tmsearch1q_pump.py takes the same 8 moving circuits and extends c(n) to n ≤ 600. It tests the full pumping clique
+{Σ ε_j k·2^{jL}}, i.e. c(Σ δ_j k·2^{jL}) = 1 for every nonzero δ ∈ {−1,0,1}^J within range, for L ≤ 3 and k ≤ 7.
+* **Pumped: 3 of 8** (trials 71, 181, 182; L = 2, k = 2 or 4, plus L = 3, k = 3 for trial 71).
+* **Not pumped by any (L ≤ 3, k ≤ 7): 5 of 8** (trials 26, 41, 106, 119, 137). Their greedy cliques of size 7–10 found earlier
+  are not pumping cliques. So the claim in the previous entry, "moving irregular classes are pumped", is **withdrawn for these 5**.
+* **Status.** The 5 are the first concrete candidates for a non-chain, non-pump ("middle") class. Before taking them seriously,
+  three checks are needed: (i) larger L, k, and affine/linear pumping (linpump-style covers), not just geometric cliques;
+  (ii) whether greedy clique size grows unboundedly with N (thermal) or saturates; (iii) on 2^a rings, the exact ring
+  commutation via the automaton, since the infinite-line sequence may not be the operative one for moving circuits.
