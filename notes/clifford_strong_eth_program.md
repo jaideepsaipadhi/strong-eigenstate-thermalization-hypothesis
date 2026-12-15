@@ -3687,3 +3687,24 @@ appears to have a sign issue).
 **Verdict.** DH-C is a genuinely open problem of the "many equal-order roots" type. A proof would need a new idea that exploits the
 *algebraic* relation between the roots (all are λ(ζ) on one curve, ζ running over μ_q) rather than gcd separations. No such tool
 is available. The attack on the Clifford corner stops here with the gap precisely characterised.
+
+## Literature check for DH-C (item 3), 2026-12-15
+
+Question: is a "roots on a curve" mechanism known that would bound the DH-C sums (many equal-order roots on λ²+τ(ζ)λ+1=0 over μ_q, with ν ≈ q/d)?
+
+Findings:
+- **Kapustin–Radamovich, arXiv:2601.00511.** Infinite systems on Z^d only; finite systems are explicitly excluded as quasiperiodic. Results:
+  - ergodic ⇔ mixing ⇔ r-mixing;
+  - mixing ⇔ det(L^n−1) ≠ 0 for all n;
+  - weak diffusivity ⇔ no solitons (L^n q = u^k q);
+  - corrects Gütschow et al. Prop III.2 (counterexample x_{n−1}+x_{n+1}, where L^{2^m} is short).
+
+  Relevance: their solitons correspond to our chains/gliders, and their 2^m-shortness corresponds to our Thue–Morse / 2-adic pumping. There is no ETH and no finite-ring content, so our odd-ring and 2^a-ring results do not overlap them. Gopalakrishnan–Zakirov (1802.07729) explicitly flag Clifford-QCA ETH as unaddressed.
+- **Cat-map QUE line.** Kurlberg–Rudnick 2001 → Bourgain (Mordell revisited, JAMS 2005) → Ostafe–Shparlinski–Voloch (IMRN 2022, matrix-power equations, Kloosterman over small subgroups) → Kurlberg–Ostafe–Rudnick–Shparlinski (CMP 2025, Sp(2g), tensor products) → Bhakta–Shparlinski (prime powers, explicit N).
+  - Every result there is for **almost all N** (or explicit prime-power N), not for all N.
+  - All of them are in characteristic 0 residue rings.
+  - The tensor-product/CRT structure in KORS is exactly our coset separability.
+  - Nothing there controls ν ≍ field size / log roots simultaneously.
+- **Diffie–Hellman triples.** Canetti–Friedlander–Shparlinski (JLMS 1999) and Banks–Friedlander–Konyagin–Shparlinski (2006) bound sums over (g^x, g^y, g^{xy}), the bilinear case. DH-C is the multilinear analogue on a curve, and is not covered.
+
+Verdict: no known mechanism proves DH-C. The literature's own escape route is "almost all moduli". That matches our completion theorem (few cosets ⇒ done) and suggests the natural unconditional statement: **strong ETH for all odd q outside a density-zero set.** This is reachable with Bourgain/KORS-type averaging over q, and should be the next target if DH-C itself stays out of reach. People to ask: Shparlinski, Ostafe, Kurlberg (cat-map/exponential sums); Kapustin (Clifford QCA side).
