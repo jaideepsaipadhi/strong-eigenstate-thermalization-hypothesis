@@ -2310,3 +2310,15 @@ sequences (c(n) = 1 ∀n ≠ 0, an infinite anticommuting clique ⇒ pumped, fin
 101111101011111101110101110111000001 with no chain step ≤ 12. These moving cases need the clique test and the ring analysis.
 They are the real 1-qubit test bed for the Thue–Morse question. Steps ≥ 5 in that run are only checked to n ≤ 36 and are not
 reliable.
+
+### Moving 1-qubit circuits: the irregular classes carry growing Cantor-type cliques (2026-12-14)
+tmsearch1q_clique.py takes the first 8 moving circuits (M → y^m M) whose sequence had no chain step ≤ 12. It extends c(n) to
+n ≤ 160 and runs a greedy anticommuting-clique search in [0,160].
+* Apparent "chain" steps 26–35 are artifacts: only 4–6 multiples are checked. No genuine short chain step was found.
+* **Every case has a clique of size 7–15**, and the cliques are digit-structured. For example, trial 182 has
+  {0,2,8,10,32,34,40,42,…} = {sums of distinct 2·4^j}. Trial 26 has {0,1,4,5,16,…} = base-4 digits in {0,1}. These are exactly
+  the Cantor/pumping cliques {Σ ε_j k·2^{jL}} with L = 2.
+* So the moving irregular classes look **pumped (thermal-type)**, not Thue–Morse-type. Consistent with the conjecture.
+**Next, to make it a proof.** Show that for M = y^m M₀ with m ≠ 0, a sequence that fails the chain test always admits the
+L-adic Cantor clique. Concretely, c(k·2^{jL}(2^{dL}−1)) = 1 should follow from a Cartier/Frobenius identity on
+B_{2^{L}n} vs B_n. This is the moving-frame analogue of the palindromic y = 1 evaluation.
