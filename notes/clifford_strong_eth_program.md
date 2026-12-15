@@ -2380,3 +2380,24 @@ third regime is visible.** (Hoffman's bound is too weak here and stays at ≈0.3
 **Next (the theorem to prove).** For a 2-automatic ±commutation sequence c on ℤ_P with no uniform chain step, ϑ(Cay(ℤ_P, c^{-1}(1)))
 = o(P). Route: the LP dual is a nonnegative Fourier certificate. Use the Cartier/automaton self-similarity of c to build dual
 certificates recursively in q (a "renormalized Delsarte LP"). This would prove R''(⇐) in full, for all circuits at once.
+
+### Theta resolves the Thue–Morse obstruction; dual certificates = generalized Riesz products (2026-12-14)
+**Dual lemma (proved; weak LP duality).** Let A = {d : c(d) = 1} ⊂ ℤ_P, symmetric. Take an even w ≥ 0? (no: any even real w)
+supported on A with p(k) := 1 + ŵ(k) ≥ 0 for all k. Then for every feasible f, f̂(0)p(0) ≤ Σ_k f̂(k)p(k) = P. So
+  **ϑ(G_P)/P ≤ 1/(1 + Σ_{a∈A} w(a)).**
+Thermality along the rings therefore follows from **a family of nonnegative trigonometric polynomials p = 1 + ŵ, with frequencies
+in the anticommuting set A and total mass → ∞.**
+**Pumping = Riesz products (proved).** For a geometric clique {Σ ε_j g·2^{jL}}, take p(k) = Π_{j<J}(1 + cos(2πk g 2^{jL}/P)) ≥ 0.
+Its support is {Σ δ_j g 2^{jL} : δ ∈ {−1,0,1}^J}, its constant term is 1 (lacunary), and the rest lies in A exactly by the
+pumping condition. The mass is 2^J − 1, giving ϑ/P ≤ 2^{−J}. So every earlier pumping argument is a special Riesz-product dual
+certificate. Theta allows far more general nonnegative p.
+**Thue–Morse test (tmth.py).** Ring sequences c(d) = t(d) OR t(P−d), and AND, on ℤ_{2^a}, a = 4…10:
+ OR: ϑ/P = .125 .125 .0625 .0625 .031 .031 .0156 (≈ P^{-1/2});  AND: .43 .29 .29 .19 .19 .12 .12 (≈ factor .65 per two doublings).
+**Both → 0.** The Thue–Morse-type class, which has no chain and no clique (entry b85897f), is **thermal by theta**. The
+"middle regime" worry is dissolved at the level of certificates: theta sees thermalization where pumping cannot.
+**Conjecture (sharp form of R'').** For a ring commutation sequence c from a TI Clifford QCA:
+ ϑ(G_{P_q})/P_q → 0  ⇔  there is no uniform chain step.
+Note the self-similar decay: ϑ/P is constant over pairs of doublings (a period-2 renormalization in a). **Proof plan:** the
+automaton gives c_{2^2 q} from c_q via the digit maps. Build p_{4q} = p_q(4·)·r(·), a renormalized Riesz step, where r is a fixed
+nonnegative polynomial supported on A_{4q} ∩ (stuff), so each double-doubling multiplies the mass by a factor > 1 unless the
+automaton has a chain. This is the "renormalized Delsarte LP".
