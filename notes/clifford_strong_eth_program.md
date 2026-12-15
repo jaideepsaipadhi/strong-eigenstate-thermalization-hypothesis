@@ -3906,3 +3906,43 @@ Corollary C therefore still rests on ERH for these Kummer fields, not on the pro
 - whether a Dirichlet-only route to "index of 2 is ≤ K for density 1 − o_K(1) of primes" exists. Candidates: Bombieri–Vinogradov-type averaged Artin results, or Heath-Brown's unconditional Artin work, which gives results for one of three bases and does not fix the base 2.
 - whether the Qcm/CM-field ERH preprints apply. They are unverified, and Kummer fields are not CM.
 **Update (same day).** OpenAI's Lean formalization of ERH for the Dedekind zeta function of **every** number field passed a verification run on 12 Dec 2026. It has not been refereed. That result covers the Kummer fields Q(ζ_k, 2^{1/k}), so Hooley's theorem applies. Corollary C is therefore conditional only on Lemma M_ν (via Theorem B), with ERH taken as an input as the user directs.
+
+## Lemma M_ν: reduction to pairwise affine non-resonance (2026-12-15)
+
+**Inputs.**
+- **(BC) Bourgain–Chang, GAFA 16 (2006), Thm 3.2.** Let R be a finite commutative ring, |R| = q, and A ⊂ R* with |A| = q^δ. Assume:
+  - (i) max_x |A ∩ (x + (R∖R*))| < q^{−κ₀}|A|;
+  - (ii) max_x |A ∩ (x + S)| < q^{−κ₀}|A| for every S ⊂ R* with |S| < q^{1−κ₁} and |S+S| + |S·S| < q^{κ₀}|S|.
+
+  Then the k-fold multilinear sums satisfy |S_k(ξ, A)| < |A|^k q^{−ε}, with k and ε depending only on κ₀.
+  - The theorem is stated for R = Π Z_{q_j}. Remark 2.2 says the driving Prop 2.1 holds for any commutative ring with Fourier axioms (2a)–(2e). R = F_Q^ν with ψ(Tr⟨ξ, x⟩) satisfies them, since R is a Frobenius ring.
+  - **To verify:** that the proof of Thm 3.2 uses nothing beyond Prop 2.1.
+- **(T) Tao, arXiv:0806.2497, Thm 5.4.** Let R = D₁ × … × D_k with each D_j a division ring, and let |A+A|, |A·A| ≤ K|A|. Then either
+  - some |π_j(A)| ≪ kK^{O(1)}, or
+  - A ⊂ a·S₀ + O(K^{O(1)}) for a finite subring S₀ with |S₀| ≪ K^{O(1)}|A|.
+
+**Application.** Take A = H = ⟨λ⟩ ⊂ (F_Q^×)^ν, a group, so S_k(ξ, H) = |H|^{k−1}·Σ_{x∈H} ψ(ξx). Note q = Q^ν. Every λ_C has the same order P (one torus).
+- **(i)** x + nonunits = ∪_i {y_i = x_i}. The count is ≤ ν|H|/P·|π|. This holds as soon as P ≥ νQ^{νκ₀}.
+- **(ii) via (T).**
+  - Case "small projection": |H ∩ (x+S)| ≤ |π_j S|·|H|/P ≤ νK^{O(1)}|H|/P, which is fine for P ≥ Q^{Cνκ₀}.
+  - Case "near a dilated subring": S₀ ⊂ F_Q^ν is a product, over a partition of the coordinates, of Frobenius-twisted diagonals over subfields (plus zero blocks). If S₀ is proper and |S₀| < q^{1−κ₁+O(κ₀)}, then either a block has |B| ≥ 2, or a coordinate is restricted to a proper subfield.
+
+  Concentration therefore reduces to two conditions:
+  - **(SF) subfield, one coordinate:** #{n : λ_i^n ∈ y + aF_{2^e}}, e | 2d proper, is ≤ P·Q^{−c}. This is Bourgain–Chang single-subgroup territory and is excluded by the "not subfield-trapped" hypothesis already in use.
+  - **(AN) pairwise affine non-resonance:** for all i ≠ j, s, c ≠ 0, y,
+    N_{ij}(s, c, y) := #{n mod P : λ_j^n = c·λ_i^{2^s n} + y} ≤ P·Q^{−c'}.
+    - **y = 0:** N ≤ P/ord(λ_j λ_i^{−2^s}). So (AN₀) is equivalent to: the twisted ratio has order ≥ Q^{c'}. Failure is a chain up to a small-order twist (exact resonance = chain).
+    - **y ≠ 0:** these are points of the rank-one orbit ⟨(λ_j, λ_i^{2^s})⟩ on an affine line in F_Q². Over F_p this is Heath-Brown–Konyagin / Garcia–Voloch (≤ P^{2/3}). **In characteristic 2 (Q = 2^{2d}, fixed p) no such bound is available**, because Stepanov's method needs p large. This is the one genuinely missing input. Frobenius only permutes solutions within orbits of size ≤ 2d when c, y ∈ F_2, so it does not obviously create large solution sets. But a proof is needed.
+
+**Theorem M (conditional on AN_{y≠0} and the BC-ring extension).** For bounded ν, an orbit H with P ≥ Q^{δ} that is not subfield-trapped, not resonant (AN₀), and affinely non-resonant satisfies Lemma M_ν. That gives Theorem B for bounded index and, with ERH, Corollary C.
+
+**Gains.**
+- The ν-term problem now reduces to **pairwise (two-coordinate) conditions**, independent of ν.
+- The only unproved analytic input is a characteristic-2 "subgroup points on a line in F_Q²" bound.
+- Uniformity in ν is still limited by ε(κ₀) with κ₀ < δ/(20ν), so it gives bounded ν, not DH-C.
+
+**Next.** Prove AN_{y≠0} in characteristic 2. Write u = λ_j^n and v = λ_i^{2^s n}. The orbit ⟨(λ_j, μ)⟩ meets the line u + cv = y. The plan:
+- Pull the line back by the orbit's own Frobenius-twisted structure.
+- Apply Bourgain–Chang to the single subgroup ⟨λ_j λ_i^{−2^s}⟩, which has large order by AN₀, through an additive-energy / Fourier count:
+  N ≤ P/Q + (1/Q)Σ_{ξ≠0}|Ŝ₂(ξ)|.
+- The danger is circularity: the Fourier count needs the ν = 2 sum. The second-moment trick Σ_y N(c, y)² = #{(n, m) : ...} reduces this to a single-subgroup sum for the ratio, which looks promising.
