@@ -3666,3 +3666,24 @@ spectral certificate. The chain case comes from the reflection/Bohr analysis. �
 **Together with the unconditional results** (2^a rings; Hecke eigenbases on all odd rings; few-coset rings; Mersenne-type rings
 modulo non-resonance), the complete classification of strong ETH for TI Clifford QCAs on all rings is reduced to **one** explicit
 number-theoretic conjecture, DH-C. The data (q = 31…255, 73, 89) match the square-root form of DH-C.
+
+### DH-C against the best available literature: why it is out of reach, quantified (2026-12-15)
+**Closest result found:** arXiv:2007.15482 (exponential sums with *reducible* linear recurrence sequences, improving Shparlinski's
+bound). Setting: s_n over F_p (p → ∞), characteristic polynomial ω = Π_{i≤ν} ω_i, distinct irreducibles of equal degree r;
+conclusion max_ξ|Σ_{n≤τ}e_p(ξs_n)| ≤ τp^{−δ}. **Method:** for ν = 2, CRT splits n ↦ (n₁, n₂) when gcd(τ₁, τ₂) is small. The sum then
+*factorises into two one-root sums*, and the Bourgain–Chang Gauss-sum bound over subgroups of F_q handles one factor. For ν ≥ 3 the
+proof inducts on ν via 2t-th moments (Garaev's method), and **δ depends on ν** (degrading as ν grows; the printed exponent even
+appears to have a sign issue).
+**Comparison with our structure.**
+* Their ν = 2 CRT factorisation is **exactly** our split × non-split separability of static circuits (22044f0, 66c5d47).
+  Our "momentum removal + separability" step is therefore the char-2 analogue of their base case.
+* Within one torus all our components have the **same** (full) order, so gcd(τ_i, τ_j) is maximal and their pair condition (5b)
+  fails. No further CRT splitting is possible.
+* Our number of components is ν ≍ q/d ≈ |torus|/log|torus|, while their δ(ν) → 0 as ν grows. Bourgain–Chang single-root
+  bounds give nothing for ν ≫ 1. **DH-C sits in the regime ν ≍ field size/log, far beyond any uniform-in-ν estimate known.**
+* Also, our base field is F₂ (p fixed) with extension degree d → ∞. To use their framework one must rebase to F_{2^d}
+  (components of degree 1 or 2 over F_{2^d}). That is legitimate for the additive characters ψ∘Tr, but then "p" = 2^d is a prime
+  power, and the Bourgain–Chang subfield conditions must be checked.
+**Verdict.** DH-C is a genuinely open problem of the "many equal-order roots" type. A proof would need a new idea that exploits the
+*algebraic* relation between the roots (all are λ(ζ) on one curve, ζ running over μ_q) rather than gcd separations. No such tool
+is available. The attack on the Clifford corner stops here with the gap precisely characterised.
