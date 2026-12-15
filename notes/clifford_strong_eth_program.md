@@ -2494,3 +2494,33 @@ precise remaining statement. Its proof target is the adelic (ℤ₂ × ℝ/ℤ) 
 density with positive integral, vanishing on A, forces A to miss a neighbourhood of 0 in one of the two factors. The window
 factor ℝ/ℤ is the easy one, where continuity at 0 comes from the MSB-digit structure being "eventually constant". The ℤ₂
 factor is where finite-stateness must be used.
+
+### THEOREM (2-adic half of the chains-or-windows dichotomy) (2026-12-14)
+**Setting.** c_a(d) = Out(state after reading the a LSB-first digits of d ∈ ℤ_{2^a}) for a finite automaton (S, δ, σ₀, Out),
+with c symmetric (c(−d) = c(d), automatic for Clifford: c(n) = ω(v, Mⁿv) = c(−n)). Let A_a = c_a^{-1}(1). Under uniform random
+digits the run is a finite Markov chain; call a recurrent class R **stable** if Out is constant on R.
+**Theorem.** Suppose every recurrent class reachable after some valuation prefix is stable. Then exactly one holds:
+ (C) there is v₀ such that A_a ∩ 2^{v₀}ℤ_{2^a} has density → 0 (an a.e.-chain at step 2^{v₀}); or
+ (T) ϑ(G_a)/2^a ≤ 2^{−J(a)} with J(a) ≥ a/(p + m + 1) → ∞, so the class is thermal.
+Here p is the eventual period of v ↦ δ^v(σ₀, 0), and m bounds the prefix length needed to enter a recurrent class.
+**Proof.**
+1. *Shells.* Write d = 2^v u with u odd. Reading v zeros from σ₀ gives τ_v = δ^v(σ₀,0), which is eventually periodic with
+   period p. So for v ≥ v₁ the shell structure depends only on v mod p.
+2. *Dichotomy per shell class r ∈ ℤ_p.* From τ_r, read the odd part u. Either (a) some finite prefix w (length ≤ m) carries
+   τ_r·1 into a stable recurrent class R with Out ≡ 1, or (b) almost every u leads into stable classes with Out ≡ 0.
+3. *(a) ⇒ cylinders in A.* Every continuation of w stays in R, since recurrent classes are closed, and Out stays 1. So the full
+   cylinder Z_r(v) = 2^v·(u_w + 2^{m+1}ℤ) ⊂ A for all v ≡ r (mod p) with v + m + 1 ≤ a. By symmetry, −Z_r(v) ⊂ A too.
+4. *Riesz product.* Pick v_1 < v_2 < … < v_J, all ≡ r (mod p), gaps ≥ m + 1, v_J ≤ a − m − 1, so J ≈ a/(p + m + 1).
+   Set g_j = 2^{v_j}u_w. Every nonzero Σ δ_j g_j (δ ∈ {−1,0,1}^J) has 2-adic valuation v_{j₀} (first nonzero δ) and odd part
+   ≡ ±u_w (mod 2^{m+1}), because the gaps are ≥ m + 1. So it lies in ±Z_r(v_{j₀}) ⊂ A. Then p(k) = Π_j(1 + cos(2πk g_j/2^a))
+   ≥ 0 is a dual certificate of mass 2^J − 1. By the dual lemma, ϑ/2^a ≤ 2^{−J}. This is (T).
+5. *(b) for every r ⇒ (C).* Every shell v ≥ v₁ meets A in a set of relative measure → 0 as the ring grows (the transient mass
+   decays geometrically). So A ∩ 2^{v₁}ℤ has density → 0. ∎
+**What the theorem says.** In the stable (purely 2-adic) regime, every non-chain class is thermal *by an explicit geometric
+pumping clique*. So pumping was the right certificate there all along. The failure of pumping on the moving 1-qubit
+circuits and on automaton #91 comes entirely from **unstable** recurrent classes. There Out oscillates along the run, so c_a
+depends on the ring size, i.e. on the top digits. That is exactly the **window (ℝ/ℤ) regime**.
+**Remaining for full R''.** (i) The unstable-class / window half: show that unstable classes give ϑ/P → 0 unless a ring-scale
+window exists. In the limit, a top-digit function on ℝ/ℤ is a "digit-driven" function, and its p.d. densities must be continuous
+at 0 (to be checked). (ii) Link to Clifford: show that the Clifford ring automaton (D_d(s), Cartier descent) is an LSB automaton
+of this form. Its stable/unstable classes should correspond to the Fitting split V_inv ⊕ V_nil of D₀.
