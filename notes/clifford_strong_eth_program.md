@@ -3349,3 +3349,16 @@ needed is the k = 0 balance for local functionals, plus o(P). This is a genuine 
   computable**. A model where the core is solvable might show which structure a proof for genuine symplectic M must find. For
   symplectic M the analogous folding needs the 2-D automatic array b_j(n) (Salon), and the casting-out condition j ≡ 0 (mod 2^d − 1)
   costs a carry state of size ≈ q, i.e. the full ring dimension. So the folding is not free. **Status: open.**
+
+### m = 3 sanity run: odd chain step 7 appears, as the affine-group picture predicted (2026-12-15)
+code/clifford_eth/m3/m3.py: random TI Clifford with 3 qubits per cell (local Sp₆(F₂) layers from 12 random transvections,
+alternating with palindromic shear layers Z += F(y)X with symmetric F, F_ij ∈ {0, y ± y^{−1}}), rings q = 32, 64, 128, three
+local strings, 6 circuits.
+* Orbit periods are linear in q: P = 4.5q, 6q, 3q, 3.5q (or q when c ≡ 0).
+* ϑ/P is **constant in q** for every nonzero class: 1/2, 1/3, 1/4, 1/6, **1/7**, plus 0.301 in one case. These are chain classes.
+  Exact chain steps include **7** (seed 5: steps 7, 14, 21, …, for two different strings, densities .857 and .571), 6 and 12.
+* **Odd step 7 confirmed at m = 3.** Entry fce2cd0 predicted that odd step o needs the digit action to realise ℤ_o ⋊ ⟨2⟩; for
+  o = 7 this is ℤ₇ ⋊ ℤ₃ ⊂ GL₃(F₂), which needs a 3-dimensional module. m = 2 circuits (18 tested) only showed step 3; the first
+  m = 3 batch shows step 7.
+* Caveat: this generator produces mostly structured (short-period, chain-type) circuits. A thermal-class test at m = 3 needs a
+  richer generator (longer shears, more layers). The theory is m-independent (94526f5), and these runs are consistent with it.
