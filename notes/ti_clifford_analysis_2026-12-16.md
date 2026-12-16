@@ -133,3 +133,38 @@ uniformly over the finitely many (s_in, F), is still unverified against their §
 - So the 2^a thermal theorem is a **classification** (thermal ⇔ no Bohr/chain structure), not Strong ETH.
 - No TI Clifford circuit satisfies full Strong ETH on 2^a rings, if that no-go holds. Its write-up is owed and I have not re-verified it.
 - Full TI Clifford Strong ETH can only live on odd rings, where it is conditional on DH-C, and only for circuits with no chain strings.
+
+## 6. Gaps closed; no-go verified (later, Dec 16)
+
+**No-go (program.md C6′ + doubling lemma): checked, sound.**
+- H := {t : M^t v′ ∈ Γ} is a subgroup, because Γ is an F2[y^{±p}, M^p]-module.
+- The random-stabiliser pinching gives E<S|Ō′|S> = |H|/T ≥ 1/p.
+- Doubling: the reordering sign Σ<a_j, y^s a_i> vanishes since y^s Γ ⊂ Γ and Γ is isotropic. A relation (1+y^s)a = 0 forces y^s a = a, so its product is +I.
+- Isotropy transfers from the line to 2^a rings: the ring pairing is a sum of line pairings over translates by multiples of L = 2^a, which are multiples of p.
+- Inputs taken on trust from the notes: the Cartier criterion (726/726 checks plus proof) and the Chevalley–Warning count (2q(dim C + 1) variables > 2 dim C).
+- **Conclusion: no TI Clifford QCA satisfies full Strong ETH on 2^a rings.**
+
+**Gaps 1 and 2 (sign mismatch, guard carries): fixed with a sign-coherent certificate.**
+Replace the cell Riesz product by a *random partial-sum clique*:
+- K = {x_0 = 0, x_i = z_0 + … + z_{i−1}}, with z_j independent and uniform on label cells Λ_j (valuation v_j, odd part ≡ u mod 2^m, top word w followed by guard **0**, length ℓ_j).
+- Every difference x_b − x_a = z_a + … + z_{b−1} is a sum with all signs +. Hence:
+  - bottom: valuation v_a and residue u, exactly (v_{j+1} ≥ v_j + m + 1);
+  - top: w, exactly. The guard 0 absorbs any carry from the lower terms (needs ℓ_{j+1} ≥ ℓ_j + K + 2); there is no borrow;
+  - length and the period classes are as required, with all steps multiples of the lcm of the periods;
+  - middle digits: uniform, as sums of independent uniform aligned blocks. So the cell density is exact.
+- The certificate is E_K[(1_K ∗ 1_{−K} − |K|δ_0)/|K|]: p.d., mass J, supported on ±A′ cells, with no long dilations.
+- Transfer to A: error ≤ J·η, where η = (BKM cell bound) + (non-synchronised fraction 2^{−cK}). Take K, m ≍ log J.
+- Scales: v_j = j(m+1) and ℓ_j = ℓ_0 + jG, with ℓ_0 ≈ ½ log P and G ≍ log J. This gives J ≍ log P / log log P.
+- **Corrected rate:** ϑ/P ≲ log log P / log P, so ||Ō|| ≲ (log log P / log P)^{1/2}.
+  The Riesz rate 2^{−c√log P} is withdrawn: it relied on the mixed-sign terms.
+
+**Gap 3 (BKM on cells): closed.**
+- BKM Theorem C gives a power-saving U^d bound on [2^ℓ] for a_uni. Remark 1.1: a_str is weakly structured only in some base 2^r, so labels use base-2^r digits.
+- BKM Prop. 2.5 gives ||a·1_P||_{U^d[N]} ≪ ||a||^{α_d} for any AP P ⊂ [N].
+- A label cell is an AP of difference 2^{v+m} inside [2^ℓ] of length 2^{ℓ−v−m−K}.
+- So the cell Fourier sums are ≪ |cell|·2^{(v+m+K) − cα_2 ℓ} = o(|cell|), provided ℓ_j − v_j − m − K ≥ (1 − cα_2/2)ℓ_j. The scale choice above satisfies this.
+
+**Resulting theorem (sketch complete; write-up owed).** Let U be a TI Clifford QCA and O a local Pauli. Then:
+- (a) If the infinite-line anticommutation set A_∞ has no a.e.-chain, then O is thermal in every eigenbasis on **every** large ring of either parity (transplant lemma), with rate (log log P / log P)^{1/2}.
+- (b) Every TI Clifford QCA has some local O′ that is non-thermal on 2^a rings (no-go).
+- So Tsuji's TI question has a negative answer for Clifford circuits on 2^a rings. Item (iv), Bohr ⇒ non-thermal for each individual O, is needed only to make (a) an iff.
