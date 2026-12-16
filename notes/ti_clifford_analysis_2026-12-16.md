@@ -1174,3 +1174,31 @@ Exceptional circuits do exist (R ≡ 0, or a designed square factor). They are p
 To prove:
 - (a) Structural theorem: a ring functional of period P exists only if some ζ with ζ^P = 1, ζ ≠ 1, is a repeated root of R (or R ≡ 0). The proof route is Fourier on Z/P plus the Fitting/Jordan analysis of §28: semisimple eigenvalue-1 modes give additive or zero classes, and Jordan blocks give descent-invariant 2-adic classes.
 - (b) A family version. Either restrict to families with sq(R) bounded (a checkable algebraic condition on the circuit), or prove that random-circuit R is equidistributed enough for square-factor statistics.
+
+## 50. Check on the §43 circuits: (y+1) must be included; refined criterion
+
+Script: `rfac11.py`, the same circuits as §43 (seed 11).
+
+| circuit | §43 data | R(y) factorisation |
+|---|---|---|
+| D16 | p_* = 1, period 2 | (y+1)⁴, 6¹(ord 63), 6¹(ord 63) |
+| D20 | additive (period 1) | 2¹(ord 3), 12¹(ord 65): squarefree |
+| D20 | p_* = 1, period 8 | (y+1)¹⁰, (y²+y+1)³, 6¹(ord 9) |
+
+- The "exclude y+1" clause of §49 is wrong. Here the D16 ring functional (period 2) and the D20 one (period 8 = 2³) can only come from (y+1)⁴ and (y+1)¹⁰. The period-8 functional is a 2-power period, which is the signature of a Jordan block over ζ = 1.
+- But seed-7 D16 #2 ((y+1)²) and D20 #1 ((y+1)⁴) have none. So algebraic multiplicity in R is not the criterion.
+- Refined conjecture: a ring functional over ζ exists iff M(y) is non-semisimple at eigenvalue 1 over ζ, i.e. has a nontrivial Jordan block of I + M(y) localised at the irreducible factor f of R with f(ζ) = 0. The period is ord(ζ)·2^{⌈log2(block size)⌉}.
+- The squarefree half is still consistent: all squarefree-R circuits (3 of 3) have no ring functionals.
+
+**Bound that survives.** M(ζ) is 2q × 2q, so each irreducible factor f supports at most q nontrivial Jordan blocks. Hence
+
+  p_ring ≤ q · #{irreducible f | R : I + M is non-semisimple at f}.
+
+The factor y + 1 contributes at most q, uniformly in depth. All other contributing f are repeated factors, and their expected number for random-like R is O(1) (§49). So p_ring = O(1) for typical circuits, with an explicit q-dependence. Data: p_ring ≤ 2 = q in all 9 circuits.
+
+To prove, in order:
+- (a) Ring functional at f ⇒ a Jordan block at f (Fourier on Z/P + Fitting, §28).
+- (b) The count bound above.
+- (c) Statistics of non-semisimple factors along the chosen family.
+
+Items (a) and (b) are finite-dimensional algebra over F2[y]/(f^k) and look provable. Item (c) is a genuine equidistribution question, but a standard type.
