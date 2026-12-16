@@ -1384,3 +1384,26 @@ Status: Step C is reduced to a Λ-stable splitting in a finite-dimensional space
 **Why C′ suffices.** Step D (§58) actually proves more than "no pole". If R is squarefree, every branch y_i(x) of D(x, y) = 0 is unramified at x = 1, because R is separable, and every residue N/∂_y D is regular there. So CT_y F, and hence every F_k, is regular at x = 1 in the sense of C′. C′ then kills the x = 1 sector, so there are no ring functionals. No splitting is needed.
 
 Test for C′ in principle: for G regular at x = 1, the Cartier operators should act nilpotently on the local quotient (regular germs at x = 1)/(polynomials). This is because in the local parameter u = 1 + x, Λ0 lowers the u-adic order of regular germs. Ramified or polar germs have negative or fractional u-order, and Λ preserves or permutes those. This is a local computation in F2[[u]] and looks tractable. Next: prove that Λ_r preserves the subring of germs regular at x = 1 and is topologically nilpotent on its maximal ideal modulo polynomials.
+
+## 61. Step C dissolves: the class map acts on a 2D rational object; ring functionals are local terms at singular points on x = 1
+
+Reading the actual descent (`wincert.py`, `QCA.D`): a state is the full Laurent-polynomial vector (B_n(y))_{n<r}, extended in time by Cayley–Hamilton. D_d keeps time indices d + 2i and even y-exponents, halving both. So descent is a two-dimensional Cartier operator acting on the bivariate generating function
+
+  H(x, y) = Σ_n B_n(y) x^n = N(x, y)/D(x, y),  D = det(I − xM(y)) (up to the reversal convention),
+
+which is **rational**, by Cayley–Hamilton in time. Since D(x, y)² = D(x², y²) over F2,
+
+  Λ_{(a,b)}(N/D) = Λ_{(a,b)}(N·D)/D,
+
+so descent acts on the finite-dimensional space {N/D : N in a bounded Newton box}. The class space V_inv is the invariant part of this action, i.e. the Cartier–Manin operator of the curve {D = 0} (§18).
+
+Consequence: no non-rational (Thue–Morse-type) object ever enters. The §55–60 mixing problem was an artefact of extracting CT_y or [y^{−k}] before descending. Step C is vacuous in the correct formulation. The §60 Thue–Morse counterexample stands as a fact about 1D extractions, but it is irrelevant to Φ.
+
+**Replacement statement (local-term conjecture).** Let C = {D = 0}, possibly singular, with normalisation C̃. The Cartier–Manin module on {N/D} decomposes, compatibly with Cartier, as (normalisation part) ⊕ ⊕_{singular points p} (local part at p). The local parts at p have dimension governed by the δ-invariant: this is the standard decomposition of H¹(O_C) for a singular curve, via Rosenlicht's generalized Jacobian. Ring functionals are exactly the functionals supported on local parts at singular points on the line x = 1 (time eigenvalue t = 1). Non-ring functionals see the normalisation part, whose k-dependence is not periodic.
+
+**Why this matches everything.**
+- A point (x, y) = (1, ζ) on C is singular iff D = ∂_x D = ∂_y D = 0 there. Since ∂_y D(1, ζ) = R′(ζ), squarefree R ⇒ C is smooth along x = 1 ⇒ no local parts there ⇒ no ring functionals. This is the squarefree half, now with a clean reason.
+- Repeated root with 1-dim eigenspace (adj ≠ 0) versus 2-dim eigenspace (adj = 0) distinguishes the singularity types at (1, ζ): unibranch/cuspidal versus split branches. Only the former gives a unipotent (additive, α₂-type) local 2-torsion contribution. That matches §51–52 and the unipotent part U of §28.
+- R ≡ 0 means C contains the whole line x = 1 as a component, the degenerate case of D12 #1.
+
+Remaining to prove: (i) the Cartier-compatible local decomposition of {N/D}'s invariant part, which is standard algebraic geometry and should be citable (Serre, Groupes algébriques et corps de classes, Ch. IV–V, for generalized Jacobians); (ii) the identification "supported at x = 1 points ⟺ ring functional", via Prop. 56.2 and the periodicity of y-dependence ζ^k at those points.
