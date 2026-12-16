@@ -929,3 +929,24 @@ Ideas generated and killed:
 This matches the observed periods 1, 2 and 6, which would be components t = y^a, t² = y^a and t⁶ = y^a. A random deep circuit has an essentially irreducible spectral curve of growing genus, which explains p_* ∈ {0, 1, 2} independent of depth.
 
 Next: factor det(tI − M) over F2(y)[t] for the six §36 circuits. Check that the rational-line components match p_* and the periods. If they do, prove "λ ∈ P ⇒ λ factors through the restriction to those components", using the Fitting/Prym decomposition, which is compatible with factorisation of the curve.
+
+## 38. Conjecture 37.1 refuted
+
+Script: `spec.py`. I computed det(tI + M) over F2[y^±][t] (degree 4 in t, q = 2) for the six §36 circuits, using the same seed. I tested exact divisibility by every primitive t^L + y^a with L ≤ 12, and recorded multiplicities.
+
+| circuit | rational-line components (L, a, mult) | p_* (§36) | period |
+|---|---|---|---|
+| D12 #1 | (1, 0, 2): t = 1, a stationary glider of multiplicity 2 | 2 | 6 |
+| D12 #2 | none | 1 | 1 |
+| D16 #1 | none | 2 | 6 |
+| D16 #2 | none | 1 | 1 |
+| D20 #1 | none | 0 | — |
+| D20 #2 | none | 2 | 2 |
+
+- Four circuits have p_* ≥ 1 with no line component, so Conjecture 37.1 is false.
+- The periods 6 and 2 cannot come from components t^L = y^a in any case: the t-degree is 4, so L ≤ 4.
+- The match on D12 #1 (one line component of multiplicity 2, p_* = 2) looks coincidental. Its period is 6, not 1.
+
+Constraint: the periodicity measured in §35–36 is periodicity in the spatial gap k, not in time. Moving gliders are the wrong mechanism. The thing to find is the source of gap-periodic commutation classes in curves with no rational line. One candidate is the y-torsion of the Prym 2-torsion: points of Prym[2] fixed by y^P. That suggests replacing the line-component count by dim ker(Y^P − 1) restricted to the dual pairing. This is not yet tested, and §37 idea 1 shows it cannot be the whole story.
+
+Status: p_* = O(1) is supported by the data (p_* ∈ {0, 1, 2} up to depth 20), with no mechanism identified.
