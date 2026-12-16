@@ -699,3 +699,29 @@ So for any family of circuits and widths with m, n → ∞ and bounded collision
 | D12 b | 142848 | 135168 | 1.06 |
 
 **What is left.** Bound K uniformly. Polarisation gives Pσ(u) = Pσ(v) ⇔ Pσ(u+v) = B(u, v), using Pσ(u+v) = Pσ(u) + Pσ(v) + B(u, v). So C counts the solutions of a single quadratic system in 2n variables. Bounding K is therefore a statement about one fixed system, which is a better position than (Q2) itself. Still open.
+
+## 26. Collision energy is controlled by the differential (linear hypothesis)
+
+For a string x, let dσ_x : u ↦ B(x, u) be the differential of Pσ at x, a linear map from width-w strings to the m-dimensional image. Let ρ(x) be its rank.
+
+**Lemma 26.1.** Σ_{λ} 2^{n − rank(λB)} = Σ_x 2^{m − ρ(x)}.
+*Proof.* 2^{n − rank(λB)} = |ker(λB)|. Count the pairs (λ, x) with λ·B(x, ·) = 0 in two ways. For fixed x, the admissible λ form the annihilator of the image of dσ_x, which has size 2^{m − ρ(x)}. ∎
+
+**Theorem 26.2 (density form of (Q2), linear hypothesis).** Let E = 2^{−n} Σ_x 2^{m − ρ(x)}. Then the fraction of width-w strings with Pσ(v) = 0 is at most
+
+  2^{−m} + ( (E − 1)·2^{−m} )^{1/2}.
+
+*Proof.* We have |S_λ|² ∈ {0, 2^{2n − rank(λB)}}, so Σ_{λ≠0} |S_λ|² ≤ 2^n · Σ_{λ≠0} 2^{n − rank(λB)} = 2^{2n}(E − 1), by Lemma 26.1 after removing the λ = 0 term. Cauchy–Schwarz over the nonzero λ then gives the bound. ∎
+
+So the quadratic (Q2), in density form, follows from a purely linear statement: the differential B(x, ·) is onto the image for all but a sparse set of x. Precisely, the condition is avg_x 2^{m − ρ(x)} = 1 + O(1), with the x = 0 term contributing 2^{m−n}. Then the chain fraction is O(2^{−m/2}) → 0 as m → ∞.
+
+**Data** (`diff.py`, w = 3, n = 12, m = 7):
+
+| circuit | histogram of ρ(x) | E | bound | true chain fraction |
+|---|---|---|---|---|
+| D12 a | {0:1, 5:23, 6:612, 7:3460} | 1.197 | 0.047 | 50/4095 = 0.012 |
+| D12 b | {0:1, 5:10, 6:411, 7:3674} | 1.139 | 0.041 | 55/4095 = 0.013 |
+
+The differential is onto for 85–90 % of strings and never drops more than 2 below full rank, apart from x = 0.
+
+**Remaining linear target (L).** Along a family with m → ∞, show E = O(1). Here B(x, u) is the commutation pairing of x against u in the descended Prym class. A natural route: B(x, ·) fails to be onto only when some λ ≠ 0 has λ·B(x, ·) ≡ 0. That makes x an element of the radical of the alternating form λB. Bounding the radicals means bounding Σ_λ 2^{corank(λB)}, which by Lemma 26.1 is the same E again. So (L) needs a genuinely new input. The best candidate is the non-degenerate Prym pairing of §20, transported to finite width.
