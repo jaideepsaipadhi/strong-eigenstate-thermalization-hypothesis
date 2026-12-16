@@ -1338,3 +1338,25 @@ Consequences (all simplifications; nothing breaks):
 - §32's dichotomy "λ∘Y periodic vs not" is vacuous. The correct dichotomy is the Kronecker one (§34): either λβ_k is ultimately periodic in k or it is not.
 
 Remaining caveat of §56: the boundary-term cancellation in Prop. 56.2. With Y = id this becomes simpler: the lift with N + 1 copies differs from the lift with N copies by one translate, whose own class is translation-invariant.
+
+## 58. Squarefree R ⇒ no ring functionals: proof skeleton (one step open)
+
+Target (the half of 52.1 that the family theorem needs): if R(y) = det(I + M(y)) is squarefree and not ≡ 0, there are no ring functionals.
+
+**Step A (invariance; proved).** σ(Mv) = σ(v), because ω(Mv, M^n Mv) = ω(v, M^n v). Together with σ(y^a v) = σ(v) (§57), the polar λB is invariant under both M and y. For a ring functional of period P, Prop. 56.2 then makes λB the pullback of an (M_P, y)-invariant alternating form b on (F2[y]/(y^P − 1))^{2q}. Invariance alone does not kill b: the commutant of M_P is large. So the restriction must come from the line.
+
+**Step B (two lifts; proved given 56.2).** λPσ is the same on every lift of w. Compare two lifts:
+- the periodic lift v_N, with N copies (N → ∞), which sees the ring dynamics;
+- a compact lift v_0, one copy, which sees only line dynamics.
+
+So Q(w) = λPσ(v_0), and the right-hand side is computed from the line resolvent F(x, y) = A/D (§39) alone.
+
+**Step C (open).** The λ-component of the class of a compact string is supported on the pole part at x = 1 of G(x) = CT_y F, the rational part in Lemma 55.1's sense. Why this is plausible: Q(w) is a ring quantity, so it is rational and periodic. Ring functionals are exactly the periodic-in-gap λ (§41). And by Lemma 55.1 the descent-invariant rational part is the pole part. What is missing is that the non-rational (Thue–Morse-type) invariant part of the compact-lift class has zero λ-component. This is the §55 mixing question, now only for compact strings and only for ring functionals λ.
+
+**Step D (proved, standard).** If D(1, y) = R(y) is squarefree, then CT_y F is regular at x = 1. CT_y F = Σ_i Res_{y=y_i(x)} over the small branches. At x = 1 the branches y_i(1) are distinct roots of R, since R is separable. So each residue N/∂_y D is regular at x = 1, because ∂_y D(1, y_i(1)) = R′(y_i(1)) ≠ 0. The small/large branch split is locally constant near x = 1 when no branch passes through 0 or ∞ there; D(1, y) has nonzero constant and leading terms when R ≢ 0. So there is no pole at x = 1.
+
+Given C: by D, the pole part at x = 1 is zero, so Q ≡ 0, so λ vanishes on all cross terms. And λβ_0 = 0 too, by the same argument applied to σ itself. So λ = 0 on the image, and there are no ring functionals. ∎ (modulo C)
+
+The repeated-factor direction (a ring functional exists when the adjugate has rank 2q − 1) is not needed for the family theorem.
+
+**Net status.** Density window growth along families with squarefree R(y) is proved modulo Step C, the descent-equivariance check (§48), the boundary terms in 56.2, and the Salon citation. Step C is the only mathematically substantive gap.
