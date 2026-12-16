@@ -1523,3 +1523,39 @@ Two routes to C8:
 **Route 2 (algebraic construction; new).** Build circuits whose class map is a known algebraic code. Choose M so that the spectral curve, and hence V_inv and the Prym part (§20), carries an explicit F_{2^d}-structure. The aim is to make λ·Pσ(v) a trace form Tr(α·v(ζ)·v(ζ^{−1})) or similar. Then zero-freeness up to width W becomes a BCH/Hartmann–Tzeng-type minimum-distance bound for a cyclic code, which is provable. Candidates: circuits whose R(y) or spectral curve is a single irreducible factor of known order (as in the order-257 and order-127 examples in §52), where the field structure is forced. This is the one route that could give "every W" with a proof rather than a heuristic.
 
 Next: for one circuit with irreducible high-order factor structure (e.g. s7 D20 #1, with R = (y+1)⁴·(irreducible deg 16, order 257)), test whether Pσ restricted to strings is a trace-type form over F_{2^16}.
+
+## 68. Route 2, first step: the class map factors through autocorrelation; a linear certificate
+
+The trace-form idea of §67 needs a y-action on classes, but Y = id (§57). So no cyclic-code structure in y survives in the class. What Y = id does give is the following.
+
+**Proposition 68.1 (autocorrelation form; proved).** Write a width-W string as v = Σ_a T^a v_a with one-cell pieces v_a ∈ F2^{2q}. Then
+
+  Pσ(v) = Σ_i (Σ_a v_{a,i}) σ0(e_i) + Σ_{i<j} (Σ_a v_{a,i}v_{a,j}) β_0(e_i, e_j) + Σ_{k≥1} Σ_{i,j} (Σ_a v_{a,i}v_{a+k,j}) β_k(e_i, e_j).
+
+This follows from polarisation and translation invariance, Pσ(T^a s) = σ0(s) and B(T^a s, T^b t) = β_{b−a}(s, t). So the class depends on v only through its (matrix) autocorrelations A_k(v)_{ij} = Σ_a v_{a,i}v_{a+k,j}.
+
+**Theorem 68.2 (linear certificate; proved).** Suppose the 1 + 2q + q(2q−1) + 4q²(W−1) vectors
+
+  {z} ∪ {σ0(e_i)} ∪ {β_0(e_i, e_j)}_{i<j} ∪ {β_k(e_i, e_j)}_{1≤k<W}
+
+are F2-linearly independent in V_inv. Then no nonzero string of width ≤ W is a chain.
+*Proof.* If Pσ(v) ∈ {0, z}, independence forces every autocorrelation coefficient to vanish. For v of exact width w ≥ 2, the top coefficient A_{w−1}(v)_{ij} = v_{0,i}v_{w−1,j} is nonzero for some i, j. For w = 1, the linear coefficient Σ_a v_{a,i} = v_{0,i} is nonzero for some i. ∎
+
+Merit: deterministic and linear. It replaces the 2^{4W} enumeration by one rank computation, and reduces C8 to rank growth along a family.
+
+Weakness (measured with `indep.py`, without z): it needs m ≥ 11 + 16(W−1) for q = 2.
+
+| circuit | m | certified W | true window |
+|---|---|---|---|
+| s7 D12 #2 | 14 | 1 | ≥ 3 |
+| s7 D16 #1 | 16 | 1 | — |
+| s23 D16 #1 | 16 | 1 | ≥ 4 |
+| m < 11 cases | — | 0 | — |
+
+The independence held as far as dimension allows in every case tested, but the constant 1/16 is far below the true slope ≈ 1/4. The loss comes from treating all 4q² gap-k coefficients as independent unknowns, when only the top-gap block needs separating.
+
+Refinement to try next (top-gap separation): v has exact width w, and the only gap-(w−1) term is β_{w−1}(v_0, v_{w−1}). So Pσ(v) ∉ {0, z} if two conditions hold:
+- (a) β_{w−1}(s, t) ∉ span(lower-gap vectors, z) for all nonzero one-cell s, t. This is a condition on 15 × 15 pairs, not on full independence.
+- (b) Width-1 strings are not chains.
+
+Condition (a) needs only that the bilinear map β_{w−1} avoids a subspace of codimension ≥ 1. That should hold up to w ≈ m/(effective rank of β blocks), and is potentially much closer to m/4.
