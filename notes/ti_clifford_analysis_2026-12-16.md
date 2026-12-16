@@ -355,3 +355,38 @@ t^4 + (y^2+y+1+y^{-2})t^3 + (y^3+y^{-3})t^2 + (y^2+1+y^{-1}+y^{-2})t + 1.
 - A generic system with fewer unknowns than equations has no nonzero solution. So the expected minimum chain width is ≈ 2 + R(2q−1)/2 cells, linear in range × cell size.
 - Random zero-drift screens (`chainw3.c`, q = 2) agree: the minimum chain width is mostly 1–2 cells at depth ≤ 4, and ≥ 3 cells for a fraction at depth 8.
 - **Conjecture.** Some explicit family U_R (range R → ∞) has window W(U_R) ≥ cR. Proving it needs a *non-degeneracy* theorem for the Cartier quadratic system: it must have no nonzero solutions below width cR. This holds for each fixed circuit by finite computation; for a family it is open.
+
+## 12. Window growth via random circuits: exact reduction + data
+
+**Lemma R (chains are a linear condition on bounded-time data).** Let U be a TI Clifford QCA with characteristic polynomial Σ c_i(y)t^i, r = 2q.
+- *Bounded-time data.* For local v put σ(v) := (B_0, …, B_{r−1}), where B_n = v^*JM^n v. This is quadratic in v and uses times < r only.
+- *Linearity of descent.* The descent maps D_0, D_1 (extend the sequence by the recurrence, then apply Λ to the d-shifted section) are F2-**linear** and depend only on the c_i.
+- *The subspace K.* Let K := {s : CT(D_w s) = 0 for every digit word w}. This is the largest ⟨D_0, D_1⟩-invariant subspace inside ker CT. It is linear and determined by the c_i.
+- *Level J.* c(2^J k) = 0 for all k ⇔ D_0^J σ(v) ∈ K.
+- *Monotonicity.* Since D_0K ⊂ K, the subspaces D_0^{−J}K increase in J; let K_∞ := ∪_J D_0^{−J}K (in the box space, by the contraction lemma, this union is finite-dimensional).
+
+> **v has a power-of-2 chain ⇔ σ(v) ∈ K_∞(U).**
+
+So "U has window ≥ w" is the statement that the quadratic map v ↦ σ(v) misses the linear subspace K_∞ on all nonzero strings of width < w.
+
+**Probabilistic route (reduction).** Take the ensemble 𝓔_R: depth-R zero-drift circuits, with each layer an independent uniform on-site Sp(4, F2) gate plus random per-qubit shifts in {−1, 0, 1}, conditioned on total shift 0.
+- Suppose that for every nonzero v of width ≤ w, Pr_{𝓔_R}[σ(v) ∈ K_∞] ≤ 2^{−cR}.
+- Then E[#chain strings of width ≤ w] ≤ 16^w·2^{−cR} < 1 for w < cR/4.
+- So **some** depth-R circuit has window ≥ cR/4 cells. Combined with "no chain ⇒ thermal on all rings" (§6), this gives Strong ETH at every fixed width from a family of TI circuits.
+- Odd-factor chains (Thm 9.3) need the same bound with M in place of 2^e; they are included in the screen below.
+
+**Data (prob.c; exact orbit simulation, T = 512, chain steps 2^e and small odd multiples).** Fraction of (circuit, string) pairs that chain:
+
+| depth R | 2 | 4 | 6 | 8 | 10 | 12 | 16 |
+|---|---|---|---|---|---|---|---|
+| width 1 (150 circuits) | .894 | .632 | .423 | .281 | .193 | .076 | – |
+| width 2 (12 circuits) | – | .537 | – | .272 | – | .120 | .0059 |
+
+The width-1 rows decay roughly like 2^{−0.35R} (0.89 → 0.076 over 10 layers), and width 2 decays as fast or faster. This is consistent with the anti-concentration hypothesis.
+
+**Remaining lemma (the actual new problem).**
+> **Anti-concentration.** There is c > 0 such that for every q, R and every nonzero v of width ≤ w, Pr_{𝓔_R}[σ(v) ∈ K_∞(U)] ≤ 2^{−cR}.
+
+- *Difficulty.* σ(v) and K_∞ depend on the **same** O(R) gate choices. K_∞ depends only on the charpoly, i.e. the conjugacy data of M.
+- *What does not help.* Conjugation by a constant on-site G fixes the charpoly (so K_∞) and sends σ(v) to σ(Gv). That is a bijection on strings, so it does not by itself reduce the probability.
+- *Natural attack.* Peel the last layer. Conditioned on layers 1…R−1, M = S_R A_R M′. Show that each fresh uniform A_R reduces the probability that σ(v) lies in K_∞ by a constant factor, uniformly over the conditioning: an induction on R with a spectral gap for the random-layer Markov chain on pairs (σ-data, charpoly-data).
