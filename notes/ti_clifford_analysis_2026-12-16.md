@@ -1258,3 +1258,24 @@ Conjectured mechanism: on the line, a finitely supported string v(y) has its sec
 Precisely what must be shown: Φ(a_v) ≠ 0 forces ord_f(R) ≥ 2. The 1-dimensional-eigenspace condition is what prevents the tangency from splitting into two transverse branches, which would again be killed.
 
 Status: Steps 1–2 are proved. Step 3 is a concrete local computation in F2[y]_(f)[[t − 1]] near the point (ζ, t = 1) of the spectral curve. It is not done yet.
+
+## 54. The mechanism behind Conjecture 52.1: ramification plus a nonzero adjugate
+
+§53 Step 3 was framed wrongly: Cartier acts on the time index n, not on the f-adic order in y. Here is the correct local picture, via the resolvent of §39.
+
+Recall F(x, y) = s^* J adj(I − xM(y)) t / D(x, y), where D = det(I − xM(y)). The time-generating function of the gap-k cross term is F_k(x) = [y^{−k}] F. By residues in y (over the algebraic closure of F2((x))), F_k is a sum over the small y-branches y_i(x) of D(x, ·) = 0:
+
+  F_k(x) = Σ_i y_i(x)^{k} · N(x, y_i(x)) / ∂_y D(x, y_i(x)),  with N = y·s^* J adj(I − xM) t.
+
+**Where a singularity at x = 1 comes from.** The class map retains exactly the descent-invariant part of a sequence. Poles of its generating function at x = 1 (and at odd-order roots of unity) are the secular, non-decaying components. A branch through (x, y) = (1, ζ) contributes such a pole iff the summand is singular there:
+
+1. **Ramification.** ∂_y D(1, ζ) = R′(ζ) = 0, i.e. ζ is a repeated root of R(y) = D(1, y). At a simple root, ∂_y D ≠ 0 and the summand is regular at x = 1, so there is no secular term. This is why the pointwise 2×2 Jordan blocks of §53 are invisible on the line.
+2. **Nonzero numerator.** adj(I − M(ζ)) ≠ 0. For a 2q × 2q matrix, adj(A) ≠ 0 ⟺ rank A = 2q − 1 ⟺ dim ker(I + M(ζ)) = 1. If the eigenspace has dimension ≥ 2, the adjugate vanishes at the point and cancels the ramification pole.
+
+These are exactly the two conditions of Conjecture 52.1, found empirically in §51–52: a repeated factor, and rk(I + M) = 3 = 2q − 1. The case R ≡ 0 is the degenerate one where D vanishes along all of x = 1. The period comes from the y_i^{k} factor: y_i(1) = ζ gives dependence on k through ζ^k, i.e. period ord(ζ). The extra power of 2 comes from the ramification index (Puiseux exponent) of the branch at (1, ζ).
+
+What still has to be made rigorous:
+- (i) The characteristic-2 version of "pole at x = 1 ⟺ nonzero descent-invariant class". The generating functions involved are algebraic, not rational. Christol/Cartier theory should give it: the class is the projection onto the Frobenius-stable part, which is supported on singularities at roots of unity.
+- (ii) The residue formula over F2 with ramified branches, i.e. Puiseux expansions in characteristic 2, which may be wildly ramified at ramification index 2.
+
+Both are local, standard-type statements. With them, the ⇒ direction of 52.1 follows: a ring functional needs a ramified point (ζ, 1) with a nonzero adjugate. The bound p_ring ≤ q·#{such ζ-orbits} follows from rank adj ≤ 1 there.
