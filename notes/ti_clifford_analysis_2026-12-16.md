@@ -1488,3 +1488,14 @@ The ordinary-node prediction of §64 holds at 1 of 7. At the other 6 the quadrat
 Combined with Lemma 64.1 (cusps are Cartier-nilpotent, so they contribute nothing invariant) and the data (these points do give invariant functionals), the consistent reading is that ring points are **multi-branch** singularities on t = 1: ordinary nodes or tacnodes, with multiplicative local factors. A plausible reason for the tangency: the involution ι : (y, t) ↦ (1/y, 1/t) fixes points (1, ζ) with ζ self-reciprocal and swaps the two branches there, which forces even contact.
 
 To test: compute the number of Puiseux branches of D at (1, ζ) for these 7 points. The prediction is 2 branches each, exchanged by ι. If so, the classification is: ring functional ↔ ι-symmetric two-branch singular point of the spectral curve on t = 1 with corank(I − M) = 1. Its local multiplicative factor has Frobenius acting by a permutation (Lemma 64.2), which explains D0 = id and depth 1.
+
+## 66. Branch count attempt: inconclusive (tool not reliable)
+
+`branch.py` expands D(1+a, 1+b) to total degree 14 and runs an iterated Newton polygon. Results are **not trustworthy** and are not used. It reports "branches" at points that are not on the curve (local g has a constant term), and most ζ = 1 cases end in an unresolved square edge. In characteristic 2, square edge polynomials need Artin–Schreier-type substitutions, u ↦ u + c v^k, iterated with care, and my implementation does not handle them correctly. The proper tool is a characteristic-2 Puiseux / Hamburger–Noether expansion, e.g. Singular's `hnexpansion`, which is not installed.
+
+**Honest status of the squarefree half.** It is **not** proved. It rests on the unproved claim that every ring functional comes from a local term at a singular point of C on t = 1 (§61–65). That in turn needs the Cartier-compatible decomposition of the invariant part of {N/D} into normalisation and local parts. What is proved:
+- Lemmas 64.1 and 64.2 (local Cartier at a cusp and at a split node);
+- Lemma 62.1 (Jacobi formulas);
+- squarefree R ⟹ C smooth along t = 1.
+
+The local-to-global decomposition is the missing theorem.
