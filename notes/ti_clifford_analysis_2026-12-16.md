@@ -100,3 +100,36 @@ the non-Clifford TI route has no handle.
   names the TI case as open. It is uniform over all bounded-support observables (the Pauli bound holds for every string).
   A snake embedding makes it d-dimensional as well, since the bound depends only on support size.
   This supersedes 40c90b2 (fixed observable, no rate).
+
+## 5. Hostile referee pass on the 2^a-ring thermal theorem (program.md, Dec 15 entries beb4198 → transplant lemma)
+
+**Checked and correct.**
+- Theorem 1 (pinching). sup over eigenvectors of |<O>| = ||Ō||.
+- The theta bound, including off-diagonal elements. Use the twisted average with phases; the complex split costs a factor √2.
+- The Delsarte dual for Cayley graphs. If p = 1 + ŵ ≥ 0 and supp w ⊂ A, then ϑ ≤ P/(1+Σw).
+  Proof: Parseval against a p.d. f with f(0) = 1 and f|_A = 0.
+- The transplant lemma. It uses the light-cone agreement c_q = c_∞ on |d| < q/(2ρ), and the sampled transform stays ≥ −1.
+- The Lemma W_fs borrow algebra.
+
+**Gap 1 (sign/residue mismatch; affects the "±Λ ⊂ A′" step and the sumset lemma).**
+- Take a clique difference g·2^{iL}(2^{dL} − 1) > 0. It has top prefix w, but its odd part is ≡ **−u** (mod 2^m), not u.
+- On the line, negative elements of A are reflections of positive ones. So "−Λ ⊂ A" does not put this positive element in A.
+- Membership needs the label cell (w, −u) to lie in A′, and nothing forces that.
+- *Fix for cliques:* pick g with bottom residue −u₀, where (w, u₀) ⊂ A′. Then every positive difference lands in (w, u₀).
+- *Riesz products* with mixed signs δ_{j−} ≠ δ_{j+} still produce bottom residue −u. That needs both (w, u) and (w, −u) in A′,
+  or a sign-coherent certificate. **Open as written.**
+
+**Gap 2 (the guard bit handles borrows only).**
+- In the sumset lemma, adding a lower-scale positive term can carry through the middle digits into the guard bit, and then into w.
+- Carry-through happens when the digits between the lower term's length and the guard are all 1. With gaps of only K+1, its probability is ≈ 1/2.
+- *Fix:* use guard word 01, which absorbs one carry and one borrow, and make the scale gaps G ≫ K. The bad mass is then O(2^{−G}).
+  With J·G ≲ log P this only changes constants in the 2^{−c√log P} rate.
+
+**Gap 3 (BKM per-block form).** The per-block form of BKM's U^d bounds on aligned blocks [k^l, k^{l+1}),
+uniformly over the finitely many (s_in, F), is still unverified against their §4. It was flagged in the notes and is not yet done.
+
+**Scope correction (most important).** program.md item B / line ~364 marks a NO-GO as [P]:
+- every TI Clifford QCA on 2^a rings has a local O′ and an eigenvector with <O′> ≥ 1/p.
+- So the 2^a thermal theorem is a **classification** (thermal ⇔ no Bohr/chain structure), not Strong ETH.
+- No TI Clifford circuit satisfies full Strong ETH on 2^a rings, if that no-go holds. Its write-up is owed and I have not re-verified it.
+- Full TI Clifford Strong ETH can only live on odd rings, where it is conditional on DH-C, and only for circuits with no chain strings.
