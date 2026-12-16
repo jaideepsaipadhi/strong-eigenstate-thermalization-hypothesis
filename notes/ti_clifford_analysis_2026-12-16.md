@@ -501,3 +501,23 @@ The 4-layer circuit gives (17, 1). Restricted to Hermitian-symmetric states this
 - Window ≈ dim V_inv / 4 cells for q = 2.
 - Chevalley–Warning gives the matching upper bound: a chain is forced once 4w > 2(dim V_inv − 1).
 - So the window should be ≍ dim V_inv ≍ R.
+
+## 17. Attack on (Q2): routes tried, what survives
+
+1. **Character sums / Weil counting — KILLED for nonexistence.**
+   - For a quadratic map Q: F2^N → F2^d one has #{Q(v) = t} = 2^{N−d} + O(2^{N − ρ/2}), where ρ is the minimal rank of λ·Q.
+   - Since ρ ≤ N, the error is ≥ 2^{N/2}. Counting can prove that solutions *exist*, never that the only solution is v = 0 on narrow strings (N = 2qw < d).
+   - It does work for *wide random* strings: there it gives Pr ≈ 2^{1−d}.
+2. **On-site gauge averaging — reduces back, no gain.**
+   - Conjugating U by a constant G ∈ Sp(2q, F2) fixes χ, hence D_0, D_1, P, K and z, and maps σ_U(v) to σ_U(Gv).
+   - The ensemble is invariant under this. So Pr[v chains] = E_U[fraction of the Sp-orbit of v that chains]. For single cells, Sp(4, F2) is transitive on nonzero vectors, so this equals E_U[#chained single cells / 15].
+   - (Q2) is therefore *equivalent* to the circuit-level statement. It is a true reformulation, but not a reduction.
+3. **Conjugacy decoupling — surviving idea, not closed.**
+   - If U = X^{−1}U_0X with X a Clifford QCA, then χ_U = χ_{U_0} and σ_U(v) = σ_{U_0}(Xv). So chain(U, v) ⇔ chain(U_0, Xv).
+   - If one could write the random U as X^{−1}U_0X with X *independent* of χ (i.e. of U_0) and of depth ≍ R, then Xv would be a random wide string. Route 1's counting would then apply to the *fixed* quadratic map Pσ_{U_0}, giving Pr ≈ 2^{1−dim V_inv}.
+   - The obstruction: cyclic rotation of iid layers gives exactly such conjugacies (X = the first k layers), but X is *not* independent of U_0.
+   - What is needed is a mixing statement: conditional on χ (equivalently on the conjugacy class of M), the law of the conjugator acting on a fixed v is close to uniform on wide strings.
+4. **Amplification (window(U′) ≥ 2·window(U) by a composition) — no construction found.**
+   - Dilation y → y^2 is not an automorphism. Coarse-graining only relabels widths.
+
+**Status.** (Q2) ⇔ "random deep TI Clifford circuits have no short chain strings". The only surviving route needs conditional mixing of conjugators within a fixed characteristic polynomial. That is a new random-matrix-over-F2[y^±] question; no existing tool settles it.
