@@ -1768,3 +1768,24 @@ One mismatch: s7 D16 #1 gives local 0 at y²+y+1, yet it has period-6 ring funct
 - **For density.** p_ring is now computable exactly and cheaply per factor. Whether it is O(1) along families is open again.
 
 Next: use the local criterion to scan many circuits for nontrivial solutions at degree ≥ 6. Then try to reverse-engineer the condition on (M(η), M′(η)) that makes the value identity solvable.
+
+## 78. Local scan: ring functionals only seen at d ≤ 4, consistent with ≈ 2^{−d/2} rarity
+
+Script: `lscan.py`. Seed 202, 94 circuits (depths 12–28; the run was time-limited). I applied the local criterion to every self-reciprocal factor of degree 4–12, of any multiplicity.
+
+| degree d | multiplicity 1: count / with local ring functional | multiplicity ≥ 2 |
+|---|---|---|
+| 4 | 18 / 1 | 5 / 2 |
+| 6 | 7 / 0 | — |
+| 8 | 9 / 0 | — |
+| 10 | 7 / 0 | — |
+| 12 | 7 / 0 | — |
+
+- A hit at a **simple** factor appears (trial 10: d = 4, mult 1). Repetition is apparently not necessary for the local criterion, unlike the y²+y+1 case of §52. This still needs class-level confirmation.
+- No hits at d ≥ 6 (0/30). That is consistent with a heuristic rarity Pr ≈ 2^{−d/2}: the expected number of hits at d = 6, 8, 10, 12 in this sample is ≈ 0.9 + 0.6 + 0.2 + 0.1 ≈ 1.8, against 0 observed. It is also consistent with a hard cutoff. The sample cannot tell the two apart.
+
+Implications:
+- **For C8 via §70.** Random search will not find large-d ring functionals. If they exist they must be designed: impose (★) and the value identity at a chosen large f. The local criterion makes this a concrete algebraic design problem on (M(η), M′(η)), which is linear in γ but polynomial in the circuit.
+- **For density (U2).** If Pr(ring functional at f) ≈ 2^{−d/2}, then E[p_ring] is dominated by d ≤ 4 and is O(1) for typical circuits. A sharp structural statement is not available.
+
+Next: derive the solvability condition symbolically. Treat (★) plus the value identity as a linear system in γ whose coefficients are functions of M(η) and M′(η). Express nontrivial solvability as a determinantal condition on (M(η), M′(η)), and then look for a circuit family satisfying it at f of growing degree.
