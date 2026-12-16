@@ -1407,3 +1407,23 @@ Consequence: no non-rational (Thue–Morse-type) object ever enters. The §55–
 - R ≡ 0 means C contains the whole line x = 1 as a component, the degenerate case of D12 #1.
 
 Remaining to prove: (i) the Cartier-compatible local decomposition of {N/D}'s invariant part, which is standard algebraic geometry and should be citable (Serre, Groupes algébriques et corps de classes, Ch. IV–V, for generalized Jacobians); (ii) the identification "supported at x = 1 points ⟺ ring functional", via Prop. 56.2 and the periodicity of y-dependence ζ^k at those points.
+
+## 62. Correction to §61: ramification of the x-projection, not singular points
+
+The singular-point framing of §61 is wrong.
+
+**Lemma 62.1 (adjugate versus the partial derivatives of D; proved).** Let D(x, y) = det(I − xM(y)) and A = adj(I − M(ζ)). Then at (1, ζ):
+- ∂_x D = −tr(A·M(ζ));
+- ∂_y D = R′(ζ) = −tr(A·M′(ζ)).
+
+(Jacobi's formula.) Hence:
+- If rank(I − M(ζ)) ≤ 2q − 2, then A = 0, so both partials vanish, and (1, ζ) is a **singular** point of C.
+- If rank = 2q − 1 and R′(ζ) = 0, then A = v uᵀ with (I − M)v = 0 = uᵀ(I − M). So ∂_x D = −uᵀ M v = −uᵀ v, which can be nonzero. Then (1, ζ) is a **smooth** point of C with vertical tangent, i.e. a ramification point of the projection C → (x-line) over x = 1.
+
+The empirical criterion (§51–52: repeated root with rank 2q − 1) therefore selects ramification points of the x-projection over x = 1. It does **not** select singular points: the rank ≤ 2q − 2 cases, which are singular, are exactly the ones that never give ring functionals. This agrees with §54's residue picture (pole of CT_y F at x = 1 iff R′(ζ) = 0 and adj ≠ 0), and contradicts §61.
+
+So the generalized-Jacobian citation route of §61 is withdrawn. In particular, its claimed match "1-dim eigenspace ↔ cusp" was wrong. The right structural statement is:
+
+**Conjecture 62.2.** Ring functionals ↔ ramification points of C → P¹_x over x = 1 (smooth, vertical tangent). Their number is bounded by the ramification of the x-projection over the single point x = 1, i.e. by the number of repeated roots of R with adj ≠ 0. That count is O(1) for typical circuits, and 0 for squarefree R.
+
+What survives from §61: descent acts on the rational N/D, so there is no Thue–Morse mixing and Step C is vacuous. What remains: show that the Cartier-invariant part of {N/D} has its "x = 1-periodic" part supported exactly on the ramification points over x = 1. This is a residue statement: the trace/pushforward of N/D along C → P¹_x has a pole at x = 1 only from ramified points (§54), combined with Lemma 55.1 for the resulting rational functions of x. The pushforward is now genuinely rational, so Lemma 55.1 applies directly.
