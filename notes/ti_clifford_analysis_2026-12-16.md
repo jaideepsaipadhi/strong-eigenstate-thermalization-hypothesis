@@ -828,3 +828,22 @@ The image has only 128 classes and there are 255 width-2 strings, so hits are ch
 - (N) Otherwise the translates λ∘Y^j are distinct, and the restrictions of λB to disjoint blocks should be independent. Expect rank ≥ c·W.
 
 Proving (N) is the remaining linear-algebra step for density window growth. It also explains g_*: it is the dimension of the Y-fixed (or Y-periodic) part of the image dual intersected with Inv.
+
+## 33. Rank growth to W = 6 (data for the dichotomy); a killed shortcut
+
+Killed shortcut. If the cross term β_k = B(s, T^k t) were F2[Y]-linear in the shifted argument, it would be a linearly recurrent sequence in k. Then every λB would be a twisted block-Toeplitz matrix of a recurrent symbol, and every rank would be bounded uniformly in W. The data refute this: the maximum rank is always full.
+
+Data (`sat.py`, all 127 nonzero λ, m = 7):
+
+| W | n | circuit a: min / max rank | circuit b: min / max rank |
+|---|---|---|---|
+| 2 | 8 | 4 / 8 | 4 / 8 |
+| 3 | 12 | 4 / 12 | 6 / 12 |
+| 4 | 16 | 4 / 16 | 8 / 16 |
+| 5 | 20 | 4 / 20 | 8 / 20 |
+| 6 | 24 | 4 / 24 | 12 / 24 |
+
+- Circuit a: exactly the glider functional stays at rank 4. Every other λ has rank ≥ 8 by W = 4.
+- Circuit b: no glider. The minimum rank grows roughly like 2W.
+
+This is consistent with the dichotomy (G)/(N) of §32: rank bounded for Y-periodic glider functionals, linear growth otherwise. With g_* = 1 on circuit a, the averaged bound of §31 gives chain fraction ≤ 2^{−7}(1 + 2) + O(2^{−4}) at W = 6. Proof of (N) is still open.
