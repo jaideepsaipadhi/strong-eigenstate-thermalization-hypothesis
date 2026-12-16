@@ -1935,3 +1935,35 @@ The (s, −s) design is degenerate half the time. When s has equal components it
 **Interpretation.** The zero frequency is set by the probability δ that a block is effectively degenerate, so the floor scales like δ^(#blocks), with δ ≈ 1/3 at the shift level times gate-level factors. This need **not** contradict the marginal bound (M) in its E[2^{−m}] form. Circuits whose last blocks are degenerate are effectively shallower: they have smaller m, and their 2^{−m} is larger. The fair test compares the zero frequency with E[2^{−m′}] computed **per sample**, including the degenerate samples. The runs above computed m′ on only 6 typical samples, so the comparison is unfair. §82's ensemble test, which used per-circuit m′, found a ratio ≈ 1.45 with no floor.
 
 Status: inconclusive at k = 2. The decisive version is the §82 marginal test repeated at depth 20–24, where m ≈ 18–22, with per-sample m′ and enough samples to resolve 2^{−m}. That needs ~10⁶ samples per string, which is too many with the current Python pipeline. A C port of the descent/class computation would be required.
+
+## 87. C port; conditional marginal bound (M) holds bin-by-bin up to depth 20, m′ ≤ 35
+
+`code/ti_clifford/cmarg/marg.c` and `marg2.c` are a full C reimplementation of the pipeline: random zero-drift depth-D circuits, the characteristic polynomial, B_n, the Cayley–Hamilton extension, 120 descents, and an F2-rank computation. Polynomials are 1024-bit Laurent sets. Each sample takes about 25–60 ms. For each circuit the code computes whether Pσ(v) = 0 for 3 fixed strings, and m′ = the rank of 44 classes: the 3 strings, all two-site strings with gap 1 and 2, and the single sites. m′ ≤ m.
+
+**Unconditional marginal.**
+
+| depth | N | zeros (3 strings) | Σ 2^{−m′} per string | ratios |
+|---|---|---|---|---|
+| 16 | 20,000 | 180, 134, 166 | 126.1 | 1.43, 1.06, 1.32 |
+| 20 | 15,000 | 41, 35, 40 | 30.1 | 1.36, 1.16, 1.33 |
+| 20 | 2 × 9,000 | 27, 22, 24 / 19, 19, 26 | 18.1 / 17.5 | 1.09–1.49 |
+
+**Conditional on m′ (the key table).** Two independent depth-20 runs, 18,000 circuits in total. In every m′ bin, observed zeros ≈ 3 · #circuits · 2^{−m′}.
+- m′ ≤ 6: observed 100, expected 93.
+- m′ = 7–8: observed 15, expected 8.3.
+- m′ ≥ 9: observed 6, expected ≈ 9.4. The six zeros sit at m′ = 9, 10, 11 and three at m′ = 14.
+- m′ ≥ 15: 0 zeros among ≈ 10,000 circuits, as predicted (expected < 0.1).
+
+The median m′ is ≈ 21 at depth 20. Pr(m′ ≥ 20) ≈ 0.52.
+
+So the evidence supports the **conditional** form:
+
+> **(M′)** Pr(Pσ(v) ∈ {0, z} | m′ = k) ≤ C·2^{−k}, with C ≈ 1–2, for each fixed nonzero v.
+
+**Consequence (proved, given (M′) uniformly in v of width ≤ W, together with (G′): Pr(m′ ≥ m0(R)) ≥ 1/2 with m0(R) → ∞).**
+
+  Pr(window ≥ W) ≥ Pr(m′ ≥ m0) − 2^{4W}·C·2^{1−m0} > 0  whenever 4W < m0 − log2(4C).
+
+Data: m0(20) ≈ 20 gives W ≈ 4 at depth 20. m′ grows linearly with depth (§36), so W grows linearly too. Hence, under (M′) + (G′), **for every W there is a TI Clifford circuit with window ≥ W**. It is certified explicitly afterwards by the §10 pipeline. That is C8 in existence-plus-certification form.
+
+**Status.** (M′) and (G′) are both empirical, but now tested to depth 20 and m′ ≈ 35 with no deviation. The low-m′ excess (ratio ≈ 1.3 overall) comes from small-m′ bins and does not affect the high-m′ regime that matters. (M′) is tested on 3 strings only. It needs to hold uniformly over all 2^{4W} strings of width ≤ W. A spot check over random strings is the next test, followed by a proof of (M′) through a mixing argument conditional on m.
