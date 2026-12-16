@@ -328,3 +328,30 @@ t^4 + (y^2+y+1+y^{-2})t^3 + (y^3+y^{-3})t^2 + (y^2+1+y^{-1}+y^{-2})t + 1.
 - The contraction lemma (descended states enter the box) is checked here for the cycle states only.
 - The pumping-clique proof is a finite enumeration in the repo's own code.
 - The non-thermal side at width 6 relies on program.md's sign/Bounded-Exceptions analysis. It is not needed for the positive theorem.
+
+## 11. Second circuit: certified window of 3 cells; heuristic for window growth
+
+**Tooling.** `code/ti_clifford/window/`:
+- `wincert.py`: generic descent automaton for any r = 2q, with a Berkowitz-free charpoly.
+- `dcert.c`: exact C port, 512-bit Laurent bitsets. It finds the D0-cycle, then searches for a pumping clique with L′ a multiple of the cycle period (up to 240), then falls back to a chain BFS.
+- Cross-check: on the 4-layer circuit it reproduces §10 (all strings on ≤ 3 cells → pump).
+
+**Circuit #2.** Depth-8 random zero-drift TI Clifford QCA, q = 2. M is in `Mraw.txt`: (x0, x1, z0, z1) ordering; entry `a:c:` lists the exponents of M[a][c]. Symplectic: checked. det M = 1. Charpoly coefficients are in `t8.py`'s output. Exact results:
+
+| width (cells) | strings | pumping-clique certificates | chain | unresolved |
+|---|---|---|---|---|
+| 1 | 15 | 15 | 0 | 0 |
+| 2 | 225 | 225 | 0 | 0 |
+| 3 | 3600 | 3600 | 0 | 0 |
+
+(Certificates: `depth8_w3_certificates.txt`. D0-cycle periods are 21 and 105, so the pumping blocks are long.)
+
+**Theorem (circuit #2).** Same statement as §10, for every observable supported on ≤ 3 consecutive cells (6 sites).
+
+*Caveat.* The constant in (log L)^{−1/2} scales like √L′ with L′ ≤ 105. The bound is asymptotic with a poor constant.
+
+**Window growth (heuristic, not proved).**
+- A string on w cells is a chain at step p = 2^J (p ≥ 2w) iff it solves ≤ Σ_{n<2q}(nR+2) = 4q + Rq(2q−1) quadratic equations in 2qw unknowns (§7, Lemma 3).
+- A generic system with fewer unknowns than equations has no nonzero solution. So the expected minimum chain width is ≈ 2 + R(2q−1)/2 cells, linear in range × cell size.
+- Random zero-drift screens (`chainw3.c`, q = 2) agree: the minimum chain width is mostly 1–2 cells at depth ≤ 4, and ≥ 3 cells for a fraction at depth 8.
+- **Conjecture.** Some explicit family U_R (range R → ∞) has window W(U_R) ≥ cR. Proving it needs a *non-degeneracy* theorem for the Cartier quadratic system: it must have no nonzero solutions below width cR. This holds for each fixed circuit by finite computation; for a family it is open.
