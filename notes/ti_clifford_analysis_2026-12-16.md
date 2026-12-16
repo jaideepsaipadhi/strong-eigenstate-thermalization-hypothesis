@@ -758,3 +758,19 @@ Verdict on §27:
 - The obstruction to (L) now sits in the unipotent part U, where descent acts like 1 + N with N nilpotent. That is a finite-group-scheme (μ/α-type) structure rather than a field structure.
 
 New concrete subproblem: prove E = O(1) on U by induction along the Jordan filtration ker N ⊂ ker N² ⊂ …, peeling one layer at a time.
+
+## 29. The worst degeneracies live in the unipotent part
+
+Script: `lowU.py`, w = 3, two D12 circuits. The string image is D0-invariant in both cases, so it splits as (image ∩ U) ⊕ (image ∩ fields). For every λ with rank(λB) ≤ n − 4, I recorded whether λ annihilates the field part, i.e. whether λ is a functional of the U-component only.
+
+| circuit | m | field part of image | λ of rank ≤ 6 | of those, U-only | chance level 2^{−dF} |
+|---|---|---|---|---|---|
+| D12 a | 7 | 2 | 3 (ranks 4, 6, 6) | 3/3 | 1/4 |
+| D12 b | 7 | 4 | 2 (ranks 6, 6) | 2/2 | 1/16 |
+
+The rank-8 functionals are mixed. Every functional of rank ≤ n − 6, including the single worst one (rank 4), sees only U. This confirms §28 on the data: the field part behaves generically, and the obstruction to E = O(1) is concentrated in the unipotent part.
+
+Consequence for the proof plan:
+- Split E = Σ_λ 2^{−rank(λB)} by the U/field decomposition.
+- On the field part, attempt the linearised-polynomial (Gabidulin) bound blockwise.
+- On U, the remaining task is to bound the number of low-rank λ ∈ U*. These functionals see only classes on which descent is unipotent, i.e. classes that are self-similar up to a nilpotent correction. This matches the self-similar or split-shift picture of Theorem D and the degeneracy mechanisms of §14–15. The next step is to identify U-only low-rank λ explicitly with reflection or glider data.
