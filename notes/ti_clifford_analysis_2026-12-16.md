@@ -1604,3 +1604,17 @@ Open points:
 - (i) **The z-coset.** Chains are Pσ ∈ {0, z}, and §44 found a ring functional with λ(z) = 1. The certificate excludes Pσ = 0 only. Excluding Pσ = z needs either ring functionals with λ(z) = 0 spanning enough (true if d/2 − 1 ≥ 1 trace components avoid z, but that leaves the "norm sphere" N(x) = n0), or a second factor.
 - (ii) Prove the norm-form identity in general, beyond the d = 2 data.
 - (iii) Realise the coupled construction symplectically and locally, with zero drift.
+
+## 71. First construction attempt (CSS-coupled copies): repeated factor achieved, but no f-ring functionals
+
+**Construction (`couple.py`).** Base M1 = s7 D20 #1, with R1 = (y+1)⁴·f16, where f16 is self-reciprocal of order 257. On q = 4 qubits per cell, with x-coordinates = copy A and z-coordinates = copy B, take
+
+  M = [[M1, M1·S], [0, (M1^{−1})^*]],  S = S^* symmetric,
+
+which is symplectic for the standard form. We have (M1^{−1})^* = J M1 J. Then R = R1·R1^* ∋ f16², and corank(I + M(ζ)) = 1 at the roots of f16, for S = E00, E00 + E11, or (y + 1/y)E00. So the §70 hypotheses (repeated self-reciprocal factor, corank 1) are met.
+
+**Test (`fring.py`, S = E00).** I computed all f-differences Pσ(f·e_i), Pσ(T^c e_j + f·e_i) + Pσ(T^c e_j) + Pσ(f·e_i) for c ∈ [−3, 19], i, j < 8. A functional seeing v only through v mod f must kill all of them. Result: dim U = dim V = 18, so **no f-ring functional exists**. The image dimension, m = 18, also equals that of the base circuit. The coupling added no new classes. A separate pstar run (K = 22) finds only one period-8 functional, from the (y+1)-part.
+
+**Why (diagnosis).** The secular lemma (§53, Step 2) needs a Jordan pair with ω(w, u) ≠ 0. In the CSS-coupled form, the Jordan chain at ζ couples copy A (x-sector) to copy B (z-sector) through C, which gives a nonzero chain. But the eigenvector u lies in copy A's x-sector, and the generalised vector w is built from copy B. Their symplectic pairing is the A–B pairing evaluated at (ζ, ζ^{−1}), which pairs the f-block with the f^*-block of the other copy. For self-reciprocal f this vanishes by the block structure (the S-term is symmetric, hence isotropic). So corank 1 plus a repeated factor is **not sufficient**. The secular coefficient ω(w, (M−1)w) must also be nonzero.
+
+Refined design condition: a repeated self-reciprocal f, corank 1, **and** the induced Hermitian form c·N(x) at ζ nonzero (c ≠ 0). In the data circuits (s23 D16 #2 etc.), c ≠ 0 arose naturally. A construction must enforce it. Next idea: couple through the symplectic pairing itself, i.e. a non-CSS coupling C whose S is not isotropic at ζ (for example S with S(ζ) of rank 1 and a nonzero Hermitian value), or deform a single circuit until two of its f-roots collide.
