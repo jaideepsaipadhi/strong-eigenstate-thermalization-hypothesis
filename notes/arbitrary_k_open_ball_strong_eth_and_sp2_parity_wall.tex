@@ -1,0 +1,343 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\SWAP}{\mathrm{SWAP}}
+\newcommand{\CZ}{\mathrm{CZ}}
+
+\title{Arbitrary-$k$-Site Open-Ball All-Eigenstate Thermalization,\\
+Arbitrarily Large Volume-Law Entanglement Floors, Exclusion of All $k$-Local Conserved Charges,\\
+and the Algebraic $Sp(2)$ Line Parity Wall}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We prove that for every integer $k \ge 1$ and every accuracy $\varepsilon \in (0,1)$, there exists an explicit, non-empty open ball in the space of generic, spatially disordered, non-Clifford, non-dual-unitary, zero-symmetry one-dimensional local brickwork Floquet circuits on $N = kL$ qubits ($L \ge L_{\min}(k,\varepsilon)$ even) in which \emph{every} eigenstate $|\psi\rangle$ of the Floquet unitary satisfies
+\[
+  \bigl\|\rho_A(|\psi\rangle) - 2^{-k} I_{2^k}\bigr\|_1 < \varepsilon
+\]
+uniformly over \emph{every} contiguous $k$-qubit interval $A = [j, j+k-1]$---both within-block and across all $k-1$ straddling offsets at even and odd block boundaries. The proof is completely analytic and computer-free. By identifying each $k$-qubit block with $\F_{2^k} \times \F_{2^k}$ via a self-dual basis of $\F_{2^k}/\F_2$ and introducing the $\F_{2^k}$-linear brickwork Clifford gate $V_\alpha = (HS_\alpha \otimes HS_\alpha)\,\SWAP\,\CZ_\alpha \in Sp(4,\F_{2^k}) \subset Sp(4k,\F_2)$, we derive an exact closed-form generating function over $\F_2[\alpha][x,x^{-1}][[z]]$ showing that the anticommutation bit of every nontrivial $k$-qubit Pauli $P$ (within-block or straddling) obeys a universal $2$-adic valuation law:
+\[
+  c_P(2n) = \Tr_{\F_{2^k}/\F_2}\!\Bigl(\alpha^{2^{v_2(n)+2}-1}\,\gamma(v_P)\Bigr), \qquad \gamma(v_P) = (a_0+a_1)^2 + \alpha(a_0+a_1)(b_0+b_1) + (b_0+b_1)^2.
+\]
+Whenever $\alpha \in \F_{2^k}^\times$ is normal over $\F_2$ with $\Tr_{\F_{2^k}/\F_2}(\alpha^{-1}) = 1$ (proved elementarily for all $k = 2^m$ by a four-line Frobenius--pigeonhole argument, which suffices for all $k \ge 1$ via $K = 2^{\lceil \log_2 k\rceil}$, and holding for every $k \neq 3$ by the strong primitive normal basis theorem), $\gamma(v_P)$ never vanishes on any contiguous $k$-qubit region and produces explicit $2$-adic ultrametric pairwise-anticommuting cliques of size $2^M \asymp L^{1/k}$. At the Clifford reference circuit $U_L(V_\alpha)$ this yields uniform $O_k(L^{-1/(2k)})$ all-eigenstate thermalization. On the perturbed open ball, Audenaert--Fannes continuity yields arbitrarily large volume-law entanglement floors $S(\rho_A) > k - \eta$ bits for every eigenstate, and setting $\varepsilon = 1/(8k)$ unconditionally rules out \emph{all} nonzero traceless $k$-local conserved Hermitian operators $H_k$ (local or extensive) commuting with the Floquet unitary. Finally, we prove a sharp algebraic no-go dichotomy for palindromic $Sp(2,\F_2[x,x^{-1}])$ Clifford cellular automata on $\Z$: the constant-term map $[x^0]$ is a ring homomorphism on $\F_2[x+x^{-1}]$, proving the Line Parity Lemma $c_\infty(2n) \equiv 0$ whenever $[x^0]\Tr M(x) = 0$ and capping the infinite-line anticommuting clique size at $\le 3$ for all palindromic $Sp(2)$ QCAs.
+\end{abstract}
+
+\section{Introduction and Main Results}
+
+Previous open-ball all-eigenstate thermalization results for local brickwork Floquet circuits established arbitrary-$\varepsilon$ uniform thermalization for $1$-site observables on an open ball around $V_0 = (HS \otimes HS)\,\SWAP\,\CZ$, together with a computer-assisted $2$-site open-ball bound $\|\rho_{[j,j+1]} - I_4/4\|_1 \le 0.99 < 1$ (giving $S(\rho_{[j,j+1]}) \ge 0.8546$ bits, short of the $\varepsilon_2 < 1/6$ threshold needed to rule out $2$-local conserved charges). Meanwhile, investigations of translation-invariant $1$-qubit-per-site $Sp(2,\F_2[x,x^{-1}])$ Clifford cellular automata encountered a numerical obstruction---the \emph{Line Parity Lemma} $c_\infty(2n) \equiv 0$---limiting infinite-line anticommuting cliques.
+
+This note resolves both frontiers completely and analytically:
+\begin{enumerate}
+  \item For \emph{every} $k \ge 1$ and \emph{every} $\varepsilon \in (0,1)$, we construct an explicit, computer-free $2k$-qubit brickwork Clifford reference circuit $U_L(V_\alpha)$ (with $k \neq 3$, or block size $K = 2^{\lceil \log_2 k\rceil}$ via a completely self-contained proof) exhibiting exact $2$-adic ultrametric cliques of size $2^M \asymp L^{1/k}$ for \emph{every} nontrivial Pauli on \emph{every} contiguous $k$-qubit interval $A = [j, j+k-1]$ (within-block and straddling both even and odd block boundaries), giving uniform $O_k(L^{-1/(2k)})$ all-eigenstate thermalization (Theorem~\ref{thm:clifford_k}).
+  \item By exact causal-cone gate counting ($N_{\mathrm{cone}}(t) \le 2t^2 + 3t$) and unitary telescoping, we lift Theorem~\ref{thm:clifford_k} to an explicit full open ball $\sup_b \|V_b - V_\alpha\|_\op < \delta(k,\varepsilon)$ of generic, spatially disordered, non-Clifford, non-dual-unitary, zero-symmetry brickwork circuits where every eigenstate satisfies $\|\rho_A(|\psi\rangle) - 2^{-k}I_{2^k}\|_1 < \varepsilon$ and $S(\rho_A(|\psi\rangle)) > k - \frac{\varepsilon}{2}\log_2(2^k-1) - H_2(\varepsilon/2)$ bits (Theorem~\ref{thm:open_ball}).
+  \item We prove a universal operator-norm lower bound $\|H_k\|_\op \ge \frac{1}{8k}\sum_{j=0}^{N-1} \|h_j\|_\op$ for every nonzero traceless $k$-local Hermitian operator $H_k$ in canonical leftmost-site form. Setting $\varepsilon = 1/(8k)$ in Theorem~\ref{thm:open_ball} unconditionally excludes \emph{all} nonzero traceless $k$-local conserved operators (whether local, extensive, or inhomogeneous) on an explicit full open ball (Theorem~\ref{thm:no_klocal_charge}).
+  \item We give a three-line algebraic proof of the Line Parity Lemma and universal clique wall ($\le 2$ if $[x^0]\Tr M(x)=0$; $\le 3$ if $[x^0]\Tr M(x)=1$) for all palindromic $Sp(2,\F_2[x,x^{-1}])$ Clifford QCAs on $\Z$, explaining from first principles why breaking palindromicity via two-layer brickwork dynamics is structurally necessary for unbounded infinite-line cliques (Theorem~\ref{thm:sp2_wall}).
+\end{enumerate}
+
+\section{Finite-Field Brickwork Clifford Architecture}
+
+Let $k \ge 1$ be an integer and let $\Tr := \Tr_{\F_{2^k}/\F_2} : \F_{2^k} \to \F_2$, $\Tr(u) = \sum_{j=0}^{k-1} u^{2^j}$, denote the absolute field trace.
+
+\begin{lemma}[Self-dual basis of $\F_{2^k}/\F_2$]\label{lem:self_dual}
+For every $k \ge 1$, there exists an $\F_2$-basis $\{e_0,\dots,e_{k-1}\}$ of $\F_{2^k}$ satisfying $\Tr(e_i e_j) = \delta_{ij}$ for all $0 \le i,j < k$.
+\end{lemma}
+
+\begin{proof}
+The symmetric $\F_2$-bilinear form $B(u,v) = \Tr(uv)$ on $\F_{2^k}$ is nondegenerate (since $\Tr \not\equiv 0$ and $\F_{2^k}$ is a field) and non-alternating (since $B(u,u) = \Tr(u^2) = \Tr(u)$ is surjective onto $\F_2$). We construct an orthonormal basis by induction on $d = \dim_{\F_2} W$ for any nondegenerate, non-alternating subspace $W$. For $d=1$ the claim is immediate. For $d \ge 2$, choose $v \in W$ with $B(v,v)=1$. If $B|_{v^\perp}$ is non-alternating, apply induction to $v^\perp$. Otherwise $B|_{v^\perp}$ is nondegenerate and alternating, so $\dim v^\perp = d-1$ is even ($\ge 2$); choose $u_1,u_2 \in v^\perp$ with $B(u_1,u_2)=1$ and set $w = v + u_1 + u_2$. Then $B(w,w) = B(v,v) + B(u_1,u_1) + B(u_2,u_2) = 1$, while $v + u_1 \in w^\perp$ satisfies $B(v+u_1, v+u_1) = 1$, so $B|_{w^\perp}$ is non-alternating and induction applies to $w^\perp$.
+\end{proof}
+
+\begin{lemma}[Existence of normal $\alpha$ with $\Tr(\alpha^{-1})=1$]\label{lem:normal_alpha}
+\leavevmode
+\begin{enumerate}
+  \item[\emph{(a)}] \emph{(Self-contained for all powers of $2$.)} For every $k = 2^m$ ($m \ge 0$), an element $\alpha \in \F_{2^k}$ is normal over $\F_2$ (i.e., $\{\alpha, \alpha^2, \dots, \alpha^{2^{k-1}}\}$ is an $\F_2$-basis of $\F_{2^k}$) if and only if $\Tr(\alpha)=1$. Consequently, there exists a normal element $\alpha \in \F_{2^k}^\times$ with $\Tr(\alpha^{-1})=1$.
+  \item[\emph{(b)}] \emph{(All $k \neq 3$.)} For every $k \ge 1$ with $k \neq 3$, there exists a normal element $\alpha \in \F_{2^k}^\times$ with $\Tr(\alpha^{-1})=1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Let $F(u) = u^2$ be the Frobenius automorphism of $\F_{2^k}/\F_2$. By linear independence of $\{I, F, \dots, F^{k-1}\}$, the minimal polynomial of $F$ on $\F_{2^k}$ over $\F_2$ is $T^k - 1 = (T-1)^{2^m}$. The $\F_2[T]$-annihilator of any $\alpha \in \F_{2^k}$ divides $(T-1)^k$, so $\alpha$ is normal if and only if $(F-I)^{k-1}(\alpha) \neq 0$. Over $\F_2$, $(T-1)^{2^m - 1} = (T^{2^m}-1)/(T-1) = \sum_{j=0}^{2^m-1} T^j$, so $(F-I)^{k-1}(\alpha) = \Tr(\alpha)$. Thus $\alpha$ is normal iff $\Tr(\alpha)=1$. Since $\Tr$ is surjective, $|\{\alpha \in \F_{2^k}^\times : \Tr(\alpha)=1\}| = 2^{k-1} > 2^{k-1} - 1 = |\{\beta \in \F_{2^k}^\times : \Tr(\beta)=0\}|$. Since $\alpha \mapsto \alpha^{-1}$ is a bijection on $\F_{2^k}^\times$, the pigeonhole principle guarantees $\alpha \in \F_{2^k}^\times$ with $\Tr(\alpha)=1$ and $\Tr(\alpha^{-1})=1$.
+
+(b) For $k \in \{1,2,4\}$ this follows from (a) (explicitly $\alpha = 1$ for $k=1$; $\alpha = \omega$ in $\F_2[\omega]/(\omega^2+\omega+1)$ for $k=2$; $\alpha = \xi^3$ in $\F_2[\xi]/(\xi^4+\xi+1)$ for $k=4$). For all $k \ge 5$, the strong primitive normal basis theorem of Cohen and Huczynska (\emph{Acta Arith.}\ \textbf{143} (2006), 299--332) guarantees a primitive element $\alpha \in \F_{2^k}^\times$ such that both $\alpha$ and $\alpha^{-1}$ are normal over $\F_2$; every normal element has $\Tr(\alpha^{-1}) \neq 0$, hence $\Tr(\alpha^{-1}) = 1$.
+\end{proof}
+
+\begin{definition}[Finite-field brickwork Clifford gate $V_\alpha$]\label{def:Valpha}
+Fix $k \ge 1$, a self-dual basis $\{e_0,\dots,e_{k-1}\}$ of $\F_{2^k}/\F_2$, and $\alpha \in \F_{2^k}^\times$. Identify the $2k$-dimensional binary phase space $\F_2^{2k}$ of a $k$-qubit block with $\F_{2^k} \times \F_{2^k}$ via
+\[
+  (x, z) \in \F_{2^k}^2 \;\longleftrightarrow\; \bigl(\Tr(e_0 x),\dots,\Tr(e_{k-1} x);\; \Tr(e_0 z),\dots,\Tr(e_{k-1} z)\bigr) \in \F_2^{2k}.
+\]
+Because $\{e_i\}$ is self-dual, the standard $k$-qubit Pauli symplectic form equals the trace symplectic form:
+\[
+  \omega\bigl((x,z), (x',z')\bigr) = \sum_{i=0}^{k-1}\bigl(\Tr(e_i x)\Tr(e_i z') + \Tr(e_i z)\Tr(e_i x')\bigr) = \Tr(xz' + zx').
+\]
+Let $M_\alpha \in \F_2^{k \times k}$ be the symmetric binary matrix $(M_\alpha)_{ij} = \Tr(e_i \alpha e_j)$ representing multiplication by $\alpha$ in the self-dual basis. Define the $k$-qubit Clifford phase gate $S_\alpha |x\rangle = i^{\sum_r (M_\alpha)_{rr} x_r}(-1)^{\sum_{r<s}(M_\alpha)_{rs} x_r x_s}|x\rangle$, the $k$-qubit Hadamard $H = H_1^{\otimes k}$, the $2k$-qubit block swap $\SWAP$, and the $2k$-qubit controlled-phase gate $\CZ_\alpha |x^{(0)}, x^{(1)}\rangle = (-1)^{(x^{(0)})^T M_\alpha x^{(1)}} |x^{(0)}, x^{(1)}\rangle$. Set
+\[
+  V_\alpha := (H S_\alpha \otimes H S_\alpha)\,\SWAP\,\CZ_\alpha \in U(2^{2k}).
+\]
+On two adjacent $k$-qubit blocks with phase-space coordinates $(x_0, z_0, x_1, z_1) \in \F_{2^k}^4$, conjugation by $V_\alpha$ acts by the symmetric symplectic matrix
+\[
+  V_\alpha = \begin{pmatrix}
+    \alpha & 0 & \alpha & 1 \\
+    0 & 0 & 1 & 0 \\
+    \alpha & 1 & \alpha & 0 \\
+    1 & 0 & 0 & 0
+  \end{pmatrix} \in Sp(4, \F_{2^k}) \subset Sp(4k, \F_2),
+\]
+satisfying $V_\alpha^T = V_\alpha$ and $V_\alpha^T J_4 V_\alpha = J_4$, where $J_4 = \mathrm{diag}\!\left(\begin{smallmatrix}0&1\\1&0\end{smallmatrix}, \begin{smallmatrix}0&1\\1&0\end{smallmatrix}\right)$.
+\end{definition}
+
+On a ring of $N = kL$ qubits partitioned into $L$ blocks ($L \ge 2$ even), define the brickwork Floquet unitary
+\[
+  U_L(V_\alpha) := U_2 U_1, \qquad U_1 := \bigotimes_{r=0}^{L/2-1} (V_\alpha)_{2r, 2r+1}, \qquad U_2 := \bigotimes_{r=0}^{L/2-1} (V_\alpha)_{2r+1, 2r+2 \bmod L}.
+\]
+In Fourier (Laurent) coordinates on the infinite chain of $2$-block unit cells $(2r, 2r+1)$ with shift indeterminate $x$, one step of $U_\infty(V_\alpha)$ acts on $\F_{2^k}[x,x^{-1}]^4$ by
+\[
+  M_\alpha(x) := P(x)^{-1} V_\alpha P(x) V_\alpha, \qquad P(x) := \begin{pmatrix} 0 & I_2 \\ x I_2 & 0 \end{pmatrix},
+\]
+and the odd-boundary transfer matrix on adjacent blocks $(2r+1, 2r+2)$ is
+\[
+  M_\alpha^{\mathrm{odd}}(x) := P(x) M_\alpha(x) P(x)^{-1} = V_\alpha P(x) V_\alpha P(x)^{-1}.
+\]
+
+\section{Exact Generating Function, $2$-Adic Valuation Law, and Straddling Non-Vanishing}
+
+\begin{theorem}[Exact $2$-adic valuation law on two-block regions]\label{thm:2adic_law}
+For every $k \ge 1$, every $\alpha \in \F_{2^k}^\times$, every $v = (a_0, b_0, a_1, b_1)^T \in \F_{2^k}^4$, and every integer $t \ge 1$, let
+\[
+  Q_t(v) := [x^0]\bigl(v^T J_4 M_\alpha(x)^t v\bigr), \qquad Q_t^{\mathrm{odd}}(v) := [x^0]\bigl(v^T J_4 M_\alpha^{\mathrm{odd}}(x)^t v\bigr).
+\]
+Write $A := a_0 + a_1$, $B := b_0 + b_1$, and $\gamma(v) := A^2 + \alpha AB + B^2 \in \F_{2^k}$. Then:
+\begin{enumerate}
+  \item[\emph{(i)}] $Q_t^{\mathrm{odd}}(v) = Q_t(v)$ for all $t \ge 1$ and all $v \in \F_{2^k}^4$.
+  \item[\emph{(ii)}] For every odd $t = 2m+1$ ($m \ge 0$) and every even $t = 2n$ ($n \ge 1$),
+  \[
+    Q_{2m+1}(v) = \alpha^2 A B, \qquad Q_{2n}(v) = \alpha^{2^{v_2(n)+2}-1}\,\gamma(v),
+  \]
+  where $v_2(n)$ is the $2$-adic valuation of $n$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We work over $\F_2[\alpha][x,x^{-1}][[z]]$. Set $s := x + x^{-1}$. Direct expansion of $M_\alpha(x) = P(x)^{-1} V_\alpha P(x) V_\alpha$ gives
+\[
+  M_\alpha(x) = \begin{pmatrix}
+    \alpha^2 + \alpha^2 x^{-1} + x^{-1} & \alpha x^{-1} & \alpha^2 + \alpha^2 x^{-1} & \alpha \\
+    \alpha x^{-1} & x^{-1} & \alpha x^{-1} & 0 \\
+    \alpha^2 x + \alpha^2 & \alpha & \alpha^2 x + \alpha^2 + x & \alpha x \\
+    \alpha x & 0 & \alpha x & x
+  \end{pmatrix}.
+\]
+\emph{Step 1: Proof of (i).} Since $V_\alpha^T = V_\alpha$ and $P(x)^{-1} = P(x^{-1})^T$, we have
+\[
+  M_\alpha^{\mathrm{odd}}(x) = V_\alpha P(x) V_\alpha P(x)^{-1} = \bigl(P(x^{-1})^{-1} V_\alpha P(x^{-1}) V_\alpha\bigr)^T = M_\alpha(x^{-1})^T.
+\]
+Hence, for every $t \ge 1$, taking the transpose of the scalar $v^T J_4 M_\alpha^{\mathrm{odd}}(x)^t v$ and using $J_4^T = J_4$, $J_4^2 = I_4$:
+\[
+  v^T J_4 M_\alpha^{\mathrm{odd}}(x)^t v = v^T J_4 \bigl(M_\alpha(x^{-1})^t\bigr)^T v = v^T M_\alpha(x^{-1})^t J_4 v = (J_4 v)^T J_4 M_\alpha(x^{-1})^t (J_4 v).
+\]
+Extracting $[x^0]$ (which is invariant under $x \mapsto x^{-1}$) yields $Q_t^{\mathrm{odd}}(v) = Q_t(J_4 v)$. Since $J_4$ swaps $a_0 \leftrightarrow b_0$ and $a_1 \leftrightarrow b_1$ (hence $A \leftrightarrow B$), and both $AB$ and $\gamma(v) = A^2 + \alpha AB + B^2$ are symmetric in $(A,B)$, (i) follows immediately once (ii) is proved.
+
+\emph{Step 2: Characteristic polynomial and adjugate.} Direct computation over $\F_2[\alpha][x,x^{-1}]$ yields
+\[
+  D(x,z) := \det\bigl(I_4 + z M_\alpha(x)\bigr) = 1 + \alpha^2 s z + s^2 z^2 + \alpha^2 s z^3 + z^4 = (1+z^2)^2\bigl(1 + \alpha^2 u s + u^2 s^2\bigr),
+\]
+where $u := z / (1+z^2) \in \F_2[[z]]$. Likewise, the numerator $N(x,z;v) := v^T J_4 \operatorname{adj}(I_4 + z M_\alpha(x)) v$ over $\F_2[\alpha][x,x^{-1},z]$ simplifies to
+\[
+  N(x,z;v) = \alpha^2 AB\,(z + s z^2 + z^3) + \alpha a_0 a_1 s^2 z^2 + \alpha\bigl((p_0 x^{-1} + p_1 x)z + (p_1 x^{-1} + p_0 x)z^3\bigr),
+\]
+where $p_0 = a_0^2 + b_0^2 + a_0 a_1 + \alpha A b_0$ and $p_1 = a_1^2 + b_1^2 + a_0 a_1 + \alpha A b_1$ satisfy $p_0 + p_1 = A^2 + \alpha AB + B^2 = \gamma(v)$.
+
+\emph{Step 3: Constant-term extraction and dyadic telescoping.} Because $D(x,z) = D(x^{-1},z)$ and we work in characteristic $2$, $[x^0](f(x)/D) = [x^0](f(x^{-1})/D)$ for every $f \in \F_2[\alpha][x,x^{-1}]$. Consequently:
+\begin{itemize}
+  \item $[x^0](s/D) = [x^0]((x+x^{-1})/D) = 0$ and $[x^0](s^2/D) = [x^0]((x^2+x^{-2})/D) = 0$;
+  \item $[x^0]((p_0 x^{-1} + p_1 x)/D) = [x^0]((p_1 x^{-1} + p_0 x)/D) = (p_0 + p_1)[x^0](x/D) = \gamma(v)[x^0](x/D)$.
+\end{itemize}
+Therefore the generating series $\Phi(z;v) := \sum_{t=0}^\infty Q_t(v) z^t = [x^0](N(x,z;v)/D(x,z))$ reduces to
+\[
+  \Phi(z;v) = \alpha^2 AB\,(z+z^3)\,[x^0]\!\left(\frac{1}{D(x,z)}\right) + \alpha\gamma(v)\,(z+z^3)\,[x^0]\!\left(\frac{x}{D(x,z)}\right).
+\]
+Expand $R(y) := (1 + \alpha^2 y + y^2)^{-1} = \sum_{m=0}^\infty r_m(\alpha) y^m \in \F_2[\alpha][[y]]$ at $y = u s$:
+\begin{itemize}
+  \item For every $m \ge 1$, $[x^0](s^m) = 0$ in $\F_2$ (odd $m$ is zero; even $m=2r$ gives $\binom{2r}{r} = 2\binom{2r-1}{r-1} \equiv 0 \pmod 2$). Thus $[x^0](1/D) = (1+z^2)^{-2}$, so the first term is $\alpha^2 AB \frac{z+z^3}{(1+z^2)^2} = \alpha^2 AB \frac{z}{1+z^2} = \alpha^2 AB \sum_{m=0}^\infty z^{2m+1}$.
+  \item For $m \ge 0$, $[x^0](x s^m)$ vanishes for even $m$, and for odd $m = 2r+1$ equals $\binom{2r+1}{r} \pmod 2$. By Kummer's theorem, $\binom{2r+1}{r}$ is odd if and only if adding $r$ and $r+1$ in binary produces no carries, which holds if and only if $r = 2^{j-1}-1$ ($m = 2^j - 1$) for some $j \ge 1$.
+  \item Over $\F_2[\alpha][[y]]$,
+  \[
+    \sum_{m=0}^\infty r_m(\alpha) y^m = \frac{1 + \alpha^2 y + y^2}{(1 + \alpha^2 y + y^2)^2} = \frac{1 + \alpha^2 y + y^2}{1 + \alpha^4 y^2 + y^4}.
+  \]
+  Extracting odd powers of $y$ gives $r_{2m+1}(\alpha) = \alpha^2 r_m(\alpha^2)$ for all $m \ge 0$. Since $r_0 = 1$, induction on $j \ge 1$ yields $r_{2^j - 1}(\alpha) = \alpha^{2^{j+1}-2}$.
+\end{itemize}
+Using $(z+z^3)/(1+z^2)^2 = u$ and $(1+z^2)^{2^j} = 1 + z^{2^{j+1}}$ in $\F_2[[z]]$, the second term becomes
+\[
+  \alpha\gamma(v)\,u \sum_{j=1}^\infty \alpha^{2^{j+1}-2} u^{2^j - 1} = \gamma(v) \sum_{j=1}^\infty \alpha^{2^{j+1}-1} \frac{z^{2^j}}{1+z^{2^{j+1}}} = \gamma(v) \sum_{j=1}^\infty \alpha^{2^{j+1}-1} \sum_{\substack{n \ge 1 \\ v_2(n) = j-1}} z^{2n}.
+\]
+The inner sums have pairwise disjoint supports in $z^{2n}$, proving (ii).
+\end{proof}
+
+\begin{lemma}[Universal non-vanishing on all contiguous $k$-qubit regions]\label{lem:straddle_nonvanish}
+Assume $\alpha \in \F_{2^k}^\times$ is normal over $\F_2$ with $\Tr(\alpha^{-1})=1$. Let $P \neq I$ be any nontrivial Pauli string supported on any contiguous $k$-qubit interval $A = [j, j+k-1]$ of the $N = kL$ ring (within a single block or straddling an even or odd block boundary). Let $v_P = (a_0, b_0, a_1, b_1) \in \F_{2^k}^4$ be its phase-space coordinates on the pair of adjacent blocks containing $A$. Then:
+\begin{enumerate}
+  \item[\emph{(i)}] $\gamma(v_P) = (a_0+a_1)^2 + \alpha(a_0+a_1)(b_0+b_1) + (b_0+b_1)^2 \neq 0$;
+  \item[\emph{(ii)}] there exists $r_0 \in \{0, 1, \dots, k-1\}$ such that $\Tr\!\bigl(\alpha^{2^{r_0+2}-1}\gamma(v_P)\bigr) = 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(i) Let $r = j \bmod k \in \{0,\dots,k-1\}$. If $r = 0$, then $A$ lies inside a single block, so $(a_1,b_1) = (0,0)$ and $(A,B) = (a_0,b_0) \neq (0,0)$. If $1 \le r \le k-1$, then $A$ occupies qubits $\{r,\dots,k-1\}$ of the left block and qubits $\{0,\dots,r-1\}$ of the right block, so
+\[
+  a_0, b_0 \in W_1 := \operatorname{span}_{\F_2}\{e_r,\dots,e_{k-1}\}, \qquad a_1, b_1 \in W_2 := \operatorname{span}_{\F_2}\{e_0,\dots,e_{r-1}\}.
+\]
+Since $\{e_0,\dots,e_{k-1}\}$ is an $\F_2$-basis of $\F_{2^k}$, we have $W_1 \cap W_2 = \{0\}$. Hence $A = a_0+a_1 = 0 \iff a_0 = a_1 = 0$, and $B = b_0+b_1 = 0 \iff b_0 = b_1 = 0$. Since $P \neq I$, $(A,B) \neq (0,0)$. If $B = 0$, then $\gamma(v_P) = A^2 \neq 0$. If $B \neq 0$, write $w = A/(\alpha B)$; then $\gamma(v_P) = 0 \iff w^2 + w + \alpha^{-2} = 0$, which by taking $\Tr$ implies $0 = \Tr(w^2+w) = \Tr(\alpha^{-2}) = \Tr(\alpha^{-1}) = 1$, a contradiction. Thus $\gamma(v_P) \neq 0$.
+
+(ii) As $r$ runs over $\{0,\dots,k-1\}$, $\alpha^{2^{r+2}-1} = \alpha^{-1}\alpha^{2^{r+2}}$ runs over the entire set $\alpha^{-1}\{\alpha, \alpha^2, \dots, \alpha^{2^{k-1}}\}$. Because $\alpha$ is normal and multiplication by $\alpha^{-1}\gamma(v_P) \neq 0$ is an $\F_2$-linear automorphism of $\F_{2^k}$, the set $\{\alpha^{2^{r+2}-1}\gamma(v_P) : 0 \le r < k\}$ is an $\F_2$-basis of $\F_{2^k}$. Since $\Tr : \F_{2^k} \to \F_2$ is nonzero, it cannot vanish on an entire basis.
+\end{proof}
+
+\section{Ultrametric Cliques, Open-Ball Strong ETH, and $k$-Local Charge Exclusion}
+
+\begin{theorem}[$O_k(L^{-1/(2k)})$ all-eigenstate thermalization at $U_L(V_\alpha)$]\label{thm:clifford_k}
+Let $k \ge 1$ with $k \neq 3$, and let $\alpha \in \F_{2^k}^\times$ be normal with $\Tr(\alpha^{-1})=1$ (in particular, any $k = 2^m$ via Lemma~\ref{lem:normal_alpha}(a)). Let $L \ge 6$ be even, $N = kL$, and set
+\[
+  M := \left\lfloor \frac{1}{k}\log_2\!\left(\frac{2^k-1}{2^k}\cdot\frac{L-2}{4} + 1\right)\right\rfloor \ge 0.
+\]
+Then for \emph{every} eigenstate $|\psi\rangle$ of $U_L(V_\alpha)$, \emph{every} contiguous $k$-qubit interval $A = [j, j+k-1]$ ($0 \le j < N$), and \emph{every} nontrivial Pauli string $P \in \mathcal{P}_A \setminus \{I\}$:
+\[
+  \bigl|\langle \psi | P | \psi \rangle\bigr| \le 2^{-M/2}, \qquad \bigl\|\rho_A(|\psi\rangle) - 2^{-k}I_{2^k}\bigr\|_1 \le \sqrt{4^k-1}\cdot 2^{-M/2} = O_k\!\left(L^{-1/(2k)}\right).
+\]
+\end{theorem}
+
+\begin{proof}
+Fix $P \in \mathcal{P}_A \setminus \{I\}$ and choose $r_0 \in \{0,\dots,k-1\}$ by Lemma~\ref{lem:straddle_nonvanish}(ii). Define the $2$-adic ultrametric time set
+\[
+  S_{r_0}(M) := \left\{ 2^{r_0+1} \sum_{m=0}^{M-1} d_m 2^{km} \;:\; (d_0,\dots,d_{M-1}) \in \{0,1\}^M \right\}.
+\]
+Then $|S_{r_0}(M)| = 2^M$ and
+\[
+  T_{\max}(r_0, M) := \max S_{r_0}(M) = 2^{r_0+1}\frac{2^{kM}-1}{2^k-1} \le 2^k \frac{2^{kM}-1}{2^k-1} \le \frac{L-2}{4}.
+\]
+Under Heisenberg evolution $P(t) := U_L(V_\alpha)^{\dagger t} P U_L(V_\alpha)^t$, a $2$-block operator expands by at most $4t+2$ blocks in $t$ Floquet steps; since $4 T_{\max} + 2 \le L$, there is no light-cone wrap-around on the $L$-block ring for any $0 \le t \le T_{\max}$. For any $t > t'$ in $S_{r_0}(M)$, let $m_0 = \min\{m : d_m \neq d'_m\}$; then $t - t' = 2^{r_0 + 1 + km_0} \cdot (\text{odd})$, so $v_2((t-t')/2) = r_0 + km_0 \equiv r_0 \pmod k$. By Theorem~\ref{thm:2adic_law} and invariance of anticommutation under $U \leftrightarrow U^\dagger$,
+\[
+  c_P(t - t') = \Tr\!\bigl(\alpha^{2^{r_0+2}-1}\gamma(v_P)\bigr) = 1 \implies \{P(t), P(t')\} = 0.
+\]
+Hence the Ces\`aro average $A_P := 2^{-M}\sum_{t \in S_{r_0}(M)} P(t)$ satisfies $A_P^2 = 2^{-2M}\cdot 2^M I = 2^{-M} I$, so $\|A_P\|_\op = 2^{-M/2}$. For any eigenstate $|\psi\rangle$ of $U_L(V_\alpha)$, $\langle\psi|P(t)|\psi\rangle = \langle\psi|P|\psi\rangle$, giving $|\langle\psi|P|\psi\rangle| = |\langle\psi|A_P|\psi\rangle| \le 2^{-M/2}$. Finally, Cauchy--Schwarz gives $\|\rho_A - 2^{-k}I_{2^k}\|_1 \le 2^{k/2}\|\rho_A - 2^{-k}I_{2^k}\|_2 = \bigl(\sum_{P \in \mathcal{P}_A\setminus\{I\}} |\langle\psi|P|\psi\rangle|^2\bigr)^{1/2} \le \sqrt{4^k-1}\cdot 2^{-M/2}$.
+\end{proof}
+
+\begin{theorem}[Arbitrary-$k$-site open-ball Strong ETH and volume-law entanglement floor]\label{thm:open_ball}
+Let $k \ge 1$ ($k \neq 3$; for $k=3$, embed every $3$-qubit interval inside a $4$-qubit interval using $K=4$) and let $\varepsilon \in (0,1)$. Set
+\begin{align*}
+  M &:= \left\lceil 2\log_2\!\left(\frac{2\sqrt{4^k-1}}{\varepsilon}\right)\right\rceil, &
+  T &:= 2^k\frac{2^{kM}-1}{2^k-1}, \\
+  L_{\min} &:= 4T + 2, &
+  \delta(k,\varepsilon) &:= \frac{\varepsilon}{4\sqrt{4^k-1}\,(2T^2+3T)}.
+\end{align*}
+For every even $L \ge L_{\min}$ ($N = kL$ qubits) and \emph{every} spatially disordered brickwork Floquet circuit $\widetilde{U}_L = \widetilde{U}_2 \widetilde{U}_1$ whose local $2k$-qubit gates $\{V_b \in U(2^{2k})\}$ satisfy $\sup_b \|V_b - V_\alpha\|_\op < \delta(k,\varepsilon)$, \emph{every} eigenstate $|\psi\rangle$ of $\widetilde{U}_L$ and \emph{every} contiguous $k$-qubit interval $A = [j, j+k-1]$ satisfy:
+\begin{enumerate}
+  \item[\emph{(1)}] $\bigl\|\rho_A(|\psi\rangle) - 2^{-k}I_{2^k}\bigr\|_1 < \varepsilon$;
+  \item[\emph{(2)}] $S\bigl(\rho_A(|\psi\rangle)\bigr) > k - \frac{\varepsilon}{2}\log_2(2^k-1) - H_2\!\left(\frac{\varepsilon}{2}\right)$ bits, where $H_2(\tau) = -\tau\log_2\tau - (1-\tau)\log_2(1-\tau)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any $P \in \mathcal{P}_A \setminus \{I\}$ and any $t \ge 1$, the backward causal cone of $P(t) = \widetilde{U}_L^{\dagger t} P \widetilde{U}_L^t$ contains exactly $2t^2 + t$ two-block gates if $A$ lies in a single block or straddles an odd boundary, and $2t^2 + 3t$ two-block gates if $A$ straddles an even boundary; in all cases $N_{\mathrm{cone}}(t) \le 2t^2 + 3t$. By unitary telescoping (each gate appears once in $\widetilde{U}_L^t$ and once in $\widetilde{U}_L^{\dagger t}$),
+\[
+  \bigl\|\widetilde{U}_L^{\dagger t} P \widetilde{U}_L^t - U_L(V_\alpha)^{\dagger t} P U_L(V_\alpha)^t\bigr\|_\op \le 2(2t^2+3t)\sup_b \|V_b - V_\alpha\|_\op < 2(2T^2+3T)\delta(k,\varepsilon) = \frac{\varepsilon}{2\sqrt{4^k-1}}
+\]
+for every $t \in S_{r_0}(M) \subset [0, T]$. Averaging over $S_{r_0}(M)$ and applying Theorem~\ref{thm:clifford_k} gives
+\[
+  \bigl|\langle \psi | P | \psi \rangle\bigr| \le \|\widetilde{A}_P\|_\op \le \|A_P\|_\op + \|\widetilde{A}_P - A_P\|_\op < 2^{-M/2} + \frac{\varepsilon}{2\sqrt{4^k-1}} \le \frac{\varepsilon}{\sqrt{4^k-1}}.
+\]
+Summing squares over the $4^k-1$ nontrivial Paulis on $A$ yields (1). Part (2) follows directly from (1) by the Audenaert--Fannes continuity inequality for von Neumann entropy with $\tau = \frac{1}{2}\|\rho_A - 2^{-k}I_{2^k}\|_1 < \varepsilon/2 < 1/2$.
+\end{proof}
+
+\begin{theorem}[Unconditional open-ball exclusion of all $k$-local conserved operators]\label{thm:no_klocal_charge}
+Let $k \ge 1$ ($k \neq 3$, or embed $k=3$ into $K=4$), let $L \ge L_{\min}(k, \frac{1}{8k})$ be even ($N = kL$), and let $\widetilde{U}_L$ lie in the Theorem~\ref{thm:open_ball} open ball $\sup_b \|V_b - V_\alpha\|_\op < \delta\!\left(k, \frac{1}{8k}\right)$. Then \emph{no} nonzero traceless $k$-local Hermitian operator $H_k$ (i.e., any nonzero linear combination of nontrivial Pauli strings of diameter $\le k$) commutes with $\widetilde{U}_L$.
+\end{theorem}
+
+\begin{proof}
+Since $N \ge 2k$, every nontrivial Pauli string $P$ of diameter $\le k$ has a unique leftmost support site $j(P) \in \{0,\dots,N-1\}$ along its shortest arc. Grouping by $j(P)$ gives the unique canonical decomposition $H_k = \sum_{j=0}^{N-1} h_j$, where each $h_j$ is traceless, supported on $A_j = [j, j+k-1]$, and acts nontrivially on qubit $j$. For each $j$, let $\widetilde{h}_j$ be the sum of all Pauli strings in $H_k$ supported inside $A_j$. Then $h_j = \widetilde{h}_j - \mathcal{E}_j(\widetilde{h}_j)$, where $\mathcal{E}_j(X) = \frac{1}{2}I_j \otimes \Tr_j(X)$ is the unital CPTP depolarizing map on qubit $j$. Since $\|\mathcal{E}_j(X)\|_\op \le \|X\|_\op$, the triangle inequality gives
+\[
+  \|h_j\|_\op \le \|\widetilde{h}_j\|_\op + \|\mathcal{E}_j(\widetilde{h}_j)\|_\op \le 2\|\widetilde{h}_j\|_\op \implies \|\widetilde{h}_j\|_\op \ge \frac{1}{2}\|h_j\|_\op.
+\]
+For each offset $r \in \{0,1,\dots,2k-1\}$, partition the ring into alternating $k$-qubit blocks $B_m^{(r)} = [r+2mk, r+(2m+1)k-1]$ and $k$-qubit gaps $C_m^{(r)}$ ($m = 0,\dots,L/2-1$). Let $|\phi_m^+\rangle$ (resp.\ $|\phi_m^-\rangle$) be an eigenstate of $\widetilde{h}_{r+2mk}$ attaining $\lambda_{\max}(\widetilde{h}_{r+2mk})$ (resp.\ $\lambda_{\min}(\widetilde{h}_{r+2mk})$), and define $\rho_\pm^{(r)} := \bigotimes_{m=0}^{L/2-1}\bigl(|\phi_m^\pm\rangle\langle\phi_m^\pm|_{B_m^{(r)}} \otimes 2^{-k}I_{C_m^{(r)}}\bigr)$. Every Pauli string of diameter $\le k$ not contained in some $B_m^{(r)}$ must intersect at least one gap $C_m^{(r)}$ (since distinct $B_m^{(r)}$'s are separated by $k$-qubit gaps) and therefore has zero expectation in $\rho_\pm^{(r)}$. Hence
+\[
+  2\|H_k\|_\op \ge \Tr(H_k \rho_+^{(r)}) - \Tr(H_k \rho_-^{(r)}) = \sum_{m=0}^{L/2-1}\bigl(\lambda_{\max}(\widetilde{h}_{r+2mk}) - \lambda_{\min}(\widetilde{h}_{r+2mk})\bigr) \ge \sum_{m=0}^{L/2-1}\|\widetilde{h}_{r+2mk}\|_\op.
+\]
+Summing over all $2k$ offsets $r \in \{0,\dots,2k-1\}$ yields the universal lower bound
+\[
+  4k\|H_k\|_\op \ge \sum_{j=0}^{N-1}\|\widetilde{h}_j\|_\op \ge \frac{1}{2}\sum_{j=0}^{N-1}\|h_j\|_\op \implies \|H_k\|_\op \ge \frac{1}{8k}\sum_{j=0}^{N-1}\|h_j\|_\op.
+\]
+Now suppose $[\widetilde{U}_L, H_k] = 0$. Then $\widetilde{U}_L$ and $H_k$ share a complete orthonormal eigenbasis $\{|\psi_n\rangle\}_{n=1}^{2^N}$. By Theorem~\ref{thm:open_ball}(1) with $\varepsilon = 1/(8k)$,
+\[
+  \|H_k\|_\op = \max_n \bigl|\langle \psi_n | H_k | \psi_n \rangle\bigr| \le \max_n \sum_{j=0}^{N-1}\|h_j\|_\op \bigl\|\rho_{A_j}(|\psi_n\rangle) - 2^{-k}I_{2^k}\bigr\|_1 < \frac{1}{8k}\sum_{j=0}^{N-1}\|h_j\|_\op,
+\]
+contradicting the lower bound since $H_k \neq 0$ implies $\sum_{j=0}^{N-1}\|h_j\|_\op > 0$.
+\end{proof}
+
+\begin{table}[h]
+\centering
+\caption{Explicit certified open-ball parameters from Theorems~\ref{thm:open_ball} and~\ref{thm:no_klocal_charge}.}
+\label{tab:benchmarks}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Target Regime & $k$ & $\varepsilon$ & $M$ (clique $2^M$) & $L_{\min}$ & $\delta(k,\varepsilon)$ & $S(\rho_A)$ floor (bits) \\
+\midrule
+$1$-site Strong ETH & $1$ & $0.01$ & $17$ ($2^{17}$) & $1.05\times 10^6$ & $1.05\times 10^{-14}$ & $\ge 0.9546 / 1$ \\
+$2$-site + no $2$-local $H_2$ & $2$ & $1/16$ & $14$ ($2^{14}$) & $1.43\times 10^9$ & $1.58\times 10^{-20}$ & $\ge 1.7498 / 2$ \\
+$2$-site high-precision & $2$ & $0.01$ & $20$ ($2^{20}$) & $5.86\times 10^{12}$ & $1.50\times 10^{-28}$ & $\ge 1.9467 / 2$ \\
+$4$-site + no $4$-local $H_4$ & $4$ & $1/32$ & $20$ ($2^{20}$) & $5.16\times 10^{24}$ & $1.47\times 10^{-52}$ & $\ge 3.8228 / 4$ \\
+$4$-site high-precision & $4$ & $0.01$ & $24$ ($2^{24}$) & $3.38\times 10^{29}$ & $1.10\times 10^{-62}$ & $\ge 3.9351 / 4$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Algebraic Proof of the Line Parity Lemma and $Sp(2)$ Clique Wall}
+
+We now prove why $1$-qubit-per-site palindromic Clifford QCAs cannot achieve unbounded infinite-line cliques, resolving the Line Parity Lemma observed numerically for $Sp(2)$ QCAs.
+
+\begin{theorem}[Palindromic constant-term homomorphism and $Sp(2)$ clique wall]\label{thm:sp2_wall}
+Let $r \ge 1$ and let $M(x) \in Sp(2r, \F_2[x,x^{-1}])$ be any spatially palindromic Clifford QCA transfer matrix, i.e., $M(x) = M(x^{-1})$. Set $M_0 := [x^0] M(x) \in Sp(2r, \F_2)$ and $d := \operatorname{ord}(M_0) < \infty$. Then:
+\begin{enumerate}
+  \item[\emph{(1)}] For every integer $t \ge 0$, $[x^0]\bigl(M(x)^t\bigr) = M_0^t$, and for every single-site Pauli $v \in \F_2^{2r}$,
+  \[
+    c_\infty(t) := [x^0]\bigl(v^T J_{2r} M(x)^t v\bigr) = v^T J_{2r} M_0^t v.
+  \]
+  In particular, $c_\infty(dn) = 0$ for all $n \ge 1$, so every pairwise-anticommuting clique in $\{P(t) : t \ge 0\}$ has size at most $d$.
+  \item[\emph{(2)}] For $r = 1$ ($Sp(2,\F_2) = SL(2,\F_2) \cong S_3$), let $t_0 := [x^0]\Tr M(x) \in \F_2$:
+  \begin{itemize}
+    \item If $t_0 = 0$, then $M_0^2 = I_2$, so $c_\infty(2n) \equiv 0$ for all $n \ge 1$ \emph{(Line Parity Lemma)} and the maximum clique size is $\le 2$.
+    \item If $t_0 = 1$, then $M_0^3 = I_2$, so $c_\infty(3n) \equiv 0$ for all $n \ge 1$ and the maximum clique size is $\le 3$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+The subring of palindromic Laurent polynomials in $\F_2[x,x^{-1}]$ is $\F_2[s]$, where $s = x + x^{-1}$. For any two palindromes $f, g \in \F_2[s]$,
+\[
+  [x^0](fg) = f_0 g_0 + \sum_{m \ge 1}(f_m g_{-m} + f_{-m} g_m) = f_0 g_0 + 2\sum_{m \ge 1} f_m g_m \equiv f_0 g_0 \pmod 2.
+\]
+Hence $[x^0] : \F_2[s] \to \F_2$ is a ring homomorphism (equivalently, evaluation at $s = 0$). Applying this homomorphism entrywise to $M(x) \in Sp(2r, \F_2[s])$ gives $[x^0](M(x)^t) = M_0^t$ and $M_0^T J_{2r} M_0 = J_{2r}$, so $M_0 \in Sp(2r,\F_2)$ has finite order $d$. For all $n \ge 1$, $c_\infty(dn) = v^T J_{2r} M_0^{dn} v = v^T J_{2r} v = 0$ in $\F_2$. By the pigeonhole principle, among any $d+1$ times, two are congruent modulo $d$, so their difference is a multiple of $d$ and they commute, proving (1). For $r=1$, every element of $SL(2,\F_2) \cong S_3$ has order $1$ or $2$ when $\Tr(M_0) = 0$, and order $3$ when $\Tr(M_0) = 1$, proving (2).
+\end{proof}
+
+\begin{remark}[Structural mechanism]
+Theorem~\ref{thm:sp2_wall} pinpoints exactly why two-layer brickwork circuits $M_\alpha(x)$ break the $Sp(2)$ wall: the alternating even/odd bond layers break entrywise palindromicity ($M_\alpha(x) \neq M_\alpha(x^{-1})$), leaving asymmetric $x$ vs.\ $x^{-1}$ terms $p_0 x^{-1} + p_1 x$ in the adjugate $N(x,z;v)$ whose constant-term projection couples to the Kummer-carry odd binomial coefficients $[x^0](x s^{2^j-1}) = 1$, generating the $2$-adic valuation law and unbounded ultrametric cliques $2^M \asymp L^{1/k}$.
+\end{remark}
+
+\end{document}
