@@ -284,3 +284,47 @@ Then a has a chain step **iff** one of the ≤ |S| steps s_e := 2^e·M (for 0 �
 - So m | 2^r − 1, and M := 2^R − 1 works for any R that is a multiple of r.
 - r comes from BKM's effective construction: the power of 2 needed to make the group extension synchronising.
 - **Status:** the test is fully effective given r. It is one-sided for any trial R: a chain found certifies non-thermality on 2^J rings, and no chain among s_e = 2^e(2^R − 1) certifies thermality once r | R.
+
+## 10. PARTIAL STRONG ETH THEOREM (translation-invariant, all ring sizes, bounded width)
+
+**Circuit.** The 4-layer TI Clifford circuit `code/clifford_eth/circuits/four_layer_window5_circuit.pkl` (clifford-eth-results).
+Nearest-neighbour brickwork with 2 qubits per cell; characteristic polynomial
+t^4 + (y^2+y+1+y^{-2})t^3 + (y^3+y^{-3})t^2 + (y^2+1+y^{-1}+y^{-2})t + 1.
+
+> **Theorem.** For every ring of L = 2n sites (n cells, n of either parity, n ≥ n_0), every eigenbasis of U_L,
+> every pair of eigenvectors ψ, ψ′ (degenerate included), and every observable O supported on ≤ 5 consecutive sites:
+>     |<ψ|O|ψ′> − δ_{ψψ′} tr(O)/2^5| ≤ C ||O|| (log L)^{−1/2}.
+> The width 5 is sharp: XIYYZY at offset 1 (6 sites) has, on every ring of 2^a cells, an eigenvector with <O> ≥ 1/4.
+
+**Proof.**
+1. **Descent structure** (program.md "NEW IDEA 2", Dec 12).
+   - The Cartier descent map D_0 on the radius-12 box has Fitting part V_inv of dimension 9, on which D_0 has period 4.
+   - Exhaustive enumeration of the 2^9 states of V_inv (pump3p.py; **re-run today: 254 proved pumping, 1 chain state, 256 unphysical, 0 unresolved**).
+   - So every physical V_inv state outside the chain set Q has a **pumping clique** on the infinite line:
+     times 4·2^{i0}·k·2^{jL′} (j < J), L′ ∈ {4, 8}, pairwise anticommuting for all J.
+   - This uses D_0^{L′} = id on V_inv, since 4 | L′.
+2. **Every Pauli of width ≤ 5 lands outside Q** (win5.py, exact automaton computation).
+   - All 1,536 strings (widths 1–5, both site offsets) reach a period-4 D_0-cycle.
+   - Every cycle state lies in the box: max |exponent| = 6 ≤ 12.
+   - At every level i up to the cycle there is a witness with c(4·2^i k) = 1. None is a chain string.
+   - *Control* (win6.py): width 6 returns exactly XIYYZY@1, XXZXIX@1, YXIYYZ@1, matching program.md T5.
+3. **Transplant to all rings** (§4 / program.md transplant lemma).
+   - The clique times lie in [0, W] with W ≍ L/(2ρ), and the clique has size J ≍ log L / L′.
+   - Inside the light cone, the ring commutation equals the line commutation, for any parity of n.
+   - The averaging identity <ψ|P|ψ′> = Σ_t w_t e^{−iθt}<ψ|U^{−t}PU^t|ψ′> holds for *any* finite time set with Σ w_t = 1 (no period needed).
+   - With uniform weights on the clique and the anticommuting-family bound ||Σ c_j Q_j|| ≤ √2 ||c||_2 (complex coefficients):
+     |<ψ|P|ψ′>| ≤ √(2/J) for every non-identity Pauli P on ≤ 5 sites.
+4. **From Paulis to observables.** Expand O = Σ_P c_P P with Σ_P |c_P| ≤ 2^5 ||O|| (Cauchy–Schwarz on 4^5 coefficients). ∎
+5. **Sharpness.** XIYYZY@1 satisfies c(4k) = 0 on the line (closed automaton, 13,350 states, iso4.py).
+   - On 2^a rings, the isotropic-group bound with p = 4 gives <O> ≥ 1/4 (program.md T5, ring checks L = 32–256).
+   - More generally, the no-go (§7–8) guarantees failure at some finite width for *every* TI Clifford circuit.
+
+**What this is.**
+- A translation-invariant, strictly local Floquet circuit with Strong ETH, in Tsuji's every-eigenvector-of-every-eigenbasis sense, for all observables on ≤ 5 sites.
+- It holds on every large ring size, is unconditional, and has an explicit rate.
+- It cannot be extended to all widths (no-go), and the width is sharp for this circuit.
+
+**Trust points.**
+- The contraction lemma (descended states enter the box) is checked here for the cycle states only.
+- The pumping-clique proof is a finite enumeration in the repo's own code.
+- The non-thermal side at width 6 relies on program.md's sign/Bounded-Exceptions analysis. It is not needed for the positive theorem.
