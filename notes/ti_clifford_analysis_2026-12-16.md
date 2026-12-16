@@ -85,3 +85,18 @@ states, finite times" (Vikram, arXiv:2503.07729).
 
 **Status:** the TI Strong ETH route via Clifford dynamics is closed except by proving pseudo-randomness;
 the non-Clifford TI route has no handle.
+
+## 4. CORRECTION (same day, after reading `clifford-eth-results` and Tsuji arXiv:2611.22391)
+
+- Thm A is already in the repo: `clifford_theory_summary.md` (Dec 15), "theta-based theory". Today's version is a re-derivation.
+- The conclusion of section 3 is **wrong as stated**. Pseudo-randomness of the 2^a-ring sequences does not need a new method.
+  The infinite-chain sequence is 2-automatic, and the Byszewski–Konieczny–Müllner structure theorem splits it into
+  a structured part (periodic + forward/backward synchronising) and a highly Gowers-uniform part. The Dec 15 summary already
+  uses this to get "theta/P -> 0 unless Bohr-degenerate", at rate 2^{-c sqrt(log P)}, on 2^a rings, complete modulo write-up.
+- Thms D and E stay valid. What they rule out is the *sparse-ANF / Gelfond* route specifically, not every structured proof.
+- Tsuji (arXiv:2611.22391) proves strong ETH for every eigenstate and every observable on ell sites, with bound
+  2 sqrt(D)/(D+1) * sqrt(4^ell - 1) * ||O||, i.e. O(2^{-L/2}).
+  It uses Singer-cycle brickwork circuits whose gate coefficients depend on L. It is not translation invariant, and the paper
+  names the TI case as open. It is uniform over all bounded-support observables (the Pauli bound holds for every string).
+  A snake embedding makes it d-dimensional as well, since the bound depends only on support size.
+  This supersedes 40c90b2 (fixed observable, no rate).
