@@ -521,3 +521,36 @@ The 4-layer circuit gives (17, 1). Restricted to Hermitian-symmetric states this
    - Dilation y → y^2 is not an automorphism. Coarse-graining only relabels widths.
 
 **Status.** (Q2) ⇔ "random deep TI Clifford circuits have no short chain strings". The only surviving route needs conditional mixing of conjugators within a fixed characteristic polynomial. That is a new random-matrix-over-F2[y^±] question; no existing tool settles it.
+
+## 18. NEW IDEA: the descent map is the Cartier–Manin operator of the spectral curve
+
+**Identification.** Let Q(y, t) := det(I − tM(y)) (the reciprocal characteristic polynomial) and X: Q = 0 the **spectral curve** of the circuit.
+- For a local Pauli v, its whole commutation data is one rational function:
+    Σ_n B_n(y) t^n = v^*J(I − tM)^{−1}v = P_v(y, t)/Q(y, t),  with P_v = v^*J adj(I − tM) v.
+- Attach the differential η_v := (P_v/Q)·dy/y (up to the standard normalisation dt/∂_yQ). Then:
+  - **the descent map is the Cartier operator.** Our D acts on numerators by P ↦ Λ(P·Q), with denominator Q kept. This is exactly the Stöhr–Voloch / Hasse–Witt formula C(P/Q) = Λ(P·Q^{p−1})/Q for p = 2. Here Λ keeps the exponents ≡ 0 mod p and divides them by p, in the variables (y, t).
+  - **the constant term in y is a residue at y = 0:** CT_y ↔ Res_{y=0}.
+  - **the numerator space is the space of differentials.** For a Newton-polygon-nondegenerate Q, Baker's theorem identifies the numerators supported on interior lattice points with H^0(X̃, Ω^1). With the log poles of dy/y at y ∈ {0, ∞}, one gets H^0(X̃, Ω^1(log D)), D = the places over y = 0, ∞.
+
+**Consequences (classical Cartier theory, p = 2).**
+- V_inv = the Cartier-semisimple part of these differentials. Over F̄2 it is spanned by **logarithmic differentials** d log f with div f ∈ 2·Div, i.e. it is ≅ **J_D[2](F̄2) ⊗ F̄2**, the 2-torsion of the generalized Jacobian (modulus D).
+- So dim V_inv = the 2-rank of J_D, which is ≤ g + #D − 1 and = that for an ordinary curve.
+- The universal vector z (program.md log-derivative lemma: D_odd ∈ K) is d log of the curve equation itself.
+- **Chains become a Jacobian statement:**
+  > v chains ⇔ the 2-torsion class of η_v (its Cartier-semisimple part) lies in the residue-free invariant part K ∩ V_inv (generically = ⟨d log Q⟩).
+
+**Numerical check (genus.py; genus bound g = #interior lattice points of the Newton polygon of Q).** Depth-16 pairs (g, dim V_inv):
+(19, 21), (21, 21), (25, 25), (25, 28), (27, 32), (29, 34), (39, 44), (51, 49), (59, 62).
+- dim V_inv tracks g to within the boundary term (+0…5), as predicted for ordinary curves plus log poles.
+- Shallow, degenerate circuits deviate. Those are the non-ordinary or Newton-degenerate cases, matching §14–15 (collapsed range = degenerate Newton polygon).
+
+**What (Q1)/(Q2) become.**
+- **(Q1)** = random spectral curves are **ordinary** (2-rank = g) and have no extra residue-free Cartier-invariant log forms. This is arithmetic statistics of curves over F2: ordinarity of random curves is a standard object.
+- **(Q2)** = the quadratic map v ↦ [η_v] ∈ J_D[2] ⊗ F̄2 does not send short nonzero strings into ⟨d log Q⟩.
+  - Structural remark: v ↦ P_v is a **quadratic form valued in differentials**. Over F2, quadratic refinements of the Weil pairing on J[2] are **theta characteristics**.
+  - Working hypothesis (to test): the class of η_v is a theta-characteristic-type invariant of the pair (curve, Lagrangian data of v). Chain strings are those whose associated theta characteristic is the canonical one.
+
+**Next.**
+1. Make the identification a theorem: the Stöhr–Voloch formula with the dy/y log poles, and the Baker basis for nondegenerate Newton polygons.
+2. Test the theta-characteristic hypothesis: compute [η_v] in an explicit basis of Cartier-fixed log forms for short strings.
+3. If (2) holds, (Q2) reduces to a statement about theta characteristics of random plane curves over F2, where equidistribution tools exist.
