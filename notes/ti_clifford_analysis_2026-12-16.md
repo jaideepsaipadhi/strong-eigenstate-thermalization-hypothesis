@@ -1920,3 +1920,18 @@ Interpretation: with the shifts [1,0], [−1,0], only qubit 0 is displaced betwe
 Constraint for (M_k): each additional layer must couple through a genuine shift pattern. Random ±1 shifts on both qubits make blocks genuinely two-site. The relevant mixing parameter is the number of **effectively independent** layers, i.e. layers separated by nontrivial shifts. The floor should decay like (fraction of degenerate blocks)^{#blocks}. This is the standard behaviour for random circuits. Proving it requires a per-block degeneracy bound: Pr(a block maps v's class into a bad set) ≤ δ < 1, uniformly. That is a finite computation over Sp(4, F2)² × shifts.
 
 Status: the existence route to C8 (§82–85) is alive, but each step is still empirical. The precise missing statement is (M_k) with a per-block contraction δ. Unlike §13's killed per-string contraction, it only needs to hold on average over the block's randomness, not for every prefix.
+
+## 86. k = 2 with random shifts: the floor persists at ≈ 2·10⁻³, but the comparison is not yet fair
+
+Two reruns of §84 with less degenerate last blocks (prefix depth 14, m′ ≈ 15–19 on typical samples):
+
+| last-block shifts | N | distinct classes | collision rate | zeros |
+|---|---|---|---|---|
+| (s, −s), s ∈ {±1}² | 7,303 | 3,978 | 4.0·10⁻⁴ | 26 (3.6·10⁻³) |
+| s1, s2 ∈ {−1,0,1}² independent, plus a compensating pure-shift layer | 7,216 | 5,064 | 2.0·10⁻⁴ | 13 (1.8·10⁻³) |
+
+The (s, −s) design is degenerate half the time. When s has equal components it is a global translation, which acts trivially on classes (Y = id, §57), so the block collapses to A2·A1 again. That explains why it is worse. In the independent-shift design, shift patterns with equal components (probability 1/3 per layer) still give "translation-like", hence weakly coupling, layers.
+
+**Interpretation.** The zero frequency is set by the probability δ that a block is effectively degenerate, so the floor scales like δ^(#blocks), with δ ≈ 1/3 at the shift level times gate-level factors. This need **not** contradict the marginal bound (M) in its E[2^{−m}] form. Circuits whose last blocks are degenerate are effectively shallower: they have smaller m, and their 2^{−m} is larger. The fair test compares the zero frequency with E[2^{−m′}] computed **per sample**, including the degenerate samples. The runs above computed m′ on only 6 typical samples, so the comparison is unfair. §82's ensemble test, which used per-circuit m′, found a ratio ≈ 1.45 with no floor.
+
+Status: inconclusive at k = 2. The decisive version is the §82 marginal test repeated at depth 20–24, where m ≈ 18–22, with per-sample m′ and enough samples to resolve 2^{−m}. That needs ~10⁶ samples per string, which is too many with the current Python pipeline. A C port of the descent/class computation would be required.
