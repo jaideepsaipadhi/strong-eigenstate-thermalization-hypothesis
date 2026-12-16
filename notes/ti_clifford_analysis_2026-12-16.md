@@ -168,3 +168,40 @@ Replace the cell Riesz product by a *random partial-sum clique*:
 - (a) If the infinite-line anticommutation set A_∞ has no a.e.-chain, then O is thermal in every eigenbasis on **every** large ring of either parity (transplant lemma), with rate (log log P / log P)^{1/2}.
 - (b) Every TI Clifford QCA has some local O′ that is non-thermal on 2^a rings (no-go).
 - So Tsuji's TI question has a negative answer for Clifford circuits on 2^a rings. Item (iv), Bohr ⇒ non-thermal for each individual O, is needed only to make (a) an iff.
+
+## 7. Self-contained proof of the no-go's isotropy step (replaces the Cartier criterion + log-derivative lemma)
+
+**Setup.** Let M ∈ Sp_{2q}(F2[y^±]) be the symplectic matrix of a TI Clifford QCA, and R its per-step spread.
+Write χ(t) = Σ_{i≤2q} c_i(y) t^i for its characteristic polynomial. Here c_{2q} = 1, and c_0 = det M is a monomial, so it is a unit.
+For a local v, put B_n(y) := v^* J M^n v; the line pairing is ω(v, y^k M^n v) = [y^{−k}] B_n.
+
+**Lemma 1 (Frobenius recurrence).** Let p = 2^J. Then Σ_i c_i(y^p) B_{p(n+i)} = 0 for all n.
+*Proof.* Cayley–Hamilton holds in the commutative ring F2[y^±][M], and Frobenius is a ring map there.
+So 0 = (Σ c_i M^i)^p = Σ c_i^p M^{pi}, and c_i^p = c_i(y^p). ∎
+
+**Lemma 2 (descent).** Let Λ be the Cartier operator (keep even exponents, then halve).
+Then R_n := Λ^J B_{pn} satisfies the *original* recurrence Σ_i c_i(y) R_{n+i} = 0.
+*Proof.* Use Λ^J(c(y^p) F) = c(y) Λ^J F. ∎
+Since c_{2q} and c_0 are units, R_n = 0 for n = 0, …, 2q−1 implies R_n = 0 for all n ∈ Z.
+
+**Lemma 3 (Chevalley–Warning).** Take v supported on w cells, with p ≥ 2w.
+- *Equation count.* Each coefficient of Λ^J B_{pn} is a quadratic form in the 2qw bits of v.
+  Λ^J B_{pn} has at most 2w/p + nR + 1 ≤ nR + 2 coefficients.
+  So the conditions R_0 = … = R_{2q−1} = 0 number at most C := 4q + 2Rq², independent of w.
+- *Applying CW.* Choose w > C/q, so that 2qw > 2C. Chevalley–Warning then gives a nonzero common zero v.
+- *Consequence.* R_n = 0 for all n means [y^{pk}] B_{pn} = 0 for all k, n.
+  That is, ω(v, y^{pk} M^{pn} v) = 0, so Γ = F2[y^{±p}, M^p]·v is isotropic on the line.
+
+**Transfer to rings.** On any ring with p | L, the ring pairing is a sum of line pairings over translates by
+multiples of L, and those are multiples of p. So Γ is isotropic on the ring as well.
+
+**Conclusion.** With Lemma P′ and the doubling lemma (program.md C6′, both re-checked in §6), we get the following.
+
+> **Theorem (no-go).** Let U be a 1D TI Clifford QCA on qubits with q qubits per cell and spread R.
+> Fix p = 2^J ≥ 2w, where w = 2 + 2Rq + 1 cells.
+> Then on every ring with p | L (L > w + p) there is a local Pauli O′ of width ≤ w + p and an eigenvector φ with <φ|O′|φ> ≥ 1/p.
+> Hence no TI Clifford QCA satisfies Strong ETH along any sequence of ring sizes divisible by a fixed power of 2.
+
+This is stronger than the notes' "2^a rings": it covers all L ≡ 0 (mod 2^J), a positive-density set of sizes.
+It needs no numerics, no Cartier core and no log-derivative lemma.
+Odd rings escape only because translates by multiples of an odd L are not multiples of p.
