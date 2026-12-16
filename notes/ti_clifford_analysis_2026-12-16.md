@@ -1676,3 +1676,26 @@ Consequences:
 **New conjecture 73.1.** Ring functionals occur only at f ∈ {y+1, y²+y+1}, so p_ring ≤ q·(2 + 2·1) = O(q) uniformly. If true, this settles (U2) of §48, i.e. density window growth for every family, via the §34 Kronecker machinery.
 
 Status of C8 (every W, deterministic): open. The routes killed are the probabilistic marginal bound, linear certificates, the y-trace form, and norm-form certificates.
+
+## 74. Toward Conjecture 73.1: a candidate mechanism ("ι acts as a single Frobenius step")
+
+For a self-reciprocal irreducible f of degree d with root ζ, the reciprocity involution ι : ζ ↦ ζ^{−1} acts on the Frobenius orbit {ζ^{2^k}} as a power of Frobenius:
+- ζ^{−1} = ζ^{2^{d/2}} for d even;
+- ζ^{−1} = ζ for f = y + 1.
+
+The symplectic pairing couples Fourier modes ζ and ζ^{−1} (§20, §70). Descent couples ζ with ζ² (space Cartier with time decimation, (x, y) ↦ (x², y²)). These two couplings coincide exactly when ζ^{−1} ∈ {ζ, ζ²}, i.e. ζ³ = 1, i.e. **f ∈ {y + 1, y² + y + 1}**.
+
+Candidate mechanism: a descent-fixed functional (λ∘D0 = λ, depth 1, as observed for every degenerate functional in §30) supported on one orbit needs the pairing and the descent to act compatibly on a single pair of modes, so that the quadratic form x(ζ)·x(ζ^{−1}) is mapped to itself, not to x(ζ²)·x(ζ^{−2}) on a different pair. That compatibility holds iff ι equals Frobenius on the orbit. For larger orbits, descent carries the pair (ζ, ζ^{−1}) to a different pair. Any invariant combination then spreads over the whole orbit and acquires D0-period d/2 > 1. Such classes would not be depth-1 fixed.
+
+Consistency with the data:
+
+| f | ζ^{−1} | ring functional? |
+|---|---|---|
+| order 1 or 3 | equals ζ or ζ² | yes, wherever repeated with corank 1 and the eigenspace condition |
+| order 5 (d = 4) | ζ⁴ = Frob² | none (4 circuits) |
+| order 9 (d = 6) | ζ⁸ = Frob³ | none (3 circuits) |
+| degree 10 | Frob⁵ | none (1 circuit) |
+
+What a proof needs: show that, for a ring functional λ on the f-block, λ∘D0 = λ forces ι = Frob on the orbit. It does not seem to suffice that λ∘D0^k = λ for some k, because the D0-periodic classes on larger orbits exist in V_inv (the field part, §28) but are not ring functionals per §73. So the step to make precise is why ring functionals must be exactly D0-fixed rather than D0-periodic. A plausible route: ring functionals have bounded rank, hence factor through the ring Z/P (Prop. 42.1). On the ring, descent acts by y ↦ y² on Z/P, and compatibility with the ring wrap at every multiple of P forces the fixed version.
+
+Status: mechanism proposed and consistent with all 20 circuits examined; not derived.
