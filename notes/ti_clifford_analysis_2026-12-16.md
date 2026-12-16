@@ -1469,3 +1469,22 @@ Cusps (additive) are killed by Lemma 64.1. Corank-≥2 points are invisible by L
 Prediction to test: at every ring point found so far (8 factors), the tangent cone of D at (1, ζ) is two distinct lines (a node). Check the quadratic part of D(1+a, ζ+b) for nondegeneracy over F_{2^d}.
 
 Bound for families: p_ring ≤ #(node orbits on t = 1 with corank 1). Each contributes 1 per Frobenius orbit, which fits p_ring ≤ 2 in the data. Squarefree R means no singular points on t = 1, so p_ring = 0.
+
+## 65. Node prediction fails; ring points have a double-line tangent cone
+
+I computed the ab-coefficient of D(1+a, ζ+b), which in characteristic 2 is the mixed partial ∂_x∂_y D(1, ζ). It is nonzero iff the tangent cone is two distinct lines, an ordinary node. At the 7 ring-producing (repeated, corank-1) factors:
+
+| circuit | factor | ab ≠ 0 (node)? |
+|---|---|---|
+| s7 D16 #1 | (y+1)², (y²+y+1)³ | no, no |
+| s7 D20 #2 | (y+1)⁶ | no |
+| s11 D16 | (y+1)⁴ | no |
+| s11 D20 #2 | (y+1)¹⁰ | no |
+| s23 D16 #2 | (y²+y+1)² | **yes** |
+| s23 D20 | (y+1)⁴ | no |
+
+The ordinary-node prediction of §64 holds at 1 of 7. At the other 6 the quadratic part is αa² + γb² = (√α a + √γ b)², a double line. That makes them tacnode-type (two branches tangent, A_{2k+1}) or cusp-type (one branch, A_{2k}).
+
+Combined with Lemma 64.1 (cusps are Cartier-nilpotent, so they contribute nothing invariant) and the data (these points do give invariant functionals), the consistent reading is that ring points are **multi-branch** singularities on t = 1: ordinary nodes or tacnodes, with multiplicative local factors. A plausible reason for the tangency: the involution ι : (y, t) ↦ (1/y, 1/t) fixes points (1, ζ) with ζ self-reciprocal and swaps the two branches there, which forces even contact.
+
+To test: compute the number of Puiseux branches of D at (1, ζ) for these 7 points. The prediction is 2 branches each, exchanged by ι. If so, the classification is: ring functional ↔ ι-symmetric two-branch singular point of the spectral curve on t = 1 with corank(I − M) = 1. Its local multiplicative factor has Frobenius acting by a permutation (Lemma 64.2), which explains D0 = id and depth 1.
