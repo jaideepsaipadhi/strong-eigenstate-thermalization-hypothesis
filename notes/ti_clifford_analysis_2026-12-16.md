@@ -628,3 +628,19 @@ Findings:
 4. Collisions σ(u) = σ(w) occur (about 15 of 255). Because σ is quadratic, they do not give zeros.
 
 Verdict: the Prym identification (§20) stands as structure, but Mumford's form gives no route to (Q2).
+
+## 22. Direct attack on (Q2): the matching upper bound, and what remains
+
+Setup. A cell carries 2q bits. Let k be the dimension of the string image inside the Prym part (§20, k ≈ dim V_inv / 2). By Prop. S with dim K∩V_inv = 1 = span{z}, a string v is a chain exactly when Pσ(v) ∈ {0, z}. Write π for the projection to (Prym part)/⟨z⟩ ≅ F2^{k-1}. Then chain ⇔ π∘Pσ(v) = 0, which is a system of k−1 quadratic equations in the 2qw string bits.
+
+**Theorem 22.1 (window ceiling).** If 2qw > 2(k−1), some nonzero string of width ≤ w is a chain. So the certified window satisfies W ≤ ⌊(k−1)/q⌋ + 1 cells.
+*Proof.* σ(0) = 0, so 0 is a common zero of the system. Chevalley–Warning: the number of common zeros is divisible by 2 when the number of variables exceeds the sum of the degrees. So a second, nonzero zero exists. ∎
+
+Check against the 4-layer circuit: k − 1 = 8 and q = 2 give W ≤ 5 cells, and the observed window is 4. Consistent.
+
+**The meaning of (Q2) at this point.** (Q2) is now exactly the converse: π∘Pσ has no nonzero zero for widths below c·(k−1)/q. That is a minimum-distance statement for a quadratic code with k−1 checks.
+- In a uniform-random quadratic model there are ≈ 2^{2qw−(k−1)} expected zeros, so the threshold is w* ≈ (k−1)/(2q). That is a factor 2 below the Chevalley–Warning ceiling, and both bounds grow linearly in k, and hence in the genus.
+- So window growth along any family with genus → ∞ follows from a lower bound of the form "no zero for w < ε(k−1)/q", for any fixed ε > 0. That much weaker statement is the real target. It does not need sharp equidistribution.
+- Data so far (§21: zero chains at w ≤ 2, with k = 14–18 and q = 2) sits well inside the predicted range w* ≈ 3.5–4.5.
+
+**Still open.** A proof of the ε-lower bound. Linear-algebra tools cannot see it: the linear part of σ alone can vanish while the quadratic part does not. It needs control of the rank of the quadratic part restricted to short strings.
