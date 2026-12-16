@@ -1910,3 +1910,13 @@ Script: `k2.py`. Fixed 14-layer prefix (m′ ≈ 15–18); random last two gates
 **Possible source.** Special gate pairs. ≈ 1/1000 ≈ 1/720 suggests a codimension-one-gate event: for example, A2 coupled to A1 so that the string's local image commutes trivially, or a gate that maps v's local support into a stabiliser-like configuration. If that is the source, the floor is a *local* phenomenon tied to v's support. A refined (M) would exclude it by conditioning on the last layers being "non-degenerate for v". But the union bound over 2^{4W} strings then needs those exclusions to be rare jointly.
 
 Next: identify the 8 zero-producing gate pairs (A1, A2) and test whether they share a structural feature, e.g. a relation like A2 = A1^{−1} on the support, or a fixed point of v.
+
+## 85. Source of the §84 floor: zeros concentrate on a few values of A2·A1
+
+Script: `k2z.py`, a rerun of the §84 setup: N = 7,300 samples, 7 zeros. The zero-producing pairs (A1, A2) collapse onto **3 values of the on-site product A2·A1**. Two values occur twice each, and one is related to them. The zeros are not spread over pairs.
+
+Interpretation: with the shifts [1,0], [−1,0], only qubit 0 is displaced between the two gates. The two layers are then "almost" a single on-site gate. The class depends mainly on A2·A1, which takes only 720 values, plus a weak correction from the one-qubit displacement. The floor ≈ 1/720 × (number of bad products) is therefore an artefact of a **weakly coupled** two-layer block, not evidence against equidistribution with generic layers.
+
+Constraint for (M_k): each additional layer must couple through a genuine shift pattern. Random ±1 shifts on both qubits make blocks genuinely two-site. The relevant mixing parameter is the number of **effectively independent** layers, i.e. layers separated by nontrivial shifts. The floor should decay like (fraction of degenerate blocks)^{#blocks}. This is the standard behaviour for random circuits. Proving it requires a per-block degeneracy bound: Pr(a block maps v's class into a bad set) ≤ δ < 1, uniformly. That is a finite computation over Sp(4, F2)² × shifts.
+
+Status: the existence route to C8 (§82–85) is alive, but each step is still empirical. The precise missing statement is (M_k) with a per-block contraction δ. Unlike §13's killed per-string contraction, it only needs to hold on average over the block's randomness, not for every prefix.
