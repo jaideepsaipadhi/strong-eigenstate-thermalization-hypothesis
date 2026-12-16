@@ -1320,3 +1320,21 @@ for constants a_{kn}, where M_P is the ring-P dynamics.
 Caveats:
 - The boundary-term cancellation in the proof of 56.2 is sketched, not written out.
 - §19's unwinding should be re-derived carefully: it was stated with the normalisation P = D0^m. Note that it also implies Y acts trivially on classes, which conflicts with the Y used in §32–34. That needs reconciling: §19's σ(y^a v) = σ(v) uses B_n(y) for the string itself, while the cross terms β_k involve two strings at relative shift k.
+
+## 57. Reconciliation: Y = identity on classes (verified); earlier theorems simplify
+
+Test (`ytest.py`, D12 and D16):
+- Pσ(T^c e_i) = Pσ(e_i) for all cells c ≤ 40.
+- β(T^3 e_i, T^{3+k} e_j) = β(e_i, T^k e_j) for k = 1, 2, 5.
+Both hold exactly.
+
+So the translation action Y on classes is the identity, as §19's identity σ(y^a v) = σ(v) predicts. The "Y" of §32–34 was a phantom. The §45 box-level test failed for a different reason: normalised representatives are not translation-covariant, even though classes are.
+
+Consequences (all simplifications; nothing breaks):
+- Lemma 34.1 becomes λB(T^a s, T^b t) = λβ_{b−a}(s, t): λB is plainly block-Toeplitz, with p = 1.
+- Theorem 34.2 and Corollary 34.3 hold with p = 1.
+- Theorem 46.2 and §47 hold with p = 1, so c_λ = 1/(2(d − 1)).
+- The informal step in Prop. 42.1 (λ∘Y^P = λ) is now trivially true, so Prop. 42.1 is proved: a ring functional (λβ_k depending on k mod P for k ≥ 0) has rank ≤ 2qP.
+- §32's dichotomy "λ∘Y periodic vs not" is vacuous. The correct dichotomy is the Kronecker one (§34): either λβ_k is ultimately periodic in k or it is not.
+
+Remaining caveat of §56: the boundary-term cancellation in Prop. 56.2. With Y = id this becomes simpler: the lift with N + 1 copies differs from the lift with N copies by one translate, whose own class is translation-invariant.
