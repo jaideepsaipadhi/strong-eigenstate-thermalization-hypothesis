@@ -1868,3 +1868,24 @@ Then Pr(window ≥ W) ≥ 1/2 − C·2^{4W}·E[2^{1−m}·1{m large}] > 0, so fo
 (G) is supported by the data (m ≈ 0.9·depth, §36) and should follow from the genus growth of the spectral curve. (M) is the real content: a **marginal** equidistribution statement for the class of a fixed string over random circuits. It is weaker than the per-string, per-layer contraction killed in §13, because it only needs the average over the whole ensemble.
 
 Proof idea for (M): the ensemble is invariant under replacing the last layer A_R by a fresh uniform on-site gate. Pσ(v) for M = S_R A_R M′ is a function of A_R given M′. Show that, over uniform A_R ∈ Sp(4, F2), the class is close to uniform on an m-dimensional set, for all but a small fraction of M′. This is an averaging statement over one finite group (|Sp(4, F2)| = 720), so it is checkable exactly for each M′ and possibly provable via the Frobenius-recurrence structure.
+
+## 83. Last-layer averaging: the class is (nearly) injective in the last gate
+
+Script: `lastlayer.py`. I fixed M′ = 11 random layers with zero total drift, and took the last layer A ∈ Sp(4, F2), with |Sp(4, F2)| = 720 verified by enumeration, and no shift. For 120 random A, I computed the classes of two fixed strings of widths 2 and 3, plus m′ (the rank of those classes together with the single-site classes).
+
+| M′ | Pr_A(Pσ(v) = 0), two strings | E_A[2^{−m′}] | distinct classes among 120 gates |
+|---|---|---|---|
+| #0 | 1/120, 1/120 | 0.035 | 120, 120 |
+| #1 | 2/120, 1/120 | 0.045 | 119, 118 |
+| #2 | 1/120, 1/120 | 0.024 | 120, 120 |
+
+- A ↦ Pσ(v) is essentially injective on the sampled gates: fibres have size 1 or 2.
+- The zero frequency is at or below the random-model value for every M′ sampled. There was no bad conditioning in 3 of 3 samples, unlike the per-string contraction of §13, which concerned a different, per-layer quantity.
+
+**Consequence and the precise remaining statement.** A single layer has only 720 values, so it can give at best Pr(zero) ≈ 1/720. That is not ≤ 2^{−m} for m > 9.5. The averaging must use the last k layers, with k ≈ m/log2(720) ≈ m/9.5:
+
+> **(M_k)** For all but a small fraction of fixed prefixes M′, the map (A_{R−k+1}, …, A_R) ↦ Pσ(v) ∈ V_inv has all fibres of size ≤ C·720^k·2^{−m}, i.e. it is equidistributed up to a constant on its image.
+
+Supporting evidence: near-injectivity for k = 1 (this section) and the global marginal ratio ≈ 1.45 (§82). (M_k) implies (M), and with (G) it implies existence of circuits with window ≥ W for every W (§82).
+
+Proof route for (M_k): induction on k, using near-injectivity per layer together with mixing. Each additional uniform layer composes the class map with a fresh, nearly injective random map. Equidistribution then follows if successive layers act on V_inv "independently enough", a random-walk-on-a-group style argument. The descent structure is linear on V_inv, so this could become a statement about random products of the per-layer linear actions on V_inv, or on its quadratic refinement.

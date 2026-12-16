@@ -1,0 +1,66 @@
+import sys,random,numpy as np,time,itertools;sys.path.insert(0,'.')
+sys.argv=["x","0","0","0"];exec(open("lin_rand.py").read().split("D=int(sys.argv[1])")[0])
+from lin import gf2rank
+def build(layers):
+  M=[[set() for _ in range(4)] for _ in range(4)]
+  for c in range(4):
+    v=[set() for _ in range(4)];v[c].add(0)
+    for A,sh in layers:
+      w=[set() for _ in range(4)]
+      for a in range(4):
+        for b in range(4):
+          if A[a][b]: w[a]^=v[b]
+      for q in range(2):
+        for comp in (q,2+q): w[comp]={e+sh[q] for e in w[comp]}
+      v=w
+    for a in range(4): M[a][c]=v[a]
+  return [[frozenset(x) for x in row] for row in M]
+# all symplectic 4x4
+SP=[]
+for bits in range(1<<16):
+  A=[[(bits>>(4*i+j))&1 for j in range(4)] for i in range(4)]
+  ok=True
+  for i in range(4):
+    for j in range(4):
+      ci=[A[k][i] for k in range(4)];cj=[A[k][j] for k in range(4)]
+      if om(ci,cj)!=om([int(k==i) for k in range(4)],[int(k==j) for k in range(4)]): ok=False;break
+    if not ok: break
+  if ok: SP.append(A)
+print("Sp(4,2) size",len(SP),flush=True)
+random.seed(77)
+def classes(Mx,strs):
+  Qc=QCA(Mx);B=60
+  idx=[(i,e) for i in range(4) for e in range(-B,B+1)];pos={p:j for j,p in enumerate(idx)}
+  def tovec(st):
+    v=np.zeros(len(idx),dtype=np.uint8)
+    for i,S in enumerate(st):
+      for e in S:
+        if (i,e) in pos: v[pos[(i,e)]]^=1
+    return v
+  def P(st):
+    for _ in range(120): st=Qc.D(st,0)
+    return st
+  out=[]
+  for pr in strs:
+    v=[0]*4
+    for (c,comp) in pr: v[comp]^=1<<(OFF+c)
+    out.append(tovec(P(Qc.Bs(v,R=150))))
+  return out
+strs=[((0,0),(1,2)),((0,1),(0,2),(2,3))]
+basis=[((0,i),) for i in range(4)]
+t0=time.time()
+for rep in range(3):
+  while True:
+    lay=[(randsp(),[random.randint(-1,1) for _ in range(2)]) for _ in range(11)]
+    if sum(s for _,sh in lay for s in sh)==0: break
+  zeros=[0,0];pm=0;n=0;distinct=[set(),set()]
+  sample=random.sample(SP,120)
+  for A in sample:
+    Mx=build(lay+[(A,[0,0])])
+    try: cl=classes(Mx,strs+basis)
+    except AssertionError: continue
+    m=gf2rank(np.array(cl,dtype=np.uint8));pm+=2.0**(-m);n+=1
+    for k in range(2):
+      zeros[k]+=int(not cl[k].any());distinct[k].add(cl[k].tobytes())
+  print(f"M' #{rep}: over {n} last-layer gates: Pr(zero) per string {[z/n for z in zeros]}, E[2^-m'] {pm/n:.4f}, distinct classes {[len(d) for d in distinct]}",flush=True)
+  if time.time()-t0>500: break
