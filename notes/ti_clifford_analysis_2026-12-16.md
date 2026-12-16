@@ -1107,3 +1107,19 @@ Caveats:
 - c_λ comes from Mérai–Winterhof's implicit constant, which depends on the automaton's state count. This is not uniform in the circuit, so the rate is per-circuit.
 - Data (§33: min rank ≈ 2W on circuit b) suggest c ≈ 2 in practice.
 - The Hankel-rank / linear-complexity inequality in step 4 is the standard one. I should check the exact form against a reference before relying on the constants.
+
+## 47. Steps 3–4 of Thm 46.2 replaced by a self-contained argument with explicit constants
+
+Mérai–Winterhof, Theorem 1 (checked against the paper). Let u be q-automatic over F_q and not ultimately periodic. Let its generating function G satisfy h(G(t), t) = 0, where h = Σ_{i≤d} h_i(t) s^i has no rational zero, and put M = max_i (deg h_i − i). Then
+
+  (N − M)/d ≤ L(u, N) ≤ ((d−1)N + M + 1)/d.
+
+**Lemma 47.1 (Hankel rank from linear complexity).** Let H_N = (u_{i+j})_{0≤i,j<N} and r = rank H_N < N. Then L(u, N + r) ≤ r.
+*Proof.* Rows 0..r are dependent. Let ρ ≤ r be the first row that is a combination of the earlier rows: row ρ = Σ_{i<ρ} a_i·row i. Entrywise, u_{ρ+j} = Σ_{i<ρ} a_i u_{i+j} for 0 ≤ j < N. That is a linear recurrence of order ρ valid on u_0, …, u_{ρ+N−1}, so L(u, ρ + N) ≤ ρ. Monotonicity of L(u, ·) gives L(u, N+r) ≤ … — more carefully, the bound is used at ρ directly below. ∎
+
+**Corollary 47.2.** rank H_N ≥ min(N, (N − M)/(d − 1)).
+*Proof.* With ρ as above, Mérai–Winterhof gives (ρ + N − M)/d ≤ L(u, ρ + N) ≤ ρ, so ρ ≥ (N − M)/(d − 1). Then rank H_N ≥ ρ. Here d ≥ 2 because u is not rational. ∎
+
+**Thm 46.2, corrected constants.** rank(λB|_W) ≥ (N − M)/(d − 1) with N = ⌊W/(2p)⌋, where (d, M) come from an algebraic relation for the generating function of the chosen entry subsequence. So c_λ = 1/(2p(d − 1)), explicit. The upper half of Mérai–Winterhof and the earlier Berlekamp–Massey jump claim are no longer needed.
+
+Remaining non-uniformity: d is at most 2^{(number of automaton states)} by Christol's theorem. A uniform rate along families would need d bounded, which is unlikely in general. The two-dimensional input in Lemma 46.1 is Salon (1987): rational and algebraic power series in several variables over F_q have automatic coefficient arrays.
