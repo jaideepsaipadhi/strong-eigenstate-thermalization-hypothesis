@@ -894,3 +894,24 @@ Script: `pstar.py`. I computed β_k(e_i, e_j) for gaps 1 ≤ k ≤ 36. For each 
 - Caveat: the test is finite (K = 36, period ≤ 12).
 
 Both circuits therefore have a proved density bound: the eventual chain density is ≤ 1/16 (a) and ≤ 1/32 (b). Families need m − p_* → ∞. Here p_* ≤ 2 while m = 7.
+
+## 36. p_* stays O(1) while m grows with depth
+
+Script: `pstar2.py`. P_L is computed as the exact annihilator of span{β_{k+L} − β_k : 10 ≤ k < 40 − L}, which is a linear condition. I took p_* = max_{L ≤ 12} dim P_L. Since P_{12} ⊇ P_1, P_2, P_3, P_4, P_6, this covers every period found so far.
+
+| depth | dim V_inv | m | p_* | period | m − p_* |
+|---|---|---|---|---|---|
+| 12 | 9 | 4 | 2 | 6 | 2 |
+| 12 | 28 | 14 | 1 | 1 | 13 |
+| 16 | 33 | 16 | 2 | 6 | 14 |
+| 16 | 21 | 10 | 1 | 1 | 9 |
+| 20 | 37 | 18 | 0 | — | 18 |
+| 20 | 37 | 17 | 2 | 2 | 15 |
+
+- m ≈ dim V_inv / 2 throughout, which is the Prym half of §20.
+- p_* ∈ {0, 1, 2} on every circuit sampled, with periods only 1, 2 or 6.
+- So m − p_* grows with depth, and by Corollary 34.3 the eventual chain density is ≤ 2^{1+p_*−m}. That is ≤ 2^{−14} at depth 20.
+
+Conjecture 36.1. p_* ≤ C (an absolute constant) for all TI Clifford QCAs of this type. Heuristic: an eventually periodic λβ_k means that λ sees only commutation data that is periodic in the gap, i.e. a finite glider or reflection sector (§14). The number of such sectors is bounded by the torsion of the y-action on the Prym part, independently of the genus.
+
+If Conjecture 36.1 holds, density window growth follows for every family with genus → ∞. Still missing: a proof of 36.1 and a rate for the width at which the density bound applies.
