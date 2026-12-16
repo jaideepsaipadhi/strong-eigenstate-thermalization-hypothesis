@@ -1427,3 +1427,27 @@ So the generalized-Jacobian citation route of §61 is withdrawn. In particular, 
 **Conjecture 62.2.** Ring functionals ↔ ramification points of C → P¹_x over x = 1 (smooth, vertical tangent). Their number is bounded by the ramification of the x-projection over the single point x = 1, i.e. by the number of repeated roots of R with adj ≠ 0. That count is O(1) for typical circuits, and 0 for squarefree R.
 
 What survives from §61: descent acts on the rational N/D, so there is no Thue–Morse mixing and Step C is vacuous. What remains: show that the Cartier-invariant part of {N/D} has its "x = 1-periodic" part supported exactly on the ramification points over x = 1. This is a residue statement: the trace/pushforward of N/D along C → P¹_x has a pole at x = 1 only from ramified points (§54), combined with Lemma 55.1 for the resulting rational functions of x. The pushforward is now genuinely rational, so Lemma 55.1 applies directly.
+
+## 63. Data refute §62: ring points are singular, corank-1 points of C
+
+I computed ∂_x D(1, ζ) = (cp_1 + cp_3)(ζ) for every factor of R on all 13 circuits (the `jordan.py` variant). Every factor that qualifies for a ring functional (repeated, rank(I + M(ζ)) = 2q − 1) has **∂_x D = 0** at the point:
+- s7 D16 #1: (y+1)², (y²+y+1)³;
+- s7 D20 #2: (y+1)⁶;
+- s11 D16: (y+1)⁴;
+- s11 D20 #2: (y+1)¹⁰;
+- s23 D16 #2: (y²+y+1)²;
+- s23 D20: (y+1)⁴.
+
+So these are **singular** points of C, not smooth ramification points. §62's identification is wrong.
+
+The reason: for self-reciprocal f, M(ζ) preserves the symplectic pairing at the point. So the left kernel vector is u = Jv, and ∂_x D ∝ uᵀv = ω(v, v) = 0 because ω is alternating. A repeated root (∂_y D = 0) then forces a singular point.
+
+**Corrected picture.** At a singular point (1, ζ) of C:
+- **corank(I − M(ζ)) = 1** (adj ≠ 0, rank 1): the Schur complement reduces D locally to a single function g(x, y), up to a unit. The singularity is curvilinear (planar, embedding dimension 2), e.g. a cusp or A_k-type point. These points **give ring functionals** (8/8 in the data).
+- **corank ≥ 2** (adj = 0): D is locally the determinant of a ≥ 2 × 2 block. The point has multiplicity ≥ 2 with split tangent structure. These **give none** (5/5 in the data: s7 D16 #2, s7 D20 #1, s23 D16 #2's (y+1)⁶, and so on).
+
+This restores §61's "unibranch/curvilinear versus split" distinction, which §62 wrongly withdrew. It also fits the unipotent (additive) part U of §28: curvilinear singularities contribute additive (G_a-type) local factors to the generalized Jacobian, while split, multi-branch ones contribute multiplicative factors.
+
+The squarefree half is unaffected. Squarefree R means ∂_y D ≠ 0 at every point on x = 1, so C is smooth there. There are then no singular points on x = 1, and no ring functionals.
+
+Status: the empirical rule is now stated geometrically as "ring functionals ↔ corank-1 singular points of the spectral curve on t = 1". The proof route of §61 via generalized Jacobians is back on the table, but with an open question: in characteristic 2, do additive local factors give Cartier-invariant (D0 = id) classes? The data (depth-1 invariant functionals, §30) say yes.
