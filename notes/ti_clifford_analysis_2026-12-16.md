@@ -1053,3 +1053,21 @@ Script: `pstar4.py`. Gaps up to K = 72, periods L ≤ 30, new seed (S = 11).
 Constraint: the bound p_ring ≤ Σ_{P∈𝒫} 2qP is far from sharp. A single ring functional typically appears, with no dependence on P. The quantity to bound is the number of independent ring functionals, not the periods.
 
 A candidate explanation, not yet tested: ring functionals of different periods P, P′ intersect in those of period gcd(P, P′). A ring functional for P is a descent-invariant functional of the P-ring dynamics that also extends to the line. There may be only O(1) such extendable classes because of the commutation-parity (K ∩ V_inv = ⟨z⟩) structure of §16. The one-dimensional K ∩ V_inv was the generic count, and p_* ≤ 2 matches "z plus one reflection partner".
+
+## 44. Ring functionals against K ∩ image
+
+Script: `zt.py`. K is computed in the B = 60 box as the largest ⟨D0, D1⟩-invariant subspace of ker CT and intersected with the string image. For each basis periodic λ, I evaluate λ on a basis of K ∩ image.
+
+| circuit | dim K∩image | ring functionals | λ evaluated on K∩image | rank of evaluation |
+|---|---|---|---|---|
+| D12 #1 (m = 4, degenerate) | 3 | 2 (P = 6, 2) | [1,0,1], [0,0,0] | 1 |
+| D12 #2 | 1 | 0 (one additive) | [0] | 0 |
+| D16 #1 | 1 | 2 (P = 6, 6) | [1], [0] | 1 |
+
+In both circuits with ring functionals, exactly one direction of the ring-functional space sees the chain class z, and one direction is blind to it. This is consistent with the guess of §43, "z plus one partner", but it is not a proof: the z-blind partner is not identified, and D12 #1 has an abnormally large K ∩ image (m = 4).
+
+Overall status of Conjecture 36.1 after §37–44:
+- Proved: the reduction p_* → p_ring (Prop. 42.1).
+- Observed: p_ring ≤ 2 on 12 circuits, where one ring direction pairs with z.
+- Dead mechanisms: rational lines, Y-linearity, leading Puiseux coefficients, bounded period set.
+- No proof route currently in hand.
