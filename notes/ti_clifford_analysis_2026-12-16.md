@@ -1576,3 +1576,31 @@ Status of the strong version (C8):
 - No proof route reaches that: the probabilistic marginal bound is blocked (§13), linear certificates are capped (§68–69), and the trace form is blocked (Y = id).
 
 Remaining untried: a field structure coming from the descent operator's semisimple part (§28: F_{2^d} pairs), which does act on classes.
+
+## 70. New idea: ring functionals are norm forms, so repeated large-degree factors give linear-code windows
+
+**Observation (`normtest.py`, `normtest2.py`; circuit s23 D16 #2, which has R ∋ (y²+y+1)² with corank 1 and a period-3 ring functional λ):**
+1. λPσ(v) is unchanged under v ↦ v + (y²+y+1)·y^s·e_i in 40/40 random trials. So λ depends on v only through v mod f, i.e. through the Fourier value v(ζ) ∈ F_4^{2q} at ζ = root of y²+y+1. This is stronger than Prop. 56.2's dependence on v mod (y^P − 1).
+2. The zero set {v : λPσ(v) = 0} is closed under addition (60/60 random pairs). Its density is ≈ 0.29, compared with a predicted 1/4.
+
+**Mechanism (derivation).** At a corank-1 eigenvalue-1 Jordan pair over ζ (§53, Step 2), the secular amplitude is ω(w, (M−1)w). The pairing joins the Fourier modes ζ and ζ^{−1}. For self-reciprocal f, ζ^{−1} = ζ̄ is the Galois conjugate over F_{2^{d/2}}. So the amplitude is a Hermitian form, and on the 1-dimensional Jordan coordinate x = ℓ(v(ζ)) it is c·x·x̄ = c·N(x), with N : F_{2^d} → F_{2^{d/2}} the norm. Its F2-components are Tr(c_i N(x)). They all vanish iff N(x) = 0 iff x = 0. So:
+
+> **the common zero set of the ring functionals at f is the F2-linear code C_f = {v : ℓ(v(ζ)) = 0}, with d F2-checks.**
+
+This matches observations 1 and 2.
+
+**Consequence: a deterministic window certificate that is linear and exact.**
+- If no nonzero string of width ≤ W lies in C_f, then no string of width ≤ W has Pσ(v) = 0.
+- C_f has d checks on 2qW bits, so generically it has no codewords of width ≤ W as long as 2qW ≤ d.
+- This gives window ≈ deg(f)/(2q) from a single repeated factor. The proof is a rank computation, and for structured ℓ it is an explicit minimum-distance bound.
+
+**This reverses the role of ring functionals.** They hurt the density statement (§34), but they are exactly what certifies deterministic windows. C8 reduces to a design problem:
+
+> construct TI Clifford circuits whose R(y) = det(I + M(y)) has a repeated self-reciprocal irreducible factor f of degree d → ∞, with corank(I − M(ζ)) = 1, and with C_f free of short codewords.
+
+Candidate construction: couple two copies of a circuit with R ∋ f into a symplectic Jordan block, M_c = [[M, C], [0, M^{−T}-type]] with coupling C, so that f becomes repeated with corank 1. A direct sum M ⊕ M would give corank 2 (adj = 0, no functional, §63), so the coupling is essential.
+
+Open points:
+- (i) **The z-coset.** Chains are Pσ ∈ {0, z}, and §44 found a ring functional with λ(z) = 1. The certificate excludes Pσ = 0 only. Excluding Pσ = z needs either ring functionals with λ(z) = 0 spanning enough (true if d/2 − 1 ≥ 1 trace components avoid z, but that leaves the "norm sphere" N(x) = n0), or a second factor.
+- (ii) Prove the norm-form identity in general, beyond the d = 2 data.
+- (iii) Realise the coupled construction symplectically and locally, with zero drift.
