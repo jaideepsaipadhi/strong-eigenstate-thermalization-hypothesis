@@ -573,3 +573,40 @@ The 4-layer circuit gives (17, 1). Restricted to Hermitian-symmetric states this
 - *Still open:* (Q2). What would be needed is: the polarisation β(u, w) factors through a pairing of linear images of u and w in J[2] (a Weil-pairing-type structure), together with non-degeneracy of that pairing on short strings.
 
   Next test: is β(u, w) (projected to V_inv) determined by a bilinear map of rank ≈ dim V_inv applied to linear images of u and w? Equivalently, compute the rank of the bilinear map (u, w) ↦ Pβ(u, w) on the space of strings of width ≤ w.
+
+## 20. The physical image is exactly half: a Prym-type structure
+
+**4-layer circuit (bilin.py).** B(u, w) := Pβ(u, w) on strings supported in W cells (N = 4W bits):
+
+| W | N | span of cross-term values | rank of u ↦ B(u, ·) | span of diagonal values Pσ(e_i) |
+|---|---|---|---|---|
+| 1 | 4 | 5 | 4 | 4 |
+| 2 | 8 | 8 | 8 | 4 |
+| 3 | 12 | 8 | 12 | 4 |
+
+- **Non-degenerate polarisation.** B has full rank N; it does not factor through a small linear image.
+- **The values saturate** in a fixed 8–9-dim subspace (program.md: V_inv ∩ V_sym has dim 9), not the full 17-dim V_inv.
+
+**Random deep circuits (prym.py).** dim span{Pσ(v)} over 300 random strings of width ≤ 3, against dim V_inv:
+
+| depth | V_inv | span | ratio |
+|---|---|---|---|
+| 12 | 17 | 8 | .47 |
+| 12 | 25 | 12 | .48 |
+| 12 | 22 | 11 | .50 |
+| 12 | 20 | 10 | .50 |
+| 16 | 52 | 26 | .50 |
+| 16 | 42 | 21 | .50 |
+
+**The image is always ⌊dim V_inv / 2⌋.**
+
+**Explanation (structural).**
+- Symplecticity gives χ(y^{−1}, t^{−1}) ∝ χ(y, t), so the spectral curve X carries the involution ι: (y, t) ↦ (1/y, 1/t).
+- String data obey B_n(y^{−1}) = B_{−n}(y), i.e. η_v is ι-(anti)invariant.
+- So Pσ(v) lives in the ι-eigenpart of the Cartier-semisimple differentials: the 2-torsion of the **Prym-type part** of J_D(X) for the double cover X → X/ι.
+- That part has half the dimension. (In char 2, "eigenpart" means the kernel or image of 1 + ι; dim ≈ ½ · 2-rank.)
+
+**Consequences.**
+1. The number of independent chain conditions on a string is ≈ ½ dim V_inv ≈ g/2 − O(1). The window heuristic becomes W ≈ dim V_inv / (4q) cells.
+2. (Q2) is now: the quadratic map v ↦ [η_v] ∈ Prym_ι[2] ⊗ F̄2 (dimension ≈ g/2) avoids {0, z} on short nonzero strings, with a non-degenerate polarisation (as above).
+3. Prym varieties of double covers carry canonical quadratic forms (Mumford, "Prym varieties I", 1974: the parity of theta characteristics on Pryms). This is the natural candidate for the structure behind v ↦ [η_v]. Next: test whether the composite strings → Prym[2] → F2 (Mumford's quadratic form) is the commutation-at-a-distinguished-time functional. If so, (Q2) becomes a parity/equidistribution statement for Prym theta characteristics.
