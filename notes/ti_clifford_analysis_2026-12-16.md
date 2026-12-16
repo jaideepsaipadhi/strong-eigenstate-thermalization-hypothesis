@@ -971,3 +971,25 @@ Consequences:
    This is a statement about the x-adic branches, i.e. the light-cone/Puiseux expansion at x = 0. It is not about global rational-line components, which explains the §38 refutation: branches can be locally "periodic" without being global lines. Since the number of branches is d_y ≤ 2q·(light-cone radius), what remains is to show that only O(1) branches can be Φ-periodic.
 
 Next test: compute the Newton polygon / Puiseux branches of det(I − xM(y)) at x = 0 for the six circuits. Check whether the number of branches with leading coefficient a root of unity, of order dividing the observed periods 1, 2 or 6, matches p_*.
+
+## 40. Newton polygons at x = 0: leading order is blind to p_*
+
+Script: `newton.py`. I computed the Newton polygon of det(I + xM(y)) in y over F2[[x]] and factored each edge polynomial.
+
+| circuit | p_* | period | edge slopes (= light-cone velocities) | edge polynomials |
+|---|---|---|---|---|
+| D12 #1 | 2 | 6 | −1/3, 1/3 | all z + 1 |
+| D12 #2 | 1 | 1 | −1/2, −1/4, 1/3 (mult 2) | all z + 1 |
+| D16 #1 | 2 | 6 | −1/2, −1/5, 1/5, 1/2 | all z + 1 |
+| D16 #2 | 1 | 1 | −1/5, 1/3, 1 (mult 2) | all z + 1 |
+| D20 #1 | 0 | — | −1/2, −1/8, 1/5 (mult 2) | all z + 1 |
+| D20 #2 | 2 | 2 | −1/4, −1/5, 2/9 | all z + 1 |
+
+Every edge polynomial is z + 1, so every branch has leading coefficient 1. The root-of-unity test of §39 is therefore vacuous at leading order: over F2 it cannot distinguish branches. Slopes do not predict the periods either. For example, D12 #1 has slopes ±1/3 and period 6, but D16 #1 has period 6 with slopes ±1/2 and ±1/5.
+
+Constraint: gap-periodicity of λΦ(F_k) is decided by higher-order Puiseux data together with the Frobenius-semilinearity of Φ, not by the Newton polygon. Three mechanisms for p_* are now dead:
+- rational-line components (§38);
+- F2[Y]-linearity (§33, §37);
+- leading Puiseux coefficients (this section).
+
+Status of Conjecture 36.1 (p_* = O(1)): empirical support only (p_* ≤ 2 up to depth 20), and no viable mechanism remains.
