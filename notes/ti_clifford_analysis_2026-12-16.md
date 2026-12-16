@@ -1036,3 +1036,20 @@ So Kind B in §41 is exactly the bounded-rank (glider) class, with an explicit b
 Data: p_ring = 2, 0, 2, 0 for D12 #1, D12 #2, D16 #1, D16 #2, and p_ring ≤ 2 elsewhere.
 
 **What remains for families.** p_ring is controlled by the circuit on the finite rings Z/P with P ∈ 𝒫. A ring functional is a descent-invariant functional of the P-ring's Clifford dynamics. That dynamics lives on a 2qP-dimensional phase space and is periodic in time, since a finite symplectic group has finite order. So p_ring ≤ Σ_{P∈𝒫} 2qP. What is still needed is a bound on the periods P ∈ 𝒫 that can occur. Observed: 𝒫 ⊆ {2, 6}.
+
+## 43. Larger periods occur, but p_* stays ≤ 2
+
+Script: `pstar4.py`. Gaps up to K = 72, periods L ≤ 30, new seed (S = 11).
+
+| depth | dim V_inv | m | p_* | period |
+|---|---|---|---|---|
+| 16 | 33 | 16 | 1 | 2 |
+| 20 | 26 | 13 | 1 | 1 (additive type) |
+| 20 | 53 | 26 | 1 | 8 |
+
+- Period 8 appears. So 𝒫 is not contained in {2, 6}, and the hope of bounding the set of ring periods fails as stated.
+- Yet p_* ≤ 1 on all three circuits, and p_* ≤ 2 on all 12 circuits sampled so far (§35, §36, §43). This holds even with m = 26 at depth 20.
+
+Constraint: the bound p_ring ≤ Σ_{P∈𝒫} 2qP is far from sharp. A single ring functional typically appears, with no dependence on P. The quantity to bound is the number of independent ring functionals, not the periods.
+
+A candidate explanation, not yet tested: ring functionals of different periods P, P′ intersect in those of period gcd(P, P′). A ring functional for P is a descent-invariant functional of the P-ring dynamics that also extends to the line. There may be only O(1) such extendable classes because of the commutation-parity (K ∩ V_inv = ⟨z⟩) structure of §16. The one-dimensional K ∩ V_inv was the generic count, and p_* ≤ 2 matches "z plus one reflection partner".
