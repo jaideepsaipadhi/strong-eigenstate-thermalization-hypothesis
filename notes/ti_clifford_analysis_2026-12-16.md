@@ -1949,9 +1949,9 @@ Status: inconclusive at k = 2. The decisive version is the §82 marginal test re
 | 20 | 2 × 9,000 | 27, 22, 24 / 19, 19, 26 | 18.1 / 17.5 | 1.09–1.49 |
 
 **Conditional on m′ (the key table).** Two independent depth-20 runs, 18,000 circuits in total. In every m′ bin, observed zeros ≈ 3 · #circuits · 2^{−m′}.
-- m′ ≤ 6: observed 100, expected 93.
+- m′ ≤ 6: observed 116, expected 93.
 - m′ = 7–8: observed 15, expected 8.3.
-- m′ ≥ 9: observed 6, expected ≈ 9.4. The six zeros sit at m′ = 9, 10, 11 and three at m′ = 14.
+- m′ ≥ 9: observed 6, expected ≈ 9.4. The six zeros sit at m′ = 9, 10, 11, and three at m′ = 14.
 - m′ ≥ 15: 0 zeros among ≈ 10,000 circuits, as predicted (expected < 0.1).
 
 The median m′ is ≈ 21 at depth 20. Pr(m′ ≥ 20) ≈ 0.52.
