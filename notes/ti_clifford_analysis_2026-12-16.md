@@ -1810,3 +1810,22 @@ Rewriting §77 in this language:
 **Design target (for the §70 route to C8).** Choose circuits so that the semilinear map G ↦ G(M_η²) + ι(G)(M_η^{−2}) has a large kernel structurally. One way: the spectrum of M_η is closed under μ ↦ ι(μ)^{−1/2}, i.e. μ² ∈ ι-orbit relations. In particular, M(y) with M(η)² similar to ι(M(η))^{−1}, a "Frobenius-twisted symplectic involution". Then the value identity must be checked at the derivative level. This is a concrete algebraic condition on M(y) that a structured family (for example, circuits built so that M(y²) relates to M(y)^{−1}) might satisfy at every degree.
 
 Status: criterion reformulated; rarity explained heuristically; design condition identified. Not yet solved.
+
+## 80. Design attempt: y-independent spectrum gives a large (★)-kernel but no nontrivial solutions
+
+The design condition of §79 asks that the spectrum of M(η) be closed under μ ↦ μ². Since M(1/y)^{−1} = J M(y)ᵀ J and every matrix is similar to its transpose, the requirement "M(η)² ~ ι(M(η))^{−1}" amounts to M(η)² ~ M(η). The simplest way to get this at every f is a y-independent characteristic polynomial. Take M = U·C·U^{−1}, with U a depth-16 random circuit and C a constant transvection (eigenvalue 1, Jordan). Then R ≡ 0, so every f qualifies.
+
+Local criterion (`local.py`, applied to M):
+
+| f | (★) + value solutions | nontrivial |
+|---|---|---|
+| order 3 | 6 | 0 |
+| order 5 | 12 | 0 |
+| order 9 | 18 | 0 |
+| degree 8, order 17 | 24 | 0 |
+
+The kernel grows like 3d, as designed, but every solution gives a Hermitian, hence zero, form (Fact 79.1). This is consistent with conjugated on-site circuits having tiny V_inv: their commutation is periodic in time with no genuine y-dependence.
+
+Constraint: nontrivial ring functionals need the derivative term η·∂_y[G(M²)] to carry non-Hermitian content. So M(y) must vary with y at the point η in a way not removable by conjugation. A y-independent spectrum makes (★) easy and nontriviality impossible. A design must balance the two: spectrum near-Frobenius-stable at f, with a nonzero "twist" ∂_y M(η) in a specific non-Hermitian direction.
+
+Status: no construction yet. The design problem is now precise but unsolved: find M(y) local and symplectic such that, at a self-reciprocal f of degree d → ∞, the semilinear system has a solution G with ∂_y-part non-Hermitian.
