@@ -198,7 +198,7 @@ multiples of L, and those are multiples of p. So Γ is isotropic on the ring as 
 **Conclusion.** With Lemma P′ and the doubling lemma (program.md C6′, both re-checked in §6), we get the following.
 
 > **Theorem (no-go).** Let U be a 1D TI Clifford QCA on qubits with q qubits per cell and spread R.
-> Fix p = 2^J ≥ 2w, where w = 2 + 2Rq + 1 cells.
+> Fix p = 2^J ≥ 2w, where w = 5 + 2Rq cells (so that w > C/q = 4 + 2Rq).
 > Then on every ring with p | L (L > w + p) there is a local Pauli O′ of width ≤ w + p and an eigenvector φ with <φ|O′|φ> ≥ 1/p.
 > Hence no TI Clifford QCA satisfies Strong ETH along any sequence of ring sizes divisible by a fixed power of 2.
 
