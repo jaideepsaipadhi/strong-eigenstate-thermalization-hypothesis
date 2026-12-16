@@ -725,3 +725,13 @@ So the quadratic (Q2), in density form, follows from a purely linear statement: 
 The differential is onto for 85–90 % of strings and never drops more than 2 below full rank, apart from x = 0.
 
 **Remaining linear target (L).** Along a family with m → ∞, show E = O(1). Here B(x, u) is the commutation pairing of x against u in the descended Prym class. A natural route: B(x, ·) fails to be onto only when some λ ≠ 0 has λ·B(x, ·) ≡ 0. That makes x an element of the radical of the alternating form λB. Bounding the radicals means bounding Σ_λ 2^{corank(λB)}, which by Lemma 26.1 is the same E again. So (L) needs a genuinely new input. The best candidate is the non-degenerate Prym pairing of §20, transported to finite width.
+
+## 27. (L) is a rank-metric minimum-distance problem; Gabidulin lead (untested)
+
+By Lemma 26.1, E = Σ_{λ ∈ F2^m} 2^{−rank(λB)} exactly. Let L = {λ·B} be the m-dimensional linear space of alternating n × n matrices. Then E = O(1) holds exactly when L contains few low-rank matrices: #{A ∈ L : rank A ≤ n − d} ≲ 2^{d}. That is the weight distribution of L as a rank-metric code. Its hard core is again a minimum-distance statement, so this round produced no proof.
+
+Attempts killed:
+- **Block decomposition.** Split width w into blocks and pair strings within blocks. The cross-block terms of λB destroy triangularity, so no linear-in-w rank bound follows.
+- **Translation.** Shifting by a cell acts on V_inv as an invertible Y. This gives rank(λB|_w) ≥ max_j rank(Y^{*j}λ·B|_{w0}), which is a constant and does not grow with w.
+
+Lead: the only rank-metric codes with provable distance are Gabidulin-type, built from Frobenius-linearised polynomials, where root counting bounds the kernel. Our B arises through Cartier descent, which is Frobenius-semilinear. The untested hypothesis is that, after the descent identification, λB(x, ·) is a linearised polynomial in a suitable F_{2^N}-structure on string space, of degree controlled by the Prym dimension. If so, every λ ≠ 0 has corank ≤ deg, and E = O(1) follows.
