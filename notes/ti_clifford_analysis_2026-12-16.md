@@ -1298,3 +1298,25 @@ Status of Conjecture 52.1:
 - empirical criterion 13/13 (§51–52);
 - mechanism understood at the level of the rational part (Lemma 55.1 plus ramification/adjugate, §54);
 - separation from the non-rational part unproved.
+
+## 56. No-mixing via finite horizon: ring functionals live entirely on the finite ring
+
+The gap of §55 can be bypassed. There is no need to separate the rational from the non-rational invariant parts on the line.
+
+**Lemma 56.1 (finite horizon; from §19).** Write P = D0^m. Each coordinate of Pσ(v) is an F2-combination of commutators ω(v, y^{2^m k} M^{2^m n} v) with |k|, n ≤ C. So the class of v depends only on the commutation data of v at finitely many space-time points, at times ≤ N0 := C·2^m.
+
+**Proposition 56.2 (ring functionals are ring quantities).** Let λ be a ring functional of period P, so λ·Pσ(v) depends only on w = πv ∈ (F2[y]/(y^P−1))^{2q}. Then
+
+  λ·Pσ(v) = Σ_{|k|,n≤C} a_{kn} · ω_P(w, y^{2^m k} M_P^{2^m n} w)
+
+for constants a_{kn}, where M_P is the ring-P dynamics.
+
+*Proof.* Fix w. Among the lifts v of w, choose v = Σ_{j<N} y^{jP} v_0 (N periods of a window representative), with NP ≫ 2v_LC·N0 + C·2^m, where v_LC is the light-cone speed. By the transplant lemma, every commutator in Lemma 56.1 for this v equals the corresponding ring commutator up to O(N) boundary terms. Boundary terms cancel because λPσ is the same for every lift: compare N and N + 1, using translation invariance σ(y^a v) = σ(v) (§19). ∎
+
+**Consequence.** For ring functionals, everything is a finite periodic system. M_P has finite order T_P, so every ring commutation sequence is periodic, with a rational generating function. The Thue–Morse obstruction of §55 cannot occur: the non-rational invariant parts are invisible to ring functionals by construction. This is the "no-mixing" statement needed.
+
+**What remains for the ⇒ direction of 52.1.** The question is now a classification on the finite ring. The quadratic form w ↦ Σ a_{kn} ω_P(w, S_{kn} w) must be one fixed functional λ for every m (any large multiple of the D0-period) and for every multiple P′ of P. Using the CRT blocks (§53 Step 1) and the secular lemma (Step 2), this consistency should force support on blocks f where M_P has an eigenvalue-1 Jordan pair that persists f-adically, i.e. repeated f with a rank-(2q−1) adjugate. This is a finite linear-algebra statement over F2[y]/(f^e).
+
+Caveats:
+- The boundary-term cancellation in the proof of 56.2 is sketched, not written out.
+- §19's unwinding should be re-derived carefully: it was stated with the normalisation P = D0^m. Note that it also implies Y acts trivially on classes, which conflicts with the Y used in §32–34. That needs reconciling: §19's σ(y^a v) = σ(v) uses B_n(y) for the string itself, while the cross terms β_k involve two strings at relative shift k.
