@@ -1114,8 +1114,8 @@ Mérai–Winterhof, Theorem 1 (checked against the paper). Let u be q-automatic 
 
   (N − M)/d ≤ L(u, N) ≤ ((d−1)N + M + 1)/d.
 
-**Lemma 47.1 (Hankel rank from linear complexity).** Let H_N = (u_{i+j})_{0≤i,j<N} and r = rank H_N < N. Then L(u, N + r) ≤ r.
-*Proof.* Rows 0..r are dependent. Let ρ ≤ r be the first row that is a combination of the earlier rows: row ρ = Σ_{i<ρ} a_i·row i. Entrywise, u_{ρ+j} = Σ_{i<ρ} a_i u_{i+j} for 0 ≤ j < N. That is a linear recurrence of order ρ valid on u_0, …, u_{ρ+N−1}, so L(u, ρ + N) ≤ ρ. Monotonicity of L(u, ·) gives L(u, N+r) ≤ … — more carefully, the bound is used at ρ directly below. ∎
+**Lemma 47.1 (Hankel rank from linear complexity).** Let H_N = (u_{i+j})_{0≤i,j<N} and r = rank H_N < N. Then some ρ ≤ r satisfies L(u, ρ + N) ≤ ρ.
+*Proof.* Rows 0..r are dependent. Let ρ ≤ r be the first row that is a combination of the earlier rows: row ρ = Σ_{i<ρ} a_i·row i. Entrywise, u_{ρ+j} = Σ_{i<ρ} a_i u_{i+j} for 0 ≤ j < N. That is a linear recurrence of order ρ valid on u_0, …, u_{ρ+N−1}, so L(u, ρ + N) ≤ ρ. ∎
 
 **Corollary 47.2.** rank H_N ≥ min(N, (N − M)/(d − 1)).
 *Proof.* With ρ as above, Mérai–Winterhof gives (ρ + N − M)/d ≤ L(u, ρ + N) ≤ ρ, so ρ ≥ (N − M)/(d − 1). Then rank H_N ≥ ρ. Here d ≥ 2 because u is not rational. ∎
