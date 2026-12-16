@@ -1717,3 +1717,25 @@ The space-Cartier part of descent sends value-plus-derivative data at ζ to a va
 Using Tr(a) = Tr(ι(a)) and Mⁿ ∈ U(h) (the M-invariance of the Hermitian form h), the two terms pair up. Their cancellation is an identity of the form c·ζ = ι(c·ζ^{−1})·(unit determined by Mⁿ). Expected outcome: the cancellation forces ζ² = ι(ζ) = ζ^{−1}, i.e. ζ³ = 1, matching 73.1. Doing this carefully, with the time-decimation half of D0 included, is the remaining computation. It is a finite identity in F_{2^d}.
 
 If Step 3 goes through as expected, 73.1 follows, together with p_ring = O(q) and density window growth for every family (via §34).
+
+## 76. The cancellation identity, computed: no F_4 condition appears at first order
+
+**Setup.** A functional factoring through v mod f has the form λ(B) = Σ_n Tr(γ_n B_n(ζ)), with γ_n ∈ F_{2^d}. Here B_n(ζ) = ι(x)ᵀJM(ζ)ⁿx and x = v(ζ). Descent: (D0B)_i = Λ0(B_{2i}). For η = ζ^{1/2}, also a root of f:
+
+  (Λ0 g)(ζ) = g(η) + η·g′(η).
+
+**x′-terms.** Put x = v(η) and x′ = v′(η); these are independent as v ranges over strings mod f². With N_i = M(η)^{2i},
+
+  η·B′_{2i}(η) ∋ η^{−1}·ι(x′)ᵀJN_i x + η·ι(x)ᵀJN_i x′,
+
+using (v^*)′(y) = y^{−2}v′(1/y)^T in characteristic 2.
+
+Now apply Tr(a) = Tr(ι(a)), the pointwise symplectic identity ι(N)ᵀJN = J (from N^*JN = J), and symmetry of J in characteristic 2. The first term becomes Tr(ι(γ_i)·η·ι(x)ᵀJN_i^{−1}x′). Requiring all x′-terms of λ∘D0 to vanish gives, as an F_{2^d}-matrix identity (by nondegeneracy of the trace pairing):
+
+  **Σ_i [γ_i·M(η)^{2i} + ι(γ_i)·M(η)^{−2i}] = 0.**  (★)
+
+**What (★) does and does not give.**
+- (★) is solvable for **every** self-reciprocal f. For example, take γ_0 ∈ F_{2^{d/2}} (ι-fixed) and all other γ_i = 0. But then λ = Tr_{F_{2^d}}(γ_0·B_0(ζ)), and B_0(ζ) ∈ F_{2^{d/2}}, so λ = Tr_{d}(…) = 2·Tr_{d/2}(…) = 0. That solution is trivial.
+- So the F_4 restriction, if real, must come from combining (★) with **nontriviality** of λ on V_inv and with the time-decimation structure: only even times 2i enter (★), while λ involves all n. It does not come from the derivative cancellation alone. My §75 expectation that "cancellation forces ζ³ = 1" is **not** borne out at this order.
+
+Next, to settle it: parametrise the nontrivial solutions of (★) together with λ∘D0 = λ on the value parts (γ_{2i}^{(after)} = γ_i², via Frobenius, since B(η)² = B(ζ)). Then compute, for f of order 3, 5 and 9, the dimension of the solution space modulo trivial functionals. This is a finite linear-algebra computation over F_{2^d} for each test circuit. A prediction of dimension 0 for orders 5 and 9 and > 0 for order 3 would confirm 73.1 with a mechanism.
