@@ -676,3 +676,26 @@ Findings:
 - These two circuits have m = 7 only, so chains already exist at w = 3, as the §22 ceiling predicts. The window here is < 3. This is no contradiction: window growth needs m to grow with the genus.
 
 **Density theorem target.** For a family with m → ∞, if a 1 − o(1) fraction of the λ have rank(λB|_w) ≥ n − C, then the chain fraction among width-w strings is ≤ 2^{−m} + 2^{C/2 − m}·(1 + o(1)) + o(1)·2^{−?}. The exact o(1) bookkeeping is still needed. The remaining task is proving the rank distribution for B. B is the polarisation of the commutation data, so the natural tool is the non-degeneracy of the Prym pairing from §20.
+
+## 25. Second-moment reduction: density (Q2) ⇔ bounded collision energy
+
+Notation: S_λ = Σ_v (−1)^{λ·Pσ(v)} over width-w strings (n = 2qw bits), m = image dimension, and C = #{(u, v) : Pσ(u) = Pσ(v)} is the collision energy.
+
+**Identity.** Σ_λ |S_λ|² = 2^m · C. Expand the square and sum over λ.
+
+**Theorem 25.1.** Suppose C ≤ K·(2^n + 2^{2n−m}). Then the fraction of width-w strings with Pσ(v) = 0 is at most
+
+  2^{−m} + ( K·2^{−n} + (K−1)·2^{−m} )^{1/2}.
+
+*Proof.* The λ = 0 term of the counting formula gives 2^{n−m}. The remaining terms satisfy Σ_{λ≠0} |S_λ|² = 2^m·C − 2^{2n}. Apply Cauchy–Schwarz over the 2^m − 1 nonzero λ, then divide by 2^n. ∎
+
+So for any family of circuits and widths with m, n → ∞ and bounded collision ratio K, the chain fraction goes to 0. That is the density form of (Q2), and window growth in density follows. The rank histogram of §24 is not needed: the identity already encodes it, since |S_λ|² = 2^{2n − rank(λB)} or 0.
+
+**Data** (`coll.py`, w = 3, n = 12, m = 7):
+
+| circuit | C | random value 2^n + 2^{2n−m} | K |
+|---|---|---|---|
+| D12 a | 149376 | 135168 | 1.11 |
+| D12 b | 142848 | 135168 | 1.06 |
+
+**What is left.** Bound K uniformly. Polarisation gives Pσ(u) = Pσ(v) ⇔ Pσ(u+v) = B(u, v), using Pσ(u+v) = Pσ(u) + Pσ(v) + B(u, v). So C counts the solutions of a single quadratic system in 2n variables. Bounding K is therefore a statement about one fixed system, which is a better position than (Q2) itself. Still open.
