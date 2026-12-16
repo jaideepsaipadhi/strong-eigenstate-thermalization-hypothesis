@@ -1618,3 +1618,30 @@ which is symplectic for the standard form. We have (M1^{−1})^* = J M1 J. Then 
 **Why (diagnosis).** The secular lemma (§53, Step 2) needs a Jordan pair with ω(w, u) ≠ 0. In the CSS-coupled form, the Jordan chain at ζ couples copy A (x-sector) to copy B (z-sector) through C, which gives a nonzero chain. But the eigenvector u lies in copy A's x-sector, and the generalised vector w is built from copy B. Their symplectic pairing is the A–B pairing evaluated at (ζ, ζ^{−1}), which pairs the f-block with the f^*-block of the other copy. For self-reciprocal f this vanishes by the block structure (the S-term is symmetric, hence isotropic). So corank 1 plus a repeated factor is **not sufficient**. The secular coefficient ω(w, (M−1)w) must also be nonzero.
 
 Refined design condition: a repeated self-reciprocal f, corank 1, **and** the induced Hermitian form c·N(x) at ζ nonzero (c ≠ 0). In the data circuits (s23 D16 #2 etc.), c ≠ 0 arose naturally. A construction must enforce it. Next idea: couple through the symplectic pairing itself, i.e. a non-CSS coupling C whose S is not isotropic at ζ (for example S with S(ζ) of rank 1 and a nonzero Hermitian value), or deform a single circuit until two of its f-roots collide.
+
+## 72. Secular-coefficient test: §71's diagnosis is wrong; the mechanism is not understood
+
+Script: `secc.py`. At a root ζ of f, take the invariant Hermitian form h(x, x′) = x̄ᵀJx′, where x̄ is Frobenius^{d/2}. This form is M(ζ)-invariant because M^*JM = J. Let u span ker(I + M(ζ)), and solve (M − 1)w = u for the Jordan partner w.
+
+| circuit / factor | ring functional at f? | Jordan chain? | h(w, u) |
+|---|---|---|---|
+| coupled (§71), f16² | **no** | yes | **≠ 0** |
+| base s7 D20 #1, f16 simple | no | no | — |
+| s7 D16 #1, (y²+y+1)³ | **yes** | yes | **= 0** |
+| s23 D16 #2, (y²+y+1)² | **yes** | yes | **= 0** |
+| s7 D20 #2, (y²+y+1)⁶ (its ring functional comes from y+1) | no | no | — |
+| s7 D12 #2, y²+y+1 simple | no | no | — |
+
+This is the opposite of §71's diagnosis. The circuits that have ring functionals at f have h(w, u) = 0. The coupled circuit has h(w, u) ≠ 0 and no ring functional.
+
+The naive secular term for v = a·w + b·u is h(v, M^n v) ∋ n·N(a)·h(w, u). So that term is not what produces ring functionals. The §53/§70 derivation via "secular parity at a Jordan pair" is therefore not the correct mechanism. The empirical facts of §70 still stand, on one circuit with d = 2:
+- λ depends only on v mod f;
+- its zero set is linear.
+
+Caveats on the derivation:
+- h(u, u) = 0 automatically on a Jordan chain.
+- The F2-valued commutation is a Galois trace of the Hermitian expression, so the relevant coefficient may be h(w, u) + conj(h(w, u)), or a higher Jordan term. I have not pinned this down.
+
+**Risk to the §70 plan.** Every ring functional observed so far sits at f = y + 1 or y² + y + 1, i.e. at roots of order 1 or 3. The observed periods are 1, 2, 3, 6, 8. No ring functional has been seen at a factor of degree ≥ 3. If ring functionals only arise at roots of small order, the norm-form certificate gives windows bounded by deg f/(2q) ≤ 1, and §70 cannot reach "every W".
+
+Next, decisive and cheap: run fring-style tests (§71) on random circuits that have a repeated self-reciprocal factor of degree ≥ 4 with corank 1, and check whether any f-ring functional appears. If none do across many circuits, §70 is dead and C8 needs yet another idea.
