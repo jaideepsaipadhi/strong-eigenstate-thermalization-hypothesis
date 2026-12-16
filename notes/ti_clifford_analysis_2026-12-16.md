@@ -1202,3 +1202,26 @@ To prove, in order:
 - (c) Statistics of non-semisimple factors along the chosen family.
 
 Items (a) and (b) are finite-dimensional algebra over F2[y]/(f^k) and look provable. Item (c) is a genuine equidistribution question, but a standard type.
+
+## 51. Pointwise Jordan test; an empirical criterion fitting 9/9
+
+Script: `jordan.py`. For each irreducible factor f | R and a root ζ (working in F2[y]/(f)), I computed rk(I + M(ζ)), rk((I + M(ζ))²) and rk((I + M(ζ))⁴).
+
+- Pointwise non-semisimplicity (rk² < rk) is generic and does not predict ring functionals. It appears at simple factors of circuits with none, e.g. seed-7 D12 #2, at its degree-3 factors. The reason: eigenvalue 1 of a symplectic matrix has even algebraic multiplicity, so in characteristic 2 a 2×2 Jordan block is the default. The refined criterion of §50 is therefore false as stated.
+- Separating feature, found after the fact: a ring functional is present iff R ≡ 0, or R has a repeated factor f (mult ≥ 2) at which the 1-eigenspace of M(ζ) is one-dimensional (rk(I + M(ζ)) = 3 = 2q − 1).
+
+| circuit | ring? | repeated factors (deg, mult, rk(I+M)) | criterion |
+|---|---|---|---|
+| s7 D12 #1 | yes | R ≡ 0 | ✓ |
+| s7 D12 #2 | no | none | ✓ |
+| s7 D16 #1 | yes | (1,2,3), (2,3,3) | ✓ |
+| s7 D16 #2 | no | (1,2,**2**) | ✓ |
+| s7 D20 #1 | no | (1,4,**1**) | ✓ |
+| s7 D20 #2 | yes | (1,6,3), (2,6,3) | ✓ |
+| s11 D16 | yes | (1,4,3) | ✓ |
+| s11 D20 #1 | no | none | ✓ |
+| s11 D20 #2 | yes | (1,10,3), (2,3,3) | ✓ |
+
+Caveat: this criterion was chosen after seeing the 9 cases, so it needs fresh circuits before it can be believed. It also needs an explanation. A heuristic: when the 1-eigenspace is 1-dimensional and f is repeated, the y-deformation of the single conserved mode is a nontrivial f-adic Jordan chain (a secular mode). When the eigenspace is larger, the repetition can be absorbed by eigenvector splitting.
+
+The count bound survives in any case: p_ring ≤ q · #{repeated f with the criterion} + [R ≡ 0 term]. Repeated factors other than y + 1 remain O(1) on average.
