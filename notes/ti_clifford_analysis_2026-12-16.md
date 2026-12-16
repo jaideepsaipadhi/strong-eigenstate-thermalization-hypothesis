@@ -1699,3 +1699,21 @@ Consistency with the data:
 What a proof needs: show that, for a ring functional λ on the f-block, λ∘D0 = λ forces ι = Frob on the orbit. It does not seem to suffice that λ∘D0^k = λ for some k, because the D0-periodic classes on larger orbits exist in V_inv (the field part, §28) but are not ring functionals per §73. So the step to make precise is why ring functionals must be exactly D0-fixed rather than D0-periodic. A plausible route: ring functionals have bounded rank, hence factor through the ring Z/P (Prop. 42.1). On the ring, descent acts by y ↦ y² on Z/P, and compatibility with the ring wrap at every multiple of P forces the fixed version.
 
 Status: mechanism proposed and consistent with all 20 circuits examined; not derived.
+
+## 75. Toward a proof of 73.1: what descent does to an f-block form (partial)
+
+**Step 1 (invariant forms on an f-block; proved).** Let ζ be a root of a self-reciprocal f of degree d, and x = v(ζ) ∈ F_{2^d}^{2q}. Translation acts on x as multiplication by ζ. An F2-bilinear form b on F_{2^d} with b(ζx, ζx′) = b(x, x′) has the form Tr(c·x·σ(x′)) for an automorphism σ with ζσ(ζ) = 1. Since ζ generates the field, σ = ι. So every translation-invariant form on the block is Hermitian, Tr(c·xᵀA·ι(x)). Such forms exist for **every** self-reciprocal f, so translation invariance alone does not single out F_4.
+
+**Step 2 (descent needs first-order data; proved).** The state B_n(y) = v^*(y)JM(y)^n v(y) depends on v mod f·f^* = f² (self-reciprocal f). Write B = B0(y²) + yB1(y²). In characteristic 2, B′(y) = B1(y²). So
+
+  (Λ0 B)(ζ²) = B0(ζ²) = B(ζ) + ζ·B′(ζ).
+
+The space-Cartier part of descent sends value-plus-derivative data at ζ to a value at ζ². The derivative B′(ζ) contains x′ = v′(ζ) through the terms ζ^{−2}ι(x′)ᵀJMⁿx and ι(x)ᵀJMⁿx′. That is information about v mod f², not mod f.
+
+**Step 3 (the constraint; to compute).** A ring functional depends only on v mod f (§70, observation 1). If it is D0-fixed (§30), then after one descent the x′-terms must cancel in the trace:
+
+  Tr(c·ζ·[ι(x)ᵀJMⁿx′ + ζ^{−2}ι(x′)ᵀJMⁿx]) ≡ 0  for all x, x′.
+
+Using Tr(a) = Tr(ι(a)) and Mⁿ ∈ U(h) (the M-invariance of the Hermitian form h), the two terms pair up. Their cancellation is an identity of the form c·ζ = ι(c·ζ^{−1})·(unit determined by Mⁿ). Expected outcome: the cancellation forces ζ² = ι(ζ) = ζ^{−1}, i.e. ζ³ = 1, matching 73.1. Doing this carefully, with the time-decimation half of D0 included, is the remaining computation. It is a finite identity in F_{2^d}.
+
+If Step 3 goes through as expected, 73.1 follows, together with p_ring = O(q) and density window growth for every family (via §34).
