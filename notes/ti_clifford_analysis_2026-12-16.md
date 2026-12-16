@@ -428,8 +428,8 @@ That is the strongest form compatible with the all-width no-go. Lemma Q is a sta
 
 | prefix | class | R only | R & G | G only | neither |
 |---|---|---|---|---|---|
-| 1 | all15 (106) | 86+ | — | — | ≤ 2 non-R (104/106 are R) |
-| 1 | 0-2 (466) | | | | 460/466 non-R |
+| 1 | all15 (106) | R: 104 total | | | non-R: 2 |
+| 1 | 0-2 (466) | R: 6 total | | | non-R: 460 |
 | 2 | all15 (276) | 104 | 60 | 22 | **90** |
 | 2 | mid (320) | 22 | 22 | 96 | 180 |
 | 2 | 0-2 (124) | 0 | 0 | 14 | 110 |
