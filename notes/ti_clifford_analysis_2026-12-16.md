@@ -1145,3 +1145,32 @@ Constraint: a uniform rate needs a structural (not automaton-size) lower bound o
 - Intersection lattice: ring-P and ring-P′ functionals intersect in ring-gcd functionals. This is true but gives no bound on the number of incomparable periods.
 
 Status: both uniformity statements remain open. Item (U1) has the clearer target: prove rank ≥ 2W − O(1) for non-ring λ, independent of the automaton.
+
+## 49. New idea: ring functionals ↔ repeated factors of R(y) = det(I + M(y))
+
+Ring functionals see the string only through its wrap onto Z/P (§42). On a ring, the Fourier mode y = ζ (ζ^P = 1) has a conserved mode exactly when M(ζ) has eigenvalue 1, i.e. R(ζ) = 0, where R(y) := det(I + M(y)) is the spectral curve restricted to t = 1. Descent (2-adic) structure (§28–30) lives in the unipotent part, i.e. in Jordan blocks. A Jordan block at eigenvalue 1 over y = ζ is a repeated root of R. Conjecture: ring functionals come from repeated irreducible factors of R other than y + 1.
+
+Test (`rfac.py`, the six §36 circuits, same seed):
+
+| circuit | ring functionals (§41–43) | factorisation of R(y) (deg^mult, root order) |
+|---|---|---|
+| D12 #1 | 2 (P = 6, 2) | R ≡ 0 (t = 1 is a global eigenvalue, the §38 component) |
+| D12 #2 | 0 (additive only) | 2¹(ord 3), 3¹(7), 3¹(7), 4¹(5): squarefree |
+| D16 #1 | 2 (P = 6, 6) | (y+1)², **(y²+y+1)³**, 6¹(ord 9) |
+| D16 #2 | 0 (additive only) | (y+1)², 8¹(ord 17) |
+| D20 #1 | 0 | (y+1)⁴, 16¹(ord 257) |
+| D20 #2 | 2 (P = 2) | (y+1)⁶, **(y²+y+1)⁶** |
+
+The match is 6/6: ring functionals appear exactly when R ≡ 0, or when R has a repeated irreducible factor other than y + 1. The periods fit the root orders: ord(y²+y+1) = 3, and with the 2-power from the Jordan block this gives 6. Repeated (y + 1) alone, the translation-invariant sector, never produces ring functionals in this sample.
+
+**Why this solves (U2) generically.** Write R = S·Q² with S squarefree, and let sq(R) = Σ deg over repeated factors ≠ y+1. The conjectured structural bound is
+
+  p_ring ≤ C(q)·sq(R) (and the case R ≡ 0 handled separately).
+
+For a polynomial behaving like a random one over F2, the expected degree in repeated factors is O(1). The expected number of square factors is Σ_d I_d 2^{−2d} ≈ Σ_d 1/(d·2^d) = ln 2, independent of degree. So p_ring = O(1) for typical circuits, at every depth. This is the first mechanism that predicts both the observed sizes (0 or 2) and the observed periods.
+
+Exceptional circuits do exist (R ≡ 0, or a designed square factor). They are physically special: extra conserved ring-periodic modes with non-semisimple (secular) dynamics.
+
+To prove:
+- (a) Structural theorem: a ring functional of period P exists only if some ζ with ζ^P = 1, ζ ≠ 1, is a repeated root of R (or R ≡ 0). The proof route is Fourier on Z/P plus the Fitting/Jordan analysis of §28: semisimple eigenvalue-1 modes give additive or zero classes, and Jordan blocks give descent-invariant 2-adic classes.
+- (b) A family version. Either restrict to families with sq(R) bounded (a checkable algebraic condition on the circuit), or prove that random-circuit R is equidistributed enough for square-factor statistics.
