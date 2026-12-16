@@ -1244,3 +1244,17 @@ Running total: 13/13 on the criterion of §51, and every period agrees with the 
 Consequence (with 52.1): p_ring ≤ q · #{repeated f | R with 1-dim eigenspace}. For random-like R this is O(1) in expectation at every depth. In particular, for any family of circuits where R is squarefree (a checkable algebraic condition), p_ring = 0. The density window then grows as m → ∞, given the fixed-circuit theory of §26 and §34–47.
 
 Next: prove 52.1 (⇒ direction first) via Fourier on Z/P and the f-adic Jordan chain.
+
+## 53. Toward the ⇒ direction of Conjecture 52.1: what is proved, and the gap
+
+**Step 1 (CRT block decomposition; proved).** Write P = 2^s·P′ with P′ odd. Then F2[y]/(y^P − 1) ≅ ⊕_{f | y^{P′}−1} F2[y]/(f^{2^s}) as F2[y]-modules, and M_P acts block-diagonally. The symplectic form pairs block f with block f*, where f* is the reciprocal polynomial, because ω(y^a v, y^b w) depends on b − a. So the ring commutation quadratic form splits as Σ over {f, f*} of block forms.
+
+**Step 2 (secular-term lemma; proved).** In a block where M has a Jordan pair at eigenvalue 1, M w = w + u and M u = u, we get M^n w = w + n·u. Hence ω(w, M^n w) = n·ω(w, u). This is a parity sequence (period 2), and it is nonzero exactly when ω(w, u) ≠ 0. Semisimple eigenvalue-1 vectors give ω(w, w) = 0 (ω is alternating), so they contribute nothing. Eigenvalues ≠ 1 give purely periodic, non-secular sequences.
+
+**Step 3 (the gap).** Pointwise Jordan pairs with ω(w, u) ≠ 0 are generic. Symplectic eigenvalue 1 in characteristic 2 typically forms a 2×2 block, and for a 2×2 symplectic Jordan block ω(w, u) = 1. So Steps 1–2 would predict ring functionals at every root ζ of R, but the data (§51–52) show none at simple roots. Hence the line class must see the f-adic order of the secular term, not just its value at y = ζ.
+
+Conjectured mechanism: on the line, a finitely supported string v(y) has its secular amplitude a_v(y) = ω(w(y), u(y)) defined on the f-adic neighbourhood of ζ. The eigenvalue-1 locus is the curve {R = 0}. At a simple root, this locus meets the mode space transversally, so the secular amplitude is a pure first-order term. Descent (Cartier) kills it, because Λ removes odd f-adic orders. At a repeated root with a 1-dimensional eigenspace, the eigenvalue-1 locus is tangent. The secular amplitude then has an even-order f-adic term that survives Cartier, and that term is the ring functional.
+
+Precisely what must be shown: Φ(a_v) ≠ 0 forces ord_f(R) ≥ 2. The 1-dimensional-eigenspace condition is what prevents the tangency from splitting into two transverse branches, which would again be killed.
+
+Status: Steps 1–2 are proved. Step 3 is a concrete local computation in F2[y]_(f)[[t − 1]] near the point (ζ, t = 1) of the spectral curve. It is not done yet.
