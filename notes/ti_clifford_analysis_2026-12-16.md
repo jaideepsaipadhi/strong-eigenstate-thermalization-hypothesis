@@ -419,3 +419,26 @@ Per-string chain probability: the §12 table (roughly 2^{−0.35R}). Both suppor
 > For every W there is a TI Clifford circuit for which every observable on W consecutive cells satisfies Strong ETH in every eigenbasis on all large rings.
 
 That is the strongest form compatible with the all-width no-go. Lemma Q is a statement about random products of symplectic Laurent matrices, using only the finite data (σ(v), charpoly) by Lemma R.
+
+## 14. What makes a circuit degenerate? (partial classification)
+
+**Setup.** Fix a depth-5 prefix, run the 6th gate over Sp(4, F2) (layer3.c, T = 1024), and classify each circuit by #chained single-cell strings: "all15" / "mid" / "0-2". Features of the characteristic polynomial χ (degen*.py):
+- **R** = reflection symmetry χ(y^{−1}) = χ(y). Equivalently, χ is self-reciprocal in t, i.e. the spectrum is closed under λ → λ^{−1}.
+- **G** = a monomial-root factor t^m + y^s (m ≤ 12), i.e. a glider or periodic sector.
+
+| prefix | class | R only | R & G | G only | neither |
+|---|---|---|---|---|---|
+| 1 | all15 (106) | 86+ | — | — | ≤ 2 non-R (104/106 are R) |
+| 1 | 0-2 (466) | | | | 460/466 non-R |
+| 2 | all15 (276) | 104 | 60 | 22 | **90** |
+| 2 | mid (320) | 22 | 22 | 96 | 180 |
+| 2 | 0-2 (124) | 0 | 0 | 14 | 110 |
+
+**Findings.**
+- **Reflection symmetry is a major degeneracy mechanism.** For prefix 1 it separates the classes almost perfectly. This is consistent with program.md's lemma: reflection symmetry plus a palindromic v gives a periodic c, hence a chain.
+- **Not reflection-symmetric ⇒ (almost) never fully degenerate.** No non-R, non-G circuit in the "0-2" class is degenerate, but 90 non-R, non-G circuits in prefix 2 are "all15". So **at least one more mechanism** exists, still unidentified.
+- It is not detected by the order of M(1) or by χ mod (y − 1) (degen3.py: no separation).
+
+**Consequence for Lemma Q.** The natural decomposition is Pr[v chains] ≤ Pr[χ ∈ 𝒟] + Pr[v chains | χ ∉ 𝒟], where 𝒟 is a finite list of algebraic degeneracy loci: R, G, and the unknown one(s).
+- **Pr[χ ∈ R] → 0 should be provable.** Palindromicity of every coefficient c_i(y) is a codimension-growing condition as the degree grows with R.
+- **Open.** (a) Identify the third mechanism (next: inspect the chain step p and c-sequence of a non-R, non-G all15 circuit). (b) Prove that for χ ∉ 𝒟 a fixed v cannot chain once R is large.
