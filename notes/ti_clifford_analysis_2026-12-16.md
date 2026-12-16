@@ -812,3 +812,19 @@ Script: `lowU3.py`, W = 2, 3, 4 (n = 8, 12, 16). The table lists all descent-inv
 So the chain fraction is at most 2^{−m}(1 + 2^{g_*}) + o_W(1). This gives density window growth whenever m − g_* → ∞ along the family. Data: g_* ∈ {0, 1} with m = 7.
 
 **Remaining.** (i) Prove the descent identity λ·Pσ(v) = λ·Pσ(δv) for λ ∈ Inv with δ linear on strings. (ii) Prove that non-glider λ have unbounded rank, which is the dichotomy "bounded rank ⇒ shift-closed radical". (iii) Show that g_* stays small relative to m in families.
+
+## 32. Item (i) of §31 is false as stated; replacement via translation covariance
+
+Test (`delta.py`, W = 4, n = 16): does D0·Pσ(e_i) equal Pσ(u) for some string u of width ≤ 2, as a string-level descent δ would require?
+- Circuit a: 16/16 singles hit, with candidate multiplicities [1, 5, 5, 9] repeating per cell.
+- Circuit b: 12/16. Every single in component 3 has a descended class that is not the class of any width-≤2 string.
+
+The image has only 128 classes and there are 255 width-2 strings, so hits are cheap evidence. Misses are decisive. **There is no string-level linear descent δ in general.** Descent acts on classes only, so the mechanism sketched in §31 is withdrawn. Glider functionals remain an empirical phenomenon: circuit a, rank 4 at W = 2, 3, 4.
+
+**The correct structural input is translation, not descent.** Translation commutes with the circuit, so for the cell shift T and its induced action Y on classes we have Pσ(Tv) = Y·Pσ(v), and therefore B(Tu, Tv) = Y·B(u, v). For λ with λ∘Y = λ, the form λB is shift-invariant, so its radical is shift-closed. That is exactly the glider signature observed at W = 4 (radical 8/8 shift-closed).
+
+**Revised dichotomy to prove.** For λ in the image dual:
+- (G) If λ∘Y^k = λ for some small k, the radical is T^k-closed, and λB factors through a finite translation quotient of bounded dimension. Expect bounded rank: these are the glider functionals.
+- (N) Otherwise the translates λ∘Y^j are distinct, and the restrictions of λB to disjoint blocks should be independent. Expect rank ≥ c·W.
+
+Proving (N) is the remaining linear-algebra step for density window growth. It also explains g_*: it is the dimension of the Y-fixed (or Y-periodic) part of the image dual intersected with Inv.
