@@ -1225,3 +1225,22 @@ Script: `jordan.py`. For each irreducible factor f | R and a root ζ (working in
 Caveat: this criterion was chosen after seeing the 9 cases, so it needs fresh circuits before it can be believed. It also needs an explanation. A heuristic: when the 1-eigenspace is 1-dimensional and f is repeated, the y-deformation of the single conserved mode is a nontrivial f-adic Jordan chain (a secular mode). When the eigenspace is larger, the repetition can be absorbed by eigenvector splitting.
 
 The count bound survives in any case: p_ring ≤ q · #{repeated f with the criterion} + [R ≡ 0 term]. Repeated factors other than y + 1 remain O(1) on average.
+
+## 52. Out-of-sample test of the §51 criterion: 4/4
+
+The test used four fresh circuits (seed 23). Predictions were made from `jordan2.py` before looking at the `pstar3.py` output.
+
+| circuit | repeated factors (deg, mult, rk(I+M)) | prediction | truth (pstar3) |
+|---|---|---|---|
+| D12 | none | no ring functional | additive only (λβ_k ≡ 0) ✓ |
+| D16 #1 | none | no ring functional | additive only ✓ |
+| D16 #2 | (1,6,**2**), (2,2,3) | ring functional from y²+y+1 (root order 3), so period 3 or 6 | ring, period 3 ✓ |
+| D20 | (1,4,3) | ring functional from y+1, period a power of 2 | ring, period 2 ✓ |
+
+Running total: 13/13 on the criterion of §51, and every period agrees with the predicted root order. Note D16 #2: the repeated (y+1)⁶ with a 2-dimensional eigenspace contributes nothing, exactly as the criterion says.
+
+**Conjecture 52.1 (ring-functional criterion).** A ring functional exists iff R ≡ 0 or R = det(I + M(y)) has a repeated irreducible factor f at which dim ker(I + M(ζ)) = 1. Its period is ord(ζ) times a power of 2. Each such f contributes at most q dimensions.
+
+Consequence (with 52.1): p_ring ≤ q · #{repeated f | R with 1-dim eigenspace}. For random-like R this is O(1) in expectation at every depth. In particular, for any family of circuits where R is squarefree (a checkable algebraic condition), p_ring = 0. The density window then grows as m → ∞, given the fixed-circuit theory of §26 and §34–47.
+
+Next: prove 52.1 (⇒ direction first) via Fourier on Z/P and the f-adic Jordan chain.
