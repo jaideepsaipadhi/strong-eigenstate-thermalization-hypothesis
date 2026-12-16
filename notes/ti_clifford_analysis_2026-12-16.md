@@ -1739,3 +1739,32 @@ Now apply Tr(a) = Tr(ι(a)), the pointwise symplectic identity ι(N)ᵀJN = J (f
 - So the F_4 restriction, if real, must come from combining (★) with **nontriviality** of λ on V_inv and with the time-decimation structure: only even times 2i enter (★), while λ involves all n. It does not come from the derivative cancellation alone. My §75 expectation that "cancellation forces ζ³ = 1" is **not** borne out at this order.
 
 Next, to settle it: parametrise the nontrivial solutions of (★) together with λ∘D0 = λ on the value parts (γ_{2i}^{(after)} = γ_i², via Frobenius, since B(η)² = B(ζ)). Then compute, for f of order 3, 5 and 9, the dimension of the solution space modulo trivial functionals. This is a finite linear-algebra computation over F_{2^d} for each test circuit. A prediction of dimension 0 for orders 5 and 9 and > 0 for order 3 would confirm 73.1 with a mechanism.
+
+## 77. An exact local criterion for f-ring functionals; Conjecture 73.1 refuted
+
+**Local criterion (`local.py`).** A functional λ(B) = Σ_{n<r} Tr(γ_n B_n(ζ)), depending on v only mod f, is descent-fixed iff two conditions hold:
+- (★) Σ_i [γ_i M(η)^{2i} + ι(γ_i) M(η)^{−2i}] = 0 (§76);
+- the value identity Σ_i Tr(γ_i[ι(x)ᵀJM^{2i}x + η·ι(x)ᵀJ(M^{2i})′x]) = Σ_n Tr(γ_n^{1/2} ι(x)ᵀJMⁿx) holds for all x ∈ F_{2^d}^{2q}, with every matrix evaluated at η = ζ^{1/2}.
+
+Both conditions are F2-linear in γ. "Nontrivial" means the induced quadratic form on x is nonzero. The test is a small linear-algebra computation over F_{2^d}; no class computation is needed.
+
+**Validation against the class-level detector (fring/fring2, §71–73):**
+
+| circuit, f | local nontrivial | fring f-ring functionals |
+|---|---|---|
+| s23 D16 #2, y²+y+1 | 1 | 1 ✓ |
+| s7 D12 #2, y²+y+1 simple | 0 | 0 ✓ |
+| s101 trial 3 / 17 / 353, y⁶+y³+1 | 0 / 0 / 0 | 0 / 0 / 0 ✓ |
+| s101 trials 4, 52, 266, order-5 quartic | 0 | 0 ✓ |
+| s101 trial 124, degree 10 | 0 | 0 ✓ |
+| s101 trials 65, 67, 112, 145, 155, order-5 quartic | 0 | not run |
+| **s101 trial 79, order-5 quartic** | **1** | **2** (predicted ≥ 1; confirmed) |
+
+One mismatch: s7 D16 #1 gives local 0 at y²+y+1, yet it has period-6 ring functionals. These probably live on the (y+1)-block or need mod-f³ data, since its multiplicity is 3; the local model is mod f only. Trial 79 shows local rank 1 against 2 class-level functionals, so the local count is a lower bound or differs by a Frobenius-orbit factor.
+
+**Consequences.**
+- **Conjecture 73.1 is false.** Trial 79 has 2 ring functionals at the order-5 factor y⁴+y³+y²+y+1, a degree-4 field. The F_4 mechanism of §74 is dead.
+- **The §70 route to C8 is revived in principle.** Ring functionals at larger fields exist. The question is now whether they occur at degree d → ∞, which would give norm-form windows ≈ d/(2q). The local criterion makes this a cheap search, and potentially a design problem: choose M so that (★) and the value identity have nontrivial solutions at a chosen large f.
+- **For density.** p_ring is now computable exactly and cheaply per factor. Whether it is O(1) along families is open again.
+
+Next: use the local criterion to scan many circuits for nontrivial solutions at degree ≥ 6. Then try to reverse-engineer the condition on (M(η), M′(η)) that makes the value identity solvable.
