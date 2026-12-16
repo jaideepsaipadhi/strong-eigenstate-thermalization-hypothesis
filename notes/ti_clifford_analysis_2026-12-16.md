@@ -1889,3 +1889,24 @@ Script: `lastlayer.py`. I fixed M′ = 11 random layers with zero total drift, a
 Supporting evidence: near-injectivity for k = 1 (this section) and the global marginal ratio ≈ 1.45 (§82). (M_k) implies (M), and with (G) it implies existence of circuits with window ≥ W for every W (§82).
 
 Proof route for (M_k): induction on k, using near-injectivity per layer together with mixing. Each additional uniform layer composes the class map with a fresh, nearly injective random map. Equidistribution then follows if successive layers act on V_inv "independently enough", a random-walk-on-a-group style argument. The descent structure is linear on V_inv, so this could become a statement about random products of the per-layer linear actions on V_inv, or on its quadratic refinement.
+
+## 84. k = 2 test: classes spread, but a zero floor ≈ 10⁻³ appears
+
+Script: `k2.py`. Fixed 14-layer prefix (m′ ≈ 15–18); random last two gates (A1, A2) ∈ Sp(4, F2)²; one string v = X-type at (0,0) plus (1,2).
+
+- **First run (bug):** both last layers had shift [0,0], so they merged into a single on-site gate. Result: 718 distinct classes in 13,873 samples (≈ |Sp(4, F2)|), and collision rate 1.4·10⁻³ ≈ 1/720. Discarded.
+- **Corrected run:** shifts [1,0] then [−1,0], so the drift stays zero and the two layers are genuinely distinct.
+
+| quantity | value |
+|---|---|
+| samples N | 7,625 |
+| distinct classes | 5,909 |
+| collision rate | 7.1·10⁻⁵ (20× below one layer's 1/720; 18× above uniform-on-2^18) |
+| zero events | **8 / 7,625 ≈ 1.0·10⁻³** |
+| 2^{−m′} | ≈ 4·10⁻⁶ (one sample had m′ = 10) |
+
+**The spreading step works:** two layers spread the class far more than one. **But the zero frequency is ≈ 250× the random-model value.** That points to a floor of roughly 10⁻³ in Pr(Pσ(v) = 0 | prefix) that does not shrink with m′. If such a floor persists in the full ensemble at large m, then (M) fails as stated, and the first moment 2^{4W}·10⁻³ blows up for W ≥ 3. The §82 data had m′ ≈ 5–8, where 2^{−m′} ≈ 10⁻²; that is too coarse to see a 10⁻³ floor.
+
+**Possible source.** Special gate pairs. ≈ 1/1000 ≈ 1/720 suggests a codimension-one-gate event: for example, A2 coupled to A1 so that the string's local image commutes trivially, or a gate that maps v's local support into a stabiliser-like configuration. If that is the source, the floor is a *local* phenomenon tied to v's support. A refined (M) would exclude it by conditioning on the last layers being "non-degenerate for v". But the union bound over 2^{4W} strings then needs those exclusions to be rare jointly.
+
+Next: identify the 8 zero-producing gate pairs (A1, A2) and test whether they share a structural feature, e.g. a relation like A2 = A1^{−1} on the support, or a fixed point of v.
