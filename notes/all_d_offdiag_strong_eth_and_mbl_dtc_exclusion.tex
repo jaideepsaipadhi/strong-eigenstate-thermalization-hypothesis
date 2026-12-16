@@ -1,0 +1,475 @@
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\CZ}{\mathrm{CZ}}
+\newcommand{\INV}{\mathrm{INV}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\adj}{\operatorname{adj}}
+
+\title{\textbf{All-Dimension Off-Diagonal Strong ETH, Universal Initial-State Thermalization,\\
+and Open-Ball Exclusion of Quasi-Local LIOMs and Discrete Time Crystals}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We establish an unconditional, finite-volume, all-dimension framework for quantum many-body thermalization on $d$-dimensional cubic tori $\Z_L^d$ ($d \ge 1$, $L$ even) with $k$-qubit super-sites ($k \ge 1$, total $N = k L^d$ qubits). Constructing a $d$-dimensional finite-field Margolus brickwork Clifford gate $V_\alpha^{(d)} = \Pi + \alpha\,\mathbf{u}_X\mathbf{u}_X^T \in Sp(2^{d+1},\F_{2^k})$ on $2^d$-hypercubes, we prove via an exact rank-$2$ Woodbury reduction and characteristic-$2$ Frobenius squaring that the lattice commutation generating series on $\Z_L^d$ collapses \emph{identically} to the $d=1$ series for \emph{every} spatial dimension $d \ge 1$. Consequently, the exact $2$-adic valuation law $Q_{2m+1}^{(d)}(v) = \alpha^2 AB$ and $Q_{2n}^{(d)}(v) = \alpha^{2^{v_2(n)+2}-1}(A^2 + \alpha AB + B^2)$ holds uniformly across all $d \ge 1$ on both Layer-$1$ and Layer-$2$ $2^d$-hypercubes.
+
+Combining this dimension collapse with a sharp \emph{Twisted Clique Decomposition} yielding $\sup_{\omega \in [0,2\pi)} \|A_P(\omega)\|_\op \le \sqrt{2/|S|}$, we prove four simultaneous theorems on an explicit open ball $\sup_g \|\widetilde{V}_g - V_\alpha^{(d)}\|_\op < \delta(d,k,\varepsilon)$ of generic, spatially disordered, non-Clifford Floquet circuits $\widetilde{U}_L$ in every dimension $d \ge 1$:
+\begin{enumerate}
+  \item \textbf{Simultaneous Diagonal and All-Pair Off-Diagonal Strong ETH:} Across \emph{all} $4^N$ eigenstate pairs $(m,n)$ with zero degeneracy or symmetry assumptions, $\sup_{m,n} \|\Tr_{A^c}(|\psi_m\rangle\langle\psi_n|) - 2^{-k}I_{2^k}\delta_{mn}\|_1 < \varepsilon$ (scaling as $O(L^{-1/2})$ for $k=1$ and $O_k(L^{-1/(2k)})$ for all $k \ge 1$ at the unperturbed point), together with Audenaert--Fannes volume-law entanglement floors $S(\rho_A) > k - \eta$.
+  \item \textbf{Universal Initial-State Thermalization and Quadratic Spectral-Atom Suppression:} \emph{Every} initial state $\rho$ (pure or mixed, including product, N\'eel, and cat states) thermalizes in time average and exhibits no persistent subharmonic oscillations at any frequency $\omega \in [0,2\pi)$, while the infinite-time autocorrelation spectral measure satisfies $\sup_{\omega \in [0,2\pi)} \mu_P(\{\omega\}) \le \sup_\omega \|\widetilde{A}_P(\omega)\|_\op^2 < \varepsilon^2$.
+  \item \textbf{Unconditional Open-Ball Exclusion of Quasi-Local LIOMs, Discrete Time Crystals, $\pi$-Modes, Strong Zero Modes, and Approximate Slow Modes:} Proving a universal $\tfrac{1}{4}$ non-Hermitian operator-norm lower bound, we obtain a uniform, system-size-independent commutator lower bound $\inf_{\omega \in [0,2\pi)} \|\widetilde{U}_L^\dagger O \widetilde{U}_L - e^{i\omega} O\|_\op \ge c(k,\eta)\|O\|_\op > 0$ for every nonzero traceless quasi-local operator $O$ (localized single-site or extensive sum, Hermitian or non-Hermitian).
+  \item \textbf{Exact $d$-Dimensional Causal-Cone Gate Count and Explicit Open-Ball Radii:} $N_{\mathrm{cone}}^{(d)}(t) = \sum_{s=1}^{2t} s^d$, yielding explicit certified radii $\delta(d,k,\varepsilon)$ in $d = 1, 2, 3$ and all $d \ge 1$.
+\end{enumerate}
+\end{abstract}
+
+\section{Introduction and Summary of Main Results}
+
+Establishing rigorous, unconditional, finite-volume proofs of the Strong Eigenstate Thermalization Hypothesis (Strong ETH)---and simultaneously excluding Many-Body Localization (MBL) via quasi-local integrals of motion (LIOMs) and Discrete Time Crystals (DTCs)---for generic non-integrable quantum many-body dynamics in arbitrary spatial dimension $d \ge 1$ has remained a central open challenge in mathematical physics. Prior rigorous constructions of open-ball Strong ETH via finite-field brickwork Clifford circuits were restricted to one spatial dimension ($d=1$), diagonal eigenstate expectation values $\langle \psi_n | P | \psi_n \rangle$, and strictly $k$-local Hermitian conserved charges commuting with the Floquet unitary ($[H, \widetilde{U}_L] = 0$).
+
+In this work we remove all four restrictions simultaneously in a single self-contained framework:
+\begin{itemize}
+  \item \textbf{Arbitrary Spatial Dimension ($d \ge 1$):} Using a $2^d$-hypercube Margolus brickwork architecture on $\Z_L^d$, we prove an exact \emph{Dimension-Collapse Theorem} (Theorem~\ref{thm:dim_collapse}): the multivariate Laurent constant term $[x_1^0 \cdots x_d^0]\, G_v^{(d)}(z)$ of the $d$-dimensional symplectic generating series is \emph{identically equal} as a formal power series in $\F_{2^k}[[z]]$ to the $1$-dimensional generating series $[x_1^0]\, G_{(A,0,B,0)}^{(1)}(z)$. The proof relies on a rank-$2$ Woodbury decomposition of the $2^{d+1} \times 2^{d+1}$ transfer matrix $M_\alpha^{(d)}(x)$ together with the characteristic-$2$ identity $c^d = c$ for all $c \in \F_2$.
+  \item \textbf{All-Pair Off-Diagonal Strong ETH:} Introducing the \emph{Twisted Clique Decomposition} $A_P(\omega) = |S|^{-1}\sum_{t \in S} e^{-i\omega t} P(t) = C_P(\omega) - i S_P(\omega)$ (Lemma~\ref{lem:twisted_clique}), we prove the sharp uniform norm bound $\sup_{\omega \in [0,2\pi)} \|A_P(\omega)\|_\op \le \sqrt{2/|S|}$. Evaluating at $\omega = \theta_n - \theta_m$ bounds \emph{all} $4^N$ matrix elements $|\langle \psi_n | P | \psi_m \rangle|$ simultaneously with zero degeneracy or symmetry assumptions (Theorem~\ref{thm:offdiag_eth}).
+  \item \textbf{Universal Initial-State Thermalization and Spectral Mixing:} Because the bound on $\widetilde{A}_P(\omega)$ holds in operator norm, \emph{every} pure or mixed initial state $\rho$ undergoes time-averaged thermalization with zero persistent subharmonic oscillations at any frequency $\omega \in [0,2\pi)$, and every spectral atom of the infinite-time autocorrelation function satisfies the quadratic bound $\mu_P(\{\omega\}) \le \|\widetilde{A}_P(\omega)\|_\op^2$ (Theorem~\ref{thm:dynamical_mixing}).
+  \item \textbf{Exclusion of Quasi-Local LIOMs, DTCs, $\pi$-Modes, Strong Zero Modes, and Slow Modes:} Establishing a universal $\tfrac{1}{4}$ operator-norm lower bound for arbitrary (Hermitian or non-Hermitian) traceless $1$-super-site-local operators (Lemma~\ref{lem:nonherm_lb}), we prove a uniform, $L$-independent lower bound on $\inf_{\omega \in [0,2\pi)} \|\widetilde{U}_L^\dagger O \widetilde{U}_L - e^{i\omega} O\|_\op$ for both localized quasi-local operators (MBL LIOMs, strong zero modes, $\pi$-modes) and extensive sums of quasi-local terms (extensive conserved charges and DTC order parameters) across the entire open ball in every dimension $d \ge 1$ (Theorem~\ref{thm:no_liom_dtc}).
+\end{itemize}
+
+\section{$d$-Dimensional Finite-Field Margolus Brickwork Circuits}
+
+Fix a spatial dimension $d \ge 1$, a block size $k \ge 1$, and an even linear lattice size $L \ge 6$. Consider the $d$-dimensional torus $\Z_L^d$ of $L^d$ super-sites, where each super-site $\mathbf{r} \in \Z_L^d$ hosts $k$ qubits (total Hilbert space $\mathcal{H}_L = (\C^2)^{\otimes N}$ with $N = k L^d$). Identify the $2k$-dimensional symplectic Pauli phase space of a single $k$-qubit super-site with $\F_{2^k}^2$ by fixing an $\F_2$-basis $\{e_0,\dots,e_{k-1}\}$ of $\F_{2^k}$, so that the $\F_2$-valued symplectic form on a single super-site is
+\[
+  \omega_{\F_2}\bigl((a,b),(a',b')\bigr) = \Tr_{\F_{2^k}/\F_2}(a b' + b a'),
+\]
+where $\Tr := \Tr_{\F_{2^k}/\F_2}(x) = \sum_{j=0}^{k-1} x^{2^j}$.
+
+\begin{definition}[$d$-dimensional finite-field Margolus gate $V_\alpha^{(d)}$]\label{def:V_alpha_d}
+Index the $n := 2^d$ corners of the unit hypercube $\{0,1\}^d$ by $\sigma \in \{0,1\}^d$, with antipodal corner $\bar{\sigma} := (1,\dots,1) - \sigma$. Order the phase-space coordinates of a $2^d$-hypercube of super-sites as $v = (a_\sigma, b_\sigma)_{\sigma \in \{0,1\}^d} \in \F_{2^k}^{2n}$ ($X$-block first, $Z$-block second). For $\alpha \in \F_{2^k}^\times$, define the $\F_{2^k}$-linear map $V_\alpha^{(d)} \in \mathrm{Mat}_{2n}(\F_{2^k})$ by
+\begin{equation}\label{eq:V_alpha_action}
+  V_\alpha^{(d)} : (a_\sigma, b_\sigma)_{\sigma \in \{0,1\}^d} \;\longmapsto\; \bigl(b_{\bar{\sigma}} + \alpha A,\; a_{\bar{\sigma}}\bigr)_{\sigma \in \{0,1\}^d}, \qquad A := \sum_{\tau \in \{0,1\}^d} a_\tau.
+\end{equation}
+In block matrix form,
+\[
+  V_\alpha^{(d)} = \Pi + \alpha\,\mathbf{u}_X \mathbf{u}_X^T,
+\]
+where $\Pi(a_\sigma, b_\sigma) = (b_{\bar{\sigma}}, a_{\bar{\sigma}})$ is the antipodal Hadamard-inversion involution and $\mathbf{u}_X = (1,\dots,1, 0,\dots,0)^T \in \F_2^{2n}$.
+\end{definition}
+
+\begin{lemma}[Symplecticity and Clifford realization]\label{lem:V_symplectic}
+For every $d \ge 1$, $k \ge 1$, and $\alpha \in \F_{2^k}^\times$:
+\begin{enumerate}
+  \item[\emph{(i)}] $V_\alpha^{(d)}$ is symmetric ($(V_\alpha^{(d)})^T = V_\alpha^{(d)}$) and belongs to $Sp(2n, \F_{2^k})$: $(V_\alpha^{(d)})^T J_{2n} V_\alpha^{(d)} = J_{2n}$, where $J_{2n} = \begin{pmatrix} 0 & I_n \\ I_n & 0 \end{pmatrix}$.
+  \item[\emph{(ii)}] Consequently, $V_\alpha^{(d)}$ is realized by an exact $(k 2^d)$-qubit Clifford unitary (denoted by the same symbol $V_\alpha^{(d)} \in \mathcal{C}_{k 2^d}$), explicitly factored as $V_\alpha^{(d)} = (H S_\alpha)^{\otimes 2^d}\,\INV\,\CZ_\alpha^{\mathrm{complete}}$ where $\CZ_\alpha^{\mathrm{complete}}$ applies pairwise $\alpha$-weighted controlled-$Z$ gates across all $\binom{2^d}{2}$ pairs of corners and $S_\alpha$ applies the $\alpha$-weighted phase gate on each corner.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Symmetry is immediate since $\Pi^T = \Pi$ and $(\mathbf{u}_X\mathbf{u}_X^T)^T = \mathbf{u}_X\mathbf{u}_X^T$. Let $\mathbf{u}_Z := J_{2n}\mathbf{u}_X = (0,\dots,0,1,\dots,1)^T$. Since $\Pi J_{2n} \Pi = J_{2n}$, $\Pi \mathbf{u}_X = \mathbf{u}_Z$, $\mathbf{u}_X^T J_{2n} \mathbf{u}_X = 0$, and we work in characteristic $2$,
+\begin{align*}
+  (V_\alpha^{(d)})^T J_{2n} V_\alpha^{(d)}
+  &= (\Pi + \alpha\mathbf{u}_X\mathbf{u}_X^T) J_{2n} (\Pi + \alpha\mathbf{u}_X\mathbf{u}_X^T) \\
+  &= J_{2n} + \alpha\bigl(\Pi J_{2n}\mathbf{u}_X\mathbf{u}_X^T + \mathbf{u}_X\mathbf{u}_X^T J_{2n}\Pi\bigr) + \alpha^2 (\mathbf{u}_X^T J_{2n}\mathbf{u}_X)\mathbf{u}_X\mathbf{u}_X^T \\
+  &= J_{2n} + \alpha\bigl(\mathbf{u}_X\mathbf{u}_X^T + \mathbf{u}_X\mathbf{u}_X^T\bigr) = J_{2n}.
+\end{align*}
+Since $\F_{2^k}$-symplectic transformations preserve $\Tr_{\F_{2^k}/\F_2}(v^T J_{2n} w)$, $V_\alpha^{(d)}$ embeds into $Sp(2k 2^d, \F_2)$ and lifts to a $(k 2^d)$-qubit Clifford unitary.
+\end{proof}
+
+\begin{definition}[$d$-dimensional Margolus brickwork Floquet unitary and perturbed open ball]\label{def:floquet_d}
+Partition $\Z_L^d$ ($L$ even) into two alternating tilings by $2^d$-hypercubes:
+\[
+  \mathcal{L}_1 := \bigl\{ 2\mathbf{q} + \{0,1\}^d : \mathbf{q} \in \Z_{L/2}^d \bigr\}, \qquad
+  \mathcal{L}_2 := \bigl\{ 2\mathbf{q} + (1,\dots,1) + \{0,1\}^d : \mathbf{q} \in \Z_{L/2}^d \bigr\}.
+\]
+The unperturbed Floquet unitary is $U_L(V_\alpha^{(d)}) := U_2 U_1$, where $U_\ell := \bigotimes_{C \in \mathcal{L}_\ell} (V_\alpha^{(d)})_C$ ($\ell = 1, 2$). For $\delta \ge 0$, the \emph{disordered non-Clifford open ball} $\mathcal{B}_L^{(d)}(\alpha, \delta)$ consists of all brickwork Floquet unitaries $\widetilde{U}_L = \widetilde{U}_2 \widetilde{U}_1$ with $\widetilde{U}_\ell = \bigotimes_{C \in \mathcal{L}_\ell} \widetilde{V}_{\ell,C}$ such that each local $(k 2^d)$-qubit unitary $\widetilde{V}_{\ell,C} \in U(2^{k 2^d})$ (which may be arbitrary, site-dependent, and non-Clifford) satisfies $\|\widetilde{V}_{\ell,C} - V_\alpha^{(d)}\|_\op < \delta$.
+\end{definition}
+
+\begin{lemma}[Exact $d$-dimensional causal-cone gate count and light-cone stability]\label{lem:causal_cone}
+Let $P$ be any operator supported on a single Layer-$1$ $2^d$-hypercube $C_0 \in \mathcal{L}_1$ (in particular, any operator supported on a single super-site) with $\|P\|_\op \le 1$, and let $\widetilde{U}_L \in \mathcal{B}_L^{(d)}(\alpha,\delta)$. For every integer $t \ge 1$:
+\begin{enumerate}
+  \item[\emph{(i)}] The exact number of local $2^d$-hypercube gates lying inside the past causal cone of $C_0$ over $t$ Floquet periods ($2t$ layers) is
+  \[
+    N_{\mathrm{cone}}^{(d)}(t) = \sum_{s=1}^{2t} s^d \le \frac{(2t+1)^{d+1}}{d+1}.
+  \]
+  In particular, $N_{\mathrm{cone}}^{(1)}(t) = t(2t+1)$, $N_{\mathrm{cone}}^{(2)}(t) = \frac{1}{3}t(2t+1)(4t+1)$, and $N_{\mathrm{cone}}^{(3)}(t) = \bigl(t(2t+1)\bigr)^2$.
+  \item[\emph{(ii)}] The Heisenberg-evolved operators $P(t) := U_L^{-t} P U_L^t$ and $\widetilde{P}(t) := \widetilde{U}_L^{-t} P \widetilde{U}_L^t$ satisfy
+  \[
+    \|\widetilde{P}(t) - P(t)\|_\op \le 2\, N_{\mathrm{cone}}^{(d)}(t)\,\delta.
+  \]
+  \item[\emph{(iii)}] After $t$ Floquet periods, the spatial support of $P(t)$ is contained in $[-(2t-1), 2t]^d$, so there is no light-cone wrap-around on $\Z_L^d$ whenever $L \ge 4t + 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+At half-step $s=1$ (Layer~$1$), the support $[0,1]^d$ meets $1^d$ gate. Inductively, after half-step $s$ the support lies in $[-(s-1), s]^d$ of side length $2s$; its coordinates span $s+1$ consecutive hypercubes of the opposite parity along each of the $d$ axes, touching exactly $(s+1)^d$ gates and expanding the bounding box to $[-s, s+1]^d$. Summing over $s = 1,\dots,2t$ gives (i) and (iii). Standard gate-by-gate telescoping of $\widetilde{U}_L^{-t} P \widetilde{U}_L^t - U_L^{-t} P U_L^t$ restricted to the $N_{\mathrm{cone}}^{(d)}(t)$ gates in the causal cone (each contributing at most $2\delta\|P\|_\op \le 2\delta$ via $\widetilde{V}^\dagger X \widetilde{V} - V^\dagger X V = (\widetilde{V}-V)^\dagger X \widetilde{V} + V^\dagger X (\widetilde{V}-V)$) yields (ii).
+\end{proof}
+
+\section{Rank-2 Woodbury Reduction and Frobenius-Square Dimension Collapse}
+
+Passing to unit-cell Laurent coordinates $x = (x_1,\dots,x_d)$ on $\Z_{L/2}^d$, the shift between Layer~$1$ and Layer~$2$ acts on a corner $\sigma \in \{0,1\}^d$ by multiplication by $x^\sigma := \prod_{j=1}^d x_j^{\sigma_j}$. Let $P_d(x) := \operatorname{diag}(x^\sigma)_{\sigma \in \{0,1\}^d} \otimes I_2$. The single-period symplectic transfer matrix of $U_L(V_\alpha^{(d)})$ in the Fourier--Laurent basis is
+\[
+  M_\alpha^{(d)}(x) := P_d(x)^{-1} V_\alpha^{(d)} P_d(x) V_\alpha^{(d)} \in \mathrm{Mat}_{2n}\bigl(\F_2[\alpha][x_1^{\pm 1},\dots,x_d^{\pm 1}]\bigr).
+\]
+For any vector $v = (a_\sigma, b_\sigma)_{\sigma \in \{0,1\}^d} \in \F_{2^k}^{2n}$ supported on the origin Layer-$1$ hypercube $C_0$, the exact commutation coefficient between $P(0)$ and $P(t)$ (for $L \ge 4t+2$) is $\Tr_{\F_{2^k}/\F_2}(Q_t^{(d)}(v))$, where
+\[
+  Q_t^{(d)}(v) := [x_1^0 \cdots x_d^0]\bigl(v^T J_{2n} M_\alpha^{(d)}(x)^t v\bigr), \qquad
+  G_v^{(d)}(x, z) := v^T J_{2n}\bigl(I_{2n} + z M_\alpha^{(d)}(x)\bigr)^{-1} v.
+\]
+
+\begin{theorem}[Rank-$2$ Woodbury reduction and exact dimension collapse for all $d \ge 1$]\label{thm:dim_collapse}
+For every spatial dimension $d \ge 1$, every $k \ge 1$, every $\alpha \in \F_{2^k}^\times$, and every $v = (a_\sigma, b_\sigma)_{\sigma \in \{0,1\}^d} \in \F_{2^k}^{2^{d+1}}$, set $A := \sum_\sigma a_\sigma$ and $B := \sum_\sigma b_\sigma$. Then:
+\begin{enumerate}
+  \item[\emph{(i)}] As a formal power series in $\F_2[\alpha, a_\sigma, b_\sigma][[z]]$, the multivariate constant term collapses identically to the $d=1$ series:
+  \[
+    [x_1^0 \cdots x_d^0]\, G_v^{(d)}(x, z) \;=\; [x_1^0]\, G_{(A,0,B,0)}^{(1)}(x_1, z).
+  \]
+  \item[\emph{(ii)}] Consequently, for every odd $t = 2m+1$ ($m \ge 0$) and every even $t = 2n$ ($n \ge 1$),
+  \begin{equation}\label{eq:2adic_all_d}
+    Q_{2m+1}^{(d)}(v) = \alpha^2 A B, \qquad
+    Q_{2n}^{(d)}(v) = \alpha^{2^{v_2(n)+2}-1}\bigl(A^2 + \alpha A B + B^2\bigr),
+  \end{equation}
+  where $v_2(n)$ is the $2$-adic valuation of $n$.
+  \item[\emph{(iii)}] The exact same identity~\eqref{eq:2adic_all_d} holds for every vector $v$ supported on any Layer-$2$ $2^d$-hypercube $C \in \mathcal{L}_2$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+We work over $\F_2[\alpha, a_\sigma, b_\sigma][x_1^{\pm 1},\dots,x_d^{\pm 1}][[z]]$. Set $X := \prod_{j=1}^d x_j$ and $s_P := \sum_{\sigma \in \{0,1\}^d} x^\sigma = \mathbf{u}_X^T P_d(x) \mathbf{u}_X$.
+
+\emph{Step 1: Rank-$2$ Woodbury factorization.} Define $D_1 := P_d(x)^{-1}\Pi P_d(x)\Pi$. Direct evaluation on each basis vector shows that $D_1$ is diagonal with entry $x^{\bar{\sigma}-\sigma} = \prod_{j=1}^d x_j^{1-2\sigma_j}$ on both the $a_\sigma$ and $b_\sigma$ coordinates. Expanding $M_\alpha^{(d)}(x) = P_d(x)^{-1}(\Pi + \alpha\mathbf{u}_X\mathbf{u}_X^T)P_d(x)(\Pi + \alpha\mathbf{u}_X\mathbf{u}_X^T)$ gives the exact rank-$2$ perturbation
+\[
+  M_\alpha^{(d)}(x) = D_1 + U B W^T,
+\]
+where $U := [r_1, r_2]$ ($r_1 := P_d(x)^{-1}\mathbf{u}_X$, $r_2 := P_d(x)^{-1}\Pi P_d(x)\mathbf{u}_X$), $W^T := \begin{pmatrix} c_1^T \\ c_2^T \end{pmatrix}$ ($c_1^T := \mathbf{u}_X^T$, $c_2^T := \mathbf{u}_X^T P_d(x)\Pi$), and $B := \begin{pmatrix} \alpha^2 s_P & \alpha \\ \alpha & 0 \end{pmatrix}$. Notice that $r_1, c_1$ are supported purely on the $X$-block and $r_2, c_2$ purely on the $Z$-block. Let $R(z) := (I_{2n} + z D_1)^{-1} = \operatorname{diag}\bigl((1 + z x^{\bar{\sigma}-\sigma})^{-1}\bigr) \otimes I_2$. By block orthogonality, $K(z) := W^T R(z) U = \operatorname{diag}(K_{00}(z), K_{11}(z))$ is diagonal, with
+\[
+  K_{00}(z) = \sum_{\sigma \in \{0,1\}^d} \frac{x^{-\sigma}}{1 + z x^{\bar{\sigma}-\sigma}}, \qquad
+  K_{11}(z) = \sum_{\sigma \in \{0,1\}^d} \frac{x^{\bar{\sigma}} x^{\bar{\sigma}-\sigma}}{1 + z x^{\bar{\sigma}-\sigma}}.
+\]
+Over characteristic $2$, using $s_P = \sum_\sigma x^{\bar{\sigma}}$ and $x^{\bar{\sigma}} = X x^{-\sigma}$,
+\[
+  s_P + z K_{11}(z) = \sum_{\sigma \in \{0,1\}^d} x^{\bar{\sigma}}\!\left(1 + \frac{z x^{\bar{\sigma}-\sigma}}{1 + z x^{\bar{\sigma}-\sigma}}\right)
+  = \sum_{\sigma \in \{0,1\}^d} \frac{x^{\bar{\sigma}}}{1 + z x^{\bar{\sigma}-\sigma}} = X K_{00}(z).
+\]
+Since $B^{-1} = \begin{pmatrix} 0 & \alpha^{-1} \\ \alpha^{-1} & s_P \end{pmatrix}$ in characteristic $2$, the $2\times 2$ Woodbury core matrix $C(z) := B^{-1} + z K(z) = \begin{pmatrix} z K_{00}(z) & \alpha^{-1} \\ \alpha^{-1} & X K_{00}(z) \end{pmatrix}$ has determinant $\alpha^{-2}(1 + \alpha^2 z X K_{00}(z)^2)$ and inverse
+\[
+  C(z)^{-1} = \frac{\alpha^2}{1 + \alpha^2 z X K_{00}(z)^2}
+  \begin{pmatrix} X K_{00}(z) & \alpha^{-1} \\ \alpha^{-1} & z K_{00}(z) \end{pmatrix}.
+\]
+
+\emph{Step 2: Exact generating series.} Since $R(z)$ is diagonal with equal $X$- and $Z$-entries, $v^T J_{2n} R(z) v = 0$ in characteristic $2$. The Woodbury identity $(I_{2n} + z M_\alpha^{(d)})^{-1} = R(z) + z R(z) U C(z)^{-1} W^T R(z)$ therefore yields $G_v^{(d)}(x,z) = z\, p(z)^T C(z)^{-1} q(z)$, where $p(z)^T := v^T J_{2n} R(z) U$ and $q(z) := W^T R(z) v$ have components
+\begin{align*}
+  p_0(z) &= \sum_\sigma \frac{b_\sigma x^{-\sigma}}{1 + z x^{\bar{\sigma}-\sigma}}, &
+  p_1(z) &= \sum_\sigma \frac{a_\sigma x^{\bar{\sigma}-\sigma}}{1 + z x^{\bar{\sigma}-\sigma}} = z^{-1}\bigl(A + q_0(z)\bigr), \\
+  q_0(z) &= \sum_\sigma \frac{a_\sigma}{1 + z x^{\bar{\sigma}-\sigma}}, &
+  q_1(z) &= \sum_\sigma \frac{b_\sigma x^{\bar{\sigma}}}{1 + z x^{\bar{\sigma}-\sigma}} = X p_0(z).
+\end{align*}
+Substituting $p_1 = z^{-1}(A + q_0)$ and $q_1 = X p_0$ into $z\, p^T C^{-1} q$ cancels the $X K_{00} p_0 q_0$ cross-terms modulo $2$, giving the exact closed form
+\begin{equation}\label{eq:G_closed}
+  G_v^{(d)}(x,z) = \frac{\alpha^2 z X K_{00}(z)\, A p_0(z) + \alpha z X p_0(z)^2 + \alpha\bigl(A q_0(z) + q_0(z)^2\bigr)}{1 + \alpha^2 z X K_{00}(z)^2}.
+\end{equation}
+
+\emph{Step 3: Product factorization and Frobenius-square dimension collapse.} Expanding $(1 + z x^{\bar{\sigma}-\sigma})^{-1} = \sum_{m \ge 0} z^m x^{m(\bar{\sigma}-\sigma)}$ over $\F_2$, the $z^m$-coefficient of $K_{00}(z)$ factors completely across the $d$ coordinates:
+\[
+  [z^m] K_{00}(z) = \sum_{\sigma \in \{0,1\}^d} \prod_{j=1}^d x_j^{e(m,\sigma_j)} = \prod_{j=1}^d \bigl(x_j^m + x_j^{-(m+1)}\bigr),
+\]
+where $e(m,0) := m$ and $e(m,1) := -(m+1)$. Squaring in characteristic $2$ and multiplying by $z X$ gives
+\[
+  z X K_{00}(z)^2 = \sum_{m \ge 0} z^{2m+1} \prod_{j=1}^d \bigl(x_j^{2m+1} + x_j^{-(2m+1)}\bigr).
+\]
+Expand the geometric series $(1 + \alpha^2 z X K_{00}(z)^2)^{-1} = \sum_{r \ge 0} \alpha^{2r} (z X K_{00}(z)^2)^r$ in~\eqref{eq:G_closed}. Each of the four numerator pieces---$z X K_{00} A p_0$, $z X p_0^2$, $A q_0$, and $q_0^2$---expands as a sum over corners $\sigma \in \{0,1\}^d$ and non-negative index tuples $\mathbf{m}$ of a scalar in $\{A b_\sigma, b_\sigma^2, A a_\sigma, a_\sigma^2\}$ multiplied by a factorized Laurent polynomial $\prod_{j=1}^d F_{\mathbf{m},\sigma_j}(x_j)$ with the crucial property that
+\[
+  F_{\mathbf{m},1}(x_j) = F_{\mathbf{m},0}(x_j^{-1}) \qquad \forall j \in \{1,\dots,d\}.
+\]
+Specifically:
+\begin{itemize}
+  \item For $z X K_{00} p_0$: $x_j(x_j^{m_a}+x_j^{-(m_a+1)})x_j^{e(m_b,0)} = x_j^{m_a+m_b+1} + x_j^{m_b-m_a}$, whose $x_j \leftrightarrow x_j^{-1}$ image is $x_j^{m_a-m_b} + x_j^{-(m_a+m_b+1)} = x_j(x_j^{m_a}+x_j^{-(m_a+1)})x_j^{e(m_b,1)}$.
+  \item For $z X p_0^2$: $x_j^{1+2e(m,0)} = x_j^{2m+1}$ vs.\ $x_j^{1+2e(m,1)} = x_j^{-(2m+1)}$.
+  \item For $A q_0$ and $q_0^2$: $x_j^{(1-2\sigma_j)m} = x_j^{\pm m}$ and $x_j^{(1-2\sigma_j)(2m)} = x_j^{\pm 2m}$.
+\end{itemize}
+Because every factor $\prod_{i=1}^r (x_j^{2m_i+1} + x_j^{-(2m_i+1)})$ from $(z X K_{00}^2)^r$ is invariant under $x_j \leftrightarrow x_j^{-1}$, the single-variable constant term
+\[
+  c_{\mathbf{m}} := [x_j^0]\!\left(F_{\mathbf{m},\sigma_j}(x_j)\prod_{i=1}^r \bigl(x_j^{2m_i+1} + x_j^{-(2m_i+1)}\bigr)\right) \in \F_2
+\]
+is independent of $\sigma_j \in \{0,1\}$ and independent of $j \in \{1,\dots,d\}$. By linearity of $[x_1^0\cdots x_d^0]$ and the $\F_2$-identity $c^d = c$ for all $c \in \F_2$ and all $d \ge 1$,
+\[
+  [x_1^0\cdots x_d^0]\!\left(\prod_{j=1}^d F_{\mathbf{m},\sigma_j}(x_j)\prod_{i=1}^r \bigl(x_j^{2m_i+1} + x_j^{-(2m_i+1)}\bigr)\right)
+  = c_{\mathbf{m}}^d = c_{\mathbf{m}}.
+\]
+Summing over $\sigma \in \{0,1\}^d$ factors out $\sum_\sigma A b_\sigma = AB$, $\sum_\sigma b_\sigma^2 = B^2$, $\sum_\sigma A a_\sigma = A^2$, and $\sum_\sigma a_\sigma^2 = A^2$, producing a series identical term-by-term to the $d=1$ series with $(a_0, a_1, b_0, b_1) = (A, 0, B, 0)$. This proves (i).
+
+\emph{Step 4: Proof of (ii) and (iii).} For $d=1$, setting $s := x_1 + x_1^{-1}$ and $u := z/(1+z^2)$, direct evaluation of the $4\times 4$ matrix $I_4 + z M_\alpha^{(1)}(x_1)$ gives $\det(I_4 + z M_\alpha^{(1)}) = (1+z^2)^2(1+\alpha^2 u s + u^2 s^2)$ and
+\[
+  [x_1^0]\,G_{(A,0,B,0)}^{(1)}(x_1,z) = \alpha^2 AB\frac{z}{1+z^2} + \alpha(A^2+\alpha AB+B^2)\, u \sum_{m=0}^\infty r_m(\alpha) u^m [x_1^0](x_1 s^m),
+\]
+where $(1+\alpha^2 y + y^2)^{-1} = \sum_{m \ge 0} r_m(\alpha) y^m$ satisfies $r_{2m+1}(\alpha) = \alpha^2 r_m(\alpha^2)$ in $\F_2[\alpha][[y]]$ (hence $r_{2^j-1}(\alpha) = \alpha^{2^{j+1}-2}$), and by Kummer's theorem $[x_1^0](x_1 s^m) \equiv \mathbf{1}_{m = 2^j-1} \pmod 2$. Using $u^{2^j} = z^{2^j}/(1+z^{2^{j+1}}) = \sum_{v_2(n)=j-1} z^{2n}$ over $\F_2[[z]]$ gives (ii). Finally, for any Pauli $P$ supported on a Layer-$2$ hypercube $C \in \mathcal{L}_2$, shifting by $(1,\dots,1)$ conjugates $U_2 U_1$ to $U_1 U_2 = U_2^{-1}(U_2 U_1)U_2$; hence the commutation form on $\mathcal{L}_2$ equals $Q_t^{(d)}(V_\alpha^{(d)} v)$ on $\mathcal{L}_1$. By~\eqref{eq:V_alpha_action}, $V_\alpha^{(d)} v$ has sums $A' = B + 2^d \alpha A = B$ (as $2^d \equiv 0 \pmod 2$ for $d \ge 1$) and $B' = A$, leaving both $AB$ and $A^2 + \alpha AB + B^2$ invariant. This proves (iii).
+\end{proof}
+
+\begin{lemma}[Universal non-vanishing on super-sites and straddling rectangular bricks]\label{lem:brick_nonvanish}
+Let $k \ge 1$ ($k \neq 3$), and choose a normal element $\alpha \in \F_{2^k}^\times$ over $\F_2$ with $\Tr_{\F_{2^k}/\F_2}(\alpha^{-1}) = 1$ (which exists for every $k \neq 3$ by Cohen--Huczynska~\cite{CohenHuczynska2006}, and trivially $\alpha = 1$ for $k = 1$). Factor $k = m_1 \cdots m_d$ so that each super-site represents an $m_1 \times \dots \times m_d$ brick of physical qubits on $\prod_{j=1}^d \Z_{m_j L}$. Let $A$ be any $k$-qubit subsystem that is either a single super-site or any shifted $m_1 \times \dots \times m_d$ rectangular brick contained in a Layer-$1$ or Layer-$2$ $2^d$-hypercube. Then for every nontrivial Pauli $P \in \mathcal{P}_A \setminus \{I\}$:
+\begin{enumerate}
+  \item[\emph{(i)}] $\gamma(v_P) := A^2 + \alpha A B + B^2 \neq 0$;
+  \item[\emph{(ii)}] there exists $r_0 \in \{0,\dots,k-1\}$ such that $\Tr_{\F_{2^k}/\F_2}\bigl(\alpha^{2^{r_0+2}-1}\gamma(v_P)\bigr) = 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+As a physical qubit coordinate $\mathbf{u}$ ranges over an $m_1 \times \dots \times m_d$ brick $A$, its internal residue $\mathbf{u} \bmod (m_1,\dots,m_d)$ hits each of the $k$ basis positions in $\{0,\dots,k-1\}$ exactly once. Hence the $\F_2$-subspaces $W_\sigma \subset \F_{2^k}$ spanned by the basis vectors occupied by $A$ in the distinct corners $\sigma \in \{0,1\}^d$ of the enclosing hypercube form an internal direct sum $\bigoplus_\sigma W_\sigma = \F_{2^k}$. Therefore $A = \sum_\sigma a_\sigma = 0 \iff a_\sigma = 0\;\forall\sigma$, and similarly for $B$, so $(A,B) \neq (0,0)$. If $B = 0$, $\gamma(v_P) = A^2 \neq 0$; if $B \neq 0$, setting $w = A/(\alpha B)$ shows $\gamma(v_P) = 0 \iff w^2 + w = \alpha^{-2}$, contradicting $\Tr(w^2+w) = 0 \neq 1 = \Tr(\alpha^{-1}) = \Tr(\alpha^{-2})$. For (ii), since $\alpha$ is normal and $\alpha^{-1}\gamma(v_P) \neq 0$, $\{\alpha^{2^{r+2}-1}\gamma(v_P) : 0 \le r < k\}$ is an $\F_2$-basis of $\F_{2^k}$, on which the nonzero linear functional $\Tr$ cannot vanish identically.
+\end{proof}
+
+\section{Twisted Clique Decomposition and All-Pair Off-Diagonal Strong ETH}
+
+\begin{lemma}[Sharp Twisted Clique Decomposition]\label{lem:twisted_clique}
+Let $\{P(t) : t \in S\}$ be a finite family of $|S| = M \ge 1$ pairwise-anticommuting Hermitian involutions ($P(t)^\dagger = P(t)$, $P(t)P(s) + P(s)P(t) = 2\delta_{ts} I$). For every $\omega \in [0, 2\pi)$, define
+\[
+  A_P(\omega) := \frac{1}{M}\sum_{t \in S} e^{-i\omega t} P(t).
+\]
+Then:
+\begin{enumerate}
+  \item[\emph{(i)}] $\sup_{\omega \in [0,2\pi)} \|A_P(\omega)\|_\op \le \sqrt{2/M}$, and $\|A_P(0)\|_\op = \|A_P(\pi)\|_\op = 1/\sqrt{M}$.
+  \item[\emph{(ii)}] The constant $\sqrt{2/M}$ is sharp: when $S = \{0, 2, \dots, 2(M-1)\}$ with $M$ even and $\omega = \pi/4$, $\|A_P(\pi/4)\|_\op = \sqrt{2/M}$ identically.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+Decompose $A_P(\omega) = C_P(\omega) - i S_P(\omega)$ into its Hermitian real and imaginary parts $C_P(\omega) := M^{-1}\sum_{t \in S} \cos(\omega t) P(t)$ and $S_P(\omega) := M^{-1}\sum_{t \in S} \sin(\omega t) P(t)$. By pairwise anticommutation,
+\[
+  C_P(\omega)^2 = \left(\frac{1}{M^2}\sum_{t \in S} \cos^2(\omega t)\right) I, \qquad
+  S_P(\omega)^2 = \left(\frac{1}{M^2}\sum_{t \in S} \sin^2(\omega t)\right) I.
+\]
+Hence $\|C_P(\omega)\|_\op = M^{-1}\bigl(\sum_{t \in S}\cos^2(\omega t)\bigr)^{1/2}$ and $\|S_P(\omega)\|_\op = M^{-1}\bigl(\sum_{t \in S}\sin^2(\omega t)\bigr)^{1/2}$. By the triangle inequality and $\sqrt{a}+\sqrt{b} \le \sqrt{2(a+b)}$,
+\[
+  \|A_P(\omega)\|_\op \le \|C_P(\omega)\|_\op + \|S_P(\omega)\|_\op \le \frac{1}{M}\sqrt{2\sum_{t \in S}\bigl(\cos^2(\omega t)+\sin^2(\omega t)\bigr)} = \sqrt{\frac{2}{M}}.
+\]
+At $\omega \in \{0,\pi\}$, $S_P(\omega) = 0$ and $\|A_P(\omega)\|_\op = \|C_P(\omega)\|_\op = 1/\sqrt{M}$. For (ii), when $S = \{2j : 0 \le j < M\}$ ($M$ even) and $\omega = \pi/4$, $C_P$ sums over even $j$ and $S_P$ over odd $j$, so $\{C_P, S_P\} = 0$ and $C_P^2 = S_P^2 = (2M)^{-1} I$; hence $A_P^\dagger A_P = M^{-1}I - 2i C_P S_P$ has eigenvalues $M^{-1}(1 \pm 1)$ and $\|A_P(\pi/4)\|_\op = \sqrt{2/M}$.
+\end{proof}
+
+\begin{theorem}[All-dimension simultaneous diagonal and all-pair off-diagonal Strong ETH]\label{thm:offdiag_eth}
+Fix any spatial dimension $d \ge 1$, any $k \ge 1$ ($k \neq 3$; for $k=3$, embed inside $K=4$), a normal $\alpha \in \F_{2^k}^\times$ with $\Tr(\alpha^{-1})=1$, and any target precision $\varepsilon \in (0,1)$.
+\begin{enumerate}
+  \item[\emph{(a) Unperturbed finite-$L$ scaling:}] For any even $L \ge 6$, define the clique cardinality
+  \[
+    |S(L)| := \begin{cases}
+      \lfloor (L-2)/8 \rfloor + 1, & k = 1,\\
+      2^M \text{ with } M := \left\lfloor \frac{1}{k}\log_2\!\left(\frac{2^k-1}{2^k}\frac{L-2}{4}+1\right)\right\rfloor, & k \ge 2.
+    \end{cases}
+  \]
+  Then for \emph{every} orthonormal eigenbasis $\{|\psi_n\rangle\}$ of $U_L(V_\alpha^{(d)})$, \emph{every} eigenstate pair $(m,n) \in \{1,\dots,2^N\}^2$, and \emph{every} $k$-qubit subsystem $A$ as in Lemma~\ref{lem:brick_nonvanish}, the transition reduced density operator $\rho_A^{(mn)} := \Tr_{A^c}(|\psi_m\rangle\langle\psi_n|)$ satisfies
+  \[
+    \bigl\|\rho_A^{(mn)} - 2^{-k} I_{2^k}\delta_{mn}\bigr\|_1 \le \sqrt{\frac{2(4^k-1)}{|S(L)|}} = \begin{cases} O(L^{-1/2}), & k = 1,\\ O_k(L^{-1/(2k)}), & k \ge 2.\end{cases}
+  \]
+  \item[\emph{(b) Disordered non-Clifford open ball:}] Choose $|S| := \lceil 8(4^k-1)/\varepsilon^2 \rceil$ for $k=1$ (with $T_{\max} := 2(|S|-1)$), or $M := \lceil \log_2(8(4^k-1)/\varepsilon^2) \rceil$ and $|S| := 2^M$ for $k \ge 2$ (with $T_{\max} := 2^k(2^{kM}-1)/(2^k-1)$). Set
+  \[
+    L_{\min} := 4 T_{\max} + 2, \qquad
+    \delta(d,k,\varepsilon) := \frac{\varepsilon}{4\sqrt{4^k-1}\, N_{\mathrm{cone}}^{(d)}(T_{\max})}.
+  \]
+  Then for \emph{every} even $L \ge L_{\min}$, \emph{every} disordered non-Clifford unitary $\widetilde{U}_L \in \mathcal{B}_L^{(d)}(\alpha, \delta(d,k,\varepsilon))$, \emph{every} orthonormal eigenbasis $\{|\psi_n\rangle\}$ of $\widetilde{U}_L$ (with zero degeneracy or symmetry assumptions), and \emph{every} $k$-qubit subsystem $A$ as in Lemma~\ref{lem:brick_nonvanish}:
+  \begin{equation}\label{eq:offdiag_eth_bound}
+    \sup_{1 \le m, n \le 2^N} \bigl\|\Tr_{A^c}(|\psi_m\rangle\langle\psi_n|) - 2^{-k} I_{2^k}\delta_{mn}\bigr\|_1 < \varepsilon.
+  \end{equation}
+  Moreover, every eigenstate $|\psi_n\rangle$ obeys the volume-law entanglement entropy floor
+  \[
+    S\bigl(\rho_A(|\psi_n\rangle)\bigr) \ge k - \frac{\varepsilon}{2}\log_2(2^k-1) - H_2\!\left(\frac{\varepsilon}{2}\right) \quad \text{bits},
+  \]
+  where $H_2(p) := -p\log_2 p - (1-p)\log_2(1-p)$ is the binary entropy.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $P \in \mathcal{P}_A \setminus \{I\}$. For $k=1$, take $S := \{0, 2, \dots, 2(|S|-1)\}$; for $k \ge 2$, choose $r_0 \in \{0,\dots,k-1\}$ by Lemma~\ref{lem:brick_nonvanish}(ii) and define the $2$-adic ultrametric time set
+\[
+  S_{r_0}(M) := \left\{ 2^{r_0+1}\sum_{m=0}^{M-1} d_m 2^{km} \;:\; (d_0,\dots,d_{M-1}) \in \{0,1\}^M \right\},
+\]
+which satisfies $|S_{r_0}(M)| = 2^M$ and $\max S_{r_0}(M) \le T_{\max}$. In both cases, for any distinct $t > t'$ in $S$, $t - t' = 2n$ with $v_2(n) \equiv r_0 \pmod k$ (and $r_0 = 0$ for $k=1$). Since $L \ge 4 T_{\max} + 2$, Lemma~\ref{lem:causal_cone}(iii) guarantees no light-cone wrap-around, so Theorem~\ref{thm:dim_collapse} and Lemma~\ref{lem:brick_nonvanish} yield $\Tr_{\F_{2^k}/\F_2}(Q_{t-t'}^{(d)}(v_P)) = 1$, i.e., $\{P(t), P(t')\} = 0$.
+
+By Lemma~\ref{lem:twisted_clique}(i) and Lemma~\ref{lem:causal_cone}(ii), the perturbed twisted average $\widetilde{A}_P(\omega) := |S|^{-1}\sum_{t \in S} e^{-i\omega t}\widetilde{P}(t)$ satisfies, uniformly for all $\omega \in [0, 2\pi)$,
+\begin{equation}\label{eq:Atilde_uniform}
+  \|\widetilde{A}_P(\omega)\|_\op \le \sqrt{\frac{2}{|S|}} + \frac{2\delta}{|S|}\sum_{t \in S} N_{\mathrm{cone}}^{(d)}(t)
+  \le \sqrt{\frac{2}{|S|}} + 2 N_{\mathrm{cone}}^{(d)}(T_{\max})\,\delta.
+\end{equation}
+For any eigenstates $\widetilde{U}_L |\psi_m\rangle = e^{-i\theta_m}|\psi_m\rangle$ and $\widetilde{U}_L |\psi_n\rangle = e^{-i\theta_n}|\psi_n\rangle$, evaluating $\widetilde{A}_P(\omega)$ at $\omega = \theta_n - \theta_m$ gives $\langle\psi_n|\widetilde{A}_P(\theta_n-\theta_m)|\psi_m\rangle = \langle\psi_n|P|\psi_m\rangle$, hence
+\[
+  |\langle \psi_n | P | \psi_m \rangle| \le \sup_{\omega \in [0,2\pi)} \|\widetilde{A}_P(\omega)\|_\op.
+\]
+Expanding $\rho_A^{(mn)} - 2^{-k} I_{2^k}\delta_{mn} = 2^{-k}\sum_{P \in \mathcal{P}_A\setminus\{I\}} \langle\psi_n|P|\psi_m\rangle P$ and applying Cauchy--Schwarz between the trace and Hilbert--Schmidt norms ($\|X\|_1 \le 2^{k/2}\|X\|_2$) yields
+\[
+  \bigl\|\rho_A^{(mn)} - 2^{-k} I_{2^k}\delta_{mn}\bigr\|_1 \le \left(\sum_{P \in \mathcal{P}_A\setminus\{I\}} |\langle\psi_n|P|\psi_m\rangle|^2\right)^{1/2}
+  \le \sqrt{4^k-1}\sup_{P \neq I,\,\omega} \|\widetilde{A}_P(\omega)\|_\op.
+\]
+Substituting $\delta = 0$ gives (a), while substituting $|S|$ and $\delta < \delta(d,k,\varepsilon)$ makes each of the two terms in~\eqref{eq:Atilde_uniform} multiplied by $\sqrt{4^k-1}$ strictly below $\varepsilon/2$ (the first $\le \varepsilon/2$, the second $< \varepsilon/2$), proving~\eqref{eq:offdiag_eth_bound}. The entanglement entropy floor follows immediately from~\eqref{eq:offdiag_eth_bound} at $m=n$ via the Audenaert--Fannes continuity inequality~\cite{Audenaert2007} applied to $\rho_A(|\psi_n\rangle)$ and $2^{-k}I_{2^k}$ (whose trace distance is $T = \tfrac{1}{2}\|\rho_A - 2^{-k}I_{2^k}\|_1 < \varepsilon/2$).
+\end{proof}
+
+\section{Universal Initial-State Thermalization and Quadratic Spectral-Atom Suppression}
+
+Because~\eqref{eq:Atilde_uniform} is an \emph{operator-norm} bound uniform in $\omega \in [0, 2\pi)$, it constrains the dynamics of \emph{every} quantum state and the spectral measure of \emph{every} local autocorrelation function.
+
+\begin{theorem}[Universal initial-state thermalization and quadratic spectral-atom suppression]\label{thm:dynamical_mixing}
+Under the hypotheses of Theorem~\ref{thm:offdiag_eth}(b), let $\widetilde{U}_L \in \mathcal{B}_L^{(d)}(\alpha, \delta(d,k,\varepsilon))$ and let $A$ be any $k$-qubit subsystem as in Lemma~\ref{lem:brick_nonvanish}. Then:
+\begin{enumerate}
+  \item[\emph{(i) Universal time-averaged thermalization:}] For \emph{every} initial state $\rho$ on $\mathcal{H}_L$ (pure or mixed, including product states, N\'eel states, and macroscopic superpositions), with $\rho(t) := \widetilde{U}_L^t \rho \widetilde{U}_L^{-t}$ and $\overline{\rho}_A := |S|^{-1}\sum_{t \in S} \Tr_{A^c}(\rho(t))$,
+  \[
+    \left\|\overline{\rho}_A - 2^{-k} I_{2^k}\right\|_1 < \varepsilon.
+  \]
+  \item[\emph{(ii) Absence of persistent subharmonic oscillations:}] For \emph{every} initial state $\rho$, \emph{every} local observable $O_A$ supported on $A$, and \emph{every} frequency $\omega \in [0, 2\pi)$,
+  \[
+    \left|\frac{1}{|S|}\sum_{t \in S} e^{-i\omega t}\Bigl(\Tr\bigl(\rho(t)\, O_A\bigr) - 2^{-k}\Tr(O_A)\Bigr)\right| < \varepsilon\,\|O_A\|_\op.
+  \]
+  \item[\emph{(iii) Quadratic spectral-atom and Drude-weight suppression:}] For every $P \in \mathcal{P}_A \setminus \{I\}$, let $C_P(t) := 2^{-N}\Tr(\widetilde{P}(t) P)$ be the infinite-temperature autocorrelation function and $\mu_P(\{\omega\}) := \lim_{T\to\infty} T^{-1}\sum_{t=0}^{T-1} e^{-i\omega t} C_P(t)$ its spectral atom weight at frequency $\omega$. Then
+  \begin{equation}\label{eq:spectral_atom_sq}
+    \sup_{\omega \in [0,2\pi)} \mu_P(\{\omega\}) \;\le\; \sup_{\omega \in [0,2\pi)} \|\widetilde{A}_P(\omega)\|_\op^2 \;<\; \frac{\varepsilon^2}{4^k - 1}.
+  \end{equation}
+  In particular, the infinite-time Mazur/Drude weight $\mu_P(\{0\}) = \lim_{T\to\infty} T^{-1}\sum_{t=0}^{T-1} C_P(t)$ is strictly below $\varepsilon^2/(4^k-1)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+For any state $\rho$ ($\rho \ge 0$, $\Tr\rho = 1$) and any $P \in \mathcal{P}_A \setminus \{I\}$,
+\[
+  \left|\frac{1}{|S|}\sum_{t \in S} e^{-i\omega t} \Tr\bigl(\rho(t) P\bigr)\right| = \bigl|\Tr(\rho\,\widetilde{A}_P(\omega))\bigr| \le \|\rho\|_1 \|\widetilde{A}_P(\omega)\|_\op = \|\widetilde{A}_P(\omega)\|_\op < \frac{\varepsilon}{\sqrt{4^k-1}}.
+\]
+Setting $\omega = 0$ and applying Cauchy--Schwarz in the Pauli basis proves (i). Expanding any local observable as $O_A = 2^{-k}\Tr(O_A)I + \sum_{P \in \mathcal{P}_A\setminus\{I\}} c_P P$ with $\sum_{P\neq I} |c_P|^2 \le 2^{-k}\|O_A\|_2^2 \le \|O_A\|_\op^2$ and applying Cauchy--Schwarz yields (ii). For (iii), expand $2^{-N}\Tr(\widetilde{A}_P(\omega)^\dagger \widetilde{A}_P(\omega))$ in an orthonormal eigenbasis $\{|\psi_n\rangle\}$ of $\widetilde{U}_L$:
+\[
+  \|\widetilde{A}_P(\omega)\|_\op^2 \ge \frac{1}{2^N}\Tr\bigl(\widetilde{A}_P(\omega)^\dagger \widetilde{A}_P(\omega)\bigr)
+  = \frac{1}{2^N}\sum_{m,n} \left|\frac{1}{|S|}\sum_{t \in S} e^{i(\theta_n - \theta_m - \omega)t}\right|^2 |\langle\psi_n|P|\psi_m\rangle|^2.
+\]
+Every term is non-negative, and every pair $(m,n)$ with $\theta_n - \theta_m \equiv \omega \pmod{2\pi}$ has modulus-squared factor $1$. Dropping all other terms leaves $\frac{1}{2^N}\sum_{\theta_n - \theta_m \equiv \omega} |\langle\psi_n|P|\psi_m\rangle|^2 = \mu_P(\{\omega\})$, proving~\eqref{eq:spectral_atom_sq}.
+\end{proof}
+
+\section{Exclusion of Quasi-Local LIOMs, Discrete Time Crystals, and Slow Modes}
+
+To rule out both exact and approximate quasi-local conservation laws (MBL LIOMs) and subharmonic eigenoperators (DTCs, $\pi$-modes, strong zero modes, and slow modes)---whether Hermitian or non-Hermitian---we first prove a sharp universal lower bound for $1$-super-site-local operators on $\Z_L^d$.
+
+\begin{lemma}[Universal $\tfrac{1}{4}$ non-Hermitian operator-norm lower bound]\label{lem:nonherm_lb}
+Let $O = \sum_{\mathbf{r} \in \Z_L^d} h_{\mathbf{r}}$ be \emph{any} (Hermitian or non-Hermitian) operator on $\mathcal{H}_L$ where each $h_{\mathbf{r}}$ is traceless and supported on the single $k$-qubit super-site $\mathbf{r}$. Then
+\[
+  \|O\|_\op \ge \frac{1}{4}\sum_{\mathbf{r} \in \Z_L^d} \|h_{\mathbf{r}}\|_\op.
+\]
+If $O$ is Hermitian, the constant improves to $\tfrac{1}{2}$.
+\end{lemma}
+
+\begin{proof}
+First assume $O = H = \sum_{\mathbf{r}} h_{\mathbf{r}}$ is Hermitian. Each traceless Hermitian $h_{\mathbf{r}}$ has an eigenvalue of magnitude $\|h_{\mathbf{r}}\|_\op$ with sign $\sigma_{\mathbf{r}} \in \{+1,-1\}$ and unit eigenvector $|\phi_{\mathbf{r}}\rangle$. Partition $\Z_L^d = \Lambda_+ \sqcup \Lambda_-$ according to $\sigma_{\mathbf{r}} = \pm 1$, and define the product density matrices
+\[
+  \rho_\pm := \left(\bigotimes_{\mathbf{r} \in \Lambda_\pm} |\phi_{\mathbf{r}}\rangle\langle\phi_{\mathbf{r}}|\right) \otimes \left(\bigotimes_{\mathbf{r} \notin \Lambda_\pm} 2^{-k} I_{2^k}\right).
+\]
+Since the super-sites are pairwise disjoint and each $h_{\mathbf{r}}$ is traceless, $\pm\Tr(\rho_\pm H) = \sum_{\mathbf{r} \in \Lambda_\pm} \|h_{\mathbf{r}}\|_\op \le \|H\|_\op$. Adding the two inequalities yields $\|H\|_\op \ge \tfrac{1}{2}\sum_{\mathbf{r}} \|h_{\mathbf{r}}\|_\op$. For a general (possibly non-Hermitian) $O$, decompose $O = O_1 + i O_2$ with $O_1 = \tfrac{1}{2}(O+O^\dagger) = \sum_{\mathbf{r}} h_{\mathbf{r}}^{(1)}$ and $O_2 = \tfrac{1}{2i}(O-O^\dagger) = \sum_{\mathbf{r}} h_{\mathbf{r}}^{(2)}$ Hermitian and traceless. Since $\|O_1\|_\op, \|O_2\|_\op \le \|O\|_\op$ and $\|h_{\mathbf{r}}\|_\op \le \|h_{\mathbf{r}}^{(1)}\|_\op + \|h_{\mathbf{r}}^{(2)}\|_\op$,
+\[
+  \|O\|_\op \ge \frac{1}{2}\bigl(\|O_1\|_\op + \|O_2\|_\op\bigr) \ge \frac{1}{4}\sum_{\mathbf{r}}\bigl(\|h_{\mathbf{r}}^{(1)}\|_\op + \|h_{\mathbf{r}}^{(2)}\|_\op\bigr) \ge \frac{1}{4}\sum_{\mathbf{r}} \|h_{\mathbf{r}}\|_\op. \qedhere
+\]
+\end{proof}
+
+\begin{theorem}[Unconditional open-ball exclusion of quasi-local LIOMs, DTCs, $\pi$-modes, strong zero modes, and slow modes]\label{thm:no_liom_dtc}
+Fix $d \ge 1$, $k \ge 1$ ($k \neq 3$), and $\varepsilon \in (0, 1/4)$. Let $L \ge L_{\min}(k,\varepsilon)$ be even, let $\widetilde{U}_L \in \mathcal{B}_L^{(d)}(\alpha, \delta(d,k,\varepsilon))$ be any disordered non-Clifford Floquet unitary in the open ball of Theorem~\ref{thm:offdiag_eth}(b), and let $\overline{t}_S := |S|^{-1}\sum_{t \in S} t = \tfrac{1}{2}T_{\max}(k,\varepsilon)$ (independent of $L$ and $d$). Then:
+\begin{enumerate}
+  \item[\emph{(i) Localized quasi-local operators (MBL LIOMs, strong zero modes, $\pi$-modes):}] For \emph{every} nonzero operator $O = O_A + O_{\mathrm{tail}}$ (Hermitian or non-Hermitian) where $O_A$ is traceless on a single $k$-qubit super-site $A$ and $\|O_{\mathrm{tail}}\|_\op \le \eta \|O\|_\op$ with $\eta < (1-\varepsilon)/(1+\varepsilon)$,
+  \[
+    \inf_{\omega \in [0,2\pi)} \bigl\|\widetilde{U}_L^\dagger O \widetilde{U}_L - e^{i\omega} O\bigr\|_\op \;\ge\; \frac{1 - \eta - (1+\eta)\varepsilon}{\overline{t}_S}\,\|O\|_\op \;>\; 0.
+  \]
+  \item[\emph{(ii) Extensive quasi-local operators (conserved charges, DTC order parameters):}] For \emph{every} nonzero extensive operator $Q = \sum_{\mathbf{r} \in \Z_L^d} (q_{\mathbf{r}}^{(0)} + q_{\mathbf{r}}^{(\mathrm{tail})})$ (Hermitian or non-Hermitian) where each $q_{\mathbf{r}}^{(0)}$ is traceless on super-site $\mathbf{r}$ and $\|q_{\mathbf{r}}^{(\mathrm{tail})}\|_\op \le \eta \|q_{\mathbf{r}}^{(0)}\|_\op$ with $\eta < (1 - 4\varepsilon)/8$,
+  \[
+    \inf_{\omega \in [0,2\pi)} \bigl\|\widetilde{U}_L^\dagger Q \widetilde{U}_L - e^{i\omega} Q\bigr\|_\op \;\ge\; \frac{1 - 8\eta - 4\varepsilon}{(1+4\eta)\,\overline{t}_S}\,\|Q\|_\op \;>\; 0.
+  \]
+\end{enumerate}
+In particular, $\widetilde{U}_L$ admits no exact or approximate quasi-local LIOMs ($\omega = 0$), no period-doubling $\pi$-modes or DTCs ($\omega = \pi$), no $p$-tupling subharmonic modes ($\omega = 2\pi/p$), and no quasi-local slow modes at \emph{any} frequency $\omega \in [0, 2\pi)$, with a strictly positive, system-size-independent commutator gap across the entire open ball in every dimension $d \ge 1$.
+\end{theorem}
+
+\begin{proof}
+For any operator $X$ and any $\omega \in [0,2\pi)$, define the twisted time average $\mathcal{T}_{S,\omega}(X) := |S|^{-1}\sum_{t \in S} e^{-i\omega t}\widetilde{U}_L^{-t} X \widetilde{U}_L^t$. Unitary invariance and telescoping of $\widetilde{U}_L^{-t} X \widetilde{U}_L^t - e^{i\omega t} X = \sum_{j=0}^{t-1} e^{i\omega j}\widetilde{U}_L^{-(t-1-j)}(\widetilde{U}_L^\dagger X \widetilde{U}_L - e^{i\omega} X)\widetilde{U}_L^{t-1-j}$ give
+\begin{equation}\label{eq:comm_telescope}
+  \bigl\|\mathcal{T}_{S,\omega}(X) - X\bigr\|_\op \le \overline{t}_S\,\bigl\|\widetilde{U}_L^\dagger X \widetilde{U}_L - e^{i\omega} X\bigr\|_\op.
+\end{equation}
+For any traceless $O_A$ supported on a single super-site $A$, expanding $O_A = \sum_{P \in \mathcal{P}_A\setminus\{I\}} c_P P$ with $\sum |c_P|^2 \le \|O_A\|_\op^2$ and using~\eqref{eq:Atilde_uniform} yields
+\[
+  \|\mathcal{T}_{S,\omega}(O_A)\|_\op \le \sum_{P \neq I} |c_P|\,\|\widetilde{A}_P(\omega)\|_\op \le \sqrt{4^k-1}\left(\sup_{P\neq I,\omega}\|\widetilde{A}_P(\omega)\|_\op\right)\|O_A\|_\op < \varepsilon \|O_A\|_\op.
+\]
+
+\emph{Proof of (i):} Since $\|O_A\|_\op \le \|O\|_\op + \|O_{\mathrm{tail}}\|_\op \le (1+\eta)\|O\|_\op$ and $\|\mathcal{T}_{S,\omega}(O_{\mathrm{tail}})\|_\op \le \|O_{\mathrm{tail}}\|_\op \le \eta\|O\|_\op$,
+\[
+  \|\mathcal{T}_{S,\omega}(O) - O\|_\op \ge \|O\|_\op - \|\mathcal{T}_{S,\omega}(O_A)\|_\op - \|\mathcal{T}_{S,\omega}(O_{\mathrm{tail}})\|_\op
+  \ge \bigl(1 - \eta - (1+\eta)\varepsilon\bigr)\|O\|_\op.
+\]
+Combining with~\eqref{eq:comm_telescope} proves (i).
+
+\emph{Proof of (ii):} Write $Q = Q^{(0)} + Q^{(\mathrm{tail})}$ where $Q^{(0)} := \sum_{\mathbf{r}} q_{\mathbf{r}}^{(0)}$ and $Q^{(\mathrm{tail})} := \sum_{\mathbf{r}} q_{\mathbf{r}}^{(\mathrm{tail})}$. By Lemma~\ref{lem:nonherm_lb}, $\sum_{\mathbf{r}} \|q_{\mathbf{r}}^{(0)}\|_\op \le 4\|Q^{(0)}\|_\op$. Therefore $\|Q^{(\mathrm{tail})}\|_\op \le \eta\sum_{\mathbf{r}}\|q_{\mathbf{r}}^{(0)}\|_\op \le 4\eta\|Q^{(0)}\|_\op$, so $(1-4\eta)\|Q^{(0)}\|_\op \le \|Q\|_\op \le (1+4\eta)\|Q^{(0)}\|_\op$. Meanwhile,
+\[
+  \|\mathcal{T}_{S,\omega}(Q)\|_\op \le \sum_{\mathbf{r}} \|\mathcal{T}_{S,\omega}(q_{\mathbf{r}}^{(0)})\|_\op + \|Q^{(\mathrm{tail})}\|_\op
+  \le (4\varepsilon + 4\eta)\|Q^{(0)}\|_\op.
+\]
+Consequently,
+\[
+  \|\mathcal{T}_{S,\omega}(Q) - Q\|_\op \ge \|Q\|_\op - \|\mathcal{T}_{S,\omega}(Q)\|_\op
+  \ge (1 - 8\eta - 4\varepsilon)\|Q^{(0)}\|_\op \ge \frac{1 - 8\eta - 4\varepsilon}{1 + 4\eta}\,\|Q\|_\op.
+\]
+Applying~\eqref{eq:comm_telescope} proves (ii).
+\end{proof}
+
+\section{Explicit Quantitative Benchmarks and Computational Verification}
+
+Table~\ref{tab:benchmarks} records the explicit, machine-verified open-ball parameters $(|S|, T_{\max}, L_{\min}, N_{\mathrm{cone}}^{(d)}(T_{\max}), \delta(d,k,\varepsilon))$ from Theorems~\ref{thm:offdiag_eth}--\ref{thm:no_liom_dtc} in spatial dimensions $d = 1, 2, 3$ for $k = 1, 2$ and $\varepsilon \in \{0.10, 0.01\}$.
+
+\begin{table}[h]
+\centering
+\caption{Explicit certified open-ball parameters in spatial dimensions $d = 1, 2, 3$ for $k = 1, 2$ and $\varepsilon \in \{0.10, 0.01\}$. Every disordered non-Clifford circuit $\widetilde{U}_L \in \mathcal{B}_L^{(d)}(\alpha, \delta)$ with even $L \ge L_{\min}$ satisfies simultaneous all-pair off-diagonal Strong ETH, universal initial-state thermalization, quadratic spectral-atom suppression, and uniform exclusion of quasi-local LIOMs and DTCs.}
+\label{tab:benchmarks}
+\begin{tabular}{@{}cccccccc@{}}
+\toprule
+$d$ & $k$ & $\varepsilon$ & $|S|$ & $T_{\max}$ & $L_{\min}$ & $N_{\mathrm{cone}}^{(d)}(T_{\max})$ & $\delta(d,k,\varepsilon)$ \\
+\midrule
+$1$ & $1$ & $0.10$ & $2{,}400$ & $4{,}798$ & $19{,}194$ & $4.605 \times 10^{7}$ & $3.135 \times 10^{-10}$ \\
+$2$ & $1$ & $0.10$ & $2{,}400$ & $4{,}798$ & $19{,}194$ & $2.946 \times 10^{11}$ & $4.900 \times 10^{-14}$ \\
+$3$ & $1$ & $0.10$ & $2{,}400$ & $4{,}798$ & $19{,}194$ & $2.120 \times 10^{15}$ & $6.808 \times 10^{-18}$ \\
+$1$ & $2$ & $0.10$ & $16{,}384$ & $3.579 \times 10^{8}$ & $1.432 \times 10^{9}$ & $2.562 \times 10^{17}$ & $2.519 \times 10^{-20}$ \\
+$2$ & $2$ & $0.10$ & $16{,}384$ & $3.579 \times 10^{8}$ & $1.432 \times 10^{9}$ & $1.223 \times 10^{26}$ & $5.279 \times 10^{-29}$ \\
+$3$ & $2$ & $0.10$ & $16{,}384$ & $3.579 \times 10^{8}$ & $1.432 \times 10^{9}$ & $6.564 \times 10^{34}$ & $9.834 \times 10^{-38}$ \\
+\midrule
+$1$ & $1$ & $0.01$ & $240{,}000$ & $479{,}998$ & $1{,}919{,}994$ & $4.608 \times 10^{11}$ & $3.132 \times 10^{-15}$ \\
+$2$ & $1$ & $0.01$ & $240{,}000$ & $479{,}998$ & $1{,}919{,}994$ & $2.949 \times 10^{17}$ & $4.894 \times 10^{-21}$ \\
+$3$ & $1$ & $0.01$ & $240{,}000$ & $479{,}998$ & $1{,}919{,}994$ & $2.123 \times 10^{23}$ & $6.798 \times 10^{-27}$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+All algebraic identities, finite-volume evolutions, and operator-norm bounds were independently verified by the companion Python script \texttt{verify\_all\_d\_offdiag\_eth\_mbl\_dtc\_exclusion.py}:
+\begin{itemize}
+  \item \textbf{Symbolic Woodbury \& Dimension Collapse ($d=1,2,3$):} Exact symbolic verification of $M_\alpha^{(d)} = D_1 + U B W^T$, $s_P + z K_{11} = X K_{00} \pmod 2$, and $[z^m]K_{00}(z) = \prod_{j=1}^d (x_j^m + x_j^{-(m+1)})$.
+  \item \textbf{Exact $2$-Adic Law over $\F_2[\alpha]$ ($d=1,2,3,4$):} Brute-force torus evolution on $\Z_L^d$ matching~\eqref{eq:2adic_all_d} identically on both Layer-$1$ and Layer-$2$ $2^d$-hypercubes.
+  \item \textbf{Exact Causal-Cone Gate Counts ($d=1,2,3,4$):} Direct support tracking confirming $N_{\mathrm{cone}}^{(d)}(t) = \sum_{s=1}^{2t} s^d$.
+  \item \textbf{Twisted Clique Norm Tightness:} Dense frequency sweeps confirming $\sup_\omega \|A_P(\omega)\|_\op \le \sqrt{2/M}$ and saturation at $0.632456 = \sqrt{2/5}$.
+  \item \textbf{Full Exact Diagonalization ($N=8$, $65{,}536$ eigenstate pairs):} Disordered non-Clifford circuit ($\delta = 0.02$) confirming $\max_{m,n} |\langle\psi_n|P|\psi_m\rangle| \le \sup_\omega \|\widetilde{A}_P(\omega)\|_\op$, $\max_{m,n}\|\rho_A^{(mn)} - \tfrac{1}{2}I_2\delta_{mn}\|_1 \le 0.350$, Drude-weight suppression $\mu_P(\{0\}) \le \|\widetilde{A}_P(0)\|_\op^2$, and initial-state thermalization on $|0^{\otimes 8}\rangle$, N\'eel, and GHZ states.
+  \item \textbf{Non-Hermitian Lower Bound \& Commutator Telescoping:} $200$ random non-Hermitian $1$-local operators confirming $\|O\|_\op / \sum_{\mathbf{r}}\|h_{\mathbf{r}}\|_\op \ge 0.25$ and exact verification of~\eqref{eq:comm_telescope}.
+\end{itemize}
+
+\begin{thebibliography}{9}
+\bibitem{CohenHuczynska2006}
+S.~D.~Cohen and S.~Huczynska,
+\emph{The primitive normal basis theorem -- without a computer},
+J.\ London Math.\ Soc.\ (2) \textbf{67} (2003), 41--56; and
+\emph{The strong primitive normal basis theorem},
+Acta Arith.\ \textbf{143} (2010), 299--332.
+
+\bibitem{Audenaert2007}
+K.~M.~R.~Audenaert,
+\emph{A sharp continuity estimate for the von Neumann entropy},
+J.\ Phys.\ A: Math.\ Theor.\ \textbf{40} (2007), 8127--8136.
+\end{thebibliography}
+
+\end{document}
