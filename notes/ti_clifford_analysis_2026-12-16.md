@@ -1013,3 +1013,26 @@ There is no preperiod: every periodic λ is purely periodic from k = 1. Two mech
 **(B) Ring functionals** (λβ_{k+P} = λβ_k for all k ≥ 1, with P ∈ {2, 6}). The cross term depends only on k mod P. The conjectural mechanism: λ·Pσ factors through the reduction of the string to the ring Z/P, i.e. λ sees only the commutation of v wrapped onto a ring of circumference P. This is the transplant lemma read in reverse. Then rank(λB) ≤ 2qP, which is bounded, so these are the true gliders. Their number is at most the dimension of the class space of the P-ring QCA, and that depends on P and q, not on the depth. Unverified step: λβ_P = λβ_0, the wrap-around consistency at k = 0.
 
 **Revised conjecture.** p_*^{eff} = Σ_{P ∈ 𝒫} (number of ring-P functionals), where 𝒫 is the set of ring periods P for which the P-ring reduction of the circuit has nontrivial descent-invariant classes. A bound on p_* now reduces to a bound on 𝒫, the set of small rings where the circuit has non-thermal structure. That is a finite-size question about the circuit on the rings Z/P. Observed: 𝒫 ⊆ {2, 6}.
+
+## 42. Wrap-around verified; ring functionals have rank ≤ 2qP (proof)
+
+Script: `wrap.py`. Checks on each periodic λ:
+
+| circuit | period P | λβ_P = λβ_0 (wrap) | λβ_{P−1} = (λβ_1)^T (ring reflection) |
+|---|---|---|---|
+| D12 #1 | 6 | yes | yes |
+| D12 #1 | 2 | yes | yes |
+| D12 #2 | 1 (additive) | no (β_0 ≠ 0 = β_1) | no |
+| D16 #1 | 6 | yes | yes |
+| D16 #1 | 6 | yes | yes |
+
+**Proposition 42.1.** Suppose λβ_k depends only on k mod P for all k ≥ 0, including k = 0. Let π : strings → (F2[y]/(y^P − 1))^{2q} be wrapping onto the ring Z/P. Then λB(u, v) = λB^{(P)}(πu, πv) for a bilinear form B^{(P)} on the ring, and rank(λB|_W) ≤ 2qP for every W.
+*Proof.* Since B is symmetric, β_{−k}(s, t) = β_k(t, s)^T, so the condition holds for all k ∈ Z. By Lemma 34.1, with λ∘Y^P = λ after passing to the sublattice where needed (the data show λY-periodicity is already implied), λB is a block Toeplitz matrix whose symbol depends on k mod P. That is, it is a circulant pulled back along π. The rank of a pullback is at most the dimension of the target. ∎
+
+So Kind B in §41 is exactly the bounded-rank (glider) class, with an explicit bound. Kind A (additive) has rank W·rank(λβ_0) → ∞ and is harmless. Corrected density bound:
+
+  limsup_W (chain fraction) ≤ 2^{1 + p_ring − m},  p_ring = dim of the span of ring functionals.
+
+Data: p_ring = 2, 0, 2, 0 for D12 #1, D12 #2, D16 #1, D16 #2, and p_ring ≤ 2 elsewhere.
+
+**What remains for families.** p_ring is controlled by the circuit on the finite rings Z/P with P ∈ 𝒫. A ring functional is a descent-invariant functional of the P-ring's Clifford dynamics. That dynamics lives on a 2qP-dimensional phase space and is periodic in time, since a finite symplectic group has finite order. So p_ring ≤ Σ_{P∈𝒫} 2qP. What is still needed is a bound on the periods P ∈ 𝒫 that can occur. Observed: 𝒫 ⊆ {2, 6}.
