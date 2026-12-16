@@ -1071,3 +1071,12 @@ Overall status of Conjecture 36.1 after §37–44:
 - Observed: p_ring ≤ 2 on 12 circuits, where one ring direction pairs with z.
 - Dead mechanisms: rational lines, Y-linearity, leading Puiseux coefficients, bounded period set.
 - No proof route currently in hand.
+
+## 45. Partner test inconclusive; Conjecture 36.1 parked
+
+Script: `partner.py`. I tried to identify the z-blind ring functional as a shift or reflection image of the z-seeing one.
+
+- Naive box-level shift (e ↦ e+1) and reflection (e ↦ −e) do not preserve the string image on D12 #2 or D16 #1. The normalised class representatives Pσ are not translation-covariant at the box level. So Y and ι must be computed through strings, not by acting on representatives, and the test as run is ill-posed.
+- On D12 #1, reflection preserves the image, but the span of shifts and reflections of λ1 is all of the image (dim 4 = m). So the positive answer there is vacuous.
+
+Decision: Conjecture 36.1 (p_ring = O(1)) is parked as a stated conjecture with the evidence of §35–44. Further mechanism hunting without a new idea is not productive. Next target: the rate question, i.e. at what width W the density bound of §34 applies, given rank growth like 2W for non-ring functionals (§33).
