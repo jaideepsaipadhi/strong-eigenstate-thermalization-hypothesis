@@ -1829,3 +1829,20 @@ The kernel grows like 3d, as designed, but every solution gives a Hermitian, hen
 Constraint: nontrivial ring functionals need the derivative term η·∂_y[G(M²)] to carry non-Hermitian content. So M(y) must vary with y at the point η in a way not removable by conjugation. A y-independent spectrum makes (★) easy and nontriviality impossible. A design must balance the two: spectrum near-Frobenius-stable at f, with a nonzero "twist" ∂_y M(η) in a specific non-Hermitian direction.
 
 Status: no construction yet. The design problem is now precise but unsolved: find M(y) local and symplectic such that, at a self-reciprocal f of degree d → ∞, the semilinear system has a solution G with ∂_y-part non-Hermitian.
+
+## 81. One qubit per cell (q = 1): no ring functionals at all
+
+Motivation. The norm-form window is ≈ d/(2q), so q = 1 would be best. For q = 1 every symplectic Laurent matrix has R(y) = det(I + M) = tr M = τ(y), which is self-reciprocal. At any root of τ, M(ζ) is conjugate to [[0,1],[1,0]], so I + M(ζ) has rank 1 (corank 1 automatically). A family like M_τ = [[τ, 1], [1, 0]] lets one prescribe τ = f², a repeated factor with corank 1, for any f.
+
+Local criterion (`local.py` with r = 2):
+- **Designed family.** M_τ with τ = f and τ = f² for f of order 3, 5, 9, 17: **0 nontrivial** in every case. The (★)/value solution spaces have dimension exactly d, all Hermitian.
+- **Random scan (`q1scan.py`).** 1,370 random products of elementary symplectic transvections [[1,p],[0,1]], [[1,0],[p,1]] (p self-reciprocal). Every self-reciprocal factor of tr M, degrees 2–18, was tested, including 412 repeated y²+y+1 factors and 33 repeated factors of degree ≥ 4: **0 nontrivial** out of ≈ 1,100 factors.
+
+Constraint: q = 1 Clifford QCAs (up to this local test) never have ring functionals. Ring functionals need q ≥ 2: the commutative algebra F_{2^d}[M] must be at least 4-dimensional before (★) and the value identity admit non-Hermitian solutions. So the norm-form route has window ≤ d/4 at best, and needs rare large-d solutions at q ≥ 2.
+
+Status of C8 after §70–81:
+- the norm-form certificate works where ring functionals exist (§70);
+- they exist at d = 2 and 4 (§77–78), are heuristically rare at larger d (§79), and are absent for q = 1 (§81) and for y-independent designs (§80);
+- no construction at growing d.
+
+C8 remains open.
