@@ -1123,3 +1123,25 @@ Mérai–Winterhof, Theorem 1 (checked against the paper). Let u be q-automatic 
 **Thm 46.2, corrected constants.** rank(λB|_W) ≥ (N − M)/(d − 1) with N = ⌊W/(2p)⌋, where (d, M) come from an algebraic relation for the generating function of the chosen entry subsequence. So c_λ = 1/(2p(d − 1)), explicit. The upper half of Mérai–Winterhof and the earlier Berlekamp–Massey jump claim are no longer needed.
 
 Remaining non-uniformity: d is at most 2^{(number of automaton states)} by Christol's theorem. A uniform rate along families would need d bounded, which is unlikely in general. The two-dimensional input in Lemma 46.1 is Salon (1987): rational and algebraic power series in several variables over F_q have automatic coefficient arrays.
+
+## 48. Correction to Lemma 46.1, and both uniformity questions
+
+**Error in Lemma 46.1, step 2.** I claimed each coordinate of Φ is a finite F2-combination of values c(n_i, ·). That is false. For fixed n, the row k ↦ c(n, k) is finitely supported (light cone), so such a combination would make β_k eventually zero. §41 shows β_k periodic and nonzero up to k = 72. Φ involves descents of the whole time sequence.
+
+**Repaired argument (sketch).** c(n, k) is a 2-dimensional 2-automatic array (Salon), so the 2-kernel K2 = {(n, k) ↦ c(2^e n + a, 2^e k + b)} is finite. Descent in n is invertible on V_inv (Fitting), and Φ is descent-equivariant: Φ(D_a f) = A_a Φ(f) with A_a invertible on V_inv. Hence
+
+  u_{2^e k + b} = λ·A_{word(a)}^{−1} Φ( n ↦ c(2^e n + a, 2^e k + b) ),
+
+and the inner array ranges over the finite set K2. So the 2-kernel of u is finite, and u is 2-automatic. Still to check: the exact equivariance Φ ∘ D_a = A_a ∘ Φ for the normalised Φ = CT-read-out ∘ D0^N.
+
+**(U1) Uniform rate.** c_λ = 1/(2p(d−1)), and d is bounded by the algebraic degree of the generating function of u. By Christol, d ≤ 2^{|K2|} for this sequence, and |K2| grows with depth. Ideas generated and killed:
+- Bound d via the spectral curve degree. Killed: u is not the coefficient sequence of F itself but of its image under the non-F2(x)-linear Φ (§39). Algebraic degree is not inherited from F with control.
+- Light-cone counting: gaps k ≤ v·T are seen by finitely many times, so rank ≥ (number of independent light-cone shells). Killed as a uniform bound: the number of independent shells is again governed by the automaton.
+
+Constraint: a uniform rate needs a structural (not automaton-size) lower bound on Hankel rank. The data (rank ≈ 2W on every non-glider tested) suggest one exists, e.g. rank(λB|_W) ≥ 2W − O(1) whenever λ ∉ P. Not proved.
+
+**(U2) p_ring = O(1).** Constraint from §43: periods are unbounded but the count is ≤ 2. Ideas generated and killed:
+- Bound via ring dimension (≤ 2qP per period). Killed: P is unbounded.
+- Intersection lattice: ring-P and ring-P′ functionals intersect in ring-gcd functionals. This is true but gives no bound on the number of incomparable periods.
+
+Status: both uniformity statements remain open. Item (U1) has the clearer target: prove rank ≥ 2W − O(1) for non-ring λ, independent of the automaton.
