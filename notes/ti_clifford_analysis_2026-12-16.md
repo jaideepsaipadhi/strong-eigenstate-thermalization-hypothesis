@@ -1789,3 +1789,24 @@ Implications:
 - **For density (U2).** If Pr(ring functional at f) ≈ 2^{−d/2}, then E[p_ring] is dominated by d ≤ 4 and is O(1) for typical circuits. A sharp structural statement is not available.
 
 Next: derive the solvability condition symbolically. Treat (★) plus the value identity as a linear system in γ whose coefficients are functions of M(η) and M′(η). Express nontrivial solvability as a determinantal condition on (M(η), M′(η)), and then look for a circuit family satisfying it at f of growing degree.
+
+## 79. The local criterion in operator form: a square semilinear system on F_{2^d}[M]
+
+Let h(x, y) = ι(x)ᵀJy, which is M-invariant (§72). Its adjoint is K^† = J^{−1}ι(K)ᵀJ, and M^† = M^{−1}. Write G(t) = Σ_{n<r} γ_n tⁿ. Then
+
+  λ(B) = Tr h(x, G(M_ζ)x) =: Q_{G(M_ζ)}(x),
+
+and Q_A depends only on A modulo the trivial forms.
+
+**Fact 79.1 (proved).** If A = A^†, then h(x, Ax) lies in the fixed field F_{2^{d/2}}, so Tr_{F_{2^d}/F2} h(x, Ax) = 0. **Hermitian operators give zero forms.**
+
+Rewriting §77 in this language:
+- **(★)** reads G(M_η²) + ι(G)(M_η^{−2}) = 0, i.e. **K := G(M_η²) is h-Hermitian.**
+- **The value identity** then reads Q_{η·∂_y[G(M(y)²)]_{y=η}} ≡ Q_{σ^{−1}(G(M_ζ))}, where σ is Frobenius. By Fact 79.1 the Q_K term drops out.
+- **Nontriviality** reads: G(M_ζ) is not Hermitian (mod trivial).
+
+**Why ring functionals are rare (heuristic count).** Inside the commutative algebra F_{2^d}[M_η] (dimension 2q = r over F_{2^d}), condition (★) is the semilinear map G ↦ G(t²) + ι(G)(t^{−2}) mod χ_{M_η}(t). That is a **square** system: r·d F2-unknowns, r·d F2-equations. Generically its kernel is small. The kernel always contains solutions supported at the eigenvalue μ = 1 of M_η, with G(1) ∈ F_{2^{d/2}}. Those are expected to be trivial or to give zero forms. A nontrivial kernel element that also satisfies the value identity imposes ≈ d further F2-conditions. Hence Pr(ring functional at a degree-d factor) ≈ 2^{−cd}, matching §78's observed rarity at d ≥ 6.
+
+**Design target (for the §70 route to C8).** Choose circuits so that the semilinear map G ↦ G(M_η²) + ι(G)(M_η^{−2}) has a large kernel structurally. One way: the spectrum of M_η is closed under μ ↦ ι(μ)^{−1/2}, i.e. μ² ∈ ι-orbit relations. In particular, M(y) with M(η)² similar to ι(M(η))^{−1}, a "Frobenius-twisted symplectic involution". Then the value identity must be checked at the derivative level. This is a concrete algebraic condition on M(y) that a structured family (for example, circuits built so that M(y²) relates to M(y)^{−1}) might satisfy at every degree.
+
+Status: criterion reformulated; rarity explained heuristically; design condition identified. Not yet solved.
