@@ -465,3 +465,39 @@ That is the strongest form compatible with the all-width no-go. Lemma Q is a sta
 - **Working classification: degeneracy ≈ R ∪ {small effective range} ∪ residual.**
 - For a random depth-R circuit, the spread of χ grows with depth, and both R and collapse should have probability → 0. That is the first half of Lemma Q.
 - The core (non-degenerate χ, deep circuit ⇒ a fixed v does not chain) is untouched.
+
+## 16. Exact linear structure of chains; Lemma Q reduced to anti-concentration in a growing space
+
+**Setup.** On the box space V (radius 4ρ+2), D_0 and D_1 are F2-linear (lin.py). Define:
+- V_inv := the Fitting image of D_0 (stable part), V_nil the nilpotent part, and P the projection V → V_inv along V_nil;
+- K := the largest ⟨D_0, D_1⟩-invariant subspace of ker CT.
+
+**Proposition S (exact).** v has a power-of-2 chain ⇔ Pσ(v) ∈ K ∩ V_inv.
+*Proof.*
+- (⇐) If Pσ(v) ∈ K ∩ V_inv, then for J large D_0^J σ(v) = D_0^J Pσ(v), since the V_nil-part dies. This lies in K because D_0 K ⊂ K. So c(2^J k) = 0 for all k.
+- (⇒) If there is a chain at level J, then D_0^{J′}σ ∈ K for all J′ ≥ J. Its V_inv-component D_0^{J′}Pσ lies in K for all large J′. D_0 is invertible on V_inv, so pulling back along the period gives Pσ ∈ K ∩ V_inv. ∎
+
+**Data (lin_rand.py; depth-R random zero-drift circuits, q = 2). Pairs (dim V_inv, dim K∩V_inv):**
+
+| depth 4 | depth 8 | depth 12 | depth 16 |
+|---|---|---|---|
+| (1,0) (1,0) (4,1) (4,1) (5,1) (6,1) (8,2) (9,3) (10,3) (12,6) (17,1) (17,1) | (7,2) (8,1) (9,1) (11,2) (12,2) (12,10) (13,5) (16,1) (16,3) (22,15) (28,15) (36,1) | (3,1) (9,1) (13,1) (20,1) (23,1) (24,1) (24,1) (24,2) (25,1) (25,1) (44,1) (47,1) | (23,1) (29,1) (29,1) (35,1) (41,1) (43,1) (45,1) (46,1) (48,1) (48,1) (49,1) |
+
+The 4-layer circuit gives (17, 1). Restricted to Hermitian-symmetric states this is program.md's (9, 1).
+
+**Findings.**
+1. **K ∩ V_inv is generically exactly 1-dimensional**: 22/23 circuits at depths 12–16. This matches program.md's log-derivative lemma (D_odd ∈ K), which supplies a universal vector z.
+   - Degenerate circuits are exactly those with dim K∩V_inv ≥ 2: these occur at depths 4–8 (values 2–15), and their frequency falls with depth.
+2. **dim V_inv grows roughly linearly with depth**, ≈ 3 per layer (median ≈ 24 at depth 12, ≈ 43 at depth 16).
+3. Hence, for a generic deep circuit:
+   > **v is a chain ⇔ Pσ(v) ∈ {0, z}**: a quadratic image must hit a 2-point set in a space of dimension ≈ 3R.
+
+**Lemma Q, now precise.** It suffices to show, as R → ∞:
+- **(Q1)** Pr[dim K∩V_inv ≥ 2] → 0: no structural degeneracy.
+- **(Q2)** For each fixed nonzero local v, Pr[Pσ_U(v) ∈ {0, z_U}] → 0: anti-concentration of one explicit quadratic vector in a space of growing dimension.
+
+**Heuristics.**
+- If Pσ(v) were uniform on V_inv, (Q2) would hold with Pr ≈ 2^{1−dim V_inv} ≈ 2^{1−3R}.
+- Window ≈ dim V_inv / 4 cells for q = 2.
+- Chevalley–Warning gives the matching upper bound: a chain is forced once 4w > 2(dim V_inv − 1).
+- So the window should be ≍ dim V_inv ≍ R.
