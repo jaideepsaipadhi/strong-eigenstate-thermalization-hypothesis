@@ -1360,3 +1360,15 @@ Given C: by D, the pole part at x = 1 is zero, so Q ≡ 0, so λ vanishes on all
 The repeated-factor direction (a ring functional exists when the adjugate has rank 2q − 1) is not needed for the family theorem.
 
 **Net status.** Density window growth along families with squarefree R(y) is proved modulo Step C, the descent-equivariance check (§48), the boundary terms in 56.2, and the Salon citation. Step C is the only mathematically substantive gap.
+
+## 59. gkc on Step C
+
+Ideas generated and killed:
+1. **Coset invariance.** λPσ is constant on v_0 + (y^P − 1)·Strings. Polarising gives λB(v, (y^P−1)u) = 0 and λPσ((y^P−1)u) = 0. Killed: this re-derives the periodicity λβ_{k+P} = λβ_k, which is already the definition of a ring functional. No new information.
+2. **Fourier factorisation.** Periodic-in-k would mean λΦ_x F(x, y) is determined by the evaluations F(x, ζ), ζ^P = 1. These are rational in x, so there is no Thue–Morse issue. Killed for two reasons:
+   - Φ_x does not commute with the infinite z-sums needed to pass from coefficients to evaluations. The identity Σ_k z^k λΦ(F_k) = λΦ_x(F(x, 1/z)) holds coefficientwise only, and multiplying by z^P − 1 just returns the periodicity again.
+   - Even formally, F(x, ζ) has a pole at x = 1 whenever R(ζ) = 0, including at simple roots. That would predict ring functionals for squarefree R, contradicting the data. So the line class is not computed by pointwise evaluation in y, consistent with §53 Step 3.
+
+Constraint, i.e. the precise form of Step C: let W be the finite-dimensional F2-span of the Cartier kernel of the compact-string sequences, which is Λ0/Λ1-stable, and let W_rat ⊂ W be its rational elements, also Λ-stable. Step C holds if the descent-invariant part splits Λ-stably as W_inv = (W_rat)_inv ⊕ W′ with ring functionals vanishing on W′. A Λ-stable complement exists when the Λ-action on W_inv/(W_rat)_inv shares no Jordan block with (W_rat)_inv. The natural sufficient condition is that the two parts have disjoint "Frobenius eigenvalue" sets. This is a finite-dimensional semilinear-algebra condition, checkable per circuit. Proving it in general needs an argument that rational and Thue–Morse-type invariant parts carry different Frobenius structure.
+
+Status: Step C is reduced to a Λ-stable splitting in a finite-dimensional space. Not proved. Empirical support for the squarefree half: every squarefree-R circuit tested has no ring functionals (s7 D12 #2, s11 D20, s23 D12, s23 D16 #1).
