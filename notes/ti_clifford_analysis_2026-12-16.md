@@ -796,3 +796,19 @@ So every degenerate functional lies in Inv := {λ : λ∘D0 = λ}. Inv is the to
 The whole density problem is therefore this question: **do descent-invariant functionals have rank(λB) ≥ c + Ω(1)?**
 
 Interpretation: λ ∈ Inv evaluates only classes modulo im(D0 − 1), the coinvariants of descent. For these functionals, λ·Pσ(v) is unchanged when v is replaced by its descendant, so λ·Pσ is a 2-adically self-similar quadratic function of the string. dim ker(D0 − 1) on V_inv was 5–8 in §28, so c grows with depth. The needed bound is not automatic.
+
+## 31. Glider functionals: bounded rank, and why they are harmless
+
+Script: `lowU3.py`, W = 2, 3, 4 (n = 8, 12, 16). The table lists all descent-invariant λ with rank(λB) ≤ n − 3.
+- **Circuit a.** One invariant λ has rank 4 at every width W = 2, 3, 4. Its radical has dimension n − 4 and is fully shift-closed (8/8 at W = 4). All other invariant λ grow: their ranks at W = 4 are 8–12.
+- **Circuit b.** The minimum invariant rank grows as 4 → 6 → 8.
+
+**Definition.** λ ∈ Inv is a *glider functional* if rank(λB|_W) stays bounded as W → ∞. Then λ·Pσ(v) is a fixed quadratic function of O(1) translation-covariant linear functionals of v. The heuristic mechanism: for invariant λ, descent gives λ·Pσ(v) = λ·Pσ(δv) with δ shrinking width by a factor of 2, so the rank cannot keep growing unless the radical breaks shift-closure. This is not yet proved: the string-level linearity of δ is unchecked. Let G be the span of glider functionals and g_* = dim G (here 1 and 0).
+
+**Corrected density statement.** Gliders do not obstruct density. Split N/2^n = 2^{−m} Σ_λ S_λ / 2^n:
+- λ ∈ G contribute at most 2^{g_* − m}.
+- If every λ ∉ G has rank ≥ ρ(W) → ∞, the rest is at most (2^{−ρ(W)})^{1/2}·O(1).
+
+So the chain fraction is at most 2^{−m}(1 + 2^{g_*}) + o_W(1). This gives density window growth whenever m − g_* → ∞ along the family. Data: g_* ∈ {0, 1} with m = 7.
+
+**Remaining.** (i) Prove the descent identity λ·Pσ(v) = λ·Pσ(δv) for λ ∈ Inv with δ linear on strings. (ii) Prove that non-glider λ have unbounded rank, which is the dichotomy "bounded rank ⇒ shift-closed radical". (iii) Show that g_* stays small relative to m in families.
