@@ -442,3 +442,26 @@ That is the strongest form compatible with the all-width no-go. Lemma Q is a sta
 **Consequence for Lemma Q.** The natural decomposition is Pr[v chains] ≤ Pr[χ ∈ 𝒟] + Pr[v chains | χ ∉ 𝒟], where 𝒟 is a finite list of algebraic degeneracy loci: R, G, and the unknown one(s).
 - **Pr[χ ∈ R] → 0 should be provable.** Palindromicity of every coefficient c_i(y) is a codimension-growing condition as the degree grows with R.
 - **Open.** (a) Identify the third mechanism (next: inspect the chain step p and c-sequence of a non-R, non-G all15 circuit). (b) Prove that for χ ∉ 𝒟 a fixed v cannot chain once R is large.
+
+## 15. The third degeneracy mechanism: collapsed range of χ
+
+**Inspection of a non-R, non-G "all15" circuit (insp.py, insp2.py).**
+- χ = t^4 + (y^{−1}+1)t^3 + (y^{−2}+y^{−1}+1+y+y^2)t^2 + (1+y)t + 1. All coefficients lie within y^{±2}.
+- The single-cell string x1 has c ≡ 0, but its B_n are **nonzero**: a pure constant-term vanishing (as for XIYYZY@1), not an isotropic module.
+- Other strings have exactly periodic c (period 3, i.e. chain step 3, an odd step) or chain step 6.
+- No constant matrix A reproduces CT(B_n) = v^T J A^n v. χ has no monic quadratic factor with deg ≤ 3 coefficients (red.py). So there is no reducibility explanation.
+
+**Degree spread of χ vs. class (span.py, prefix 2, depth 6).** "R"/"n" = reflection-symmetric or not; the number is max_i (deg c_i − ord c_i).
+
+| class | R0 | R2 | R4 | n0 | n1 | n2 | n3 | n4 |
+|---|---|---|---|---|---|---|---|---|
+| all15 (276) | 28 | 98 | 38 | 26 | 24 | 26 | 14 | 22 |
+| mid (320) | – | 34 | 10 | – | 6 | 62 | 58 | 150 |
+| 0-2 (124) | – | – | – | – | – | – | 56 | 68 |
+
+**Reading.**
+- Every chain-free circuit has spread ≥ 3 and is non-reflection-symmetric.
+- Degenerate circuits are reflection-symmetric, or have a **collapsed spread** (≤ 2: the gates cancel spatially, so the effective range is tiny), or (22/276) neither: a residual class.
+- **Working classification: degeneracy ≈ R ∪ {small effective range} ∪ residual.**
+- For a random depth-R circuit, the spread of χ grows with depth, and both R and collapse should have probability → 0. That is the first half of Lemma Q.
+- The core (non-degenerate χ, deep circuit ⇒ a fixed v does not chain) is untouched.
