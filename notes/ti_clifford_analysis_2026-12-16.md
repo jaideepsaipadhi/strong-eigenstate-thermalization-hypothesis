@@ -644,3 +644,19 @@ Check against the 4-layer circuit: k − 1 = 8 and q = 2 give W ≤ 5 cells, and
 - Data so far (§21: zero chains at w ≤ 2, with k = 14–18 and q = 2) sits well inside the predicted range w* ≈ 3.5–4.5.
 
 **Still open.** A proof of the ε-lower bound. Linear-algebra tools cannot see it: the linear part of σ alone can vanish while the quadratic part does not. It needs control of the rank of the quadratic part restricted to short strings.
+
+## 23. Character-sum route to (Q2): reduction and its failure
+
+**Lemma 23.1.** Let n = 2qw, let m be the dimension of the string image, and let r = min over λ ≠ 0 of rank(λ·B) on width-w strings. Then the number N of strings with Pσ(v) = 0 satisfies N ≤ 2^{n−m} + 2^{n−r/2}.
+*Proof.* Write N = 2^{−m} Σ_λ Σ_v (−1)^{λ·Pσ(v)}. The λ = 0 term contributes 2^{n−m}. Each inner sum is a quadratic Gauss sum with absolute value ≤ 2^{n − rank(λB)/2}. ∎
+
+So "most short strings are not chains" would follow from rank-robustness (r close to n), which is a linear-algebra condition. Character sums can never give N = 1 (that would need r > 2n − 2), so the lemma is a density statement only.
+
+**Test** (`rk.py`, width w = 3, n = 12, two depth-12 circuits):
+
+| circuit | m | min rank r | bound on N |
+|---|---|---|---|
+| D12 a | 7 | 4 | 2^5 + 2^10 |
+| D12 b | 7 | 6 | 2^5 + 2^9 |
+
+Rank-robustness fails badly. For each circuit there is a functional λ for which λ·Pσ depends on only 4–6 linear combinations of the 12 string bits. Such a degenerate direction is the quadratic shadow of the degeneracy mechanisms of §14–15 (reflection symmetry and glider factors). Any proof of (Q2) has to quotient out these low-rank directions first. The Gauss-sum route, applied to the raw map, is dead.
