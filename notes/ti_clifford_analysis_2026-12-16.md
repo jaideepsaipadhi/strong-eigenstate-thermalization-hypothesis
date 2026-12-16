@@ -279,6 +279,8 @@ Then a has a chain step **iff** one of the ≤ |S| steps s_e := 2^e·M (for 0 �
 - Density zero of an automatic set is decidable. Run the uniform-digit Markov chain on the DFA's states: the density is 0 iff every stationary measure reachable from the start puts no mass on states with output 1.
 - **Conclusion.** "O has no line chain" is a finite exact computation over F2, given M.
 
-**What is still owed.**
-- An explicit bound for m. It comes from the group part of BKM's efficient group extension (§5), and is ≤ the exponent of a permutation group on ≤ |S| points. Taking M = lcm(1, …, B(|S|)) is safe once B is pinned down.
-- Until then the test is one-sided but already useful: finding a chain step certifies non-thermality on 2^J rings, and failing all s_e for a given M certifies "no chain" whenever M is a multiple of m.
+**The constant M (pinned).**
+- In BKM §5, the periodic part comes from a cyclic group of labels G with **|G| divides k′ − 1**, where k′ = 2^r is the basis in which a_str is weakly structured (Remark 1.1).
+- So m | 2^r − 1, and M := 2^R − 1 works for any R that is a multiple of r.
+- r comes from BKM's effective construction: the power of 2 needed to make the group extension synchronising.
+- **Status:** the test is fully effective given r. It is one-sided for any trial R: a chain found certifies non-thermality on 2^J rings, and no chain among s_e = 2^e(2^R − 1) certifies thermality once r | R.
