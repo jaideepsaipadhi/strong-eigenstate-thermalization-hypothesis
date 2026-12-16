@@ -1846,3 +1846,25 @@ Status of C8 after §70–81:
 - no construction at growing d.
 
 C8 remains open.
+
+## 82. Ensemble marginal measured: Pr(Pσ(v) = 0) ≈ 1.45 × random model, uniformly
+
+Script: `marg.py`. I fixed 24 strings of width ≤ 3 and sampled 538 random circuits (depths 12, 16). For each circuit I computed whether Pσ(v) = 0 and the rank m′ of the span of these classes; m′ ≤ m, so the random model using m′ is pessimistic. Results split by whether R(y) is squarefree:
+
+| circuits | zero events | random-model expectation Σ 2^{−m′} | ratio |
+|---|---|---|---|
+| squarefree R: 155 circuits (3720 pairs) | 26 | 17.9 | 1.45 |
+| non-squarefree R: 383 circuits (9192 pairs) | 193 | 134.3 | 1.44 |
+
+The ensemble marginal is a constant (≈ 1.45) times the random-quadratic-map prediction, in both classes. There is no catastrophic degenerate-circuit excess at the marginal level. The circuit-level degeneracies of §13 are real, but they are rare or mild enough not to inflate the marginals.
+
+**Reduction of C8 (existence form) to an ensemble marginal bound (proved).** Suppose:
+
+- (M) for every nonzero string v of width ≤ W, Pr_{depth R}(Pσ(v) ∈ {0, z}) ≤ C·E[2^{1−m}];
+- (G) Pr(m ≥ 4W + 2 + log2(2C)) ≥ 1/2 for R ≥ R0(W).
+
+Then Pr(window ≥ W) ≥ 1/2 − C·2^{4W}·E[2^{1−m}·1{m large}] > 0, so for every W some depth-R0(W) circuit has window ≥ W. That circuit is then made explicit by exact certification (§10 pipeline).
+
+(G) is supported by the data (m ≈ 0.9·depth, §36) and should follow from the genus growth of the spectral curve. (M) is the real content: a **marginal** equidistribution statement for the class of a fixed string over random circuits. It is weaker than the per-string, per-layer contraction killed in §13, because it only needs the average over the whole ensemble.
+
+Proof idea for (M): the ensemble is invariant under replacing the last layer A_R by a fresh uniform on-site gate. Pσ(v) for M = S_R A_R M′ is a function of A_R given M′. Show that, over uniform A_R ∈ Sp(4, F2), the class is close to uniform on an m-dimensional set, for all but a small fraction of M′. This is an averaging statement over one finite group (|Sp(4, F2)| = 720), so it is checkable exactly for each M′ and possibly provable via the Frobenius-recurrence structure.
