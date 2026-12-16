@@ -993,3 +993,23 @@ Constraint: gap-periodicity of λΦ(F_k) is decided by higher-order Puiseux data
 - leading Puiseux coefficients (this section).
 
 Status of Conjecture 36.1 (p_* = O(1)): empirical support only (p_* ≤ 2 up to depth 20), and no viable mechanism remains.
+
+## 41. The periodic functionals, found explicitly
+
+Script: `pstar3.py`. For each basis vector λ of P_L, I list the weight of λβ_k for k = 1..40.
+
+| circuit | p_* | λ | weight of λβ_k for k = 1, 2, … | type |
+|---|---|---|---|---|
+| D12 #1 | 2 | λ1 | 5, 8, 11, 8, 5, 4, repeating with period 6 from k = 1 | ring |
+| D12 #1 | 2 | λ2 | 5, 10, repeating with period 2 from k = 1 | ring |
+| D12 #2 | 1 | λ | 0 for every k ≥ 1 | additive |
+| D16 #1 | 2 | λ1 | 8, 8, 5, 8, 8, 10, period 6 from k = 1 | ring |
+| D16 #1 | 2 | λ2 | 9, 10, 10, 10, 9, 0, period 6 from k = 1 | ring |
+
+There is no preperiod: every periodic λ is purely periodic from k = 1. Two mechanisms appear, and neither was one of the three dead ones.
+
+**(A) Additive functionals** (λβ_k = 0 for all k ≥ 1). λB is block-diagonal across cells, so λ·Pσ(v) = Σ_c λ·Pσ(v_c) and rank(λB|_W) = W · rank(λβ_0). This grows linearly, so these λ are harmless: they sit in P only because Kronecker periodicity is necessary but not sufficient. They should be removed from p_*. With them removed, D12 #2 and D16 #2 have p_*^{eff} = 0.
+
+**(B) Ring functionals** (λβ_{k+P} = λβ_k for all k ≥ 1, with P ∈ {2, 6}). The cross term depends only on k mod P. The conjectural mechanism: λ·Pσ factors through the reduction of the string to the ring Z/P, i.e. λ sees only the commutation of v wrapped onto a ring of circumference P. This is the transplant lemma read in reverse. Then rank(λB) ≤ 2qP, which is bounded, so these are the true gliders. Their number is at most the dimension of the class space of the P-ring QCA, and that depends on P and q, not on the depth. Unverified step: λβ_P = λβ_0, the wrap-around consistency at k = 0.
+
+**Revised conjecture.** p_*^{eff} = Σ_{P ∈ 𝒫} (number of ring-P functionals), where 𝒫 is the set of ring periods P for which the P-ring reduction of the circuit has nontrivial descent-invariant classes. A bound on p_* now reduces to a bound on 𝒫, the set of small rings where the circuit has non-thermal structure. That is a finite-size question about the circuit on the rings Z/P. Observed: 𝒫 ⊆ {2, 6}.
