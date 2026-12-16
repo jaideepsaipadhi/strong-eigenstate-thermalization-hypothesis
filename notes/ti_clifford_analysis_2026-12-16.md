@@ -950,3 +950,24 @@ Script: `spec.py`. I computed det(tI + M) over F2[y^±][t] (degree 4 in t, q = 2
 Constraint: the periodicity measured in §35–36 is periodicity in the spatial gap k, not in time. Moving gliders are the wrong mechanism. The thing to find is the source of gap-periodic commutation classes in curves with no rational line. One candidate is the y-torsion of the Prym 2-torsion: points of Prym[2] fixed by y^P. That suggests replacing the line-component count by dim ker(Y^P − 1) restricted to the dual pairing. This is not yet tested, and §37 idea 1 shows it cannot be the whole story.
 
 Status: p_* = O(1) is supported by the data (p_* ∈ {0, 1, 2} up to depth 20), with no mechanism identified.
+
+## 39. The right object for gap-periodicity: y-coefficients of the resolvent
+
+Exact identity. For one-cell strings s, t, the cross commutation sequence of s against T^k t is c_k(n) = [y^{−k}] P_n(y), where P_n = s^* J M^n t. Its generating function in time is
+
+  F(x, y) = Σ_n P_n(y) x^n = s^* J (I − xM(y))^{−1} t = A(x, y) / det(I − xM(y)),
+
+which is rational in (x, y). The class map Φ (descent to V_inv) is F2-linear on sequences. Hence
+
+  β_k(s, t) = Φ(F_k),  F_k(x) := [y^{−k}] F(x, y).
+
+Consequences:
+1. **Recurrence in the gap.** k ↦ F_k satisfies a linear recurrence over F2(x) of order ≤ d_y = deg_y det(I − xM). This is because F is rational in y over F2(x), with denominator the spectral polynomial. So the gap sequence is C-finite over F2(x), and its "eigenvalues" are the y-branches ρ_i(x) of the spectral curve over F2((x)).
+2. **Why Y alone failed (§33, §37).** Φ is not F2(x)-linear: descent is Frobenius-semilinear, with Φ(g²f) governed by Cartier. So the recurrence over F2(x) does not descend to a recurrence over F2. This matches the observation that the Toeplitz ranks are unbounded.
+3. **Where periodicity comes from.** Write F_k = Σ_i c_i(x) ρ_i(x)^{−k} over the algebraic closure of F2((x)). Then λΦ(F_k) is eventually periodic exactly when, for each branch, multiplication by ρ_i^{−P} acts trivially on the class quotient seen by λ. The conjectural count is
+
+  p_* ≤ #{branches ρ_i of the spectral curve over F2((x)) such that ρ_i^P ≡ 1 modulo the kernel of λΦ, for some P}.
+
+   This is a statement about the x-adic branches, i.e. the light-cone/Puiseux expansion at x = 0. It is not about global rational-line components, which explains the §38 refutation: branches can be locally "periodic" without being global lines. Since the number of branches is d_y ≤ 2q·(light-cone radius), what remains is to show that only O(1) branches can be Φ-periodic.
+
+Next test: compute the Newton polygon / Puiseux branches of det(I − xM(y)) at x = 0 for the six circuits. Check whether the number of branches with leading coefficient a root of unity, of order dividing the observed periods 1, 2 or 6, matches p_*.
