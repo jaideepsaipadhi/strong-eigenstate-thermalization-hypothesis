@@ -1559,3 +1559,20 @@ Refinement to try next (top-gap separation): v has exact width w, and the only g
 - (b) Width-1 strings are not chains.
 
 Condition (a) needs only that the bilinear map β_{w−1} avoids a subspace of codimension ≥ 1. That should hold up to w ≈ m/(effective rank of β blocks), and is potentially much closer to m/4.
+
+## 69. Top-gap separation fails at w = 2; linear certificates are capped
+
+Script: `topgap.py`. It checks (b) width-1 strings: Pσ(s) ≠ 0 for all 15 nonzero s. It then checks (a) at w = 2: β_1(s, t) ∉ span(σ0(e_i), β_0(e_i, e_j)) for all 15 × 15 pairs (s, t).
+
+Result: (b) holds on every circuit with m ≥ 9. (a) fails at w = 2 on every circuit (m = 9, 14, 16), even though the true windows are ≥ 3–4.
+
+Reason: the lower span already has dimension ≈ 10 inside an m ≈ 14–16 space, and the 225 values β_1(s, t) are spread like random vectors. About 225·2^{−(m−10)} of them land in the span. A single hit kills separation, and hits are expected for m − 10 ≲ 8.
+
+Conclusion (constraint): any certificate that forbids zeros by forbidding membership in a subspace pays for the number of pairs. It is capped at roughly W ≲ (m − log2(#pairs·W))/(4q²). True zero-freeness up to W ≈ m/4 relies on the quadratic map's zeros being individually rare, not on any linear separation. Route 2 in linear form cannot reach the truth. The y-field form is excluded by Y = id (§68).
+
+Status of the strong version (C8):
+- Every certified window comes from the exact enumeration (2^{4W} strings), which is feasible up to W ≈ 5–6.
+- The data say squarefree circuits behave as random quadratic maps (§67), so windows ≈ m/4 grow with depth.
+- No proof route reaches that: the probabilistic marginal bound is blocked (§13), linear certificates are capped (§68–69), and the trace form is blocked (Y = id).
+
+Remaining untried: a field structure coming from the descent operator's semisimple part (§28: F_{2^d} pairs), which does act on classes.
