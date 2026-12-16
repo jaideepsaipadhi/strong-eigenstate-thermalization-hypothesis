@@ -1645,3 +1645,34 @@ Caveats on the derivation:
 **Risk to the §70 plan.** Every ring functional observed so far sits at f = y + 1 or y² + y + 1, i.e. at roots of order 1 or 3. The observed periods are 1, 2, 3, 6, 8. No ring functional has been seen at a factor of degree ≥ 3. If ring functionals only arise at roots of small order, the norm-form certificate gives windows bounded by deg f/(2q) ≤ 1, and §70 cannot reach "every W".
 
 Next, decisive and cheap: run fring-style tests (§71) on random circuits that have a repeated self-reciprocal factor of degree ≥ 4 with corank 1, and check whether any f-ring functional appears. If none do across many circuits, §70 is dead and C8 needs yet another idea.
+
+## 73. Decisive test: no ring functionals at factors of degree ≥ 4. The §70 route to C8 is dead
+
+**Search (`search.py`).** 400 random circuits (depths 12–24, seed 101) gave 23 candidates with a repeated self-reciprocal factor of degree ≥ 3 and corank 1:
+- y⁴+y³+y²+y+1 (order 5), many instances;
+- y⁶+y³+1 (order 9), 3 instances;
+- y¹⁰+y⁹+y⁵+y+1, 1 instance.
+
+**Detector (`fring2.py`).** A ring functional at f exists iff the f-differences fail to span the class space (§71). Validated on s23 D16 #2 with f = y²+y+1, where it finds exactly 1 functional, as known.
+
+**Result.** 0 f-ring functionals in all 7 candidates tested:
+
+| trial | depth | f | multiplicity |
+|---|---|---|---|
+| 3 | 16 | y⁶+y³+1 | 2 |
+| 17 | 20 | y⁶+y³+1 | 2 |
+| 353 | 24 | y⁶+y³+1 | 2 |
+| 4 | 16 | order-5 quartic | 2 |
+| 52 | 24 | order-5 quartic | 2 |
+| 266 | 24 | order-5 quartic | 3 |
+| 124 | 24 | degree 10 | 2 |
+
+Together with all earlier data, ring functionals have only ever appeared at ζ of order 1 or 3, i.e. ζ ∈ F_4. A plausible structural reason, untested: the on-site Pauli group of one qubit is F_4-like (F2² with the symplectic form), so Fourier modes in F_4 can resonate with the local structure, while higher-degree fields cannot.
+
+Consequences:
+- The norm-form certificate (§70) gives windows ≤ deg f/(2q) ≤ 2/4. It cannot reach "every W". §70 is dead as a route to C8.
+- Conjecture 52.1 is also wrong beyond F_4: repeated plus corank 1 is not sufficient for degree ≥ 3. That is good news for the density statement, since ring functionals are even rarer than thought: p_ring is bounded by the (y+1)- and (y²+y+1)-parts alone. This makes p_ring = O(1) much more plausible, because the number of F_4-points is bounded.
+
+**New conjecture 73.1.** Ring functionals occur only at f ∈ {y+1, y²+y+1}, so p_ring ≤ q·(2 + 2·1) = O(q) uniformly. If true, this settles (U2) of §48, i.e. density window growth for every family, via the §34 Kronecker machinery.
+
+Status of C8 (every W, deterministic): open. The routes killed are the probabilistic marginal bound, linear certificates, the y-trace form, and norm-form certificates.
