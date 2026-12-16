@@ -1967,3 +1967,33 @@ So the evidence supports the **conditional** form:
 Data: m0(20) ≈ 20 gives W ≈ 4 at depth 20. m′ grows linearly with depth (§36), so W grows linearly too. Hence, under (M′) + (G′), **for every W there is a TI Clifford circuit with window ≥ W**. It is certified explicitly afterwards by the §10 pipeline. That is C8 in existence-plus-certification form.
 
 **Status.** (M′) and (G′) are both empirical, but now tested to depth 20 and m′ ≈ 35 with no deviation. The low-m′ excess (ratio ≈ 1.3 overall) comes from small-m′ bins and does not affect the high-m′ regime that matters. (M′) is tested on 3 strings only. It needs to hold uniformly over all 2^{4W} strings of width ≤ W. A spot check over random strings is the next test, followed by a proof of (M′) through a mixing argument conditional on m.
+
+## 88. Uniformity check over 30 random strings: (M′) with C = O(1) fails, but the decay is still exponential, ≈ 2^{−(2/3)m′}
+
+Script: `cmarg/marg3.c`, depth 16, 8,000 circuits, 30 random strings. Each string is an XOR of 1–6 random (cell ≤ 3, component) pairs, so widths are ≤ 4 cells. m′ is the rank of 74 classes.
+
+**Per-string unconditional ratios** (zeros / Σ2^{−m′}) range from ≈ 0.6 to ≈ 2.9 across the 30 strings.
+
+**Conditional on m′** (two runs, observed / random-model expected, pooled over the 30 strings):
+
+| m′ | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15–16 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| run 1 | 106/51 | 48/24 | 42/15 | 37/11 | 13/5.3 | 17/2.9 | 12/1.7 | 6/0.9 | 3/0.5 | 11/0.3 |
+| run 2 | 99/41 | 53/31 | 47/16.5 | 37/10 | 19/5.8 | 6/3.0 | 7/1.9 | 5/0.8 | 5/0.5 | 2/0.3 |
+| ratio | ≈ 2.3 | ≈ 1.8 | ≈ 2.8 | ≈ 3.5 | ≈ 2.9 | ≈ 4 | ≈ 5 | ≈ 6.5 | ≈ 8 | ≈ 20 (small counts) |
+
+So (M′) with a constant C is **false** for general strings. The excess grows with m′, roughly like 2^{(m′−6)/3}. That gives an empirical fit
+
+  Pr(Pσ(v) = 0 | m′) ≈ 2^{−(2/3)m′ − 2}.
+
+The probable cause is circuit-level degeneracies that lower the effective dimension seen by structured strings without lowering m′: ring functionals, the gliders of §14, and correlations among the classes. The three hand-picked strings of §87 happened to sit near the random model.
+
+**Consequence for C8.** The first-moment argument needs only *some* exponential decay. If
+
+  (M″) Pr(v chain | m′ ≥ k) ≤ C·2^{−ck} uniformly in v, with c > 0,
+
+then Pr(window ≥ W) > 0 whenever 4W < c·m0 − O(1). With c ≈ 2/3 this gives W ≈ m0/6, still linear in depth. So **C8 (existence form) survives**, with a worse constant: about W ≈ 3 at depth 20 instead of about 4.
+
+The decay rate c is not well determined from this data. Counts at m′ ≥ 13 are small, and the depth-16 sample stops at m′ = 16. A depth-24 run with many strings would pin down c and test whether the excess saturates (c = 1 − ε) or keeps growing (c < 2/3).
+
+Status: (M″) and (G′) are empirical. (M″) is the new precise target, and it is weaker than (M′).
