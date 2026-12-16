@@ -915,3 +915,17 @@ Script: `pstar2.py`. P_L is computed as the exact annihilator of span{β_{k+L} �
 Conjecture 36.1. p_* ≤ C (an absolute constant) for all TI Clifford QCAs of this type. Heuristic: an eventually periodic λβ_k means that λ sees only commutation data that is periodic in the gap, i.e. a finite glider or reflection sector (§14). The number of such sectors is bounded by the torsion of the y-action on the Prym part, independently of the genus.
 
 If Conjecture 36.1 holds, density window growth follows for every family with genus → ∞. Still missing: a proof of 36.1 and a rate for the width at which the density bound applies.
+
+## 37. gkc on Conjecture 36.1 (p_* = O(1))
+
+Ideas generated and killed:
+
+1. **Module structure: β_{k+L} = Y^L β_k.** If this held, P would be the annihilator of im(Y^L − 1) and p_* ≤ dim ker(Y^L − 1). It is killed by §33: the cross term is not F2[Y]-linear, since the maximal rank is always full. Constraint: periodicity of λβ_k cannot be read off Y alone.
+2. **Automaton state count.** k ↦ β_k is produced by a finite descent automaton, so P is the periodic part of an automatic sequence, and dim P ≤ (number of states in a periodic sink). Killed as a bound: the state count grows with depth, roughly like 2^{dim V_inv}. Constraint: any O(1) bound must use structure beyond finiteness.
+3. **Spectral-curve components (survives as the sharpened conjecture).** If λβ_k is eventually periodic, the commutation of s with far translates T^k t does not decay or scramble along λ. Physically, a rigid moving operator (a glider) carries it. For Clifford QCAs, a glider of velocity a/L is an eigen-solution M^L w = y^a w. Such solutions exist exactly when the spectral curve det(tI − M) = 0 has a component of the form t^L = y^a (a "rational line" component). Each such component contributes at most its multiplicity, and at most 2q, to p_*.
+
+**Conjecture 37.1.** p_* ≤ Σ over components {t^L = y^a} of the spectral curve of their multiplicity. In particular p_* = 0 when the spectral curve has no such component, and p_* ≤ 2q always.
+
+This matches the observed periods 1, 2 and 6, which would be components t = y^a, t² = y^a and t⁶ = y^a. A random deep circuit has an essentially irreducible spectral curve of growing genus, which explains p_* ∈ {0, 1, 2} independent of depth.
+
+Next: factor det(tI − M) over F2(y)[t] for the six §36 circuits. Check that the rational-line components match p_* and the periods. If they do, prove "λ ∈ P ⇒ λ factors through the restriction to those components", using the Fitting/Prym decomposition, which is compatible with factorisation of the curve.
