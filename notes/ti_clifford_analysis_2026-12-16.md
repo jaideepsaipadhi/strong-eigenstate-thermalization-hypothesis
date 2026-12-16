@@ -610,3 +610,21 @@ The 4-layer circuit gives (17, 1). Restricted to Hermitian-symmetric states this
 1. The number of independent chain conditions on a string is ≈ ½ dim V_inv ≈ g/2 − O(1). The window heuristic becomes W ≈ dim V_inv / (4q) cells.
 2. (Q2) is now: the quadratic map v ↦ [η_v] ∈ Prym_ι[2] ⊗ F̄2 (dimension ≈ g/2) avoids {0, z} on short nonzero strings, with a non-degenerate polarisation (as above).
 3. Prym varieties of double covers carry canonical quadratic forms (Mumford, "Prym varieties I", 1974: the parity of theta characteristics on Pryms). This is the natural candidate for the structure behind v ↦ [η_v]. Next: test whether the composite strings → Prym[2] → F2 (Mumford's quadratic form) is the commutation-at-a-distinguished-time functional. If so, (Q2) becomes a parity/equidistribution statement for Prym theta characteristics.
+
+## 21. Mumford-form test: the route has no content as stated
+
+For each circuit I computed Pσ(v) for all 255 nonzero strings of width ≤ 2 cells (`code/ti_clifford/window/quad.py`):
+
+| circuit | dim V_inv | span | distinct images | zero images | rank of quadratic monomials |
+|---|---|---|---|---|---|
+| D12 a | 31 | 15 | 240/255 | 0 | 121/121 |
+| D12 b | 32 | 14 | 239/255 | 0 | 106/106 |
+| D16   | 37 | 18 | 240/255 | 0 | 147/172 (the bound from degree ≤ 4 in 8 variables is 163) |
+
+Findings:
+1. On the D12 circuits, no quadric on the Prym part contains the string image, so no Mumford-type parity form is constant on it.
+2. The proposed test is tautological. For any λ, λ·Pσ is a quadratic form on string space whose polar is λ·B. So "σ composed with a quadratic form refines B" holds for every λ, and identifying it with a theta-characteristic parity adds nothing unless an independent geometric definition of [η_v] is computed. That definition is not available.
+3. Positive data point for (Q2): no nonzero width-≤2 string has Pσ(v) = 0 on any of the three circuits.
+4. Collisions σ(u) = σ(w) occur (about 15 of 255). Because σ is quadratic, they do not give zeros.
+
+Verdict: the Prym identification (§20) stands as structure, but Mumford's form gives no route to (Q2).
