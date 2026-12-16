@@ -233,3 +233,52 @@ lattice translates by vectors in (L_1Z × … × L_dZ) ⊂ pZ^d. So isotropy tra
 > So no TI Clifford QCA in any dimension satisfies Strong ETH along torus sizes divisible by a fixed power of 2.
 
 This contains Theorem 5 of e0cb355 ("no TI Singer cycle"), which only rules out Singer-cycle irreducibility, not Strong ETH itself.
+
+## 9. Finite chain test: "no commuting progression" is decidable
+
+**Setup.**
+- Let a = c_∞ (indicator of A_∞ ⊂ N) be the line commutation sequence of a local Pauli. It is 2-automatic.
+- Let 𝒜 = (S, s_0, δ, out) be an LSB-first DFA for it, invariant under leading zeros.
+- A step s ≥ 1 is a **chain step** if limsup_N N^{−1} #{k < N : a(sk) = 1} = 0.
+
+**Lemma 9.1 (monotonicity).** If s is a chain step, so is every multiple ts.
+*Proof.* #{k < N : a(tsk) = 1} ≤ #{k' < tN : a(sk') = 1} = o(tN) = o(N), because t is fixed. ∎
+
+**Lemma 9.2 (class invariance).** Write s = 2^e·o with o odd. Let σ_e := δ(s_0, 0^e) be the state after reading e zeros.
+Let m be the (odd) period of the periodic component a_per in the BKM decomposition of a_{σ}, taken over all σ;
+it is coprime to 2 by BKM Theorem C.
+Then whether s is a chain step depends only on the pair (σ_e, gcd(o, m)).
+
+*Proof.*
+1. a(sk) = a_{σ_e}(ok), where a_σ is the sequence computed from state σ. Reading e zeros first is the only effect of the factor 2^e.
+2. Decompose a_σ = a_str + a_uni (BKM Theorem C).
+   - **The uniform part.** Σ_{k<N} a_uni(ok) = o^{−1} Σ_{j<o} Σ_{n<oN} a_uni(n) e(jn/o) = o(N). This uses the Fourier bound implied by the Gowers bound, for fixed o.
+   - **The structured part.** a_str(n) = F(a_per(n), a_fs(n), a_bs(n)). Outside a density-zero non-synchronised set, it is a function of four pieces of data:
+     (i) n mod m; (ii) the low D digits of n; (iii) the top D digits of n; (iv) the length class of n mod a fixed period.
+3. Now let n = ok with k uniform in [0, N). Each piece of data has a distribution that depends only on gcd(o, m), and the four are asymptotically independent:
+   - n mod m is uniform on gcd(o, m)·Z_m;
+   - the low D digits are uniform on Z_{2^D}, since o is invertible mod 2^D;
+   - the top digits and length class are distributed like those of a uniform integer in [0, oN). The limsup over N of a function of log₂(oN) does not depend on the shift log₂ o.
+   - asymptotic independence follows from CRT plus equidistribution of the top digits on long intervals.
+4. So the limsup average along sZ is the same for any two steps in the same class. ∎
+
+**Theorem 9.3 (finite test).**
+- The zero-orbit σ_e is eventually periodic: preperiod e_0 and period π, with e_0 + π ≤ |S|.
+- Let M be any odd multiple of m.
+
+Then a has a chain step **iff** one of the ≤ |S| steps s_e := 2^e·M (for 0 ≤ e < e_0 + π) is a chain step.
+
+*Proof.* (⇐) is trivial. For (⇒), take a chain step s = 2^e o.
+- By Lemma 9.1, s′ = 2^e·o·M is a chain step.
+- Reduce e: let e* = e if e < e_0, and otherwise the representative of e mod π in [e_0, e_0 + π).
+- Then s_{e*} is in the same class as s′: σ_{e*} = σ_e, and gcd(oM, m) = m = gcd(M, m).
+- So by Lemma 9.2, s_{e*} is a chain step. ∎
+
+**Deciding each s_e.**
+- k ↦ a(s_e k) is automatic and effectively constructible: multiplication by a constant is computable by a transducer, so composing it with 𝒜 gives a DFA for k ↦ a(s_e k).
+- Density zero of an automatic set is decidable. Run the uniform-digit Markov chain on the DFA's states: the density is 0 iff every stationary measure reachable from the start puts no mass on states with output 1.
+- **Conclusion.** "O has no line chain" is a finite exact computation over F2, given M.
+
+**What is still owed.**
+- An explicit bound for m. It comes from the group part of BKM's efficient group extension (§5), and is ≤ the exponent of a permutation group on ≤ |S| points. Taking M = lcm(1, …, B(|S|)) is safe once B is pinned down.
+- Until then the test is one-sided but already useful: finding a chain step certifies non-thermality on 2^J rings, and failing all s_e for a given M certifies "no chain" whenever M is a multiple of m.
