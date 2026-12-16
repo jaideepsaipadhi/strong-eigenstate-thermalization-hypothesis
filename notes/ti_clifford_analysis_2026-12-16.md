@@ -205,3 +205,31 @@ multiples of L, and those are multiples of p. So Γ is isotropic on the ring as 
 This is stronger than the notes' "2^a rings": it covers all L ≡ 0 (mod 2^J), a positive-density set of sizes.
 It needs no numerics, no Cartier core and no log-derivative lemma.
 Odd rings escape only because translates by multiples of an odd L are not multiples of p.
+
+## 8. The no-go in every dimension d
+
+**Setup.** A TI Clifford QCA on Z^d with q qubits per cell has symplectic matrix M over F2[y_1^±, …, y_d^±].
+Its characteristic polynomial is χ(t) = Σ c_i t^i, with c_{2q} = 1. Since M is Laurent-symplectic,
+det M · det M(y^{−1}) = 1, so c_0 = det M is a unit, i.e. a monomial.
+Write R for the per-step spread (in the sup norm).
+
+The three lemmas go through unchanged:
+- **Lemma 1:** Frobenius in the commutative ring F2[y^±][M] gives Σ c_i(y^p) B_{p(n+i)} = 0, where y^p means (y_1^p, …, y_d^p).
+- **Lemma 2:** Λ^J is now the Cartier operator in all d variables (keep exponents divisible by p, divide by p).
+  It still pulls out c_i(y^p) as c_i(y), so R_n = Λ^J B_{pn} satisfies the original recurrence, in both directions.
+- **Lemma 3:** take v on a box of side w with p ≥ 2w.
+  - Λ^J B_{pn} has ≤ (nR + 2)^d coefficients, so there are at most C_d = Σ_{n<2q} (nR+2)^d ≤ 2q(2qR+2)^d quadratic conditions.
+  - There are 2q·w^d variables, and w = 4qR + 5 gives w^d > 2(2qR+2)^d. So Chevalley–Warning yields a nonzero v.
+
+**Transfer to tori.** On a torus Π_i Z/L_i with p | L_i for all i, each ring pairing is a sum of line pairings over
+lattice translates by vectors in (L_1Z × … × L_dZ) ⊂ pZ^d. So isotropy transfers.
+
+**Dimension-free inputs.** Lemma P′ (subgroup H, random stabiliser state, pinching) and the doubling lemma
+(v′_d = (1 + y_1^s)v′ with p | s) never use d.
+
+> **Theorem (no-go, all d).** Let U be a TI Clifford QCA on Z^d with q qubits per cell and spread R.
+> Put w = 4qR + 5 and fix p = 2^J ≥ 2w.
+> On every torus with p | L_i for all i (and L_i > w + p), there is a local Pauli of width ≤ w + p and an eigenvector with <O′> ≥ 1/p.
+> So no TI Clifford QCA in any dimension satisfies Strong ETH along torus sizes divisible by a fixed power of 2.
+
+This contains Theorem 5 of e0cb355 ("no TI Singer cycle"), which only rules out Singer-cycle irreducibility, not Strong ETH itself.
