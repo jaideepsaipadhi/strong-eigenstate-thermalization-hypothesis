@@ -735,3 +735,26 @@ Attempts killed:
 - **Translation.** Shifting by a cell acts on V_inv as an invertible Y. This gives rank(λB|_w) ≥ max_j rank(Y^{*j}λ·B|_{w0}), which is a constant and does not grow with w.
 
 Lead: the only rank-metric codes with provable distance are Gabidulin-type, built from Frobenius-linearised polynomials, where root counting bounds the kernel. Our B arises through Cartier descent, which is Frobenius-semilinear. The untested hypothesis is that, after the descent identification, λB(x, ·) is a linearised polynomial in a suitable F_{2^N}-structure on string space, of degree controlled by the Prym dimension. If so, every λ ≠ 0 has corank ≤ deg, and E = O(1) follows.
+
+## 28. Structure of the descent D0 on V_inv; Gabidulin lead tested
+
+Script: `minp.py` / `minp2.py`. For 5 random circuits I computed the characteristic polynomial of D0|V_inv over F2 and the kernel dimensions of (D0+1)^k.
+
+| circuit | dim V_inv | char poly (deg^mult) | dim ker (D0+1)^k, k = 1..7 |
+|---|---|---|---|
+| D16 | 37 | 1^15 · 11^2 | 7, 10, 11, 12, 13, 14, 15 |
+| D12 | 13 | 1^7 · 3^2 | 7 (semisimple) |
+| D12 | 13 | 1^9 · 2^2 | 8, 9 |
+| D16 | 30 | 1^18 · 3^2 · 3^2 | 8, 11, 12, 13, 14, 15, 16 |
+| D12 | 24 | 1^8 · 3^2 · 5^2 | 5, 6, 7, 8 |
+
+Structure: V_inv = U ⊕ ⊕_i F_{2^{d_i}}^2.
+- The degree-1 factor is always t+1. U is the unipotent part (D0 = 1 + nilpotent), often with long Jordan chains: nilpotency index up to ≥ 8.
+- Every non-linear irreducible factor appears squared. This is the ι-pairing of §20: each field F_{2^{d_i}} occurs once in the Prym half and once in the complement.
+
+Verdict on §27:
+- A global F_{2^N}-structure does not exist. On U, D0 is not semisimple, so no field acts through D0. The Gabidulin route is dead as a global argument.
+- It survives only on the semisimple part ⊕ F_{2^{d_i}}^2. There λB restricted to each isotypic block could be linearised, but this part has dimension only 2Σd_i, typically less than half of V_inv.
+- The obstruction to (L) now sits in the unipotent part U, where descent acts like 1 + N with N nilpotent. That is a finite-group-scheme (μ/α-type) structure rather than a field structure.
+
+New concrete subproblem: prove E = O(1) on U by induction along the Jordan filtration ker N ⊂ ker N² ⊂ …, peeling one layer at a time.
