@@ -774,3 +774,25 @@ Consequence for the proof plan:
 - Split E = Σ_λ 2^{−rank(λB)} by the U/field decomposition.
 - On the field part, attempt the linearised-polynomial (Gabidulin) bound blockwise.
 - On U, the remaining task is to bound the number of low-rank λ ∈ U*. These functionals see only classes on which descent is unipotent, i.e. classes that are self-similar up to a nilpotent correction. This matches the self-similar or split-shift picture of Theorem D and the degeneracy mechanisms of §14–15. The next step is to identify U-only low-rank λ explicitly with reflection or glider data.
+
+## 30. The degenerate functionals are exactly descent-invariant
+
+Script: `lowU2.py`, w = 3, the same two D12 circuits as §29. For every λ with rank(λB) ≤ n − 6:
+
+| circuit | rank | U-only | λ∘D0 = λ | nilpotent depth | radical dim | radical closed under shift |
+|---|---|---|---|---|---|---|
+| a | 4 | yes | yes | 1 | 8 | 4/4 |
+| a | 6 | yes | yes | 1 | 6 | 2/3 |
+| a | 6 | yes | yes | 1 | 6 | 2/3 |
+| b | 6 | yes | yes | 1 | 6 | 1/3 |
+| b | 6 | yes | yes | 1 | 6 | 1/3 |
+
+So every degenerate functional lies in Inv := {λ : λ∘D0 = λ}. Inv is the top layer of the Jordan filtration, i.e. the functionals that factor through coker(D0 − 1). The worst one (rank 4) has a translation-closed radical, which is the glider signature of §14.
+
+**Reduction.** Let c = dim Inv and r_Inv = min_{λ ∈ Inv∖0} rank(λB), and suppose every λ ∉ Inv has rank ≥ n − C. Then
+
+  E − 1 ≤ 2^{m−n+C} + 2^{c − r_Inv}.
+
+The whole density problem is therefore this question: **do descent-invariant functionals have rank(λB) ≥ c + Ω(1)?**
+
+Interpretation: λ ∈ Inv evaluates only classes modulo im(D0 − 1), the coinvariants of descent. For these functionals, λ·Pσ(v) is unchanged when v is replaced by its descendant, so λ·Pσ is a 2-adically self-similar quadratic function of the string. dim ker(D0 − 1) on V_inv was 5–8 in §28, so c grows with depth. The needed bound is not automatic.
