@@ -1080,3 +1080,30 @@ Script: `partner.py`. I tried to identify the z-blind ring functional as a shift
 - On D12 #1, reflection preserves the image, but the span of shifts and reflections of λ1 is all of the image (dim 4 = m). So the positive answer there is vacuous.
 
 Decision: Conjecture 36.1 (p_ring = O(1)) is parked as a stated conjecture with the evidence of §35–44. Further mechanism hunting without a new idea is not productive. Next target: the rate question, i.e. at what width W the density bound of §34 applies, given rank growth like 2W for non-ring functionals (§33).
+
+## 46. Rate: linear rank growth via Mérai–Winterhof
+
+**Lemma 46.1 (gap sequence is automatic).** Fix one-cell strings s, t. The sequence k ↦ β_k(s, t), for k ≥ 0 and with values in the finite image, is 2-automatic.
+*Proof.*
+1. By §39, c(n, k) = [y^{−k}] P_n(y) are the coefficients of the rational series F(x, y) = A/det(I − xM). A two-variable rational (indeed algebraic) power series over F2 has a 2-automatic coefficient array (Salon 1987, two-dimensional Christol). The negative-k side is handled by symmetry.
+2. Each coordinate of the class map Φ in the fixed image basis is an F2-linear combination of finitely many values c(n_i, ·). Indeed, P = D0^N and the CT read-out are finite compositions of Cartier operators and multiplications by fixed polynomials. So each coordinate of β_k is a finite F2-sum of rows of a 2-automatic array.
+3. Rows of 2-dimensional automatic arrays are automatic, and finite sums over F2 of automatic sequences are automatic. ∎
+
+**Theorem 46.2 (linear rank growth).** Suppose that for some residue j mod p (where Y^p = 1) and some entry (i, i′), the scalar sequence u_k = (λβ_{pk+j})_{i,i′} is not ultimately periodic. Then there is c_λ > 0 with rank(λB|_W) ≥ c_λ W for all large W.
+*Proof.*
+1. u is 2-automatic (Lemma 46.1; arithmetic subsequences of automatic sequences are automatic) and not ultimately periodic.
+2. By Mérai–Winterhof (arXiv:1711.10764), its N-th linear complexity satisfies L(u, N) ≥ c N.
+3. The Berlekamp–Massey jump rule (a jump goes from L to N − L) then also gives N − L(u, N) ≥ c′N.
+4. The N × N Hankel matrix of u has rank ≥ min(L(u, 2N−1), 2N−1−L(u, 2N−1)) ≥ c″N.
+5. This Hankel matrix is a submatrix of λB|_W with N ≍ W/(2p): take rows T^{pa}e_i and columns T^{pb+j}e_{i′}, as in the proof of Thm 34.2. ∎
+
+**Corollary 46.3 (quantitative density bound, fixed circuit).** Let c = min_{λ∉P} c_λ > 0, a minimum over finitely many λ. Then for all large W:
+
+  fraction of width-W strings that are chains ≤ 2^{1 + p_* − m} + 2^{1 − cW/2}.
+
+So the density statement holds from width W ≈ 2(m − p_*)/c on.
+
+Caveats:
+- c_λ comes from Mérai–Winterhof's implicit constant, which depends on the automaton's state count. This is not uniform in the circuit, so the rate is per-circuit.
+- Data (§33: min rank ≈ 2W on circuit b) suggest c ≈ 2 in practice.
+- The Hankel-rank / linear-complexity inequality in step 4 is the standard one. I should check the exact form against a reference before relying on the constants.
