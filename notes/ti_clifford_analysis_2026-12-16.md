@@ -390,3 +390,32 @@ The width-1 rows decay roughly like 2^{−0.35R} (0.89 → 0.076 over 10 layers)
 - *Difficulty.* σ(v) and K_∞ depend on the **same** O(R) gate choices. K_∞ depends only on the charpoly, i.e. the conjugacy data of M.
 - *What does not help.* Conjugation by a constant on-site G fixes the charpoly (so K_∞) and sends σ(v) to σ(Gv). That is a bijection on strings, so it does not by itself reduce the probability.
 - *Natural attack.* Peel the last layer. Conditioned on layers 1…R−1, M = S_R A_R M′. Show that each fresh uniform A_R reduces the probability that σ(v) lies in K_∞ by a constant factor, uniformly over the conditioning: an induction on R with a spectral gap for the random-layer Markov chain on pairs (σ-data, charpoly-data).
+
+## 13. One-layer test: chains are circuit-level; the needed lemma weakens to a qualitative one
+
+**One-layer contraction (layer.c, layer2.c).** Fix a random depth-5 prefix, then let the 6th gate run over all 720 elements of Sp(4, F2).
+- Conditional chain fractions for single-cell strings range over 0.11–0.71 across prefixes, and are **almost identical for different strings v** under the same prefix.
+- Histogram of #chained single-cell strings (0..15) per gate, three prefixes. It is bimodal: a spike at 15 (all strings chain: 110, 240, 64 gates) and mass near 0 (114+130, 16+44, 158+138).
+- So chains are a **property of the circuit** (global degeneracy). There is no uniform per-layer contraction factor per string, and the induction of §12 in its per-string form is **killed**.
+
+**Fix: only qualitative decay per string is needed.** The number of strings of width ≤ W is ≤ 16^W, independent of R. Hence
+  Pr_{𝓔_R}[U has a chain string of width ≤ W] ≤ 16^W · max_{width(v) ≤ W} Pr_{𝓔_R}[v chain].
+So for **window → ∞ (every W is achieved by some TI circuit)** it suffices that
+
+> **Lemma Q (qualitative).** For each fixed nonzero local v: Pr_{𝓔_R}[σ(v) ∈ K_∞(U)] → 0 as R → ∞.
+
+No rate is needed. A rate 2^{−cR} would additionally give window ≥ cR/4.
+
+**Data at T = 1024 (chainw3.c).** The T = 256 screens are unreliable: large chain steps see too few samples, giving false positives.
+
+| depth | circuits with no chain at width ≤ 2 |
+|---|---|
+| 8 | 6/10 |
+| 16 | 9/10 |
+
+Per-string chain probability: the §12 table (roughly 2^{−0.35R}). Both support Lemma Q.
+
+**Status.** Proving Lemma Q would give, unconditionally:
+> For every W there is a TI Clifford circuit for which every observable on W consecutive cells satisfies Strong ETH in every eigenbasis on all large rings.
+
+That is the strongest form compatible with the all-width no-go. Lemma Q is a statement about random products of symplectic Laurent matrices, using only the finite data (σ(v), charpoly) by Lemma R.
