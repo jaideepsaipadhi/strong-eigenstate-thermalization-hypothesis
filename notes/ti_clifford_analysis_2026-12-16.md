@@ -1451,3 +1451,21 @@ This restores §61's "unibranch/curvilinear versus split" distinction, which §6
 The squarefree half is unaffected. Squarefree R means ∂_y D ≠ 0 at every point on x = 1, so C is smooth there. There are then no singular points on x = 1, and no ring functionals.
 
 Status: the empirical rule is now stated geometrically as "ring functionals ↔ corank-1 singular points of the spectral curve on t = 1". The proof route of §61 via generalized Jacobians is back on the table, but with an open question: in characteristic 2, do additive local factors give Cartier-invariant (D0 = id) classes? The data (depth-1 invariant functionals, §30) say yes.
+
+## 64. Local Cartier computations in characteristic 2: ring points should be nodes, not cusps
+
+**Lemma 64.1 (cusp; proved).** Let O = F2[[t², t³]] ⊂ Õ = F2[[t]], the cusp y² = x³, with δ = 1. Frobenius sends t ↦ t² ∈ O, so it is zero on Õ/O. Dually, the Rosenlicht differential t^{−2}dt satisfies C(t^{−2}dt) = 0, since C(t^n dt) = 0 for even n. So the Cartier operator is nilpotent on the cusp's local part. A cusp contributes **nothing** to the descent-invariant space.
+
+**Lemma 64.2 (split node; proved).** Let O = {(f, g) ∈ F2[[t]] × F2[[s]] : f(0) = g(0)}, with δ = 1. Then Õ/O ≅ F2, the difference of the constant terms. Frobenius acts there as the identity (c ↦ c² = c), so the local part is **invariant, with D0 = id**. This matches the depth-1, descent-fixed functionals of §30. For a node whose branches are conjugate over F_{2^d}, Frobenius permutes, giving period d. That is consistent with periods ord(ζ) times a power of 2.
+
+**Lemma 64.3 (adjoint condition; sketch).** Every state numerator is built from adj(I − xM(y)) (§39). If adj vanishes at p (corank ≥ 2), every numerator lies in the maximal ideal at p. For a double point this is the conductor, so the forms N/D are regular on the normalisation near p. Their classes then lie in the normalisation part, and p contributes no local term. If adj ≠ 0 at p (corank 1), the numerators span the local δ-part.
+
+Together:
+
+  ring functionals ↔ singular points p of C on t = 1 that are **nodes** (multiplicative local factor), at which corank(I − M) = 1.
+
+Cusps (additive) are killed by Lemma 64.1. Corank-≥2 points are invisible by Lemma 64.3. §63's guess "corank-1 ⇒ curvilinear/cusp-like" should be replaced by "corank-1 ⇒ the δ-part is visible", plus "node ⇒ invariant".
+
+Prediction to test: at every ring point found so far (8 factors), the tangent cone of D at (1, ζ) is two distinct lines (a node). Check the quadratic part of D(1+a, ζ+b) for nondegeneracy over F_{2^d}.
+
+Bound for families: p_ring ≤ #(node orbits on t = 1 with corank 1). Each contributes 1 per Frobenius orbit, which fits p_ring ≤ 2 in the data. Squarefree R means no singular points on t = 1, so p_ring = 0.
