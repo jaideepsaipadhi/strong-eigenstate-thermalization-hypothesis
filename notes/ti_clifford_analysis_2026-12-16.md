@@ -1499,3 +1499,27 @@ To test: compute the number of Puiseux branches of D at (1, ζ) for these 7 poin
 - squarefree R ⟹ C smooth along t = 1.
 
 The local-to-global decomposition is the missing theorem.
+
+## 67. The strong-version gap, measured: squarefree circuits behave like random quadratic maps
+
+The strong version (C8) asks: for every W, an explicit TI circuit with window ≥ W. That needs **deterministic** zero-freeness of the quadratic class map on all strings of width < W. This is (Q2). The density results of §26–66 do not give it.
+
+Data (`zc.py`, exact enumeration). For each circuit and width W, the count of nonzero width-W strings with Pσ(v) = 0, compared with the random-quadratic-map prediction 2^{4W − m}:
+
+| circuit | R(y) | m | W = 2 (255) | W = 3 (4095) | W = 4 (65535) |
+|---|---|---|---|---|---|
+| s7 D12 #1 | ≡ 0 (degenerate) | 4 | 39 (pred 16) | 479 (pred 256) | 7295 (pred 4096) |
+| s7 D12 #2 | squarefree | 14 | 0 | 0 | 3 (pred 4) |
+| s23 D12 | squarefree | 9 | 1 (pred 0.5) | 8 (pred 8) | 134 (pred 128) |
+| s23 D16 #1 | squarefree | 16 | 0 | 0 | 0 (pred 1) |
+
+- Squarefree-R circuits match the random model at every width tested. The degenerate circuit has about 1.8× the random count; its ring functionals bias the map.
+- So the window of a squarefree circuit is ≈ the first-zero threshold of a random quadratic map: W ≈ m/(2q) = m/4. For example, s23 D16 #1 is zero-free up to W = 4.
+
+Two routes to C8:
+
+**Route 1 (probabilistic existence).** Suppose that, over the random-circuit ensemble at depth R, Pr(Pσ(v) ∈ {0, z}) ≤ C·2^{−m(R)} for every fixed nonzero v of width ≤ W. Then E[#chains of width ≤ W] ≤ C·2^{4W − m}, and some circuit of depth R has window ≥ (m − O(1))/4. Certify it exactly afterwards. The obstruction: per-string marginal bounds were killed in §13 (chains are circuit-level). This route needs marginals averaged over the circuit ensemble, not over strings.
+
+**Route 2 (algebraic construction; new).** Build circuits whose class map is a known algebraic code. Choose M so that the spectral curve, and hence V_inv and the Prym part (§20), carries an explicit F_{2^d}-structure. The aim is to make λ·Pσ(v) a trace form Tr(α·v(ζ)·v(ζ^{−1})) or similar. Then zero-freeness up to width W becomes a BCH/Hartmann–Tzeng-type minimum-distance bound for a cyclic code, which is provable. Candidates: circuits whose R(y) or spectral curve is a single irreducible factor of known order (as in the order-257 and order-127 examples in §52), where the field structure is forced. This is the one route that could give "every W" with a proof rather than a heuristic.
+
+Next: for one circuit with irreducible high-order factor structure (e.g. s7 D20 #1, with R = (y+1)⁴·(irreducible deg 16, order 257)), test whether Pσ restricted to strings is a trace-type form over F_{2^16}.
