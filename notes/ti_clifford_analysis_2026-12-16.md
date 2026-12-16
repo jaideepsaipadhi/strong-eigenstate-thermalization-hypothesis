@@ -660,3 +660,19 @@ So "most short strings are not chains" would follow from rank-robustness (r clos
 | D12 b | 7 | 6 | 2^5 + 2^9 |
 
 Rank-robustness fails badly. For each circuit there is a functional λ for which λ·Pσ depends on only 4–6 linear combinations of the 12 string bits. Such a degenerate direction is the quadratic shadow of the degeneracy mechanisms of §14–15 (reflection symmetry and glider factors). Any proof of (Q2) has to quotient out these low-rank directions first. The Gauss-sum route, applied to the raw map, is dead.
+
+## 24. Fix: average over λ, not min
+
+Lemma 23.1 used the worst λ. Summing honestly over all λ gives N ≤ 2^{−m} Σ_λ 2^{n − rank(λB)/2}. Data from `rk2.py` (w = 3, n = 12, m = 7, all 127 nonzero λ):
+
+| circuit | rank histogram {rank: count} | averaged bound | true count of nonzero strings with Pσ = 0 | random model 2^{n−m} |
+|---|---|---|---|---|
+| D12 a | {4:1, 6:2, 8:6, 10:70, 12:48} | 154 | 50 | 32 |
+| D12 b | {6:2, 8:8, 10:65, 12:52} | 147 | 55 | 32 |
+
+Findings:
+- The low-rank functionals are rare: 1–3 of 127. The averaged Gauss-sum bound is within a factor of 3 of the truth, and the truth is within a factor of 2 of the random model.
+- So the density form of (Q2) reduces to a rank-distribution statement: most λ have rank(λB) ≥ n − O(1) on width-w strings. That is linear algebra on the explicit tensor B.
+- These two circuits have m = 7 only, so chains already exist at w = 3, as the §22 ceiling predicts. The window here is < 3. This is no contradiction: window growth needs m to grow with the genus.
+
+**Density theorem target.** For a family with m → ∞, if a 1 − o(1) fraction of the λ have rank(λB|_w) ≥ n − C, then the chain fraction among width-w strings is ≤ 2^{−m} + 2^{C/2 − m}·(1 + o(1)) + o(1)·2^{−?}. The exact o(1) bookkeeping is still needed. The remaining task is proving the rank distribution for B. B is the polarisation of the commutation data, so the natural tool is the non-degeneracy of the Prym pairing from §20.
