@@ -554,3 +554,22 @@ The 4-layer circuit gives (17, 1). Restricted to Hermitian-symmetric states this
 1. Make the identification a theorem: the Stöhr–Voloch formula with the dy/y log poles, and the Baker basis for nondegenerate Newton polygons.
 2. Test the theta-characteristic hypothesis: compute [η_v] in an explicit basis of Cartier-fixed log forms for short strings.
 3. If (2) holds, (Q2) reduces to a statement about theta characteristics of random plane curves over F2, where equidistribution tools exist.
+
+## 19. Testing the spectral-curve picture: the class map is genuinely quadratic
+
+**Additivity test (polar.py, 4-layer circuit).** Take 40 random pairs of strings u, w (widths 1–3, random offsets). The cross term β(u, w) = σ(u+w) + σ(u) + σ(w) **never** descends to 0: 0/40, with surviving states of size 10–20 after 40 descents.
+- So v ↦ [η_v] ∈ V_inv is **not** F2-linear (not a Frobenius square of a linear map).
+- Chain strings are **not** a submodule. The "window = minimum span of a code" shortcut is **killed**.
+
+**What the quadratic structure is.**
+- **Translation invariance:** σ(y^a v) = σ(v), since B_n(y) = v^*JM^n v is unchanged by v → y^a v.
+- So for each linear functional λ on V_inv / (K ∩ V_inv), q_λ(v) := λ·Pσ(v) is a translation-invariant quadratic form on local strings.
+- **Unwinding P.** P = D_0^m for m a large multiple of the D_0-period on V_inv. The components of D_0^m σ(v) are the coefficients [y^{2^m k}] B_{2^m n}, i.e. the commutators ω(v, y^{2^m k} M^{2^m n} v) for |k|, n bounded.
+- Hence **v chains ⇔ v commutes with finitely many specific space-time translates of itself, at points (2^m k, 2^m n) with |k|, n = O(1)**. There are dim V_inv − 1 such independent quadratic conditions (generically ≈ g).
+
+**Status of the idea.**
+- *Solid:* descent = Cartier–Manin. dim V_inv ≈ genus (+ log-pole boundary) of the spectral curve, so the **number** of chain conditions equals the 2-rank of its generalized Jacobian. This explains *why* windows grow with depth: the genus grows with the circuit's range.
+- *Killed:* linear (code-theoretic) shortcut; naive theta-characteristic identification. Our map goes strings → J[2] ⊗ F̄2 (vector-valued), not J[2] → F2.
+- *Still open:* (Q2). What would be needed is: the polarisation β(u, w) factors through a pairing of linear images of u and w in J[2] (a Weil-pairing-type structure), together with non-degeneracy of that pairing on short strings.
+
+  Next test: is β(u, w) (projected to V_inv) determined by a bilinear map of rank ≈ dim V_inv applied to linear images of u and w? Equivalently, compute the rank of the bilinear map (u, w) ↦ Pβ(u, w) on the space of strings of width ≤ w.
