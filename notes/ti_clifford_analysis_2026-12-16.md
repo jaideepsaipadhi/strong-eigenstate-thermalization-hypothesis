@@ -3098,3 +3098,17 @@ Tool: eig.py (galois, q = 2^{L−1}, L prime with 2 primitive). Chain-independen
 3. Discrete-log search (eig2.py) for eigenvalues as small monomials in ζ, 1 + ζ, 1 + ζ + ζ^2, 1 + ζ^3, ζ + ζ^{−1} found only coincidental matches. No closed form was detected.
 
 **Net.** The open core sharpens to: *for infinitely many L, M(ζ_L) has an eigenvalue of order ≥ |F|^{1/2+δ} in its field, along a direction that the observable sees.* This is still the explicit-order problem. It is now about one unitary-group eigenvalue, and the observed exponents sit well above 1/2.
+
+### §122.2 More primes (eig3.py): a full-order norm-one-torus eigenvalue at every L
+
+Entries are [degree of factor of χ(t, ζ_L) over F_q, root order, index in F_{q^d}^*, log_{q^d}(order)]:
+- L = 29: [1, 16385 = √q + 1, …, 0.50], [3, 338,311,270,085, …, 0.456].
+- L = 37: [1, 262145 = √q + 1, …, 0.50], [1, 5,286,113,595, index 13, 0.897] (twice), [1, 52429 = (√q + 1)/5, …, 0.436].
+- Together with §122.1 (L = 11, 13): at **every** L tested (11, 13, 29, 37), M(ζ_L) has an eigenvalue of order **exactly √q + 1**. That is, it generates the full norm-one torus T_1 = ker(N: F_q^* → F_{√q}^*). At L = 19 the analogous statement holds in F_{q^2}.
+
+**Consequences.**
+- If the observable sees that eigen-direction, the d-sum restricted to it is a **complete** sum over the curve T_1 (a conic, genus 0) of ψ(Tr(γu + γ'u^{−1})). Weil gives |sum| ≤ 2·q^{1/4}·(√q + 1)^{0}, a relative saving ≍ q^{−1/4}.
+- So the per-L certificate is fully explained by "torus-primitivity" of one eigenvalue plus Weil on a conic.
+- The cubic factor at L = 29 has order q^{1.37}. That is small relative to F_{q^3} (exponent 0.456 < 1/2) but large relative to its own norm-one torus (size ≈ q^{3/2}): exponent 0.91.
+
+**Sharpened open core (Artin-type, single element).** For infinitely many primes L with 2 primitive, some eigenvalue of M(ζ_L) has order ≥ (√q + 1)^{1/2+δ} in its norm-one torus. The data show order exactly √q + 1, i.e. torus-primitivity, at every tested L. This is an Artin-type primitivity statement for an explicit algebraic element of a cyclic group of order 2^{(L−1)/2} + 1. It is open, and closely analogous to open questions about orders of Gauss periods and of explicit elements in F_{2^n}.
