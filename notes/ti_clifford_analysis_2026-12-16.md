@@ -3415,4 +3415,8 @@ where r_1 ≈ #distinct zeros of a in F̄2^* and r_2 ≈ #points of S over zeros
   - Validated: k = 2, w = 7 gives SAT, span 13, in 10 s.
   - **k = 3, w = 7: UNSAT in 0.8 s.**
   - k = 3, w = 9 and 11: no answer within 250 s. CryptoMiniSat struggles with the quadratic structure.
-- *Enumeration.* k = 3, w = 8 (2^32 patterns, about 15 min) is running.
+- *Enumeration (exhaustive Gray code, exact up to the KK = 64 functional cap, which can only over-report chains).*
+  - k = 3, w = 8 (2^32 patterns, ≈ 100 s): **0 chains**.
+  - k = 3, w = 9 (2^36 patterns, ≈ 45 min): **0 chains**.
+
+> **Record (finite).** The depth-24 Frobenius-tower circuit M_3 (base `layers 8 101`, shifts ×1, ×2, ×4) has **no chain on any 9 consecutive cells**. By §111, every local Pauli on ≤ 18 consecutive sites is thermal in every eigenbasis on every large ring. The previous record was 16 sites at depth 48. The predicted window at k = 3 is ≈ 30 sites; certifying beyond 9 cells needs a stronger algebraic solver than enumeration or CryptoMiniSat.
