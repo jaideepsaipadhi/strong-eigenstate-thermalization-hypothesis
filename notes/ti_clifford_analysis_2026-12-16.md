@@ -2426,3 +2426,18 @@ The corank is **not** a sum of low-degree fibre-repetition defects. What remains
 (G′) therefore rests on that depth-independence, which is observed but unexplained. Its controlling invariant is not a low-degree-place quantity. Candidates: global p-adic invariants of the F-crystal (N, Λ), e.g. the slopes of its Newton polygon.
 
 **§108.4 det N does not control the corank either (cmarg/detn.py).** Over 60 depth-32 circuits, the repeated-factor degree of det N = c1c2c3 + c1² + c3² correlates loosely with the corank, but corank 0 occurs with repeated degree 12–15 and corank 10 with repeated degree 0. Every simple algebraic invariant tested is excluded: gcd(c1, c3), the t-discriminant, R = det(I+M), fibre repetition at low-degree places, det N. The corank's controlling invariant is a global property of the F-crystal (N, Λ). (G′) stays heuristic: corank distribution independent of depth, mean 3.9.
+
+## 109. Finite-size bounds from explicit anticommutation cliques
+
+- **Progression cliques fail at finite size.** Sets {a·2^{jL′}} with small step L′ ≤ 4 break after J = 3–4 (cmarg/clique.c). Only steps that are multiples of the D0 period give infinite cliques, hence the astronomical constant of §100.
+- **General cliques.** The averaging identity and the transplant lemma (§10) accept any time set inside the light cone. So take a clique in the Cayley graph of the anticommutation set A = {n : c(n) = 1} on [0, W], i.e. a set of times with all pairwise differences in A.
+- **Randomized greedy search, depth-24 seed 101, single-cell strings (cmarg/clique2.c).**
+
+| window | worst clique J (15 strings) | bound √(2/J) |
+|---|---|---|
+| [0, 2^10] | 10 | 0.45 |
+| [0, 2^13] | 13 | 0.39 |
+
+  J ≈ log2 W, about half the random-graph clique number 2 log2 W.
+- **Finite-size statement (certified by explicit time lists).** On every ring whose light cone contains [0, 2^13] (L ≈ 2ρ·2^13 cells), every single-site Pauli P satisfies |<ψ|P|ψ′>| ≤ 0.39 for all eigenvectors ψ, ψ′ of every eigenbasis.
+- **Limit.** Each string needs its own clique, so covering all strings on 16 sites by enumeration is infeasible. A uniform finite-size bound for the whole window needs a structural clique construction, or class-level certificates (c(n) depends on the raw state, not only on the class).
