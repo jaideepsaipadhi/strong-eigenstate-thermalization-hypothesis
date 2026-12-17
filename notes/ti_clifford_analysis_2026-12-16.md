@@ -2809,3 +2809,20 @@ So again E = W/T, with T ≍ L, and W ≍ L divided by constants (ℓ, R, δ, s,
 1. Paulis failing (B): v_lead fixed by some M(1)^{r'} with ℓ ∤ r'.
 2. Non-dyadic rings. The window group's abelianity is ring-independent. Independence can be checked in the y = 1 local component (length 2^{v2(L)}). Exactness then picks up aliasing from q mod N_loc, which needs the odd components. Along L = m·2^a with m fixed this looks manageable, but it is not done.
 3. "Thermal" in §111 is "in every eigenbasis", while the non-thermal side exhibits one eigenvector. These match the Strong ETH definition used throughout.
+
+### §117.1 Hypothesis (B) is removable
+
+Let ℓ_v := min{r ≥ 1 : M(1)^r v_lead = v_lead}. It divides ℓ, and {r : M(1)^r v_lead = v_lead} = ℓ_v Z.
+
+Work on the cyclic module 𝓜 := F2[[z]][M]·v. It is a submodule of F2[[z]]^4, hence free of rank d = dim V0, where V0 = span{M(1)^i v_lead}.
+- 𝓜 reduces mod z onto V0, and M(1)^{ℓ_v} = I on V0. So on 𝓜, M^{ℓ_v} = I + A_v with A_v ≡ 0 mod z.
+- A_v is injective on 𝓜: M^ℓ − I = (I + A_v)^{ℓ/ℓ_v} − I = A_v·h(A_v), and M^ℓ − I is injective by (A'). Hence δ_v := val det(A_v|𝓜) < ∞.
+
+Now run §116–117 with ℓ → ℓ_v, A → A_v, δ → δ_v, and every computation inside 𝓜:
+- Off-grid residues with ℓ_v ∤ r' are excluded mod z by minimality of ℓ_v. So (B) holds automatically.
+- The return-sign step L4 still uses only that M(1) has no eigenvalue 1, which is (A').
+
+> **Theorem 117' (classification on dyadic rings).** Let U be a TI Clifford QCA with M(1) having no eigenvalue 1 and det(M^ℓ − I) ≠ 0. Then for every local Pauli P:
+> P is thermal in every eigenbasis on every large ring ⟺ [P] ∉ U. Moreover, if [P] ∈ U, some eigenvector has ⟨P⟩ ≥ c_P > 0 on every large 2^a ring.
+
+Both hypotheses held in 100/100 sampled circuits (§116.1–116.2).
