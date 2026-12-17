@@ -2693,3 +2693,25 @@ Then with p' = ℓ·2^c, on every 2^a ring with p' | T, some eigenvector has ⟨
 > **Corollary.** All four 7-cell exception chains of §100 (6001d72, 6291562, e8a422b at seed 101; 1b38ddc at seed 202) are non-thermal on every sufficiently large 2^a ring. So the 12-site windows of both depth-24 circuits are sharp along dyadic rings, as is the 16-site window at depth 48 (§112.5).
 
 **Open:** K ⟹ (H3') in general? K asks [y^0] S_q = 0 on the closure of the normalised class, while (H3') asks S_q(1) = 0. The light-cone argument shows that states reached with q = 0 and r inside the cone are constants, so there the two agree. The general implication is the last step to "K-chain ⟹ non-thermal".
+
+### §115.1 K ⟹ (H3'): exhaustive test, no failures
+
+Tool: kt.c. It enumerates every Pauli string on ≤ 3 cells, keeps those that are K-chains (`ischain`), and searches for c ≤ 12 with an EV1-clean closure 𝒞_c.
+
+| circuits | K-chains | (H3') holds | fails | undecided |
+|---|---|---|---|---|
+| depth 8: s1, s2, s3, s4 | 6 + 13 + 0 + 1 | all | 0 | 0 |
+| depth 10: s1, s2 | 1 + 1028 | all | 0 | 0 |
+| depth 12: s1, s2, s3, s5, s7, s9 | 0 + 0 + 1096 + 448 + 1 + 0 | all | 0 | 0 |
+| depth 16: s2, s4 | 624 + 0 | all | 0 | 0 |
+| §100 exceptions (depth 24) | 4 | all | 0 | 0 |
+
+That is **3,222 / 3,222 K-chains satisfy (H3')**, including several circuits with large K (the §110 failure set d12 s3, d12 s5, d16 s2).
+
+**Precise conjecture (linear algebra on the automaton).** Let 𝒱 be the D0/D1-invariant span of reachable states from K-classes. CT (y^0 of component 0) vanishes on 𝒱. Claim: for c ≥ c0, the functionals EV1_i (sum of the coefficients of component i) vanish on D0^c 𝒱.
+
+**Reduction notes.**
+- For any state S: (D_d S)_i(1) is the sum of the even-exponent coefficients of S_{d+2i}. So EV1 on the closure is equivalent to all even- and odd-exponent sums vanishing.
+- Because the recurrence spreads support, the closure need not collapse to constants. 1b38ddc's closure is 2 non-constant states.
+
+**If true, combined with §111 and §115:** for TI Clifford circuits with U = K satisfying (A)–(B), every local Pauli is either thermal in every eigenbasis on all large rings, or non-thermal on all large 2^a rings.
