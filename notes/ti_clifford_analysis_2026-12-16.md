@@ -2141,7 +2141,10 @@ Survival, if true there, lives in a huge nonlinear closed class.
   - x ∈ I \ E for 10/15, 164/225 and 2666/3600 strings at widths 1, 2, 3. The remaining ≈ 26% are in E, with valuations 1–3.
   - Every x is integral.
   - On E strings, walks survive with CT density 0.500.
-  - U_c ⊆ E for every carry and M ∈ {1, …, 511} (2^R − 1, R ≤ 9) tested (U_c has dimension ≤ 2). So for I \ E strings the surviving class avoids every U_c, and CT = 1 occurs with positive density along those steps (those M, widths ≤ 2; ≤ 1 for M ≥ 63). This is not yet a full no-a.e.-chain certificate.
+  - U_c ⊆ E for every carry and M = 2^R − 1, R ≤ 8 (widths ≤ 2 for M ≤ 15, width 1 for M ≥ 31); U_c has dimension ≤ 2. (Re-verified after fixing a build bug: the first run had the projector e0 unset. The M = 511 claim is withdrawn as untested.) So for I \ E strings the surviving class avoids every U_c, and CT = 1 occurs with positive density along those steps. This is not yet a full no-a.e.-chain certificate.
+  - **Injectivity.** The projection W → (unit component) has rank dim W for every string. So a global state dies iff its unit component dies, and the E case is purely local, i.e. the dynamics g ↦ Λ(θ^d g) on a finite-dimensional F2-subspace of F4((y)).
+  - **Exact tree check.** For every single-cell string, no unit component dies on any of the 2^16 paths of depth 16.
+  - **Branching (for E).** Write θ = ω(1 + ηy + …) with η ≠ 0. A node of even valuation v has two live children, both of valuation v/2. A node of odd valuation v has at least one child of valuation exactly (v + 1)/2. So every live node has a live child. Positive survival measure is still open.
 
 **Open.**
 1. The E strings: prove the Lemma 98.2 support condition for a positive-measure set of w.

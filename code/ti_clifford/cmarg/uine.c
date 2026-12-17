@@ -267,7 +267,7 @@ int main(int argc,char**argv){
     static uint64_t V[80][4*NW];int K=0;
     for(int g=1;g<=2;g++)for(int i=0;i<4;i++)for(int j=0;j<4;j++){P v[4];for(int a=0;a<4;a++)pz(&v[a]);pset(&v[i],0);pset(&v[j],g);P st[4];cls(st,v);memcpy(V[K++],st,sizeof(st));}
     for(int i=0;i<4;i++){P v[4];for(int a=0;a<4;a++)pz(&v[a]);pset(&v[i],0);P st[4];cls(st,v);memcpy(V[K++],st,sizeof(st));}
-    int m=rankv(V,K);if(m<mmin)continue;fprintf(stderr,"m'=%d\n",m);break;}
+    int m=rankv(V,K);if(m<mmin)continue;if(!setup98())continue;fprintf(stderr,"m'=%d\n",m);break;}
   int Ms[4]={31,63,127,255};long tested=0,bad[4]={0},ovf=0;int maxk=0,maxq=0;
   for(int w=1;w<=W;w++){long tot=1L<<(4*w);
     for(long code=0;code<tot;code++){int c0=code&15,cl=(code>>(4*(w-1)))&15;if(!c0||!cl)continue;
