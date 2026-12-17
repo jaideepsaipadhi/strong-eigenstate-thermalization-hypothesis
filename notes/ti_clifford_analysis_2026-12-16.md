@@ -4276,3 +4276,12 @@ c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for
  This is the conceptual home of "τ | R_v": divisibility by τ upstairs ↔ regularity of the trace downstairs at τ = ∞ (where the
  roots of τ sit over τ = 0 — the two conditions are linked by the residue theorem on P¹_τ, Res_0 + Res_∞ = 0).
  To do: make the link exact (which g's arise from (c0, c1) with the β_{m,j} weights) and then check the pump-digit coverage.
+§136.3 Residue theorem on the CURVE: root contributions collapse to two bits
+ c_v(m) = [y^0]B_m = Σ_{P over y=0} Res_P(θ^m h dy/y), h = (c0 + c1θ)/τ. On X the form θ^m h dy/y has poles only over y = 0, y = ∞ and at
+ the ramified points P_α (roots of τ). At P_α: τ = π²·unit (π a uniformiser), θ = 1 + π·ε, so θ^m = Σ_i C(m,i)π^iε^i and, since h has
+ at most a double pole there, Res_{P_α}(θ^m h dy/y) = A_α + m·B_α (mod 2) — only the parity of m enters (Lucas).
+ Hence  c_v(m) = Res_{y=∞}(θ^m h dy/y) + A_v + m·B_v,  A_v = Σ_α A_α, B_v = Σ_α B_α  (two bits).
+ So the root data I_α of §131.5 are invisible to any single readout except through two global bits; everything else the pump sees
+ comes from the two boundary fibres (y = 0 and y = ∞), where θ has a pole/zero. The chain criterion τ | R_v must therefore be the
+ statement that the BOUNDARY coefficient sequences (deep coefficients of Θ_0^m and Θ_∞^m) vanish along the pump set — confirming §136
+ that the proof lives at the boundary, and showing that root-side arguments can at best supply the two bits A_v, B_v.
