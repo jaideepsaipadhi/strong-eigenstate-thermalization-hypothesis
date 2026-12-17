@@ -3174,3 +3174,9 @@ Orders of the eigenvalues of M(ζ_{p^j}) on the top block Φ_{p^j}. Q = size of 
 - L = 81 shows full orders again, against roughly 10% heuristic odds for four simultaneous full-order events.
 
 The conjecture of §123 is consistent with all data along both towers. Proving it remains Artin-along-a-thin-sequence, which Bilharz does not cover.
+
+### §123.2 Literature check (Dec 17 2026): the announced Artin proof and what it covers
+
+- **OpenAI manuscript 029 (Oct 4 2026)** claims the infinitude part of classical Artin, unconditionally: for each integer a ≠ −1, non-square, there are ≫ x/(log x)^2 primes in (x, 2x) with primitive root a. MathWorld reports a Lean formalisation (Xu 2026). Wikipedia notes that it has not been reviewed by the community. Its scope is **integer bases over Q only**.
+- **Effect on this program.** With a = 2, it gives unconditionally infinitely many primes L with Φ_L irreducible over F2: the single-block family of §123(2), alongside the prime-power towers. It does **not** address the core, which is a *function-field* Artin statement for the spectral S-unit α along the *thin* sequence of places over ζ_L. Neither Bilharz/Kim–Murty (density over all places) nor manuscript 029 (integers) covers it.
+- **Best applicable unconditional bounds** on ord α(ζ_L): Voloch (Integers 2007) gives exp(δ(log d)^2) for points on curves, and exp(d^δ) if α is rational in ζ. These are subexponential, against the exponential bound needed.
