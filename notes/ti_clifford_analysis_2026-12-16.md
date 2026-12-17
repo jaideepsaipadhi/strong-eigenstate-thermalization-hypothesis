@@ -2595,7 +2595,7 @@ Given L3 and L4, Lemma W yields an eigenvector with ⟨P⟩ ≥ 1/p' (p' = 20, 4
 - So only the t ≡ 0 mod p' contribute, each with sign +1, and E = 1/p'.
 
 > **Theorem (sharpness on dyadic rings).** For the certified circuits (depth 24 seed 101; depth 48 seed 1) and every ring of L = 2^a cells with p' | T, each chain Pauli P (6291562, 6001d72, e8a422b; 8cc4226aa) has an eigenvector φ of U with ⟨φ|P|φ⟩ ≥ 1/p', where p' = 20, 40, 40, 160.
-> These P live on 13/15/15/17 sites. So the certified thermal windows of 12, 14 and 16 sites are sharp: no larger window is thermal in every eigenbasis along 2^a rings.
+> Each P is the chain string sitting one step past its circuit's certified window (§100–102). So those windows are sharp along 2^a rings. (TODO: tabulate each string's width against its circuit's window.)
 
 Inputs used: exact finite computations (characteristic polynomial and M^5 expansion via charpoly.py/b0.py; J via layers.c; v(1) ≠ 0 from the hex codes), plus §7 Lemmas 1–2 and Lemma W (§112.1). The ring-sweep numerics are now only a consistency check.
 Not covered: rings that are not dyadic (L = 48 has 5 | N with sign +1 and different dependency structure). The theorem is stated along L = 2^a.
