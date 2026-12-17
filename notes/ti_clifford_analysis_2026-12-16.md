@@ -2965,3 +2965,34 @@ Both hypotheses are numerically true at L = 11, 13. The first is a "Gauss-period
 **Possible escape routes not yet tried.**
 1. Case 1 families (L = 2^k − 1: many tiny fields). Equidistribution would come from approximate CRT independence across about L/k components, not from field size. This needs coprimality structure of the orders of M mod φ across conjugate-orbit classes. It is a different and possibly more tractable problem.
 2. Weaken "every eigenbasis" to diagonal-only ETH and average over θ. This does not help: θ = 0 is already the diagonal.
+
+## §121 Lovász-theta certificate: rigorous odd-ring bounds, and a much smaller open core
+
+**Tool.** de Gois–Hansenne–Gühne (arXiv:2207.02197; PRA 2023): for ±1-valued observables A_i with anticommutativity graph G, every state satisfies Σ_i ⟨A_i⟩² ≤ ϑ(G). By Cauchy–Schwarz, ||Σ_i h_i A_i|| ≤ ||h||_2 √ϑ(G) for real h.
+
+**Application.** On a ring, the orbit Q_t (t < T) has anticommutation graph G = Cay(Z_T, S) with S = {d : c(d) = 1}, where c(d) := ω_ring(v, M^d v).
+- Diagonal: ||Ō|| ≤ √(ϑ(G)/T).
+- Twisted (§118): Ō_θ = A + iB with A, B real combinations, so ||Ō_θ|| ≤ √2·√(ϑ(G)/T). This also covers off-diagonal elements in every eigenbasis.
+- G is regular, so Hoffman–Lovász gives ϑ(G) ≤ T·(−λ_min)/(λ_max − λ_min), where λ(θ) = Σ_d a(d)e(θd/T) and a = 1_S.
+- With s(d) := (−1)^{c(d)}: λ(θ) = −ŝ(θ)/2 for θ ≠ 0, and λ_max ≈ T/2. So
+
+  **||Ō_θ|| ≲ √(2β),  where β := max_{θ≠0} |Σ_{d<T} (−1)^{c(d)} e(θd/T)| / T.**
+
+**Certified numbers (theta.py).** These are rigorous upper bounds valid in every eigenbasis. Depth 24 seed 101.
+
+| L | T | chain 6291562: λ_min/T | bound on ||Ō|| | single-site "1": bound |
+|---|---|---|---|---|
+| 7 | 315 | −0.066 | 0.370 | 0.423 |
+| 9 | 315 | −0.065 | 0.335 | 0.352 |
+| 11 | 5115 | −0.026 | 0.226 | 0.236 |
+| 13 | 4095 | −0.026 | 0.219 | 0.229 |
+| 15 | 69615 | −0.0088 | 0.131 | 0.139 |
+| 17 | 65535 | −0.0095 | 0.137 | 0.128 |
+
+So the K-chain 6291562, non-thermal on every dyadic ring with ⟨P⟩ ≥ 1/20 (§112.5), has ||Ō|| ≤ 0.13 on the 15- and 17-cell rings. **This is an unconditional finite-size Strong ETH certificate on odd rings, for an observable that provably fails on dyadic rings.** The bias decays roughly like λ_min/T ~ T^{−0.4} across the range.
+
+**The open core is now one binary sequence.** Strong ETH along odd L (all local Paulis, every eigenbasis, all matrix elements) follows from β(L) → 0, i.e. vanishing Fourier bias on Z_T of the single sequence s(d) = (−1)^{c(d)}.
+- Since L is odd, c(d) = Σ_{x^L=1} B_d(x) (1/L = 1 in F2). So c(d) is a trace of Σ_i γ_i α_i^d over the points (x, α) of the spectral curve χ(t, x) = 0 with x ∈ μ_L.
+- This is strictly weaker than full orbit equidistribution (§120): only one character-like functional, twisted by Z_T characters, is needed.
+- Generic LFSR bounds (Niederreiter: |Σ| ≲ 2^{n/2}, n ≈ 4L) are useless here because T is far below 2^{2L} for L = 2^k − 1. So the observed decay comes from **many small components** (L = 15: fields F2, F4 and three copies of F16), not from field size. It is a cancellation phenomenon across the conjugacy classes of μ_L.
+- Proposed route: an "almost-independence across components" theorem for Σ_d Π_φ s_φ(d) e(θd/T), where each s_φ is periodic with period T_φ | exp(Sp4(K_φ)). This needs control of how the M(ζ^j) for different j are correlated. That is a function-field (Weil-on-curves / Chebotarev-in-towers) question about the spectral curve over F_{2^k}, with k ≈ log L. It sits in the range of Katz-type equidistribution of monodromy groups, which is plausible but not proved here.
