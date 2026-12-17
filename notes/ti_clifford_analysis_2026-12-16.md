@@ -3759,3 +3759,16 @@ functionals still separate the 2^{rank} classes down to a 1-dim kernel is theref
 If U were larger than {0, z}, more strings would be chains and the N/3 bound would not follow.
 Next: compute U for the Sp2 family directly (needs an Sp2 version of the pump/U computation, or an Sp4 embedding of M_a ⊕ M_{a′}
 with coprime τ, τ′ built from on-site gates + species shifts), and/or compute Res_∞ Tr(θ^m η) in closed form on the AS curve.
+
+### §132.11. SERIOUS CORRECTION: in the §132 family the y = 0 boundary blocks the thermal certificate (cmarg/pumpsp2.py, therm.py)
+Direct computation of c_v(m) = [y^0]B_m(v), B_m = (c0 T_m + c1 T_{m+1})/τ, T_m = θ^m + θ^{-m} (checked against explicit M^m for m ≤ 11).
+Search for anticommuting progressions {A·2^{jL+s}}_{j<4} (L ≤ 20, s ≤ 3, A ≤ 16), circuit a = 1+y²+y⁶, b = y, all 255 strings of
+width ≤ 4: only 12 certified thermal; none of them is a formula chain, but 243 non-chains are NOT certified.
+Mechanism: for a single-site Pauli, c(m) = T_m(0)/τ(0) = θ0^m + θ0^{-m} with θ0 ∈ F4 a root of t²+t+1 (since τ(0) = 1), so c(m) = 0
+iff 3 | m. Any 4-term progression has a difference divisible by 3 (2^{2L} ≡ 1 mod 3), so no anticommuting progression exists.
+The F4-points of the spectral curve over y = 0 (and ∞) carry an order-3 torus action that the pump identity cannot get past.
+Consequence: in this family U is much larger than {0, z} (the boundary contributes), so "chain ⟺ τ | R_v" does NOT give the window.
+The algebra of §132.7–132.8 (Lemma (L)) and §132.9 (dictionary) stand; the C8 corollary of §132.8 is WITHDRAWN as stated.
+Fix to try: choose the family so the boundary fibres are unipotent (θ = 1 over y = 0, ∞, i.e. τ(0) = 0 and τ has no constant…
+which puts a root at y = 0 and breaks D_α ≠ 0), or redo §111 with progressions adapted to the boundary torus (times in 3·2^k·…),
+which needs the pump theory for non-2-power periods.
