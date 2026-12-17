@@ -1,5 +1,5 @@
 import sys
-exec(open('/tmp/hw2.py').read().split("def analyse")[0])
+exec(open('hw2.py').read().split("def analyse")[0])
 pts=allpts;idx={u:i for i,u in enumerate(pts)};n=len(pts)
 rows=[]
 for u in pts:

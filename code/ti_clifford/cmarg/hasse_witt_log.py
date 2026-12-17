@@ -1,5 +1,5 @@
 import sys
-exec(open('/tmp/hw.py').read().split("# Cartier-Manin")[0])
+exec(open('hw.py').read().split("# Cartier-Manin")[0])
 def onboundary(q):
     n=len(H)
     for i in range(n):

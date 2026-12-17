@@ -3340,3 +3340,28 @@ They all express one phenomenon: the orbit {α^t} behaves like a random subset o
 - At the place P over ζ_L: α(ζ) = β(P)^{1−√q}. Hence **torus-primitivity of α(ζ_L) ⟸ β(P) is a primitive root of F_q^*, or more weakly ord β(P)/gcd(ord β(P), √q − 1) = √q + 1.**
 - *Test (hilb90.py).* Is β rational in y alone, i.e. α = ζ^e·R(ζ)/R(ζ^{−1}) with R ∈ F2[y], deg R ≤ 8? L = 13: one hit, consistent with chance (|T_1| = 65 against about 6,600 trials). L = 29: no hit among about 15,000 trials, against |T_1| = 16,385. So β is genuinely a function on the 4-sheeted curve, not a cyclotomic expression. That matches §122.3: the torus parts of cyclotomic units are just ⟨ζ⟩, of order L.
 - *Consequence.* The core becomes Artin's conjecture for a single function β on X, along the thin sequence of places over ζ_L. No easier than (W').
+
+## §126 C8 attack, step 1: a Frobenius-tower family with geometric growth of m′
+
+**Where C8 stands (recap of §103–108).** dim U = 1 (chains are exactly the strings whose class lies in span(z)). Window ≥ W ⟺ the quadratic class map has no nonzero zero mod z on strings of width ≤ W. Two inputs are needed:
+- (G′) m′ → ∞ along an explicit family (⟸ near-ordinarity: corank of the toric Hasse–Witt matrix = o(|Δ|));
+- a non-degeneracy principle (Collision Lemma / dual-walk mixing, or the Castelnuovo–Severi divisor route).
+
+**New family (frobfam.py).** Take a fixed base M0 and set M_k := M0(y^{2^{k−1}}) ⋯ M0(y^2) M0(y). This is a local TI Clifford circuit: the layers of M0 repeated with shifts multiplied by 2^j. Its depth is 8k when M0 has depth 8. Results, with dim V^ι − 1 = m′ (§107.2):
+
+| base (depth 8) | k = 1 | k = 2 | k = 3 | k = 4 |
+|---|---|---|---|---|
+| seed 101: |Δ|, corank, dim V^ι | 19, 4, 8 | 59, 10, 25 | 133, **0**, 67 | 283, 4, 140 |
+| seed 1 | 25, 4, 11 | 73, 4, 35 | 165, 4, 81 | 349, 8, 171 |
+| seed 3 | 29, 4, 13 | 77, 8, 35 | 197, 6, 96 | 421, 26, 198 |
+
+- |Δ| grows ≈ 2.1–2.3× per level (geometric in k), while the corank stays O(1) relative to |Δ| (≤ 26/421 ≈ 6%).
+- So predicted m′ ≈ |Δ|/2 grows geometrically: ≈ 140–198 at k = 4, against ≈ 27–37 for the random depth-24–48 circuits.
+- The spread R also grows like 2^k, so windows in cells must be checked against the light cone. Window certification (pumpw-type) on these circuits is next.
+
+**Why this family may be provable.** Frobenius twists interact with Cartier through Λ(A(y^2)F) = A(y)Λ(F). The descent of M_k should therefore telescope onto the descent of M0, which suggests an inductive description of the F-crystal (N_k, Λ) and of its unit-root rank. If corank(M_k) ≤ C(M0) holds uniformly in k, then (G′) becomes a theorem for this explicit family.
+
+**Next steps.**
+1. Confirm m′ directly via the descent automaton (pumpu) for k = 2, 3.
+2. Certify windows for M_k (adapt pumpw to read layer files).
+3. Prove the telescoping corank bound.
