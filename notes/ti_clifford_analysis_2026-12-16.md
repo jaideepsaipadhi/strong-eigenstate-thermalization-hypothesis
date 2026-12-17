@@ -3050,3 +3050,11 @@ That is about 1.3L, close to the random-graph value 2 log2 T. The corresponding 
    - Bourgain's Mordell-sum bounds need r = o(log q / log log q). The many-term regime is open, and is essentially equivalent to pseudo-randomness of the sequence.
 
 **Conclusion.** Every route found tops out at one of three open problems: explicit exponential-order elements; Mordell sums with ≍ q/log q terms; or equidistribution of Frobenius-twisted orbits. I am not aware of tools that break any of them. The odd-ring Strong ETH conjecture for TI Clifford circuits sits at that frontier. Finite-L certificates (§121, §121.2) remain the unconditional content.
+
+### §121.4 Further attacks: three structural no-gos for cheap escapes
+
+1. **No circuit avoids U-classes.** The §7 no-go gives every TI Clifford QCA a local O' that is non-thermal on 2^a rings. By §111, such an O' lies in U. So U ≠ 0 always, and "pick a circuit with U = 0" is impossible.
+2. **No local mechanism on odd rings.** If a U-class had anticommuting cliques of unbounded size inside the light cone (on the line), the clique lemma (§121.2) would force ||Ō|| → 0 on *every* ring, dyadic ones included. That contradicts Thm 116'. So line cliques of U-classes are bounded, and any odd-ring thermalisation of a U-class is a pure wrap-around (global) effect.
+3. **Resultants give only linear order bounds.** Suppose ord(α(ζ_L)) = n. Then Φ_L | R_n(y) := Res_t(χ(t, y), t^n − 1), with deg R_n ≤ C n. This gives n ≥ (L − 1)/C. Counting over L gives at most C N^2/L exceptions below N, so polynomial orders hold for almost all L. Exponential lower bounds are not reachable this way.
+
+**Status.** The odd-ring conjecture is a genuinely global, number-theoretic statement. Its unconditional resolution needs progress on explicit high-order elements or many-term Mordell sums. The unconditional results of this program are the classification on rings of size m·2^a (§116'–118), the sharpness theorems (§112.5, §115), and the finite-L odd-ring certificates (§121, §121.2).
