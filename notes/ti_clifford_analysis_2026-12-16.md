@@ -3365,3 +3365,9 @@ They all express one phenomenon: the orbit {α^t} behaves like a random subset o
 1. Confirm m′ directly via the descent automaton (pumpu) for k = 2, 3.
 2. Certify windows for M_k (adapt pumpw to read layer files).
 3. Prove the telescoping corank bound.
+
+**§126.1 Direct checks (pumpw_l.c = pumpw with LAYERS=file input).**
+- m′ from the descent automaton matches the Hasse–Witt prediction dim V^ι − 1. Seed 101: k = 1 gives m′ = 7 (predicted 7); k = 2 gives m′ = 24 (predicted 24).
+- Windows. Seed 101, k = 1: chains already at 4 sites. Seed 101, k = 2 (depth 16): no chains on ≤ 6 cells; 2 chains on 7 cells, minimal span 13. So **window = 12 sites at m′ = 24**, the same window/m′ ratio as the random depth-24 circuits (window 12 at m′ = 27).
+- k = 3 (predicted m′ = 66): the global invariant space exceeds the 128-bit class-vector cap (KMAX = 128), so it is not yet certifiable. A multiword class representation is needed.
+- **Reading.** The tower keeps the empirical window ≈ (m′ − 1)/2 sites while m′ grows geometrically in k. If that ratio persists, k = 3 and k = 4 would give windows of ≈ 30 and ≈ 70 sites. **The family is a concrete C8 candidate.** What remains is (G′) for the tower (corank = o(|Δ|), observed ≤ 26/421) and non-degeneracy (no zeros of the class map below width ≈ m′/4).
