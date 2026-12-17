@@ -3651,3 +3651,15 @@ Trivial cases proved: v2 = ∅ ⇒ R = y^{-1}S1 ≠ 0;  v1 = ∅ ⇒ R = (y+y^{-
 Top-term case (both nonempty): with m = top exponent of c1, m ≥ (s1+s2)/2, and the configuration s1−1 = s2+1 forces m = s1−1
  too, giving three coefficient-1 terms at the top ⇒ R ≠ 0. Remaining: the cases where exactly two of {s1−1, s2+1, m} tie.
 Next: finish the case analysis using Lemma 132.2 (autocorrelation constraint on v1) and the even part.
+
+### §132.2. Clean consequences of R ≡ 0 (u := y + y^{-1})
+Symmetrising the whole R (c1, S1, S2 are ι-symmetric; ι(E) reindexes n ↦ −n using c1[n] = c1[−n]):
+  R + ι(R) = u·S1 + E + ιE,   E + ιE = Σ_{n even≠0} c1[n] yⁿ Σ_{j=1}^{v2(n)} u^{2^j}.
+So R ≡ 0 implies the three identities
+  (I1) S1 = Σ_{n even≠0} c1[n] yⁿ Σ_{j=1}^{v2(n)} u^{2^j − 1}       (RHS has only ODD exponents ⇒ S1_even = 0, recovering 132.2)
+  (I2) u·S2_even = c1_odd                                              (odd part of R)
+  (I3) y^{-1}S1_odd + u·S2_odd + c1_even + E = 0                       (even part of R)
+(I1) is strong: the autocorrelation of v1 is determined by the even-shift cross-correlation of (v1, v2) through a 2-adic
+digit transform. (I2) ties v2's even autocorrelation to the odd cross-correlation.
+Proof of (L) should come from (I1)+(I2) by comparing top degrees: S1 top s1 (coeff 1), c1 top m ≥ (s1+s2)/2.
+Status: (L) verified to width 13; full proof not finished.
