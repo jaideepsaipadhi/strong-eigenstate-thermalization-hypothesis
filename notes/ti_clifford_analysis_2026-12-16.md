@@ -4225,3 +4225,30 @@ for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any
  certificate (factoring words whose κ's span the trace-zero hyperplane) but no uniform symbolic identity yet.
 §135(n) Uniformity along A = y^m + 1 + y: untestable with current code for m = 5,6,7 (τ reducible there; the κ-extraction assumes
 F2[y]/τ is a field). m = 4 reproduces §135(l). A per-factor (CRT) version of the κ machinery is needed to test uniformity.
+
+## 136. The description: how θ and Cartier interact, made explicit at the boundary y = 0
+Family: a = A(y²), b = y + y^{-2}; χ(t) = t² + τt + 1, τ = A(y²) + y + y^{-2}. τ has a double pole at y = 0, so the curve is
+UNRAMIFIED over y = 0 with two points P∞ (θ has a pole) and P0 (θ has a zero), exchanged by θ ↦ θ^{-1}.
+(1) Local branch. Let Θ ∈ F2((y)) be the root of t² + τt + 1 = 0 with a pole at y = 0:
+      Θ = τ + τ^{-1} + τ^{-3} + … (Θ = τ·(1 + τ^{-2}Θ^{-1}… ) converges y-adically since τ^{-1} = O(y²)),  ord_y Θ = −2,
+    and Θ^{-1} = the other root, ord_y Θ^{-1} = +2.
+(2) Readout = constant term of a power. For a string v, h_v = (c0 + c1θ)/τ, and
+      c_v(m) = [y^0] B_m(v) = [y^0]( (c0·T_m + c1·T_{m+1}) / τ ),  T_m = Θ^m + Θ^{-m}.
+    Since Θ^{-m}/τ = O(y^{2m+2}) and c0, c1 have exponents ≥ −W−4, the Θ^{-m} terms drop out once m > W + 2:
+      c_v(m) = Σ_e c0[e]·[y^{-e}](Θ^m/τ) + Σ_e c1[e]·[y^{-e}](Θ^{m+1}/τ)       (m > W + 2).
+    So the ENTIRE commutation dynamics is: the window of coefficients of y^{-W-4} … y^{W+4} in the Laurent series G_m := Θ^m/τ.
+(3) Where Cartier enters. In char 2, Θ^{2m}(y) = Θ^m(y²), so G_{2m}(y) = Θ^m(y²)/τ(y) = τ(y²)/τ(y) · G_m(y²); the coefficient window of
+    G_{2m} is obtained from that of G_m by "spread to even exponents, multiply by τ(y²)/τ(y)". Reading m's binary digits rebuilds G_m from
+    G_1 = Θ/τ by the two steps m ↦ 2m and m ↦ 2m+1 (extra factor Θ). Dually, on the string side, this is exactly the descent T0, T1 —
+    the T1 step is "multiply by Θ", i.e. multiplication by the LOCAL BRANCH of θ at P∞, which has a pole of order 2. This is the precise
+    sense in which T1 is not a ρ-twist of anything on the base: on the base's roots θ = 1, but the readout only sees θ through its
+    pole at P∞.
+(4) Consequence for (P1)/(P2)/U. The pump readouts are c_v(a(2^L−1)): constant-window coefficients of Θ^{a(2^L−1)}/τ, i.e. coefficients
+    of y^{O(W)} in a power of a fixed algebraic Laurent series whose leading exponent is −2a(2^L−1). These are "deep middle" coefficients
+    of high powers; by Christol's theorem the sequence m ↦ window(G_m) is 2-automatic (that is our finite descent automaton). U = ⟨z⟩ says
+    that along the pump subsequence these windows span everything orthogonal to z. Equivalently: the 2-automatic vector sequence
+    W(m) := window(Θ^m/τ), restricted to m ∈ {a(2^L−1)}, spans the same space as along all m (= P1), and that space is the annihilator of
+    z plus the F2-slack (= P2).
+(5) What this says about a proof. Root-side (Φ, ρ) coordinates see θ at ramified points where θ = 1 and therefore cannot carry T1. Any
+    proof of (P1)/(P2) must work at P∞: with the local field F2((y)), the series Θ, and the Frobenius y ↦ y². The natural tool is the
+    Christol/automaton description of Θ's powers (Lagrange-type identities [y^k]Θ^m for algebraic Θ), not the Jacobian of the curve.
