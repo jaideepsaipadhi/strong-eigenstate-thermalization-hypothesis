@@ -3934,3 +3934,11 @@ Order-0 case means {e1, e2} = {0, e′} with e′ ≥ 1. Expansions at z = y+1 (
  If e′ = 1 (e1 = 0, e2 = 1): z² coefficient 1 + 1 = 0 (y^{-1}S1 and y^{-1}(b²+1)S2), z³ coefficient 1 + 0 + 1 = 0
  (y^{-1}S1; (b²+1)S2 term; y^{-1}b·c1 with c1 = z² + …), so the target is matched through z³ — need z⁴ (involves second
  coefficients of g1, g2 and E's first contribution). Case e1 = 1, e2 = 0 analogous. Still: no counterexample to width 8.
+
+### §134.10. Last (L‴) case: z-expansions separate R_v from 1 + r∞ (data; proof sketch pending)
+Target 1 + r∞ = y + y² + y^{-2}: z-coefficients (z⁰..z⁵) = (1,1,0,0,1,0).
+Random strings (5074) in the order-0 case:  (e1,e2) = (1,0): R ≡ (1,1,1,1,*,*) — z² coefficient 1 ≠ 0, so R ≠ target (and
+ §134.9's "analogous" claim for this orientation was wrong in detail but the conclusion holds);
+ (e1,e2) = (0,1): R ≡ (1,1,0,0,0,0) or (1,1,0,0,1,1) — the z⁴ and z⁵ coefficients are always EQUAL, while the target has (1,0).
+So R_v ≠ 1 + r∞ in every sample; a proof needs the identity [z⁴]R = [z⁵]R in the (0,1) case (second-order coefficients of g1, g2
+and E). Combined with §134.8–134.9 this would complete (L‴).
