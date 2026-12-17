@@ -245,7 +245,7 @@ int main(int argc,char**argv){
     if(q!=ref){printf("QUADRATIC CHECK FAILED\n");exit(1);}}
   fprintf(stderr,"quadratic class formula verified on 200 random width-%d strings\n",W);
   for(int w=wstart;w<=W;w++){long tot=1L<<(4*w),tested=0,pumped=0,none=0,np=0,ovf=0;int kmax=0;
-    for(long code=0;code<tot;code++){int c0=code&15,cl=(code>>(4*(w-1)))&15;if(!c0||!cl)continue;
+    for(long code=0;code<tot;code++){int c0=code&15,cl=(code>>(4*(w-1)))&15;if(!c0||!cl)continue;if(getenv("ODD")&&((c0&5)||(cl&10)))continue;
       P v[4];for(int a=0;a<4;a++)pz(&v[a]);for(int c=0;c<w;c++){int b=(code>>(4*c))&15;for(int a=0;a<4;a++)if(b>>a&1)pset(&v[a],c);}
       int pos[64],cmp[64],nn=0;for(int c=0;c<w;c++){int b=(code>>(4*c))&15;for(int a=0;a<4;a++)if(b>>a&1){pos[nn]=c;cmp[nn]=a;nn++;}}
       C x0=0;for(int i=0;i<nn;i++){x0^=X1[cmp[i]];for(int j=i+1;j<nn;j++){int a=cmp[i],b=cmp[j],o=pos[j]-pos[i];if(o==0&&b<a){int tt=a;a=b;b=tt;}x0^=Bt[a][b][o];}}

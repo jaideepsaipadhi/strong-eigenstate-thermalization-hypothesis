@@ -2192,3 +2192,18 @@ Survival, if true there, lives in a huge nonlinear closed class.
 1. **The constant is still physically vacuous.** The clique has size J ≍ log2 L / Lp, so C ≈ √(2Lp): about 1.7·10^3 (seed 101) and 1.2·10^4 (seed 202). The bound becomes nontrivial only for log2 L ≳ 2Lp, i.e. L ≳ 2^{2.8·10^6}. The theorem is asymptotically correct but has no finite-size content. A clique not tied to the full D0 period would be needed for that.
 2. The non-thermal side of sharpness at 13 sites relies on the §10/program.md chain ⇒ non-thermal-on-2^a-rings analysis.
 3. The §10 contraction / transplant steps are reused as written there.
+
+## 101. Window growth with depth (fast certifier)
+
+All circuits below are random squarefree zero-drift TI Clifford, q = 2 (`pumpq D W seed 0`; first squarefree draw).
+
+| depth | seed | m′ | global dim | certified window |
+|---|---|---|---|---|
+| 24 | 101 | 27 | 73 | exactly 12 sites (13-site chains) |
+| 24 | 202 | 30 | 87 | exactly 12 sites (13-site chain) |
+| 32 | 1 | 30 | 83 | ≥ 14 sites (all 7-cell strings + all odd-offset 8-cell strings pump) |
+| 48 | 1 | 33 | 104 | ≥ 14 sites (same) |
+
+- Depths 32 and 48 (seed 2) also pump everything up to 4 cells.
+- The limits on the ≥ 14 rows come from enumeration cost: full 8-cell enumeration is 3.8·10^9 strings. They are not failures.
+- C8 (window ≥ W for every W) remains a theorem to prove. The certifier gives explicit circuits up to the enumeration horizon (~14–16 sites). The KMAX = 128 dimension cap is reached around depth 48–56.
