@@ -3235,3 +3235,13 @@ because Tr(x^{√q}) = Tr(x). So on a torus direction, s(d) = ψ(c·h) with h = 
 Given (W'), Bourgain–Glibichuk gives μ → 0 on that block, so ||Ō_θ|| → 0. **Strong ETH (every eigenbasis, all matrix elements) along that family.**
 
 **Gap to unconditional.** Proven: ord α ≥ 2^{δ(log n)^2} (Voloch). Needed: |⟨α^g⟩| ≥ 2^{Cn/log n}. Data: ord α = 2^{n/2} + 1 (full torus) at every L tested, with g small (e.g. gcd(1228955, 63) = 1 at L = 27).
+
+### §124.2 Attacking (W') directly: why the order bound cannot be raised cheaply, and a converse
+
+1. **Structured families.** ord α divides 2^{n/2} + 1. If 2^{n/2} + 1 = 3·W with W prime (Wagstaff-type), then any torus element other than a cube root of unity has order ≥ W ≍ q^{1/2}. The cube-root case occurs for only finitely many L, by a resultant degree count. So (W') would follow along L = 2p' + 1 with (2^{p'} + 1)/3 prime and 2 primitive mod L. Infinitude of such L is a **stronger** open problem (Wagstaff primes), so there is no gain.
+   - For L = 3^j, 2^{3^{j−1}} + 1 has the forced small factors 2^{3^i} + 1. These are exactly the sub-tori T_1 ∩ F_{2^{2·3^i}}. Large order is equivalent to α avoiding these sub-tori to high power, which is again an order statement.
+2. **Prime-factor bounds.** Every prime factor of 2^k + 1 is ≥ 2k + 1 (Zsigmondy), and the largest is ≥ k·exp(log k/(104 log log k)) (Stewart). That gives ord α ≥ L-ish only, the same as the trivial resultant bound.
+3. **Below the order: equidistribution of tiny subgroups.** For r = |H| < n, span_{F2}(H) is a proper subspace, so some c has Ŝ(c) = r and μ = 1. For n ≪ r ≪ q^{C/log log q}, μ → 0 is expected (√(rn) heuristically) but unknown. That is the Bourgain–Glibichuk frontier itself. Voloch's r ≥ 2^{δ(log n)^2} lands in that unknown range.
+4. **Converse (necessity).** If along a sequence of odd L the full-ring vector period T_v of the observable stays bounded, then the abelian witness gives ||Ō|| ≥ 1/T_v, so it is non-thermal. More generally, thermalisation along odd L forces T_v → ∞. So the conjecture is genuinely about growth plus equidistribution of these orbits. No argument can avoid controlling ord α.
+
+**Verdict.** (W') is as weak as current tools allow. Closing it unconditionally needs either explicit elements of order ≥ 2^{Cn/log n} on Hermitian-unitary spectral curves, or Bourgain–Glibichuk below q^{C/log log q} in F_{2^n}. Both are open problems in their own right.
