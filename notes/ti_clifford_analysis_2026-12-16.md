@@ -2918,3 +2918,20 @@ where E_k := #{(t_1..t_{2k}) : Σ M^{t_i} v = 0}.
 - The resulting bounds (≈ 0.66 at L = 7, k = 3) are not yet below 1. These sizes are far from asymptotic.
 
 **Status.** Strong ETH (every eigenbasis, diagonal and off-diagonal) on odd rings for TI Clifford QCA with (A') is reduced to one exponential-sum estimate for orbits of M on ⊕_φ K_φ^4. That estimate is a known-type theorem in additive combinatorics, but its hypotheses (multiplicative orders of the eigenvalue ratios in each component being ≥ q^δ) must be verified along odd L, and that is a number-theoretic condition on the orders of M mod φ. This is the next target.
+
+### §120.1 What the exponential-sum input actually needs, and where it stops
+
+The component fields are K_φ = F2[y]/φ for φ | y^L − 1, with [K_φ : F2] = ord_{L_φ}(2).
+
+**Case 1: ord_L(2) small.** Example: L = 2^k − 1, where every K_φ ≅ F_{2^k} with k ≈ log2 L. Then no component is large, so the Bourgain / BGK subgroup bounds say nothing. The orbit is a CRT-type product over about L/k small components. Whether |Ŝ(χ)| is small is then a question of approximate independence across components with non-coprime periods. This is not covered by any theorem I know. L = 7 (components F2, F8, F8) is of this type.
+
+**Case 2: L prime with 2 a primitive root mod L** (L = 11, 13, 19, 29, 37, …; infinitely many under Artin's conjecture). Then y^L − 1 = (y + 1)·Φ_L with K = F_{2^{L−1}}, and the orbit lives in F2^4 ⊕ K^4.
+- Ŝ(χ) is a sum Σ_t ψ(Σ_i c_i α_i(ζ)^t) over the eigenvalues α_i(ζ) of M(ζ). This is exactly the multi-term setting of Bourgain (2005).
+- Hypothesis needed: ord(α_i(ζ)) ≥ q^δ and ord(α_i/α_j) ≥ q^δ, with q = 2^{L−1}.
+- Data: T = 5115 at L = 11 (q = 1024) and T = 4095 at L = 13 (q = 4096), consistent with orders ≈ q^{1+}.
+- **Proving** ord(α(ζ)) ≥ q^δ for an explicit algebraic function α of a root of unity is an open-type problem. Known unconditional lower bounds for such orders (Gao; Voloch; Popovych, for elements like ζ + ζ^{−1}) are only exp(c√L)-type. That is far below what Bourgain's theorem needs over non-prime fields.
+
+**Honest status.**
+- The odd-ring Strong ETH conjecture is reduced (§120) to an exponential-sum bound. That bound follows from Bourgain's theorem *for each individual L* at which the eigenvalue orders are ≥ q^δ. That can be checked per L, and the data say it holds.
+- An infinite family proved unconditionally would need (a) a lower bound on multiplicative orders of M(ζ)-eigenvalues, a hard Gao/Voloch-type problem, and (b) for Case 2, Artin's conjecture, or a substitute family with large ord_L(2).
+- This is a genuine number-theoretic wall, not a gap in the Clifford analysis.
