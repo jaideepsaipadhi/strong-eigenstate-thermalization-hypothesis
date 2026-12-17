@@ -2336,3 +2336,17 @@ So the whole mixing comes from the relative displacement of the two qubit specie
 
 - **Reading.** m′ = dim V^ι + (2 or 3) on all four circuits. The class space is (up to a bounded boundary term) the Cartier-stable part of the ι-invariant differentials, i.e. the 2-rank of J(X/ι), not the anti-invariant Prym. The bounded excess is presumably the log-pole contribution at y = 0, ∞ (states are h dy/y, so the right space is H^0(Ω(log D)) with boundary points). Next check: include the boundary lattice points of Δ and test for exact equality.
 - **Consequence for the Castelnuovo–Severi plan.** Work on Y = X/ι. Y carries the induced map to P^1/(y ~ 1/y), of degree 4. (G′) ⟸ the 2-rank of J(Y) grows, which holds whenever g(Y) grows and Y stays (nearly) ordinary; here dim V^ι ≈ g/2.
+
+**§107.2 Exact match.** Index Cartier by **all** lattice points of Δ (log differentials, boundary included), with A[u][v] = coeff(2v − u, χ), V = stable image, and ι: u ↦ (4,0) − u (cmarg/hasse_witt_log.py):
+
+| circuit | #Δ∩Z² | dim V | dim V^ι | m′ |
+|---|---|---|---|---|
+| d24 s101 | 55 | 55 | 28 | 27 |
+| d24 s202 | 67 | 61 | 31 | 30 |
+| d32 s1 | 63 | 61 | 31 | 30 |
+| d48 s1 | 75 | 75 | 38 | 37 |
+
+**m′ = dim(V^ι) − 1 exactly on all four circuits.** The class space of the descent automaton is identified, up to one trivial direction, with the Cartier-stable ι-invariant log-differentials of the spectral curve: the 2-rank of the quotient Y = X/ι, plus its log boundary.
+
+- **(G′) becomes classical.** m′ → ∞ ⟺ the Cartier-stable rank of the ι-invariant log forms grows. Since this is ≈ #(Δ∩Z²)/2 whenever the toric Hasse–Witt matrix is near-invertible (ordinarity), and Δ grows with depth, (G′) reduces to an ordinarity statement for the family of spectral curves.
+- **Next.** Check 2, the divisor dictionary: realise class(v) as a 2-adic Abel–Jacobi image of a divisor of degree O(width), then apply Castelnuovo–Severi on Y.
