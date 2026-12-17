@@ -4079,3 +4079,12 @@ W^k x, k ≤ 200) and compare "all zero" with τ | R_v (W = 5):
  W = T0T1:    147, 183, 145 disagreements.
 So U = ⟨z⟩ genuinely needs the mixed words of the pump language (several a); it cannot be reduced to the rational canonical form
 of a single descent operator. Proof of U = ⟨z⟩ remains open.
+
+### §134.25. Literature check for the U = ⟨z⟩ step (Dec 17)
+- Trace–Cartier commutation for Artin–Schreier covers (our §132.9 lemma) is standard; char-2 explicit form: arXiv:2107.12555 §8 (Fact 8.1).
+- Powers of the Cartier operator on AS covers (kernel dims / Ekedahl–Oort): Groen, arXiv:2208.06504; Booher–Cais bounds.
+- Explicit bases of H^1(O), H^0(Ω), H^1_dR for AS and Kummer covers: arXiv:2511.19696 — candidate source for a T1-compatible
+  coordinate system on the class module.
+- TI Clifford QCA ergodic theory: arXiv:2601.00511 (ergodic ⟺ mixing ⟺ r-mixing; weak thermalization of near-infinite-temperature
+  states). No eigenstate/ETH statements and nothing on commutation sequences or the pump functionals in the parts read.
+None of these proves the cyclicity statement we need; 2511.19696's explicit H^1_dR basis is the most promising input.
