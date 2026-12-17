@@ -2386,3 +2386,13 @@ k ≈ log2(width): it is just the number of contractions needed to bring the sup
 
   The corank stays O(1) (≤ 12) while |Δ| grows, so the curves are near-ordinary.
 - **Open.** A proof that corank = o(|Δ|) for an explicit family. Deuring–Shafarevich would give it if the y-map had a 2-group Galois closure, but the Galois group of χ over F2(y) is generically not a 2-group (the palindromic relation involves the bar involution, which is not in it). A direct argument on det of the toric Cartier matrix A[u][v] = [χ]_{2v−u} is needed, e.g. a triangular structure for a designed family.
+
+**§108.1 Cartier as a one-variable matrix operator.** Write forms by t-columns, F = (f1, f2, f3) (Laurent polynomials in y; the vertex columns t^0, t^4 are single points). The toric Cartier operator is
+  C(F) = Λ_y(N(y)·F),  N = [[c1, 1, 0], [c3, c2, c1], [0, 1, c3]],
+with det N = c1 c2 c3 + c1^2 + c3^2. Using Λ(a·Λ(b)) = Λ^2(a^2 b):
+  C^k F = Λ^k( N(y^{2^{k−1}}) ⋯ N(y^2) N(y) F ).
+So (G′) ⟺ the Frobenius-semilinear operator Λ∘N has stable rank ≥ |Δ| − o(|Δ|) on the Δ-box. That is the unit-root rank of the rank-3 F-crystal (N, Λ).
+- **Leading terms give only O(1).** Top-degree matrices survive Λ^k extraction, but they control only O(1) directions. Ordinarity is a global property of the F-crystal, not visible in leading terms.
+- **Viable routes.**
+  1. A random-matrix-type corank bound for circuit ensembles. Existence suffices for C8: Pr(corank ≥ k) ≤ 2^{−ck}.
+  2. A designed family where N is congruent mod a high power of y to a matrix with an explicit unit-root crystal (e.g. N ≡ N0 constant invertible mod y^K).
