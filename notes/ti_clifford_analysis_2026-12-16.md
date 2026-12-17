@@ -4252,3 +4252,5 @@ UNRAMIFIED over y = 0 with two points P∞ (θ has a pole) and P0 (θ has a zero
 (5) What this says about a proof. Root-side (Φ, ρ) coordinates see θ at ramified points where θ = 1 and therefore cannot carry T1. Any
     proof of (P1)/(P2) must work at P∞: with the local field F2((y)), the series Θ, and the Frobenius y ↦ y². The natural tool is the
     Christol/automaton description of Θ's powers (Lagrange-type identities [y^k]Θ^m for algebraic Θ), not the Jacobian of the curve.
+§136 verified (cmarg/theta.py): Θ computed as the y-adic fixed point Θ = τ + Θ^{-1}; for v = (y⁰+y², y), the formula
+c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for every m = 9…20 (and the explicit-matrix check of §134.19).
