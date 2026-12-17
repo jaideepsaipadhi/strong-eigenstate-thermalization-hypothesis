@@ -4088,3 +4088,12 @@ of a single descent operator. Proof of U = ⟨z⟩ remains open.
 - TI Clifford QCA ergodic theory: arXiv:2601.00511 (ergodic ⟺ mixing ⟺ r-mixing; weak thermalization of near-infinite-temperature
   states). No eigenstate/ETH statements and nothing on commutation sequences or the pump functionals in the parts read.
 None of these proves the cyclicity statement we need; 2511.19696's explicit H^1_dR basis is the most promising input.
+
+### §134.26. arXiv:2511.19696 is p ≥ 3 only; the p = 2 analogue for our curves
+The explicit H^0(Ω)/H^1(O)/H^1_dR bases of 2511.19696 assume characteristic p ≥ 3 and do not treat the Cartier operator.
+For our curves in normal form s′² + s′ = 1/τ (simple poles at every root of τ, l_i = 1), the p = 2 count gives no s-dependent
+holomorphic forms (m = 0, t = 0): H^0(Ω) = {h(y) dy/τ : deg h ≤ N − 2}, all pulled back from the y-line, with Cartier
+  C(h dy/τ) = C(hτ dy)/τ  ⇒  h ↦ (odd-exponent part of hτ, halved).
+So the Cartier–Manin matrix is explicit and the curve is ordinary iff this map is bijective. The descent step T1 (multiplication
+by θ = τ s′ + …) does not preserve s-free forms; it re-creates an s-part that must be reduced modulo exact forms back to the
+h dy/τ basis. Computing that reduction explicitly is the concrete next step toward a T1-compatible coordinate.
