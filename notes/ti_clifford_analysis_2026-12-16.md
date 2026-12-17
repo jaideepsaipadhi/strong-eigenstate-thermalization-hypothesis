@@ -2323,3 +2323,16 @@ So the whole mixing comes from the relative displacement of the two qubit specie
 1. Nondegeneracy of χ, so that g is the true genus. Compute the 2-rank of the Prym (Hasse–Witt / Cartier–Manin on H^0(Ω)) and compare with m′ exactly.
 2. Construct the divisor D_v from a string explicitly (from v(y), v(1/y) and the eigenvector line bundle of M), and verify class(v) = AJ_2(D_v) numerically.
 3. Identify z as a half-fibre class.
+
+**§107.1 Check 1 (Cartier–Manin; cmarg/hasse_witt.py, chimon.c).**
+- **Method.** Toric Hasse–Witt for a Newton-nondegenerate χ: interior points u of Δ index H^0(Ω_X), and A[u][v] = coeff of the monomial 2v − u in χ. The stable space is V = image of A^128. The involution ι: (t, y) ↦ (1/t, 1/y) acts as u ↦ (4, 0) − u; it permutes the interior points and preserves V.
+
+| circuit | g | 2-rank J(X) = dim V | dim V^ι | rank(ι+1) on V | m′ (full class span) |
+|---|---|---|---|---|---|
+| d24 s101 | 47 | 47 | 24 | 23 | 27 |
+| d24 s202 | 59 | 53 | 27 | 26 | 30 |
+| d32 s1 | 55 | 53 | 27 | 26 | 30 |
+| d48 s1 | 69 | 69 | 35 | 34 | 37 |
+
+- **Reading.** m′ = dim V^ι + (2 or 3) on all four circuits. The class space is (up to a bounded boundary term) the Cartier-stable part of the ι-invariant differentials, i.e. the 2-rank of J(X/ι), not the anti-invariant Prym. The bounded excess is presumably the log-pole contribution at y = 0, ∞ (states are h dy/y, so the right space is H^0(Ω(log D)) with boundary points). Next check: include the boundary lattice points of Δ and test for exact equality.
+- **Consequence for the Castelnuovo–Severi plan.** Work on Y = X/ι. Y carries the induced map to P^1/(y ~ 1/y), of degree 4. (G′) ⟸ the 2-rank of J(Y) grows, which holds whenever g(Y) grows and Y stays (nearly) ordinary; here dim V^ι ≈ g/2.
