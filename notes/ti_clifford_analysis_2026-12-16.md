@@ -2575,3 +2575,27 @@ Write s = 2 (depth 24) or s = 1 (depth 48).
 - (L4) Return sign Q_T = +P. This is observed. If it failed, the repeated vector would put −I into G.
 
 Given L3 and L4, Lemma W yields an eigenvector with ⟨P⟩ ≥ 1/p' (p' = 20, 40, 40, 160) on every 2^a ring, uniformly in L. Hence the 13/15/17-site chains are non-thermal, and the 12/14/16-site windows are sharp on dyadic rings.
+
+### §112.5 L3, L4 and the exact witness: sharpness on dyadic rings, PROVED
+
+**L3 (G abelian).** p = 2^J divides p' = 5·2^c (with c = J), so G_{p'} ⊂ G_p. Isotropy at the dyadic step p is a line condition.
+- §7 Lemmas 1–2 reduce it to R_n = Λ^J B_{pn} = 0 for n = 0..3. That is exactly the D0-descent-to-zero count J computed by layers.c: J = 2, 3, 3, 5, giving p' = 20, 40, 40, 160.
+- Transfer to any ring with p | L: the ring pairing is the sum of the line pairings over translates by multiples of L ⊂ pZ.
+- So G_p, and hence G_{p'}, is abelian. ∎
+- Consistent with kern.py: the smallest abelian dyadic steps found there are 4, 8, 8, 32.
+
+**L4 (return sign).** M^T = (I + z^s C)^{L/s}·(M^5-part) = I on the whole ring module, so U^T has identity symplectic part. Hence U^T = (phase)·R for a Pauli R.
+- U^T commutes with translations, so R's vector is r ⊗ (1,…,1).
+- U^T commutes with U, so M fixes that vector. On constant vectors M acts as M(1), which is fixed-point-free, so r = 0.
+- Thus U^T is a scalar, and Q_T = +P for every Pauli P. ∎
+
+**Exact witness E = 1/p'.** Suppose Q_t ∈ ±G with t = p'q + r, 0 < r < p'. Then M^r v ∈ F2[X]v. Every f(X)v equals f(1)v + O(z^{s2^c}).
+- If 5 ∤ r: mod z, M(1)^r v(1) ∈ {0, v(1)} is impossible, since M(1)^r − I is invertible.
+- If r = 5r' with r' = 2^b·odd, b < c: M^r v = v + z^{s2^b}C(0)^{2^b}v(1) + O(z^{s2^b+1}). This has a nonzero z^{s2^b} term (C(0) invertible, v(1) ≠ 0), while f(X)v has none below z^{s2^c}. Contradiction.
+- So only the t ≡ 0 mod p' contribute, each with sign +1, and E = 1/p'.
+
+> **Theorem (sharpness on dyadic rings).** For the certified circuits (depth 24 seed 101; depth 48 seed 1) and every ring of L = 2^a cells with p' | T, each chain Pauli P (6291562, 6001d72, e8a422b; 8cc4226aa) has an eigenvector φ of U with ⟨φ|P|φ⟩ ≥ 1/p', where p' = 20, 40, 40, 160.
+> These P live on 13/15/15/17 sites. So the certified thermal windows of 12, 14 and 16 sites are sharp: no larger window is thermal in every eigenbasis along 2^a rings.
+
+Inputs used: exact finite computations (characteristic polynomial and M^5 expansion via charpoly.py/b0.py; J via layers.c; v(1) ≠ 0 from the hex codes), plus §7 Lemmas 1–2 and Lemma W (§112.1). The ring-sweep numerics are now only a consistency check.
+Not covered: rings that are not dyadic (L = 48 has 5 | N with sign +1 and different dependency structure). The theorem is stated along L = 2^a.
