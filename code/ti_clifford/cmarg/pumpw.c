@@ -1,5 +1,6 @@
 // Ensemble marginal test for TI Clifford classes, q=2 (r=4). Laurent polys over F2 as 1024-bit sets, offset OFF.
 #include <stdio.h>
+#include <math.h>
 #include <stdlib.h>
 #include <string.h>
 #include <stdint.h>
@@ -288,6 +289,19 @@ int main(int argc,char**argv){
       long col=0,run=1;for(int i=1;i<NS;i++){if(smp[i]==smp[i-1])run++;else{col+=run*(run-1)/2;run=1;}}col+=run*(run-1)/2;
       printf("  d=%d:%ld",d,col);fflush(stdout);}
      printf("   (uniform on 2^26 classes: ~32)\n");}
+    return 0;}
+  if(getenv("STR")){int S=atoi(getenv("STR"));
+    FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
+    static C X1[4];for(int a=0;a<4;a++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);Vt x;cls((P*)x.w,v);X1[a]=reduce(&x);}
+    static uint64_t bs[4096][16];
+    for(int sft=1;sft<=S;sft++)for(int a=0;a<4;a++)for(int b=0;b<4;b++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],sft);Vt x;cls((P*)x.w,v);C cc=reduce(&x)^X1[a]^X1[b];
+      uint64_t r=0;for(int i=0;i<F.n;i++)if(par(F.r[i]&cc))r|=1ULL<<i;bs[sft][a*4+b]=r;}
+    int mods[7]={2,4,8,16,3,5,7};
+    for(int trial=0;trial<8;trial++){uint64_t lam=rnd();int e=rnd()%16;
+      printf("proj %d: ",trial);double worst=0;int wm=0,wr=0;
+      for(int mi=0;mi<7;mi++){int q=mods[mi];for(int r=0;r<q;r++){int n=0,o=0;for(int sft=1;sft<=S;sft++)if(sft%q==r){n++;o+=__builtin_parityll(lam&bs[sft][e]);}
+          double z=(o-n/2.0)/sqrt(n/4.0);if(fabs(z)>fabs(worst)){worst=z;wm=q;wr=r;}}}
+      printf("worst residue z-score %.2f (s mod %d = %d) over %d classes\n",worst,wm,wr,2+4+8+16+3+5+7);}
     return 0;}
   if(getenv("LC")){int S=atoi(getenv("LC"));
     FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
