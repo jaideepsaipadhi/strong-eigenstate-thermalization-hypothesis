@@ -3916,3 +3916,11 @@ subfamily modulo (L‴), the residue write-up, and U = ⟨z, boundary classes⟩
 Certified (pipeline, pairs m ⊕ m+1, sound "0 chains"): m = 3,4: first chains on 5 cells; m = 5,6: first chains on 6 cells.
 Status of C8 for this subfamily: window ≥ N/3 − O(1) follows from (L″) [proved] + (L‴) [verified to width 8, proof to do]
 + span bound + U = ⟨z, boundary classes 1, y^{deg a}⟩ [verified on members; general proof to do] + residue write-up.
+
+### §134.8. (L‴) partly proved
+r∞ = 1 + y + y² + y^{-2} = y^{-2}(1+y)(1+y+y³) vanishes at y = 1 to order exactly 1. By (L″) the order of R_v at y = 1 is
+2min(e1,e2) (non-tie), 2e+2 (tie), or 2e+3 with e odd (so ≥ 5) — never 1. Hence R_v ≠ r∞ for every string. ∎
+Remaining: R_v ≠ 1 and R_v ≠ 1 + r∞ = y + y² + y^{-2}. Both have order 0 at y = 1, which by (L″) forces e1 ≠ e2 with
+min(e1,e2) = 0 (exactly one of v1, v2 has an odd number of sites). Trivial sub-cases: v2 = ∅ gives R = y^{-1}S1 (ι-symmetric after
+multiplying by y, never a constant or y+y²+y^{-2}); v1 = ∅ gives R = y^{-1}(1 + y² + y^{-4})S2, degree span ≥ 6. Both-nonempty
+case: needs the two-ended degree analysis (top candidates s1−1, s2+1, m; bottom −s1−1, −s2−5, −m−3, E ≥ −2m). Verified to width 8.
