@@ -2414,3 +2414,13 @@ So (G′) ⟺ the Frobenius-semilinear operator Λ∘N has stable rank ≥ |Δ| 
   So y = 1 contributes but does not determine the corank.
 - **Conjecture 108.2.** corank = Σ over places P of bounded degree of a local defect δ_P(fibre type of χ at P), each δ_P even and O(1). If true, (G′) is a theorem for every family with |Δ| → ∞, since the defect is bounded by the number of low-degree places with special fibres.
 - **Next test.** Compute fibre types over the F4-points and the degree-2 and 3 places, and fit the corank as a sum.
+
+**§108.3 Conjecture 108.2 refuted (cmarg/places.py).** 60 depth-32 circuits. Fibre repetition r_P = deg gcd(χ_P, χ_P′) over the residue field at y = 1, the F4-point, and both F8-points:
+- circuits with r_P = 0 at all four places have coranks 0 (×7), 2 (×2), 6, 8, 10;
+- circuits with heavy repetition (4, 4, ·, ·) have corank 0 just as often as 12 or 16.
+
+The corank is **not** a sum of low-degree fibre-repetition defects. What remains:
+- **Proved:** the corank's even parity (Lemma 108.1 style pairing).
+- **Observed:** its distribution is independent of depth (mean 3.9 at depths 32 and 64).
+
+(G′) therefore rests on that depth-independence, which is observed but unexplained. Its controlling invariant is not a low-degree-place quantity. Candidates: global p-adic invariants of the F-crystal (N, Λ), e.g. the slopes of its Newton polygon.
