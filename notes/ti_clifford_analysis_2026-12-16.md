@@ -3288,3 +3288,31 @@ This is not an order statement. Checks:
 - (R) commuting subsets of the orbit ≤ (log q)^C, via Ramsey, using only the proven Voloch order bound.
 
 (R) is an incidence bound between the Hermitian conic T_1 and isotropic subspaces, intersected with H. It needs a power saving over Weil (q^{1/4} → q^{o(1)}) for these special subspaces. That is a finite-geometry question, which looks more approachable than explicit high-order elements.
+
+### §125.1 Testing (R): commuting sets look random-graph-sized (≈ n), not q^{1/4}
+
+Tool: incid.py. Graph on T_1 ⊂ F_{2^n}, with a ~ b iff Tr(c·a·b^{√q}) = 0, for random c with Tr(c) = 0. Exact maximum cliques (networkx) for |T_1| ≤ 257, greedy beyond.
+
+| n | |T_1| | max commuting set (3 random c) | q^{1/4} | 2 log2 |T_1| (random-graph scale) |
+|---|---|---|---|---|
+| 10 | 33 | 5, 6, 7 | 5.7 | 10 |
+| 12 | 65 | 9, 9, 8 | 8 | 12 |
+| 14 | 129 | 11, 10, 13 | 11.3 | 14 |
+| 16 | 257 | 12, 10, 13 | 16 | 16 |
+| 18 | 513 | ≥ 12, ≥ 13 (greedy) | 22.6 | 18 |
+
+The sizes track the random-graph clique number (≈ 2 log2 N − 2 log2 log2 N ≍ n) and fall below q^{1/4} from n = 16 on. **(R) holds numerically with α(G) ≍ n = log2 q** even for H = T_1. Smaller H only shrinks α.
+
+**Reduction to a clean finite-field statement.** Let V := σ(U) = U^{√q}. Then T_1 ∩ U = {x ∈ U : x^{−1} ∈ V}, and isotropy says V ⊂ (cU)^⊥ for the trace form. So (R) follows from:
+
+> **(R\*) [polylog inverse-incidence]** There is C such that for all n, all c ∈ F_{2^n}^* whose relative traces Tr_{F_{2^n}/F'}(c) are nonzero for every subfield F' with |F'| > n^C, and all F2-subspaces U, V with V ⊂ (cU)^⊥:
+>   #{x ∈ U \ {0} : x^{−1} ∈ V} ≤ n^C.
+
+- *Necessity of the trace condition.* U = aF', V = a^{−1}F' gives |F'| − 1 inverse pairs, and the isotropy condition is exactly Tr_{F_{2^n}/F'}(c) = 0.
+- *Relation to known work.* Mattarei (Israel J. Math. 2007) classified inverse-closed additive subgroups (subfields, and trace-zero parts of quadratic subextensions). Csajbók proved |A^{−1} ∩ B| ≤ 2|B|/q − 2 over F_q, which is vacuous for q = 2. Mattarei later improved this to q^{d−1} + O(q^{d−3/2}), still exponential. (R\*) asks for a **polylogarithmic stability version over F2**, under an orthogonality constraint. No such bound is known; Weil gives only q^{1/4}.
+
+**Updated conditional theorem.** Strong ETH (every eigenbasis, all matrix elements) holds along single-block odd families under any one of:
+- (W') order ≥ q^{C/log log q};
+- (R) polylog commuting sets;
+- (R\*), plus the subfield-trace condition on c (checkable), plus the torus-eigenline structure.
+With (R) or (R\*), the only order input is Voloch's **proven** exp(δ(log n)^2).
