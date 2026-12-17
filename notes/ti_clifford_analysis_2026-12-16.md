@@ -4161,3 +4161,9 @@ deg 32: A = 1+y^{13}+y^{15}, 1+y⁹+y^{15}, …  So the uniserial subfamily is n
  The single direction invisible to ALL words but with Φ ≠ 0 has Φ = 1 exactly (the constant, i.e. the F2 ⊂ F_{2^N}).
  So for the full word set: Φ(U_all) ⊆ F2 holds on stable states — the analogue of (★) is TRUE for all words, and the F2 slack is
  exactly the one handled by R_v ≠ 1 (§134.9). The remaining gap is pump words vs all words (U_pump ⊇ U_all).
+§135(e) Pump words vs all words (cmarg/pumpspan.py; same member, 300 stabilised states, L = T0-period on stable states):
+ readout rank of pump words m = a(2^L−1): a ≤ 16: 8;  a ≤ 64: 15;  a ≤ 256: 16 = all-word rank (§135(d)).
+ So pump words span the full all-word readout space on stable states: U_pump = U_all, and with §135(d), Φ(U_pump) ⊆ F2 —
+ the window bound follows for this member (R_v ≡ 1 excluded by §134.9). Consistent with U = ⟨z⟩ found by pumpw/obs3.
+ Proof gap now isolated as a word-combinatorics statement: the readouts λ0∘P_{a(2^L−1)} (a ≥ 1) span the same space as λ0∘(all words)
+ on stable states; plus the structural statement that all-word-invisible directions have Φ ∈ F2.
