@@ -3245,3 +3245,21 @@ Given (W'), Bourgain–Glibichuk gives μ → 0 on that block, so ||Ō_θ|| → 
 4. **Converse (necessity).** If along a sequence of odd L the full-ring vector period T_v of the observable stays bounded, then the abelian witness gives ||Ō|| ≥ 1/T_v, so it is non-thermal. More generally, thermalisation along odd L forces T_v → ∞. So the conjecture is genuinely about growth plus equidistribution of these orbits. No argument can avoid controlling ord α.
 
 **Verdict.** (W') is as weak as current tools allow. Closing it unconditionally needs either explicit elements of order ≥ 2^{Cn/log n} on Hermitian-unitary spectral curves, or Bourgain–Glibichuk below q^{C/log log q} in F_{2^n}. Both are open problems in their own right.
+
+### §124.3 More data, and a final assessment of the wall
+
+**eig3.py at L = 67 and 83.**
+- L = 67: torus eigenvalues of order 2^33 + 1 (**full T_1**); split eigenvalues of index 9 in F_q^*.
+- L = 83: quadratic eigenvalues of order ≈ q^{1.5} in F_{q^2}.
+
+**Tally.** Whenever a torus eigenvalue occurs (L = 11, 13, 29, 37, 61, 67, 81), it generates T_1: 7 out of 7. Under a random model the chance is ≈ Π φ(2^{n/2}+1)/(2^{n/2}+1) ≈ 0.6^7 ≈ 3%. So "torus-primitivity" looks structural, not accidental.
+
+**Routes tried in §124.2–124.3 and why each stops.**
+1. Rough torus orders (Wagstaff-type 2^{n/2} + 1 = 3·prime): a stronger open problem.
+2. Zsigmondy/Stewart: only ord ≳ L.
+3. Designed eigenvalues α = w^{√q−1} with w = R(ζ): best known ord(w) ≥ exp(c√n) (Popovych; Gao; ASV), and the F_{√q}^* part of ord(w) is uncontrolled.
+4. Kummer–Chebotarev ("α is not an r-th power mod P"): a single place per degree n is invisible to Chebotarev error terms (O(g·2^{n/2}) against one prime).
+5. Joint (U, τ) pinching adds ⟨ζ⟩ (order L) to H. That is too small, and it also weakens the statement to translation-sector ETH.
+6. Small-subgroup equidistribution below q^{C/log log q} in F_{2^n}: open (Bourgain–Glibichuk frontier).
+
+**What a proof would need: a structural reason for torus-primitivity.** One would have to show, for every prime r | 2^{n/2} + 1 with r below 2^{n/2}·2^{−Cn/log n}, that α(ζ_L) ∉ T_1^r. The only primes r that can be handled are those where the Kummer cover K(α^{1/r}) is itself cyclotomic in y, so that splitting of Φ_L is decided by L mod (something). A spectral curve whose torus eigenvalue had this "cyclotomic Kummer" property for every r would give an unconditional theorem. No such curve is known, and generic curves do not have it.
