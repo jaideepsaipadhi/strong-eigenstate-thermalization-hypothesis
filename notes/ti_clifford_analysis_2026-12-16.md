@@ -4254,3 +4254,14 @@ UNRAMIFIED over y = 0 with two points P∞ (θ has a pole) and P0 (θ has a zero
     Christol/automaton description of Θ's powers (Lagrange-type identities [y^k]Θ^m for algebraic Θ), not the Jacobian of the curve.
 §136 verified (cmarg/theta.py): Θ computed as the y-adic fixed point Θ = τ + Θ^{-1}; for v = (y⁰+y², y), the formula
 c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for every m = 9…20 (and the explicit-matrix check of §134.19).
+§136.1 Closed forms for Θ and its powers (σ := 1/τ ∈ y²F2[[y]])
+ Θ^{-1} = u solves u = σ(1 + u²), whose solution in char 2 is the lacunary series
+      Θ^{-1} = Σ_{k≥0} σ^{2^{k+1}−1} = σ + σ³ + σ⁷ + σ^{15} + …   (check: σu² = Σ σ^{2^{k+2}−1} = u − σ).
+ Hence Θ = τ + Θ^{-1} = τ(1 + w), w := Σ_{k≥1} σ^{2^k} = σ² + σ⁴ + σ⁸ + …, and w² + w = σ² = τ^{-2}: w IS the Artin–Schreier coordinate
+ of the curve, expanded at the boundary point where θ has its pole.
+ Powers (Lucas): Θ^m/τ = τ^{m−1}(1+w)^m, (1+w)^m = Π_{i ∈ bits(m)} (1 + w^{2^i}),  w^{2^i} = w + σ² + σ⁴ + … + σ^{2^i}.
+ Writing (1+w)^m = Σ_j β_{m,j} σ^j gives Θ^m/τ = Σ_j β_{m,j} τ^{m−1−j}, so every pump readout is an F2-combination of the
+ "moments" [y^{-e}] τ^k (|e| ≤ W+4) with coefficients β_{m,j} determined by the binary digits of m alone (independent of A).
+ This separates the problem into (i) the A-independent digit combinatorics β_{m,j} along m = a(2^L−1), and (ii) the moment
+ functionals g ↦ [y^0](g·τ^k), whose joint kernel over k is a divisibility-type condition — the natural place where τ | R_v
+ should reappear. Next: compute the moment kernel exactly and express β_{m,j} for pump m.
