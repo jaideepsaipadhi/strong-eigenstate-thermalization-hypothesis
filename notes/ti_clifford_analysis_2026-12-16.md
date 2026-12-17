@@ -4167,3 +4167,12 @@ deg 32: A = 1+y^{13}+y^{15}, 1+y⁹+y^{15}, …  So the uniserial subfamily is n
  the window bound follows for this member (R_v ≡ 1 excluded by §134.9). Consistent with U = ⟨z⟩ found by pumpw/obs3.
  Proof gap now isolated as a word-combinatorics statement: the readouts λ0∘P_{a(2^L−1)} (a ≥ 1) span the same space as λ0∘(all words)
  on stable states; plus the structural statement that all-word-invisible directions have Φ ∈ F2.
+§135(f) Route to (P2) via the residue theorem
+For κ ∈ F2[y]/τ (τ′ = 1): Tr_{F_{2^N}/F2}(κ·Φ(x)) = Σ_α κ(α)Φ(α) = Σ_α Res_α(κΦ dy/τ) = Res_0 + Res_∞ of κΦ dy/τ, i.e. the
+y^{-1}-coefficients of the Laurent expansions of (κ/τ)Φ at y = 0 and y = ∞. With Φ = y^{-1}g + E(f) and
+[y^0](X·E(f)) = [y^0](X̃·f), X̃[−n] := Σ_{1≤j≤v2(n)} X[2^j − n], every trace functional x ↦ Tr(κΦ(x)) is an explicit pairing
+[y^0](X̃_κ f + Y_κ g), with (X̃_κ, Y_κ) built from the expansions of κ/τ at 0 and ∞.
+(P2) ⟺ for every κ with Tr_{F/F2}(κ) = 0, the pair (X̃_κ, Y_κ) lies in the span of the descent orbit O of (1, 0) (modulo
+pairs vanishing on stable states). Since O is closed under T0*, T1* and Φ∘T0 = ρΦ gives Tr(κΦ∘T0) = Tr(κ^2…) (Frobenius
+twist of κ), it suffices to show ONE κ with Tr κ = 0 generating the trace-zero hyperplane under κ ↦ κ² lies in span O —
+for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any κ outside the next submodule works.
