@@ -2396,3 +2396,21 @@ So (G′) ⟺ the Frobenius-semilinear operator Λ∘N has stable rank ≥ |Δ| 
 - **Viable routes.**
   1. A random-matrix-type corank bound for circuit ensembles. Existence suffices for C8: Pr(corank ≥ k) ≤ 2^{−ck}.
   2. A designed family where N is congruent mod a high power of y to a matrix with an explicit unit-root crystal (e.g. N ≡ N0 constant invertible mod y^K).
+
+**§108.2 The corank is a bounded local defect.**
+- **Distribution (toric Hasse–Witt corank).**
+
+| depth | circuits | mean \\|Δ\\| | mean corank | max corank | max ratio |
+|---|---|---|---|---|---|
+| 32 | 60 | ≈ 70 | 3.9 | 16 | ≈ 0.25 |
+| 64 | 25 | 138 | 3.9 | 12 | 0.089 |
+
+  The corank is always even. Its distribution does not change with depth while |Δ| doubles, so it is not proportional to the size of the curve. Heuristically this gives (G′): m′ ≥ (|Δ| − O(1))/2.
+- **Not explained by:** gcd(c1, c3) (no relation); the repeated part of Res_t(χ, χ_t) (in char 2 it is always a perfect square, so useless); R = det(I+M) (squarefree by selection).
+- **Fibre over y = 1.** χ(t,1) is either (t²+t+1)² or the irreducible quartic t⁴+t³+t²+t+1.
+  - (t²+t+1)² fibres skew to large coranks: 0×5, 2, 6×6, 8, 12, 14.
+  - Quartic fibres skew small: 0×8, 2, 2, 4, 4, 8, 8, 10.
+
+  So y = 1 contributes but does not determine the corank.
+- **Conjecture 108.2.** corank = Σ over places P of bounded degree of a local defect δ_P(fibre type of χ at P), each δ_P even and O(1). If true, (G′) is a theorem for every family with |Δ| → ∞, since the defect is bounded by the number of low-degree places with special fibres.
+- **Next test.** Compute fibre types over the F4-points and the degree-2 and 3 places, and fit the corank as a sum.
