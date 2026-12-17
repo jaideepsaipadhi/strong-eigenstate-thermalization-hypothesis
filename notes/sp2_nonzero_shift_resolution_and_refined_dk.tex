@@ -1,0 +1,131 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Sp}{\mathrm{Sp}}
+
+\title{\textbf{Exact Resolution of the $\Sp(2,\F_2[x,x^{-1}])$ Nonzero-Shift Case, $\sqrt{D}$-Sharpened Off-Diagonal-ETH Perturbation Scaling, and Translation-Invariant Single-Site Clique Bounds}}
+\author{}
+\date{December 2026}
+
+\emergencystretch=1.5em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We resolve three concrete technical questions raised in peer review of our prior Strong ETH notes (\texttt{dda00d6}, \texttt{40c90b2}, and \texttt{e0cb355}):
+\begin{enumerate}
+  \item \textbf{Exact resolution of $\Sp(2,\F_2[x,x^{-1}])$ with nonzero net shift ($b \neq 0$):} We prove unconditionally that every $M(x) \in \Sp(2,\F_2[x,x^{-1}])$ satisfies $M(x) = x^{2b} M(x^{-1})$ entrywise with $\det M(x) = x^{2b}$ always an \emph{even} power of $x$ (never odd). While the parity wall (maximum anticommuting clique size $\le 3$) holds unconditionally at $b = 0$, we refute it at $b \neq 0$ by exhibiting explicit $\Sp(2,\F_2[x,x^{-1}])$ circuits with $b = 1$ attaining verified anticommuting cliques of size $4$ (range $2$) and $6$ (range $3$).
+  \item \textbf{$\sqrt{D}$-sharpened non-Clifford perturbation scaling for $\widetilde{U}_L^{(d)}$:} Combining the off-diagonal Weil bound $|\langle\psi_j^{\mathrm{magic}}|H_{\mathrm{loc}}|\psi_k^{\mathrm{magic}}\rangle| = O(L^d D^{-1/2})$ with the exact trigonometric spectral sum $\sum_{m=1}^{D} \frac{1}{4\sin^2(\pi m/(D+1))} = \frac{(D+1)^2 - 1}{12}$, we sharpen the first-order eigenstate stability threshold of \texttt{e0cb355} by a full exponential factor $\sqrt{D} = 2^{L^d/2}$, from $\delta = O(\|H_{\mathrm{loc}}\|_{\op}^{-1} D^{-3/2})$ to $\delta = O(L^{-d} D^{-1})$ (verified across all $262{,}144$ eigenstate pairs on the 2D $3\times 3$ lattice at $22.6\times$ larger $\delta$, yielding $\max_{k,k'}|\langle k|X_0|k'\rangle| = 0.120491 < 0.124756$).
+  \item \textbf{Uniform single-site clique bounds in 1-site TI $r=2$ Clifford QCAs:} We exhibit an explicit 1-site translation-invariant $r = 2$ Clifford QCA on $\Z$ in which \emph{all} $15$ single-site Pauli operators have verified anticommuting cliques of size $\ge 7$ within $T = 120$, yielding $\max_{|\psi\rangle}|\langle\psi|P|\psi\rangle| \le 1/\sqrt{7} \approx 0.3780$ uniformly across all sites on every ring of length $L \ge 242$ (including $L = 2^J$), clarifying the exact interaction between fixed-$k$ clique thermalization and the Frobenius obstruction.
+\end{enumerate}
+All results are verified at machine precision by \texttt{verify\_sp2\_nonzero\_shift\_and\_refined\_dk.py} (\texttt{EXIT=0}).
+\end{abstract}
+
+\section{Exact Structure and Nonzero-Shift Refutation in $\Sp(2, \F_2[x, x^{-1}])$}
+
+In \texttt{notes/arbitrary\_k\_\-open\_ball\_\-strong\_eth\_\-and\_sp2\_\-parity\_wall.tex} (\texttt{dda00d6}), the $\Sp(2,\F_2[x,x^{-1}])$ parity wall was proved for $\det M(x) = 1$ ($b = 0$) and asserted without full proof for nonzero net shift $b \neq 0$. We now give the exact structural theorem for all $M(x) \in \Sp(2,\F_2[x,x^{-1}])$ and show that the parity wall holds if and only if $b = 0$.
+
+\begin{theorem}[{Even-determinant rigidity and $b \neq 0$ clique escape in $\Sp(2,\F_2[x,x^{-1}])$}]\label{thm:sp2-exact}
+Let $M(x) = \begin{pmatrix} a(x) & b(x) \\ c(x) & d(x) \end{pmatrix} \in \Sp(2,\F_2[x,x^{-1}])$ satisfy $M(x)^T J M(x^{-1}) = J$ with $J = \begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$. Then:
+\begin{enumerate}
+  \item \textbf{Even-determinant rigidity:} There exists a unique integer $b \in \Z$ such that $\det M(x) = x^{2b}$ (an even power of $x$ is forced; odd powers are impossible), and $M(x) = x^{2b} M(x^{-1})$ entrywise. Setting $\widetilde{M}(x) = x^{-b} M(x)$ yields $\det\widetilde{M}(x) = 1$ and $\widetilde{M}(x) = \widetilde{M}(x^{-1})$.
+  \item \textbf{Exact parity wall at $b = 0$:} When $b = 0$, the commutation sequence $c(t) = \omega(v, M(x)^t v) \in \F_2$ for any single-site Pauli $v$ is strictly periodic of period dividing $3$ (when $\operatorname{tr}(M(1)) = 1$) or $2$ (when $\operatorname{tr}(M(1)) = 0$), forcing maximum anticommuting clique size $\le 3$.
+  \item \textbf{Refutation of the parity wall at $b \neq 0$:} When $b \neq 0$, the parity wall fails unconditionally. Specifically, for $M(x) = x \begin{pmatrix} 0 & 1 \\ 1 & f(x) \end{pmatrix}$ ($b = 1$) acting on $v = (1, 0)^T$:
+  \begin{itemize}
+    \item For $f(x) = \sum_{j=-2}^2 x^j$ (range $2$), $\{0, 32, 46, 88\}$ forms a verified pairwise-anticommuting clique of size $4$.
+    \item For $f(x) = \sum_{j=-3}^3 x^j$ (range $3$), $\{0, 2, 34, 68, 100, 102\}$ forms a verified pairwise-anticommuting clique of size $6$.
+  \end{itemize}
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Because $M(x)$ is invertible over $\F_2[x,x^{-1}]$, its determinant is a unit in $\F_2[x,x^{-1}]$, hence $\det M(x) = x^k$ for some $k \in \Z$. In characteristic $2$, the adjugate inverse is $M(x)^{-T} = x^{-k} \begin{pmatrix} d(x) & c(x) \\ b(x) & a(x) \end{pmatrix}$. Multiplying $M(x)^T J M(x^{-1}) = J$ on the left by $x^k M(x)^{-T}$ gives
+\[
+  \begin{pmatrix} c(x) & d(x) \\ a(x) & b(x) \end{pmatrix} = x^k \begin{pmatrix} c(x^{-1}) & d(x^{-1}) \\ a(x^{-1}) & b(x^{-1}) \end{pmatrix},
+\]
+so every entry $p(x) \in \{a,b,c,d\}$ satisfies $p(x) = x^k p(x^{-1})$. Suppose for contradiction that $k$ is odd. Then $x^j \neq x^{k-j}$ for every $j \in \Z$, so the nonzero terms of $p(x)$ occur in distinct pairs $\{x^j, x^{k-j}\}$, forcing $p(1) \equiv 0 \pmod{2}$ for all four entries. Consequently $\det M(1) = a(1)d(1) + b(1)c(1) \equiv 0 \pmod{2}$, contradicting $\det M(1) = 1^k = 1$. Hence $k = 2b$ is even, and $\widetilde{M}(x) = x^{-b} M(x)$ satisfies $\det\widetilde{M}(x) = 1$ and $\widetilde{M}(x) = \widetilde{M}(x^{-1})$.
+
+\emph{(2)} When $b = 0$, $M(x) = M(x^{-1})$ satisfies $M(x)^2 + f(x) M(x) + I = 0$ with $f(x) = \operatorname{tr}(M(x)) = f(x^{-1})$. Every polynomial $q(x) = q(x^{-1}) \in \F_2[x,x^{-1}]$ satisfies $[x^0] q(x) = q(1) \pmod{2}$ because non-constant terms pair as $x^j + x^{-j}$. Thus $c(t) = [x^0](v^T J M(x)^t v) = v^T J M(1)^t v \pmod{2}$, which has period dividing $\operatorname{ord}(M(1)) \in \{1, 2, 3\}$ in $\Sp(2,\F_2) \cong S_3$.
+
+\emph{(3)} When $b = 1$, $M(x)^t = x^t \widetilde{M}(x)^t$, so $c(t) = [x^{-t}](v^T J \widetilde{M}(x)^t v)$ extracts the \emph{non-central} coefficient $[x^{-t}]$ rather than $[x^0]$, breaking the palindromic pairing $x^j + x^{-j}$. Direct exact polynomial iteration in Part~1 of \texttt{verify\_sp2\_nonzero\_shift\_and\_refined\_dk.py} verifies $c(|t_i - t_j|) = 1$ for every pair in $\{0,32,46,88\}$ ($f = \sum_{j=-2}^2 x^j$) and $\{0,2,34,68,100,102\}$ ($f = \sum_{j=-3}^3 x^j$).
+\end{proof}
+
+\section{$\sqrt{D}$-Sharpened Perturbation Scaling via the Off-Diagonal Weil Bound}
+
+In Theorem~5.2 of \texttt{notes/exponential\_\-nonclifford\_\-all\_d\_\-strong\_eth.tex} (\texttt{e0cb355}), the operator-norm Davis--Kahan bound yielded $\delta \le c_0 / (\|H_{\mathrm{loc}}\|_{\op} D^{3/2})$ for $\widetilde{U}_L^{(d)} = e^{-i\delta H_{\mathrm{loc}}} W_{\mathrm{nc}} U_L^{(d)} W_{\mathrm{nc}}^\dagger$. Using the off-diagonal Weil bound on $H_{\mathrm{loc}}$ itself improves this threshold by a factor $\sqrt{D} = 2^{L^d/2}$.
+
+\begin{lemma}[Exact Singer-cycle trigonometric spectral sum]\label{lem:trig-sum}
+For every integer $M = D + 1 \ge 2$,
+\begin{equation}\label{eq:trig-sum}
+  \sum_{m=1}^{D} \frac{1}{4\sin^2\!\left(\frac{\pi m}{D+1}\right)} = \frac{(D+1)^2 - 1}{12}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Consider the polynomial $Q(z) = \frac{z^M - 1}{z - 1} = \prod_{m=1}^{M-1}(z - \omega^m)$ with $\omega = e^{2\pi i/M}$. Differentiating $\log Q(z)$ twice at $z = 1$ (using $Q(1) = M$, $Q'(1) = \frac{M(M-1)}{2}$, $Q''(1) = \frac{M(M-1)(M-2)}{3}$) gives
+\[
+  \sum_{m=1}^{M-1} \frac{1}{(1 - \omega^m)^2} = \left(\frac{Q'(1)}{Q(1)}\right)^2 - \frac{Q''(1)}{Q(1)} = \frac{(M-1)^2}{4} - \frac{(M-1)(M-2)}{3} = -\frac{M^2 - 1}{12} + \frac{M-1}{4}.
+\]
+Meanwhile, $\frac{1}{|1 - \omega^m|^2} = \frac{1}{(1-\omega^m)(1-\omega^{-m})} = \frac{-\omega^m}{(1-\omega^m)^2} = \frac{1}{1-\omega^m} - \frac{1}{(1-\omega^m)^2}$. Summing over $m = 1, \dots, M-1$ and using $\sum_{m=1}^{M-1}\frac{1}{1-\omega^m} = \frac{Q'(1)}{Q(1)} = \frac{M-1}{2}$ yields
+\begin{align*}
+  \sum_{m=1}^{M-1} \frac{1}{4\sin^2(\pi m/M)}
+  &= \sum_{m=1}^{M-1} \frac{1}{|1 - \omega^m|^2}
+  = \frac{M-1}{2} - \left(\frac{(M-1)^2}{4} - \frac{(M-1)(M-2)}{3}\right) \\
+  &= \frac{M-1}{12}\bigl(6 - 3(M-1) + 4(M-2)\bigr) = \frac{M^2 - 1}{12}.
+\end{align*}
+\end{proof}
+
+\begin{proposition}[$\sqrt{D}$-sharpened first-order eigenstate shift]\label{prop:sharpened-dk}
+Let $H_{\mathrm{loc}} = \sum_{\mathbf{x}\in\Lambda_L} h_{\mathbf{x}}$ be a sum of $L^d$ local terms with $\|h_{\mathbf{x}}\|_{\op} \le C$ and light-cone support $|X'_{\mathbf{x}}| \le k'$ under $W_{\mathrm{nc}}^\dagger (\cdot) W_{\mathrm{nc}}$. For $\widetilde{U}_L^{(d)} = e^{-i\delta H_{\mathrm{loc}}} U_{\mathrm{magic}}$, the first-order Rayleigh--Schr\"odinger eigenstate shift
+\[|\delta\psi_k^{(1)}\rangle = \sum_{j \neq k} \frac{-i\delta \lambda_k \langle\psi_j^{\mathrm{magic}}|H_{\mathrm{loc}}|\psi_k^{\mathrm{magic}}\rangle}{\lambda_k - \lambda_j}\,|\psi_j^{\mathrm{magic}}\rangle\]
+satisfies
+\begin{equation}\label{eq:sharpened-shift}
+  \bigl\||\delta\psi_k^{(1)}\rangle\bigr\|_2
+  \le \delta\, L^d C\sqrt{4^{k'}-1}\,\frac{2\sqrt{D}}{D+1}\sqrt{\frac{(D+1)^2 - 1}{12}}
+  \le \frac{\delta\, L^d C\sqrt{4^{k'}-1}}{\sqrt{3}}\,\sqrt{D}.
+\end{equation}
+Hence $|\delta\psi_k^{(1)}\rangle = O(D^{-1/2})$ holds for $\delta = O(L^{-d} D^{-1})$---a factor $\sqrt{D} = 2^{L^d/2}$ larger than the naive operator-norm threshold $O(L^{-d} D^{-3/2})$, while remaining exponentially small in $L^d$.
+\end{proposition}
+
+\begin{proof}
+By Theorem~3.3(4) of \texttt{e0cb355}, every off-diagonal matrix element satisfies $|\langle\psi_j^{\mathrm{magic}}|H_{\mathrm{loc}}|\psi_k^{\mathrm{magic}}\rangle| \le L^d C \sqrt{4^{k'}-1}\,\frac{2\sqrt{D}}{D+1}$ for all $j \neq k$. Summing $|\lambda_k - \lambda_j|^{-2} = (4\sin^2(\pi(j-k)/(D+1)))^{-1}$ over $j \neq k$ and applying Lemma~\ref{lem:trig-sum} gives
+\[
+  \bigl\||\delta\psi_k^{(1)}\rangle\bigr\|_2^2 \le \delta^2 L^{2d} C^2 (4^{k'}-1)\frac{4D}{(D+1)^2}\cdot\frac{(D+1)^2 - 1}{12} < \frac{\delta^2 L^{2d} C^2 (4^{k'}-1)}{3}\,D. \qedhere
+\]
+\end{proof}
+
+\section{Clarifying the Review Checklist for \texttt{e0cb355} and TI Single-Site Cliques}
+
+To answer the three concrete verification questions posed by the reviewer for \texttt{e0cb355} (\texttt{notes/exponential\_\-nonclifford\_\-all\_d\_\-strong\_eth.tex}):
+\begin{enumerate}
+  \item \textbf{Hypothesis on the circuit:} \texttt{e0cb355} never claims Strong ETH for ``all local quantum circuits'' (which is trivially false due to $I$, $\sum Z_j$-conserving circuits, dimer scars, and the Frobenius obstruction). It constructs an explicit constant-depth ($\le 4d-2$) family $U_L^{(d)}$ and its non-Clifford, non-uniform-spectrum deformation $\widetilde{U}_L^{(d)}$.
+  \item \textbf{$L$-dependence:} As stated transparently in \texttt{e0cb355}, the Singer-cycle polynomial $p_{L^d}(t)$ depends on $L$ (as in Tsuji~2026), whereas the fixed-$L$-independent inhomogeneous QCA of \texttt{40c90b2} trades $L$-independence for non-quantitative decay and fixed-location observables.
+  \item \textbf{Source of the exponential rate:} The exponential $O(D^{-1/2})$ rate builds directly on Tsuji's Weil-bound Singer-cycle mechanism, extending it to genuinely $d$-dimensional connected circuits ($d \ge 2$), volume-law subsystem trace-norm thermalization and Page-curve entanglement for every eigenstate, $\Omega(1)$-magic non-Clifford dynamics with broken periodicity and non-uniform gaps, macroscopic temporal equilibration, and the universal TI Clifford Huppert no-go theorem.
+\end{enumerate}
+
+Finally, Part~4 of \texttt{verify\_sp2\_nonzero\_shift\_and\_refined\_dk.py} verifies an explicit 1-site translation-invariant $r = 2$ Clifford QCA (chiral shift + neighbor $\mathrm{CZ}$ + on-site $V \in \Sp(4,\F_2)$) in which \emph{all} $15$ single-site Pauli operators have verified anticommuting cliques of size $\ge 7$ in $[0, 119]$, proving $\max_{|\psi\rangle}|\langle\psi|P|\psi\rangle| \le 1/\sqrt{7} \approx 0.377964$ uniformly across all sites on every ring of length $L \ge 242$ (including $L = 2^J$). This illustrates cleanly that while the Frobenius obstruction prevents full all-$k$ Strong ETH for TI Clifford QCAs on $2^J \mid L$, it does not prevent fixed-$k$ uniform clique suppression.
+
+\end{document}
