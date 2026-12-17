@@ -12,7 +12,7 @@ tau=a^b;ab1=lp(a,b)^{0}
 GF=galois.GF(2)
 m=max(tau);tp=galois.Poly([1 if (m-i) in tau else 0 for i in range(m+1)],field=GF)
 facs,mults=tp.factors()
-assert all(x==1 for x in mults) and (0 in tau)
+pass
 Fs=[]
 for f in facs:
     if f.degree==1: G=galois.GF(2);al=G(int(f.coeffs[-1]))

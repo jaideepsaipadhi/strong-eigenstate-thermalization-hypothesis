@@ -3772,3 +3772,14 @@ The algebra of §132.7–132.8 (Lemma (L)) and §132.9 (dictionary) stand; the C
 Fix to try: choose the family so the boundary fibres are unipotent (θ = 1 over y = 0, ∞, i.e. τ(0) = 0 and τ has no constant…
 which puts a root at y = 0 and breaks D_α ≠ 0), or redo §111 with progressions adapted to the boundary torus (times in 3·2^k·…),
 which needs the pump theory for non-2-power periods.
+
+### §132.12. Unipotent-boundary repair fails; Sp2 route closed
+τ(0) = 0 (θ = 1 over y = 0), e.g. a = 1+y²+y⁶, b = 1+y and a = 1+y³+y⁵+y⁸+y⁹, b = 1+y+y³: certified-thermal strings of width ≤ 4
+rise to 96/255 and 120/255 (vs 12/255 with τ(0)=1), but every single-site Pauli now commutes with ALL its evolutions
+(c(m) ≡ 0 for m ≤ 96), so the window is 0. With τ(0) = 1 the boundary fibre is an F4-torus (period 3, at most 3 pairwise
+anticommuting copies); with τ(0) = 0 it is unipotent and single sites never anticommute. Either way the y = 0 boundary of a
+one-qubit circuit kills the window. Plausible general statement: for r = 1, [y^0]B_m is governed by the 2×2 boundary matrix at
+y = 0 (an element of SL2(F2) of order 1, 2 or 3), which can't support long anticommuting progressions. The Sp2 family is closed
+as a C8 route. What survives as mathematics: Lemma (L), the dictionary §132.9, the residue formula §131.5.
+Lesson for Sp4: the window needs the boundary fibres to be "rich" (dim U = 1 was observed there); the C8 proof must control the
+boundary contribution to the pump functionals, not just the étale classes at finite roots.
