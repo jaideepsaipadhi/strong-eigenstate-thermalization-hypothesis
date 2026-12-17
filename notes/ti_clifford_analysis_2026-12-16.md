@@ -2424,3 +2424,5 @@ The corank is **not** a sum of low-degree fibre-repetition defects. What remains
 - **Observed:** its distribution is independent of depth (mean 3.9 at depths 32 and 64).
 
 (G′) therefore rests on that depth-independence, which is observed but unexplained. Its controlling invariant is not a low-degree-place quantity. Candidates: global p-adic invariants of the F-crystal (N, Λ), e.g. the slopes of its Newton polygon.
+
+**§108.4 det N does not control the corank either (cmarg/detn.py).** Over 60 depth-32 circuits, the repeated-factor degree of det N = c1c2c3 + c1² + c3² correlates loosely with the corank, but corank 0 occurs with repeated degree 12–15 and corank 10 with repeated degree 0. Every simple algebraic invariant tested is excluded: gcd(c1, c3), the t-discriminant, R = det(I+M), fibre repetition at low-degree places, det N. The corank's controlling invariant is a global property of the F-crystal (N, Λ). (G′) stays heuristic: corank distribution independent of depth, mean 3.9.
