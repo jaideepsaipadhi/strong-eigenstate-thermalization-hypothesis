@@ -2599,3 +2599,29 @@ Given L3 and L4, Lemma W yields an eigenvector with ⟨P⟩ ≥ 1/p' (p' = 20, 4
 
 Inputs used: exact finite computations (characteristic polynomial and M^5 expansion via charpoly.py/b0.py; J via layers.c; v(1) ≠ 0 from the hex codes), plus §7 Lemmas 1–2 and Lemma W (§112.1). The ring-sweep numerics are now only a consistency check.
 Not covered: rings that are not dyadic (L = 48 has 5 | N with sign +1 and different dependency structure). The theorem is stated along L = 2^a.
+
+## §113 General non-thermality theorem on dyadic rings (abstracting §112)
+
+The §112 argument uses only the following hypotheses, not the specific circuits.
+
+- **(H1)** M(1) ∈ Sp_{2q}(F2) has odd order ℓ, and every nontrivial power M(1)^r is fixed-point-free on F2^{2q}. This is automatic when ℓ is prime and M(1) is fixed-point-free.
+- **(H2)** M^ℓ = I + z^s C(z) over F2[y^±], with z = y + 1 and C(0) invertible.
+- **(H3)** The local Pauli P (vector v, z-valuation r) generates an isotropic Γ at a dyadic step p = 2^J. That is, Λ^J B_{pn} ≡ 0 for n = 0..2q−1 (§7 Lemma 2).
+
+> **Theorem 113.** Assume (H1)–(H3). Take c ≥ J with s·2^c > r, and put p' = ℓ·2^c. Then on every ring of L = 2^a cells with p' | T and L > s2^c + r, some eigenvector φ of U has ⟨φ|P|φ⟩ ≥ 1/p'. In particular, P is not thermal in every eigenbasis along dyadic rings.
+
+*Proof.* This is §112.4–112.5 with 5 replaced by ℓ.
+1. (H2) and Frobenius give vector period T = ℓ·2^k, where 2^k is minimal with s2^k + r ≥ L.
+2. L4: U^T is a TI Pauli commuting with U, hence trivial by (H1). So Q_T = +P.
+3. L3: G_{p'} ⊂ G_p is abelian by (H3) plus the transfer to rings.
+4. L2: N = T/p' is a power of 2, and the orbit sum has z-valuation L − s2^c + r < L. So the generators are independent and −I ∉ G.
+5. Exact witness: if ℓ ∤ r', use (H1) mod z; if r' = ℓ·2^b·odd with b < c, use the valuation s2^b. So E = 1/p'.
+6. Lemma W (§112.1). ∎
+
+**Combined with §111.** For a circuit satisfying (H1)–(H2) and a local class v:
+- if v ∉ U, then v is thermal in every eigenbasis on all large rings (§111);
+- if v satisfies (H3), then v is non-thermal on dyadic rings (Thm 113).
+
+So the classification is complete on dyadic rings whenever "∉ U" and "(H3)" exhaust the local classes. The remaining gap is classes in U that are not dyadically isotropic. §110 found U = K in 85/86 deep circuits; whether K-membership is equivalent to (H3) still has to be checked.
+
+The certified circuits satisfy (H1) with ℓ = 5 (M(1) has characteristic polynomial Φ5). They satisfy (H2) with s = 2 (depth 24) and s = 1 (depth 48).
