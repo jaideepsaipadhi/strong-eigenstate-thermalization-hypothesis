@@ -3890,3 +3890,11 @@ Species-A-only chains (patterns with per-cell bits ⊆ {x0, z0}) from WIN ALL on
    has ≤ 4 elements and class ↔ (R_v mod τ, boundary bit). So either the x/z ↔ v1/v2 (or M vs Mᵀ) convention between mkM.py and
    the §131.5 formula is off for these members, or "species-A-only" patterns still interact with the partner's U-directions.
 Next: fix the convention by testing all four (v1,v2)/(M,Mᵀ) readings against exact CLASSU membership on single strings.
+
+### §134.5. Convention settled; U_block = {0, z, w, z+w} confirmed via toric Cartier
+A = 1+y+y⁴ (pair with 1+y): 38 A-only pipeline chains (≤ 7 cells). Toric-Cartier classes (as2L form/cls):
+ reading x→v1, z→v2: exactly 4 distinct classes (6 of them class 0) — matches dim U_A = 2;  reading z→v1: 10 classes (wrong).
+So the pipeline/Cartier dictionary is consistent with x→v1. The 10 residue classes of §134.4 come from my R_v mod τ map, which
+correctly detects class ∈ {0, z} (verified repeatedly) but is NOT injective-compatible on nonzero classes (the Frobenius-normalised
+residue is not the full class coordinate). Consequence: the extra direction w must be identified on the Cartier side, not via R_v.
+Plan: take the w-class chains, compute their stable Cartier image, and decide whether w is a boundary class (support over y = 0, ∞).
