@@ -3966,3 +3966,9 @@ descent semigroup ⟨T_0, T_1⟩ (T_d η = C_K(θ^d η), §132.9). U = the large
 with λ0 a cyclic co-vector. Natural route: decompose V over the Frobenius-orbits of the roots of τ (the étale part is
 ⊕_orbits F_{2^d}) and show λ0 is nonzero on each orbit summand; the boundary summands (y = 0, ∞) and z are where λ0 vanishes.
 Open.
+
+### §134.13. dim U along A = y^m + 1 + y (pair with 1+y; partner contributes 1)
+ m = 3: 2;  m = 4, 5, 6: 3;  m = 7, 8: 2;  m = 9, 10: 1.   Class span: 14, 16, 18, 20, then stuck at 21 for m ≥ 8.
+The class span saturating at 21 is the CLASSU basis cap (offsets ≤ 5 / 64-functional limit), so for m ≥ 7 the U count is unreliable
+(truncated class span can drop U-directions). Reliable range m ≤ 6: block contributes 1 (m=3) or 2 (m=4..6) — consistent with
+⟨β0, β∞⟩ modulo z, with one boundary class degenerate at m = 3. Needs CLASSU with a larger cap to go further.
