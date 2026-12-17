@@ -4176,3 +4176,7 @@ y^{-1}-coefficients of the Laurent expansions of (κ/τ)Φ at y = 0 and y = ∞.
 pairs vanishing on stable states). Since O is closed under T0*, T1* and Φ∘T0 = ρΦ gives Tr(κΦ∘T0) = Tr(κ^2…) (Frobenius
 twist of κ), it suffices to show ONE κ with Tr κ = 0 generating the trace-zero hyperplane under κ ↦ κ² lies in span O —
 for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any κ outside the next submodule works.
+§135(g) (P2) in dual form, checked (cmarg/p2.py; τ irreducible deg 10, 300 stable states, all words ≤ 9, readout rank 16):
+ the trace functionals x ↦ Tr(κ·Φ(x)) that lie in the readout span form EXACTLY a hyperplane of κ-space (512 of 1024 incl. 0).
+ In the script's representation Φ carries a factor y^{80}, so the hyperplane is {κ : Tr(κ·y^{-80}) = 0} = the trace-zero hyperplane
+ in true coordinates — precisely what (P2) predicts (the only invisible Φ-value is 1). (P2) holds for this member.
