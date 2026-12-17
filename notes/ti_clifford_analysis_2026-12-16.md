@@ -3598,3 +3598,18 @@ At W=7 one kernel vector k has y·k inside the feature span, and y·k is NOT in 
 could perturb this) the per-root map is not of the form λ_α c0(α) + μ_α c1(α). The congruence route of §131.3 does not apply as hoped.
 State of the Sp2 family: exact structural description (class = linear in norm-form element, essentially root values of (c0,c1) plus one
 boundary bit), strong numerics (shortest zero width 3, 5, ≥7 for deg τ = 5, 9, 13), but no proof of growth yet.
+
+### §131.5. EXACT class formula for the Sp2 Artin–Schreier family (cmarg/as10.py, as11.py)
+Derivation. Use the form q_v·dt∧dy/(yχ) (NOT t·q_v: the log form already carries 1/t); residue along t gives η = q_v dy/(yτ).
+With t = τs (s²+s = 1/τ²) and q_v = c0 + c1 t:  η = (c0/τ) dy/y + s·c1 dy/y.
+Cartier: C(sφ) = sC(φ) + C(φ)/τ (from s = s² + τ^{-2} and C(f²ω) = fC(ω)), C on base log forms decimates exponents, and
+Res_α(Cω) = Res_α(ω)^{1/2}. Tracking the Frobenius-normalised residues lim Res_α(ψ_k)^{2^k} at each root α of τ gives the invariant
+  I_α(v) = c0(α)/D_α + Σ_{n≠0} c1[n] α^n Σ_{j=1}^{v2(n)} D_α^{-2^j},     D_α := α τ′(α),
+and the s-part leaves only the constant coefficient c1[0] (boundary bit).
+Claim: class(v) ∈ ⟨z⟩ ⟺ c1[0] = 0 and I_α(v) = 0 for every root α of τ (squarefree τ).
+Verified, deg τ = 9 (a = 1+y³+y⁵+y⁸+y⁹, b = y+y²), ALL strings width ≤ 5 and ≤ 6 (1023, 4095): zero missed chains; the 2 / 6
+"false zeros" all have the SAME nonzero class, supported on t·τ — that is z. So the formula is exact modulo z, which is exactly the
+chain criterion. This also explains §131.4: I_α is not F_{2^d}-linear in (c0(α), c1(α)) because of the 2-adic digit weights.
+Status: an explicit, essentially proved (rigor: squarefree τ, behaviour at y = 0, ∞) closed form of the chain condition for a whole
+family with (G′) free. Next: (1) check other (a,b); (2) use the cheap formula to compute minimal chain width for large deg τ;
+(3) attack the window bound from I_α directly.
