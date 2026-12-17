@@ -3783,3 +3783,16 @@ y = 0 (an element of SL2(F2) of order 1, 2 or 3), which can't support long antic
 as a C8 route. What survives as mathematics: Lemma (L), the dictionary §132.9, the residue formula §131.5.
 Lesson for Sp4: the window needs the boundary fibres to be "rich" (dim U = 1 was observed there); the C8 proof must control the
 boundary contribution to the pump functionals, not just the étale classes at finite roots.
+
+## 133. Two-sided family: a = A(y²), b = y + y^{-3} (boundary obstruction removed, numerically)
+Motivation (§132.11–12): with M polynomial in y, [y^0] of single-site commutations is M(0)^m, an element of SL2(F2) of order ≤ 3.
+Making b two-sided breaks that. b = y + y^{-1} is ι-symmetric and has universal width-2 chains, e.g. v = (y, 1) (time-reversal, cf. §127).
+Asymmetric b = y + y^{-3}:
+ - single-site commutation sequences look aperiodic to m = 64 (no period-3 or all-zero pattern);
+ - τ = A(y²) + y + y^{-3}, τ′ = 1 + y^{-4} independent of A, D_α = α + α^{-3} independent of A; a ≡ b mod τ;
+   so again chain ⟺ τ | R̃_v with R̃_v := y^S D^{2^J}·I_v A-INDEPENDENT (cmarg/as2L.py with general D_α = Σ_{e odd ∈ τ} α^e);
+ - formula vs toric Cartier, A = 1+y²+y⁶ (τ factors 3, 4, 8), all strings width ≤ 5: no zero classes, no misses, no false zeros;
+ - universal chains (R̃_v ≡ 0): none for width ≤ 7.
+Open for this family: (L′) R̃_v ≢ 0 for all v (the z-adic proof of §132.7–8 must be redone with D = y + y^{-3});
+the span bound (D^{2^J} has degree ~4·2^J ≤ 4W ⇒ span R̃ = O(W), window ≥ N/O(1)); and above all the thermal certificate
+(U = {0, z}): pump times ~2^{3L} are out of reach of direct computation; needs an Sp2 pump/descent implementation.
