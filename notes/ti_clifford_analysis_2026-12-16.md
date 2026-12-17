@@ -2239,3 +2239,30 @@ So "x pumps with parameter k" ⟺ a_k(x) = 1, for an explicit linear functional 
 - **Rank by offset** (classes mod z). Single components: 4. Offset 0 adds 6. Offset 1 adds 13 (depth 24) or 15 (depth 48). Offset 2 adds 3 or 11 and saturates (26 or 36 = m′ − 1). **Offsets ≥ 3 add nothing.** So every long-range cross form β(·,·,s), s ≥ 3, is a combination of the offset-0, 1, 2 forms. An induction on width through new end-to-end directions is impossible; the window is a purely nonlinear phenomenon.
 - **s ↦ β_s.** It is not periodic, not eventually periodic, and satisfies no F2-scalar linear recurrence of order ≤ 8 (tested to s = 120–200). It is not 2-regular via a componentwise linear map either: rank[X|Y] = 2·rank X for both β_{2s} and β_{2s+1}.
 - **Status of C8.** Windows track the random-quadratic-system prediction (m′ − 1)/2 sites. A proof needs a non-degeneracy principle for the chain system that is genuinely nonlinear. Nothing linear is available: the forms saturate by offset 2.
+
+## 104. Decoupling C8: conjugation-dressed circuits and the collision lemma
+
+**Why fixed-circuit Fourier fails.** The chain count at width w is 16^w·2^{−(m′−1)}·Σ_λ bias(Q_λ), and |bias| ≥ 2^{−2w} because rank Q_λ ≤ 4w. This cannot certify zero chains: it is the Chevalley–Warning wall again. Ensemble symmetries (cyclic layer shift, on-site conjugation) only trade v for a correlated string of the same circuit.
+
+**Dressing.** Put M = C·M0·C^{−1}, with C an independent random TI Clifford circuit of depth d (layers: random Sp4(F2) on-site gate plus independent shifts in {−1, 0, 1} for each qubit species). M is a TI local Clifford circuit. Its m′ and U are those of M0, and v is a chain for M ⟺ C^{−1}v is a chain for M0.
+
+**Collision data** (base: depth 24, seed 101, m′ − 1 = 26; 2^16 samples; collisions among projected classes of C·v; uniform ≈ 32; cmarg/pumpw.c BIAS):
+
+| d | v = 1 | v = 5 | v = 21 |
+|---|---|---|---|
+| 1 | 7.75·10^7 | 7.74·10^7 | 8.08·10^6 |
+| 4 | 6.27·10^6 | 6.16·10^6 | 5.37·10^5 |
+| 8 | 3.29·10^5 | 3.27·10^5 | 3.38·10^4 |
+
+The ratio is ≈ 2.0–2.2 per layer, steady: Σ_x p_{v,d}(x)^2 ≈ 2^{−1.07d}. Neither shifts alone (single-qubit strings just translate, and classes are translation-invariant) nor gates alone (saturates at one-cell orbits) mix. It is the combination, where gates mix the species and shifts separate them, that adds ≈ 1 bit per layer.
+
+**Collision Lemma (conjecture).** For every nonzero string v of width ≤ W:
+Σ_x p_{v,d}(x)^2 ≤ K·max(2^{−cd}, 2^{−(m′−1)}),
+with c > 0 and K independent of v and of m′.
+
+**Reduction (proved, given the lemma).**
+- p_{v,d}(U) ≤ 2·(Σ p^2)^{1/2}.
+- So E_C[#chain strings of width ≤ W for C M0 C^{−1}] ≤ 16^W · 2K^{1/2} · 2^{−(m′−1)/2}, once d ≥ (m′ − 1)/c.
+- This is < 1 as soon as m′ ≥ 8W + O(1). Hence some dressed circuit has window ≥ W cells, found by a terminating search.
+
+Therefore **C8 ⇐ (G′) [m′ → ∞ along base depth] + Collision Lemma.** The provable window is about m′/8 cells, against the observed ≈ m′/4: the square-root loss in the L2→point step.

@@ -260,6 +260,35 @@ int main(int argc,char**argv){
     static Vt Lst[200];int nl=0;for(int i=0;i<K;i++)memcpy(Lst[nl++].w,V[i],sizeof(Lst[0]));
     for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int off=3;off<=4;off++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],off);cls((P*)Lst[nl++].w,v);}
     int gdim=spanlist(Lst,nl);fprintf(stderr,"global invariant space dim %d\n",gdim);if(gdim<0)exit(1);if(getenv("DUMP")){FILE*f=fopen(getenv("DUMP"),"w");fprintf(f,"%d\n",kdim);for(int d=0;d<2;d++)for(int j=0;j<kdim;j++)fprintf(f,"%016llx%016llx\n",(unsigned long long)(A[d][j]>>64),(unsigned long long)A[d][j]);fclose(f);exit(0);}pumpprep();break;}
+  if(getenv("BIAS")){int dmax=atoi(getenv("BIAS"));int NS=1<<16;int Wc=16;int nb=4*Wc;
+    FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
+    static C X1b[64],Bb2[64][64];
+    for(int p=0;p<4;p++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[p],0);Vt x;cls((P*)x.w,v);X1b[p]=reduce(&x);}
+    for(int p=4;p<nb;p++)X1b[p]=X1b[p&3];
+    for(int a=0;a<4;a++)for(int q=0;q<nb;q++){if(q<=a)continue;P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[q&3],q>>2);Vt x;cls((P*)x.w,v);Bb2[a][q]=reduce(&x)^X1b[a]^X1b[q];}
+    #define PROJ(v) ({uint64_t _r=0;for(int _i=0;_i<F.n;_i++)if(par(F.r[_i]&(v)))_r|=1ULL<<_i;_r;})
+    static uint64_t X1p[4],Bo[4][64]; // Bo[a][4*off+b] = cross(a at 0, b at off)
+    for(int a=0;a<4;a++){X1p[a]=PROJ(X1b[a]);for(int q=0;q<nb;q++)Bo[a][q]=(q>a)?PROJ(Bb2[a][q]):0;}
+    uint64_t*smp=malloc(8*(size_t)NS);
+    int vlist[3]={1,0x5,0x21};
+    for(int vi=0;vi<3;vi++){printf("v = %x:",vlist[vi]);
+     for(int d=1;d<=dmax;d++){
+      for(int sI=0;sI<NS;sI++){ // v as 4 component masks over cells, offset 24
+        uint64_t comp[4]={0,0,0,0};int code=vlist[vi];for(int c=0;c<2;c++){int b=(code>>(4*c))&15;for(int a=0;a<4;a++)if(b>>a&1)comp[a]|=1ULL<<(24+c);}
+        for(int l=0;l<d;l++){int A[4][4];if(getenv("NOGATE")){for(int i=0;i<4;i++)for(int j=0;j<4;j++)A[i][j]=(i==j);}else randsp(A);uint64_t w[4];for(int a=0;a<4;a++){w[a]=0;for(int b=0;b<4;b++)if(A[a][b])w[a]^=comp[b];}
+          int ov=0;for(int q=0;q<2;q++){int sh=getenv("NOSHIFT")?0:(int)(rnd()%3)-1;for(int cp=q;cp<4;cp+=2)w[cp]=sh>0?w[cp]<<1:sh<0?w[cp]>>1:w[cp];}
+          for(int a=0;a<4;a++)comp[a]=w[a];}
+        // list bits: (cell, comp)
+        int pos[64],cm[64],n=0;uint64_t all=comp[0]|comp[1]|comp[2]|comp[3];int lo=all?__builtin_ctzll(all):0;
+        for(int c=0;c<64;c++)for(int a=0;a<4;a++)if(comp[a]>>c&1){pos[n]=c-lo;cm[n]=a;n++;}
+        uint64_t x=0;for(int i=0;i<n;i++){x^=X1p[cm[i]];for(int j=i+1;j<n;j++){int a=cm[i],b=cm[j],o=pos[j]-pos[i];if(o==0&&b<a){int t=a;a=b;b=t;}if(4*o+b<nb)x^=Bo[a][4*o+b];else{x=~0ULL;break;}}}
+        smp[sI]=x;}
+      // collision count
+      qsort(smp,NS,8,(int(*)(const void*,const void*))({int f(const void*a,const void*b){uint64_t u=*(uint64_t*)a,v=*(uint64_t*)b;return u<v?-1:u>v;}f;}));
+      long col=0,run=1;for(int i=1;i<NS;i++){if(smp[i]==smp[i-1])run++;else{col+=run*(run-1)/2;run=1;}}col+=run*(run-1)/2;
+      printf("  d=%d:%ld",d,col);fflush(stdout);}
+     printf("   (uniform on 2^26 classes: ~32)\n");}
+    return 0;}
   if(getenv("BETAS")){int S=atoi(getenv("BETAS"));
     FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
     static C X1[4];for(int a=0;a<4;a++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);Vt x;cls((P*)x.w,v);X1[a]=reduce(&x);}
