@@ -3211,3 +3211,27 @@ because Tr(x^{√q}) = Tr(x). So on a torus direction, s(d) = ψ(c·h) with h = 
 - *Subfield non-concentration:* for single-block families (L prime with 2 primitive, or L = 3^j), H ⊂ T_1 meets F_{√q} trivially. Other subfields F_{2^m} with m | n and m ∤ n/2 meet T_1 in a subtorus of size ≤ 2^{n/6} + 1 (L = 3^j). This is fine once |H| ≥ q^{1/6+} and is otherwise a checkable condition.
 
 **Weakened conditional theorem (W).** Take a single-block family. Suppose the top block carries a torus eigenvalue α seen by the observable, with ord(α^{T_low}) ≥ q^{1/2+δ}. Then Strong ETH holds (all matrix elements). If only ord ≥ q^{C/log log q}, the same conclusion holds modulo a mixed-sum estimate for high-order twists over subgroups of F_{2^n}.
+
+### §124.1 Twist problem removed: the moment method needs only untwisted sums
+
+**Moment bound, redone (§120 lemma).** For every θ and k,
+  ||Ō_θ||^{2k} ≤ D'·E_k/T^{2k},  with E_k = |W|^{−1} Σ_χ |Ŝ(χ)|^{2k},  Ŝ(χ) = Σ_t ψ(χ(M^t v)).
+- The phases e(θt) are bounded in absolute value inside the trace, so **no multiplicative twists ever enter**. Only additive-character sums over the orbit appear.
+- Parseval gives E_k ≤ T^{2k}/|W| + (μT)^{2k−2}·T, where μ := max_{χ≠0} |Ŝ(χ)|/T.
+- Take k ≍ log D' / log(1/μ). Then ||Ō_θ|| ≲ μ^{1/4} + (D'/|W|)^{1/2k}. **So μ → 0 suffices, at any rate, uniformly in θ (all matrix elements).**
+
+**Dealing with characters that see small structure.** Characters supported on the lower blocks (periods T_low) have |Ŝ| ≍ T. Block factorisation plus a coset split gives Ō_θ = avg_r (Q_{low,r} ⊗ Ō^{(r)}_{top}). Apply the moment bound to each coset orbit α^r·⟨α^{T_low}⟩.
+
+**Several eigen-directions inside the top block.**
+- Eigen-blocks for distinct Hermitian-symplectic eigenvalue pairs are ω-orthogonal, so the top-block Pauli algebra factors again. The same coset trick isolates one eigen-block, at the cost of the gcd with the others' periods.
+- Two collapses keep the sums single-term:
+  - (i) roots of χ(t, ζ) in F_{q^d} that are conjugate under the q-Frobenius are linked by x ↦ x^{q^i}, and Tr(c x^{q^i}) = Tr(c^{q^{−i}} x);
+  - (ii) torus eigenvalues are self-paired (§124(a)).
+- So the orbit sum on one eigen-block is Σ_{h ∈ coset of H} ψ(c·h) with H cyclic.
+
+**Weakest form of the hypothesis so far.**
+> **(W')** Along infinitely many L of a single-block family (L prime with 2 primitive, or L = p^j), M(ζ_L) has a torus eigenvalue α on whose eigen-block v has a nonzero component, such that H := ⟨α^{g}⟩ satisfies |H| > q^{C/log log q} and H is not largely contained in a multiplicative shift of a proper subfield. Here g = gcd(ord α, T_rest), and T_rest is the lcm of the periods of all other eigen-blocks and lower blocks.
+
+Given (W'), Bourgain–Glibichuk gives μ → 0 on that block, so ||Ō_θ|| → 0. **Strong ETH (every eigenbasis, all matrix elements) along that family.**
+
+**Gap to unconditional.** Proven: ord α ≥ 2^{δ(log n)^2} (Voloch). Needed: |⟨α^g⟩| ≥ 2^{Cn/log n}. Data: ord α = 2^{n/2} + 1 (full torus) at every L tested, with g small (e.g. gcd(1228955, 63) = 1 at L = 27).
