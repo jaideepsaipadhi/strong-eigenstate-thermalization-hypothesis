@@ -4049,3 +4049,9 @@ roots are explicit: for h = h_e(y²) + y·h_o(y²), h ≡ (Λh + S·h_o)² (mod 
 ρ(h) = Λh + S·Λ(y^{-1}h_odd-part). Goal: find a linear invariant Φ(f, g) (mod τ) with Φ∘T_d ≡ ρ∘Φ for d = 0, 1; then the finite
 (root) part of the class is Φ mod τ, chain ⟺ Φ ≡ 0 (recovering τ | R_v), and U = ⟨z⟩ reduces to showing the readout [y^0]f
 separates the Φ-classes — a statement about one explicit semilinear map ρ on F2[y]/τ. Not yet found Φ.
+
+### §134.21. R_v is not the equivariant invariant (cmarg/phi.py)
+Tested Φ(f, g) := y^{-1}g + E(f) (the §134 chain polynomial) for Φ∘T_d ≡ ρ∘Φ (mod τ), A = 1+y+y⁴ (τ irreducible, deg 10):
+holds 1/200; not even up to a constant multiplier in F_{2^10} (60/60 distinct ratios). So R_v detects the zero class but does not
+intertwine the descent with inverse Frobenius; the correct equivariant coordinate is still to be found (likely Φ must use the
+2-adic weights differently, e.g. a Frobenius-normalised limit Σ_j ρ^{-j}(…) rather than a finite polynomial).
