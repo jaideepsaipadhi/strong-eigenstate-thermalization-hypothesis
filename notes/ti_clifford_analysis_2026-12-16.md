@@ -4180,3 +4180,10 @@ for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any
  the trace functionals x ↦ Tr(κ·Φ(x)) that lie in the readout span form EXACTLY a hyperplane of κ-space (512 of 1024 incl. 0).
  In the script's representation Φ carries a factor y^{80}, so the hyperplane is {κ : Tr(κ·y^{-80}) = 0} = the trace-zero hyperplane
  in true coordinates — precisely what (P2) predicts (the only invisible Φ-value is 1). (P2) holds for this member.
+§135(h) Words whose readout IS a trace functional (cmarg/p2b.py; τ irreducible deg 10, stable states)
+ 294 of the 1023 words of length ≤ 9 have readout λ0∘P_w = Tr(κ_w·Φ) exactly on stable states (e.g. w = 0101, 0111, 00011, 00101 …;
+ the extra non-Φ coordinate is killed by these words). The κ_w span a 9-dimensional space = the trace-zero hyperplane.
+ This is a CONSTRUCTIVE certificate of (P2) for this member: every κ with Tr κ = 0 is a combination of κ_w's, so every all-word-
+ invisible state has Tr(κΦ) = 0 for all trace-zero κ, i.e. Φ ∈ F2.
+ No word with 0 ones factors; 1/45 with one '1'; roughly 1/3–1/2 of words with ≥ 2 ones. Mechanism (which words kill the extra
+ coordinate) not yet understood — that is the remaining step for a general-N proof of (P2).
