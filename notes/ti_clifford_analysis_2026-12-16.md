@@ -3590,3 +3590,11 @@ Next: determine L_α exactly (fit the 8-dim class from the 18-dim root data), ch
 (class_α = λ_α c0(α) + μ_α c1(α)); if so, chain ⟹ c0 + κ c1 ≡ 0 mod τ (κ = μ/λ), a single polynomial congruence of degree
 ~2w + deg a, which forces 2w + deg(a)+deg(b) ≳ deg τ ⇒ window ≳ (deg τ − deg a − deg b)/2: C8 for this family once a,b are chosen
 with deg τ ≫ deg a + deg b — impossible since τ = a + b! ⇒ need the bound to use the extension-field structure, not degree. To check.
+
+### §131.4. Is the root map F_{2^d}-linear? (cmarg/as9.py) — evidence NO
+Features (g mod τ, c1 mod τ) ∈ (F2[y]/τ)² (dim 18). Strings of width ≤ 5 / ≤ 7 span only 12 / 14 of the 18 dims; joint rank with class
+13 / 15 (the one boundary bit). Kernel (class-0 combinations inside the span): dim 4 / 6. F_{2^d}-linearity ⟺ kernel closed under ×y mod τ.
+At W=7 one kernel vector k has y·k inside the feature span, and y·k is NOT in the kernel. So (modulo the unidentified boundary bit, which
+could perturb this) the per-root map is not of the form λ_α c0(α) + μ_α c1(α). The congruence route of §131.3 does not apply as hoped.
+State of the Sp2 family: exact structural description (class = linear in norm-form element, essentially root values of (c0,c1) plus one
+boundary bit), strong numerics (shortest zero width 3, 5, ≥7 for deg τ = 5, 9, 13), but no proof of growth yet.
