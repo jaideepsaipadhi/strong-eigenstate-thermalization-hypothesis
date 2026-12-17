@@ -2544,3 +2544,34 @@ Note that M(1) ∈ Sp4(F2) ≅ S6 has order 5, so it acts on F2^4 as multiplicat
 - (L2) For N a power of 2, the vectors M^{p'm}v (m < N) are independent. Equivalently, the (t − 1)-part of the annihilator of v is all of (t − 1)^N.
 
 Non-dyadic rings (L = 48) behave differently: there 5 | N with sign +1. They need a separate treatment.
+
+### §112.4 L1 and L2 proved (both certified circuits, every 2^a ring)
+
+Notation: ring of L = 2^a cells, z = y + 1, so F2[y^±]/(y^L − 1) = F2[z]/(z^L), a local ring. Tools: charpoly.py, b0.py.
+
+**Data (exact).**
+- Both circuits: χ(t; y=1) = Φ5(t) and M(1)^5 = I. So M(1) is fixed-point-free of order 5.
+- Depth 24: c_i'(1) = 0 for every coefficient of χ. Also M^5 = I + z^2 C(z) with C(0) invertible (rank 4).
+- Depth 48: M^5 = I + z C(z) with C(0) = I.
+Write s = 2 (depth 24) or s = 1 (depth 48).
+
+**L1.** Lemma 1 (Frobenius) gives Σ c_i(y^{L/s}) M^{iL/s} = 0.
+- Put y^{L/s} = 1 + u. For s = 1, u = 0 on the ring. For s = 2, u^2 = y^L + 1 = 0 on the ring, and c_i(1+u) = c_i(1) + u·c_i'(1) = c_i(1) because c_i'(1) = 0.
+- So Φ5(M^{L/s}) = 0 on the ring. ∎
+- (A direct route: M^5 = I + z^s C, so M^{5L/s} = I + z^L C^{L/s} = I.)
+
+**Period.** Let v have z-valuation r (r = 0 for all four chains: v(1) ≠ 0, checked from the hex codes).
+- v(1) ≠ 0 and M(1) is fixed-point-free of order 5, so 5 | T.
+- (I + z^s C)^{2^k} = I + z^{s2^k} C^{2^k} by Frobenius, since I and C commute. So the vector period is T = 5 · 2^k, where 2^k is minimal with s2^k + r ≥ L.
+- This gives T = 5L/2 (depth 24) and T = 5L (depth 48), matching the tableau.
+
+**L2.** Take p' = 5·2^c with p' | T, X = M^{p'}, N = T/p' (a power of 2).
+- F2[t]/(t^N − 1) = F2[t]/((t − 1)^N) is local. So the dependency ideal K is nonzero iff it contains (t − 1)^{N−1} = Σ_{m<N} t^m, i.e. iff S = Σ_{m<N} X^m v = (1 + X)^{N−1} v vanishes.
+- Now 1 + X = z^{s2^c} C^{2^c}, so S = z^{s2^c(N−1)} C^{2^c(N−1)} v.
+- C(0) is invertible, so S has z-valuation exactly s2^c(N−1) + r = L − s2^c + r < L once r < s2^c. So S ≠ 0, K = 0, the generators are independent, and −I ∉ G. ∎
+
+**What remains for the sharpness theorem on 2^a rings.**
+- (L3) G_{p'} is abelian: ω(v, X^m v) = 0 on the ring for all m. This is checked numerically for L ≤ 256 but not proved.
+- (L4) Return sign Q_T = +P. This is observed. If it failed, the repeated vector would put −I into G.
+
+Given L3 and L4, Lemma W yields an eigenvector with ⟨P⟩ ≥ 1/p' (p' = 20, 40, 40, 160) on every 2^a ring, uniformly in L. Hence the 13/15/17-site chains are non-thermal, and the 12/14/16-site windows are sharp on dyadic rings.
