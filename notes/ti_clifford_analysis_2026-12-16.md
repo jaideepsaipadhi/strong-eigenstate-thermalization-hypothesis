@@ -2853,3 +2853,32 @@ In both cases |tr(ρŌ_θ)| = (1/T_vec)·|Σ_{m<W} e^{−iθp'm}| ≥ (W/T_vec)�
 > So thermal ⟺ [P] ∉ U holds along every family L = m·2^a, not just dyadic L.
 
 **Still open:** uniformity in m (c may decay with m), i.e. rings with growing odd part. In particular the classic odd rings (a = 0) are untouched; there the y = 1 component has length 1 and the valuation machinery is empty.
+
+## §119 Odd rings: first data (depth 24 seed 101)
+
+**Periods (per.py).** Odd L: T = 315, 315, 5115, 4095, 69615, 65535 for L = 7, 9, 11, 13, 15, 17, roughly 2^L. That is the order of M over the fields F2[y]/φ. Dyadic L: T ≍ L.
+
+**Best abelian witness** over all steps p' | T (tableau.py; chain 6291562):
+
+| L | best E | form |
+|---|---|---|
+| 7 | 7/315 | L/T |
+| 9 | 9/315 | L/T |
+| 11 | 11/5115 | L/T |
+| 13 | 13/4095 | L/T |
+
+The optimum has N = L generators (presumably the translate structure). So every stabiliser witness decays like L/2^L on odd rings.
+
+**Exact ||Ō|| = max over eigenspaces of ||Π_λ P Π_λ||** (onorm.c, power iteration on 2^{2L} dimensions):
+
+| L | chain 6291562 | single-site Pauli |
+|---|---|---|
+| 7 (odd) | 0.107 | 0.105 |
+| 8 (dyadic, T = 20) | 0.551 | — |
+| 9 (odd) | 0.117 | 0.122 |
+
+On odd rings the chain is indistinguishable from a provably thermal single-site Pauli at these sizes, while on the dyadic ring it is far larger. The sizes are too small to see an asymptotic trend: the chain is 7 cells wide and L = 11 needs about 10^11 operations.
+
+**Conjecture 119.** For circuits satisfying (A'), along odd L every local Pauli (including U-classes) is thermal in every eigenbasis: ||Ō|| → 0.
+- If true, this is **Strong ETH for an explicit TI Clifford circuit along odd ring sizes**, with the dyadic failure being purely 2-adic.
+- What a proof needs: an upper bound on ||Ō|| for orbits of length ≈ 2^L. That means a thermal mechanism beyond the light cone, using the semisimple decomposition F2[y]/(y^L − 1) = Π fields, where M acts as Sp_4 of each field.
