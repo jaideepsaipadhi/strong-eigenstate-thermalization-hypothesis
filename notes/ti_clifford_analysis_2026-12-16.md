@@ -3636,3 +3636,18 @@ Evidence:
  Shortest chains (formula): N = 6 → 5 cells, N = 10 → 6, N = 14 → > 8 cells.
 Remaining gaps: (L) for all widths (a leading/trailing-term argument on a quadratic Laurent identity);
 rigorous write-up of the residue derivation (§131.5); the Sp2 (one-qubit) version of the thermal criterion §111.
+
+### §132.1. Toward (L)
+Exhaustive: no universal chains for width ≤ 13 (univ.c, 3 min).
+Simplification. Let S(v) := v̄v = |v| + Σ_{i<j}(y^{j−i}+y^{i−j}) (symmetric; top coefficient at y^{span} is 1). Then
+  c1[0] = 0 automatically,   c0′ = S1 + y·c1 + (y²+1)S2,   R = y^{-1}S1 + (y + y^{-1})S2 + c1 + E,
+  E = Σ_{n even≠0} c1[n] Σ_{j=1}^{v2(n)} y^{n−2^j}  (only even exponents).
+Lemma 132.2 (proved). R ≡ 0 ⇒ S1_even = 0 and (y+y^{-1})·S2_even = c1_odd.
+ Proof: the odd-exponent part is R_odd = y^{-1}S1_even + (y+y^{-1})S2_even + c1_odd (E is even). S_even, c1_odd are
+ symmetric under ι: y↦1/y, so R_odd + ι(R_odd) = (y+y^{-1})S1_even. If R ≡ 0 this vanishes, so S1_even = 0. ∎
+Reformulation: split v1 = p(y²) + y·q(y²). S1_even = S(p)(y²) + S(q)(y²), so S1_even = 0 ⟺ p̄p = q̄q in F2[y^±]
+ (p and q have the same autocorrelation; in particular |p| ≡ |q| mod 2 and span p = span q).
+Trivial cases proved: v2 = ∅ ⇒ R = y^{-1}S1 ≠ 0;  v1 = ∅ ⇒ R = (y+y^{-1})S2 ≠ 0.
+Top-term case (both nonempty): with m = top exponent of c1, m ≥ (s1+s2)/2, and the configuration s1−1 = s2+1 forces m = s1−1
+ too, giving three coefficient-1 terms at the top ⇒ R ≠ 0. Remaining: the cases where exactly two of {s1−1, s2+1, m} tie.
+Next: finish the case analysis using Lemma 132.2 (autocorrelation constraint on v1) and the even part.
