@@ -3263,3 +3263,28 @@ Given (W'), Bourgain–Glibichuk gives μ → 0 on that block, so ||Ō_θ|| → 
 6. Small-subgroup equidistribution below q^{C/log log q} in F_{2^n}: open (Bourgain–Glibichuk frontier).
 
 **What a proof would need: a structural reason for torus-primitivity.** One would have to show, for every prime r | 2^{n/2} + 1 with r below 2^{n/2}·2^{−Cn/log n}, that α(ζ_L) ∉ T_1^r. The only primes r that can be handled are those where the Kummer cover K(α^{1/r}) is itself cyclotomic in y, so that splitting of Φ_L is decided by L mod (something). A spectral curve whose torus eigenvalue had this "cyclotomic Kummer" property for every r would give an unconditional theorem. No such curve is known, and generic curves do not have it.
+
+## §125 Trading the order hypothesis for an incidence hypothesis (Ramsey route)
+
+**Ramsey + clique lemma.** Let G be the anticommutation Cayley graph on the orbit {Q_t : t < T} on the ring. By §121.2, ||Ō_θ|| ≤ 1/√ω(G) for all θ. By Ramsey, ω(G) ≥ k as soon as T ≥ C(k + m − 2, k − 1), where m = α(G) is the largest *pairwise commuting* subset of the orbit. Hence
+  ω(G) ≳ log T / log α(G).
+- Unconditionally, T ≥ ord α(ζ_L) ≥ exp(δ (log n)^2) (Voloch, Integers 2007, applied to a point of the spectral curve over ζ_L).
+- So **if α(G) ≤ n^C, then ω(G) ≳ (δ/C) log n → ∞ and ||Ō_θ|| ≲ (log n)^{−1/2} → 0, with no order hypothesis beyond the proven bound.**
+
+> **(R) [incidence hypothesis]** Along the family, every pairwise-commuting subset of the orbit has size ≤ (log q)^C.
+
+This is not an order statement. Checks:
+- (R) **fails on dyadic rings**, where the commuting groups G_{p'} have size ≍ T. That is consistent with Thm 116'.
+- On odd rings the best abelian groups found have size L ≍ log T (§119), which is consistent with (R).
+
+**Structure of commuting sets (torus eigen-direction).** There c(d) = Tr(c·α^d) (§124(a)). A commuting set A ⊂ H ⊂ T_1 (after shifting) satisfies Tr(c·a·b^{−1}) = 0 for all a ≠ b in A, and also for a = b, since Tr(c) = c(0) = 0. On T_1, b^{−1} = b^{√q}, so the condition is B_c(a, b) = 0 for the nondegenerate F2-bilinear form B_c(x, y) = Tr(c x y^{√q}). Hence
+  **A ⊂ T_1 ∩ U for a B_c-totally-isotropic F2-subspace U, with dim U ≤ n/2.**
+- *Unconditional bound.* Complete character sums over the conic T_1 obey Weil (≤ 2q^{1/4}). So |T_1 ∩ U| ≤ (√q + 1)·2^{dim U − n} + 2q^{1/4} ≤ 1 + 2q^{1/4}. This is too weak for Ramsey: it would need T ≥ q^{k/4}.
+- *Obstruction.* If m | n with v_2(m) = v_2(n) and Tr_{F_q/F_{2^m}}(c) = 0, then U = F_{2^m} is isotropic, and T_1 ∩ F_{2^m} is a sub-torus of size 2^{m/2} + 1. So (R) needs c generic with respect to subfields: no relative trace of c to a subfield F_{2^m} with m/2 ≫ log n may vanish. That is a checkable condition on the circuit and observable, and it is vacuous when n has no such divisors (e.g. n = 2p' with p' prime, where the only such m is 2).
+- *Heuristic.* For generic isotropic U of dimension ≤ n/2, E|T_1 ∩ U| = O(1). The Weil error 2q^{1/4} is the only obstacle.
+
+**Net status of the conditional part.** Full Strong ETH along odd L now follows from either:
+- (W') ord ≥ q^{C/log log q}, via Bourgain–Glibichuk; or
+- (R) commuting subsets of the orbit ≤ (log q)^C, via Ramsey, using only the proven Voloch order bound.
+
+(R) is an incidence bound between the Hermitian conic T_1 and isotropic subspaces, intersected with H. It needs a power saving over Weil (q^{1/4} → q^{o(1)}) for these special subspaces. That is a finite-geometry question, which looks more approachable than explicit high-order elements.
