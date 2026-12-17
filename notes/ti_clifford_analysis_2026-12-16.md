@@ -4114,3 +4114,13 @@ T0 = C kills exact forms (C(dF) = 0), but T1(dF) = C(θ dF) = C(d(θF) − F dθ
 is a T0-module but not a T1-module; the fold/carry identity of §134.27 cannot be used as a coordinate for both steps.
 The relevant quotient is forms modulo {η : C(θ^w η) = 0 for all words w} — i.e. the T-semigroup's common kill-space — which is
 exactly what the pump computation finds numerically and what we cannot yet describe in closed form. Wall confirmed at this point.
+
+### §134.29. Span bound (proved)
+String of width W: v1, v2 ⊆ [0, W−1], so S1, S2, c1 have exponents in [−(W−1), W−1].
+c0 = S1 + b·c1 + (b²+1)·S2 with b = y + y^{-2}, b² + 1 = y² + 1 + y^{-4}: exponents of c0 ⊆ [−(W−1)−4, (W−1)+2].
+y^{-1}c0 ⊆ [−W−4, W].  E = Σ_{n∈c1, n≠0} Σ_{1≤j≤v2(n)} y^{n−2^j}: since 2^j ≤ 2^{v2(n)} ≤ |n|, each exponent lies in
+[n − |n|, n − 2] ⊆ [−2(W−1), W−3].
+Hence R_v ⊆ [−2W−2, W] (for W ≥ 2), span R_v ≤ 3W + 2. If τ | R_v with R_v ≠ 0 then span R_v ≥ span τ = N, so
+  W ≥ (N − 2)/3.
+Combined with (L″): every chain (class ∈ ⟨z⟩) in the family a = A(y²), b = y + y^{-2} has width ≥ (N − 2)/3, where N = span(τ) = 2 deg A + 2.
+Conditional only on U = ⟨z⟩ (verified by two independent methods; proof open) and the residue write-up.
