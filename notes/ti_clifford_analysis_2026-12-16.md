@@ -3910,3 +3910,9 @@ r∞ := A0(y²) + b a FIXED Laurent polynomial independent of m. E.g. A = y^m + 
 Then for the family a = y^{2m} + A0(y²), b = y + y^{-2}: chain ⟹ τ | (R_v + ε0 + ε∞ r∞) with ε-term of bounded degree, so either
 R_v = ε0 + ε∞ r∞ identically (only possible for bounded width, to be shown: (L‴)) or width ≥ N/3 − O(1). This is C8 for that
 subfamily modulo (L‴), the residue write-up, and U = ⟨z, boundary classes⟩ in general (verified here).
+
+### §134.7. Subfamily A = y^m + 1 + y: (L‴) checked, windows certified
+(L‴) "R_v ∉ {1, r∞, 1 + r∞} identically", r∞ = 1 + y + y² + y^{-2}: no string of width ≤ 8 hits any of them.
+Certified (pipeline, pairs m ⊕ m+1, sound "0 chains"): m = 3,4: first chains on 5 cells; m = 5,6: first chains on 6 cells.
+Status of C8 for this subfamily: window ≥ N/3 − O(1) follows from (L″) [proved] + (L‴) [verified to width 8, proof to do]
++ span bound + U = ⟨z, boundary classes 1, y^{deg a}⟩ [verified on members; general proof to do] + residue write-up.
