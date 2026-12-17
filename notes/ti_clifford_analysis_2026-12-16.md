@@ -3037,3 +3037,16 @@ That is about 1.3L, close to the random-graph value 2 log2 T. The corresponding 
 **Structured cliques (geo.py).** Geometric families {s·r^j} (r = 2, 3, 4, −1), maximised over s, reach only 5–6 at L = 11–15. That is the random baseline. There is no Frobenius-driven structure.
 
 **Verdict.** Any proof of ω(G) → ∞ must certify c(d) = 1 on prescribed difference sets. That is again pseudo-randomness of c, the §121.1 core. Ramsey only gives a clique or a commuting set of size ½ log2 T, and a commuting set does not give a thermal bound. **The odd-ring problem is reduced as far as these methods go. All roads lead to explicit-order / equidistribution statements for α(ζ_L).**
+
+### §121.3 Attacking the wall directly: three new routes, each reduces to a named open problem
+
+1. **Designed circuits (choose M so that α(ζ) is explicit).** If an eigenvalue of M(ζ_L) is, e.g., 1 + ζ_L, or a Gauss period, the requirement becomes ord(α) ≥ q^{1/2+δ} infinitely often.
+   - Best known (Gao; Ahmadi–Shparlinski–Voloch, for Gauss periods): ord ≥ exp(c (log q)^{1/2}).
+   - Exponential order for any explicit family is open. No circuit choice escapes this: every eigenvalue is an algebraic function of ζ.
+2. **Frobenius-stable M** (M(y)^2 = M(y^2)). This gives M^{2^m} = M on rings with ord_L(2) = m, so T | 2^m − 1. It controls the period from above, not below. And c(2d) ≠ c(d)-type identities fail, because v(1/x)Jv(x) is not Frobenius-equivariant. No gain.
+3. **Small-field family L = 2^k − 1, where q ≍ L.**
+   - Here the per-component order requirement is only polynomial (T_φ ≥ L^{1/2+δ}, plausible by Erdős–Murty-type counting).
+   - But the joint sum becomes Σ_{u∈F_q^*} ψ(Σ_φ γ_φ u^{e_φ}), a Mordell-type sparse-polynomial sum with r ≍ q/log q terms (one per component, when the α_φ lie in a common F_q^* = ⟨g⟩, α_φ = g^{e_φ}).
+   - Bourgain's Mordell-sum bounds need r = o(log q / log log q). The many-term regime is open, and is essentially equivalent to pseudo-randomness of the sequence.
+
+**Conclusion.** Every route found tops out at one of three open problems: explicit exponential-order elements; Mordell sums with ≍ q/log q terms; or equidistribution of Frobenius-twisted orbits. I am not aware of tools that break any of them. The odd-ring Strong ETH conjecture for TI Clifford circuits sits at that frontier. Finite-L certificates (§121, §121.2) remain the unconditional content.
