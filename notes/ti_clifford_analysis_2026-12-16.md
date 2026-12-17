@@ -3316,3 +3316,20 @@ The sizes track the random-graph clique number (≈ 2 log2 N − 2 log2 log2 N �
 - (R) polylog commuting sets;
 - (R\*), plus the subfield-trace condition on c (checkable), plus the torus-eigenline structure.
 With (R) or (R\*), the only order input is Voloch's **proven** exp(δ(log n)^2).
+
+### §125.2 (R\*) as a sum-product statement, and why it is still out of reach
+
+**Reformulation.** Take W := (cU)^⊥ ⊇ V. Then #{x ∈ U : x^{−1} ∈ V} ≤ r_{U·W}(1) := #{(u, w) ∈ U × W : uw = 1}. Here dim U + dim W = n, so |U||W| = q and the *average* multiplicity of an element of U·W is 1. (R\*) asks that the multiplicity of the single element 1 be polylog unless U and W are close to shifts of a subfield.
+
+**Exact check.** The §125.1 clique numbers are exactly max_U |T_1 ∩ U| over isotropic U: every commuting set spans an isotropic U, and conversely T_1 ∩ U is commuting. So (R\*) is verified exhaustively in the torus case for n ≤ 16, with maxima 7, 9, 13, 13.
+
+**What sum-product gives.** Over F_{2^n}, sum-product and energy bounds (Katz–Shen, Li–Roche-Newton, and the Bourgain–Glibichuk / Mohammadi energy estimates quoted in §124) give *power savings*: multiplicative energy ≤ |U|^{3−ε}, hence r(λ) ≤ |U|^{1−ε} for most λ, and nothing pointwise at polylog scale.
+- Ramsey needs log|H| / log α → ∞. Power savings give α ≤ |H|^{1−ε}, i.e. ω ≥ O(1). That is useless.
+- So (R\*) at polylog scale is a pointwise pseudo-randomness statement well beyond current sum-product technology over F2. The same holds for the subgroup version (α restricted to H).
+
+**Map of the hard cores reached so far.** Each of these suffices for unconditional odd-ring Strong ETH along single-block families. Each is open.
+1. **Order (W'):** ord α(ζ_L) ≥ q^{C/log log q} on a torus eigenline (explicit high-order elements; Artin along a thin sequence).
+2. **Equidistribution below Bourgain–Glibichuk:** subgroups of size between exp(δ(log n)^2) and q^{C/log log q} in F_{2^n} equidistribute.
+3. **Incidence (R\*):** polylog inverse-incidence of orthogonal subspaces over F2 (a pointwise sum-product statement).
+
+They all express one phenomenon: the orbit {α^t} behaves like a random subset of the Hermitian conic. The data support this at every size tested.
