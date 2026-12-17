@@ -4039,3 +4039,13 @@ Independent thermal test (no pumpw): for every string of width ≤ W, search ant
   A = 1+y (τ of degree 2, degenerate): 12/255 disagree (formula chains that are certified thermal) — tiny-τ edge case.
 So, for nondegenerate members: every string with τ ∤ R_v is certified to have long anticommuting progressions, and every string
 with τ | R_v has none in range — exactly U = ⟨z⟩, now confirmed by a method independent of pumpw and of the KK cutoff.
+
+### §134.20. Adjoint form + explicit square roots mod τ (toward proving U = ⟨z⟩)
+Adjoint under the pairing [y^0](X f + Y g) (using [y^0](X²f) = [y^0](X·Λf), Λ = keep even exponents and halve):
+  T0: (f, g) ↦ (Λf, Λ(f + τg)),     T1: (f, g) ↦ (Λ(τf + g), Λg),     readout c(m) = [y^0] f after the digits of m (LSB first),
+  start (f, g) = (c1, c0). This is the descent automaton written on pairs of Laurent polynomials.
+Structure of τ in this family: τ = A(y²) + y + y^{-2} = S² + y with S := A(y) + y^{-1}. Hence in F2[y^±]/τ, y = S², i.e. square
+roots are explicit: for h = h_e(y²) + y·h_o(y²), h ≡ (Λh + S·h_o)² (mod τ), so the inverse Frobenius on F2[y]/τ is
+ρ(h) = Λh + S·Λ(y^{-1}h_odd-part). Goal: find a linear invariant Φ(f, g) (mod τ) with Φ∘T_d ≡ ρ∘Φ for d = 0, 1; then the finite
+(root) part of the class is Φ mod τ, chain ⟺ Φ ≡ 0 (recovering τ | R_v), and U = ⟨z⟩ reduces to showing the readout [y^0]f
+separates the Φ-classes — a statement about one explicit semilinear map ρ on F2[y]/τ. Not yet found Φ.
