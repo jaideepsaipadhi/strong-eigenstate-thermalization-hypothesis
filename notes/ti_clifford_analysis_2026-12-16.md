@@ -2207,3 +2207,28 @@ All circuits below are random squarefree zero-drift TI Clifford, q = 2 (`pumpq D
 - Depths 32 and 48 (seed 2) also pump everything up to 4 cells.
 - The limits on the ≥ 14 rows come from enumeration cost: full 8-cell enumeration is 3.8·10^9 strings. They are not failures.
 - C8 (window ≥ W for every W) remains a theorem to prove. The certifier gives explicit circuits up to the enumeration horizon (~14–16 sites). The KMAX = 128 dimension cap is reached around depth 48–56.
+
+## 102. Pumping ⟺ not a chain; exact windows by solving the class equation
+
+**Structure of the pump condition (cmarg/pumpu.c).** On the class span of every circuit tested (depth 24 seeds 101/202, depth 32 seed 1, depth 48 seed 1):
+- the periodicity condition D0^{Lp}x = x has codimension 0;
+- for every k ≤ 64, the Krylov condition has codimension 0. (B = D1^{Lp} is the identity on the part that matters.)
+
+So "x pumps with parameter k" ⟺ a_k(x) = 1, for an explicit linear functional a_k. The non-pumping set is the subspace U = ∩_k ker a_k.
+
+**Full enumeration of the class space.** On depth 24 (2^27 and 2^30 classes), |U| = 2, i.e. U = {0, z}. The known chain strings land in U, so z is the chain class.
+
+**Consequence (per circuit, by exact linear algebra).** A Pauli string has a pumping clique (thermal, rate (log L)^{−1/2}) ⟺ its normalised class ∉ U ⟺ it is not a 2-adic chain. The window is therefore the minimal site-span of a nonzero v with all a_k(Pσ(v)) = 0. This is ≈ m′ − 1 quadratic equations in 4w unknowns; counting heuristic: window ≈ m′/2 sites.
+
+**Window search (cmarg/pumpw.c).** Gray-code enumeration of all 2^{4w} component patterns on w cells. The class is updated incrementally through the quadratic formula, projected onto the a_k functionals as 64-bit words. Validation: on depth-24 seed 101 at 7 cells it reproduces exactly the 3 chains of §100, with minimal span 13.
+
+| circuit | m′ (class span) | chains found | exact window |
+|---|---|---|---|
+| depth 24, seed 101 | 27 | 3 on 7 cells (min span 13) | 12 sites |
+| depth 24, seed 202 | 30 | 1 on 7 cells (span 13) | 12 sites |
+| depth 32, seed 1 | 30 | 6 on 8 cells (min span 15) | 14 sites |
+| depth 48, seed 1 | 33 (37) | 0 on 8 cells; 1 on 9 cells (span 17) | 16 sites |
+
+> **Theorem (16 sites).** The depth-48 circuit `pumpq 48 · 1 0` satisfies the §100 conclusion for every observable on ≤ 16 consecutive sites, with the same rate. The window is sharp: the 17-site chain is pattern 8cc4226aa.
+
+**C8, restated.** Window growth along a family ⟺ the quadratic class map Pσ: F2^{4w} → F2^{m′}/U has no nonzero zero below width ≈ c·m′, together with m′ → ∞ with depth (G′). The windows above track (m′ − 1)/2 within about one site.
