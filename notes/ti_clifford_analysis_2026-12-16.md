@@ -2826,3 +2826,30 @@ Now run §116–117 with ℓ → ℓ_v, A → A_v, δ → δ_v, and every comput
 > P is thermal in every eigenbasis on every large ring ⟺ [P] ∉ U. Moreover, if [P] ∈ U, some eigenvector has ⟨P⟩ ≥ c_P > 0 on every large 2^a ring.
 
 Both hypotheses held in 100/100 sampled circuits (§116.1–116.2).
+
+## §118 Twisted witness; a sign gap closed; rings L = m·2^a
+
+**Gap found in §116–117.1.** These sections averaged over the vector period T_vec of v and used Q_{T_vec} = +P. The L4 argument only gives U^{T_full} = scalar, where T_full is the period of the whole ring module. When T_vec < T_full (possible once r > 0, or with ℓ_v < ℓ, or with singular C(0)), the return sign σ := sign(Q_{T_vec}/P) is not controlled. If σ = −1, the untwisted witness is exactly 0.
+
+**Twisted Lemma W.** Let T = T_full (so Q_T = +P by L4) and θ ∈ (2π/T)Z. Put Ō_θ := (1/T) Σ_{t<T} e^{−iθt} Q_t.
+- Then U Ō_θ U† = e^{iθ} Ō_θ, so Ō_θ = Σ_λ Π_{λe^{iθ}} P Π_λ, a direct sum of blocks between distinct eigenspace pairs.
+- Hence ||Ō_θ|| = max_λ ||Π_{λe^{iθ}} P Π_λ||. This norm is attained as |⟨ψ|P|ψ'⟩| for eigenvectors ψ, ψ' of U, in a suitable eigenbasis of each eigenspace.
+- For any abelian G with −I ∉ G: ||Ō_θ|| ≥ |tr(ρ_G Ō_θ)| = |(1/T) Σ_{t : Q_t ∈ ±G} s(t) e^{−iθt}|.
+- With θ = 0 this is Lemma W (a diagonal element). With θ ≠ 0 it bounds an off-diagonal element, which is still non-thermal in the §111 sense (§111 bounds all |⟨ψ|P|ψ'⟩|).
+
+**Repaired count.** In §116–117.1, the y = 1 component argument shows that Q_t ∈ ±G forces Q_t = ±Q_{p'q0} with q0 < W, i.e. t ≡ p'q0 (mod T_vec). So
+  tr(ρŌ_θ) = (1/T) Σ_{m<W} e^{−iθp'm} Σ_{j < T/T_vec} (σ e^{−iθT_vec})^j.
+- If σ = +1, take θ = 0.
+- If σ = −1, take θ = π/T_vec (T/T_vec is even, since Q_T = +P).
+In both cases |tr(ρŌ_θ)| = (1/T_vec)·|Σ_{m<W} e^{−iθp'm}| ≥ (W/T_vec)·cos(π p'W/T_vec). Shrinking W so that p'W ≤ T_vec/3 gives ≥ W/(2T_vec). This is a constant on dyadic rings. **§116–117.1 hold with this repair.**
+
+**Rings L = m·2^a, m odd and fixed.** F2[y]/(y^L − 1) = Π_{φ | y^m − 1} F2[y]/(φ^{2^a}).
+- Window abelianity is ring-independent (light cone).
+- Independence and exactness: project to the φ = y + 1 component F2[z]/(z^{2^a}) and run §116–117.1 there, with N_loc ≍ 2^a. The component argument shows that Q_t ∈ ±G forces g = t^{q0}, i.e. M^t v = M^{p'q0} v on the whole ring, i.e. t ≡ p'q0 (mod T_vec). The count above applies verbatim.
+- L4 on any ring: a translation-invariant vector is r·Σ_i y^i, on which M acts as M(1). This has no eigenvalue 1, so U^{T_full} is a scalar.
+- T_vec ≤ C(m, U)·2^a, since each odd component has period ≤ (order of M mod φ)·2^a. Hence the bound is ≥ c(m, U, P) > 0 for all large a.
+
+> **Theorem 118.** Under (A'), for every local Pauli P with [P] ∈ U and every fixed odd m, there are c > 0 and a0 such that on every ring of L = m·2^a cells, a ≥ a0, some eigenvectors ψ, ψ' of U satisfy |⟨ψ|P|ψ'⟩| ≥ c.
+> So thermal ⟺ [P] ∉ U holds along every family L = m·2^a, not just dyadic L.
+
+**Still open:** uniformity in m (c may decay with m), i.e. rings with growing odd part. In particular the classic odd rings (a = 0) are untouched; there the y = 1 component has length 1 and the valuation machinery is empty.
