@@ -3813,3 +3813,15 @@ So the window grows with deg A in an explicit one-parameter family whose chain c
 (The printed m′ = 16 is capped by the program's offset search, not the true class dimension.)
 For a proof of C8 in this family the remaining pieces are: (L′) R̃_v ≢ 0 (z-adic argument with D = y + y^{-3}); the span bound;
 and a proof that U = {0, z} (pump functionals separate classes) — now certified numerically for each tested member.
+
+### §133.2. Toward (L′) for b = y + y^{-3}: two-ended degree argument
+Since a ≡ b (mod τ) and b = D = y + y^{-3}:  c0 = S1 + D·c1 + (D²+1)S2, and
+  I_v = S1/D + c1 + (D + D^{-1})S2 + E′,   E′ = Σ_{j≥1} D^{-2^j}·D_j(c1)   (D_j = exponents ≡ 0 mod 2^j).
+z-adic orders do NOT give a clean formula here (ord_z D = 4; E′ terms can dominate; exact match with min-term order only 1552/2372).
+Use the two ENDS instead (s_i = span v_i, m = top exponent of c1 when its top coefficient survives, i.e. t2−b1 ≠ t1−b2):
+ top degree candidates:    S1/D → s1−1,  D·S2 → s2+1,  c1 → m;  E′ has degree < m.
+ bottom (y→0) candidates:  S1/D → −s1+3, D^{-1}S2 → −s2−3, c1 → −m; E′ ≥ −m+6.
+All candidate coefficients are 1, so R ≡ 0 needs an exact two-way tie at each end; with m ≥ (s1+s2)/2 the only consistent
+configuration when the c1 top survives is  s1 = s2 + 4,  m = s2 + 3  (top: m = s1−1; bottom: m = s2+3).
+Remaining cases for (L′): (A) s1 = s2+4, m = s2+3 (next-order terms at both ends); (B) c1's top coefficient cancels
+(t2 − b1 = t1 − b2). Universal-chain search: none to width 7 (§133).
