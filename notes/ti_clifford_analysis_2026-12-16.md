@@ -3942,3 +3942,15 @@ Random strings (5074) in the order-0 case:  (e1,e2) = (1,0): R ≡ (1,1,1,1,*,*)
  (e1,e2) = (0,1): R ≡ (1,1,0,0,0,0) or (1,1,0,0,1,1) — the z⁴ and z⁵ coefficients are always EQUAL, while the target has (1,0).
 So R_v ≠ 1 + r∞ in every sample; a proof needs the identity [z⁴]R = [z⁵]R in the (0,1) case (second-order coefficients of g1, g2
 and E). Combined with §134.8–134.9 this would complete (L‴).
+
+### §134.11. (L‴) PROVED
+Order-0 cases, z = y+1, u = z²/y, write symmetric polys as series in u:
+ S1 = Σ p_k u^k, S2 = u^{e2}(1 + q1 u + …), c1 = u(1 + γ2 u + …) (leading coefficient 1 computed directly),
+ and p1 = 0 when e1 = 0 (since g(z)g(z/y) = 1 + O(z⁴) kills the z² term).
+Needed expansions: (1+z)^{-1} = Σ z^k; (1+z)^{-2} = 1+z²+z⁴; (1+z)^{-3} = 1+z+z⁴+z⁵; b = y + y^{-2} = z + z² + z⁴ + …;
+ b² + 1 = 1 + z² + z⁴ + …;  D_1 keeps u², D_j (j ≥ 2) starts at u⁴ (order 8).
+Case (e1,e2) = (0,1): coefficients of z⁴, z⁵ in R = y^{-1}S1 + y^{-1}b c1 + y^{-1}(b²+1)S2 + E:
+ y^{-1}S1: (1+p1+p2, 1+p2);  y^{-1}(b²+1)S2: (q1, q1);  y^{-1}b c1: (1, 1+γ2);  E: (γ2, 0).
+ [z⁴]R − [z⁵]R = p1 = 0. The target y + y² + y^{-2} has ([z⁴],[z⁵]) = (1, 0). Hence R_v ≠ target. ∎
+Case (1,0): [z²]R = 1 (from y^{-1}S1 = z²y^{-2}+…; y^{-1}(b²+1)S2 contributes 1+1 = 0; b c1 and E have order ≥ 3), target has 0. ∎
+With §134.8–134.9: R_v ∉ {1, r∞, 1 + r∞} for every nonzero string. (L‴) holds.
