@@ -3112,3 +3112,24 @@ Entries are [degree of factor of χ(t, ζ_L) over F_q, root order, index in F_{q
 - The cubic factor at L = 29 has order q^{1.37}. That is small relative to F_{q^3} (exponent 0.456 < 1/2) but large relative to its own norm-one torus (size ≈ q^{3/2}): exponent 0.91.
 
 **Sharpened open core (Artin-type, single element).** For infinitely many primes L with 2 primitive, some eigenvalue of M(ζ_L) has order ≥ (√q + 1)^{1/2+δ} in its norm-one torus. The data show order exactly √q + 1, i.e. torus-primitivity, at every tested L. This is an Artin-type primitivity statement for an explicit algebraic element of a cyclic group of order 2^{(L−1)/2} + 1. It is open, and closely analogous to open questions about orders of Gauss periods and of explicit elements in F_{2^n}.
+
+### §122.3 Maximal order at every prime tested (L = 11 … 61)
+
+| L | eigenvalue orders of M(ζ_L) | natural group |
+|---|---|---|
+| 11 | 33 = √q + 1; 341 | T_1; F_q^* (index 3) |
+| 13 | 65 = √q + 1; 819; 5 | T_1; F_q^* (index 5) |
+| 19 | (q^2 − 1)/513 | F_{q^2} |
+| 29 | √q + 1; q^{1.37} (cubic factor) | T_1; F_{q^3} |
+| 37 | √q + 1; q^{0.90} (index 13) | T_1; F_q^* |
+| **53** | **q − 1 for all four eigenvalues** | F_q^*: all primitive |
+| **59** | **q − 1 for all four eigenvalues** | F_q^*: all primitive |
+| **61** | √q + 1; **q^{3/2} + 1** (cubic factor) | T_1 of F_q; T_1 of F_{q^3}/F_{q^{3/2}}: both full |
+
+At every L, at least one eigenvalue generates its natural torus. For L ≥ 53, every eigenvalue does.
+
+**Comparison with the cyclotomic unit 1 + ζ_L (ordz.py).** Its order is 341, 819, 9709, 475107, 3.2·10^6, 3.6·10^9, 3.2·10^10, 6.5·10^10, i.e. ≈ q^{0.6}–q^{0.8} at large L. That is far from maximal. So the eigenvalues of M(ζ) are *not* small monomials in cyclotomic units. (At L = 11 and 13 the large eigen-orders coincide with ord(1 + ζ).)
+
+**Heuristic.** Each "full-order" event has chance φ(n)/n ≈ 0.3–0.7. With two effectively independent eigenvalue pairs per L, seeing at least one full-order pair at all 8 primes and all of them at L = 53, 59, 61 has probability of order 10^{−2}. This suggests a structural reason, for example the spectral curve's Frobenius/monodromy forcing α(ζ) to be a generator. If one exists, it would prove the open core.
+
+**Next.** Compute the spectral curve χ(t, y) = 0 over F2(y) and its function field. Test whether the eigenvalue function α(y) is a unit whose divisor is supported over y ∈ {0, ∞} plus a small set. If so, α(ζ) would be a norm or ratio of cyclotomic-like units, and its order might be controllable through the class/unit group of the curve.
