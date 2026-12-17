@@ -2149,3 +2149,40 @@ Survival, if true there, lives in a huge nonlinear closed class.
 **Open.**
 1. The E strings: prove the Lemma 98.2 support condition for a positive-measure set of w.
 2. U_c ⊆ E for all odd M (structurally, not per M).
+
+## 99. Exact survival criterion and why the density route is the wrong road
+
+- **Lemma 99.1.** Let W be the invariant span of the normalised class x. Mort (the states killed with probability 1) is an invariant subspace. So x ∈ Mort ⟺ W ⊆ Mort ⟺ some product D_w vanishes identically on W.
+- **Local model.** Take θ′ = 1 + ηy and g = y. By Lucas, a multiple of 2^L lies in the support of g·θ′^w only if the low L bits of w are all 1, so almost every path dies. Local data at the unit place therefore cannot prove survival.
+- **Density-zero heuristic.** As with central columns of linear CA (C(2n, n) is odd only for n a power of 2), the commutation sequence of a TI Clifford string plausibly has density zero when the circuit has no unit root. Random-product ranks decay with no floor in sight. If so, the §6(a) hypothesis fails generically, including for the 4-layer circuit (its Newton polygon has no flat segment).
+- **§10 and §11 are unaffected.** Their proofs use pumping cliques plus the averaging identity, never the a.e.-chain hypothesis.
+
+## 100. PARTIAL STRONG ETH AT 12 SITES (pumping cliques via matrix powers)
+
+**Method (code: cmarg/pumpq.c).**
+- dcert.c's pumping-clique certificate, made linear.
+- **Global space.** All normalised classes, of every width, together with their D0/D1 descendants, span one invariant space: dimension 73 for seed 101 and 87 for seed 202. The class span itself saturates at m′.
+- **Period.** Lp = 2^7·∏_{d ≤ dim}(2^d − 1) is a multiple of the D0-order on the Fitting part. Periodicity D0^{Lp}x = x is checked exactly.
+- **Matrix powers.** A0^{Lp}, A1^{Lp} and the word matrices are computed once by repeated squaring.
+- **The pump condition** "ct(C_fin B^m st0) = 1 for all m ≥ 0", with B = D1^{Lp}, is checked exactly. It is equivalent to: ct(C_fin st0) = 1, and (B + I) st0 lies in the largest B-invariant subspace of ker(ct∘C_fin).
+- **Class map.** It is quadratic and translation acts trivially on classes, so x(v) = Σ x(e_a) + Σ β(a, b, offset). This formula was verified against direct computation on 200 random strings at each width.
+- **Controls (depth-12 circuits with known chains).** The known chain strings do not pump: seed 6, code 1a5 at width 3; seed 3, code 1. The per-string and global versions agree.
+
+**Results.** These are the depth-24 squarefree circuits `chainp 24 · 101 24` (m′ = 27) and `chainp 24 · 202 24` (m′ = 30).
+
+| cells | strings | seed 101 pumping | seed 202 pumping |
+|---|---|---|---|
+| 1–5 | 981,440 | all | all |
+| 6 | 14,745,600 | all | all |
+| 7 | 235,929,600 | all but 3 | all but 1 |
+
+**Exceptions.** The 7-cell failures are 6001d72, 6291562, e8a422b (seed 101) and 1b38ddc (seed 202). They span 13–14 sites, and all four are exact chains (2-adic commuting progressions; chk.c). So every observable on ≤ 12 consecutive sites, at either cell offset, has a pumping clique.
+
+> **Theorem (12 sites).** For each of the two explicit circuits above, and for every ring of 2n sites with n ≥ n_0 (either parity), every eigenbasis of U_L, every pair of eigenvectors ψ, ψ′, and every observable O on ≤ 12 consecutive sites:
+>     |<ψ|O|ψ′> − δ tr(O)/2^{12}| ≤ C ||O|| (log L)^{−1/2}.
+> The proof is the same as §10 (steps 3–4: transplant to rings, uniform averaging over the clique times, anticommuting-family bound). The window is sharp: there are 13-site chain strings.
+
+**Trust points / caveats.**
+1. C scales like √Lp, and the Lp used here is astronomically large (~2^{2700}). The true D0-order on the Fitting part should replace it to get a meaningful constant.
+2. The non-thermal side of sharpness at 13 sites relies on the §10/program.md chain ⇒ non-thermal-on-2^a-rings analysis.
+3. The §10 contraction / transplant steps are reused as written there.
