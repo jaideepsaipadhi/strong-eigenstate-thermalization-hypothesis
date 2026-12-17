@@ -3898,3 +3898,15 @@ So the pipeline/Cartier dictionary is consistent with x→v1. The 10 residue cla
 correctly detects class ∈ {0, z} (verified repeatedly) but is NOT injective-compatible on nonzero classes (the Frobenius-normalised
 residue is not the full class coordinate). Consequence: the extra direction w must be identified on the Cartier side, not via R_v.
 Plan: take the w-class chains, compute their stable Cartier image, and decide whether w is a boundary class (support over y = 0, ∞).
+
+### §134.6. CORRECTION of §134.4–134.5: the U-directions are boundary monomials {1, y^{deg a}}
+§134.4's "10 residue classes" was a harness bug (wrong A substituted, and a modulus divided by y^40). Redone correctly
+(A = 1+y+y⁴, a = 1+y²+y⁸, τ = a + y + y^{-2}, irreducible of degree 10), the 38 A-only pipeline chains have R_v mod τ in
+  {0 (6 strings), 1 (2), y⁸ (10), 1 + y⁸ (20)}  = span_F2{1, y^{deg a}}.
+So: chain ⟺ τ | (R_v + ε0·1 + ε∞·y^{deg a}), ε ∈ F2. The two extra U-directions are the two BOUNDARY classes (y = 0 ↔ 1,
+y = ∞ ↔ y^{deg a}), consistent with U_block = 1–2 dims (some members have one of them degenerate).
+Bounded representatives: y^{deg a} ≡ (a − y^{deg a}) + b (mod τ). Choosing A = y^m + A0 with a fixed low-degree A0 makes this
+r∞ := A0(y²) + b a FIXED Laurent polynomial independent of m. E.g. A = y^m + 1 + y: r∞ = 1 + y + y² + y^{-2}.
+Then for the family a = y^{2m} + A0(y²), b = y + y^{-2}: chain ⟹ τ | (R_v + ε0 + ε∞ r∞) with ε-term of bounded degree, so either
+R_v = ε0 + ε∞ r∞ identically (only possible for bounded width, to be shown: (L‴)) or width ≥ N/3 − O(1). This is C8 for that
+subfamily modulo (L‴), the residue write-up, and U = ⟨z, boundary classes⟩ in general (verified here).
