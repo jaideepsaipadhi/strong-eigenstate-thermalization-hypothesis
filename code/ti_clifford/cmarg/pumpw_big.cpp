@@ -32,6 +32,8 @@ static void randsp(int A[4][4]){for(int i=0;i<4;i++)for(int j=0;j<4;j++)A[i][j]=
 P M[4][4],coef[4];
 static void circuit(int D){
   int A[64][4][4],sh[64][2];
+  if(getenv("MDIRECT")){FILE*f=fopen(getenv("MDIRECT"),"r");for(int a=0;a<4;a++)for(int c=0;c<4;c++)pz(&M[a][c]);
+    int a,c,n;while(fscanf(f,"%d %d %d",&a,&c,&n)==3){for(int k=0;k<n;k++){int e;if(fscanf(f,"%d",&e)!=1)exit(3);pset(&M[a][c],e);}}fclose(f);return;}
   if(getenv("LAYERS")){FILE*f=fopen(getenv("LAYERS"),"r");if(fscanf(f,"D %d\n",&D)!=1)exit(2);for(int l=0;l<D;l++){char b[32];if(fscanf(f,"%16s %d %d\n",b,&sh[l][0],&sh[l][1])!=3)exit(2);for(int i=0;i<16;i++)A[l][i/4][i%4]=b[i]-'0';}fclose(f);goto build;}
   for(;;){int tot=0;for(int l=0;l<D;l++){randsp(A[l]);for(int q=0;q<2;q++){sh[l][q]=(int)(rnd()%3)-1;tot+=sh[l][q];}}if(tot==0)break;}
   build:
@@ -276,7 +278,7 @@ static void classU(C*cb,int mc){
 }
 int main(int argc,char**argv){
   int D=atoi(argv[1]);int W=atoi(argv[2]);rs^=atol(argv[3])*2654435761ULL;int mmin=atoi(argv[4]);int wstart=argc>5?atoi(argv[5]):1;
-  for(;;){circuit(D);charpoly();if(!getenv("LAYERS")&&!sqfree())continue;
+  for(;;){circuit(D);charpoly();if(!getenv("LAYERS")&&!getenv("MDIRECT")&&!sqfree())continue;
     static uint64_t V[80][4*NW];int K=0;
     for(int g=1;g<=2;g++)for(int i=0;i<4;i++)for(int j=0;j<4;j++){P v[4];for(int a=0;a<4;a++)pz(&v[a]);pset(&v[i],0);pset(&v[j],g);P st[4];cls(st,v);memcpy(V[K++],st,sizeof(st));}
     for(int i=0;i<4;i++){P v[4];for(int a=0;a<4;a++)pz(&v[a]);pset(&v[i],0);P st[4];cls(st,v);memcpy(V[K++],st,sizeof(st));}

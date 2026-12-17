@@ -3796,3 +3796,20 @@ Asymmetric b = y + y^{-3}:
 Open for this family: (L′) R̃_v ≢ 0 for all v (the z-adic proof of §132.7–8 must be redone with D = y + y^{-3});
 the span bound (D^{2^J} has degree ~4·2^J ≤ 4W ⇒ span R̃ = O(W), window ≥ N/O(1)); and above all the thermal certificate
 (U = {0, z}): pump times ~2^{3L} are out of reach of direct computation; needs an Sp2 pump/descent implementation.
+
+### §133.1. CERTIFIED: the two-sided family has growing windows (full pump pipeline, boundary included)
+pumpw_big now accepts MDIRECT=file (4×4 Laurent matrix entries "a c n e1..en"); cmarg/mkM.py builds the block-diagonal Sp4 circuit
+M_{a,b} ⊕ M_{a′,b′} (species 0 on comps 0,2; species 1 on comps 1,3). LP from lpcalc.py; WIN = exhaustive pump-certified chain search
+(64-functional projection: can only over-report chains, so "0 chains" is sound).
+Sanity check (polynomial b = y, the §132.11 family): EVERY pattern is a chain (15/15 on 1 cell, 4095/4095 on 3 cells) — the pipeline
+sees the boundary obstruction, as it must.
+Two-sided b = b′ = y + y^{-3}, a = A(y²), a′ = A′(y²):
+  deg A = 2 (A=1+y, 1+y+y²):     first chains on 2 cells
+  deg A = 3 (1+y+y³, 1+y²+y³):     none ≤ 4 cells, first chains on 5 cells (span 9 sites)
+  deg A = 4 (1+y²+y⁴, 1+y+y⁴):     none ≤ 5 cells, first chains on 6 cells (span 11)
+  deg A = 6 (1+y²+y⁶, 1+y+y⁵):     none ≤ 6 cells (window ≥ 12 sites)
+  deg A = 8 (1+y+y³+y⁸, 1+y²+y⁵+y⁸): none ≤ 7 cells (window ≥ 14 sites)
+So the window grows with deg A in an explicit one-parameter family whose chain condition is the closed form τ | R̃_v (§133).
+(The printed m′ = 16 is capped by the program's offset search, not the true class dimension.)
+For a proof of C8 in this family the remaining pieces are: (L′) R̃_v ≢ 0 (z-adic argument with D = y + y^{-3}); the span bound;
+and a proof that U = {0, z} (pump functionals separate classes) — now certified numerically for each tested member.
