@@ -2783,3 +2783,29 @@ The constant becomes W/T ≥ c(ℓ, R, δ, s, p') > 0.
 **Frequency (checkA2.py).** det(M^ℓ − I) ≠ 0 in **100/100** sampled circuits (depths 8–32), and none of them has eigenvalue 1 at y = 1. So (A') holds throughout the sample.
 
 > **Theorem 116'.** Let U be a TI Clifford QCA satisfying (A'), and P a local Pauli in K satisfying (B). Then P is non-thermal on all large 2^a rings, with an explicit L-independent constant. Together with §111: for every sampled circuit with U = K, a local Pauli satisfying (B) is thermal in every eigenbasis on all large rings iff its class is not in U.
+
+## §117 The odd-step chains (U \ K) are non-thermal too: classification thermal ⟺ ∉ U
+
+**Input from §110–111.** Let x = D0^{J0} σ be the normalised class. Then x ∈ U ⟺ c_x(a(2^{Lp} − 1)) = 0 for every a ≥ 1, and c_x(n) = c_v(2^{J0} n). Put o := 2^{Lp} − 1 (odd). So v ∈ U gives c_v(2^{J0}·o·a) = 0 for all a ≥ 1.
+
+**Window group.** Take p' := ℓ·2^c·o with c ≥ J0, and G := ⟨Q_{p'm} : m < W⟩ with W inside the light cone. Every difference p'd is a multiple of 2^{J0}·o, so G is abelian by the same light-cone step as §116(i).
+
+**Generators.** Let B := A^{2^c} = (I + A)^{2^c} − I, so M^{ℓ2^c} = I + B and X = (I + B)^o. Since o is odd, X − I = B·(I + O(B)), so valuations along (X − I)^j v strictly increase exactly as along B^j v. With j\*(B) as in §116.2, the independence argument (ii) is unchanged.
+
+**Exactness: new residues.** Write t = p'q + r'. The cases ℓ ∤ r' (by (B)) and r' = ℓ2^b·odd with b < c (by valuation) are unchanged. New case: r' = ℓ2^c·u with 0 < u < o (and the grid case, which is u = 0 with q ≥ W). Then Q_t ∈ ±G means
+  (1+B)^{u + oq} v = g((1+B)^o) v,   with deg g < W.
+In F2[[s]] with s ↔ B (ann v = (s^{j\*})), put T' := (1+s)^o − 1 = s·unit. Then (1+s)^{u+oq} = (1+T')^{x}, where x := q + u/o ∈ Z_2. So g must agree with Σ_i C(x, i) T'^i mod T'^{j\*}. By Lucas over Z_2, C(x, i) is odd iff the binary digits of i are a submask of those of x.
+- For 0 < u < o, x is a non-integer 2-adic rational. Its binary expansion is eventually periodic with period π | ord_o(2), and it has infinitely many 1s. So within any 2^{⌈log2 π⌉+1}-aligned block of exponents there is an i ⊆ x. Taking W ≤ N/2^{π+2} gives an i with W ≤ i < N/2 < j\* and C(x, i) odd. So deg g ≥ W: contradiction.
+- For u = 0 and W ≤ q < N, this is the §116 Lucas argument.
+
+So again E = W/T, with T ≍ L, and W ≍ L divided by constants (ℓ, R, δ, s, 2^c, o, 2^π).
+
+> **Theorem 117 (classification on dyadic rings).** Let U be a TI Clifford QCA satisfying (A'), and P a local Pauli satisfying (B).
+> - If the class of P is not in U, then P is thermal in every eigenbasis on every large ring, with rate (log L)^{−1/2} (§111).
+> - If the class of P is in U, then on every large ring of 2^a cells some eigenvector has ⟨P⟩ ≥ c(U, P) > 0 (Thm 116' for K, Thm 117 for U \ K).
+> No U = K assumption is needed. (A') held in 100/100 sampled circuits. (B) is a finite per-string check.
+
+**Remaining gaps.**
+1. Paulis failing (B): v_lead fixed by some M(1)^{r'} with ℓ ∤ r'.
+2. Non-dyadic rings. The window group's abelianity is ring-independent. Independence can be checked in the y = 1 local component (length 2^{v2(L)}). Exactness then picks up aliasing from q mod N_loc, which needs the odd components. Along L = m·2^a with m fixed this looks manageable, but it is not done.
+3. "Thermal" in §111 is "in every eigenbasis", while the non-thermal side exhibits one eigenvector. These match the Strong ETH definition used throughout.
