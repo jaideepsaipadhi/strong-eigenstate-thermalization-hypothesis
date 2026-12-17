@@ -3376,3 +3376,21 @@ They all express one phenomenon: the orbit {α^t} behaves like a random subset o
 - Validation: reproduces k = 2 exactly (2 chains on 7 cells, span 13).
 - **Tower k = 3, seed 101 (depth 24):** global invariant space has dimension 182 (k = 2: 73). **No chains on ≤ 7 cells. So the window is ≥ 14 sites**, against 12 at k = 2 and 12 for the random depth-24 circuits.
 - Exhaustive enumeration is 2^{4w}. 7 cells took several minutes, and 8 cells would take about an hour. Certifying the predicted ≈ 30-site window needs an algebraic solver for the quadratic system Q: F2^{4w} → F2^{m′−1}: XL/Gröbner, or SAT with XOR clauses (60 variables, about 65 equations at w = 15).
+
+## §127 Attacking (G′) through 2-group structure: provable, but it kills the window
+
+**Idea.** Deuring–Shafarevich computes the 2-rank of a curve that is a tower of Z/2 (Artin–Schreier) covers exactly from ramification. A palindromic χ = t^4 + a t^3 + b t^2 + a t + 1 is such a tower:
+- s = t + 1/t satisfies s^2 + a s + b = 0;
+- then t^2 + s t + 1 = 0.
+With AS forms σ^2 + σ = b/a^2 and τ^2 + τ = 1/s^2, Deuring–Shafarevich gives
+  2-rank(X) = 2(r_1 − 2) + r_2 + 1,
+where r_1 ≈ #distinct zeros of a in F̄2^* and r_2 ≈ #points of S over zeros of b. So m′ ≈ 2-rank/2 would be **provably** linear in the number of distinct roots of tr M and c_2. That would be (G′) for a designed family, e.g. a(y) = y^n + y^{−n} + 1 with n odd (2n distinct roots).
+
+**When is χ palindromic?** Symplecticity gives c_3 = c̄_1 = tr M̄ = tr M^{−1}. So χ is palindromic in t ⟺ tr M = tr M^{−1}. This holds for **time-reversal-symmetric** circuits M = (V K_1 V^{−1})(W K_2 W^{−1}), with K_i on-site involutions (M is a product of two involutions, so it is conjugate to its inverse).
+
+**Test (trs.py, seeds 1–3, half-depths d = 2–8).**
+- χ is palindromic in all 12 cases. ✓
+- Toric Hasse–Witt coranks are large (|Δ| = 35–59, coranks 10–31; dim V^ι = 2–21, erratic). This matches Deuring–Shafarevich: AS towers are far from ordinary, and the 2-rank is set by ramification, not genus.
+- **Windows collapse.** trs_2_6 (m′ = 16): 69,439 chains on ≤ 5 cells, minimal span **2 sites**. trs_1_8 (m′ = 20): 4,319 chains, minimal span 2.
+
+**Conclusion.** The 2-group route makes (G′) provable but destroys non-degeneracy. Time reversal makes short Paulis chains: they commute with their reversed images along whole progressions. So **thermal windows need non-2-group monodromy of the spectral curve**. That is exactly the regime where Deuring–Shafarevich does not apply and ordinarity is a genuine global statement (§108). This is a structural reason why (G′) and non-degeneracy have to be proved together, in the non-2-group regime.
