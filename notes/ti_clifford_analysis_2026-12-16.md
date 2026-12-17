@@ -3019,3 +3019,21 @@ Period of M on v in each component F2[y]/φ, φ | y^L − 1 (chain 6291562, dept
 4. **Order lower bounds.** Only exp(c√L) (Gao/Voloch/Popovych) or L^{1−ε} for almost all L (§120.2c) are available, against the required q^{1/2+δ}.
 
 **Conclusion.** Unconditional Strong ETH along infinitely many odd L, by any route through the orbit's character sums, needs a proof that explicit elements α(ζ_L) ∈ F_{2^{ord_L 2}} have order ≥ q^{1/2+δ}. That is equivalent in strength to the classical open problem of explicit high-order elements in finite fields. Per L, it is a finite check: theta.py gives a rigorous certificate, and comp.py shows the orders are maximal at every L ≤ 17.
+
+### §121.2 Clique mechanism beyond the light cone (elementary certificate)
+
+**Lemma.** Let C ⊂ Z_T be a set of times whose Q_t pairwise anticommute on the ring (a clique of the Cayley graph of S = {d : c(d) = 1}). Then ||Ō_θ|| ≤ 1/√|C|.
+*Proof.* Ō_θ = avg_s (1/|C|) Σ_{c∈C} e^{−iθ(s+c)} Q_{s+c}. For each s, the inner sum is a combination of pairwise anticommuting Hermitian unitaries, so its norm is ||coefficients||_2 = 1/√|C|. ∎
+This is §111's mechanism with no light-cone restriction, and it is the clique relaxation of the §121 ϑ bound (ϑ(G)·ϑ(Ḡ) = T for vertex-transitive G, and ϑ(Ḡ) ≥ ω(G)).
+
+**Greedy cliques (clq.py; chain 6291562, depth 24 seed 101).**
+
+| L | 7 | 9 | 11 | 13 | 15 |
+|---|---|---|---|---|---|
+| clique size | 10 | 11 | 15 | 16 | 19 |
+
+That is about 1.3L, close to the random-graph value 2 log2 T. The corresponding certificates are ||Ō|| ≤ 0.32, 0.30, 0.26, 0.25, 0.23.
+
+**Structured cliques (geo.py).** Geometric families {s·r^j} (r = 2, 3, 4, −1), maximised over s, reach only 5–6 at L = 11–15. That is the random baseline. There is no Frobenius-driven structure.
+
+**Verdict.** Any proof of ω(G) → ∞ must certify c(d) = 1 on prescribed difference sets. That is again pseudo-randomness of c, the §121.1 core. Ramsey only gives a clique or a commuting set of size ½ log2 T, and a commuting set does not give a thermal bound. **The odd-ring problem is reduced as far as these methods go. All roads lead to explicit-order / equidistribution statements for α(ζ_L).**
