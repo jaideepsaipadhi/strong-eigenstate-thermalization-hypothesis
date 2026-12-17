@@ -2498,3 +2498,23 @@ Tool: `code/ti_clifford/cmarg/tableau.py` (canonical TI lift, Hermitian phase tr
   6291562: p'=20 gives E = 1/20.  6001d72 and e8a422b: p'=40 gives 1/40.  8cc4226aa: p'=160 gives 1/160.
 - The value is the trivial (generator-only) contribution and does not depend on L. If Lemma P' applies, each chain P therefore has an eigenstate with <P> >= 1/p'. Since the thermal bound sqrt(2/J) tends to 0, this would make these windows sharp.
 - Status: this is numerical on 3 ring sizes. It is not yet a proof. Still needed: (a) a proof that -I is not in G_{p'} for all L in the progression (the factor 5 comes from the order of M(1)); (b) a check that Lemma P' needs only p' | T, not p' a power of 2.
+
+### §112.1 Point (b) proved: the witness lemma needs no power of 2
+
+**Lemma W.** Let U be a Clifford unitary on a ring, P a Pauli with U^T P U^{-T} = +P, and Q_t = U^t P U^{-t}. Let p' | T, G = <Q_{p'm}>, and suppose G is abelian with -I not in G. Put E = (1/T) sum over t with Q_t in ±G of the sign s(t). Then some eigenvector φ of U has <φ|P|φ> >= E.
+
+*Proof.*
+1. Ō = (1/T) Σ_{t<T} Q_t commutes with U, since UŌU^{-1} = (1/T)Σ Q_{t+1} and Q_T = Q_0. So U and Ō have a common eigenbasis, and for each φ in it, <φ|P|φ> = <φ|Ō|φ>, because φ is a U-eigenvector. Hence max_φ <φ|P|φ> = λ_max(Ō).
+2. G is a stabiliser group, so its code projector Π is nonzero. Let ρ = Π/tr Π. Then tr(ρQ) = s for Q = sg with g in G, and tr(ρQ) = 0 for a Pauli Q not in ±G.
+3. So λ_max(Ō) >= tr(ρŌ) = E. ∎
+
+Nothing here uses p' = 2^J; the §6 dyadic structure was only needed to *produce* an isotropic G. With §112's data, every chain string has an eigenvector with <P> >= 1/p', for p' = 20, 40, 40 and 160, on every ring tested.
+
+### §112.2 Point (a): wider ring scan for 6291562
+
+Rings L = 32, 48, 64, 80, 96, 128, 160, 192, 256, 320 (non-dyadic ones included):
+- p' = 20 works on all of them, with E = 1/20 exactly.
+- On L ≡ 0 mod 3, p' = 12 also works, with E = 1/12.
+- The only steps with -I in G are the pure powers of 2.
+
+Conjecture: -I ∈ G_{p'} iff p' is a power of 2. Proof route: a product of generators can equal ±I only through a dependency f(M^{p'})v = 0 on the ring, with f ∈ F2[t]/(t^N − 1) and N = T/p'. The sign of that product is a quadratic form in f. A dyadic N makes t^N − 1 = (t − 1)^N purely inseparable, which plausibly forces the −1.
