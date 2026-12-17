@@ -3861,3 +3861,15 @@ COROLLARY. In the family a = A(y²), b = y + y^{-2}, τ = A(y²) + y + y^{-2} (N
 Combined with (G′) (free) and the certified pump data, C8 for this family now rests on exactly two items:
  (1) rigorous write-up of the residue formula for two-sided b (derivation §131.5 + dictionary §132.9; verified exactly on 2 members);
  (2) U = {0, z} for every member (pump functionals separate classes; certified numerically for deg A = 2, 3, 4, 6).
+
+### §134.2. U is NOT {0, z} in the b = y + y^{-2} family (CLASSU on block-diagonal pairs)
+Exact U computation (pumpw_big CLASSU, MDIRECT block pair M_{A(y²),b} ⊕ M_{A′(y²),b}):
+  deg A = 2:  class span 12, dim U = 2      deg A = 3:  class span 18, dim U = 3
+  deg A = 4:  class span 22, dim U = 4      deg A = 6:  class span 28, dim U = 5
+U is a linear subspace each time. Two dimensions are expected from the two blocks (z_A, z_B); the rest grows slowly with deg A.
+So the corollary of §134.1 must be restated: chain ⟺ class ∈ U, and U ⊋ ⟨z⟩. The window bound needs a description of U:
+if every u ∈ U is represented by a residue vector coming from a polynomial r_u of degree O(1), then chain ⟹ τ | (R_v + r_u),
+and (L″)-type nonvanishing of R_v + r_u plus the span bound still give width ≥ N/3 − O(1). Certified windows still grow
+(§134), so the extra U-directions are not hit by short strings in the tested range.
+Next: identify the extra U-directions (likely boundary/F4-type classes at y = 0, ∞ or the two-block cross terms) — compute U for a
+single block via an Sp4 embedding with a trivially thermalizing partner, and match U-vectors to residue data.
