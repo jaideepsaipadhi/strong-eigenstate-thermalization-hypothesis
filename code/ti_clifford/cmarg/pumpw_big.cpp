@@ -379,6 +379,14 @@ int main(int argc,char**argv){
     if(F.n>64){FS G;G.n=0;fprintf(stderr,"F.n=%d >64: projecting onto 64 random combinations\n",F.n);for(int t=0;t<64;t++){C c=0;for(int i=0;i<F.n;i++)if(rnd()&1)c^=F.r[i];G.r[G.n++]=c;}F=G;}
     #define PROJ(v) ({uint64_t _r=0;for(int _i=0;_i<F.n;_i++)if(par(F.r[_i]&(v)))_r|=1ULL<<_i;_r;})
     static uint64_t X1p[64],Bp[64][64];for(int p=0;p<nb;p++){X1p[p]=PROJ(X1b[p]);for(int q=0;q<nb;q++)Bp[q][p]=(q==p)?0:PROJ(Bb2[q][p]);}
+    if(getenv("RA")){uint64_t rows[64];int nr=0;for(int p=0;p<4;p++)addrow(rows,&nr,X1p[p]);
+      for(int a=0;a<4;a++)for(int b=a+1;b<4;b++)addrow(rows,&nr,Bp[a][b]);
+      for(int d=1;d<Wc;d++){int bad=0;
+        for(int ma=1;ma<16;ma++)for(int mb=1;mb<16;mb++){uint64_t v=0;for(int a=0;a<4;a++)if(ma>>a&1)for(int b=0;b<4;b++)if(mb>>b&1)v^=Bp[a][4*d+b];
+          uint64_t t[64];int nt=nr;memcpy(t,rows,sizeof t);if(!addrow(t,&nt,v))bad++;}
+        printf("RA offset %d: rank-1 tensors falling into span of offsets<%d: %d/225 (span dim %d)\n",d,d,bad,nr);
+        for(int a=0;a<4;a++)for(int b=0;b<4;b++)addrow(rows,&nr,Bp[a][4*d+b]);}
+      return 0;}
     if(getenv("RANKS")){uint64_t rows[64];int nr=0;
       for(int p=0;p<4;p++)addrow(rows,&nr,X1p[p]);printf("single-component classes: rank %d\n",nr);
       for(int off=0;off<Wc;off++){int before=nr;uint64_t own[64];int no=0;
