@@ -3663,3 +3663,10 @@ So R ≡ 0 implies the three identities
 digit transform. (I2) ties v2's even autocorrelation to the odd cross-correlation.
 Proof of (L) should come from (I1)+(I2) by comparing top degrees: S1 top s1 (coeff 1), c1 top m ≥ (s1+s2)/2.
 Status: (L) verified to width 13; full proof not finished.
+
+### §132.3. Which identities do the work? (cmarg/univ2.c)
+Counts of exact-width-W strings satisfying: odd part of R = 0 (I2) | symmetrised (I1) | both | R ≡ 0:
+ W=4: 28 | 12 | 2 | 0;  W=6: 166 | 40 | 4 | 0;  W=8: 954 | 432 | 34 | 0;  W=10: 5066 | 1408 | 48 | 0.
+So (I1)+(I2) do NOT suffice; the even part (I3), which contains the 2-adic tail E, is needed to kill the last cases.
+A pure top-degree argument on (I1) gives only s1 = max_{n} (n + 2^{v2(n)}) − 1 ≤ 2m − 1 (consistent, no contradiction).
+(L) remains open in general; verified to width 13.
