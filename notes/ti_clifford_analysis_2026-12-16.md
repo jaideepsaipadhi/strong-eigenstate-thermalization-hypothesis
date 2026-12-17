@@ -2646,3 +2646,50 @@ At p' = 16 there are dependencies ((t^2+t+1)-type), but σ = +1 on them, so −I
 - (H3) (line isotropy of all translates) is sufficient but not necessary. What Lemma W needs is *ring* isotropy of G_{p'} on 2^a rings, together with σ ≡ +1.
 - The evidence now supports: **every K-chain is non-thermal on dyadic rings**, with a fixed step p' independent of L.
 - The proof route for K \ Kfull cannot go through §7 translate-vanishing. It has to compute the ring pairing τ(y^{-1} v̄^T J X^m v) z-adically. The ring pairing ω_ring(a, b) equals the z^{L−1} coefficient of y^{-1} ā^T J b in F2[z]/z^L (since ⟨z^i⟩ = 1 for all i < L, so ⟨f⟩ = τ(f/y)). That coefficient depends on low-order z-data, which is where K's y^0 conditions should enter.
+
+### §114.1 Ring isotropy as a finite automaton check, replacing (H3)
+
+**Identity.** Let L = 2^a, and write n = Lq + r with r < L.
+- Put S := D_{r_{a−1}} ⋯ D_{r_0} Bs(v), using the binary digits of r. Since Dd takes S_i to Λ(S_{d+2i}), S_q = Λ^a B_n.
+- The ring pairing is ω_L(v, M^n v) = Σ_k [y^{kL}] B_n = Σ_k [y^k] S_q = S_q(1).
+- y ↦ 1 is a ring map, so S_q(1) obeys the recurrence with coefficients c_k(1). Hence S_0(1) = … = S_3(1) = 0 forces S_q(1) = 0 for all q.
+
+**Criterion (H3').** Let 𝒞_c be the closure of D0^c Bs(v) under D0 and D1. If every state in 𝒞_c has EV1 = 0, i.e. each component has an even number of terms (all S_i(1) = 0), then G_{2^c} is isotropic on every ring with 2^c | L = 2^a.
+*Proof.* For n = 2^c m, the low c digits of r are 0. So S ∈ 𝒞_c, and the identity gives ω_L = 0. ∎
+(H3) is the special case 𝒞_c = {0}.
+
+**Computation (evc.c).**
+
+| string | 𝒞_c | EV1 |
+|---|---|---|
+| 1b38ddc (depth 24, seed 202), c = 4 | 2 states | ≡ 0 |
+| 6291562 (seed 101), c = 2 | {0} | ≡ 0 |
+| 6001d72, e8a422b (seed 101), c = 3 | {0} | ≡ 0 |
+| any of these, c = 0 | overflows (> 32k states) | violations |
+
+## §115 Theorem: all §100 exception chains are non-thermal on dyadic rings
+
+Generalisation of Theorem 113: replace (H1)–(H3) by the following.
+- **(A)** M(1) has no eigenvalue 1. Let ℓ = ord M(1), and suppose M^ℓ = I + z^s C with C(0) invertible.
+- **(B)** v(1) ≠ 0, and M(1)^r v(1) ≠ v(1) for every r with ℓ ∤ r. When M(1)^r has no eigenvalue 1 this is automatic, so it is a finite check.
+- **(C)** (H3') holds at some c.
+
+Then with p' = ℓ·2^c, on every 2^a ring with p' | T, some eigenvector has ⟨P⟩ ≥ 1/p'.
+
+*Proof.* The §112.4–112.5 steps go through unchanged:
+1. Period: T = ℓ·2^k.
+2. L4: uses only that M(1) has no eigenvalue 1.
+3. L3: (C), since G_{p'} ⊂ G_{2^c}.
+4. L2: valuation, N a power of 2.
+5. Exact witness: residues r with ℓ ∤ r are excluded mod z by (B); r = ℓ·2^b·odd with b < c is excluded by valuation.
+6. Lemma W. ∎
+
+**Seed 202 data.**
+- M(1) has order 6, with characteristic polynomial (t^2 + t + 1)^2. M(1)^3 is an involution, so it has eigenvalue 1.
+- M^6 = I + z^3 C with C(0) invertible (rank 4); s = 3, so T = 3L.
+- v(1) for 1b38ddc is (0, 0, 1, 1), and M(1)^3 v(1) = (1, 1, 1, 0) ≠ v(1). So (B) holds. The residues r ≡ 1, 2, 4, 5 mod 6 have no eigenvalue 1.
+- c = 4 gives p' = 96, so the witness is ≥ 1/96 (numerically, the step-16 group already gives 1/16).
+
+> **Corollary.** All four 7-cell exception chains of §100 (6001d72, 6291562, e8a422b at seed 101; 1b38ddc at seed 202) are non-thermal on every sufficiently large 2^a ring. So the 12-site windows of both depth-24 circuits are sharp along dyadic rings, as is the 16-site window at depth 48 (§112.5).
+
+**Open:** K ⟹ (H3') in general? K asks [y^0] S_q = 0 on the closure of the normalised class, while (H3') asks S_q(1) = 0. The light-cone argument shows that states reached with q = 0 and r inside the cone are constants, so there the two agree. The general implication is the last step to "K-chain ⟹ non-thermal".
