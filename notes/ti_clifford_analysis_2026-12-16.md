@@ -3484,3 +3484,17 @@ Conclusion (conditional on 130.1, 130.2, and g→∞ with m′→∞ i.e. (G′)
 → ∞: C8. Note this route needs NO pseudo-randomness — only (G′), which is about the spectral curve, plus two lemmas of classical type.
 Weak points: (a) the w² loss from Witt-type iteration (fine for C8, loses linearity); (b) smoothness/irreducibility of X for the tower
 (checkable: Newton-nondegeneracy, §107.1); (c) X may have intermediate subcovers—Step 3 must handle them.
+
+### §130.1. Lemma 130.1 — corrected form, and the obstruction
+Char 2, separating x: every η = (u0² + u1² x) dx, C(η) = u1 dx; Cη = 0 ⟺ η = d(u0² x) exact.
+Higher kernels are NOT sums of exact forms: C(h dh) = dh (write h dh with x = h: u0 = 0, u1 = 1), and more generally
+C(h^{2^j−1} dh) = h^{2^{j−1}−1} dh. Hence (Illusie's B_K): C^K ω = 0 ⟺ ω = d f_0 + Σ_{1≤j<K} h_j^{2^j−1} d h_j.
+Pole orders halve under C, so the TOP-down peeling gives d h_j with poles ≤ N/2^j (N = pole order of ω_v = O(w)).
+OBSTRUCTION: a primitive f of a given exact form is only defined modulo K² (d(a²) = 0). Its odd-order principal parts are forced
+by df (size O(w)); the even ones are free, and killing them globally is a Mittag-Leffler problem with obstruction in H¹(X,O), dim g.
+So the minimal degree of f (and of each h_j) is only bounded by O(w) + O(g), and Castelnuovo–Severi (needs deg < g/3) gets nothing.
+The defect is exactly at the scale of the window. Step 1 of §130 fails as stated.
+Salvage candidates: (a) apply CS not to f but to the pair (f mod K²) — i.e. use the purely inseparable structure / the curve X^{(1/2)};
+(b) bound the minimal representative via the 2-rank: the K²-ambiguity lives in H¹(O) on which Frobenius acts, and on the ordinary
+(étale) part it might be absorbable — this ties the defect to the Hasse–Witt corank, which is O(1) in data (§108.4, mean 3.9).
+If (b) works, deg f ≤ O(w) + O(corank) and C8 follows from (G′) + bounded corank.
