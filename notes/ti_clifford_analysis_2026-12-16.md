@@ -4071,3 +4071,11 @@ stable classes are not localised at the ramification points. The coordinate that
 Since σ² = τσ + 1 (θ² = τθ + 1) and C(θ²η) = θC(η), the pair Ψ = (Φ, Φ∘σ) would close under T0, T1 if Φ(τ·w) ≡ 0 mod τ.
 It does not (0/100), and neither Φ∘σ∘T0 ≡ ρΦ nor Φ∘σ∘T1 ≡ ρ(Φ∘σ) holds (0/100 each). Φ is not τ-linear because the 2-adic tail
 E is not multiplicative. The T1-compatible coordinate must treat E differently (it is the source of every failure so far).
+
+### §134.24. Single-operator Krylov is NOT enough (cmarg/kry.py)
+Test: replace the pump functionals by the orbit of ONE operator after normalisation (x = T0^{12}(c1,c0); observables [y^0]f of
+W^k x, k ≤ 200) and compare "all zero" with τ | R_v (W = 5):
+ W = T1:      A = 1+y+y³: 71 disagreements; 1+y+y⁴: 52; 1+y²+y³: 71.
+ W = T0T1:    147, 183, 145 disagreements.
+So U = ⟨z⟩ genuinely needs the mixed words of the pump language (several a); it cannot be reduced to the rational canonical form
+of a single descent operator. Proof of U = ⟨z⟩ remains open.
