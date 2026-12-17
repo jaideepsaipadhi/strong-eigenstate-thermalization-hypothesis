@@ -4143,3 +4143,5 @@ Remaining claim to prove: (★) no class x ∈ U has Φ(x) ∈ F4 \ F2. Since F4
 whose readout is nonzero — a finite, N-independent computation if the readout restricted to {Φ ∈ F4} factors through F4.
 This converts the wall into one explicit verification over F4. Next: (a) find irreducible τ of degree 2^k in the family;
 (b) characterise classes with Φ ∈ F4 and test (★) via the exact log-time formula.
+§135(a) done: irreducible τ of degree 2^k exist in the family: deg 8: A = 1+y²+y³, 1+y+y³; deg 16: A = 1+y⁴+y⁵+y⁶+y⁷, …;
+deg 32: A = 1+y^{13}+y^{15}, 1+y⁹+y^{15}, …  So the uniserial subfamily is nonempty at every tested level.
