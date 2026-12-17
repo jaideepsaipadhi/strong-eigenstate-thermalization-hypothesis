@@ -3533,3 +3533,22 @@ So C is invertible on H⁰(Ω) for the tower at k=3; depth bookkeeping carries n
 quadratic map v ↦ ω_v = t·q_v·ω (q_v = v(1/y)ᵀ J adj(t−M) v(y)) from width-w strings into the 2-torsion: chains = its zeros mod z.
 Every route (§128–130.4) lands on this one statement; it is an equidistribution/avoidance property of a quadratic map into Prym[2]
 and none of the structural tools (module, recurrence, automaton, Castelnuovo–Severi, Frobenius filtration) touches it.
+
+## 131. Explicit family: Artin–Schreier spectral curves (route 1)
+Take one qubit per cell, M_a = [[a(y), 1],[1, 0]] ∈ SL2(F2[y^±]) (realizable: = H·(controlled phase pattern a(y)); a Laurent poly).
+χ(t) = t² + a t + 1. With t = a s: s² + s = 1/a², an Artin–Schreier curve X_a.
+(G′) is FREE here: Deuring–Shafarevich ⇒ 2-rank J(X_a) = (#distinct poles of 1/a² over F̄2) − 1 = (#distinct roots of a) − 1 (+ boundary at y=0,∞).
+For squarefree a of degree n: 2-rank = n − 1 + O(1) → ∞ with n.
+Explicit class (heuristic, §107.3 dictionary specialised): the étale 2-torsion of X_a is spanned by differences of the ramification
+points P_α (a(α)=0, where t² = 1, t = 1). adj(t − M) at t=1, y=α is [[1,1],[1,1]] = (1,1)ᵀ(1,1), and Jᵀ·that is the same rank-1 matrix.
+So the α-coordinate of class(v) is   p_v(α)·p_v(1/α),  p_v := v_1 + v_2 (a Laurent poly of width ≤ w).
+Chain ⟺ p_v(α)p_v(1/α) = 0 for all roots α (mod the single z-relation).
+Counting lemma (elementary): p_v must vanish on at least one of {α, 1/α} for every root, i.e. on ≥ n/2 − O(1) distinct points, so
+width(v) ≥ n/2 − O(1), unless p_v ≡ 0 (then v is in the trivial/z sector, to be checked).
+⇒ window ≥ n − O(1) sites for M_a with deg a = n squarefree: UNBOUNDED. This would be C8 with an explicit, elementary proof.
+Gaps to close, in order:
+ (i) The thermal ⟺ class ∉ U theory (§111) was developed for Sp4 (2 qubits/cell); redo or embed for Sp2 (e.g. M_a ⊕ M_a).
+ (ii) Prove the class formula p_v(α)p_v(1/α) (the residue/Abel–Jacobi computation at ramification points) — this is now a concrete
+      local calculation, not equidistribution.
+ (iii) Identify z and U in this family; check p_v ≡ 0 strings.
+ (iv) Numerically certify windows for a few a (deg 4..12) with the pumpw pipeline after (i).
