@@ -283,7 +283,7 @@ int main(int argc,char**argv){
     int m=rankv(V,K);if(m<mmin)continue;fprintf(stderr,"m'=%d\n",m);
     static Vt Lst[200];int nl=0;for(int i=0;i<K;i++)memcpy(Lst[nl++].w,V[i],sizeof(Lst[0]));
     for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int off=3;off<=4;off++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],off);cls((P*)Lst[nl++].w,v);}
-    int gdim=spanlist(Lst,nl);fprintf(stderr,"global invariant space dim %d\n",gdim);if(gdim<0)exit(1);if(getenv("DUMP")){FILE*f=fopen(getenv("DUMP"),"w");fprintf(f,"%d\n",kdim);for(int d=0;d<2;d++)for(int j=0;j<kdim;j++)fprintf(f,"%016llx%016llx\n",(unsigned long long)(A[d][j].w[1]),(unsigned long long)A[d][j].w[0]);fclose(f);exit(0);}pumpprep();break;}
+    int gdim=spanlist(Lst,nl);fprintf(stderr,"global invariant space dim %d\n",gdim);if(gdim<0)exit(1);if(getenv("DUMP")){FILE*f=fopen(getenv("DUMP"),"w");fprintf(f,"%d\n",kdim);for(int d=0;d<2;d++)for(int j=0;j<kdim;j++){for(int ww=NWC-1;ww>=0;ww--)fprintf(f,"%016llx",(unsigned long long)A[d][j].w[ww]);fprintf(f,"\n");}fclose(f);exit(0);}pumpprep();break;}
   if(getenv("BIAS")){int dmax=atoi(getenv("BIAS"));int NS=1<<16;int Wc=16;int nb=4*Wc;
     FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
     static C X1b[64],Bb2[64][64];
@@ -372,6 +372,10 @@ int main(int argc,char**argv){
     for(int p=0;p<nb;p++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[p&3],p>>2);Vt x;cls((P*)x.w,v);X1b[p]=reduce(&x);}
     for(int p=0;p<nb;p++)for(int q=p+1;q<nb;q++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[p&3],p>>2);pset(&v[q&3],q>>2);Vt x;cls((P*)x.w,v);Bb2[p][q]=Bb2[q][p]=reduce(&x)^X1b[p]^X1b[q];}
     // project to 64-bit via functionals F (x in U <=> all F vanish)
+    if(getenv("DUMPQ")){FILE*fq=fopen(getenv("DUMPQ"),"w");fprintf(fq,"%d %d\n",F.n,nb);
+      for(int i=0;i<F.n;i++){for(int p=0;p<nb;p++)if(par(F.r[i]&X1b[p]))fprintf(fq,"L %d %d\n",i,p);
+        for(int p=0;p<nb;p++)for(int q=p+1;q<nb;q++)if(par(F.r[i]&Bb2[p][q]))fprintf(fq,"Q %d %d %d\n",i,p,q);}
+      fclose(fq);fprintf(stderr,"dumped %d functionals\n",F.n);return 0;}
     if(F.n>64){FS G;G.n=0;fprintf(stderr,"F.n=%d >64: projecting onto 64 random combinations\n",F.n);for(int t=0;t<64;t++){C c=0;for(int i=0;i<F.n;i++)if(rnd()&1)c^=F.r[i];G.r[G.n++]=c;}F=G;}
     #define PROJ(v) ({uint64_t _r=0;for(int _i=0;_i<F.n;_i++)if(par(F.r[_i]&(v)))_r|=1ULL<<_i;_r;})
     static uint64_t X1p[64],Bp[64][64];for(int p=0;p<nb;p++){X1p[p]=PROJ(X1b[p]);for(int q=0;q<nb;q++)Bp[q][p]=(q==p)?0:PROJ(Bb2[q][p]);}

@@ -3374,7 +3374,7 @@ They all express one phenomenon: the orbit {α^t} behaves like a random subset o
 
 **§126.2 Multiword certifier (pumpw_big.cpp: 512-bit class coordinates, KMAX = 512; projects onto 64 random combinations of the a_k functionals when there are more than 64).**
 - Validation: reproduces k = 2 exactly (2 chains on 7 cells, span 13).
-- **Tower k = 3, seed 101 (depth 24):** global invariant space has dimension 182 (k = 2: 73). **No chains on ≤ 7 cells. So the window is ≥ 14 sites**, against 12 at k = 2 and 12 for the random depth-24 circuits.
+- **Tower k = 3, seed 101 (depth 24):** global invariant space has dimension 182 (k = 2: 73). *Correction (§126.3):* the first k = 3 run used the default pumping exponent Lp = 128·Π_{d≤kdim}(2^d − 1), about 16,600 bits. That overflows the 8,192-bit bignum once kdim > 127, so its functionals were unreliable. Re-run with a correct Lp (§126.3): **no chains on ≤ 7 cells, so the window is ≥ 14 sites** (confirmed).
 - Exhaustive enumeration is 2^{4w}. 7 cells took several minutes, and 8 cells would take about an hour. Certifying the predicted ≈ 30-site window needs an algebraic solver for the quadratic system Q: F2^{4w} → F2^{m′−1}: XL/Gröbner, or SAT with XOR clauses (60 variables, about 65 equations at w = 15).
 
 ## §127 Attacking (G′) through 2-group structure: provable, but it kills the window
@@ -3406,3 +3406,13 @@ where r_1 ≈ #distinct zeros of a in F̄2^* and r_2 ≈ #points of S over zeros
 4. **What remains.** A genuinely global argument for the unit-root rank of the rank-3 F-crystal (N_k, Λ), in the non-2-group regime. A random-matrix-type bound, Pr(corank ≥ j) ≤ 2^{−cj}, would suffice for the existence form of C8, but it needs an equidistribution theorem for Hasse–Witt matrices of spectral curves of random TI Clifford circuits. No such theorem is known (cf. Achter-type results only for full moduli families).
 
 **Assessment.** (G′) for any explicit non-2-group family is an ordinarity statement for a structured family of curves, an open-type problem in arithmetic geometry. Combined with §127 (2-group families are provable but non-thermal), C8 has no viable proof route at present. Its evidence: certified windows 12 → ≥14 sites along the tower; m′ geometric; corank O(1) in all samples.
+
+**§126.3 Correct pumping exponent and SAT certification.**
+- *Bug.* The default Lp overflows BW·64 = 8192 bits for kdim > 127. Fix (lpcalc.py): compute the minimal polynomials of A0 and A1 by Wiedemann / Berlekamp–Massey and factor them. Then Lp = lcm over factors f^e ≠ x^e of (2^{deg f} − 1)·2^{⌈log2 e⌉}, times a power of 2 that is at least the nilpotency index. This Lp is a valid common multiple, as §111 requires.
+  - k = 2: A0 minpoly factors (1,4), (1,7), (3,2), (14,2); Lp has 19 bits. It reproduces the 2 chains on 7 cells, span 13.
+  - k = 3: factors (1,5), (1,6), (4,2), (14,2), (38,2); Lp has 56 bits.
+- *SAT route (satwin.py, CryptoMiniSat with XOR clauses).* Variables x_p; y_pq = x_p x_q via 3 clauses; one XOR per a_k functional (KK = 64 functionals; using fewer constraints keeps UNSAT sound). Plus "nonzero" and "first cell nonzero" (translation).
+  - Validated: k = 2, w = 7 gives SAT, span 13, in 10 s.
+  - **k = 3, w = 7: UNSAT in 0.8 s.**
+  - k = 3, w = 9 and 11: no answer within 250 s. CryptoMiniSat struggles with the quadratic structure.
+- *Enumeration.* k = 3, w = 8 (2^32 patterns, about 15 min) is running.
