@@ -4124,3 +4124,22 @@ Hence R_v ⊆ [−2W−2, W] (for W ≥ 2), span R_v ≤ 3W + 2. If τ | R_v wit
   W ≥ (N − 2)/3.
 Combined with (L″): every chain (class ∈ ⟨z⟩) in the family a = A(y²), b = y + y^{-2} has width ≥ (N − 2)/3, where N = span(τ) = 2 deg A + 2.
 Conditional only on U = ⟨z⟩ (verified by two independent methods; proof open) and the residue write-up.
+
+## 135. A module-theoretic route to U ⊆ ker(Φ mod F2) (new idea)
+Ingredients already in hand:
+ (i) Φ: V → F2[y]/τ intertwines T0 with ρ (inverse Frobenius) EXACTLY (§134.22).
+ (ii) U is T0-stable: the pump set {a(2^L−1)} is closed under a ↦ 2a, and a trailing binary 0 is a T0 step. So U is an F2[T0]-submodule,
+      and Φ(U) is a ρ-submodule of F2[y]/τ.
+ (iii) If τ is irreducible of degree N, F2[y]/τ = F_{2^N} and (normal basis theorem) F_{2^N} ≅ F2[x]/(x^N − 1) as a ρ-module
+      (ρ ↔ x^{-1}). Its ρ-submodules are the ideals (g(x)) for g | x^N − 1.
+Choose N = 2^k (possible: span τ = 2 deg A + 2, take deg A = 2^{k−1} − 1, τ irreducible). Then x^N − 1 = (x − 1)^N, the module is
+UNISERIAL: submodules form a single chain 0 ⊂ F2 ⊂ F4 ⊂ F16 ⊂ … ⊂ F_{2^N} (the ρ-fixed subfields F_{2^{2^j}}).
+Hence Φ(U) = F_{2^{2^j}} for some j, or 0, and:
+  Φ(U) ⊆ F2  ⟺  NO class in U has Φ-value in F4 \ F2.
+And Φ(U) ⊆ F2 suffices for the window bound: a chain then has R_v ≡ 0 or 1 (mod τ); by the span bound R_v ∈ {0, 1} exactly,
+and R_v ≠ 0 (L″), R_v ≠ 1 (§134.9). So chain width ≥ (N − 2)/3.
+Remaining claim to prove: (★) no class x ∈ U has Φ(x) ∈ F4 \ F2. Since F4 ⊂ F_{2^N} is the ρ²-fixed part, Φ(x) ∈ F4 means
+Φ(T0² x) = Φ(x), a strong rigidity; (★) should follow by exhibiting, for classes with Φ ∈ F4\F2, a single explicit pump word
+whose readout is nonzero — a finite, N-independent computation if the readout restricted to {Φ ∈ F4} factors through F4.
+This converts the wall into one explicit verification over F4. Next: (a) find irreducible τ of degree 2^k in the family;
+(b) characterise classes with Φ ∈ F4 and test (★) via the exact log-time formula.
