@@ -2118,3 +2118,31 @@ What remains for a ≥ 10-site bounded-width Strong ETH theorem on these circuit
 - (b) The write-up gaps of the general thermal theorem (§6): label stabilisation and uniform error terms.
 
 Alternatively, a self-contained pumping certificate in the style of §10. That is likely infeasible here, because the descent period on V_inv is large at m′ ≈ 27–30.
+
+## 96–98. The almost-everywhere (odd-step) half of the chain test
+
+**§96 Linear reduction.** The descents and the CT check are F2-linear. For a step 2^e·M (M odd), the states with identically zero future commutation form an exactly computable invariant family U_c, one subspace per carry. The states killed with probability 1 also form a subspace, Mort. On the depth-24 circuits (seeds 101, 202) all U_c = 0.
+
+**Linear certificates fail.** Each of the following is trivial on seeds 101 and 202:
+- the joint invertible core is {0};
+- the smallest invariant T with D0, D1 injective on W/T is W itself;
+- the minimal rank of random products drifts down (59 → 30 over 3·10^6 steps) without settling.
+
+Survival, if true there, lives in a huge nonlinear closed class.
+(Correction: a closed class avoiding the kernels need not give an invariant subspace on which D0, D1 are invertible, so no negative result follows.)
+
+**§97 Symmetry obstruction.** Symplecticity gives c_{4−k} = c̄_k. So if every root of χ is a unit at y = 0, then χ ∈ F2[t], and the circuit is time-periodic, hence never thermal. Unit roots can only come from a flat middle segment of the Newton polygon at 0, i.e. v(c1) = v(c3) < 0 and v(c2) ≥ 2v(c1). This happens for about 2% of random depth-24 circuits, some of them with R squarefree.
+
+**§98 Unit-place certificate.** Let 𝔭 | y = 0 be the place of the flat segment, with ψ̄0 = t² + t + 1 (residue field F4). Split off ψ0 by Hensel lifting over F2[[y]] (code: cmarg/cert98.c). Let e0 = projector onto ker ψ0(T), and B_0 = e0(T)B. Let I = {B_0 integral} and E = {B_0 ≡ 0 mod y}.
+- **Lemma 98.1.** I and E are invariant under D0 and D1. The quotient I/E is F4, and D_d acts on it bijectively, by r ↦ (θ(0)^d r)^{1/2}. Every state enters I after about log2(pole order) steps.
+  Hence a state in I \ E stays nonzero on every path, and the starting state x = Pσ(v) ∈ I \ E survives from every zero-orbit start.
+- **Lemma 98.2 (the E case).** Write θ = ω·θ′ with θ′ ≡ 1 mod y. A path w ∈ Z2 survives iff the fixed series G_w = g·θ′^w has nonzero coefficients at indices with unbounded 2-adic valuation. Proof: θ′^{w − w_L} is a 2^L-th power, and Λ^L(z s^{2^L}) = s Λ^L(z).
+- **Data (flat circuit: depth 24, seed 1, m′ = 30, exact-chain-free to 6 sites).**
+  - x ∈ I \ E for 10/15, 164/225 and 2666/3600 strings at widths 1, 2, 3. The remaining ≈ 26% are in E, with valuations 1–3.
+  - Every x is integral.
+  - On E strings, walks survive with CT density 0.500.
+  - U_c ⊆ E for every carry and M ∈ {1, …, 511} (2^R − 1, R ≤ 9) tested (U_c has dimension ≤ 2). So for I \ E strings the surviving class avoids every U_c, and CT = 1 occurs with positive density along those steps (those M, widths ≤ 2; ≤ 1 for M ≥ 63). This is not yet a full no-a.e.-chain certificate.
+
+**Open.**
+1. The E strings: prove the Lemma 98.2 support condition for a positive-measure set of w.
+2. U_c ⊆ E for all odd M (structurally, not per M).
