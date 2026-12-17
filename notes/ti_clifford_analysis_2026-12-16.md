@@ -3987,3 +3987,10 @@ Remaining for C8 in the family a = A(y²), b = y + y^{-2}:
  (1) prove U = ⟨z⟩ for every member (now the clean statement: the [y^0] covector is cyclic for the descent semigroup on V/⟨z⟩;
      data: true for all tested members once a ≤ 1024);
  (2) span bound; (3) residue formula write-up for two-sided b.
+
+### §134.15. How long must pump words be?
+Pair (y^m+1+y) ⊕ (1+y), smallest tested KK giving dim U = 2 (= ⟨z_A, z_B⟩):
+ m = 4, 6: KK = 128 suffices;  m = 8, 10, 12: KK = 128 gives 3, 3, 4, KK = 512 gives 2.
+So the multipliers a needed to separate classes grow with the curve (the pump words lengthen with N). Any proof of U = ⟨z⟩ must
+handle words of length growing with N — consistent with cyclicity of λ0 over a module of dimension ~N, and ruling out a
+"bounded-length word" argument. Proof still open.
