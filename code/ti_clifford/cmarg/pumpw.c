@@ -362,7 +362,7 @@ int main(int argc,char**argv){
     uint64_t N=1ULL<<nb;
     for(uint64_t i=1;i<N;i++){int p=__builtin_ctzll(i);x^=X1p[p]^Y[p];cur^=1ULL<<p;const uint64_t*bp=Bp[p];for(int q=0;q<nb;q++)Y[q]^=bp[q];
       if(__builtin_expect(x==0,0)){int lo=999,hi=-1;for(int r=0;r<nb;r++)if(cur>>r&1){int site=2*(r>>2)+((r&3)==1||(r&3)==3);if(site<lo)lo=site;if(site>hi)hi=site;}
-        int sp=hi-lo+1;nsol++;if(sp<best){best=sp;bestv=cur;}}}
+        int sp=hi-lo+1;nsol++;if(getenv("ALL"))printf("  chain %llx span %d\n",(unsigned long long)cur,sp);if(sp<best){best=sp;bestv=cur;}}}
     printf("chains among all component patterns on %d cells: %ld; minimal site-span %d (pattern %llx)\n",Wc,nsol,best,(unsigned long long)bestv);return 0;}
   if(getenv("CLASSU")){ // class basis = span of all classes: use X1 and pair classes up to offset W-1
     static Vt Lc[400];int nc=0;

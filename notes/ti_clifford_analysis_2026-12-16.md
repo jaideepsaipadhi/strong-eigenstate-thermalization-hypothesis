@@ -2488,3 +2488,13 @@ All failures have unusually large chain spaces (dim K ≥ 5). Raising k to 1024 
 - The "sharp" claims of §100–102 are **unproved**. The 13-, 15- and 17-site strings found there are K-chains, and they have not been shown non-thermal. Correct statements: certified windows of 12, 12, 14 and 16 sites, sharpness open. §10's sharpness at width 6 has the same dependence, apart from the program.md ring checks.
 - The classification is one-sided: not in U ⇒ thermal (proved). For the converse, either prove K-chain ⇒ non-thermal on 2^a rings, or replace K by the full-isotropy chain set Kfull ⊆ K (vanishing of the whole descended polynomials), which is what the no-go certifies.
 - **Next.** Compute Kfull (the largest D-invariant subspace on which all coefficients of the first descended term vanish, not only y^0). If Kfull = K on the certified circuits, sharpness is restored; if Kfull ⊊ K, the true windows may be larger.
+
+## §112 Stabiliser-tableau sign check of the chain strings (exact, rings L = 64, 128, 256)
+
+Tool: `code/ti_clifford/cmarg/tableau.py` (canonical TI lift, Hermitian phase tracking; G_{p'} = <Q_{p'm}>, witness E = (1/T) sum over Q_t in +-G of the sign).
+
+- At the dyadic p = 2^J from §111, -I lies in G for all four strings (6001d72, 6291562, e8a422b at depth 24 seed 101; 8cc4226aa at depth 48 seed 1). The dyadic witness is dead: sign-obstructed.
+- The return period is T = 5*L/2 (depth 24) and 5L (depth 48). Taking p' = 5*2^k with p' | T makes -I leave G. Then E = 1/p' exactly, on every ring tested:
+  6291562: p'=20 gives E = 1/20.  6001d72 and e8a422b: p'=40 gives 1/40.  8cc4226aa: p'=160 gives 1/160.
+- The value is the trivial (generator-only) contribution and does not depend on L. If Lemma P' applies, each chain P therefore has an eigenstate with <P> >= 1/p'. Since the thermal bound sqrt(2/J) tends to 0, this would make these windows sharp.
+- Status: this is numerical on 3 ring sizes. It is not yet a proof. Still needed: (a) a proof that -I is not in G_{p'} for all L in the progression (the factor 5 comes from the order of M(1)); (b) a check that Lemma P' needs only p' | T, not p' a power of 2.

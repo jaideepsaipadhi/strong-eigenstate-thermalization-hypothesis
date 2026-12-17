@@ -1,0 +1,6 @@
+candidate after 6 tries: m'=27
+width 1 done, cumulative checked 15, chain-free so far: yes, max closure states visited 6
+width 2 done, cumulative checked 240, chain-free so far: yes, max closure states visited 26
+width 3 done, cumulative checked 3840, chain-free so far: yes, max closure states visited 26
+width 4 done, cumulative checked 61440, chain-free so far: yes, max closure states visited 36
+RESULT D=24 m'=27: CHAIN-FREE (exact descent-closure test) up to width 4

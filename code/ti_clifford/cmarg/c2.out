@@ -1,0 +1,5 @@
+candidate after 12 tries: m'=30
+width 1 done, cumulative checked 15, zero-free so far: yes
+width 2 done, cumulative checked 240, zero-free so far: yes
+width 3 done, cumulative checked 3840, zero-free so far: yes
+width 4 done, cumulative checked 61440, zero-free so far: yes
