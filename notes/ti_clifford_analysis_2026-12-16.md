@@ -3156,3 +3156,21 @@ The data of §122.1–122.3 ("α generates its natural torus at every L tested")
 Given it, steps 1–2 plus Weil yield **unconditional-modulo-this Strong ETH along L = p^j**.
 
 **Data check for the tower p = 3.** §119 already has L = 9 (components (1, 5), (2, 9), (6, 63)): the top block has order 63 = 2^6 − 1 (full) and g = gcd(63, lcm(5, 9)) = 9. Coset size 7 is small at this L. Larger L = 27, 81 should be computed next (L = 27 has T = 11,060,595, §122).
+
+### §123.1 Tower data (eigtower.py): p = 3, 5
+
+Orders of the eigenvalues of M(ζ_{p^j}) on the top block Φ_{p^j}. Q = size of the eigenvalue field; the last number in each entry is log_Q(order).
+
+| L | deg Φ_L | eigenvalue orders |
+|---|---|---|
+| 9 | 6 | 63 (= Q − 1, full), 63 (full), 9 (= torus, full), **1** |
+| 27 | 18 | 1,228,955 in F_{2^36}: 0.562, twice |
+| 81 | 54 | **2^54 − 1 (full)**, twice; **2^27 + 1 (full torus)**, twice |
+| 25 | 20 | 357,564,757 in F_{2^40}: 0.71, twice |
+| 125 | 100 | ≈ 4.8·10^44 in F_{2^200}: 0.742, twice |
+
+- Every top block has an eigenvalue with log_Q(order) > 1/2: 0.56, 1.0, 0.71, 0.74, and full at L = 9. That is enough for the Weil step of §123.1.
+- At L = 9 one eigenvalue equals 1. M(ζ_9) has a fixed vector, a local failure of the generic picture. It is harmless if v has no component there; to be checked.
+- L = 81 shows full orders again, against roughly 10% heuristic odds for four simultaneous full-order events.
+
+The conjecture of §123 is consistent with all data along both towers. Proving it remains Artin-along-a-thin-sequence, which Bilharz does not cover.
