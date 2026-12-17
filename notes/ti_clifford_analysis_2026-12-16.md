@@ -3460,3 +3460,27 @@ Computed B_d(a,b) (64-functional projection) for d<300, levels k=2,3 (LONGB mode
  (iii) dim S_D: k=2: 6,20,23,23…; k=3: 6,21,36,50,64(cap).
 So B_d behaves as pseudo-random vectors in the m'-dim class space; (B) is a genuine equidistribution statement, of the same nature as the
 odd-ring wall (W′), not a structural consequence. No proof route from module/recurrence/automaton structure.
+
+## 130. C8 via Cartier exactness + Castelnuovo–Severi (proof architecture)
+Setting: spectral curve X: χ(t,y)=0 (assume smooth projective model, geometrically irreducible), y: X→P¹ of degree 4, genus g.
+By §107.3, class(v) = stable Cartier image of ω_v := t·q_v(t)·(dt/t∧dy/y)/χ, q_v of y-degree ≤ c0·w for a width-w string.
+Chain ⟺ C^K ω_v ∈ ⟨z⟩ for K large.
+
+Step 1 (Cartier, standard: Cartier 1957 / Serre "Sur la topologie des variétés algébriques en caractéristique p"). On a smooth curve in
+char 2, Cη=0 ⟺ η = df. Iterating with C(f²η)=f·Cη: C^Kω=0 ⟹ ω = df_1 + f_2^{-?}… ; precisely ω = Σ_{j<K} d(h_j) with h_j having
+pole divisor ≤ 2^j·(poles of ω). Need: explicit statement + proof of this degree bound (Lemma 130.1, to write).
+Since K ≈ log2 w (§107.4), every h_j has degree ≤ c1·w².
+
+Step 2 (Castelnuovo–Severi, standard: Accola / Stichtenoth Thm 3.11.3). If h: X→P¹ has degree d and F(h)∩F(y) = F2 (no common
+subfield beyond constants), then g ≤ 3(d−1). So if c1·w² < g/3, each h_j lies in a common subfield with y, i.e. h_j factors through
+a cover X→X'→P¹_y with X' ≠ X.
+
+Step 3 (vertical case, NEW, Lemma 130.2 to prove). If all h_j factor through proper subcovers of y, then ω_v ∈ ⟨z⟩ + 0,
+i.e. the string is either trivial or in class z. Plausible because exact forms pulled back from a degree-≤2 subcover have
+t-structure incompatible with t·q_v/χ unless q_v is (anti)symmetric under the deck involution — the ι-anti-invariance that
+defines z.
+
+Conclusion (conditional on 130.1, 130.2, and g→∞ with m′→∞ i.e. (G′)): window ≥ c·√g. The Frobenius tower has g ~ 2^k, so window
+→ ∞: C8. Note this route needs NO pseudo-randomness — only (G′), which is about the spectral curve, plus two lemmas of classical type.
+Weak points: (a) the w² loss from Witt-type iteration (fine for C8, loses linearity); (b) smoothness/irreducibility of X for the tower
+(checkable: Newton-nondegeneracy, §107.1); (c) X may have intermediate subcovers—Step 3 must handle them.
