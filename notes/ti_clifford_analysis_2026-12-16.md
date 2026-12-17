@@ -4187,3 +4187,12 @@ for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any
  invisible state has Tr(κΦ) = 0 for all trace-zero κ, i.e. Φ ∈ F2.
  No word with 0 ones factors; 1/45 with one '1'; roughly 1/3–1/2 of words with ≥ 2 ones. Mechanism (which words kill the extra
  coordinate) not yet understood — that is the remaining step for a general-N proof of (P2).
+§135(i) Exact stable span and the boundary bit (cmarg/ker2.py; τ irreducible deg 10, window ±20)
+ Stable span computed exactly (closure of the window under T0, T1, converged in 5 steps): dim 22; Φ has full rank 10 on it;
+ ker Φ ∩ stable span: dim 12.  T0 maps 1 of 12 basis vectors of ker Φ outside ker Φ; T1 maps 9 of 12 outside.
+ Explanation of the T0 failure: Φ = y^{-1}g + E(f) ignores the constant coefficient f[0] (E skips n = 0), but T0 carries f[0] into
+ g′ = Λ(f + τg). Strings have f[0] = c1[0] = 0, stable states need not. So the exact relation is
+   Φ(T0 x) = ρΦ(x) + f[0]·δ   for a fixed δ ∈ F2[y]/τ.
+ Repair: Φ̂ := Φ + f[0]·κ0 is T0-equivariant iff κ0 + ρ(κ0) = δ — an Artin–Schreier equation in F_{2^N}, solvable iff Tr(δ) = 0.
+ So the boundary bit f[0] is (part of) the "extra coordinate" of §135(c), and it enters through an Artin–Schreier twist.
+ Next: compute δ and Tr δ; then the analogous correction for T1.
