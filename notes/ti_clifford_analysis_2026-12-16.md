@@ -3079,3 +3079,22 @@ cseq.c computes the ring commutation sequence c(d) by direct bit-parallel evolut
 
 **Sharpened conjecture.** For L odd, β(L) ≤ C (log T)^{O(1)} / √T, with T ≥ 2^{c·ord_L(2)}. This would give ||Ō_θ|| ≲ 2^{−c' ord_L(2)}, i.e. Strong ETH along every odd sequence with ord_L(2) → ∞ (which holds for all odd L → ∞, since ord_L(2) ≥ log2 L).
 The square-root size is exactly what Weil–Deligne bounds give for complete sums when the underlying group (here the period T, i.e. the eigenvalue orders) is as large as observed. The open core (§121.1) is therefore exactly "T is large": T ≥ q^{1/2+δ} per component. Given that, the cancellation follows from Weil.
+
+### §122.1 Eigenvalues of M(ζ_L): unitary structure, orders, and a correction to §120.2(b)
+
+Tool: eig.py (galois, q = 2^{L−1}, L prime with 2 primitive). Chain-independent; depth 24 seed 101.
+
+| L | eigenvalue field | orders | log_Q(order) |
+|---|---|---|---|
+| 11 | F_q (split) | 341, 341, **33 = √q + 1**, 33 | 0.84, 0.84, 0.50, 0.50 |
+| 13 | F_q (split) | 819, 819, **65 = √q + 1**, 5 | 0.81, 0.81, 0.50, 0.19 |
+| 19 | F_{q^2} (two quadratics) | 133,956,095 = (q^2 − 1)/513 | 0.75 (relative to Q = q^2) |
+
+**Structure.** Since ζ^{−1} = ζ^{√q} (because 2 is primitive mod L), the Laurent-symplectic identity M(1/y)^T J M(y) = J becomes Hermitian over F_q / F_{√q}. So M(ζ) ∈ U_4(F_q/F_{√q}), and eigenvalues of order dividing √q + 1 (the norm-one torus) are forced in some directions. Orders like q^{1/2} and q^{0.19} therefore occur. The hypothesis "every eigenvalue has order ≥ Q^{1/2+δ}" in §120.2(e) is **false as stated** at L = 11 and 13, yet the bias is still small.
+
+**Corrections.**
+1. §120.2(b) claimed Weil suffices. Weil applies to one eigen-pair. With several independent eigenvalues α, β, Ŝ is a sum over a cyclic subgroup of a 2-dimensional torus, which needs Bourgain-type multidimensional subgroup bounds, not Weil.
+2. The right conditional hypothesis: **some** eigen-direction on which v and the commutation functional have nonzero components has order ≥ Q^{1/2+δ}. Split d by residues modulo the small-order eigenvalues' periods. Each residue class is then a coset sum over the large-order subgroup, and **for a single large eigen-pair (α, α^{−√q}) the sum is a Kloosterman-type Laurent sum in one variable, so Weil applies.** The data meet this with δ ≈ 0.3 (orders q^{0.84}, q^{0.81}; q^{1.5} in F_{q^2}).
+3. Discrete-log search (eig2.py) for eigenvalues as small monomials in ζ, 1 + ζ, 1 + ζ + ζ^2, 1 + ζ^3, ζ + ζ^{−1} found only coincidental matches. No closed form was detected.
+
+**Net.** The open core sharpens to: *for infinitely many L, M(ζ_L) has an eigenvalue of order ≥ |F|^{1/2+δ} in its field, along a direction that the observable sees.* This is still the explicit-order problem. It is now about one unitary-group eigenvalue, and the observed exponents sit well above 1/2.
