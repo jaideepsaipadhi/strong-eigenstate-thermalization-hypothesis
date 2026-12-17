@@ -3994,3 +3994,14 @@ Pair (y^m+1+y) ⊕ (1+y), smallest tested KK giving dim U = 2 (= ⟨z_A, z_B⟩)
 So the multipliers a needed to separate classes grow with the curve (the pump words lengthen with N). Any proof of U = ⟨z⟩ must
 handle words of length growing with N — consistent with cyclicity of λ0 over a module of dimension ~N, and ruling out a
 "bounded-length word" argument. Proof still open.
+
+### §134.16. Explicit model of the class module (setup for the cyclicity proof)
+Curve: t = τ s, s² + s = τ^{-2}. Every form on K is η = s·φ + ψ with φ, ψ base forms (F2(y)·dy/y). Rules (char 2):
+ C(s·φ) = s·C(φ) + τ^{-1}C(φ)     (from s = s² + τ^{-2}, C(f²ω) = fC(ω)),
+ θ·(sφ + ψ) = τ s²φ + τ sψ = s·τ(φ + ψ) + τ^{-1}φ   (using s² = s + τ^{-2}).
+So the descent operators T_d(η) = C(θ^d η) act on pairs (φ, ψ) of base log-forms by explicit F2(y)-semilinear 2×2 rules:
+ T_0(φ, ψ) = (Cφ, Cψ + τ^{-1}Cφ),   T_1(φ, ψ) = (C(τ(φ+ψ)), C(τ^{-1}φ) + τ^{-1}C(τ(φ+ψ))),
+where C on base forms is C(Σ c_k y^k dy/y) = Σ c_{2k} y^k dy/y. A string v enters as (φ, ψ) = (c1·dy/(yτ)·τ, c0·dy/(yτ)), i.e.
+h_v = q_v/τ = (c0 + c1 τ s)/τ. The pump functional is λ0(φ, ψ) = [y^0](Tr-part) = constant coefficient of 2-component trace
+(Tr s = 1, so Tr(sφ + ψ) = φ). Everything is now one-variable F2[y^±, τ^{-1}] linear algebra with poles only at roots of τ and
+at y = 0, ∞. Cyclicity of λ0 on V/⟨z⟩ can be attacked by valuations at the roots (pole orders) and at 0, ∞ (degrees).
