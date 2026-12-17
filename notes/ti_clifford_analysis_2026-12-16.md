@@ -2015,3 +2015,27 @@ Fitting c from this is not meaningful: the counts are tiny, and the zeros are co
 for a degeneracy class Deg with Pr(Deg) < 1 − ε, on whose complement (M′) holds with C = O(1). The candidate Deg is "R(y) non-squarefree, or a ring functional at small order". It is computable per circuit by the local criterion (§77) and the factorisation of R. §67 found squarefree circuits random-like at widths 2–4.
 
 Next test: rerun marg3 at depth 20–24, tallying zeros separately for circuits with squarefree R. If those circuits meet the random model at high m′, then (M′) holds on the complement of Deg, and C8 existence follows from (M′|¬Deg) + (G′) + Pr(¬Deg) bounded below. The data put the squarefree fraction at about 30–40% (§82: 155/538).
+
+## 90. Splitting by squarefree R (depth 20, 9,000 circuits, 30 strings)
+
+Script: `cmarg/marg4.c`, which tests squarefreeness of R(y) with gcd(R, R′) in C.
+
+| class | circuits | m′ ≥ 12: zeros / expected | m′ = 8–11: zeros / expected |
+|---|---|---|---|
+| non-squarefree | 6,358 (71%) | **49 / 3.8 (≈ 13×)**, incl. clusters at m′ = 18 and 23 | 83 / 30.4 (≈ 2.7×) |
+| squarefree | 2,642 (29%) | **3 / 1.2**, all at m′ = 20 in one run (one cluster) | 26 / 8.1 (≈ 3.2×) |
+
+- The high-m′ excess is almost entirely a **non-squarefree** phenomenon: 13× there, against ≈ 1–2.5× for squarefree circuits. The one squarefree exception is a single cluster, three strings at the same m′, which means one degenerate circuit.
+- At mid m′ (8–11) both classes show a ≈ 3× excess. This is a mild, roughly constant factor, so it is compatible with (M′) holding with C ≈ 3 on squarefree circuits.
+
+**Reading.** Restricted to squarefree-R circuits (≈ 29% of the ensemble), the evidence is consistent with
+
+  (M′|SF) Pr(v chain | m′ = k, R squarefree) ≤ C·2^{−k}, C ≈ 3,
+
+apart from rare single-circuit clusters, which a split at the level of whole circuits absorbs. Together with (G′|SF), meaning squarefree circuits also have m′ growing with depth (they do; their m′ bins extend to 20+), this gives
+
+  Pr(window ≥ W) ≥ Pr(SF, m′ ≥ m0) − 2^{4W}·C·2^{1−m0}·Pr(SF) > 0  for 4W < m0 − O(1),
+
+i.e. C8 in existence form with the better constant W ≈ m0/4, provided the rare squarefree clusters have probability < Pr(SF, m′ ≥ m0)/2.
+
+Remaining: the data are thin at high m′ for squarefree circuits (0 zeros in one run; one 3-string cluster in the other). The cluster circuit should be inspected, for example for ring functionals at a d = 4 factor (§77–78), to see whether it belongs to a refined degeneracy class. A proof of (M′|SF) is open.
