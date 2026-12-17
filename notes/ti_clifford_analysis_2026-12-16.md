@@ -3512,3 +3512,16 @@ relocates it to an explicit, classical-looking statement:
   (FW) For the tower's spectral curves, F^{-1}(W_N) ∩ W_M = 0 (mod the z-line) whenever N + M ≤ c·g.
 (FW) is a "Frobenius is far from filtration-preserving" statement — cousin of Stöhr–Voloch Frobenius non-classicality. It is finite
 linear algebra per curve (Hasse–Witt matrix in a Weierstrass-adapted basis), so it can at least be CHECKED for k=2,3 exactly.
+
+### §130.3. (FW) checked exactly (cmarg/fw.py) — FALSE as stated; Cartier is depth-halving
+Toric model, A_N = span{ω_u : u interior, vertical depth h(u) ≥ N} (forms vanishing to order ≥ N over y=0,∞). Computed
+d(N,M) = dim{η ∈ A_N : Cη ∈ A_M} vs generic max(0,|A_N|+|A_M|−g), tower seed 101, k=1,2,3 (g = 15, 51, 125).
+Dual form of (FW) is d(N,M) = generic. Data: d(N,M) = |A_N| for M ≲ N/2 + 1 (forced: C(ω_u) only involves v with 2v−u ∈ Δ, so
+depth(v) ≥ depth(u)/2), and beyond that d drops by one column-width per step, e.g. k=3, N=10: 65 for M≤5, then 59,53,…,5,0 —
+i.e. d(N,M) ≈ |A_{M + ⌈N/2⌉}|, NOT generic (generic would be 29 at M=6 vs actual 59).
+Rows N=0,1 are generic; the excess is entirely the toric depth-halving.
+Meaning: Frobenius is filtration-compatible on the toric spectral curve (pole order doubles exactly), so low-degree primitives exist
+for structured ω; the Castelnuovo–Severi route cannot work through (FW). BUT the excess is an explicit lattice-point formula, not
+randomness: the Cartier operator on A_N is (block) triangular in depth with diagonal blocks indexed by depth classes mod 2.
+New angle: (B)/(N) might be provable by tracking a string's form t·q_v·ω through depth layers exactly (each C step halves depth,
+z-line sits at the bottom) — i.e. an explicit "depth descent" bookkeeping instead of an equidistribution bound.
