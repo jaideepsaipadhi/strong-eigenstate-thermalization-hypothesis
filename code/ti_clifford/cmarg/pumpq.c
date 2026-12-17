@@ -193,6 +193,7 @@ static Mx Qk[KK+1],Bg;static C ellk[KK+1];static FS Zk[KK+1];static Mx P0g;
 static void pumpprep(void){
   for(int j=0;j<kdim;j++){A0.c[j]=A[0][j];A1.c[j]=A[1][j];}
   Bn Lp;bset(&Lp,128);for(int d=1;d<=kdim;d++)bmulsmall_pow2m1(&Lp,d);
+  if(getenv("LP")){memset(&Lp,0,sizeof Lp);const char*h=getenv("LP");int n=strlen(h);for(int i=0;i<n;i++){char c=h[n-1-i];int v=(c<='9')?c-'0':(c|32)-'a'+10;Lp.w[(4*i)/64]|=(uint64_t)v<<((4*i)%64);}fprintf(stderr,"Lp from env (%d hex digits)\n",n);}
   mpow(&P0g,&A0,&Lp);mpow(&Bg,&A1,&Lp);
   for(int k=1;k<=KK;k++){int nb=0;while(nb<63&&((uint64_t)(k-1)>>nb))nb++;
     Mx Wl;wordmat(&Wl,(((uint64_t)1<<nb)-k)&(((uint64_t)1<<nb)-1),nb);Bn e;bsubsmall(&e,&Lp,nb);Mx Pw;mpow(&Pw,&A1,&e);mmul(&Qk[k],&Pw,&Wl);
@@ -232,7 +233,7 @@ int main(int argc,char**argv){
     int m=rankv(V,K);if(m<mmin)continue;fprintf(stderr,"m'=%d\n",m);
     static Vt Lst[200];int nl=0;for(int i=0;i<K;i++)memcpy(Lst[nl++].w,V[i],sizeof(Lst[0]));
     for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int off=3;off<=4;off++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],off);cls((P*)Lst[nl++].w,v);}
-    int gdim=spanlist(Lst,nl);fprintf(stderr,"global invariant space dim %d\n",gdim);if(gdim<0)exit(1);pumpprep();break;}
+    int gdim=spanlist(Lst,nl);fprintf(stderr,"global invariant space dim %d\n",gdim);if(gdim<0)exit(1);if(getenv("DUMP")){FILE*f=fopen(getenv("DUMP"),"w");fprintf(f,"%d\n",kdim);for(int d=0;d<2;d++)for(int j=0;j<kdim;j++)fprintf(f,"%016llx%016llx\n",(unsigned long long)(A[d][j]>>64),(unsigned long long)A[d][j]);fclose(f);exit(0);}pumpprep();break;}
   // precompute quadratic class data: X1[a] = x(e_a), Bt[a][b][off] = cross term
   static C X1[4],Bt[4][4][8];
   for(int a=0;a<4;a++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);Vt x;cls((P*)x.w,v);X1[a]=reduce(&x);}

@@ -2182,7 +2182,13 @@ Survival, if true there, lives in a huge nonlinear closed class.
 >     |<ψ|O|ψ′> − δ tr(O)/2^{12}| ≤ C ||O|| (log L)^{−1/2}.
 > The proof is the same as §10 (steps 3–4: transplant to rings, uniform averaging over the clique times, anticommuting-family bound). The window is sharp: there are 13-site chain strings.
 
+**Exact periods (§100.1).** The minimal polynomial of D0 on the Fitting part of the global space factors as:
+- seed 101 (Fitting dim 53): (t+1)^7 · f_8^2 · f_11^2, so ord = lcm(8, 170·2, 4094·... ) = **1,391,960 ≈ 2^20.4**;
+- seed 202 (Fitting dim 59): (t+1)^2 · f_25^2, so ord = **67,108,862 ≈ 2^26**.
+
+(Code: /tmp/order.py logic. The orders were obtained by factoring the minimal polynomial with sympy and testing divisors of 2^d − 1.) Re-running pumpq with Lp = these exact orders gives identical results: all strings on ≤ 6 cells pump, and the only 7-cell failures are the same 13/14-site chains. Every string also passes the exact check D0^{Lp}x = x.
+
 **Trust points / caveats.**
-1. C scales like √Lp, and the Lp used here is astronomically large (~2^{2700}). The true D0-order on the Fitting part should replace it to get a meaningful constant.
+1. **The constant is still physically vacuous.** The clique has size J ≍ log2 L / Lp, so C ≈ √(2Lp): about 1.7·10^3 (seed 101) and 1.2·10^4 (seed 202). The bound becomes nontrivial only for log2 L ≳ 2Lp, i.e. L ≳ 2^{2.8·10^6}. The theorem is asymptotically correct but has no finite-size content. A clique not tied to the full D0 period would be needed for that.
 2. The non-thermal side of sharpness at 13 sites relies on the §10/program.md chain ⇒ non-thermal-on-2^a-rings analysis.
 3. The §10 contraction / transplant steps are reused as written there.
