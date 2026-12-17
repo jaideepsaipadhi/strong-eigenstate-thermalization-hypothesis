@@ -2518,3 +2518,29 @@ Rings L = 32, 48, 64, 80, 96, 128, 160, 192, 256, 320 (non-dyadic ones included)
 - The only steps with -I in G are the pure powers of 2.
 
 Conjecture: -I ∈ G_{p'} iff p' is a power of 2. Proof route: a product of generators can equal ±I only through a dependency f(M^{p'})v = 0 on the ring, with f ∈ F2[t]/(t^N − 1) and N = T/p'. The sign of that product is a quadratic form in f. A dyadic N makes t^N − 1 = (t − 1)^N purely inseparable, which plausibly forces the −1.
+
+### §112.3 The sign obstruction, identified exactly (dyadic rings)
+
+**Reduction.** g_m = Q_{p'm} are commuting Hermitian Paulis, so g_S g_{S'} = g_{SΔS'}. Hence the sign is a homomorphism σ: K → {±1} on the dependency ideal K = {f ∈ F2[t]/(t^N − 1) : f(M^{p'})v = 0}, with N = T/p'. Since U^{p'} conjugates g_m to g_{m+1}, σ is shift-invariant (σ(tf) = σ(f)), so σ kills (t − 1)K. Then −I ∈ G_{p'} ⟺ σ ≢ 1 on K.
+
+**Data (kern.py).** Rings L = 32, 64; all four chain strings; every step p' for which G is abelian:
+- if 5 | N, the dependency generator is Φ5(t)^{2^b}, with Φ5 = t^4 + t^3 + t^2 + t + 1, and its sign is −1;
+- if N is a power of 2, then K = 0: the generators are independent, so −I ∉ G trivially.
+
+The single obstruction is the five-term identity
+  Q_0 · Q_{T/5} · Q_{2T/5} · Q_{3T/5} · Q_{4T/5} = −I.
+
+**Universal order-5 structure (five.py).** For the depth-24 circuit on L = 16, 32, 64, 128, take W = U^{L/2} (T = 5L/2) and random Paulis of 1–4 cells:
+- W^5 fixes every Pauli, with sign +1;
+- every 5-orbit sums to the zero vector, i.e. Φ5(M^{L/2}) = 0 on the whole ring module.
+
+The orbit product sign ε(P) is a quadratic invariant of P. It is ±i when the orbit does not commute, ±1 when it does, and −1 for all four chain strings.
+Note that M(1) ∈ Sp4(F2) ≅ S6 has order 5, so it acts on F2^4 as multiplication in F16 and its minimal polynomial is Φ5. The data says M^{L/2} on the 2^a ring collapses to this constant order-5 action.
+
+**Consequence (conditional on the two lemmas below).** On 2^a rings, choose p' = 5·2^c with p' | T. Then N = T/p' is a power of 2, K = 0, −I ∉ G, and Lemma W (§112.1) gives an eigenvector with ⟨P⟩ ≥ 1/p'. This holds for every L.
+
+**Lemmas still to prove.**
+- (L1) Φ5(M^{L/2}) = 0 on F2[y]/(y^L − 1)^4 for the depth-24 circuit (respectively M^{L} at depth 48). Plan: write M = M(1) + (y+1)B(y) and use (y+1)^L = 0 plus Frobenius.
+- (L2) For N a power of 2, the vectors M^{p'm}v (m < N) are independent. Equivalently, the (t − 1)-part of the annihilator of v is all of (t − 1)^N.
+
+Non-dyadic rings (L = 48) behave differently: there 5 | N with sign +1. They need a separate treatment.
