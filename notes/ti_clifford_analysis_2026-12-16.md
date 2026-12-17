@@ -4108,3 +4108,9 @@ Under Cartier, C(s′·k_odd dy) = s′·C(k_odd dy) + C(k_odd τ^{-1} dy) with 
 This "fold the even part, carry the odd part" recursion is exactly the 2-adic digit bookkeeping that produces E: E counts how
 many times an exponent is folded before it becomes odd (v2). A T1-compatible coordinate should therefore be built on the
 quotient by exact forms, where this recursion is an identity, rather than on raw (f, g) pairs.
+
+### §134.28. The exact-form quotient is not T1-invariant
+T0 = C kills exact forms (C(dF) = 0), but T1(dF) = C(θ dF) = C(d(θF) − F dθ) = C(F dθ) ≠ 0 in general. So "forms mod exact"
+is a T0-module but not a T1-module; the fold/carry identity of §134.27 cannot be used as a coordinate for both steps.
+The relevant quotient is forms modulo {η : C(θ^w η) = 0 for all words w} — i.e. the T-semigroup's common kill-space — which is
+exactly what the pump computation finds numerically and what we cannot yet describe in closed form. Wall confirmed at this point.
