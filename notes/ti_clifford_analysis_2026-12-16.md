@@ -3620,3 +3620,19 @@ Exhaustive (width ≤ 5) agreement of the §131.5 criterion with toric-Cartier c
  a=10010100110101,b=011 (13): exact, 0/0.   a=1001010011,b=0110 (2,7): 0 missed, 2 = z.
  (Excluded: τ(0)=0, i.e. a root at y=0 — boundary case, D_α = 0.)
 Shortest chain width (chains = class ∈ ⟨z⟩, exact width), via the formula: deg τ = 5 → 3 cells; 9 → 5; 13 → 6.
+
+## 132. C8 for an explicit family, modulo three lemmas
+Family: b = y, a = A(y²) (A ∈ F2[y], A(0)=1), M = [[a, ab+1],[1, b]], τ = A(y²) + y, N := deg τ = 2 deg A.
+Key: τ′ = 1, so τ is automatically squarefree and D_α = α τ′(α) = α for every root. Also a ≡ b = y mod τ.
+Then the §131.5 invariant becomes the evaluation at α of ONE Laurent polynomial independent of A:
+  R_v(y) := y^{-1} c0′(y) + Σ_{n≠0} c1[n] Σ_{j=1}^{v2(n)} y^{n−2^j},
+  c0′ := v̄1(v1 + y v2) + v̄2(y v1 + (y²+1) v2),  c1 := v̄1 v2 + v̄2 v1  (v̄(y) = v(1/y)).
+Chain ⟺ c1[0] = 0 and τ | R_v.   R_v has exponents in [−2W, W], so span(R_v) ≤ 3W.
+THEOREM (conditional). If (L) R_v ≢ 0 for every nonzero string v with c1[0]=0, then every chain has 3W ≥ N, i.e.
+  window ≥ N/3 − O(1) cells → ∞ as deg A → ∞.  This is C8 for the family, with (G′) automatic (Deuring–Shafarevich).
+Evidence:
+ (L) exhaustively true for all strings of width ≤ 10 (cmarg/univ.c, 2.5 s): no "universal chains".
+ Formula checked against toric Cartier for a = 1+y²+y⁶, b = y (0 missed, false zeros = z).
+ Shortest chains (formula): N = 6 → 5 cells, N = 10 → 6, N = 14 → > 8 cells.
+Remaining gaps: (L) for all widths (a leading/trailing-term argument on a quadratic Laurent identity);
+rigorous write-up of the residue derivation (§131.5); the Sp2 (one-qubit) version of the thermal criterion §111.
