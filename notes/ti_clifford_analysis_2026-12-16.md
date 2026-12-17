@@ -2882,3 +2882,39 @@ On odd rings the chain is indistinguishable from a provably thermal single-site 
 **Conjecture 119.** For circuits satisfying (A'), along odd L every local Pauli (including U-classes) is thermal in every eigenbasis: ||Ō|| → 0.
 - If true, this is **Strong ETH for an explicit TI Clifford circuit along odd ring sizes**, with the dyadic failure being purely 2-adic.
 - What a proof needs: an upper bound on ||Ō|| for orbits of length ≈ 2^L. That means a thermal mechanism beyond the light cone, using the semisimple decomposition F2[y]/(y^L − 1) = Π fields, where M acts as Sp_4 of each field.
+
+## §120 Odd rings: Strong ETH reduces to exponential sums over orbits
+
+**Heuristic match.** On odd rings, ||Ō|| ≈ 2/√T, the norm of a Pauli compressed to a random subspace of relative dimension 1/T.
+- L = 7: 2/√315 = 0.113, measured 0.107.
+- L = 9: 0.113, measured 0.117.
+- L = 8 (dyadic): 2/√20 = 0.45, measured 0.55.
+So the data are consistent with eigenspaces behaving like random subspaces. With T ≈ 2^L, this predicts ||Ō|| ≈ 2^{−L/2}.
+
+**Algebra size (wdim.py).** W = span of the orbit {M^t v}. Its dimension d and the radical of ω|W:
+
+| L | 7 | 9 | 11 | 13 | 15 |
+|---|---|---|---|---|---|
+| d | 22 | 25 | 44 | 40 | 60 |
+| rad (chain 6291562) | 0 | 1 | 0 | 4 | 0 |
+
+The Q_t generate a C*-algebra with a faithful representation of dimension D' = 2^{(d + rad)/2}.
+
+**Moment lemma (proved).** For every k ≥ 1 and every θ,
+  ||Ō_θ||^{2k} ≤ D' · τ((Ō_θ^† Ō_θ)^k) ≤ D' · E_k / T^{2k},
+where E_k := #{(t_1..t_{2k}) : Σ M^{t_i} v = 0}.
+- By Fourier on W: E_k = |W|^{−1} Σ_χ |Ŝ(χ)|^{2k}, with Ŝ(χ) = Σ_{t<T} (−1)^{χ(M^t v)}.
+- With θ ≠ 0 the same bound controls the off-diagonal elements (twisted Lemma W, §118). So a bound ||Ō_θ|| → 0 uniform in θ is **full Strong ETH in every eigenbasis**.
+
+**What is needed (exponential sums over linear recurrences).**
+- F2[y]/(y^L − 1) = Π_φ K_φ, and the orbit coordinates are linear recurrence sequences with characteristic roots in extensions of the K_φ.
+- Required: for characters χ "seeing" a set of components of total size q_χ, |Ŝ(χ)| ≤ T·q_χ^{−ε}. Then Σ_χ |Ŝ|^{2k} is dominated by χ = 0 for k ≍ 1/ε, and
+  ||Ō_θ|| ≲ (D'/|W|)^{1/2k} + o(1) = O(|W|^{−1/4k}·2^{rad/4k}).
+- This is the regime of Bourgain's (and Bourgain–Glibichuk–Konyagin's) bounds for sums over multiplicative subgroups of size ≥ q^δ, and their multi-term extension (Bourgain 2005, "sums of exponential functions"). Here T ≈ 2^L, which is ≥ q^δ for the large components.
+- Characters seeing only small components (the y = 1 component F2^4 on which M(1) has order ℓ, the F4-component when 3 | L, …) do give |Ŝ| ≍ T. For example, at L = 9 the maximum is |Ŝ| = T (energy.py), which is the radical. But there are only 2^{O(small)} of them, and they contribute O(2^{small}/|W|) to E_k / T^{2k}, which is negligible next to 1/D'.
+
+**Numbers at small L (energy.py, chain 6291562).**
+- E_2/T^2 = 7.7 and E_3/T^3 ≈ 150 at L = 7, 9.
+- The resulting bounds (≈ 0.66 at L = 7, k = 3) are not yet below 1. These sizes are far from asymptotic.
+
+**Status.** Strong ETH (every eigenbasis, diagonal and off-diagonal) on odd rings for TI Clifford QCA with (A') is reduced to one exponential-sum estimate for orbits of M on ⊕_φ K_φ^4. That estimate is a known-type theorem in additive combinatorics, but its hypotheses (multiplicative orders of the eigenvalue ratios in each component being ≥ q^δ) must be verified along odd L, and that is a number-theoretic condition on the orders of M mod φ. This is the next target.
