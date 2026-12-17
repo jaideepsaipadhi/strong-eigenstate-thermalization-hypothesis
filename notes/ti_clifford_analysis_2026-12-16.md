@@ -3394,3 +3394,15 @@ where r_1 ≈ #distinct zeros of a in F̄2^* and r_2 ≈ #points of S over zeros
 - **Windows collapse.** trs_2_6 (m′ = 16): 69,439 chains on ≤ 5 cells, minimal span **2 sites**. trs_1_8 (m′ = 20): 4,319 chains, minimal span 2.
 
 **Conclusion.** The 2-group route makes (G′) provable but destroys non-degeneracy. Time reversal makes short Paulis chains: they commute with their reversed images along whole progressions. So **thermal windows need non-2-group monodromy of the spectral curve**. That is exactly the regime where Deuring–Shafarevich does not apply and ordinarity is a genuine global statement (§108). This is a structural reason why (G′) and non-degeneracy have to be proved together, in the non-2-group regime.
+
+### §127.1 (G′) for the tower: routes tried
+
+1. **Telescoping.** M_k = M0(y^{2^{k−1}}) M_{k−1}(y). Powers M_k^n do not factor through Frobenius, so the identity Λ(A(y^2)F) = A(y)Λ(F) does not relate the descent of M_k to that of M_{k−1}. There is no relation between χ_k and χ_{k−1} beyond the Newton polygon.
+2. **Frobenius powers of one circuit** (M^{2^k}). In char 2, χ_{M^2}(T, y) = Σ c_i(y)^2 T^i, which is the Frobenius twist of X. The 2-rank is unchanged, so this gives no growth.
+3. **Explicitly ordinary families.** In char 2:
+   - Artin–Schreier towers (2-groups) are computable but kill windows (§127).
+   - Odd-order Kummer covers t^m = f(y) are incompatible with a degree-4 palindromic-type symplectic χ.
+   - Fermat-type curves are supersingular, not ordinary.
+4. **What remains.** A genuinely global argument for the unit-root rank of the rank-3 F-crystal (N_k, Λ), in the non-2-group regime. A random-matrix-type bound, Pr(corank ≥ j) ≤ 2^{−cj}, would suffice for the existence form of C8, but it needs an equidistribution theorem for Hasse–Witt matrices of spectral curves of random TI Clifford circuits. No such theorem is known (cf. Achter-type results only for full moduli families).
+
+**Assessment.** (G′) for any explicit non-2-group family is an ordinarity statement for a structured family of curves, an open-type problem in arithmetic geometry. Combined with §127 (2-group families are provable but non-thermal), C8 has no viable proof route at present. Its evidence: certified windows 12 → ≥14 sites along the tower; m′ geometric; corank O(1) in all samples.
