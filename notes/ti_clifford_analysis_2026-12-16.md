@@ -3194,3 +3194,20 @@ The conjecture of §123 is consistent with all data along both towers. Proving i
 - **Other Anthropic-affiliated releases**: anthropics/fermats-last-theorem (FLT formalisation); anthropics/zeta-23-lean; Alpöge's claimed Lean proof of RH and GRH for Dirichlet L-functions (Nov 20 2026, alpo.ge; mirrored at tamnd/riemann-lean; unreviewed); Alpöge's abc release (41 statement-only Lean files).
   - GRH over Q would give Artin over Z with density (Hooley). It still does not touch the function-field thin-sequence statement, where RH is already known.
 - **Verdict.** The core (§123, order of the spectral S-unit α at places over ζ_L) is not proved in any of these releases.
+
+## §124 Shrinking the conditional hypothesis
+
+**(a) Single-term collapse for torus eigenvalues.** If α ∈ T_1 = ker(N_{F_q/F_{√q}}), then α^{−1} = α^{√q}, and the Hermitian pairing sends α to itself. Its contribution to the commutation sequence is
+  c_α(d) = Tr(γ α^d) + Tr(γ' α^{−d}) = Tr((γ + γ'^{1/√q}) α^d),
+because Tr(x^{√q}) = Tr(x). So on a torus direction, s(d) = ψ(c·h) with h = α^d ∈ H := ⟨α⟩. That is a **pure additive-character sum over a multiplicative subgroup**: no conic, no Kloosterman term.
+
+**(b) Untwisted part: subexponential threshold suffices.** Bourgain–Glibichuk (J. Anal. Math. 115 (2011) 51–70), valid in any F_q, char 2 included: if |H| > q^{C/log log q} and H is not largely contained in a multiplicative shift of a proper subfield, then Σ_{h∈H} ψ(h) = o(|H|).
+- A twist by a character χ of H of order m splits into m coset sums over H_m = ker χ. So |Σ_H ψ(ch)χ(h)| ≤ m·max_coset |Σ| = o(|H|) whenever |H|/m > q^{C/log log q}.
+- Hence all Fourier modes θ of order ≤ |H|·q^{−C/log log q} are controlled.
+
+**(c) The remaining gap, now much narrower.**
+- *Order threshold:* from q^{1/2+δ} (Weil) down to q^{C/log log q} = 2^{C·n/log n} (n = deg Φ_L), against the unconditional Voloch bound 2^{δ (log n)^2}.
+- *High-order twists:* the Hoffman/ϑ certificate needs max over **all** θ. Twists of order > |H| q^{−C/log log q} are bounded only by Gauss sums (≤ √q), which needs |H| > q^{1/2+δ}. Avenues: (i) a mixed-sum (additive × high-order multiplicative) bound over small subgroups in F_{2^n}; or (ii) a certificate needing fewer Fourier modes (cliques, or moments over the time-subgroup).
+- *Subfield non-concentration:* for single-block families (L prime with 2 primitive, or L = 3^j), H ⊂ T_1 meets F_{√q} trivially. Other subfields F_{2^m} with m | n and m ∤ n/2 meet T_1 in a subtorus of size ≤ 2^{n/6} + 1 (L = 3^j). This is fine once |H| ≥ q^{1/6+} and is otherwise a checkable condition.
+
+**Weakened conditional theorem (W).** Take a single-block family. Suppose the top block carries a torus eigenvalue α seen by the observable, with ord(α^{T_low}) ≥ q^{1/2+δ}. Then Strong ETH holds (all matrix elements). If only ord ≥ q^{C/log log q}, the same conclusion holds modulo a mixed-sum estimate for high-order twists over subgroups of F_{2^n}.
