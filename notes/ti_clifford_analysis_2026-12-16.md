@@ -3873,3 +3873,12 @@ and (L″)-type nonvanishing of R_v + r_u plus the span bound still give width �
 (§134), so the extra U-directions are not hit by short strings in the tested range.
 Next: identify the extra U-directions (likely boundary/F4-type classes at y = 0, ∞ or the two-block cross terms) — compute U for a
 single block via an Sp4 embedding with a trivially thermalizing partner, and match U-vectors to residue data.
+
+### §134.3. Per-block U is bounded (fixed partner A0 = 1+y)
+dim U(A ⊕ A0) with A0 = 1+y fixed (A0 alone contributes 1):
+ A = 1+y+y² : 2 | 1+y+y³ : 2 | 1+y²+y³ : 2 | 1+y²+y⁴ : 3 | 1+y+y⁴ : 3 | 1+y²+y⁶ : 3 | 1+y+y⁵ : 3 | 1+y+y³+y⁸ : 2.
+So a single block contributes 1 or 2 dimensions to U, NOT growing with deg A (deg 8 gives 1). The growth seen in §134.2
+(2,3,4,5) was the sum of two blocks each contributing 1–2. Which members get the extra dimension is not explained by
+squarefreeness of A or by a y²+y+1 factor of τ (both tried; counterexamples). Working hypothesis: U_block = ⟨z⟩ or ⟨z, w⟩ with
+w a boundary class (y = 0/∞) of bounded "degree". If so, chain ⟹ τ | R_v or τ | (R_v + r_w) with deg r_w = O(1), and the
+§134.1 argument extends once R_v ≠ r_w is shown. Next: extract w's residue vector from CLASSU output and compute r_w.
