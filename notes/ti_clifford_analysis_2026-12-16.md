@@ -3451,3 +3451,12 @@ Test (k=3, 64-projection): consistency rank([in|out]) vs rank(in) for d<D: D=2,3
 D=4: 44 vs 45; D=5: 59 vs 60. Inconsistent ⇒ no such T. Frobenius d↦2d: 64 vs 75, also no. (k=2 over d<11: 22 vs 44.)
 So the cross-classes are not translates in a module on the class side. Remaining structure: dual side — each functional f gives a 4×4 matrix
 sequence F_f(d) (f∘B_d), plausibly Laurent coefficients of a rational matrix; (B) = independence of these coefficient blocks. Open.
+
+### §129.2. Dual-side structure of the cross classes B_d — none found
+Computed B_d(a,b) (64-functional projection) for d<300, levels k=2,3 (LONGB mode; agrees with DUMPB for small d).
+ (i) Rationality: per-functional bit sequences d↦f(B_d(a,b)) have Berlekamp–Massey linear complexity 145–154 over 299 terms (≈ n/2):
+     indistinguishable from random; no rational generating function of small degree.
+ (ii) 2-automatic linear kernel: no linear map sends (B_d,…,B_{d+s-1}) to B_{2d+r} for s=1,2,3, r=0,1 (rank in|out = in + 64 every time).
+ (iii) dim S_D: k=2: 6,20,23,23…; k=3: 6,21,36,50,64(cap).
+So B_d behaves as pseudo-random vectors in the m'-dim class space; (B) is a genuine equidistribution statement, of the same nature as the
+odd-ring wall (W′), not a structural consequence. No proof route from module/recurrence/automaton structure.

@@ -379,6 +379,11 @@ int main(int argc,char**argv){
     if(F.n>64){FS G;G.n=0;fprintf(stderr,"F.n=%d >64: projecting onto 64 random combinations\n",F.n);for(int t=0;t<64;t++){C c=0;for(int i=0;i<F.n;i++)if(rnd()&1)c^=F.r[i];G.r[G.n++]=c;}F=G;}
     #define PROJ(v) ({uint64_t _r=0;for(int _i=0;_i<F.n;_i++)if(par(F.r[_i]&(v)))_r|=1ULL<<_i;_r;})
     static uint64_t X1p[64],Bp[64][64];for(int p=0;p<nb;p++){X1p[p]=PROJ(X1b[p]);for(int q=0;q<nb;q++)Bp[q][p]=(q==p)?0:PROJ(Bb2[q][p]);}
+    if(getenv("LONGB")){int DD=atoi(getenv("LONGB"));
+      for(int d=0;d<DD;d++)for(int a=0;a<4;a++)for(int b=0;b<4;b++){if(!d&&a==b)continue;P v[4];for(int c=0;c<4;c++)pz(&v[c]);
+        if(d==0){pset(&v[a],0);pset(&v[b],0);}else{pset(&v[a],0);pset(&v[b],d);}Vt x;cls((P*)x.w,v);C r=reduce(&x)^X1b[a]^X1b[b];
+        printf("B %d %d %d %llx\n",d,a,b,(unsigned long long)PROJ(r));}
+      return 0;}
     if(getenv("DUMPB")){for(int a=0;a<4;a++)printf("X %d %llx\n",a,(unsigned long long)X1p[a]);for(int d=0;d<Wc;d++)for(int a=0;a<4;a++)for(int b=0;b<4;b++)if(d||a!=b)printf("B %d %d %d %llx\n",d,a,b,(unsigned long long)Bp[a][4*d+b]);return 0;}
     if(getenv("RA")){uint64_t rows[64];int nr=0;for(int p=0;p<4;p++)addrow(rows,&nr,X1p[p]);
       for(int a=0;a<4;a++)for(int b=a+1;b<4;b++)addrow(rows,&nr,Bp[a][b]);
