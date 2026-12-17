@@ -3747,3 +3747,15 @@ Remaining items for unconditional C8 in the §132 family:
      Need: re-read the proofs line by line for r = 1 (bookkeeping).
  (ii) The residue computation of §131.5 on the Artin–Schreier curve (now justified via C_K) needs the y = 0, ∞ boundary and the
      identification of z = [t·τ] written out.
+
+### §132.10. Check of §111 for r = 1 — a real gap found: U for the Sp2 family is NOT yet determined
+§111 items 1–3 are r-agnostic (descent automaton, pump identity, light cone; no step uses r = 2). So "class ∉ U ⇒ thermal" holds
+for the Sp2 family. BUT the window bound needs U = {0, z}, and dim U = 1 (§103) was established only NUMERICALLY for four Sp4
+circuits (full enumeration / functional rank). For the §132 family U has not been computed.
+U = common zero set of the pump functionals x ↦ c_x(a(2^L−1)), c_x(m) = [y^0]B_m = Res_{y=0} Tr(θ^m η_x).
+Concern: by the residue theorem on the y-line, Res_0 = Res_∞ + Σ_α Res_{P_α}(θ^m η_x), and at the ramified points θ(P_α) = 1, so
+the finite-root part is m-INDEPENDENT (= Σ_α I_α for simple-pole stable forms). All m-dependence sits at y = ∞. Whether the pump
+functionals still separate the 2^{rank} classes down to a 1-dim kernel is therefore a genuine question for this family, not a formality.
+If U were larger than {0, z}, more strings would be chains and the N/3 bound would not follow.
+Next: compute U for the Sp2 family directly (needs an Sp2 version of the pump/U computation, or an Sp4 embedding of M_a ⊕ M_{a′}
+with coprime τ, τ′ built from on-site gates + species shifts), and/or compute Res_∞ Tr(θ^m η) in closed form on the AS curve.
