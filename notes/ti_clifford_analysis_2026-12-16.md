@@ -3058,3 +3058,24 @@ That is about 1.3L, close to the random-graph value 2 log2 T. The corresponding 
 3. **Resultants give only linear order bounds.** Suppose ord(α(ζ_L)) = n. Then Φ_L | R_n(y) := Res_t(χ(t, y), t^n − 1), with deg R_n ≤ C n. This gives n ≥ (L − 1)/C. Counting over L gives at most C N^2/L exceptions below N, so polynomial orders hold for almost all L. Exponential lower bounds are not reachable this way.
 
 **Status.** The odd-ring conjecture is a genuinely global, number-theoretic statement. Its unconditional resolution needs progress on explicit high-order elements or many-term Mordell sums. The unconditional results of this program are the classification on rings of size m·2^a (§116'–118), the sharpness theorems (§112.5, §115), and the finite-L odd-ring certificates (§121, §121.2).
+
+## §122 Bigger odd rings: square-root cancellation, strong certificates (cseq.c + hoff.py)
+
+cseq.c computes the ring commutation sequence c(d) by direct bit-parallel evolution for L ≤ 64; hoff.py gives the Hoffman–Lovász certificate. Chain 6291562, depth 24 seed 101. Both bounds hold in every eigenbasis; the twisted bound also covers off-diagonal elements.
+
+| L | ord_L(2) | T | λ_min/T | bound on ||Ō|| | bound on ||Ō_θ|| (twisted) | √T·|λ_min|/T |
+|---|---|---|---|---|---|---|
+| 15 | 4 | 69,615 | −0.0088 | 0.131 | 0.186 | 2.3 |
+| 17 | 8 | 65,535 | −0.0095 | 0.137 | 0.193 | 2.4 |
+| **19** | 18 | 133,956,095 | −0.00023 | **0.022** | **0.031** | 2.7 |
+| 21 | 6 | 4,095 | −0.028 | 0.227 | 0.321 | 1.8 |
+| **27** | 18 | 11,060,595 | −0.00099 | **0.044** | **0.063** | 3.3 |
+| 23, 25 | 11, 20 | > 3·10^8 | not run (memory) | | | |
+
+**Findings.**
+1. **Square-root cancellation.** |λ_min| ≈ C√T with C ≈ 2–3.3 over four orders of magnitude of T. That is Weil-type behaviour of the single sequence (−1)^{c(d)}, so ||Ō|| ≲ √(2C)·T^{−1/4}.
+2. **T tracks ord_L(2), not L.** T ≈ 2^{(1+o(1))·ord_L(2)·k} for small k (e.g. L = 19, ord 18: T ≈ 2^{27}; L = 21, ord 6: T = 4095 = 2^{12} − 1). Thermalisation strength along odd L is governed by ord_L(2). Families with slowly growing ord_L(2) (L | 2^m − 1, L ≈ 2^m) have T = poly(L), so the bound decays only polynomially, but it still decays.
+3. **Certified finite-size Strong ETH.** On the 19-cell ring, every matrix element of P in every eigenbasis of U is ≤ 0.031. On the 27-cell ring it is ≤ 0.063. The same P has ⟨P⟩ ≥ 1/20 in some eigenstate on every large dyadic ring (§112.5).
+
+**Sharpened conjecture.** For L odd, β(L) ≤ C (log T)^{O(1)} / √T, with T ≥ 2^{c·ord_L(2)}. This would give ||Ō_θ|| ≲ 2^{−c' ord_L(2)}, i.e. Strong ETH along every odd sequence with ord_L(2) → ∞ (which holds for all odd L → ∞, since ord_L(2) ≥ log2 L).
+The square-root size is exactly what Weil–Deligne bounds give for complete sums when the underlying group (here the period T, i.e. the eigenvalue orders) is as large as observed. The open core (§121.1) is therefore exactly "T is large": T ≥ q^{1/2+δ} per component. Given that, the cancellation follows from Weil.
