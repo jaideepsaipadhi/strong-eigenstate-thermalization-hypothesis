@@ -4223,3 +4223,5 @@ for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any
  a = 1+y²+y⁶: 00111 factors with κ = 1; the others don't.
  So the monomial pattern of §135(l) is member-specific; which words factor, and their κ's, depend on τ. (P2) still has a per-member
  certificate (factoring words whose κ's span the trace-zero hyperplane) but no uniform symbolic identity yet.
+§135(n) Uniformity along A = y^m + 1 + y: untestable with current code for m = 5,6,7 (τ reducible there; the κ-extraction assumes
+F2[y]/τ is a field). m = 4 reproduces §135(l). A per-factor (CRT) version of the κ machinery is needed to test uniformity.
