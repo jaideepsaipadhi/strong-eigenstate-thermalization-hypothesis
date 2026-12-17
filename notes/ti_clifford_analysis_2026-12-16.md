@@ -2758,3 +2758,28 @@ Sample: 100 random circuits (layers D seed 0), depths 8, 12, 16, 24, 32, seeds 1
 - **(A) holds in 90/100.** In the other 10, the first nonzero z-coefficient C(0) of M^ℓ − I is singular.
 
 Extending Thm 116 to singular C(0) needs the valuation step to track v_lead through the z-adic Smith form of M^ℓ − I. Only the independence and exactness steps use invertibility.
+
+### §116.2 Dropping invertibility of C(0): hypothesis (A') suffices
+
+Let A := M^ℓ − I over F2[z]/(z^L). For L = 2^a, the Frobenius identity gives X − I = A^{2^c}.
+
+**Valuation facts.**
+- val(Aw) ≥ val(w) + s, since s ≥ 1 is the z-adic order of A. So valuations along A^n v are strictly increasing.
+- val(Aw) ≤ val(w) + δ, where δ := val_z det A < ∞. This comes from A·adj A = det A.
+- Hence A^n v ≠ 0 for n < (L − r)/δ. Let 2^k be minimal with A^{2^k} v = 0 (vector period T = ℓ2^k). Then (L − r)/δ ≤ 2^k ≤ 2L/s, so T ≍ L.
+
+**§116 steps, redone with j\* := min{j : A^{j2^c} v = 0} in place of explicit valuations.**
+- j\* > N/2, because A^{2^{k−1}} v ≠ 0 and the A^n v vanish monotonically once they reach 0.
+- (ii) Independence: write f(X)v = Σ_{j ≥ j0} g_j A^{j2^c} v. Valuations strictly increase, so the lowest term survives whenever j0 < j\*. Since deg f < W ≤ N/2 < j\*, f(X)v ≠ 0.
+- (iii) Grid times: h(X)v = 0 forces (t − 1)^{j\*} | h. The Lucas argument is unchanged.
+- (iii) Off-grid times r' = ℓ2^b·odd with b < c: (I + A)^{2^b·odd} − I = A^{2^b} + (strictly higher valuations). Every f(X)v − f(1)v has valuation ≥ val(A^{2^c} v) > val(A^{2^b} v). Off-grid times with ℓ ∤ r' are handled mod z^{r+1} by (B).
+
+**Revised hypotheses.**
+- **(A')** M(1) has no eigenvalue 1, and det(M^ℓ − I) ≠ 0.
+- **(B)** For ℓ ∤ r', M(1)^{r'} v_lead ≠ v_lead. This is a finite check.
+
+The constant becomes W/T ≥ c(ℓ, R, δ, s, p') > 0.
+
+**Frequency (checkA2.py).** det(M^ℓ − I) ≠ 0 in **100/100** sampled circuits (depths 8–32), and none of them has eigenvalue 1 at y = 1. So (A') holds throughout the sample.
+
+> **Theorem 116'.** Let U be a TI Clifford QCA satisfying (A'), and P a local Pauli in K satisfying (B). Then P is non-thermal on all large 2^a rings, with an explicit L-independent constant. Together with §111: for every sampled circuit with U = K, a local Pauli satisfying (B) is thermal in every eigenbasis on all large rings iff its class is not in U.
