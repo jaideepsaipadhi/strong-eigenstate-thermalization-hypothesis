@@ -4156,3 +4156,8 @@ deg 32: A = 1+y^{13}+y^{15}, 1+y⁹+y^{15}, …  So the uniserial subfamily is n
  rank of [Φ | λ0] = 10. So λ0 is NOT a function of Φ: stable states carry at least one coordinate beyond Φ, and λ0 sees it.
  Hence route 2 ("a pump functional factoring through Φ") needs a pump word whose readout kills that extra coordinate on the
  relevant subspace — not available from λ0 alone. (★) remains open.
+§135(d) Structure of stable states (τ irreducible, degree 10; 300 stabilised states, all words of length ≤ 10):
+ raw stable state span: 18; Φ rank: 9; rank of all-word readouts: 16; rank [readouts | Φ]: 17.
+ The single direction invisible to ALL words but with Φ ≠ 0 has Φ = 1 exactly (the constant, i.e. the F2 ⊂ F_{2^N}).
+ So for the full word set: Φ(U_all) ⊆ F2 holds on stable states — the analogue of (★) is TRUE for all words, and the F2 slack is
+ exactly the one handled by R_v ≠ 1 (§134.9). The remaining gap is pump words vs all words (U_pump ⊇ U_all).
