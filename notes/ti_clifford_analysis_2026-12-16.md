@@ -3972,3 +3972,18 @@ Open.
 The class span saturating at 21 is the CLASSU basis cap (offsets ≤ 5 / 64-functional limit), so for m ≥ 7 the U count is unreliable
 (truncated class span can drop U-directions). Reliable range m ≤ 6: block contributes 1 (m=3) or 2 (m=4..6) — consistent with
 ⟨β0, β∞⟩ modulo z, with one boundary class degenerate at m = 3. Needs CLASSU with a larger cap to go further.
+
+### §134.14. CORRECTION: with enough pump functionals, U = {0, z} per block
+The extra U-directions of §134.2–134.13 were an artifact of testing only pump multipliers a ≤ KK = 64 (the computed U is a
+SUPERSET of the true U, §111 item 2). Raising KK (pumpw_big_kk1024.cpp; also CLASSU offset range 6 → 24):
+ pair (y^m+1+y) ⊕ (1+y):  KK=64: dim U = 2,3,3,4,4,4,7 (m = 3,4,6,7,8,10,12)
+                          KK=256: m=7 → 2, m=12 → 3
+                          KK=1024: m = 4, 6, 8, 10, 12 → dim U = 2 EVERY time  (= one z per block).
+So U_block = ⟨z⟩, and the original chain criterion is exact: chain ⟺ τ | R_v (§131.5/§134). With (L″) [proved] and the span
+bound: every chain has width ≥ N/3 − O(1). (L‴) and the boundary-class discussion (§134.6–134.11) are not needed (they handled
+spurious classes), though they remain true statements.
+The §134.4–134.6 "w-chains" came from the WIN mode's 64-functional projection, which over-reports chains by design.
+Remaining for C8 in the family a = A(y²), b = y + y^{-2}:
+ (1) prove U = ⟨z⟩ for every member (now the clean statement: the [y^0] covector is cyclic for the descent semigroup on V/⟨z⟩;
+     data: true for all tested members once a ≤ 1024);
+ (2) span bound; (3) residue formula write-up for two-sided b.

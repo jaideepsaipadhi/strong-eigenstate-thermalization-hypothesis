@@ -408,9 +408,9 @@ int main(int argc,char**argv){
         int sp=hi-lo+1;nsol++;if(getenv("ALL"))printf("  chain %llx span %d\n",(unsigned long long)cur,sp);if(sp<best){best=sp;bestv=cur;}}}
     printf("chains among all component patterns on %d cells: %ld; minimal site-span %d (pattern %llx)\n",Wc,nsol,best,(unsigned long long)bestv);return 0;}
   if(getenv("CLASSU")){ // class basis = span of all classes: use X1 and pair classes up to offset W-1
-    static Vt Lc[400];int nc=0;
+    static Vt Lc[600];int nc=0;
     for(int a=0;a<4;a++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);cls((P*)Lc[nc++].w,v);}
-    for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int off=0;off<6;off++){if(off==0&&b<=a)continue;P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],off);cls((P*)Lc[nc++].w,v);}
+    for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int off=0;off<24;off++){if(off==0&&b<=a)continue;P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],off);cls((P*)Lc[nc++].w,v);}
     C cb[64];int mc=0;FS t;t.n=0;for(int i=0;i<nc;i++){Vt x=Lc[i];C c=reduce(&x);if(fsadd(&t,c)){if(mc>=64)break;cb[mc++]=c;}}
     printf("class span dim %d\n",mc);classU(cb,mc);return 0;}
   // precompute quadratic class data: X1[a] = x(e_a), Bt[a][b][off] = cross term
