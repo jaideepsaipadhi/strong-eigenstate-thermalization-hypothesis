@@ -243,6 +243,10 @@ static void classU(C*cb,int mc){
     int cons=red64(L[k],nL[k],af[k]); // af in span of L => a constant 0 on solution set => empty
     if(k<=8)printf("  k=%d: codim %d, affine functional %s on the solution space\n",k,nL[k],cons?"nonconstant":"CONSTANT 0 (empty)");}
   printf("  periodicity codim on class span: %d\n",np);
+  {/* K: annihilator of span{ct o word}: close functionals under A0,A1 */ FS Kf;Kf.n=0;fsadd(&Kf,ctrow);
+     for(int ch=1;ch;){ch=0;FS t=Kf;for(int i=0;i<t.n;i++)for(int d=0;d<2;d++)if(fsadd(&Kf,comp(t.r[i],d)))ch=1;}
+     uint64_t kr[64];int nk=0;for(int i=0;i<Kf.n;i++)addrow(kr,&nk,RESTRICT(Kf.r[i]));
+     printf("  dim K (chain classes) = %d\n",mc-nk);}
   {uint64_t ar[64];int na=0;for(int k=1;k<=KK;k++)addrow(ar,&na,af[k]);printf("  rank of a_k functionals %d => dim U = %d\n",na,mc-na);int mx=0;for(int k=1;k<=KK;k++)if(nL[k]>mx)mx=nL[k];printf("  max codim over k<=%d: %d\n",KK,mx);}if(getenv("NOENUM"))return;
   long nU=0;uint64_t N=1ULL<<mc;static uint64_t Ul[64];int nUl=0;uint64_t Uspan[64];int nus=0;
   for(uint64_t x=0;x<N;x++){int ok=0;

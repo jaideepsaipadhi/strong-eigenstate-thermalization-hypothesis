@@ -2442,3 +2442,30 @@ The corank is **not** a sum of low-degree fibre-repetition defects. What remains
 - **Finite-size statement (certified by explicit time lists).** On every ring whose light cone contains [0, 2^13] (L ≈ 2ρ·2^13 cells), every single-site Pauli P satisfies |<ψ|P|ψ′>| ≤ 0.39 for all eigenvectors ψ, ψ′ of every eigenbasis.
 - **Limit.** Each string needs its own clique, so covering all strings on 16 sites by enumeration is infeasible. A uniform finite-size bound for the whole window needs a structural clique construction, or class-level certificates (c(n) depends on the raw state, not only on the class).
 - **§109.1 Coverage extended.** Window [0, 2^12], 40 greedy trials per string. Worst clique: 12 over single-cell strings, 11 over all ≤ 2-cell strings (240). So every Pauli on ≤ 3 consecutive sites (any offset), and on 4 sites at even offset, has |<ψ|P|ψ′>| ≤ √(2/11) ≈ 0.43 in every eigenbasis on every ring whose light cone contains [0, 2^12]. Run time ≈ 4 min. Extending to 3 cells (≈ 3600 strings) is about an hour of compute.
+
+## 110. Classification theorem for TI Clifford circuits with U = K
+
+**Identity.** Choose Lp as a common multiple of the D0- and D1-orders on their Fitting parts, at least the nilpotency index. Then the pump condition with parameter a reads (the digits are those of 2^{Lp} − a, then of a − 1, then zeros):
+  c_x(a·(2^{Lp} − 1)) = 1.
+So U = {classes whose commutation sequence vanishes along the odd step 2^{Lp} − 1}, while K (Prop S) = {c_x ≡ 0}. K ⊆ U always. Classes in U \ K are odd-step chains.
+
+**Odd-step chains hit the known odd-ring wall.** The no-go's isotropic group needs vanishing of the translate coefficients [y^{pk}]B_{pn}. Cartier descent supplies these for 2-power steps only. For the odd step 2^R − 1, vanishing is known only at y^0, and on rings with M | L the relevant translates are not multiples of 2^J (§7: "odd rings escape…"). Frobenius^R = id on F2[y]/(y^M − 1) gives the recurrence but not the translate vanishing.
+
+**How typical U = K is** (cmarg/pumpu.c, NOENUM CLASSU, k ≤ 64):
+
+| depth | U = K | failures |
+|---|---|---|
+| 8–16 (9 circuits, §103 set) | 6/9 | d12 s3 (K = 7, U = 8), d12 s5 (5, 7), d16 s2 (7, 8) |
+| 24 | 39/40 | s23 (K = 13, U = 14) |
+| 32 | 36/36 | — |
+| 48 | 10/10 | — |
+
+All failures have unusually large chain spaces (dim K ≥ 5). Raising k to 1024 does not change U on the low-depth failures.
+
+> **Theorem (target).** If U = K (a finite, decidable condition), every local Pauli observable of the circuit is either thermal in every eigenbasis on every large ring (rate (log L)^{−1/2}), or a 2-adic chain and non-thermal on rings with 2^J | L.
+
+**Remaining proof work** (no new ideas expected):
+1. write out the periodicity/Krylov lemma;
+2. the pump identity above, cleanly;
+3. re-verify the §10 transplant/averaging chain in general form;
+4. check that chain ⇒ non-thermal covers every class in K, including z-type classes.
