@@ -2357,8 +2357,32 @@ So the whole mixing comes from the relative displacement of the two qubit specie
 - **Toric Cartier** on log forms ω_u = t^{u1} y^{u2} (dt/t ∧ dy/y)/χ acts as C(ω_u) = Σ_v [χ]_{2v−u} ω_v, valid for all u, including poles.
 - **Verified (cmarg/toric_class.py, d24 s101).** Over 200 random strings, the classes C^{120}(t·q_v) and the automaton classes D0^{120}σ(v) have ranks 27, 27 and joint rank 27. The two class maps agree up to a fixed linear isomorphism. **The descent automaton is the toric Cartier operator of the spectral curve applied to the adjugate norm form t·q_v.**
 
-**§107.4 Chains are almost exact (cmarg/toric_chains.py).** The three 13-site chains 6001d72, 6291562, e8a422b satisfy C^k(t q_v) = 0 already for k = 3, 2, 3. Random strings of the same width survive all 120 steps. So chain ⟺ t·q_v·ω ∈ ker C^3 here, a near-exactness condition (ker C = exact forms in char 2).
+**§107.4 Chain death time (corrected).** Number of Cartier steps until C^k(t q_v) = 0:
+- d24 s101 chains: k = 3, 2, 3;
+- d32 chains: k = 5, 4, 4, 5;
+- d48 chain: k = 5;
+- class-z chains never die (they land on the stable line spanned by z).
+
+k ≈ log2(width): it is just the number of contractions needed to bring the support into Δ. On Δ, Cartier is (nearly) invertible (full rank on d24 s101 and d48), so a chain is a string whose contracted norm form arrives in Δ exactly at 0 or z. **There is no extra near-exactness rigidity.** The earlier "almost exact" reading was an artifact of contraction timing.
 
 **Next.**
 1. Find the minimal k over all chains of each circuit. Is it bounded by a constant?
 2. Write t q_v ω ∈ ker C^k as an explicit exactness of the norm form, and look for Castelnuovo–Severi-type rigidity forcing a low-pole-order exact norm form to come from the y-map.
+
+## 108. (G′) reduces to near-ordinarity of the spectral curves
+
+- **Lemma 108.1 (proved).** In characteristic 2 any involution σ of an F2-space V has (σ + 1)^2 = 0. So rank(σ + 1) ≤ dim V/2 and dim V^σ ≥ dim V/2.
+- **Corollary.** By §107.2, m′ = dim V^ι − 1 ≥ (|Δ ∩ Z²| − corank)/2 − 1, where corank = |Δ ∩ Z²| − (stable rank of the toric Hasse–Witt matrix). So **(G′) ⇐ |Δ| → ∞ and corank = o(|Δ|)**.
+- **Data (cmarg/ordinarity.py, 3 seeds per depth).**
+
+| depth | \|Δ\| | corank |
+|---|---|---|
+| 8 | 23–29 | 4, 4, 4 |
+| 16 | 21–29 | 0, 6, 4 |
+| 24 | 37–63 | 12, 2, 2 |
+| 32 | 63–81 | 2, 6, 6 |
+| 48 | 65–91 | 0, 2, 12 |
+| 64 | 125–157 | 2, 4, 2 |
+
+  The corank stays O(1) (≤ 12) while |Δ| grows, so the curves are near-ordinary.
+- **Open.** A proof that corank = o(|Δ|) for an explicit family. Deuring–Shafarevich would give it if the y-map had a 2-group Galois closure, but the Galois group of χ over F2(y) is generically not a 2-group (the palindromic relation involves the bar involution, which is not in it). A direct argument on det of the toric Cartier matrix A[u][v] = [χ]_{2v−u} is needed, e.g. a triangular structure for a designed family.
