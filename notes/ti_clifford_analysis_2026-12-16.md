@@ -3427,3 +3427,10 @@ Data (seed 101): k=2 chains on ≤7 cells are exactly 76bb29a, 5ea2903 (span 13)
 None of these (nor shifts) is among the 519 k=1 chains on ≤4 cells. Conversely the pullback v(y²) of the k=1 chain cc (=c0c) is not a k=2 chain.
 So the class map does not intertwine with Λ cell-wise; the M0(y) factor mixes even/odd cells. (N) cannot come from a naive halving recursion; a twisted
 recursion must carry M0(y) as a coupling between the two halves (next: test Λ applied to M0(y)·v rather than v).
+
+### §128.1. Twisted halving (apply M0(y) or M0(y)^T, then Cartier-halve) — also fails
+k=2 chains 76bb29a, 5ea2903; w = M0·v or M0^T·v; halves (normalized):
+ N: 6796/36d42, 7f08962/4cd272; T: 3b182ae/71ca9e, 3bdb4e/36b09e.
+Every half fitting in ≤6 cells is NOT among the 133,055 level-1 chains on ≤6 cells (the 7-cell ones are undecided).
+Caveat: M0^{-1} variants not tested (same symplectic family; expected same). Conclusion: no cell-local Frobenius recursion; (N) needs a global
+(degree/valuation) argument on the class quadratic form, not induction on the tower.
