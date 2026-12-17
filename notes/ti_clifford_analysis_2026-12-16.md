@@ -2996,3 +2996,26 @@ So the K-chain 6291562, non-thermal on every dyadic ring with ⟨P⟩ ≥ 1/20 (
 - This is strictly weaker than full orbit equidistribution (§120): only one character-like functional, twisted by Z_T characters, is needed.
 - Generic LFSR bounds (Niederreiter: |Σ| ≲ 2^{n/2}, n ≈ 4L) are useless here because T is far below 2^{2L} for L = 2^k − 1. So the observed decay comes from **many small components** (L = 15: fields F2, F4 and three copies of F16), not from field size. It is a cancellation phenomenon across the conjugacy classes of μ_L.
 - Proposed route: an "almost-independence across components" theorem for Σ_d Π_φ s_φ(d) e(θd/T), where each s_φ is periodic with period T_φ | exp(Sp4(K_φ)). This needs control of how the M(ζ^j) for different j are correlated. That is a function-field (Weil-on-curves / Chebotarev-in-towers) question about the spectral curve over F_{2^k}, with k ≈ log L. It sits in the range of Katz-type equidistribution of monodromy groups, which is plausible but not proved here.
+
+### §121.1 Component periods (comp.py): the orders are maximal, and that *is* the open core
+
+Period of M on v in each component F2[y]/φ, φ | y^L − 1 (chain 6291562, depth 24 seed 101):
+
+| L | (deg φ, period) | T = lcm |
+|---|---|---|
+| 7 | (1, 5), (3, 63), (3, 63) | 315 |
+| 9 | (1, 5), (2, 9), (6, 63) | 315 |
+| 11 | (1, 5), (10, **1023 = 2^10 − 1**) | 5115 |
+| 13 | (1, 5), (12, **4095 = 2^12 − 1**) | 4095 |
+| 15 | (1, 5), (2, 9), (4, 4095 = 16^3 − 1), (4, 4095), (4, 51) | 69615 |
+| 17 | (1, 5), (8, 255 = 2^8 − 1), (8, 3855 = (2^16 − 1)/17) | 65535 |
+
+**Reading.** In the big components the period is |K^*| (or |K_3^*| for the cubic extension): the eigenvalues of M(ζ) behave like primitive elements. That is exactly the behaviour needed for β → 0, through Weil on each component plus near-independence across components. It is also exactly an Artin-type primitivity statement for the explicit algebraic elements α(ζ) (eigenvalues of M at a root of unity).
+
+**Attempts that reduce back to the same core.**
+1. **U2 / autocorrelation.** β^4 ≤ ||s||_{U2}^4 = 1/T + avg_{h≠0}(A(h)/T)^2, with A(h) = Σ_d (−1)^{ω(v, M^d (1 + M^h) v)}. These are again orbit character sums, now averaged over h, and they need the same orbit equidistribution.
+2. **Fourier on Π_φ ⟨M_φ⟩.** The cyclic image of d ↦ (M_φ^d)_φ imposes one linear constraint on frequency tuples. The l^1 bound Π_φ ||a_φ||_1 / T is useless because Π_φ |⟨M_φ⟩| ≫ T^2.
+3. **CRT independence.** Component periods share large common factors (5 | all, 63 | 4095, …), so no exact factorisation is available.
+4. **Order lower bounds.** Only exp(c√L) (Gao/Voloch/Popovych) or L^{1−ε} for almost all L (§120.2c) are available, against the required q^{1/2+δ}.
+
+**Conclusion.** Unconditional Strong ETH along infinitely many odd L, by any route through the orbit's character sums, needs a proof that explicit elements α(ζ_L) ∈ F_{2^{ord_L 2}} have order ≥ q^{1/2+δ}. That is equivalent in strength to the classical open problem of explicit high-order elements in finite fields. Per L, it is a finite check: theta.py gives a rigorous certificate, and comp.py shows the orders are maximal at every L ≤ 17.
