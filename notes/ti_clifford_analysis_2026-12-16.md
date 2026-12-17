@@ -3882,3 +3882,11 @@ So a single block contributes 1 or 2 dimensions to U, NOT growing with deg A (de
 squarefreeness of A or by a y²+y+1 factor of τ (both tried; counterexamples). Working hypothesis: U_block = ⟨z⟩ or ⟨z, w⟩ with
 w a boundary class (y = 0/∞) of bounded "degree". If so, chain ⟹ τ | R_v or τ | (R_v + r_w) with deg r_w = O(1), and the
 §134.1 argument extends once R_v ≠ r_w is shown. Next: extract w's residue vector from CLASSU output and compute r_w.
+
+### §134.4. Matching pipeline chains to R_v mod τ — inconclusive (convention issue suspected)
+Species-A-only chains (patterns with per-cell bits ⊆ {x0, z0}) from WIN ALL on pairs A ⊕ (1+y), reading x→v1, z→v2:
+ A = 1+y²+y⁴ (6 cells): 4 chains; two have τ | R_v (formula chains), two have R_v ≡ y⁸ (mod τ) — consistent with U_A = ⟨z, w⟩.
+ A = 1+y+y⁴, 1+y+y⁵ (≤7 cells): chains spread over 10 resp. 5 DIFFERENT residue classes mod τ — impossible if each block's U
+   has ≤ 4 elements and class ↔ (R_v mod τ, boundary bit). So either the x/z ↔ v1/v2 (or M vs Mᵀ) convention between mkM.py and
+   the §131.5 formula is off for these members, or "species-A-only" patterns still interact with the partner's U-directions.
+Next: fix the convention by testing all four (v1,v2)/(M,Mᵀ) readings against exact CLASSU membership on single strings.
