@@ -289,6 +289,22 @@ int main(int argc,char**argv){
       printf("  d=%d:%ld",d,col);fflush(stdout);}
      printf("   (uniform on 2^26 classes: ~32)\n");}
     return 0;}
+  if(getenv("LC")){int S=atoi(getenv("LC"));
+    FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
+    static C X1[4];for(int a=0;a<4;a++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);Vt x;cls((P*)x.w,v);X1[a]=reduce(&x);}
+    static uint64_t bs[1024][16];
+    for(int sft=1;sft<=S;sft++)for(int a=0;a<4;a++)for(int b=0;b<4;b++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],sft);Vt x;cls((P*)x.w,v);C cc=reduce(&x)^X1[a]^X1[b];
+      uint64_t r=0;for(int i=0;i<F.n;i++)if(par(F.r[i]&cc))r|=1ULL<<i;bs[sft][a*4+b]=r;}
+    // BM over F2 for random projections
+    for(int trial=0;trial<6;trial++){uint64_t lam=rnd();int e=rnd()%16;static int sq[1024];for(int t=0;t<S;t++)sq[t]=__builtin_parityll(lam&bs[t+1][e]);
+      // Berlekamp-Massey
+      static int Cp[1100],Bp_[1100],T[1100];memset(Cp,0,sizeof Cp);memset(Bp_,0,sizeof Bp_);Cp[0]=Bp_[0]=1;int L=0,m=-1;
+      printf("trial %d (entry %d): L(N) at N=50,100,200,%d:",trial,e,S);
+      for(int n=0;n<S;n++){int d=sq[n];for(int i=1;i<=L;i++)d^=Cp[i]&sq[n-i];
+        if(d){memcpy(T,Cp,sizeof T);for(int i=0;i+n-m<1100;i++)Cp[i+n-m]^=Bp_[i];if(2*L<=n){L=n+1-L;m=n;memcpy(Bp_,T,sizeof T);}}
+        if(n+1==50||n+1==100||n+1==200||n+1==S)printf(" %d",L);}
+      printf("   (random: ~N/2)\n");}
+    return 0;}
   if(getenv("BETAS")){int S=atoi(getenv("BETAS"));
     FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
     static C X1[4];for(int a=0;a<4;a++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);Vt x;cls((P*)x.w,v);X1[a]=reduce(&x);}
