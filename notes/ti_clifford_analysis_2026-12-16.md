@@ -2625,3 +2625,24 @@ The §112 argument uses only the following hypotheses, not the specific circuits
 So the classification is complete on dyadic rings whenever "∉ U" and "(H3)" exhaust the local classes. The remaining gap is classes in U that are not dyadically isotropic. §110 found U = K in 85/86 deep circuits; whether K-membership is equivalent to (H3) still has to be checked.
 
 The certified circuits satisfy (H1) with ℓ = 5 (M(1) has characteristic polynomial Φ5). They satisfy (H2) with s = 2 (depth 24) and s = 1 (depth 48).
+
+## §114 K vs Kfull: K is strictly bigger, yet the extra chain is still non-thermal
+
+**Test case.** Depth 24 seed 202 (`layers 24 202 24`), with 7-cell K-chain 1b38ddc (§100 exception list).
+- χ(t; y=1) = t^4 + t^2 + 1 = (t^2 + t + 1)^2, so M(1) has no fixed vector. T = 3L on 2^a rings (ℓ = 3).
+- The D0 descent of Bs(v) never reaches 0 (J > 200). So 1b38ddc ∈ K \ Kfull: **(H3) fails, and K ≠ Kfull on this circuit.**
+
+**But the tableau still certifies non-thermality** (tableau.py, kern.py):
+
+| L | abelian step p' with −I ∉ G | witness E |
+|---|---|---|
+| 32 | 12, 16, 24, … | 1/16 at p' = 16 |
+| 64 | 16, 32, … | 12/192 = 1/16 |
+| 128 | 16, 24, 32, … | 24/384 = 1/16 |
+
+At p' = 16 there are dependencies ((t^2+t+1)-type), but σ = +1 on them, so −I ∉ G anyway.
+
+**Consequences.**
+- (H3) (line isotropy of all translates) is sufficient but not necessary. What Lemma W needs is *ring* isotropy of G_{p'} on 2^a rings, together with σ ≡ +1.
+- The evidence now supports: **every K-chain is non-thermal on dyadic rings**, with a fixed step p' independent of L.
+- The proof route for K \ Kfull cannot go through §7 translate-vanishing. It has to compute the ring pairing τ(y^{-1} v̄^T J X^m v) z-adically. The ring pairing ω_ring(a, b) equals the z^{L−1} coefficient of y^{-1} ā^T J b in F2[z]/z^L (since ⟨z^i⟩ = 1 for all i < L, so ⟨f⟩ = τ(f/y)). That coefficient depends on low-order z-data, which is where K's y^0 conditions should enter.
