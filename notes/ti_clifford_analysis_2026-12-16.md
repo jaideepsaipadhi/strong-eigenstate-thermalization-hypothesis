@@ -4005,3 +4005,13 @@ where C on base forms is C(Σ c_k y^k dy/y) = Σ c_{2k} y^k dy/y. A string v ent
 h_v = q_v/τ = (c0 + c1 τ s)/τ. The pump functional is λ0(φ, ψ) = [y^0](Tr-part) = constant coefficient of 2-component trace
 (Tr s = 1, so Tr(sφ + ψ) = φ). Everything is now one-variable F2[y^±, τ^{-1}] linear algebra with poles only at roots of τ and
 at y = 0, ∞. Cyclicity of λ0 on V/⟨z⟩ can be attacked by valuations at the roots (pole orders) and at 0, ∞ (degrees).
+
+### §134.17. Dual (observability) form of U = ⟨z⟩
+Pump observables are compositions λ0∘T_w. Every such functional has the shape ℓ_{k,P,Q}(φ, ψ) = [y^k](P·φ + Q·ψ) with Laurent
+P, Q ∈ F2[y^±, τ^{-1}]. Using P·C(φ) = C(P²φ) and τ^{-1}C(φ) = C(τ^{-2}φ):
+  ℓ_{k,P,Q}∘T_0 = ℓ_{2k, P² + Q²τ^{-2}, Q²},
+  ℓ_{k,P,Q}∘T_1 = ℓ_{2k, (P²+Q²τ^{-2})τ + Q²τ^{-1}·?, …}   (same calculus with θ's rule: φ,ψ ↦ τ(φ+ψ), τ^{-1}φ)
+starting from λ0 = ℓ_{0,1,0}. U = ⟨z⟩ ⟺ the reachable family {ℓ_{k,P,Q}} separates V/⟨z⟩. Since V consists of pairs with
+bounded pole order at each root of τ and bounded degree at 0, ∞, separation reduces to: the reachable (P,Q) mod (τ^{big}, y^{big})
+span a subspace of the dual of dimension dim V − 1. This is a statement about the orbit of (1,0) under two explicit "squaring" maps
+on pairs of Laurent polynomials — the natural next object to analyse (and to compute exactly, independently of pumpw, as a check).
