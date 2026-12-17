@@ -3575,3 +3575,18 @@ ramification point" is NOT the étale coordinate; the true coordinate at α is a
 Status: generic Sp2 family has growing shortest-zero width (3,5,≥7) and the class is an explicit quadratic map in ~dim 2-rank, but
 the closed form for it is not yet right. Next: compute the local expansion at the ramified point to second order (t = 1 + u,
 u² ≈ τ) instead of evaluating adj at t = 1.
+
+### §131.3. Exact structure of the Sp2 class map (cmarg/as6.py–as8.py)
+Norm-form element: t·q_v = g·t + c1 in K = F(y)[t]/(t²+τt+1), with (J swaps the two components, adj = [[t+b, ab+1],[1, t+a]])
+  c1 = v1(1/y)v2(y) + v2(1/y)v1(y),   c0 = v1(1/y)(v1 + a v2)(y) + v2(1/y)(b v1 + (ab+1) v2)(y),   g = c0 + c1·τ.
+Verified (deg τ = 9, all 1023 strings of width ≤ 5):
+ (1) class(v) is an F2-LINEAR function of the pair (g, c1)  [rank(g,c1)=19, rank(joint)=19]; not of g alone (16 vs 18).
+ (2) mod τ: class is linear in (g mod τ, c1 mod τ) up to ONE extra dimension (rank 12 → joint 13); class rank 9 = (#roots − 1) + 1.
+     The extra dimension is not g(1), c1(1), g(0), c1(0) or parity features (boundary, still unidentified).
+ (3) The two zero-class strings 0x1a6, 0x269 have (g, c1)(α) = (7, 25) in F_128 (same for both) and vanish at the F4 roots.
+So the class is: a linear map of the values (c0(α), c1(α)) at the roots of τ (note g ≡ c0 mod τ), plus one boundary bit.
+The §131 rank-1 formula was the wrong linear combination; the right object is the pair (c0(α), c1(α)) with a fixed linear map L_α.
+Next: determine L_α exactly (fit the 8-dim class from the 18-dim root data), check whether it is F_{2^d}-linear
+(class_α = λ_α c0(α) + μ_α c1(α)); if so, chain ⟹ c0 + κ c1 ≡ 0 mod τ (κ = μ/λ), a single polynomial congruence of degree
+~2w + deg a, which forces 2w + deg(a)+deg(b) ≳ deg τ ⇒ window ≳ (deg τ − deg a − deg b)/2: C8 for this family once a,b are chosen
+with deg τ ≫ deg a + deg b — impossible since τ = a + b! ⇒ need the bound to use the extension-field structure, not degree. To check.
