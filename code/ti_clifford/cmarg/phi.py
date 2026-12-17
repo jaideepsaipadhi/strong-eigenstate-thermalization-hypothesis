@@ -2,7 +2,7 @@ import random,galois
 exec(open('/tmp/l3.py').read().split("random.seed(7)")[0])
 GF=galois.GF(2)
 A={0,2,8};b={1,-2};tau=A^b
-Sx={e for e in A}^{-1}  # S = A(y) + y^{-1}
+Sx={e//2 for e in A}^{-1}
 def ap(S,M=80):
     S={e+M for e in S}
     if not S: return galois.Poly([0],field=GF)

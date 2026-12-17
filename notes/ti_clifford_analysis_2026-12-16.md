@@ -4055,3 +4055,14 @@ Tested Φ(f, g) := y^{-1}g + E(f) (the §134 chain polynomial) for Φ∘T_d ≡ 
 holds 1/200; not even up to a constant multiplier in F_{2^10} (60/60 distinct ratios). So R_v detects the zero class but does not
 intertwine the descent with inverse Frobenius; the correct equivariant coordinate is still to be found (likely Φ must use the
 2-adic weights differently, e.g. a Frobenius-normalised limit Σ_j ρ^{-j}(…) rather than a finite polynomial).
+
+### §134.22. Φ = y^{-1}g + E(f) IS ρ-equivariant for T0, not for T1
+Bug fix in §134.21: S = A(y) + y^{-1} must use A(y) (exponents of a halved), not a. With the correct S, ρ is well defined mod τ
+(ρ(τk) ≡ 0, 50/50) and:
+ Φ∘T0 ≡ ρ∘Φ (mod τ) EXACTLY: 200/200 random pairs, and on every basis monomial in a window (cmarg/phidiff.py).
+ Φ∘T1 ≢ ρ∘Φ: defects on basis monomials nonzero; on stabilised states only 32/100 agree; defect space rank 9 (of 10).
+Writing T1 = T0∘σ with σ(f, g) = (τf + g, f) (multiplication by θ in pair coordinates), T1-equivariance ⟺ Φ∘σ ≡ Φ; the linear
+system "T0- and T1-equivariant Φ" on a window K = 14 has only the zero solution (cmarg/phisolve.py). So no linear coordinate mod τ
+intertwines both descent steps with ρ: the T1 step does not act as "θ = 1" on the class space, confirming (§134.12) that the
+stable classes are not localised at the ramification points. The coordinate that makes the T1 step tractable is still missing;
+Φ remains the correct ZERO-detector (τ | R_v) but is not a module coordinate.
