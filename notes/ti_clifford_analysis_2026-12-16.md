@@ -3333,3 +3333,10 @@ With (R) or (R\*), the only order input is Voloch's **proven** exp(δ(log n)^2).
 3. **Incidence (R\*):** polylog inverse-incidence of orthogonal subspaces over F2 (a pointwise sum-product statement).
 
 They all express one phenomenon: the orbit {α^t} behaves like a random subset of the Hermitian conic. The data support this at every size tested.
+
+### §125.3 Hilbert 90 on the spectral curve: torus-primitivity ⟸ Artin for a function β
+
+- A torus eigenvalue satisfies α(ζ)·α(ζ^{−1}) = 1. So the branch α of the S-unit is ι-anti-invariant, N_{K/K^ι}(α) = 1, and by Hilbert 90 α = β/ι(β) for some β ∈ K = F2(X).
+- At the place P over ζ_L: α(ζ) = β(P)^{1−√q}. Hence **torus-primitivity of α(ζ_L) ⟸ β(P) is a primitive root of F_q^*, or more weakly ord β(P)/gcd(ord β(P), √q − 1) = √q + 1.**
+- *Test (hilb90.py).* Is β rational in y alone, i.e. α = ζ^e·R(ζ)/R(ζ^{−1}) with R ∈ F2[y], deg R ≤ 8? L = 13: one hit, consistent with chance (|T_1| = 65 against about 6,600 trials). L = 29: no hit among about 15,000 trials, against |T_1| = 16,385. So β is genuinely a function on the 4-sheeted curve, not a cyclotomic expression. That matches §122.3: the torus parts of cyclotomic units are just ⟨ζ⟩, of order L.
+- *Consequence.* The core becomes Artin's conjecture for a single function β on X, along the thin sequence of places over ζ_L. No easier than (W').
