@@ -2350,3 +2350,15 @@ So the whole mixing comes from the relative displacement of the two qubit specie
 
 - **(G′) becomes classical.** m′ → ∞ ⟺ the Cartier-stable rank of the ι-invariant log forms grows. Since this is ≈ #(Δ∩Z²)/2 whenever the toric Hasse–Witt matrix is near-invertible (ordinarity), and Δ grows with depth, (G′) reduces to an ordinarity statement for the family of spectral curves.
 - **Next.** Check 2, the divisor dictionary: realise class(v) as a 2-adic Abel–Jacobi image of a divisor of degree O(width), then apply Castelnuovo–Severi on Y.
+
+**§107.3 Exact dictionary (verified).**
+- **Adjugate formula.** adj(θ − M) is rank one with trace χ′(θ), and Euler's formula Tr(θ^k/χ′) = [k = 3] (k ≤ 3) gives
+  B_n(v) = Tr_{K/F}(θ^n q_v(θ)/χ′(θ)), q_v(t) := v(1/y)^T J adj(t − M) v(y)   (deg_t ≤ 3).
+- **Toric Cartier** on log forms ω_u = t^{u1} y^{u2} (dt/t ∧ dy/y)/χ acts as C(ω_u) = Σ_v [χ]_{2v−u} ω_v, valid for all u, including poles.
+- **Verified (cmarg/toric_class.py, d24 s101).** Over 200 random strings, the classes C^{120}(t·q_v) and the automaton classes D0^{120}σ(v) have ranks 27, 27 and joint rank 27. The two class maps agree up to a fixed linear isomorphism. **The descent automaton is the toric Cartier operator of the spectral curve applied to the adjugate norm form t·q_v.**
+
+**§107.4 Chains are almost exact (cmarg/toric_chains.py).** The three 13-site chains 6001d72, 6291562, e8a422b satisfy C^k(t q_v) = 0 already for k = 3, 2, 3. Random strings of the same width survive all 120 steps. So chain ⟺ t·q_v·ω ∈ ker C^3 here, a near-exactness condition (ker C = exact forms in char 2).
+
+**Next.**
+1. Find the minimal k over all chains of each circuit. Is it bounded by a constant?
+2. Write t q_v ω ∈ ker C^k as an explicit exactness of the norm form, and look for Castelnuovo–Severi-type rigidity forcing a low-pole-order exact norm form to come from the y-map.

@@ -107,6 +107,12 @@ int main(int argc,char**argv){
     for(int g=1;g<=2;g++)for(int i=0;i<4;i++)for(int j=0;j<4;j++){P v[4];for(int a=0;a<4;a++)pz(&v[a]);pset(&v[i],0);pset(&v[j],g);P st[4];cls(st,v);memcpy(V[K++],st,sizeof(st));}
     for(int i=0;i<4;i++){P v[4];for(int a=0;a<4;a++)pz(&v[a]);pset(&v[i],0);P st[4];cls(st,v);memcpy(V[K++],st,sizeof(st));}
     int m=rankv(V,K);if(m<mmin)continue;printf("m'(2-cell)=%d\n",m);break;}
+  if(getenv("DUMPM")){printf("M\n");for(int a=0;a<4;a++)for(int b=0;b<4;b++){printf("%d %d",a,b);for(int e=-200;e<200;e++){int bb=e+OFF;if((M[a][b].w[bb>>6]>>(bb&63))&1)printf(" %d",e);}printf("\n");}
+    // classes of random strings (width<=3) as hex bitsets of the 4 Laurent polys (window -64..63 each)
+    printf("CLS\n");for(int t=0;t<300;t++){int w=1+rnd()%3;long code=rnd()&((1L<<(4*w))-1);if(!code)code=1;P v[4];for(int a=0;a<4;a++)pz(&v[a]);
+      for(int c=0;c<w;c++){int b=(code>>(4*c))&15;for(int a=0;a<4;a++)if(b>>a&1)pset(&v[a],c);}
+      P st[4];cls(st,v);printf("%lx",code);for(int a=0;a<4;a++){printf(" |");for(int e=-80;e<80;e++){int bb=e+OFF;if((st[a].w[bb>>6]>>(bb&63))&1)printf(" %d",e);}}printf("\n");}
+    return 0;}
   // print monomials of chi: t^4 + sum coef[k] t^k
   printf("4 0\n");for(int k=0;k<4;k++)for(int e=-512;e<511;e++){int b=e+OFF;if((coef[k].w[b>>6]>>(b&63))&1)printf("%d %d\n",k,e);}
   return 0;}
