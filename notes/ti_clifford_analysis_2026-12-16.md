@@ -4097,3 +4097,14 @@ holomorphic forms (m = 0, t = 0): H^0(Ω) = {h(y) dy/τ : deg h ≤ N − 2}, al
 So the Cartier–Manin matrix is explicit and the curve is ordinary iff this map is bijective. The descent step T1 (multiplication
 by θ = τ s′ + …) does not preserve s-free forms; it re-creates an s-part that must be reduced modulo exact forms back to the
 h dy/τ basis. Computing that reduction explicitly is the concrete next step toward a T1-compatible coordinate.
+
+### §134.27. Reduction of the s′-part modulo exact forms (family b = y + y^{-2}, τ′ = 1)
+From s′² + s′ = 1/τ: ds′ = d(τ^{-1}) = τ′τ^{-2}dy = τ^{-2}dy. Hence for any Laurent G:
+  d(s′G) = s′G′dy + Gτ^{-2}dy  ⇒  s′·G′dy ≡ G·τ^{-2}dy  (mod exact).
+In char 2, G′ has only even exponents, and every even-exponent k is a derivative: k = (y·k)′. So
+  s′·k dy ≡ y·k_even·τ^{-2} dy + s′·k_odd dy   (mod exact),
+i.e. the EVEN part of an s′-coefficient folds into the base part with weight y/τ², and only the ODD part survives as s′-part.
+Under Cartier, C(s′·k_odd dy) = s′·C(k_odd dy) + C(k_odd τ^{-1} dy) with C(y^{2i+1}dy) = y^i dy, so odd parts feed the next step.
+This "fold the even part, carry the odd part" recursion is exactly the 2-adic digit bookkeeping that produces E: E counts how
+many times an exponent is folded before it becomes odd (v2). A T1-compatible coordinate should therefore be built on the
+quotient by exact forms, where this recursion is an identity, rather than on raw (f, g) pairs.
