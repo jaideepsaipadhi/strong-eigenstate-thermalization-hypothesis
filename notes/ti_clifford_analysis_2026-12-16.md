@@ -4285,3 +4285,13 @@ c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for
  comes from the two boundary fibres (y = 0 and y = ∞), where θ has a pole/zero. The chain criterion τ | R_v must therefore be the
  statement that the BOUNDARY coefficient sequences (deep coefficients of Θ_0^m and Θ_∞^m) vanish along the pump set — confirming §136
  that the proof lives at the boundary, and showing that root-side arguments can at best supply the two bits A_v, B_v.
+§136.4 Closed form for the pump readout at m = 2^K − 1 (derivation; numerical check pending)
+ With Θ = τ(1+w), w = Σ_{k≥1}σ^{2^k}, σ = 1/τ, and 1 + w^{2^K} = 1 + w + S_K, S_K := Σ_{k=1}^{K} σ^{2^k}:
+   (1+w)^{2^K−1} = (1 + w^{2^K})/(1+w) = 1 + S_K/(1+w) = 1 + τ S_K Θ^{-1}.
+ Using Θ^{-1} = Σ_{j≥0} σ^{2^{j+1}−1}:  Θ^{2^K−1}/τ = τ^{2^K−2} + Σ_{k=1}^{K} Σ_{j≥0} τ^{e(k,j)},  e(k,j) := 2^K − 2^k − 2^{j+1} − 1.
+ Terms with e < 0 are σ^{|e|} = O(y^{2|e|}) and drop out of the [y^0]-window once 2|e| > W + 4. So the readout at m = 2^K − 1 is a FINITE
+ sum of moments:  c_v(2^K−1) = Σ_{e ∈ E_K} [y^0](c0·τ^e) + (analogous c1-terms from Θ^{2^K}/τ = τ^{2^K−1}(1 + w + S_K)),
+ with E_K = {2^K − 2} ∪ {e(k,j) ≥ −(W+4)/2}. Everything is explicit in terms of the moments [y^0](g·τ^e), and the index sets are
+ A-independent binary patterns (differences of powers of 2). General pump m = a(2^L−1) gives products of such factors (Lucas).
+ This turns (P1)/(P2) into: (i) which moments are hit by the pump index sets (pure combinatorics of 2-power differences),
+ (ii) the joint kernel of those moments on (c0, c1) (§136.2: trace-regularity along the τ-cover).
