@@ -3954,3 +3954,15 @@ Case (e1,e2) = (0,1): coefficients of z⁴, z⁵ in R = y^{-1}S1 + y^{-1}b c1 + 
  [z⁴]R − [z⁵]R = p1 = 0. The target y + y² + y^{-2} has ([z⁴],[z⁵]) = (1, 0). Hence R_v ≠ target. ∎
 Case (1,0): [z²]R = 1 (from y^{-1}S1 = z²y^{-2}+…; y^{-1}(b²+1)S2 contributes 1+1 = 0; b c1 and E have order ≥ 3), target has 0. ∎
 With §134.8–134.9: R_v ∉ {1, r∞, 1 + r∞} for every nonzero string. (L‴) holds.
+
+### §134.12. Item 3 (U = ⟨z, β0, β∞⟩): reformulation and a first wrong turn
+Wrong turn: if stable forms had only simple poles at the ramified points P_α, then since θ(P_α) = 1 the residue theorem would make
+every pump functional see the finite part only through Σ_α Tr r_α — forcing codim U ≤ 1 + (boundary), contradicting the data
+(dim U = 1–2 per block). So stable classes are NOT dlog-type at the P_α; the residue invariant I_α of §131.5 is a Frobenius-
+normalised limit, not a literal residue of the stable form. (This is also why R_v mod τ detects {0,z} but is not a faithful coordinate.)
+Correct frame: V = stable class space, λ0 = the [y^0]-functional, and the pump times m = a(2^L−1)2^{iL} act through the
+descent semigroup ⟨T_0, T_1⟩ (T_d η = C_K(θ^d η), §132.9). U = the largest ⟨T_d⟩-stable... more precisely the common kernel of
+{λ0 ∘ T_w : words w realising the pump times}. Proving U = ⟨z, β0, β∞⟩ means: the descent semigroup acts on V/⟨z,β0,β∞⟩
+with λ0 a cyclic co-vector. Natural route: decompose V over the Frobenius-orbits of the roots of τ (the étale part is
+⊕_orbits F_{2^d}) and show λ0 is nonzero on each orbit summand; the boundary summands (y = 0, ∞) and z are where λ0 vanishes.
+Open.
