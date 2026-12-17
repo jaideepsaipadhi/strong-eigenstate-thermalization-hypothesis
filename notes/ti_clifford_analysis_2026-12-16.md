@@ -4204,3 +4204,8 @@ for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any
  needs at least a rank-2 structure (F_{2^N}² with a 2×2 matrix twist for T1) — consistent with θ satisfying a quadratic
  (θ² = τθ + 1) whose two branches are swapped/mixed by the descent. Next: search for Ψ: span → F_{2^N}² with Ψ∘T0 = ρΨ, Ψ∘T1 = ρ(MΨ),
  M a 2×2 matrix over F_{2^N} (try M = [[0,1],[1,0]] and [[1,1],[0,1]] first, then general).
+§135(k) Rank-two coordinates with F2 twists: none (cmarg/rank2.py)
+ Ψ: stable span → F_{2^10}², Ψ∘T0 = ρΨ (componentwise), Ψ∘T1 = ρ(MΨ): for all 16 matrices M with entries in F2 (swap and unipotent
+ included) the only solution is Ψ = 0. General M over F_{2^10} (2^40 choices) is out of brute-force reach; finding M needs theory
+ (e.g. M from the action of θ on the two branches of the curve over each root orbit, which lives in F_{2^{2N}}, not F_{2^N} — the
+ coordinate may need to take values in the quadratic extension, i.e. on the curve's points rather than on the base's roots).
