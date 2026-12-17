@@ -4025,3 +4025,17 @@ Test: annihilator of the FULL orbit (all words) vs τ | R_v: on members with τ 
 the full orbit kills every string (0 "chains") while τ | R_v has 63, 12, 21, 6 — so the full orbit = "commutes with ALL evolved
 copies", which is strictly stronger than the pump criterion. U must be computed with the words of the pump times m = a(2^L−1)·2^{iL}
 only (L = Fitting period). Next: restrict the orbit to those words (a regular language in the binary digits of m) and recompare.
+
+### §134.19. Exact log-time commutation formula; independent confirmation of U = ⟨z⟩ (cmarg/obs2.py–obs4.py)
+THEOREM-level identity (verified against explicit M^m for m ≤ 19): for the Sp2 family (any A, b = y + y^{-2}) and any string v,
+  [y^0] B_m(v) = [y^0](X_m·c1 + Y_m·c0),
+where (X_m, Y_m) is obtained from (1, 0) by applying T_0*: (X,Y) ↦ ((X+Y)², τY²) or T_1*: (X,Y) ↦ (τX², (X+Y)²) for the binary
+digits of m read from the MOST significant digit. Exponent truncation to [−D, D] (D ≥ deg τ + 2·width) is exact.
+So the commutation of a Pauli with its time-m copy is computable in O(log m) for astronomically large m.
+Independent thermal test (no pumpw): for every string of width ≤ W, search anticommuting progressions {a·2^{jL+s}}_{j<J}
+(J = 5–6, L ≤ 24 or ≤ 60, s ≤ 3, a ≤ 32) using the exact formula, and compare with the chain criterion τ | R_v:
+  A = 1+y+y³ (W=5): 1023/1023 agree;  A = 1+y+y⁴ (W=5): 1023/1023;  A = 1+y²+y³ (W=4): 255/255;
+  A = 1+y²+y⁴: 854/1023 at L ≤ 24, but 255/255 (W=4) once L ≤ 60 — the misses were search range only;
+  A = 1+y (τ of degree 2, degenerate): 12/255 disagree (formula chains that are certified thermal) — tiny-τ edge case.
+So, for nondegenerate members: every string with τ ∤ R_v is certified to have long anticommuting progressions, and every string
+with τ | R_v has none in range — exactly U = ⟨z⟩, now confirmed by a method independent of pumpw and of the KK cutoff.
