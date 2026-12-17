@@ -3676,3 +3676,12 @@ For strings satisfying (I1) and (I2), R is ι-symmetric with only even exponents
 R = Σ_{k≥1} r_k (y^{2k} + y^{-2k}). Examples (W=6..10): aaa → y^{±6}; 802 → y^{±4}+y^{±6}; 557d → y^{±2}; 80002 → y^{±8}+y^{±10}.
 In every case the top term sits at exponent ≥ 2 and is nonzero. So (L) ⟸ "on the (I1)∩(I2) locus, the top coefficient of the
 symmetric even residual is 1". Next: compute that top coefficient in closed form from S1, S2, c1, E on the locus.
+
+### §132.5. New handle on (L): vanishing order of R_v at y = 1 (cmarg/univ5.c)
+Histogram of ord_{y=1}(R_v) over all exact-width-W strings (W ≤ 11) is FINITE for every v and exactly self-similar:
+ W=4: [72,0,54,0,9,4,4,0,1]; W=8 entries 10..16 = [54,0,9,4,4,0,1] = W=4 entries 2..8; generally hist_{2W}[k+8] = hist_W[k+?] pattern,
+ each doubling of width multiplies the low bins by 4 and appends a shifted copy; max order ≈ 2W − c.
+Odd orders 1,3,7,9,11,15 never occur except 5,13 (pattern 4k+1). R(1) = |v1| + Σ_{n even} c1[n]·v2(n) (mod 2).
+Strategy: prove (L) in the stronger form ord_{y=1}(R_v) ≤ 2·width(v) by 2-adic induction (Frobenius splitting v = p(y²)+y q(y²) on each
+component; the self-similar histogram says ord increases by a fixed amount under the descent). Finite order at one point ⇒ R_v ≢ 0.
+Dilation test v ↦ v(y²): ord 0 ↦ 0, ord k ≥ 2 ↦ k+2 (mostly). Exact recursion still to be found.
