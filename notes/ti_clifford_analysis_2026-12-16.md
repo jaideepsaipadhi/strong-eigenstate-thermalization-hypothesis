@@ -3565,3 +3565,13 @@ Class computed by toric Cartier on t·q_v (§107.3 dictionary, applied to Sp2 wi
     7–14 false zeros (expected: boundary coordinates at y=0,∞ not included) and 2 MISSED zeros (0x1a6, 0x269) in every variant
     (orientation/inversion choices). So the ramification-point formula is nearly but not exactly the class; the 2 missed zeros are
     unexplained. Next: add the boundary (y=0,∞) coordinates explicitly and recheck the two strings by hand.
+
+### §131.2. The two missed zeros (cmarg/as4.py, as5.py)
+τ = (y²+y+1)(y⁷+y⁵+y⁴+y³+1). Self-reciprocal factor y²+y+1: both missed strings have ℓ ≡ ℓ′ ≡ 0 there (fine).
+Degree-7 factor: ℓ, ℓ′ are NONZERO (e.g. 0x1a6: ℓ = y⁵+y⁴+1, ℓ′ = y⁴+y³+y mod f), so ℓ(α)ℓ′(1/α) ≠ 0 in F_128, yet the
+toric-Cartier class is exactly 0. Symmetrised rule for self-reciprocal factors changes nothing. So the rank-1 "product at the
+ramification point" is NOT the étale coordinate; the true coordinate at α is a quadratic form in v that does not factor (likely
+ℓℓ′ plus a correction from the second-order term of adj(t−M) along the fibre, since t=1 is a double root of χ at α).
+Status: generic Sp2 family has growing shortest-zero width (3,5,≥7) and the class is an explicit quadratic map in ~dim 2-rank, but
+the closed form for it is not yet right. Next: compute the local expansion at the ramified point to second order (t = 1 + u,
+u² ≈ τ) instead of evaluating adj at t = 1.
