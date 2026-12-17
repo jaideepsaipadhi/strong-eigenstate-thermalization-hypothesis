@@ -3838,3 +3838,26 @@ asymmetric (no boundary obstruction, no time reversal).
  the §132.7 argument goes through verbatim when e1 ≠ e2: ord_z R_v = 2·min(e1, e2) [verified]. Tie e1 = e2 = e: observed
  ord ∈ {2e+2, 2e+3} (the z^{2e+1} coefficient (e+1)+e … vanishes here because the b·c1 and E corrections shift), needs the
  second u-coefficients of S1, S2 — open.
+
+### §134.1. (L″) PROVED (family b = y + y^{-2})
+Notation: z = y+1, v_i = z^{e_i} g_i(z), g_i(0) = 1, u = z²/y, b = y + y^{-2} = y^{-2} z (1+z+z²) (ord 1), R_v = y^{-1}c0 + E,
+c0 = S1 + b·c1 + (b²+1)·S2.
+Key expansions (char 2, z/y = z + z² + z³ + …):
+ S_i = v̄_i v_i = z^{2e_i} y^{-e_i} · g_i(z) g_i(z/y) and g(z)g(z/y) = 1 + O(z⁴)   (z, z², z³ coefficients cancel identically);
+ if e1 = e2 = e:  c1 = z^{2e+2} y^{-e}·[(a+b′) + O(z)],  a, b′ = first z-coefficients of g1, g2;
+ E = Σ_j y^{-2^j} D_j(c1), ord E ≥ ord c1, and D_j keeps the lowest u-term u^{k} iff 2^j | k (§132.7(d)).
+Non-tie (e1 ≠ e2): ord R_v = 2·min(e1, e2), from y^{-1}S1 (if e1 < e2) or y^{-1}S2 (if e2 < e1), all other terms strictly higher.
+Tie (e1 = e2 = e):
+ y^{-1}(S1+S2) = O(z^{2e+4}) (leading terms cancel, next three vanish identically);
+ y^{-1}b²S2 = z^{2e+2} y^{-e-5}(1+z²+…): coefficient 1 at z^{2e+2}, (e+1) at z^{2e+3};
+ y^{-1}b·c1: order ≥ 2e+3, coefficient (a+b′) at z^{2e+3};
+ E: coefficient (a+b′)·v2(e+1) at z^{2e+2}, 0 at z^{2e+3} (only even orders, y-expansion terms even).
+ ⇒ coefficient at z^{2e+2} = 1 + (a+b′)v2(e+1). If it vanishes then a+b′ = 1, v2(e+1) odd (so e+1 even), and the
+   coefficient at z^{2e+3} = (e+1) + (a+b′) + 0 = 1.
+THEOREM (L″). ord_{y=1} R_v = 2min(e1,e2) if e1 ≠ e2; = 2e+2 or 2e+3 if e1 = e2 = e. Hence R_v ≢ 0 for every nonzero string.
+(Matches data: tie orders observed only 2e+2 and, for e = 1 with a+b′ = 1, 2e+3 = 5.)
+COROLLARY. In the family a = A(y²), b = y + y^{-2}, τ = A(y²) + y + y^{-2} (N = deg τ ~ 2 deg A + 2), every chain v satisfies
+τ | R_v ≠ 0 with span R_v ≤ 3·width(v) + O(1), so width(v) ≥ N/3 − O(1).
+Combined with (G′) (free) and the certified pump data, C8 for this family now rests on exactly two items:
+ (1) rigorous write-up of the residue formula for two-sided b (derivation §131.5 + dictionary §132.9; verified exactly on 2 members);
+ (2) U = {0, z} for every member (pump functionals separate classes; certified numerically for deg A = 2, 3, 4, 6).
