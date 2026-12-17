@@ -2074,3 +2074,18 @@ Script: `cmarg/chainc.c`. For each string v it computes the raw state σ(v) = (B
 The thermal conclusion is: no commuting progression ⇒ thermal in every eigenbasis on every large ring. That is the general thermal-direction theorem (§6, §9; item 1 of the partial-target plan). §10 used instead a self-contained pumping-clique enumeration over V_inv, which is infeasible at m′ ≈ 27–30. So the ≥ 8-site theorem for these circuits rests on the general theorem: the theta bound, the transplant lemma, zoom/labels with the Bohr dichotomy, the partial-sum clique certificate and the BKM cell estimate. Its remaining write-up gaps are the label-stabilisation lemma and the uniform error account across scales. Alternatively, a per-string pumping certificate (the cycle structure along the witness word) would make it self-contained.
 
 Width 5 (10 sites, 983,040 strings per circuit) is running.
+
+## 93. Chain-free up to 6 cells (12 sites) for both depth-24 circuits
+
+`chainc` with exact widths 5 and 6 (`./chainc 24 6 {101,202} 24 {5,6}`):
+
+| circuit | m′ | exact width 5 (921,600 strings) | exact width 6 (14,745,600 strings) | max closure states before a witness |
+|---|---|---|---|---|
+| seed 101 | 27 | 0 chains | 0 chains | 50 |
+| seed 202 | 30 | 0 chains | 0 chains | 50 |
+
+Together with §92, **every nonzero Pauli string supported on ≤ 6 consecutive cells (≤ 12 sites) is a non-chain** for both circuits: about 15.7 M strings per circuit, each with an explicit descent-word witness. There were no overflows; every search ended at a witness within 50 states.
+
+**Sanity check that the test detects chains.** On depth-12 squarefree circuits with low m′ (seeds 3 and 5, m′ = 9 and 8), `chainc` reports chains at widths 1 and 2. That is consistent with the §67 statistics, which give chains at small widths when m is small. One case (seed 1, m′ = 22) overflowed the 32,768-state cap at width 3 without a witness, and is reported conservatively as "not certified". Overflow never occurred for the two depth-24 circuits.
+
+**Status of the upgraded partial theorem.** For the explicit translation-invariant Clifford circuits `win/chainc 24 · {101, 202} 24`, combinatorial chain-freeness holds on the line for every observable on ≤ 12 consecutive sites. Via the general thermal-direction theorem (no commuting progression ⇒ thermal in every eigenbasis on every large ring; §6/§9 plus the transplant lemma), this gives bounded-width Strong ETH with window ≥ 12 sites, against the 5 sites of §10. The remaining caveat is the same as in §92: the general thermal theorem's write-up gaps (label stabilisation, uniform error terms), or a per-string pumping certificate in its place.
