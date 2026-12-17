@@ -4265,3 +4265,14 @@ c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for
  This separates the problem into (i) the A-independent digit combinatorics β_{m,j} along m = a(2^L−1), and (ii) the moment
  functionals g ↦ [y^0](g·τ^k), whose joint kernel over k is a divisibility-type condition — the natural place where τ | R_v
  should reappear. Next: compute the moment kernel exactly and express β_{m,j} for pump m.
+§136.2 What the moment kernel is (residue theorem along the cover y ↦ τ(y))
+ Moments: g ↦ [y^0](g·P(τ)) = Res_{y=0}(g·P(τ)·dy/y) for polynomials P. View τ: P¹_y → P¹_τ as a cover of degree N = span(τ)
+ (τ = A(y²) + y + y^{-2}: poles at y = 0 (order 2) and y = ∞ (order 2 deg A)). Pushing forward,
+   Σ_{Q over τ=∞} Res_Q(g·P(τ)·dy/y) = Res_{τ=∞}( P(τ)·Tr_{F2(y)/F2(τ)}(g dy/y) ).
+ The fibre over τ = ∞ is {y = 0, y = ∞}; so [y^0]-moments plus the y = ∞ residue together equal the residue at τ = ∞ of
+ P(τ)·Tr(g dy/y). Vanishing for all P ⟺ Tr_{F2(y)/F2(τ)}(g dy/y) is regular at τ = ∞ (no polar part there).
+ Hence (modulo the y = ∞ term, which is controlled for strings by degree) the joint moment kernel is
+   { g : the trace of g dy/y down the τ-cover is holomorphic at τ = ∞ }.
+ This is the conceptual home of "τ | R_v": divisibility by τ upstairs ↔ regularity of the trace downstairs at τ = ∞ (where the
+ roots of τ sit over τ = 0 — the two conditions are linked by the residue theorem on P¹_τ, Res_0 + Res_∞ = 0).
+ To do: make the link exact (which g's arise from (c0, c1) with the β_{m,j} weights) and then check the pump-digit coverage.
