@@ -3133,3 +3133,26 @@ At every L, at least one eigenvalue generates its natural torus. For L ≥ 53, e
 **Heuristic.** Each "full-order" event has chance φ(n)/n ≈ 0.3–0.7. With two effectively independent eigenvalue pairs per L, seeing at least one full-order pair at all 8 primes and all of them at L = 53, 59, 61 has probability of order 10^{−2}. This suggests a structural reason, for example the spectral curve's Frobenius/monodromy forcing α(ζ) to be a generator. If one exists, it would prove the open core.
 
 **Next.** Compute the spectral curve χ(t, y) = 0 over F2(y) and its function field. Test whether the eigenvalue function α(y) is a unit whose divisor is supported over y ∈ {0, ∞} plus a small set. If so, α(ζ) would be a norm or ratio of cyclotomic-like units, and its order might be controllable through the class/unit group of the curve.
+
+## §123 The open core is Artin's conjecture for an S-unit on the spectral curve
+
+**S-unit structure.** χ(t, y) = det(t − M(y)) is monic in t with constant term det M = 1. So every eigenvalue α is integral over F2[y^±] and has norm 1. Hence α is a **unit of the ring of S-integers** of the spectral function field K = F2(X), S = places over y ∈ {0, ∞}. Evaluating at y = ζ_L is reduction modulo a place P of K lying over the place (φ) of F2(y), where φ is the minimal polynomial of ζ_L. So ord(α(ζ_L)) = ord(α mod P) in (O_K/P)^*.
+
+The data of §122.1–122.3 ("α generates its natural torus at every L tested") are therefore an instance of **Artin's primitive-root conjecture for the S-unit α in the global function field K**.
+
+**What is proved.** Bilharz (1937), conditional on RH for curves (Weil, 1948), hence unconditional: for a global function field K and a non-constant a ∈ K^* that is not an ℓ-th power for any prime ℓ, the places P with a a primitive root mod P have positive Dirichlet density. (Later refinements: Pappalardi–Shparlinski, Hsu, Clark–Kuwata; Kummer–Chebotarev with full error terms.)
+
+**What we need, and the gap.**
+1. **Ring decomposition.** The symplectic ring module splits into self-dual blocks, one per pair {φ, φ*} with φ | y^L − 1. Pauli algebra and U factor over blocks. For a block φ0 with period T0 and the rest with period T', put g = gcd(T0, T'). Generalised CRT gives
+   ||Ō_θ|| ≤ max_{r mod g} ||avg_{t ≡ r (g)} e^{−iθt} Q_{φ0, t}||.
+   So it suffices that **one** block thermalises on cosets of index g. That holds by Weil on the torus when ord(α mod P) / g ≥ |torus|^{1/2+δ}.
+2. **Smallness of g** needs the other blocks' eigenvalue fields to be "coprime": gcd(2^{n0}−1, 2^m−1) = 2^{gcd(n0,m)}−1. Blocks inside Φ_L share the degree n0 = ord_L(2), so g is small only when Φ_L has one self-dual block. That means ⟨2, −1⟩ = (Z/L)^*.
+   - Unconditionally infinite families exist: **L = p^j for any fixed p with 2 a primitive root mod p^2** (e.g. p = 3, 5, 11, 13, 19, 29, 37, …). Here y^{p^j} − 1 = Π_{i≤j} Φ_{p^i}, every Φ_{p^i} is irreducible and self-dual, and the degrees 2·3^{i−1} (p = 3) are pairwise distinct. The lower blocks have periods dividing 2^{k·deg}−1 with deg | n0/p.
+3. **The gap.** Bilharz gives primitivity on a positive-density set of **all** places P. We need it (or order ≥ |torus|^{1/2+δ}) along the **thin** sequence of places over ζ_{p^j}, j → ∞ (or over ζ_L for Artin primes L). Density results say nothing about such a sequence. The best general lower bound along it is linear in deg P: α^m − 1 has a zero of degree ≥ deg P, so m ≥ deg P / (C·height α).
+
+**Precise statement of the remaining conjecture.**
+> (Artin along the cyclotomic tower) For the spectral S-unit α of a TI Clifford QCA satisfying (A'), and a fixed prime p with 2 primitive mod p^2, the order of α(ζ_{p^j}) in its residue torus is ≥ |torus|^{1/2+δ} for infinitely many j.
+
+Given it, steps 1–2 plus Weil yield **unconditional-modulo-this Strong ETH along L = p^j**.
+
+**Data check for the tower p = 3.** §119 already has L = 9 (components (1, 5), (2, 9), (6, 63)): the top block has order 63 = 2^6 − 1 (full) and g = gcd(63, lcm(5, 9)) = 9. Coset size 7 is small at this L. Larger L = 27, 81 should be computed next (L = 27 has T = 11,060,595, §122).
