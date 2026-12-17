@@ -4314,3 +4314,13 @@ c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for
  So in 3/4 members the chain functional R mod τ is a LINEAR combination of τ-moments of (c0, c1); the exception (a = 1+y⁴, small
  degenerate τ) is off by exactly one dimension (plausibly the F2 / boundary slack). Combined with §136.4 (pump readouts are explicit
  moment combinations), (P1)+(P2) reduce to a finite linear-algebra identity between two explicit families of moment functionals.
+§136.6 Explicit form of the chain functionals as boundary residues
+ For κ ∈ F2[y] with deg κ < N − W − O(1): Tr_{F/F2}(κ·R_v mod τ) = Σ_α κ(α)R_v(α) = Σ_α Res_α(κR_v dy/τ)  (τ′ = 1)
+   = Res_{y=0}(κR_v dy/τ) + Res_{y=∞}(κR_v dy/τ),
+ and Res_∞ vanishes for such κ by degree (κR_v/τ = O(y^{-2}) at ∞). Hence
+   τ | R_v  ⟺  [y^{-1}] (κ · R_v · σ)|_{y=0} = 0 for all κ = y^i, 0 ≤ i < N,   σ = 1/τ ∈ y²F2[[y]],
+ i.e. the chain functionals are the "σ-moments" [y^{-1-i}](R_v σ) = [y^{-i}](c0 σ) + [y^{-1-i}](E(c1) σ) of the string data at y = 0.
+ Pump readouts (§136.4) are τ^e-moments (e ≥ 0) of (c0, c1) at y = 0. Both live at the same boundary point y = 0; the remaining identity
+ is between σ-moments (negative powers of τ, i.e. the expansion of 1/τ) and τ^{e}-moments with 2-power index patterns. Since Θ^{-1} =
+ Σ σ^{2^{j+1}−1} and Θ = τ + Θ^{-1}, the pump's τ^e-patterns arise exactly from expanding (1+w)^m with w = Σσ^{2^k}: the σ-moments enter
+ through w. This is the precise algebraic link to establish next.
