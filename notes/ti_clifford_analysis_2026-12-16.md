@@ -2089,3 +2089,18 @@ Together with §92, **every nonzero Pauli string supported on ≤ 6 consecutive 
 **Sanity check that the test detects chains.** On depth-12 squarefree circuits with low m′ (seeds 3 and 5, m′ = 9 and 8), `chainc` reports chains at widths 1 and 2. That is consistent with the §67 statistics, which give chains at small widths when m is small. One case (seed 1, m′ = 22) overflowed the 32,768-state cap at width 3 without a witness, and is reported conservatively as "not certified". Overflow never occurred for the two depth-24 circuits.
 
 **Status of the upgraded partial theorem.** For the explicit translation-invariant Clifford circuits `win/chainc 24 · {101, 202} 24`, combinatorial chain-freeness holds on the line for every observable on ≤ 12 consecutive sites. Via the general thermal-direction theorem (no commuting progression ⇒ thermal in every eigenbasis on every large ring; §6/§9 plus the transplant lemma), this gives bounded-width Strong ETH with window ≥ 12 sites, against the 5 sites of §10. The remaining caveat is the same as in §92: the general thermal theorem's write-up gaps (label stabilisation, uniform error terms), or a per-string pumping certificate in its place.
+
+## 94. ERRATUM to §92–93, and the corrected test
+
+**Error.** `chainc.c` started the closure search from the **raw** state σ(v). The closure of σ(v) under D0 and D1 reads every time n, so "closure ⊂ ker CT" means c(n) = 0 for **all** n, i.e. v commutes with all of its time-translates. That is far stronger than being a chain. A chain is a commuting progression c(pk) = 0, which corresponds (Prop. S) to the **normalised** state Pσ(v) = D0^N σ(v) lying in K, since P picks out the subsequence n ↦ c(2^N n). The §92–93 results therefore only showed that no string commutes with all its translates, which is a much weaker statement. **The "12 sites chain-free" claim of §93 is withdrawn.**
+
+**Fix.** `cmarg/chainp.c` runs the closure search starting from Pσ(v) (P = D0^120, as in every other part of the pipeline).
+
+**Validation.** On depth-12 squarefree circuits the corrected test does find chains:
+- seed 3 (m′ = 9): a chain at width 1;
+- seed 5 (m′ = 8): a chain at width 2;
+- seed 6 (m′ = 12): a chain at width 3. The raw test had missed this one.
+
+**Corrected results so far.** Both depth-24 circuits (m′ = 27, 30) are **chain-free in the Prop. S sense up to 4 cells (8 sites)**: 61,440 strings each, every one with a witness within ≤ 48 states. Widths 5–6 are running.
+
+**Scope caveat (from §9).** Prop. S detects commuting progressions along 2-power steps (the 2^a-ring notion). The thermal theorem (§6(a)) needs the absence of **a.e.-chains** along all steps s = 2^e·o. By Theorem 9.3 that reduces to the steps 2^e·(2^R − 1) with r | R, and to density zero rather than exact vanishing. So the K-test certifies "no 2-adic commuting progression". The full hypothesis of §6(a) additionally needs the odd-step / a.e. check of §9. This is the same scope the §10 theorem handled with its pumping-clique enumeration.
