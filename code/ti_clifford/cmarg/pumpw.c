@@ -277,7 +277,7 @@ int main(int argc,char**argv){
       for(int sI=0;sI<NS;sI++){ // v as 4 component masks over cells, offset 24
         uint64_t comp[4]={0,0,0,0};int code=vlist[vi];for(int c=0;c<2;c++){int b=(code>>(4*c))&15;for(int a=0;a<4;a++)if(b>>a&1)comp[a]|=1ULL<<(24+c);}
         for(int l=0;l<d;l++){int A[4][4];if(getenv("NOGATE")){for(int i=0;i<4;i++)for(int j=0;j<4;j++)A[i][j]=(i==j);}else randsp(A);uint64_t w[4];for(int a=0;a<4;a++){w[a]=0;for(int b=0;b<4;b++)if(A[a][b])w[a]^=comp[b];}
-          int ov=0;for(int q=0;q<2;q++){int sh=getenv("NOSHIFT")?0:(int)(rnd()%3)-1;for(int cp=q;cp<4;cp+=2)w[cp]=sh>0?w[cp]<<1:sh<0?w[cp]>>1:w[cp];}
+          int ov=0;int sh0=(int)(rnd()%3)-1;for(int q=0;q<2;q++){int sh=getenv("NOSHIFT")?0:(getenv("EVENDELTA")?sh0:(getenv("ODDDELTA")?(q?sh0:(sh0==0?((rnd()&1)?1:-1):0)):(int)(rnd()%3)-1));for(int cp=q;cp<4;cp+=2)w[cp]=sh>0?w[cp]<<1:sh<0?w[cp]>>1:w[cp];}
           for(int a=0;a<4;a++)comp[a]=w[a];}
         // list bits: (cell, comp)
         int pos[64],cm[64],n=0;uint64_t all=comp[0]|comp[1]|comp[2]|comp[3];int lo=all?__builtin_ctzll(all):0;

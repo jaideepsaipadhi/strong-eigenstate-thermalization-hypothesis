@@ -2289,3 +2289,9 @@ Data: depth 24, seed 101; s = 1..2000; 8 random scalar projections λ·β_s(e); 
 - All other classes: |z| ≲ 3.1 (consistent with noise plus multiple testing).
 
 So the BKM structured component of the tail sits in the lowest binary digit of the offset, as expected from Cartier's relation between β_{2s} and β_s. The tail is not pseudorandom on cylinders mod 2. The dual-walk mixing lemma therefore cannot follow from a plain pseudorandomness bound. Its proof must treat the parity-structured part explicitly: odd relative shifts δ move mass between parity classes, and that is the only randomness acting on the structured part. A plausible explanation of the observed per-layer rate ≈ 1/2 is that only the odd-δ events (prob 4/9 per layer) refresh the structured part. That rate is consistent with the data but untested.
+
+**Mechanism test (§106 cont.).** Collision decay per layer:
+- relative species shift δ = s0 − s1 forced to 0: **none** (flat from d = 1 to 8; gates plus a common shift stay in one-cell orbits);
+- δ forced odd (±1): **≈ 2.3–2.6×** per layer, faster than the unrestricted ensemble (≈ 2.0–2.2×, where δ ∈ {−2, …, 2} and only δ = ±1 is odd).
+
+So the whole mixing comes from the relative displacement of the two qubit species, interleaved with on-site gates. The dual-walk mixing lemma should be stated and proved for the ensemble "random on-site Sp4 gate, then relative shift δ = ±1". The relevant structure is how one odd relative shift moves the cross-species blocks of a(v) between offset parities. That interacts with the parity-structured tail of Φ found above.
