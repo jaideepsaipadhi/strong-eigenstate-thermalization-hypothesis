@@ -3420,3 +3420,10 @@ where r_1 ≈ #distinct zeros of a in F̄2^* and r_2 ≈ #points of S over zeros
   - k = 3, w = 9 (2^36 patterns, ≈ 45 min): **0 chains**.
 
 > **Record (finite).** The depth-24 Frobenius-tower circuit M_3 (base `layers 8 101`, shifts ×1, ×2, ×4) has **no chain on any 9 consecutive cells**. By §111, every local Pauli on ≤ 18 consecutive sites is thermal in every eigenbasis on every large ring. The previous record was 16 sites at depth 48. The predicted window at k = 3 is ≈ 30 sites; certifying beyond 9 cells needs a stronger algebraic solver than enumeration or CryptoMiniSat.
+
+### §128. Frobenius recursion test for (N) — killed
+M_{k+1}(y) = M_k(y²)·M0(y). Hoped-for recursion: Cartier halves (even/odd cells) of a level-(k+1) chain are level-k chains.
+Data (seed 101): k=2 chains on ≤7 cells are exactly 76bb29a, 5ea2903 (span 13). Halves: 7b2a/6b9 and 5a93/e20.
+None of these (nor shifts) is among the 519 k=1 chains on ≤4 cells. Conversely the pullback v(y²) of the k=1 chain cc (=c0c) is not a k=2 chain.
+So the class map does not intertwine with Λ cell-wise; the M0(y) factor mixes even/odd cells. (N) cannot come from a naive halving recursion; a twisted
+recursion must carry M0(y) as a coupling between the two halves (next: test Λ applied to M0(y)·v rather than v).
