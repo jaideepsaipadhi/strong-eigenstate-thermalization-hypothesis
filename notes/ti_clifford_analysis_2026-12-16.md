@@ -1997,3 +1997,21 @@ then Pr(window ≥ W) > 0 whenever 4W < c·m0 − O(1). With c ≈ 2/3 this give
 The decay rate c is not well determined from this data. Counts at m′ ≥ 13 are small, and the depth-16 sample stops at m′ = 16. A depth-24 run with many strings would pin down c and test whether the excess saturates (c = 1 − ε) or keeps growing (c < 2/3).
 
 Status: (M″) and (G′) are empirical. (M″) is the new precise target, and it is weaker than (M′).
+
+## 89. Depth 24: the high-m′ excess persists (≈ 7×); zeros look circuit-concentrated
+
+Script: `marg3.c`, depth 24, 2 × 3,500 circuits, the same 30 strings.
+
+- Overall zeros are much rarer than at depth 16: per string Σ2^{−m′} ≈ 1.7 and 3.0 per 3,500 circuits.
+- **m′ ≥ 12: 14 zeros observed vs 2.1 expected (≈ 6.7×)**, including zeros at m′ = 12 (7 zeros), 13, 14, 16 (2) and 18 (2).
+- Zeros at m′ = 16 and m′ = 18, where 30·#circuits·2^{−m′} ≈ 0.05, come in pairs. That suggests one degenerate circuit makes several strings zero at once.
+
+Fitting c from this is not meaningful: the counts are tiny, and the zeros are correlated within circuits. The pattern matches §13 ("chains are circuit-level"): a small set of degenerate circuits, with high m′ but low effective dimension for many strings at once, carries most of the high-m′ zeros.
+
+**Reframing for existence.** C8 in existence form needs only Pr(no chain of width ≤ W) > 0. A first moment over all circuits is the wrong tool when zeros cluster. The right split is
+
+  Pr(∃ chain ≤ W) ≤ Pr(circuit ∈ Deg) + E[#chains ≤ W ; circuit ∉ Deg],
+
+for a degeneracy class Deg with Pr(Deg) < 1 − ε, on whose complement (M′) holds with C = O(1). The candidate Deg is "R(y) non-squarefree, or a ring functional at small order". It is computable per circuit by the local criterion (§77) and the factorisation of R. §67 found squarefree circuits random-like at widths 2–4.
+
+Next test: rerun marg3 at depth 20–24, tallying zeros separately for circuits with squarefree R. If those circuits meet the random model at high m′, then (M′) holds on the complement of Deg, and C8 existence follows from (M′|¬Deg) + (G′) + Pr(¬Deg) bounded below. The data put the squarefree fraction at about 30–40% (§82: 155/538).
