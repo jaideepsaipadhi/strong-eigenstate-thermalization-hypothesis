@@ -3694,3 +3694,22 @@ Algebra for the even half P = p(y²): E_P = E_p(y²) + y^{-2} c1(p)(y²) (each n
 The correction terms have z-order 1, 2, 0 (z = y+1), so R_P is not simply a Frobenius twist of R_p; the cross term B(P, yQ) of the
 quadratic map also enters. A clean induction needs the right normalisation (likely a z-adic filtration weighting S1, S2, c1
 differently). (L) still: verified to width 13, ord finite to width 11, proof open.
+
+### §132.7. (L) PROVED outside the "tie" case e1 = e2 + 1
+Notation: z = y+1; e_i = ord_z v_i (v_i ≠ 0); u = y + y^{-1} = z²/y.
+Facts.
+ (a) Every ι-symmetric Laurent polynomial is a polynomial in u; S1, S2, c1 are symmetric, so their z-orders are EVEN.
+ (b) S_i = v̄_i v_i: v̄_i = (z/y)^{e_i} ḡ_i with g_i(1) = 1, so S_i = z^{2e_i}·(unit with value 1 at z=0).
+     Hence ord(y^{-1}S1) = 2e1 and ord(u S2) = 2e2 + 2, both with leading coefficient 1.
+ (c) c1 = v̄1v2 + v̄2v1 has leading z^{e1+e2} coefficient g1(1)g2(1)·2 = 0, so ord c1 ≥ e1+e2+1, and being even (a),
+     ord c1 ≥ 2⌈(e1+e2+1)/2⌉.
+ (d) E = Σ_{j≥1} y^{-2^j} D_j(c1), D_j = projection onto exponents ≡ 0 mod 2^j. Writing c1 = C(u), D_1 c1 = G_1(u(y²)) where
+     G_1(w²) = even part of C(w); iterating, D_j c1 = G_j(u(y^{2^j})) and u(y^{2^j}) = z^{2^{j+1}}/y^{2^j}. Since taking the even
+     part never lowers w-order and halving the variable halves the order, ord_z D_j c1 ≥ ord_z D_{j−1} c1 ≥ … ≥ ord_z c1.
+     Hence ord E ≥ ord c1.
+Proposition. If e1 ≠ e2 + 1 then ord_z R_v = 2·min(e1, e2+1) ≤ 2·width(v); in particular R_v ≢ 0.
+ Proof. If e1 ≤ e2: the term y^{-1}S1 has order 2e1 with coefficient 1; uS2 has order 2e2+2 > 2e1; c1 and E have order ≥ e1+e2+1 > 2e1.
+ If e1 ≥ e2+2: uS2 has order 2e2+2, coefficient 1; y^{-1}S1 has order 2e1 > 2e2+2; c1, E ≥ e1+e2+1 ≥ 2e2+3. ∎
+ Degenerate v1 = 0 or v2 = 0 covered by the trivial cases (§132.1).
+Numerics agree: ord(R) = 2min(e1, e2+1) in all 3750 non-tie samples; in the tie case the two leading terms cancel (both coefficient 1).
+REMAINING for (L): the tie case e1 = e2 + 1 (≈ 1/6 of random strings): need the next z-adic order.
