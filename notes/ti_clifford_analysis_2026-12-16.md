@@ -3525,3 +3525,11 @@ for structured ω; the Castelnuovo–Severi route cannot work through (FW). BUT 
 randomness: the Cartier operator on A_N is (block) triangular in depth with diagonal blocks indexed by depth classes mod 2.
 New angle: (B)/(N) might be provable by tracking a string's form t·q_v·ω through depth layers exactly (each C step halves depth,
 z-line sits at the bottom) — i.e. an explicit "depth descent" bookkeeping instead of an equidistribution bound.
+
+### §130.4. Depth descent is vacuous on ordinary curves (cmarg/fw2.py)
+Stable Cartier projection π restricted to depth layers: k=3 (g=125): curve is ORDINARY (stable rank 125), π injective on every layer
+(rank 6 per full layer = layer size), π(A_N) = |A_N|. k=2 (g=51): stable rank 43, corank 8 at the shallow/deep end only.
+So C is invertible on H⁰(Ω) for the tower at k=3; depth bookkeeping carries no information. The entire content of (N) is in the
+quadratic map v ↦ ω_v = t·q_v·ω (q_v = v(1/y)ᵀ J adj(t−M) v(y)) from width-w strings into the 2-torsion: chains = its zeros mod z.
+Every route (§128–130.4) lands on this one statement; it is an equidistribution/avoidance property of a quadratic map into Prym[2]
+and none of the structural tools (module, recurrence, automaton, Castelnuovo–Severi, Frobenius filtration) touches it.
