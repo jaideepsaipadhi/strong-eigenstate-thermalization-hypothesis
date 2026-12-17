@@ -3670,3 +3670,9 @@ Counts of exact-width-W strings satisfying: odd part of R = 0 (I2) | symmetrised
 So (I1)+(I2) do NOT suffice; the even part (I3), which contains the 2-adic tail E, is needed to kill the last cases.
 A pure top-degree argument on (I1) gives only s1 = max_{n} (n + 2^{v2(n)}) − 1 ≤ 2m − 1 (consistent, no contradiction).
 (L) remains open in general; verified to width 13.
+
+### §132.4. The residual after (I1)+(I2) (cmarg/univ3.c)
+For strings satisfying (I1) and (I2), R is ι-symmetric with only even exponents and NO constant term, i.e.
+R = Σ_{k≥1} r_k (y^{2k} + y^{-2k}). Examples (W=6..10): aaa → y^{±6}; 802 → y^{±4}+y^{±6}; 557d → y^{±2}; 80002 → y^{±8}+y^{±10}.
+In every case the top term sits at exponent ≥ 2 and is nonzero. So (L) ⟸ "on the (I1)∩(I2) locus, the top coefficient of the
+symmetric even residual is 1". Next: compute that top coefficient in closed form from S1, S2, c1, E on the locus.
