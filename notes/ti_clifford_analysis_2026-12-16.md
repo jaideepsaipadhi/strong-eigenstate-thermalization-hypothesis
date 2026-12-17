@@ -3713,3 +3713,18 @@ Proposition. If e1 ≠ e2 + 1 then ord_z R_v = 2·min(e1, e2+1) ≤ 2·width(v);
  Degenerate v1 = 0 or v2 = 0 covered by the trivial cases (§132.1).
 Numerics agree: ord(R) = 2min(e1, e2+1) in all 3750 non-tie samples; in the tie case the two leading terms cancel (both coefficient 1).
 REMAINING for (L): the tie case e1 = e2 + 1 (≈ 1/6 of random strings): need the next z-adic order.
+
+### §132.8. (L) PROVED in full (tie case)
+Tie case e1 = e2 + 1. Expand everything in u = z²/y: u^k = z^{2k} y^{-k} = z^{2k}(1 + k z + O(z²)).
+Lowest u-terms: S1 = u^{e1}+…, S2 = u^{e2}+…, c1 = u^{e1}+… (coefficient 1: the z^{2e1} coefficient of c1 is
+ [(e2+1)+a+b] + [e2+a+b] = 1, a, b the first z-coefficients of g1, g2), and D_j c1 = (u(y^{2^j}))^{e1/2^j} + … = z^{2e1}y^{-e1}+…
+ exactly when 2^j | e1 (higher terms have z-order ≥ 2e1 + 4).
+Coefficient of z^{2e1} in R = y^{-1}S1 + uS2 + c1 + E:  1 + 1 + 1 + v2(e1)  ⇒ ord R = 2e1 if v2(e1) is even.
+If v2(e1) is odd (so e1 even), coefficient of z^{2e1+1}:
+ y^{-1}u^{e1} = z^{2e1}y^{-e1-1} → e1+1 = 1;  u·u^{e2} = u^{e1} → e1 = 0;  c1 → e1 = 0;  y^{-2^j}z^{2e1}y^{-e1} → e1+2^j = 0.
+ Total 1 ⇒ ord R = 2e1 + 1.
+THEOREM (L). For every nonzero string v: ord_{y=1} R_v ∈ {2min(e1, e2+1), 2e1+1} (precisely: 2min(e1,e2+1) unless e1 = e2+1 with
+v2(e1) odd, then 2e1+1). In particular R_v ≢ 0.  Numerics: 23,000 random strings, all match (incl. 574 tie/odd cases, ord = 2e1+1).
+COROLLARY (C8 for the family b = y, a = A(y²), τ = A(y²)+y, N = deg τ), modulo the residue formula (§131.5, verified exhaustively
+mod z on 5 circuits) and the one-qubit form of the §111 criterion: every chain v satisfies τ | R_v ≠ 0, and span R_v ≤ 3·width(v),
+so width(v) ≥ N/3. Windows → ∞.
