@@ -2232,3 +2232,10 @@ So "x pumps with parameter k" ⟺ a_k(x) = 1, for an explicit linear functional 
 > **Theorem (16 sites).** The depth-48 circuit `pumpq 48 · 1 0` satisfies the §100 conclusion for every observable on ≤ 16 consecutive sites, with the same rate. The window is sharp: the 17-site chain is pattern 8cc4226aa.
 
 **C8, restated.** Window growth along a family ⟺ the quadratic class map Pσ: F2^{4w} → F2^{m′}/U has no nonzero zero below width ≈ c·m′, together with m′ → ∞ with depth (G′). The windows above track (m′ − 1)/2 within about one site.
+
+## 103. dim U = 1 everywhere; the end-to-end induction route for C8 is dead
+
+- **dim U = 1** on depth 24 (seeds 101, 202), depth 32 and depth 48. The rank of the a_k functionals is m′ − 1 in each case, so the chain classes are exactly span(z) and "thermal ⟺ not a chain" holds exactly on all four circuits.
+- **Rank by offset** (classes mod z). Single components: 4. Offset 0 adds 6. Offset 1 adds 13 (depth 24) or 15 (depth 48). Offset 2 adds 3 or 11 and saturates (26 or 36 = m′ − 1). **Offsets ≥ 3 add nothing.** So every long-range cross form β(·,·,s), s ≥ 3, is a combination of the offset-0, 1, 2 forms. An induction on width through new end-to-end directions is impossible; the window is a purely nonlinear phenomenon.
+- **s ↦ β_s.** It is not periodic, not eventually periodic, and satisfies no F2-scalar linear recurrence of order ≤ 8 (tested to s = 120–200). It is not 2-regular via a componentwise linear map either: rank[X|Y] = 2·rank X for both β_{2s} and β_{2s+1}.
+- **Status of C8.** Windows track the random-quadratic-system prediction (m′ − 1)/2 sites. A proof needs a non-degeneracy principle for the chain system that is genuinely nonlinear. Nothing linear is available: the forms saturate by offset 2.

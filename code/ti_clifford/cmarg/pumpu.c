@@ -243,7 +243,7 @@ static void classU(C*cb,int mc){
     int cons=red64(L[k],nL[k],af[k]); // af in span of L => a constant 0 on solution set => empty
     if(k<=8)printf("  k=%d: codim %d, affine functional %s on the solution space\n",k,nL[k],cons?"nonconstant":"CONSTANT 0 (empty)");}
   printf("  periodicity codim on class span: %d\n",np);
-  {int mx=0;for(int k=1;k<=KK;k++)if(nL[k]>mx)mx=nL[k];printf("  max codim over k<=%d: %d\n",KK,mx);}if(getenv("NOENUM"))return;
+  {uint64_t ar[64];int na=0;for(int k=1;k<=KK;k++)addrow(ar,&na,af[k]);printf("  rank of a_k functionals %d => dim U = %d\n",na,mc-na);int mx=0;for(int k=1;k<=KK;k++)if(nL[k]>mx)mx=nL[k];printf("  max codim over k<=%d: %d\n",KK,mx);}if(getenv("NOENUM"))return;
   long nU=0;uint64_t N=1ULL<<mc;static uint64_t Ul[64];int nUl=0;uint64_t Uspan[64];int nus=0;
   for(uint64_t x=0;x<N;x++){int ok=0;
     for(int k=1;k<=KK&&!ok;k++){if(!__builtin_parityll(af[k]&x))continue;int z=1;for(int i=0;i<nL[k];i++)if(__builtin_parityll(L[k][i]&x)){z=0;break;}if(z)ok=1;}

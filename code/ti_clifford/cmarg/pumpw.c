@@ -260,6 +260,29 @@ int main(int argc,char**argv){
     static Vt Lst[200];int nl=0;for(int i=0;i<K;i++)memcpy(Lst[nl++].w,V[i],sizeof(Lst[0]));
     for(int a=0;a<4;a++)for(int b=0;b<4;b++)for(int off=3;off<=4;off++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],off);cls((P*)Lst[nl++].w,v);}
     int gdim=spanlist(Lst,nl);fprintf(stderr,"global invariant space dim %d\n",gdim);if(gdim<0)exit(1);if(getenv("DUMP")){FILE*f=fopen(getenv("DUMP"),"w");fprintf(f,"%d\n",kdim);for(int d=0;d<2;d++)for(int j=0;j<kdim;j++)fprintf(f,"%016llx%016llx\n",(unsigned long long)(A[d][j]>>64),(unsigned long long)A[d][j]);fclose(f);exit(0);}pumpprep();break;}
+  if(getenv("BETAS")){int S=atoi(getenv("BETAS"));
+    FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
+    static C X1[4];for(int a=0;a<4;a++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);Vt x;cls((P*)x.w,v);X1[a]=reduce(&x);}
+    // beta_s as 16 projected vectors; store as array of 16 uint64 per s
+    static uint64_t bs[512][16];
+    for(int sft=1;sft<=S;sft++)for(int a=0;a<4;a++)for(int b=0;b<4;b++){P v[4];for(int c=0;c<4;c++)pz(&v[c]);pset(&v[a],0);pset(&v[b],sft);Vt x;cls((P*)x.w,v);C cc=reduce(&x)^X1[a]^X1[b];
+      uint64_t r=0;for(int i=0;i<F.n;i++)if(par(F.r[i]&cc))r|=1ULL<<i;bs[sft][a*4+b]=r;}
+    // 2-regularity test: exists linear L with beta_{2s+r}(e) = L(beta_s(e)) for all s,e ? consistency: rank[X]==rank[X|Y]
+    for(int r=0;r<2;r++){uint64_t RX[64];int nx=0;
+      // build combined 128-bit rows (X low 64, Y high 64): use pairs of uint64 via C type
+      FS XY;XY.n=0;FS XX;XX.n=0;
+      for(int sft=1;2*sft+r<=S;sft++)for(int e=0;e<16;e++){C xv=(C)bs[sft][e];C yv=(C)bs[2*sft+r][e];fsadd(&XX,xv);fsadd(&XY,xv|(yv<<64));}
+      printf("Phi_%d: rank X %d, rank [X|Y] %d => %s\n",r,XX.n,XY.n,XX.n==XY.n?"CONSISTENT (2-regular step exists)":"no single linear map");(void)RX;(void)nx;}
+    // periodicity
+    int per=0;for(int T=1;T<S/2&&!per;T++){int ok=1;for(int sft=1;sft+T<=S&&ok;sft++)if(memcmp(bs[sft],bs[sft+T],sizeof bs[0]))ok=0;if(ok)per=T;}
+    printf("beta_s for s=1..%d: smallest period %d\n",S,per);
+    // eventual periodicity from s0
+    for(int s0=1;s0<=S/3;s0++){for(int T=1;T<=(S-s0)/2;T++){int ok=1;for(int sft=s0;sft+T<=S&&ok;sft++)if(memcmp(bs[sft],bs[sft+T],sizeof bs[0]))ok=0;if(ok){printf("eventually periodic: from s=%d, period %d\n",s0,T);s0=S;break;}}}
+    // linear recurrence order via rank of Hankel-like block: dims of span{bs[s..s+r]} stacked
+    for(int r=1;r<=8;r++){ /* test relation beta_s = sum_{j=1..r} c_j beta_{s-j}, c_j in F2 */
+      int found=0;for(int cm=1;cm<(1<<r)&&!found;cm++){int ok=1;for(int sft=r+1;sft<=S&&ok;sft++){for(int e=0;e<16&&ok;e++){uint64_t acc=0;for(int j=1;j<=r;j++)if(cm>>(j-1)&1)acc^=bs[sft-j][e];if(acc!=bs[sft][e])ok=0;}}if(ok){printf("F2-linear recurrence of order %d: coeff mask %x\n",r,cm);found=1;}}
+      if(found)break;}
+    return 0;}
   if(getenv("WIN")){ int Wc=atoi(getenv("WIN")); int nb=4*Wc; // bits p=4*cell+a
     // z: the nonzero element of U. Recover: find any class x with all a_k(x)=0, via kernel of a_k functionals on global coords
     FS F;F.n=0;for(int k=1;k<=KK;k++){C a=0;for(int j=0;j<kdim;j++)if(par(ellk[k]&Qk[k].c[j]))a|=ONE<<j;fsadd(&F,a);}
@@ -270,6 +293,12 @@ int main(int argc,char**argv){
     if(F.n>64){printf("too many functionals\n");exit(1);}
     #define PROJ(v) ({uint64_t _r=0;for(int _i=0;_i<F.n;_i++)if(par(F.r[_i]&(v)))_r|=1ULL<<_i;_r;})
     static uint64_t X1p[64],Bp[64][64];for(int p=0;p<nb;p++){X1p[p]=PROJ(X1b[p]);for(int q=0;q<nb;q++)Bp[q][p]=(q==p)?0:PROJ(Bb2[q][p]);}
+    if(getenv("RANKS")){uint64_t rows[64];int nr=0;
+      for(int p=0;p<4;p++)addrow(rows,&nr,X1p[p]);printf("single-component classes: rank %d\n",nr);
+      for(int off=0;off<Wc;off++){int before=nr;uint64_t own[64];int no=0;
+        for(int a=0;a<4;a++)for(int b=0;b<4;b++){int p=a,q=4*off+b;if(p==q)continue;uint64_t v=Bp[p][q];addrow(rows,&nr,v);addrow(own,&no,v);}
+        printf("offset %d: own rank %d, new rank %d, cumulative %d (of %d)\n",off,no,nr-before,nr,F.n);}
+      return 0;}
     uint64_t x=0;static uint64_t Y[64];memset(Y,0,sizeof Y);uint64_t cur=0;int best=999;uint64_t bestv=0;long nsol=0;
     uint64_t N=1ULL<<nb;
     for(uint64_t i=1;i<N;i++){int p=__builtin_ctzll(i);x^=X1p[p]^Y[p];cur^=1ULL<<p;const uint64_t*bp=Bp[p];for(int q=0;q<nb;q++)Y[q]^=bp[q];
