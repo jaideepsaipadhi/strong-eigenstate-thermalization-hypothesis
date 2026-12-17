@@ -3371,3 +3371,8 @@ They all express one phenomenon: the orbit {α^t} behaves like a random subset o
 - Windows. Seed 101, k = 1: chains already at 4 sites. Seed 101, k = 2 (depth 16): no chains on ≤ 6 cells; 2 chains on 7 cells, minimal span 13. So **window = 12 sites at m′ = 24**, the same window/m′ ratio as the random depth-24 circuits (window 12 at m′ = 27).
 - k = 3 (predicted m′ = 66): the global invariant space exceeds the 128-bit class-vector cap (KMAX = 128), so it is not yet certifiable. A multiword class representation is needed.
 - **Reading.** The tower keeps the empirical window ≈ (m′ − 1)/2 sites while m′ grows geometrically in k. If that ratio persists, k = 3 and k = 4 would give windows of ≈ 30 and ≈ 70 sites. **The family is a concrete C8 candidate.** What remains is (G′) for the tower (corank = o(|Δ|), observed ≤ 26/421) and non-degeneracy (no zeros of the class map below width ≈ m′/4).
+
+**§126.2 Multiword certifier (pumpw_big.cpp: 512-bit class coordinates, KMAX = 512; projects onto 64 random combinations of the a_k functionals when there are more than 64).**
+- Validation: reproduces k = 2 exactly (2 chains on 7 cells, span 13).
+- **Tower k = 3, seed 101 (depth 24):** global invariant space has dimension 182 (k = 2: 73). **No chains on ≤ 7 cells. So the window is ≥ 14 sites**, against 12 at k = 2 and 12 for the random depth-24 circuits.
+- Exhaustive enumeration is 2^{4w}. 7 cells took several minutes, and 8 cells would take about an hour. Certifying the predicted ≈ 30-site window needs an algebraic solver for the quadratic system Q: F2^{4w} → F2^{m′−1}: XL/Gröbner, or SAT with XOR clauses (60 variables, about 65 equations at w = 15).
