@@ -2039,3 +2039,23 @@ apart from rare single-circuit clusters, which a split at the level of whole cir
 i.e. C8 in existence form with the better constant W ≈ m0/4, provided the rare squarefree clusters have probability < Pr(SF, m′ ≥ m0)/2.
 
 Remaining: the data are thin at high m′ for squarefree circuits (0 zeros in one run; one 3-string cluster in the other). The cluster circuit should be inspected, for example for ring functionals at a d = 4 factor (§77–78), to see whether it belongs to a refined degeneracy class. A proof of (M′|SF) is open.
+
+## 91. Two deep squarefree circuits with no zero class up to 4 cells (8 sites)
+
+Script: `cmarg/win.c`. It draws depth-24 zero-drift circuits (`./win 24 W seed mmin`), keeps the first with R(y) squarefree and m′ ≥ 24, then enumerates **every** string of exact width w ≤ W cells (cell 0 and cell w−1 nonzero) and checks Pσ(v) ≠ 0.
+
+| run | circuit | m′ | widths checked | strings | zero classes |
+|---|---|---|---|---|---|
+| `./win 24 5 101 24` | 7th draw (6 rejected) | 27 | 1–4 cells (2–8 sites) | 61,440 | **none** |
+| `./win 24 5 202 24` | 13th draw | 30 | 1–4 cells | 61,440 | **none** |
+
+The width-5 pass (983,040 strings, ≈ 1 hour per circuit) was stopped. Both circuits are reproducible from the command lines above.
+
+For comparison, the certified window of the §10 theorem is 5 sites (2.5 cells). These circuits have **no Pσ = 0 string on up to 8 consecutive sites**.
+
+To turn this into a certified bounded-width Strong ETH theorem (window ≥ 8 sites), three things remain:
+- (i) Exclude Pσ(v) = z. This needs the chain class z: compute K ∩ V_inv in the C pipeline (§16), or rerun the exact Python chain test (§9, win5-style) on these two circuits at widths ≤ 4 cells.
+- (ii) Pumping-clique certificates for every non-chain class reached (pump3p-style enumeration over V_inv). That may be expensive at m ≈ 27–30, since 2^m classes is too many to enumerate. A per-string certificate route (the clique for each of the 61,440 strings) is the feasible one.
+- (iii) The transplant to all rings (§10, step 3) carries over unchanged.
+
+This is upgrade A of the plan: an explicit circuit with a window larger than 5 sites, likely ≥ 8, pending (i) and (ii).
