@@ -3685,3 +3685,12 @@ Odd orders 1,3,7,9,11,15 never occur except 5,13 (pattern 4k+1). R(1) = |v1| + �
 Strategy: prove (L) in the stronger form ord_{y=1}(R_v) ≤ 2·width(v) by 2-adic induction (Frobenius splitting v = p(y²)+y q(y²) on each
 component; the self-similar histogram says ord increases by a fixed amount under the descent). Finite order at one point ⇒ R_v ≢ 0.
 Dilation test v ↦ v(y²): ord 0 ↦ 0, ord k ≥ 2 ↦ k+2 (mostly). Exact recursion still to be found.
+
+### §132.6. Looking for the 2-adic recursion for ord_{y=1}(R_v) — not found yet
+Empirical (1466 random strings with ord ≥ 2): no simple rule from the Frobenius halves (p_i, q_i) of v_i = p_i(y²) + y q_i(y²):
+ ord = 2 + min(ord R_{(p1,p2)}, ord R_{(q1,q2)}): 969/1466;  ord = min(ord R_{p+q}, 2 + min(...)): 1238/1466; others worse.
+Algebra for the even half P = p(y²): E_P = E_p(y²) + y^{-2} c1(p)(y²) (each n doubles, v2 +1), hence
+ R_P = R_p(y²) + y^{-2}(y+1)·S1(p)(y²) + (u + u²)·S2(p)(y²) + y^{-2}·c1(p)(y²),  u = y + y^{-1} = y^{-1}(y+1)².
+The correction terms have z-order 1, 2, 0 (z = y+1), so R_P is not simply a Frobenius twist of R_p; the cross term B(P, yQ) of the
+quadratic map also enters. A clean induction needs the right normalisation (likely a z-adic filtration weighting S1, S2, c1
+differently). (L) still: verified to width 13, ord finite to width 11, proof open.
