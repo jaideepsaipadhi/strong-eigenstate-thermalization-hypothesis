@@ -2059,3 +2059,18 @@ To turn this into a certified bounded-width Strong ETH theorem (window ≥ 8 sit
 - (iii) The transplant to all rings (§10, step 3) carries over unchanged.
 
 This is upgrade A of the plan: an explicit circuit with a window larger than 5 sites, likely ≥ 8, pending (i) and (ii).
+
+## 92. Exact chain-freeness up to 4 cells (8 sites) for both circuits
+
+Script: `cmarg/chainc.c`. For each string v it computes the raw state σ(v) = (B_0, …, B_3) and runs a breadth-first search over the closure of σ(v) under both descents D0 and D1. By Lemma R (§12), v is a chain iff σ(v) ∈ K_∞ = {x : CT(w·x) = 0 for every descent word w}, so the search returns "not a chain" at the first state with CT(B_0) ≠ 0. This is the exact chain test. It handles both Pσ ∈ {0, z} cases directly, so z need not be computed, and it closes item (i) of §91.
+
+| circuit | m′ | strings (exact widths 1–4 cells, 2–8 sites) | chains | max states visited before a CT ≠ 0 witness |
+|---|---|---|---|---|
+| `./chainc 24 4 101 24` | 27 | 61,440 | **0** | 36 |
+| `./chainc 24 4 202 24` | 30 | 61,440 | **0** | 34 |
+
+**Both depth-24 circuits have no commuting progression on the infinite line for any Pauli string supported on ≤ 8 consecutive sites.** Each non-chain comes with an explicit witness, a short descent word w with CT(w·σ(v)) ≠ 0, i.e. an explicit time progression on which v fails to commute with its translate.
+
+The thermal conclusion is: no commuting progression ⇒ thermal in every eigenbasis on every large ring. That is the general thermal-direction theorem (§6, §9; item 1 of the partial-target plan). §10 used instead a self-contained pumping-clique enumeration over V_inv, which is infeasible at m′ ≈ 27–30. So the ≥ 8-site theorem for these circuits rests on the general theorem: the theta bound, the transplant lemma, zoom/labels with the Bohr dichotomy, the partial-sum clique certificate and the BKM cell estimate. Its remaining write-up gaps are the label-stabilisation lemma and the uniform error account across scales. Alternatively, a per-string pumping certificate (the cycle structure along the witness word) would make it self-contained.
+
+Width 5 (10 sites, 983,040 strings per circuit) is running.
