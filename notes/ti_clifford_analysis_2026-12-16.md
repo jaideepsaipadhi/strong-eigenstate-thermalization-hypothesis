@@ -2469,3 +2469,22 @@ All failures have unusually large chain spaces (dim K ≥ 5). Raising k to 1024 
 2. the pump identity above, cleanly;
 3. re-verify the §10 transplant/averaging chain in general form;
 4. check that chain ⇒ non-thermal covers every class in K, including z-type classes.
+
+## 111. Proof status of the classification; CORRECTION on sharpness claims
+
+**Proved in general (items 1–3).**
+1. **Periodicity/Krylov.** Take L a common multiple of the D0- and D1-orders on their Fitting parts, with L ≥ nilpotency indices + digits of a. The normalisation x = D0^{J0}σ (J0 ≥ nilp D0) lies in F0, so c_x(2^{jL}m) = c_x(m). The image of D1^{L−nb} lies in F1, where D1^L = I.
+2. **Pump identity.** The times {a·2^{jL}}_{j<J} pairwise anticommute for all J ⟺ c_x(a(2^L − 1)) = 1. The computed U (a ≤ 64) is a superset of the true U, so the conclusion U = K is sound.
+3. **Thermal direction.** Within the light cone (t ≤ (L_r − w)/2R), ring commutation equals line commutation. For any eigenvectors ψ, ψ′ of U in any eigenbasis, <ψ|P|ψ′> = J^{−1} Σ_j e^{−iφ t_j} <ψ|Q_{t_j}|ψ′>. For pairwise anticommuting Hermitian unitaries, ||Σ c_j Q_j|| ≤ √2 ||c||_2, hence |<ψ|P|ψ′>| ≤ √(2/J) with J ≈ log2(L_r/a)/L.
+
+**So: for every TI Clifford circuit, a local Pauli whose class is not in U is thermal in every eigenbasis on every large ring.**
+
+**Item 4 fails as stated (correction).**
+- K (Prop S, chainp.c) only tests [y^0] of reachable descended states, i.e. [y^0] B′_m = 0 for all m: commutation with time-evolved copies along a 2-power progression, with no spatial translates.
+- The no-go (§6–7: Lemma P′, doubling lemma) needs the F2[y^{±p}, M^p]-module Γ to be isotropic, i.e. [y^{pk}] B_{pn} = 0 for all k, n (Lemma 3: Λ^J B_{pn} ≡ 0). Isotropy on the ring needs the translate coefficients, because the ring pairing sums over wrap-arounds by multiples of L.
+- K-membership does not give the translate coefficients: no reachable state's CT reads [y^{2^ℓ k}], k ≠ 0.
+
+**Consequences.**
+- The "sharp" claims of §100–102 are **unproved**. The 13-, 15- and 17-site strings found there are K-chains, and they have not been shown non-thermal. Correct statements: certified windows of 12, 12, 14 and 16 sites, sharpness open. §10's sharpness at width 6 has the same dependence, apart from the program.md ring checks.
+- The classification is one-sided: not in U ⇒ thermal (proved). For the converse, either prove K-chain ⇒ non-thermal on 2^a rings, or replace K by the full-isotropy chain set Kfull ⊆ K (vanishing of the whole descended polynomials), which is what the no-go certifies.
+- **Next.** Compute Kfull (the largest D-invariant subspace on which all coefficients of the first descended term vanish, not only y^0). If Kfull = K on the certified circuits, sharpness is restored; if Kfull ⊊ K, the true windows may be larger.
