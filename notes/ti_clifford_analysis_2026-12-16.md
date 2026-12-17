@@ -4015,3 +4015,13 @@ starting from λ0 = ℓ_{0,1,0}. U = ⟨z⟩ ⟺ the reachable family {ℓ_{k,P,
 bounded pole order at each root of τ and bounded degree at 0, ∞, separation reduces to: the reachable (P,Q) mod (τ^{big}, y^{big})
 span a subspace of the dual of dimension dim V − 1. This is a statement about the orbit of (1,0) under two explicit "squaring" maps
 on pairs of Laurent polynomials — the natural next object to analyse (and to compute exactly, independently of pumpw, as a check).
+
+### §134.18. Clean observable calculus; but "all words" is too strong (cmarg/obs.py)
+T_1 rule derived: ℓ_{k,P,Q}∘T_1 = ℓ_{2k, (P²+Q²τ^{-2})τ + Q²τ^{-1}, (P²+Q²τ^{-2})τ}. Since λ0 has k = 0, k stays 0, and with
+X := P, Y := Q/τ every observable is  v ↦ [y^0](X·c1 + Y·c0)  with (X, Y) ∈ F2[y^±]² evolving by
+  T_0*: (X, Y) ↦ ((X+Y)², τ·Y²),      T_1*: (X, Y) ↦ (τ·X², (X+Y)²),     start (1, 0).
+Truncating to exponents in [−D, D] (D ≥ deg τ) is CLOSED under both maps, so the orbit is finite and computable.
+Test: annihilator of the FULL orbit (all words) vs τ | R_v: on members with τ | R_v chains (A = 1+y, 1+y², 1+y+y², 1+y²+y³; W ≤ 5)
+the full orbit kills every string (0 "chains") while τ | R_v has 63, 12, 21, 6 — so the full orbit = "commutes with ALL evolved
+copies", which is strictly stronger than the pump criterion. U must be computed with the words of the pump times m = a(2^L−1)·2^{iL}
+only (L = Fitting period). Next: restrict the orbit to those words (a regular language in the binary digits of m) and recompare.
