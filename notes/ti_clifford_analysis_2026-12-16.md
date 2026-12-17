@@ -3552,3 +3552,16 @@ Gaps to close, in order:
       local calculation, not equidistribution.
  (iii) Identify z and U in this family; check p_v ≡ 0 strings.
  (iv) Numerically certify windows for a few a (deg 4..12) with the pumpw pipeline after (i).
+
+### §131.1. First tests of the Sp2 / Artin–Schreier family (cmarg/as_test.py, as2.py, as3.py)
+Class computed by toric Cartier on t·q_v (§107.3 dictionary, applied to Sp2 with χ = t² + τt + 1), 40 steps.
+(a) M = [[a,1],[1,0]] (time-reversal-symmetric shape): FAILS — zero-class strings of width 2 (e.g. v=(y,1)) for every a. Consistent
+    with §127 (TRS kills windows). The p_v(α)p_v(1/α) formula of §131 is wrong for it.
+(b) Generic M = [[a, ab+1],[1, b]], τ = a+b. Class map verified quadratic (all third derivatives vanish). Shortest zero-class string,
+    exhaustive over width ≤ 6:  deg τ = 5: 3 cells;  deg τ = 9: 5 cells;  deg τ = 13: none (≥ 7).  Zero fractions 91, 4, 0 of 4095.
+    So windows GROW with deg τ in this explicit 1-qubit family (subject to the Sp2 version of §111).
+(c) Corrected local formula: at a root α of τ (so a(α)=b(α), t=1), adj(1−M) = (1+a, 1)ᵀ ⊗ (1, 1+a) is rank one, giving the
+    α-coordinate ℓ(α)·ℓ′(1/α) with ℓ = v1 + (1+a)v2. Test (deg τ = 9, W=5, all 1023 strings): predicts zero-class correctly on 1007;
+    7–14 false zeros (expected: boundary coordinates at y=0,∞ not included) and 2 MISSED zeros (0x1a6, 0x269) in every variant
+    (orientation/inversion choices). So the ramification-point formula is nearly but not exactly the class; the 2 missed zeros are
+    unexplained. Next: add the boundary (y=0,∞) coordinates explicitly and recheck the two strings by hand.
