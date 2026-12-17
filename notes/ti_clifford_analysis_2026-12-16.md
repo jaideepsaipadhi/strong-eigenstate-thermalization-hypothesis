@@ -4151,3 +4151,8 @@ deg 32: A = 1+y^{13}+y^{15}, 1+y⁹+y^{15}, …  So the uniserial subfamily is n
  all of U (a subspace), not only string classes; since U is spanned inside the span of string classes this is strong evidence
  but not a proof. Proof of (★) still needed: show the pump readout cannot vanish identically on a T0-stable subspace whose
  Φ-image is F4.
+§135(c) Does the readout factor through Φ on stable states? (cmarg/lamphi.py; τ irreducible of degree 10)
+ On 400 stabilised states (40 random descent steps): rank of Φ-values = 9 (Φ maps stable states onto a hyperplane of F_{2^10}),
+ rank of [Φ | λ0] = 10. So λ0 is NOT a function of Φ: stable states carry at least one coordinate beyond Φ, and λ0 sees it.
+ Hence route 2 ("a pump functional factoring through Φ") needs a pump word whose readout kills that extra coordinate on the
+ relevant subspace — not available from λ0 alone. (★) remains open.
