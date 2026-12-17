@@ -3498,3 +3498,17 @@ Salvage candidates: (a) apply CS not to f but to the pair (f mod K²) — i.e. u
 (b) bound the minimal representative via the 2-rank: the K²-ambiguity lives in H¹(O) on which Frobenius acts, and on the ordinary
 (étale) part it might be absorbable — this ties the defect to the Hasse–Witt corank, which is O(1) in data (§108.4, mean 3.9).
 If (b) works, deg f ≤ O(w) + O(corank) and C8 follows from (G′) + bounded corank.
+
+### §130.2. Salvage (b) worked out: the obstruction is Frobenius vs the pole filtration
+Let ω = df exact with poles on P_ω (total order N = O(w)). Locally f = (odd part, forced by ω) + s². Since f is global, the Mittag-Leffler
+class of all principal parts vanishes in H¹(X,O):  e(ω) + F(c) = 0, where e(ω) := class(odd parts) and c := class(s), F = Frobenius on H¹(O)
+(squaring principal parts induces F). Any other primitive is f + a², changing s by principal parts of a, so c is an invariant of ω and
+  min deg f = N + 2·min{ m : c ∈ W_m },  W_m := span of classes of principal parts of order ≤ m supported on P_ω.
+F maps W_m → W_{2m}. So a small primitive exists iff F^{-1}(e(ω)) ∈ W_{small}, where e(ω) ∈ W_N. On the ordinary part F^{-1} exists but does
+NOT respect the filtration downward; for a "generic" Frobenius, F^{-1}W_N ∩ W_M has dim ≈ max(0, N + M − g).
+So: Castelnuovo–Severi only bites for those ω whose Frobenius-preimage is filtration-small, and controlling how many such ω come from strings
+is again a codimension-≈g condition — the same 2^{-m′} heuristic as §129. Salvage (b) does not remove the equidistribution core; it
+relocates it to an explicit, classical-looking statement:
+  (FW) For the tower's spectral curves, F^{-1}(W_N) ∩ W_M = 0 (mod the z-line) whenever N + M ≤ c·g.
+(FW) is a "Frobenius is far from filtration-preserving" statement — cousin of Stöhr–Voloch Frobenius non-classicality. It is finite
+linear algebra per curve (Hasse–Witt matrix in a Weierstrass-adapted basis), so it can at least be CHECKED for k=2,3 exactly.
