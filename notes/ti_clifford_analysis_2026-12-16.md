@@ -4145,3 +4145,9 @@ This converts the wall into one explicit verification over F4. Next: (a) find ir
 (b) characterise classes with Φ ∈ F4 and test (★) via the exact log-time formula.
 §135(a) done: irreducible τ of degree 2^k exist in the family: deg 8: A = 1+y²+y³, 1+y+y³; deg 16: A = 1+y⁴+y⁵+y⁶+y⁷, …;
 deg 32: A = 1+y^{13}+y^{15}, 1+y⁹+y^{15}, …  So the uniserial subfamily is nonempty at every tested level.
+§135(b) first test (cmarg/f4.py): A = 1+y²+y³ (τ irreducible, degree 8), all strings width ≤ 6 (4095):
+ R_v mod τ ∈ F2: 36 strings;  ∈ F4 \ F2: 46 strings;  other: 4013.  All 46 strings with Φ ∈ F4\F2 are CERTIFIED THERMAL
+ (explicit anticommuting progressions, exact log-time formula). So (★) holds on every string class tested. Caveat: (★) is about
+ all of U (a subspace), not only string classes; since U is spanned inside the span of string classes this is strong evidence
+ but not a proof. Proof of (★) still needed: show the pump readout cannot vanish identically on a T0-stable subspace whose
+ Φ-image is F4.
