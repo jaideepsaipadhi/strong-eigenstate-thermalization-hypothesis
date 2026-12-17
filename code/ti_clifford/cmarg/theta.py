@@ -1,6 +1,6 @@
 exec(open('/tmp/obs2.py').read().split("# direct")[0])
 # Laurent series as dict exp->bit, truncated above at TOP
-TOP=40
+TOP=200
 def smul(X,Y,lo=-400):
     o={}
     for a in X:

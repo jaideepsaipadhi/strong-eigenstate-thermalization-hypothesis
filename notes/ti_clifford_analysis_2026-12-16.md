@@ -4295,3 +4295,13 @@ c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for
  A-independent binary patterns (differences of powers of 2). General pump m = a(2^L−1) gives products of such factors (Lucas).
  This turns (P1)/(P2) into: (i) which moments are hit by the pump index sets (pure combinatorics of 2-power differences),
  (ii) the joint kernel of those moments on (c0, c1) (§136.2: trace-regularity along the τ-cover).
+§136.4 CORRECTED and VERIFIED (cmarg/mom.py)
+ Correct exponents: τ^{2^K−2}·τ S_K Θ^{-1} = Σ_{k=1}^{K} Σ_{j≥0} τ^{2^K − 2^k − 2^{j+1}}  (no −1), and
+ Θ^{2^K}/τ = τ^{2^K−1}(1 + w^{2^K}) = τ^{2^K−1}(1 + Σ_{k>K} σ^{2^k}) = τ^{2^K−1} + Σ_{k>K} τ^{2^K−1−2^k}.
+ So, exactly:
+   c_v(2^K − 1) = [y^0]( c0·( τ^{2^K−2} + Σ_{1≤k≤K, j≥0} τ^{2^K−2^k−2^{j+1}} ) + c1·( τ^{2^K−1} + Σ_{k>K} τ^{2^K−1−2^k} ) ),
+ a finite sum of τ-moments (negative powers drop out of the window). Checked against the exact commutation for 3 strings × K = 5, 6:
+ 6/6 agree (after fixing a series-truncation bug: lower coefficients of τ^e need truncation height ≥ 2e).
+ The pump readouts are therefore explicit F2-combinations of moments [y^0](c0 τ^e), [y^0](c1 τ^e) over index sets made of differences
+ of powers of 2 — A-independent combinatorics. Remaining: (i) the general pump m = a(2^L−1) (Lucas product of such factors);
+ (ii) show these moment combinations span the annihilator of {τ | R_v} (+F2 slack) — via the trace-regularity picture of §136.2.
