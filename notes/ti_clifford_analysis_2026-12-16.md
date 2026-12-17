@@ -4066,3 +4066,8 @@ system "T0- and T1-equivariant Φ" on a window K = 14 has only the zero solution
 intertwines both descent steps with ρ: the T1 step does not act as "θ = 1" on the class space, confirming (§134.12) that the
 stable classes are not localised at the ramification points. The coordinate that makes the T1 step tractable is still missing;
 Φ remains the correct ZERO-detector (τ | R_v) but is not a module coordinate.
+
+### §134.23. Two-coordinate attempt (Φ, Φ∘σ) fails
+Since σ² = τσ + 1 (θ² = τθ + 1) and C(θ²η) = θC(η), the pair Ψ = (Φ, Φ∘σ) would close under T0, T1 if Φ(τ·w) ≡ 0 mod τ.
+It does not (0/100), and neither Φ∘σ∘T0 ≡ ρΦ nor Φ∘σ∘T1 ≡ ρ(Φ∘σ) holds (0/100 each). Φ is not τ-linear because the 2-adic tail
+E is not multiplicative. The T1-compatible coordinate must treat E differently (it is the source of every failure so far).
