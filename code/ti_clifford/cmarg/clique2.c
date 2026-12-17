@@ -116,10 +116,10 @@ int main(int argc,char**argv){
     P v[4];for(int a=0;a<4;a++)pz(&v[a]);for(int c=0;c<W;c++){int b=(code>>(4*c))&15;for(int a=0;a<4;a++)if(b>>a&1)pset(&v[a],c);}
     P raw[4];Bs(raw,v);for(long n=0;n<NWn;n++)cv[n]=cval(raw,(unsigned __int128)n);
     int bestJ=0;
-    for(int trial=0;trial<200;trial++){ // randomized greedy
+    for(int trial=0;trial<(getenv("TR")?atoi(getenv("TR")):200);trial++){ // randomized greedy
       static long S[256];int J=1;S[0]=0;long start=1+rnd()%64;
       for(long t=start;t<NWn&&J<256;t+=1+(rnd()%3==0?rnd()%8:0)){int ok=1;for(int j=0;j<J;j++)if(!cv[t-S[j]]){ok=0;break;}if(ok)S[J++]=t;}
       if(J>bestJ)bestJ=J;}
     if(bestJ<worst)worst=bestJ;
-    printf("code %lx: clique of size %d inside [0,2^%d]  -> |<psi|P|psi'>| <= %.3f\n",code,bestJ,LW,sqrt(2.0/bestJ));}
+    if(!getenv("QUIET"))printf("code %lx: clique of size %d inside [0,2^%d]  -> |<psi|P|psi'>| <= %.3f\n",code,bestJ,LW,sqrt(2.0/bestJ));}
   printf("width %d: worst-case certified clique size %d\n",W,worst);return 0;}
