@@ -3924,3 +3924,13 @@ Remaining: R_v ≠ 1 and R_v ≠ 1 + r∞ = y + y² + y^{-2}. Both have order 0 
 min(e1,e2) = 0 (exactly one of v1, v2 has an odd number of sites). Trivial sub-cases: v2 = ∅ gives R = y^{-1}S1 (ι-symmetric after
 multiplying by y, never a constant or y+y²+y^{-2}); v1 = ∅ gives R = y^{-1}(1 + y² + y^{-4})S2, degree span ≥ 6. Both-nonempty
 case: needs the two-ended degree analysis (top candidates s1−1, s2+1, m; bottom −s1−1, −s2−5, −m−3, E ≥ −2m). Verified to width 8.
+
+### §134.9. (L‴): R_v ≠ 1 proved; R_v ≠ y + y² + y^{-2} reduced to e-pattern (0,1)/(1,0) at order ≥ 4
+Order-0 case means {e1, e2} = {0, e′} with e′ ≥ 1. Expansions at z = y+1 (y^{-1} = 1+z+z²+z³+…, S_i = z^{2e_i}y^{-e_i}(1+O(z⁴))):
+ e1 = 0 < e2: R = y^{-1}S1 + [order ≥ 2] = 1 + z + O(z²);  e2 = 0 < e1: R = y^{-1}(b²+1)S2 + [order ≥ 2] = 1 + z + O(z²).
+ Target 1 has zero z-coefficient ⇒ R_v ≠ 1 always. ∎
+ Target 1 + r∞ = y + y² + y^{-2} = 1 + z + z⁴ + … (z², z³ coefficients 0).
+ If e′ ≥ 2: R = 1+z+z²+z³+O(z⁴) (all other terms have order ≥ 4) ⇒ R ≠ target. ∎
+ If e′ = 1 (e1 = 0, e2 = 1): z² coefficient 1 + 1 = 0 (y^{-1}S1 and y^{-1}(b²+1)S2), z³ coefficient 1 + 0 + 1 = 0
+ (y^{-1}S1; (b²+1)S2 term; y^{-1}b·c1 with c1 = z² + …), so the target is matched through z³ — need z⁴ (involves second
+ coefficients of g1, g2 and E's first contribution). Case e1 = 1, e2 = 0 analogous. Still: no counterexample to width 8.
