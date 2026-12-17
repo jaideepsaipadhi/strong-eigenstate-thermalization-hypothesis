@@ -2104,3 +2104,17 @@ Together with §92, **every nonzero Pauli string supported on ≤ 6 consecutive 
 **Corrected results so far.** Both depth-24 circuits (m′ = 27, 30) are **chain-free in the Prop. S sense up to 4 cells (8 sites)**: 61,440 strings each, every one with a witness within ≤ 48 states. Widths 5–6 are running.
 
 **Scope caveat (from §9).** Prop. S detects commuting progressions along 2-power steps (the 2^a-ring notion). The thermal theorem (§6(a)) needs the absence of **a.e.-chains** along all steps s = 2^e·o. By Theorem 9.3 that reduces to the steps 2^e·(2^R − 1) with r | R, and to density zero rather than exact vanishing. So the K-test certifies "no 2-adic commuting progression". The full hypothesis of §6(a) additionally needs the odd-step / a.e. check of §9. This is the same scope the §10 theorem handled with its pumping-clique enumeration.
+
+## 95. Corrected test: both circuits chain-free (Prop. S sense) up to 5 cells = 10 sites
+
+Run: `chainp 24 6 {101,202} 24 5`. The test is now the closure search from Pσ(v). Width 5 (921,600 strings of exact width 5 per circuit) finished with **0 chains**. Every search ended at a witness within ≤ 48 states.
+
+Width 6 was stopped. With the P-normalisation, each string costs about 10× more than in the §93 runs, so width 6 would take several hours per circuit.
+
+Combined with §94, **both depth-24 circuits have no 2-adic commuting progression (Pσ(v) ∉ K) for any Pauli string on ≤ 5 consecutive cells (≤ 10 sites)**: about 985,000 strings per circuit.
+
+What remains for a ≥ 10-site bounded-width Strong ETH theorem on these circuits:
+- (a) The odd-step / a.e. part of the §9 chain test: the steps 2^e·(2^R − 1) with r | R, and density zero rather than exact vanishing.
+- (b) The write-up gaps of the general thermal theorem (§6): label stabilisation and uniform error terms.
+
+Alternatively, a self-contained pumping certificate in the style of §10. That is likely infeasible here, because the descent period on V_inv is large at m′ ≈ 27–30.
