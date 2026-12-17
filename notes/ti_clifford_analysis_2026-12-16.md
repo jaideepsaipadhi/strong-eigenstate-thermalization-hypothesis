@@ -2935,3 +2935,33 @@ The component fields are K_φ = F2[y]/φ for φ | y^L − 1, with [K_φ : F2] = 
 - The odd-ring Strong ETH conjecture is reduced (§120) to an exponential-sum bound. That bound follows from Bourgain's theorem *for each individual L* at which the eigenvalue orders are ≥ q^δ. That can be checked per L, and the data say it holds.
 - An infinite family proved unconditionally would need (a) a lower bound on multiplicative orders of M(ζ)-eigenvalues, a hard Gao/Voloch-type problem, and (b) for Case 2, Artin's conjecture, or a substitute family with large ord_L(2).
 - This is a genuine number-theoretic wall, not a gap in the Clifford analysis.
+
+### §120.2 Attacking the number theory: what is provable, and the exact open core
+
+**(a) What the norm bound really needs.** Write μ := max over nonzero big-component characters χ of |Ŝ(χ)|/T. Small components (y = 1, etc.) have bounded period and factor off as a tensor factor: split t mod their period and use the orthogonal decomposition of ω across components.
+- Optimising k in the §120 moment lemma gives ||Ō|| ≲ μ^{c·d/L} with c·d/L ≍ 1 (d ≈ 4L).
+- So **||Ō|| → 0 iff μ → 0**. A constant saving μ ≤ 1 − c gives only ||Ō|| ≤ 1 − c'.
+- Thermalisation on odd rings is therefore exactly equidistribution of the orbit {M^t v} in the big components.
+
+**(b) Sufficient condition via Weil, no Bourgain needed.** In Case 2 (K = F_q, q = 2^{L−1}), Ŝ(χ) is a complete sum of an additive character of a fixed-degree polynomial map over a cyclic subgroup H of the torus of M(ζ). Weil/Deligne-type bounds give |Ŝ| ≤ C·q^{1/2}·(small), so μ ≤ C q^{1/2}/T.
+- Hence T ≥ q^{1/2+δ}, i.e. T ≥ 2^{(1/2+δ)L}, suffices for Strong ETH at that L, with rate ||Ō|| ≲ q^{−cδ}.
+- Data: T = 5115 at L = 11 (q^{1/2} = 32) and T = 4095 at L = 13 (q^{1/2} = 64). The condition holds with a large margin at every L computed.
+
+**(c) What is provable about T.**
+- *Trivial bound.* M^T ≡ I mod Φ_L, and M^T − I ≠ 0 has entries of degree ≤ 2TR. So T ≥ (L − 1)/(2R).
+- *Almost all L (Erdős–Murty style).* The distinct Φ_L are coprime and divide Π_{T ≤ T0} (M^T − I)-entries, which has degree ≍ R·T0². So #{L ∈ [X, 2X] prime : T(L) ≤ T0} ≤ R T0²/X. Hence T(L) ≥ L^{1−ε} for almost all L.
+- *Explicit-order literature (Gao; Voloch; Popovych).* Elements built from roots of unity have order ≥ exp(c√L).
+- All of these are subexponential. Both (b) and Bourgain's q^δ theorem need T ≥ 2^{δL}.
+
+**(d) The exact open core.** Show that ord(M(ζ_L)) ≥ 2^{δL} for infinitely many odd L. This is an instance of constructing **explicit elements of exponential multiplicative order in F_{2^n}**, which is a well-known open problem (no deterministic construction beyond exp(c√n) is known). It also includes, as a special case, statements like "ord(1 + ζ_L) is exponential", which are open.
+- So the odd-ring Strong ETH for TI Clifford circuits is **at least as hard as an open problem in explicit finite-field constructions**, by this route.
+- Any circuit whose M(ζ) eigenvalues were provably of exponential order would yield an unconditional theorem. Rational eigenvalue functions f(ζ) reduce to the same open problem.
+
+**(e) Conditional theorem (recorded).**
+> Let U satisfy (A'), and suppose there is δ > 0 such that every eigenvalue α of M(ζ_L) has ord(α) ≥ q^{1/2+δ} along an infinite family of primes L with ord_L(2) = L − 1. Then U satisfies Strong ETH (every eigenbasis, all local Paulis) along that family, with ||Ō_θ|| ≤ q^{−c}.
+
+Both hypotheses are numerically true at L = 11, 13. The first is a "Gauss-period order"-type conjecture; the second is Artin's conjecture for 2, which holds under GRH (Hooley).
+
+**Possible escape routes not yet tried.**
+1. Case 1 families (L = 2^k − 1: many tiny fields). Equidistribution would come from approximate CRT independence across about L/k components, not from field size. This needs coprimality structure of the orders of M mod φ across conjugate-orbit classes. It is a different and possibly more tractable problem.
+2. Weaken "every eigenbasis" to diagonal-only ETH and average over θ. This does not help: θ = 0 is already the diagonal.
