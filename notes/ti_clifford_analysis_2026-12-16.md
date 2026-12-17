@@ -3613,3 +3613,10 @@ chain criterion. This also explains §131.4: I_α is not F_{2^d}-linear in (c0(�
 Status: an explicit, essentially proved (rigor: squarefree τ, behaviour at y = 0, ∞) closed form of the chain condition for a whole
 family with (G′) free. Next: (1) check other (a,b); (2) use the cheap formula to compute minimal chain width for large deg τ;
 (3) attack the window bound from I_α directly.
+
+### §131.6. Formula verified on more circuits; shortest chains from the formula (cmarg/as12.py, as13.py)
+Exhaustive (width ≤ 5) agreement of the §131.5 criterion with toric-Cartier classes, modulo the single class z = [t·τ]:
+ a=100101,b=01 (τ factors 1,4): 0 missed, 8 false-zero all = z.   a=1101001,b=0011 (1,5): 0 missed, 7 all = z.
+ a=10010100110101,b=011 (13): exact, 0/0.   a=1001010011,b=0110 (2,7): 0 missed, 2 = z.
+ (Excluded: τ(0)=0, i.e. a root at y=0 — boundary case, D_α = 0.)
+Shortest chain width (chains = class ∈ ⟨z⟩, exact width), via the formula: deg τ = 5 → 3 cells; 9 → 5; 13 → 6.
