@@ -4305,3 +4305,12 @@ c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for
  The pump readouts are therefore explicit F2-combinations of moments [y^0](c0 τ^e), [y^0](c1 τ^e) over index sets made of differences
  of powers of 2 — A-independent combinatorics. Remaining: (i) the general pump m = a(2^L−1) (Lucas product of such factors);
  (ii) show these moment combinations span the annihilator of {τ | R_v} (+F2 slack) — via the trace-regularity picture of §136.2.
+§136.5 Consolidated moment test (cmarg/momtest.py — single self-contained script, member passed as argument)
+ Strings of width ≤ 5, τ-moments [y^0](c0 τ^e), [y^0](c1 τ^e), 0 ≤ e ≤ 30:
+  a = 1+y⁴:        12 chains; chain moment-vectors (8 distinct) never coincide with a non-chain's; R mod τ NOT in moment span (joint rank +1).
+  a = 1+y²+y⁴:     21 chains; disjoint; R mod τ IS in the moment span (rank 17 = 17).
+  a = 1+y⁴+y⁶:      6 chains; disjoint; R mod τ in moment span (19 = 19).
+  a = 1+y²+y⁸:      0 chains; R mod τ in moment span (19 = 19).
+ So in 3/4 members the chain functional R mod τ is a LINEAR combination of τ-moments of (c0, c1); the exception (a = 1+y⁴, small
+ degenerate τ) is off by exactly one dimension (plausibly the F2 / boundary slack). Combined with §136.4 (pump readouts are explicit
+ moment combinations), (P1)+(P2) reduce to a finite linear-algebra identity between two explicit families of moment functionals.
