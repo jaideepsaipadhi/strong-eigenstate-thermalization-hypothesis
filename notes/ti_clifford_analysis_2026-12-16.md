@@ -3825,3 +3825,16 @@ All candidate coefficients are 1, so R ≡ 0 needs an exact two-way tie at each 
 configuration when the c1 top survives is  s1 = s2 + 4,  m = s2 + 3  (top: m = s1−1; bottom: m = s2+3).
 Remaining cases for (L′): (A) s1 = s2+4, m = s2+3 (next-order terms at both ends); (B) c1's top coefficient cancels
 (t2 − b1 = t1 − b2). Universal-chain search: none to width 7 (§133).
+
+## 134. Better family: a = A(y²), b = y + y^{-2}  (D_α = α, unit at y = 1)
+Choice: only ONE odd exponent in b ⇒ τ′ = 1 (τ squarefree automatically) and D_α = α, exactly as in §132, while b stays two-sided and
+asymmetric (no boundary obstruction, no time reversal).
+ - Residue formula vs toric Cartier (all strings width ≤ 5): A = 1+y²+y⁶: 0 zero classes, exact; A = 1+y²+y³: 6 zero classes, 0 missed,
+   0 false zeros.
+ - Certified windows (pumpw_big MDIRECT, block-diagonal pair, sound "0 chains"): first chains at
+   deg A = 2 → 3 cells,  3 → 4 cells,  4 → 5 cells,  6 → ≤ 6 cells (span 11).  Linear growth in deg A.
+ - Chain ⟺ τ | R_v, R_v = y^{-1}c0 + E with c0 = S1 + b·c1 + (b²+1)S2 (a ≡ b mod τ), span R_v ≤ 3W + O(1).
+(L″) status: R_v ≢ 0 in 20,000 random strings (width ≤ 10). z-adic orders: since b(1) = 0 and b² + 1 is a unit at y = 1,
+ the §132.7 argument goes through verbatim when e1 ≠ e2: ord_z R_v = 2·min(e1, e2) [verified]. Tie e1 = e2 = e: observed
+ ord ∈ {2e+2, 2e+3} (the z^{2e+1} coefficient (e+1)+e … vanishes here because the b·c1 and E corrections shift), needs the
+ second u-coefficients of S1, S2 — open.
