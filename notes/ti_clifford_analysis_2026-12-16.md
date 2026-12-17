@@ -4196,3 +4196,11 @@ for N = 2^k the trace-zero hyperplane is the unique maximal ρ-submodule, so any
  Repair: Φ̂ := Φ + f[0]·κ0 is T0-equivariant iff κ0 + ρ(κ0) = δ — an Artin–Schreier equation in F_{2^N}, solvable iff Tr(δ) = 0.
  So the boundary bit f[0] is (part of) the "extra coordinate" of §135(c), and it enters through an Artin–Schreier twist.
  Next: compute δ and Tr δ; then the analogous correction for T1.
+§135(j) T0 boundary repair works; no rank-one coordinate handles T1
+ δ = Φ(T0(f = 1, g = 0)) = y^{-1} (mod τ), and Tr_{F_{2^10}/F2}(y^{-1}) = 0, so κ0 + ρ(κ0) = y^{-1} is solvable and Φ̂ = Φ + f[0]κ0 is
+ exactly T0-equivariant on the whole stable span.
+ But on the exact stable span (dim 22) there is NO nonzero linear Ψ: span → F_{2^10} with Ψ∘T0 = ρΨ and Ψ∘T1 = ρ(cΨ) for ANY
+ constant c ∈ F_{2^10}* (all 1023 values tried; c = 1 included). So T1 cannot be put in "rank-one" form over F_{2^N}: the class module
+ needs at least a rank-2 structure (F_{2^N}² with a 2×2 matrix twist for T1) — consistent with θ satisfying a quadratic
+ (θ² = τθ + 1) whose two branches are swapped/mixed by the descent. Next: search for Ψ: span → F_{2^N}² with Ψ∘T0 = ρΨ, Ψ∘T1 = ρ(MΨ),
+ M a 2×2 matrix over F_{2^N} (try M = [[0,1],[1,0]] and [[1,1],[0,1]] first, then general).
