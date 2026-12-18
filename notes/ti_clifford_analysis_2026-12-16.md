@@ -5632,3 +5632,19 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  u² = hτ^{2−2^{m+1}} + τ²ρ). The vanishing therefore comes from membership u ∈ W at the TOP of the window (degree ≤ 2d), i.e. from
  the requirement that the Ker Λ^m correction τκ cancel all of h'τ^{1−2^m}'s coefficients above 2d. Next: write the top-end
  cancellation as a linear system in κ's odd-exponent coefficients and show its solution has κ_1 = 0 when h' ∈ Im L.
+§139.124 THEOREM. a_0∘Γ = e_{−2} for EVERY member. (Task (1) proved.)
+ Ingredients (all elementary):
+  (i) Semilinearity: K(g²t) = g·K(t) for Laurent g,t  [Λ(g²t) = gΛt in K f = (A+y^{−1})Λf + Λ(yf)].
+  (ii) K(y^{−1}) = 1  [Λ(y^{−1}) = 0, Λ(1) = 1].  Hence K(w²/y) = w, so K^{−1}w = w²/y whenever w²/y ∈ W (K injective on W).
+  (iii) Γ = Σ_{j≥1} K^{−j}L^j(1−π)   (§139.120), and a_0K^{−1} = e_{−1}+e_{−2} (§139.107).
+ Proof. Let h ∈ W, h_0 = 0. j = 1: a_0K^{−1}Lh = (Lh)_{−1} + (Lh)_{−2} = h_{−2} + 0.
+ j ≥ 2: a_0K^{−j}L^jh = (e_{−1}+e_{−2})(U_{j−1} z), z := Lh, U_m := K^{−m}L^m. Note z_0 = h_0 = 0, z_{−2} = 0, deg z ≤ d.
+ Claim: for m ≥ 1, U_m z = q^{2^{m−1}} / y^{2^{m−1}... } built as follows and has all exponents ≥ 1:
+   U_m z = K^{−(m−1)}(U_1 q),  q = L^{m−1}z,  and U_1 q = K^{−1}Lq = q_ev/y with q_ev the even part of q (by (ii): (Lq)²/y = q_ev/y).
+   This needs q_ev/y ∈ W: q_0 = z_0 = 0 and q_{−2} = 0, so q_ev/y has exponents in [1, deg q − 1].
+   Then apply (ii) m−1 times: w ↦ w²/y keeps exponents ≥ 1 and sends top degree e ↦ 2e−1; starting from e_0 ≤ d/2^{m−1} − 1
+   the top degree stays < d throughout, so every w²/y lies in W and (ii) applies at each step.
+ Hence U_{j−1}z has no coefficients at y^{−1}, y^{−2}, so a_0K^{−j}L^jh = 0 for j ≥ 2. Summing: a_0Γh = h_{−2} on ker π;
+ Γ·1 = 0 and e_{−2}(1) = 0 finish it. ∎   (Matches 20/20 numerics; also explains the termwise vanishing of §139.123.)
+ Side result: K^{−1}Lx = x_ev/y + x_{−2}·τ/y exactly, for all x ∈ W (checked 8/8, mform.py).
+ Consequence: task (1) of §139.116, λE1Y(τ+y) = 1, holds for every member. Remaining for the local trace-layer theorem: task (2).
