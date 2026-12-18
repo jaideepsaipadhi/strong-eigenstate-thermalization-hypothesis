@@ -5493,3 +5493,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  With the explicit inverse (square/y plus a yτ·v² window correction, a_0(u²/y) = 0 always since u²/y is odd), each term is
  a_0(yτ·v_j²) = [y^{−1}](τ v_j²) — a boundary (y = 0) coefficient of the window correction. So task (1) is a statement about the
  window corrections v_j only — a local computation at the low-degree end. Next: compute v_j.
+§139.107 Boundary formula: a_0∘K_W^{−1}(u) = u_{−1} + u_{−2}   (all members)
+ K_W^{−1}u = u²/y + yτ·v². Since yτ = y·a + y² + y^{−1} (a = A(y²), a_0 = 1) and v² is even:
+   a_0(yτ v²) = [y^0](y² v²) = [y^{−2}](v²) = v_{−1}   (the y·a and y^{−1} parts give odd exponents);  a_0(u²/y) = 0 (odd).
+ The low end fixes v: u²/y has y^{−5}, y^{−3} terms u_{−2}, u_{−1} (outside W ⊂ [−2, 2d]); yτv² contributes v_{−2} at y^{−5} and v_{−1} + v_{−2}
+ at y^{−3} (from y^{−1}·v_{−1}² y^{−2} and y·a_0·v_{−2}² y^{−4}). Cancelling: v_{−2} = u_{−2}, v_{−1} = u_{−1} + u_{−2}. Hence
+     a_0(K_W^{−1}u) = u_{−1} + u_{−2}.
+ Check: u = 1 + s ⇒ s = A + y^{−1}: u_{−1} = 1, u_{−2} = 0 ⇒ 1 ✓ (matches §139.106).
+ Iterating needs v_0 (fixed by the HIGH end of the window), so a_0∘K^{−j} for j ≥ 2 mixes both boundary ends: not yet closed.
