@@ -4523,3 +4523,19 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  differential h·dy/τ … next: identify E with a space of regular differentials on the Artin–Schreier curve s²+s=1/τ², where
  "Cartier injective" = the curve's Hasse–Witt matrix is invertible = ORDINARY, which Deuring–Shafarevich (§ earlier: (G′) free)
  already gives. That would prove D invertible on E for every member.
+§139.8 THEOREM: T0+T1 is invertible on the eventual image, for every member (a = A(y²), b = y + y^{-2})
+ Step 1 (K is Cartier). For ω_h := h·dy/(yτ), the Cartier operator C(F²G dy) = F·C(G dy), C(y^{2k−1}dy) = y^{k−1}dy gives
+   C(ω_h) = Λ(y·h/(yτ)·…) — directly: C(h dy/(yτ)) = Λ(τh)·dy/(yτ) = ω_{Kh}   (use 1/(yτ) = y·(1/(yτ))², C(φ²ψ dy)=φC(ψ dy)).
+   So K = Λ∘τ is the Cartier operator on differentials on P¹ with poles at 0, ∞ and the zeros of τ.
+   Kernel check: ker C = exact forms ⟺ h ∈ yτ·squares, matching §139.7.
+ Step 2 (window). τ = A(y²) + y + y^{-2}: ord_0 τ = −2, deg τ = 2·degA, and τ is squarefree (τ' = 1). ω_h has at most SIMPLE poles
+   everywhere ⟺ h ∈ W := span{y^{−2},…,y^{2degA}}. dim W = 2degA+3 = (#poles: 0, ∞, the 2degA+2 zeros of y²τ) − 1, so
+   W·dy/(yτ) = the full space of logarithmic differentials on P¹ with those poles. Cartier acts on log forms Σ c_r dlog(y−r) by
+   c_r ↦ c_r^{1/2} (permuting conjugate r): BIJECTIVE. Hence K: W → W is bijective.
+ Step 3 (E ⊆ W×W). Every T_x output component is Λ(f), Λ(τf+g) or Λ(f+τg); Λ halves degree spans, so long words land in W²
+   (direct: T0, T1 map W² into W², and contract any larger Laurent window toward it).
+ Step 4. On E ⊆ W², D = T0+T1 is block-triangular (§139.7) with both diagonal blocks K|_W bijective ⇒ D injective, hence invertible on E. ∎
+ Consistency: dim E observed = 22, 18, 14, 26, 30 for degA = 4, 3, 2, 5, 6 = 2·(2degA+3) exactly. So in fact E = W² on all members.
+ Order of D = order of Frobenius on the roots of τ (lcm of factor degrees) × unipotent part — even orders observed are explained.
+ Consequence: (N2) is a THEOREM for the whole family; it is the log-differential Cartier structure of the τ'=1 choice.
+ Remaining for (P1): turn D invertible + the cyclic structure into "u·ū readouts span" (§139.3–139.4 certified on six members).
