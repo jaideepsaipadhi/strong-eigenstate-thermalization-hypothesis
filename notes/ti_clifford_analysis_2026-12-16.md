@@ -4340,3 +4340,8 @@ Q_a is an ALGEBRAIC power series over F2(y) (built from u, which satisfies u = �
 is 2-automatic, so K ↦ Q_a[j·2^K] is eventually periodic. U = ⟨z⟩ ⟺ these eventually-periodic "2-adic tails" of the Q_a vanish only for
 chains (τ | R_v). This is now a statement about the 2-adic tails of explicit algebraic series — the natural object, with Christol/
 Cartier machinery (Q[j·2^K] is read off by K applications of the Cartier operator Λ to y^{-j}·Q... i.e. Λ^K(y^{?}Q) at 0).
+§137.1 Cartier on the Q-form is just T1 again (no new leverage)
+ Using u = σ + σu² and Λ(g²h) = gΛ(h): Λ(σ c0 u) = σ(1+u)Λ(c0), Λ(σ c1) = σΛ(τ c1), so
+   Λ(σ(c0 u + c1)) = σ(c0′u + c1′),  (c0′, c1′) = (Λc0, Λc0 + Λ(τc1)) = T1 in the (f, g) = (c1, c0) convention.
+ So Q1[j·2^K] = [y^j]Λ^K Q1 is exactly K applications of T1 — the §137 identity is a faithful but EQUIVALENT rewriting of the
+ automaton (a = 1 ↔ all-ones words). The algebraic-series form gives closed formulas but no new handle on cyclicity by itself.
