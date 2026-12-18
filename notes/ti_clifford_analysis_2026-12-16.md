@@ -4937,3 +4937,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  "ρ'(M v) = 0 ∀ M ∈ 𝓜 ⇒ …", which reads ρ'∘P_s∘T0^r∘J — all-word-type readouts of J v through T0^r. Since T0^r J v keeps
  (a_0(·), Γ'f + K^r g)-information only, depth 0 sees ≤ dim W + 1 directions; each outer layer adds information. Formalizing the gain
  per layer (an analogue of the nilpotent/injective step) is the open core of uniform (P1).
+§139.45 THEOREM: (P2) holds for every member (a = A(y²), b = y + y^{−2})
+ (P2): every all-word-invisible stable direction has Φ ∈ F2, where (§135(f)) Φ(f,g) = y^{−1}g + E(f) mod τ,
+ E(f) = Σ_{n≠0} f[n] Σ_{1≤j≤v2(n)} y^{n−2^j}, on stable states (f,g) = (c1, c0).
+ By §139.36 the all-word-invisible stable states are exactly Z = span{(y,0), (0,y)} (stable states = E = W², same (f,g) coordinates
+ as the adjoint pair automaton T0, T1). Evaluate:
+   Φ(y, 0) = E(y) = (n = 1, v2(1) = 0 ⇒ empty inner sum) = 0;      Φ(0, y) = y^{−1}·y = 1.
+ So Φ(Z) = {0, 1} = F2. ∎  (Consistent with §135(d): the only invisible Φ-value is 1.)
+ C8 status: U = ⟨z⟩ ⟺ (P1) + (P2). (P2) is now proved in general; (P1) is certified at genuine pump times on 4 members (§139.40)
+ and its uniform proof is the single remaining step.
