@@ -5592,3 +5592,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Task (1) therefore sits behind the same number-theoretic wall as §139.110, not on the local side of it. Remaining honest route: express Γ
  through the Fitting projection directly, Γ = (top-right of the projection onto Im T1^∞ along Ker T1^∞), and read row −1 from the structure
  of Ker T1^∞ (the nilpotent part), which IS local (Cartier nilpotence near y = 0). This is the next attack.
+§139.120 THEOREM (Fitting series for Γ; no periodicity data). For every member,
+   Γ = Σ_{j≥1} K^{−j} L^j (1 − π)   (finite sum).
+ Proof. E1 = [[I,Γ],[0,π]] is the Fitting projection of T1, so Ker T1^∞ = Ker E1 = {(Γg, g) : g_0 = 0}. L = Λ preserves {g_0 = 0}
+ ((Λg)_0 = g_0) and is nilpotent there (every monomial y^k, k ≠ 0, in the window reaches an odd exponent or leaves the window under
+ halving). K is invertible on W. For (f,g) ∈ Ker T1^∞ the first component of T1^n(f,g) is K^n f + Γ_n g = 0 for n ≥ nilpotency index,
+ so f = K^{−n}Γ_n g = Σ_{j=1}^{n} K^{−j}L^j g. Together with Γ·1 = 0 this is the formula. ∎  (Checked against the C/idfast idempotent, 5/5.)
+ This corrects §139.119's conclusion: the STABLE Γ is a local, R-free object; the failure of the identity at generic n is only because
+ Γ_n ≠ Γ off the Fitting exponent. Supporting facts proved: (Kx)_{−2} = x_{−2}, hence (K^{−j}x)_{−2} = x_{−2}; (Λx)_{−2} = 0.
+ Status of task (1): a_0Γg = g_{−2} + (ΓLg)_{−1} (from a_0K^{−1} = e_{−1}+e_{−2}); so still need (Γh)_{−1} = 0 on h ∈ L(ker π).
+ With the series, (Γh)_{−1} = Σ_j (K^{−j}L^jh)_{−1}; the obstruction is now concrete: row −1 of K^{−1} is e_{−1}+e_0 plus HIGH-END terms
+ (e.g. y^{13},…,y^{24}) coming from the window correction yτv². Next: show those high-end contributions telescope over j (they hit
+ L^jh, whose support shrinks under halving, so high coordinates of L^j h vanish for j ≥ 1 once h ∈ Im L has small top degree? — test).
