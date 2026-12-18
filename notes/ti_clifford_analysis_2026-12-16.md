@@ -5396,3 +5396,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Pattern: D always contains the Gold exponents 3, 5, and the minimum μ is carried by ONE binary-weight-4 exponent; Boolean degree 4.
  An explicit infinite family would need a rule for D (weight-3/4 exponents as functions of k) with a provable weight — not found; k = 11
  small-D search negative. (i) remains open; evidence k = 7, 8, 9.
+§139.96 Exact reformulation as a code search; split members are RARE (unique at k = 9, n = 112)
+ In the trace basis the moment conditions are not equations but a SUPPORT restriction: D ⊂ S_n := {d ≠ 1 : μ(d) ≥ n − 3}, with an odd number
+ of d at μ = n − 3, and then the only remaining condition is wt(f_D) = n. So split members of degree n ⟺ codewords of weight exactly n in the
+ binary code spanned by {Tr(x^d) : d ∈ S_n} (with the odd-boundary condition).
+ Exhaustive enumeration (ex10.py, all 2^{|S_n|} combinations, |S_n| ≤ 20):
+   k = 9:  n = 94, 96, 106, 110, 120, 174 → 0;  n = 112 → EXACTLY ONE solution (the known member).
+   k = 10: n = 240, 248, 346, 350, 366 → 0.  (n ≤ 238 has |S_n| ≥ 21: Lee–Brickell search lb10.py found nothing; not exhaustive.)
+ So split members are rare objects (unique where found at k = 9), not a dense family — the counting heuristic of §139.79 overestimated.
+ Infinitude (i) is genuinely in doubt. The degrees found (22, 46, 112) may be sporadic. Honest status of the split route: certified
+ members up to deg A = 55, but no evidence of an infinite family beyond k = 9.
