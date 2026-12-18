@@ -4955,3 +4955,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
   Proof of ⟸: v ∈ N_P ⇒ T0^m v ∈ N_P ∩ Im = ⟨(0,y)⟩ ⊆ Z; T0 fixes (0,y), kills (y,0), so v ∈ Z + ker T0^∞, and v − z ∈ N_P ∩ ker ⊆ Z.
  Numerics (split2.py): spacer rank on Im = dim Im − 1 (11/12, 17/18) and on ker = dim ker − 1 (9/10, 15/16) on {0,2,8}, {0,2,8,14} ✓.
  So uniform (P1) = two half-size separation statements on explicit subspaces. Next: (I) on states (c·1, h).
+§139.47 (I) partial: the Y-slice of N_P is K-stable
+ On Im T0^∞: T0^k(c·1, h) = (c·1, K^k h + c·Γ'_k 1) (L fixes 1), invertible on Im. Taking c = 0 and k ∈ {m0, m0+1} (both give
+ T0^k N_P ⊆ N_P by §139.46), H := {h : Y(h) ∈ N_P} is stable under K^{m0} and K^{m0+1}, hence under K (K bijective on finite-dim H).
+ Missing for (I): (a) a_0-type vanishing on H and an L-type closure, so §139.16 applies; the empty-u spacer readout on Y(h) is
+ a_0(Γ_r h) (Γ_r = Σ_{i<r} K^i L^{r−i}), not a_0(h); (b) the c-direction. Other prefix moves (1^k u) change the middle to T0^kT1^r,
+ suffix moves give nothing new (trailing zeros free; u1^k re-merges into the spacer). Not done.
