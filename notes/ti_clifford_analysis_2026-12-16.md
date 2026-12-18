@@ -4449,3 +4449,5 @@ the finitely many explicit exceptions where the window/Frobenius bookkeeping deg
 states with N(C0, C1) ≡ 0 mod the relevant power of y.
 This replaces the unproved cyclicity statement by (i) a triangularity check of explicit binomial/Lucas weights and (ii) an elementary
 norm inequality. Next: verify triangularity of γ_{a,j} and test the bound numerically.
+§139 sanity (cmarg/liou.py): A = 1+y+y⁴ (span τ = 10), window D = 6, 3000 random nonzero (C0, C1): max ord_y(C0u + C1) = 8, below the
+proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + small). The norm argument is consistent with the data.
