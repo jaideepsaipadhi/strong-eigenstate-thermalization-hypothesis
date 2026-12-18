@@ -5090,3 +5090,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  This is a concrete, uniform-looking object: words whose operator has a 1-dim recurrent part. Next: characterize rank-1-recurrent words
  via the K/L block form (the recurrent part of a word lives where all its K-steps act bijectively and L-steps have collapsed to constants)
  and compute their φ_w explicitly; then show {φ_w} plus a few rank-2/3 terms span. Uniform proof still open.
+§139.62 Explicit collapse algebra: E0, E1 and the alternating loop on F
+ Block form gives T1^R = [[K^R, Γ],[0, L^R]], T0^R = [[L^R, 0],[Γ, K^R]] with the SAME Γ := Σ_{i<R} K^i L^{R−i}. With K^R = I (§139.51) and
+ L^j = a_0(·)·1 for j ≥ m0:
+   Γ h = R' h + a_0(h)·κ,   R' := Σ_{j=1}^{m0−1} K^{−j} L^j,   κ := Σ_{i=0}^{R−m0} K^i 1.
+   E0(f,g) = (a_0(f)·1, Γf + g),   E1(f,g) = (f + Γg, a_0(g)·1).
+ Alternating loop (word 0^R 1^R, restricted to F = Im E0 ∋ (c·1, h)):  E0E1(c·1, h) = (c'·1, h') with
+   c' = c + a_0(Γh) = c + a_0(R'h) + a_0(h)a_0(κ),   h' = c·Γ1 + Γ²h + a_0(h)·1.
+ So the recurrent (idempotent) parts of collapse-words are governed by the single operator Γ on W (equivalently R' and the vector κ).
+ Rank-1/low-rank idempotents arise when Γ² has small recurrent part. Next: show R' is nilpotent on ker a_0 (L lowers L-height; check
+ that K^{−j} does not undo it) ⇒ Γ restricted to ker a_0 is nilpotent ⇒ (E0E1)^ω has rank ≤ 2 explicitly, giving explicit idempotents
+ and φ's; then build enough such words (with short insertions between collapses) to span.
