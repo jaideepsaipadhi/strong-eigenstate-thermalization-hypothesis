@@ -5186,3 +5186,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Note P = y²A(y²) + y³ + 1 = E(y)² + y³ with E(z) := zA(z) + 1 (char 2), so (b) asks for infinitely many irreducible E² + y³ of
  degree 2^k over F2 — existence examples at degrees 8, 16 (§135(a)); a proof needs an irreducibility-with-prescribed-odd-part result
  (odd part of P is exactly y³). This is now the precise number-theoretic input C8 needs on this route.
+§139.72 Literature check for (b): prescribing all odd coefficients is beyond current technology
+ (b) asks for infinitely many irreducible P = E(y)² + y³ over F2 of degree 2^k, i.e. irreducible polynomials with ALL odd-index coefficients
+ prescribed (odd part exactly y³) — about n/2 prescribed coefficients over q = 2. State of the art (Ha; Pollack; Granger arXiv:1610.06878;
+ Tuxanidy–Wang arXiv:1605.00351): r ≤ (1/4 − ε)n prescribed coefficients for q large, r ≤ δn for some small δ for all q; Granger quotes
+ Panario that arbitrary prescribed coefficients are "completely out of reach". So the uniserial route (§139.71) trades the K-orbit step for
+ an open problem in the theory of irreducible polynomials. Not a viable unconditional route.
+ Assessment of C8 after §139: everything is proved uniformly EXCEPT one normal-basis-type statement (the K-orbits of the explicit
+ functionals {λ e_N} cover F mod Z). Each attempted uniform route lands on Frobenius-orbit arithmetic of y²τ: either member-specific
+ (general factorization) or an open irreducibility problem (2-power irreducible subfamily). Per-member certification is exact and fast.
