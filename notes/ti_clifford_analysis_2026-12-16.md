@@ -5656,3 +5656,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  every member has some N ≤ 3 with a nonzero readout on each factor, but the N-patterns are irregular (no common N, no clean period in N),
  consistent with §139.112 (no universal finite N-list). The proof must therefore evaluate λe_N Y(h_F) structurally: the next step is the
  Fitting part of Ĝ_N on the explicit input (Lh_F, 0), where L h_F ↔ C(y·dlog F) + s·dlog F (§139.112).
+§139.126 The N ≡ 0 readout: exact reduced model, and it is blind to every dlog vector
+ For N ≡ 0 mod the period with N ≥ m0, T0^N = E0 = [[π,0],[Γ,I]]. Writing x := Γf + g, c := a_0(f), the map T1E0 descends to F2 × W:
+    Φ(c, x) = ( c + x_0 ,  c·Γκ1 + KΓx + x_0·1 ),   κ1 = K·1 = A + y^{−1},   readout = c,   input Y(h) ↦ (0, h).
+ (Derivation: E0(f,g) = (πf, x); T1(πf, x) = (cκ1 + Lx, Lx); then x' = cΓκ1 + (Γ+I)Lx and (Γ+I)L = KΓ + π by (*).)
+ phiE0.py: λ(T1E0)^ω Y(e_i) = Fitting readout of Φ on (0, e_i) for every basis vector, 6/6 members, 0 mismatches.
+ e0F.py (14 members, all factors): λ(T1E0)^ω Y(h_F) = 0 for EVERY irreducible factor F. So, like N = 0, the N ≡ 0 readouts see only
+ the dy/y (τ) coordinate. Consequence for task (2): the separating readouts are necessarily those with N ≢ 0 mod the period, i.e. with
+ K^N ≠ I. The separation of the h_F is carried by the K^N twist (T0^N = [[L^N,0],[Γ_N,K^N]]), not by the idempotent parts.
+ Next: the same reduction for general N: x := Γ_N f + K^N g gives Φ_N(c,x) = (c + x_0, cΓ_Nκ1 + (Γ_N + K^N)Lx·?), to be derived from
+ (*)_N : KΓ_N + Γ_N L relations; then evaluate on (0, h_F) where K^N acts on the non-fixed Fitting part.
