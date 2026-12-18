@@ -5358,3 +5358,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Σ sizes·x = n has not been hit (weights move in steps of the coset sizes 10, 5, 2, 1). This strongly suggests k = 10 split members of
  degree ≈ 150–200 exist; an exact hit needs a smarter local search (flip small sets of free variables around a low-weight base solution
  to adjust the weight by the needed amount). Not a negative result.
+§139.92 k = 10 still unresolved; both solvers validated on the known k = 9 instance
+ c/anneal.c: simulated annealing over the nullspace coordinates (exact affine parametrisation) targeting weighted weight = n.
+ Validation: on k = 9, n = 112 both anneal.c and isd.c find the known split member within seconds.
+ k = 10, n ∈ {150,…,224}: no exact hit from either (nullity 20–46; nullspace generators are dense, so single moves change the weight by
+ ≈ 100 and the landscape is rough). Status: k = 10 split members of degree 150–238 are neither found nor excluded; the evidence (low-weight
+ solutions at 156–200) is suggestive only. The growth record for (i) remains k = 7, 8, 9 → 22, 46, 112.
