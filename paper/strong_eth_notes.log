@@ -496,23 +496,24 @@ ML/cmm/m/it/10.95 v$\OT1/cmr/m/n/10.95 , if $\OML/cmm/m/it/10.95 M[]v \OMS/cmsy
 [13] [14]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 512.
+(hyperref)                removing `math shift' on input line 516.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 512.
+(hyperref)                removing `superscript' on input line 516.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 512.
+(hyperref)                removing `math shift' on input line 516.
 
 [15] [16] [17
 pdfTeX warning (ext4): destination with the same identifier (name{cite.KR}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.572 \end{document}
-                    ] [18] (./strong_eth_notes.aux)
+l.573 \bibitem{BC}
+                   J.~Bourgain and M.-C.~Chang, A Gauss sum estimate in arbi...
+] [18] (./strong_eth_notes.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -525,8 +526,8 @@ Package rerunfilecheck Info: File `strong_eth_notes.out' has not changed.
 (rerunfilecheck)             Checksum: 0C6B5A408190BD6FBB034382BD321B5F;2550.
  ) 
 Here is how much of TeX's memory you used:
- 11426 strings out of 476106
- 172260 string characters out of 5793933
+ 11427 strings out of 476106
+ 172272 string characters out of 5793933
  1948975 words of memory out of 5000000
  33033 multiletter control sequences out of 15000+600000
  567684 words of font info for 72 fonts, out of 8000000 for 9000
@@ -553,10 +554,10 @@ mf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist
 public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
 msfonts/symbols/msbm10.pfb>
-Output written on strong_eth_notes.pdf (18 pages, 448563 bytes).
+Output written on strong_eth_notes.pdf (18 pages, 449426 bytes).
 PDF statistics:
- 534 PDF objects out of 1000 (max. 8388607)
- 417 compressed objects within 5 object streams
- 107 named destinations out of 1000 (max. 500000)
+ 535 PDF objects out of 1000 (max. 8388607)
+ 418 compressed objects within 5 object streams
+ 108 named destinations out of 1000 (max. 500000)
  110 words of extra memory for PDF output out of 10000 (max. 10000000)
 
