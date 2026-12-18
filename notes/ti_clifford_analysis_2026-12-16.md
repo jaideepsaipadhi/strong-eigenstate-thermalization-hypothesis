@@ -5457,3 +5457,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Remaining closed-form tasks on the 2-power subfamily: (1) λE1·Y(τ + y) = 1 for every member (E1 = T1^ω; readout of T1^R on Y(τ+y) =
  a_0-moments of s := Λ(τ+y) = A(y) + y^{−1} under the K/L words — a single explicit sum); (2) identify h₁ (dlog of the quadratic factor
  y²+y+1, up to the K-fixed span) and one N with λe_N·Y(h₁) = 1. Both are explicit finite computations in K, L on low-degree inputs.
+§139.102 Task (1): λE1·Y(τ + y) = 1 holds on EVERY member tested (25/25 random), with a reduction to orbit sums
+ e1tau.py: random A (deg A 3–14, A_0 = 1): λ·T1^ω·Y(τ + y) = 1 in all 25 cases — not special to 2-power members.
+ Reduction (3-state automaton, all members): T1Y(h) = Δ(Lh), T1Δ(x) = Δ(Lx) + X(Kx), T1X(x) = X(Kx). With h = τ + y, s := Lh = A(y) + y^{−1}
+ (a_0(s) = A_0 = 1), R a multiple of p ≥ ν, K^R = I:
+   λT1^R Y(h) = a_0(L^{R−1}s) + Σ_{i=1}^{R−1} a_0(K^i L^{R−1−i} s) = 1 + Σ_{i=1}^{R−m0} a_0(K^i·1) + Σ_{j=0}^{m0−2} a_0(K^{−1−j} L^j s).
+ So task (1) ⟺ Σ_{i=1}^{R−m0} a_0(K^i 1) + Σ_{j=0}^{m0−2} a_0(K^{−1−j}L^j s) = 0. Known: Σ_{i=0}^{R−1} K^i 1 = 0 (from Γ1 = 0, §139.63); and
+ (*) KΓ + ΓL = L + π applied to the K-fixed h gives KΓh + Γs = s + 1. Closing (1) = combining these into the needed a_0-identity. In progress.
