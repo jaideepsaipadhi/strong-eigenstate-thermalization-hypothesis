@@ -4539,3 +4539,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Order of D = order of Frobenius on the roots of τ (lcm of factor degrees) × unipotent part — even orders observed are explained.
  Consequence: (N2) is a THEOREM for the whole family; it is the log-differential Cartier structure of the τ'=1 choice.
  Remaining for (P1): turn D invertible + the cyclic structure into "u·ū readouts span" (§139.3–139.4 certified on six members).
+§139.9 The unobservable subspace is exactly Z = span{(y,0), (0,y)}
+ Computed kernel of all observable functionals on E = W²: 2-dim, = span{(y,0),(0,y)} on A={0,2,8},{0,4,6},{0,2,8,12}
+ (dim O = dim E − 2 on all five members of §139.6).
+ Proof that Z is invariant and invisible (all members): Λ(y) = 0 and Λ(τy) = y (τy = yA(y²) + y² + y^{-1}, even part y²). So
+   T0(y,0) = 0, T0(0,y) = (0,y), T1(y,0) = (y,0), T1(0,y) = 0, and [y^0] of f ∈ {0, y} is 0. ∎  (These are the two residue bits of §136.3.)
+ Hence the full target is now a single explicit statement on the (4degA+4)-dim quotient W²/Z:
+   (P1)+(observability):  the functionals v ↦ [y^0] first-comp of P_{u ū} v, u ∈ {0,1}*, separate W²/Z.
+ Everything is explicit: W = span{y^{−2..2degA}}, T0 = Λ∘[[1,0],[1,τ]], T1 = Λ∘[[τ,1],[0,1]], T0+T1 invertible (§139.8).
