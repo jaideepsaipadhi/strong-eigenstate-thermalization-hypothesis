@@ -4893,3 +4893,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  zeros are free (the starting dual state (1,0) is T0*-fixed) but inserting into the LEADING zero-run has h = 0 and changes nothing;
  interior runs must be created inside the word — e.g. by using words of the form w1·0^{ν+?}·w2, at the cost of the readout span
  (check that words with a guaranteed interior run still span — next computation).
+§139.40 (P1) at ADMISSIBLE L, exactly — no lift needed; and a correction to §139.3–139.4
+ Pump readouts at admissible L (multiple of p = lcm periods, L ≥ ν + digits) are λ∘P_w for w = MSB-first (a−1)(2^L−a) = u'·ū'.
+ In primal order (first-applied first) the MSB is applied LAST, and λ∘T0 = λ (a_0(Lf) = a_0(f)), so trailing zeros are free.
+ Taking u' = 0^{L−ℓ}u0 gives the primal word  v0 · 1^{L−ℓ} · v̄0 (· free zeros), v0 := ū0 reversed. On runs ≥ ν, T1^{L−ℓ} = T1^{r}
+ with r ≥ ν, r ≡ −ℓ (mod p) (L ≡ 0 mod p). So for every large admissible L the pump readouts INCLUDE  λ∘P_{v0 · 1^r · v̄0}, all v0.
+ Exact spans (pumpL.py):  {0,2,8} (p=10): full 20 at |v0| ≤ 7;  {0,2,8,14} (p=30): full 32 at |v0| ≤ 6;
+   {0,2,10} (p=20): full 24 at |v0| ≤ 7;  {0,4,6,12} (p=12): full 28 at |v0| ≤ 6.   (assert λT0 = λ checked.)
+ Together with observability (§139.36: all-word span = 4degA+4), this CERTIFIES (P1) at genuine pump times on these 4 members.
+ CORRECTION: the §139.3–139.4 "u·ū with |u| ≤ 5" certificates used inadmissible short L; they are superseded by this.
+ For a uniform proof: show span{λP_{v0 1^r v̄0}} = all-word span for every member — the 1^r spacer is K-heavy (T1 = [[K,L],[0,L]]),
+ so by the 3-state automaton T1^r X(h) = X(K^r h), T1^r Δ(h) = Δ(L^r h) + Σ X(K^i L^{r−i} h): with r ≥ ν the Δ-part collapses to a_0·1.
+ Next: use this collapse + diagonal splitting to prove the spacer words span.
