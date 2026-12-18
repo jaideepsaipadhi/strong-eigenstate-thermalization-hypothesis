@@ -5777,3 +5777,18 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  The gap stays: a closed form for λe_N Y(g) at some N with K^{N+1} ≠ I. The cleanest candidate is N+1 ≡ 1 mod R (K^{N+1} = K), where
  (*) gives K^sΓ = ΓL^s + Σ_{i<s}K^i(L+π)L^{s−1−i}, i.e. on x_0 = 0 the core is x ↦ ΓLx + Lx — but that N is ≡ 0 mod R and is blind (§139.126).
  Next candidates: N+1 ≡ 2, 3 mod R (K^{N+1} = K², K³), where the core is ΓL^s + Γ_s with s small and a_0Γ_s is explicit via §139.124.
+§140.0 Item 3 (robust all-observable strong ETH around a TI centre): the Clifford version is ALREADY IMPOSSIBLE (our C6)
+ Target: a TI QCA Φ on Z such that every finite Pauli has arbitrarily large anticommuting cliques (⇒ uniquely ergodic, weakly
+ mixing in norm ⇒ via the light-cone perturbation argument of 067cc7a, (O,ε)-strong ETH on an L-independent open ball, for ALL
+ local O, on every large ring).
+ Obstruction (clifford_strong_eth_program.md, C6 steps 1–3, proved, infinite-chain version): for every TI Clifford QCA on qubits
+ there are J ≥ 1 and a local v (≤ dim C + 1 cells, Chevalley–Warning on the Cartier core) whose U^{p}-orbit commutes, p = 2^J:
+ c_v(pk) = 0 for all k. Then any anticommuting clique {t_i} has pairwise differences ≢ 0 mod p, so it has ≤ p elements (pigeonhole
+ on residues). So the clique criterion FAILS for every TI Clifford QCA on qubits; moreover (independence bound) the Cesàro average
+ of P_v has norm ≥ 1/p on the infinite chain: no TI Clifford QCA on qubits is uniquely ergodic. (Consistent with: Sp(2) det 1
+ isotropic pairs; Margolus X_jX_{j+1}; C8 windows finite and sharp on dyadic rings.)
+ Consequences: (i) a TI centre for item 3 must be non-Clifford (or a qudit Clifford, where the analogous Chevalley–Warning /
+ Frobenius argument in char p is expected to give the same obstruction on p-power scales — to check); (ii) the theorem
+ "no TI Clifford QCA on qubits is uniquely ergodic (or even has uniform cliques for all Paulis)" is itself a clean, citable no-go.
+ For a non-Clifford TI centre the clique mechanism is unavailable and the needed input is norm-uniform weak mixing of a TI
+ QCA — which is exactly the kicked-Ising "wall" (STATUS.md). That is the real open problem behind item 3.
