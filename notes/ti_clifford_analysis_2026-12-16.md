@@ -5540,3 +5540,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Useful formulation: on K-fixed h, the N = 0 readout is ψ(h) = a_0(Γh). In the differential model, with τ = y + s² (s = A + y^{−1}) and ω_F := dlog F
  (Cartier-fixed), L acts on h_F dy/y = τ·ω_F as C((y + s²)ω_F) = C(yω_F) + s·ω_F — so the readouts of K-fixed vectors are Cartier iterates of
  y·dlog F, a residue-computable object at the roots of F and at 0, ∞. Next: compute ψ(h_F) = a_0(Γh_F) via this Cartier formula.
+§139.113 Structure of ψ := a_0∘Γ on K-fixed vectors: it is the "dy/y-coordinate" (residue at 0/∞)
+ K-fixed vectors (§139.24): h_F := (P/F)F'/y ↔ dlog F (one per irreducible factor F of P = y²τ) and τ ↔ dy/y; Σ_F h_F = y (§139.25).
+ psiF.py (27 factors over 10 random members): ψ(h_F) = a_0(Γh_F) = 0 for EVERY factor F (while a_0(h_F) = F_1 varies), and ψ(τ + y) = 1 (§139.102),
+ ψ(y) = 0 ⇒ ψ(τ) = 1. So on the K-fixed space ψ is exactly the coefficient of the dy/y basis vector τ:
+     ψ(c·τ + Σ_F c_F h_F) = c.
+ This is the shape of a residue identity: Γ built from Cartier operators; dlog F has residues only at roots of F, dy/y only at 0 and ∞; a_0 is a
+ residue at 0. Conjecture (residue form): ψ(h) = Res_{y=0}(ω_h) for the log form ω_h = h dy/(yτ) — which is 0 for dlog F and 1 for dy/y.
+ If proved, task (1) follows (ψ(τ + y) = ψ(τ) = 1). Task (2) then needs further readouts (N ≥ 1) that separate the h_F among themselves (mod Σh_F = y).
