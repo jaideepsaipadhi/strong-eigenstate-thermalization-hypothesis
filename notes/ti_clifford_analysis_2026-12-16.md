@@ -4928,3 +4928,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  T1^s collapses g to a_0(g)·1, so only the f-component (dim W, minus y, plus the a_0(g) bit) is visible. Subfamily y = ∅ (spacer,
  x 1^s x̄) is full (§139.40). So the information-carrying mechanism is the spacer BETWEEN v0 and v̄0, not before them; the uniform proof
  must exploit that the spacer collapse happens mid-word, after P_{v0} has mixed f and g.
+§139.44 Middle-operator recursion for spacer readouts (setup for a uniform (P1) induction)
+ Generalize: F^M_u(v) := ρ'(P_u M P_u v) with ρ' = λ∘J. Genuine spacer readouts: M = C_ℓ := T0^{r(ℓ)} J, ℓ = |u| (since λP_ū = ρ'P_u J… ).
+ Outer-letter recursion (x applied first, u = x·u1):  F^M_{x u1}(v) = F^{T_x M}_{u1}(T_x v).
+ So peeling the outer letter moves T_x INTO the middle (left-multiplied) and applies T_x to the input. The middles reached from C_ℓ by
+ peeling are T_{x_k}…T_{x_1} C_ℓ = P_{x̄...}-type products, i.e. 𝓜 = {P_s · T0^{r} J : |s| + r ≡ 0 mod p, r ≥ m0}: the middle carries
+ the residue constraint. Induction target: Inv(k) := {(v, middles)} pairs invisible at outer depth k; the base k = 0 is the statement
+ "ρ'(M v) = 0 ∀ M ∈ 𝓜 ⇒ …", which reads ρ'∘P_s∘T0^r∘J — all-word-type readouts of J v through T0^r. Since T0^r J v keeps
+ (a_0(·), Γ'f + K^r g)-information only, depth 0 sees ≤ dim W + 1 directions; each outer layer adds information. Formalizing the gain
+ per layer (an analogue of the nilpotent/injective step) is the open core of uniform (P1).
