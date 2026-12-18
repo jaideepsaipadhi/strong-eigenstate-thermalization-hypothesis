@@ -4988,3 +4988,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  This is the standard Kronecker linearization of quadratic readouts; it turns the non-stable pump family into a stable observability
  problem, so the §139.36 nilpotent+injective template applies on V*⊗V (with the X/Y/Δ pieces tensored: 3×3 piece types).
  Next: work out A_0, A_1 on the 3×3 piece types and run the template.
+§139.51 Verified the idempotent-middle assumptions; tensor template status
+ chkXi.py (exact): for R = least multiple of p ≥ ν: E1 = T1^R idempotent, K^R = I on W, and E1's second component is exactly a_0(g)·1
+ (second row-block = e_0 e_0^T, no f-dependence) on {0,2,8} (p=10), {0,2,8,14} (p=30), {0,4,6,12} (p=12). So Ξ = J E1 :
+ (f,g) ↦ (a_0(g)·1, f + Γg) and the linearization S_u(v) = Ξ̂(A_u(ρ'⊗v)) of §139.50 rest on checked facts.
+ Template on V*⊗V: the pump-invisible tensors along the diagonal orbit {(ρ'P_u) ⊗ (P_u v)}. The §139.36 argument needs an operator
+ under which ρ'⊗N_P's tensor closure is stable and which is nilpotent+injective mod ρ'⊗Z; A_0^m gives the T0-stability (§139.46) but on
+ tensors it acts on BOTH factors (ρ'T0^m ⊗ T0^m v), and ρ'∘T0^m (f,g) = a_0(Γ'_m f + K^m g) ≠ ρ' — the left factor drifts. The
+ missing ingredient: a dual observability statement for the left factor (the dual orbit {ρ'P_u} spans V*/Z^⊥ — true by §139.36 applied
+ to ρ' via J) combined with a "rank-one separation" lemma: if Ξ̂(α_u ⊗ β_u) = 0 along a monoid orbit whose left factors span, then
+ β ∈ Z. Not yet proved; this is the honest frontier of uniform (P1).
