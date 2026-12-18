@@ -5225,3 +5225,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  to boundary data and become local in A. Result (tracelocal.py): over F2 these period sums vanish identically on short-string states for
  {0,2,8} (rank 0) — periods are even, so orbit sums cancel — and the comparison is meaningless/non-local for others. Over F2 averaging over
  an even-length orbit kills the signal; partial (sub-orbit) sums reintroduce the factorization dependence. Route closed.
+§139.77 Family redesign with CONTROLLED Frobenius orbits: split members P | y^{2^k−1} + 1
+ Any squarefree P with P(0) = 1 and odd part exactly y³ is y²τ for a valid member (τ = P/y², a = A(y²) from the even part, b = y + y^{−2};
+ τ' = 1 holds automatically). Choose P to divide y^{2^k−1} + 1: then all roots lie in F_{2^k}, every Frobenius orbit has length dividing k,
+ and K (Cartier on log forms) has order dividing k on the residue part — the orbit structure is known by construction.
+ split_family.py (partial search, subsets of the factors of y^{2^k−1}+1 with odd part y³):
+   k=3: deg 4, 3;  k=4: deg 6, 4, 3;  k=5: deg 6;  k=6: deg 18 (6+6+6), 14, 12, 10, 8, 6;  k=7: deg 22 (1+7+7+7), 14, 8.
+ Such members exist with growing degree. Open for this route: (i) prove existence of split members with deg P → ∞ (an odd-part condition on
+ sub-products of the cyclotomic factorization of y^{2^k−1}+1 — a linear-algebra/character-sum count over subsets, plausibly provable since
+ there are 2^{#factors} ≈ 2^{2^k/k} subsets vs 2^{k−1}·… constraints); (ii) with orbit lengths | k, the normal-basis step of §139.70 becomes a
+ statement inside F_{2^k}[σ]/(σ^k − 1) acting on a module of dimension ≈ deg P — small cyclic group, explicit idempotents. Next: (ii) on the
+ k = 6 (deg 18) and k = 7 (deg 22) members, then (i).
