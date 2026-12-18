@@ -4547,3 +4547,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Hence the full target is now a single explicit statement on the (4degA+4)-dim quotient W²/Z:
    (P1)+(observability):  the functionals v ↦ [y^0] first-comp of P_{u ū} v, u ∈ {0,1}*, separate W²/Z.
  Everything is explicit: W = span{y^{−2..2degA}}, T0 = Λ∘[[1,0],[1,τ]], T1 = Λ∘[[τ,1],[0,1]], T0+T1 invertible (§139.8).
+§139.10 Residue coordinates; cyclicity under T0+T1 alone is FALSE
+ Residue coordinates on W: with P := y²τ (polynomial, P(0)=1, P' = y²·τ' = y²), ω_h = h dy/(yτ) = yh/P dy has
+   Res_{y=r} ω_h = r·h(r)/P'(r) = h(r)/r   for each root r of τ,   plus the residue at 0 (fixed by Σ Res = 0 with ∞).
+ So h ↦ (h(r)/r)_r is the coordinate in which K = Λ∘τ is a Frobenius-semilinear permutation (Cartier on log forms).
+ Kill: is λ cyclic for D* alone? dim span{λ D^n} vs observables: 17/20, 12/16, 8/12, 19/24, 20/28 (A = {0,2,8},{0,4,6},{0,2,4},
+ {0,2,10},{0,2,8,12}). No — D alone sees a proper subspace; the separation needs genuinely two-generator words. (Consistent with
+ D being "residue-permutation", which cannot see the Λ-off-diagonal coupling to the 0/∞ part.)
