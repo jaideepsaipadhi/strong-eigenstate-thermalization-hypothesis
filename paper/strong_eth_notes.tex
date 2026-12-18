@@ -44,7 +44,7 @@ We collect several results on strong eigenstate thermalization (every eigenvecto
 
 Let $U$ be a unitary on a finite chain of qubits and let $O$ be a local observable. The strong eigenstate thermalization hypothesis asks that every eigenvector $\psi$ of $U$, in every eigenbasis, satisfy $\braket{\psi|O|\psi}\approx\tau(O)$, where $\tau$ is the normalized trace, with an error that tends to zero as the chain grows. For natural translation-invariant models this is open. Unconditional results are known only for circuits whose gates depend on the system size, such as Tsuji's Singer-cycle circuits \cite{Tsuji}, or that are not translation-invariant.
 
-Our main result is negative. The self-dual kicked Ising chain is a standard example of a maximally chaotic local circuit, and it is widely expected to satisfy strong ETH. We show that it does not. Rigorous counterexamples to the Floquet version of ETH were known before, but for drives designed to host them: Sugiura, Kuwahara and Saito gave exact scar states for driven Hamiltonians of PXP type \cite{SKS}, Mizuta, Takasan and Kawakami for two-step drives with Rydberg blockade \cite{MTK}, and Logari\'c, Dooley, Pappalardi and Goold embedded scars into dual-unitary circuits by construction \cite{LDPG}. Here no engineering is involved: the non-thermal eigenvectors belong to a textbook model and to every circuit built from a CZ layer and a layer of identical single-qubit gates.
+Our main result is negative. The self-dual kicked Ising chain is a standard example of a maximally chaotic local circuit, and it is widely expected to satisfy strong ETH. We show that it does not. For Hamiltonians, Shiraishi and Mori constructed translation-invariant local Hamiltonians without local conserved quantities that violate ETH by embedding target states \cite{ShiraishiMori} (see \cite{MMSR} for a discussion of the block structure such embeddings create). Rigorous counterexamples to the Floquet version of ETH were also known, again for drives designed to host them: Sugiura, Kuwahara and Saito gave exact scar states for driven Hamiltonians of PXP type \cite{SKS}, Mizuta, Takasan and Kawakami for two-step drives with Rydberg blockade \cite{MTK}, and Logari\'c, Dooley, Pappalardi and Goold embedded scars into dual-unitary circuits by construction \cite{LDPG}. Here no engineering is involved: the non-thermal eigenvectors belong to a textbook model and to every circuit built from a CZ layer and a layer of identical single-qubit gates.
 
 \begin{theorem*}[a strict counterexample; Theorem~\ref{thm:certified}]
 There is an explicit translation-invariant (under shifts by two sites) local Floquet circuit of qubits on rings of every even length $L\ge4$, built from a CZ-type Ising layer and single-qubit gates, with the following property: for every $L$ it has a simple eigenvalue whose eigenvector, a product of two-site blocks, has $|\braket{Z_0}|=\sqrt7/4\approx0.661$ and $\braket{Z_0Z_1}=-7/16$, while the infinite-temperature values are $0$. Since the eigenvalue is simple, this eigenvector belongs to every eigenbasis, so strong ETH fails for this circuit for a single-site observable in its strictest form. Numerically the circuit is chaotic: the mean ratio of consecutive gaps in its momentum sectors is $0.515$--$0.537$ at $L=10$, and it has no local conserved quantities: on the ring with $L=8$, no nonzero operator $\sum_m\tau^{2m}(q)$ with $q$ supported on at most $4$ consecutive sites commutes with the two-step Floquet operator (the smallest singular value of the corresponding linear map is $15.4$).
@@ -396,6 +396,33 @@ In brickwork language a dimer scar is a closed orbit of product states under the
 \caption{Bond expectations in a joint eigenbasis of $U_{b,h}$ and the shift (chosen within degenerate eigenspaces to diagonalize the observable), $L=10$. Left: self-dual point, $\braket{X_0X_1}$, with the guaranteed value $\frac12\cos(0.74)\approx0.37$. Right: $b=0.3$, $\braket{Z_0Z_1}$, guaranteed $0.890$. The circled points are the dimer eigenvectors.}\label{fig:scar}
 \end{figure}
 
+\subsection{Every two-qubit gate, every lattice}
+The mechanism of this section needs only that the scar become a product state midway through each layer of two-qubit gates. This can be arranged for every two-qubit gate on every lattice, at the price of choosing the single-qubit gates in terms of the two-qubit gate.
+
+\begin{lemma}\label{lem:schmidt}
+Let $G$ be a two-qubit unitary. For every product vector $v$ there is a product vector $w$ such that $Gv$ and $G^{*}w$ have the same Schmidt coefficients, hence $Gv=(s\otimes s')G^{*}w$ for some single-qubit unitaries $s,s'$. Moreover $Gv$ is not maximally entangled for some product $v$.
+\end{lemma}
+
+\begin{proof}
+Write $G=(A\otimes B)\,e^{i(c_1XX+c_2YY+c_3ZZ)}(C\otimes D)$ (canonical decomposition). Since $XX$, $YY$, $ZZ$ are real matrices, complex conjugation $\kappa$ satisfies $\kappa\, e^{i c\cdot\sigma\sigma}\kappa=e^{-ic\cdot\sigma\sigma}$ and preserves Schmidt coefficients. With $w:=(A\otimes B)\,\kappa\big((C\otimes D)v\big)$, $G^{*}w=(C^{*}\otimes D^{*})e^{-ic\cdot\sigma\sigma}\kappa\big((C\otimes D)v\big)=(C^{*}\otimes D^{*})\kappa\big(e^{ic\cdot\sigma\sigma}(C\otimes D)v\big)$, which has the Schmidt coefficients of $Gv$. Two vectors with the same Schmidt coefficients are related by a product of single-qubit unitaries. Finally, product vectors form a real $4$-dimensional submanifold of $\mathbb{CP}^3$ and maximally entangled vectors a real $3$-dimensional one, so the injective image of the former under $G$ is not contained in the latter.
+\end{proof}
+
+\begin{theorem}\label{thm:anygate}
+Let $\Lambda$ be a finite graph whose edges are partitioned into perfect matchings $M_1,\dots,M_r$ (for example, a torus $\prod_i\Z/L_i$ with all $L_i$ even and the $2d$ matchings of bonds of each direction and parity), and let $G$ be any two-qubit unitary. There are single-qubit layers $S_1,\dots,S_{2r}$, which can be chosen invariant under the translations preserving every $M_i$ when $\Lambda$ is a torus, and product vectors $p,q$, such that $\Psi:=\bigotimes_{e\in M_1}G^{*}(p\otimes q)$ is an eigenvector of the Floquet operator
+\[
+U:=S_{2r}\,G_{M_1}\,S_{2r-1}\,G_{M_r}\,S_{2r-2}\,G_{M_r}\cdots S_3\,G_{M_2}\,S_2\,G_{M_2}\,S_1\,G_{M_1},
+\]
+where $G_M$ applies $G$ on every edge of $M$. Every site has a reduced state with Bloch vector of length at least some $r_0>0$ depending only on $G,p,q$, so some single-site Pauli operator has $|\braket{\Psi|\sigma_j|\Psi}|\ge r_0/\sqrt3$, while its infinite-temperature value is $0$.
+\end{theorem}
+
+\begin{proof}
+Choose $p,q$ by Lemma~\ref{lem:schmidt} so that $G^{*}(p\otimes q)$ is not maximally entangled (apply the lemma to $G^{*}$). Then $G_{M_1}\Psi$ is the product vector $\bigotimes(p\otimes q)$. Let $S_1$ be arbitrary. On each edge of $M_2$ the vector is now $G v$ for a product $v$; by Lemma~\ref{lem:schmidt} choose $S_2$ on that edge with $S_2Gv=G^{*}w$, so $G_{M_2}S_2G_{M_2}S_1G_{M_1}\Psi$ is again a product vector. Repeat through $M_3,\dots,M_r$. For the last stage, a product vector $u$ on the edges of $M_1$ must be mapped by $S_{2r-1}$ to a product $x$ with $Gx$ having the Schmidt coefficients of $G^{*}(p\otimes q)$; such $x$ exists by Lemma~\ref{lem:schmidt} applied to $G^{*}$, and single-qubit unitaries map $u$ to $x$ factorwise. Finally $S_{2r}$ maps $Gx$ to $G^{*}(p\otimes q)$. So $U\Psi$ is a phase times $\Psi$. On a torus all choices depend only on the edge class, so the layers are translation invariant. The single-site reduced state of a non-maximally entangled two-qubit pure state has a Bloch vector of positive length.
+\end{proof}
+
+\begin{remark}
+Adding the rotation layers of Theorem~\ref{thm:nondeg} at the product stages, the proof of Theorem~\ref{thm:simple} applies verbatim: for all rotation angles outside a countable set the eigenvalue of $\Psi$ is simple for every system size, so $\Psi$ belongs to every eigenbasis. Numerically the rotations are not even needed: for a Haar-random $G$ on rings of $L=8,10$ sites, with $S_1$ Haar-random, the eigenvalue of $\Psi$ is simple, the single-site Bloch length is $0.96$, and the mean gap ratio in the sectors of the shift by two sites is $0.56$--$0.63$, the value for circular unitary random matrices. These circuits are adapted to their scar through the single-qubit layers, as in \cite{ShiraishiMori}; their interest is that no two-qubit gate and no lattice is immune.
+\end{remark}
+
 \section{What does thermalize: light-cone rays}\label{sec:rays}
 
 The scar of Section~\ref{sec:scar} lives on the bond observables $X_0X_1$ and $X_0Y_1$. The results of this section, due to the second author, show that three other observables are thermal in every joint eigenvector at every field, and give a sharp bound for the magnetization. We work on the quasi-local algebra $\mathcal A$ of the infinite chain with shift $T$ and Floquet automorphism $\tau_h$, given on single sites by
@@ -699,6 +726,8 @@ The proofs in this paper were developed with Claude (Anthropic), a large languag
 \bibitem{GUWZ} J.~G\"utschow, S.~Uphoff, R.~F.~Werner and Z.~Zimbor\'as, Time asymptotics and entanglement generation of Clifford quantum cellular automata, J. Math. Phys. \textbf{51} (2010), 015203.
 \bibitem{KR} A.~Kapustin and D.~Radamovich, Chaos and thermalization in Clifford--Floquet dynamics, arXiv:2601.00511 (2026).
 \bibitem{GZ} S.~Gopalakrishnan and B.~Zakirov, Facilitated quantum cellular automata as simple models with nonthermal eigenstates and dynamics, arXiv:1802.07729 (2018).
+\bibitem{ShiraishiMori} N.~Shiraishi and T.~Mori, Systematic construction of counterexamples to the eigenstate thermalization hypothesis, Phys. Rev. Lett. \textbf{119} (2017), 030601.
+\bibitem{MMSR} R.~Mondaini, K.~Mallayya, L.~F.~Santos and M.~Rigol, Comment on ``Systematic construction of counterexamples to the eigenstate thermalization hypothesis'', Phys. Rev. Lett. \textbf{121} (2018), 038901.
 \bibitem{Weil} A.~Weil, On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. \textbf{34} (1948), 204--207.
 \bibitem{KR} P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribution for the quantization of linear maps of the torus, Duke Math. J. \textbf{103} (2000), 47--77.
 \bibitem{GRS} M.~Z.~Garaev, Z.~Rudnick and I.~E.~Shparlinski, On a family of sparse exponential sums, arXiv:2309.11887 (2023).
