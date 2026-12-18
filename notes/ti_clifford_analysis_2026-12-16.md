@@ -4914,3 +4914,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  the K-weight that the forward pass gives to the f-component along all-T1 stretches — the mechanism by which u·ū-type words recover the
  all-word span. Uniform proof target: show the map v ↦ (F_{v0}(v))_{v0} has kernel Z, mimicking §139.36 (nilpotent + injective on
  the quotient) with the spacer collapse replacing T0^∞. Not yet done.
+§139.42 Spacer-span attempt: no stability, structure recorded
+ N_P := {v : F_{v0}(v) = 0 ∀ v0} is NOT stable under T0, T1: extending v0 → v0x puts x inside (middle M_x = T_{x̄}T1^{r'}T_x with r' shifted)
+ and v0 → xv0 adds an outer pair (T_x first, T_{x̄} last) — neither is a pre-composition of the readout family by a fixed operator.
+ J-form: F_{v0} = ρ'∘P_{v0}∘T0^r∘J∘P_{v0}, ρ' := λ∘J (reads [y^0]g); T0^r (r ≥ m0) = (f,g) ↦ (a_0(f)·1, Γ'_r f + K^r g). So F_{v0} is
+ "quadratic in P_{v0}" with the spacer as a rank-collapsing middle — the same squares structure as §138.1. The §139.36 template needs an
+ operator under which the invisible space is stable; for pump words the natural candidates are the middles M_x, which nest INWARD,
+ so the right induction is on the inner word with the outer word fixed: define N^{(u)} := {v : λ P_{ū} M P_u v = 0 for all middles M
+ in the closure} and induct on |u| from the outside. Not done; (P1) uniform proof remains open; per-member certificates (§139.40) stand.
