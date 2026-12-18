@@ -5121,3 +5121,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  commutation shortcut. Γ² = 0 holds exactly on 3 members but is not yet derived; candidate route: (*) is a Sylvester-type equation
  KΓ + ΓL = L + π with K invertible (finite order) and L nilpotent modulo π — its solution is unique and equals Σ_{i<R}K^iL^{R−i};
  compute Γ² from the Sylvester form using L^{m0} = π and Γπ = 0. Not finished.
+§139.65 Collapse-sandwich idempotents certify on F (the space that actually matters)
+ Correct target: classes are normalized into F = Im E0 (§139.58), dim F = W + 1, and Z ∩ F = ⟨(0, y)⟩, so the certificate needs
+ span{λ∘e|_F} of dimension dim F − 1 (NOT 4degA+4 on all of V — the earlier V-counts were stronger than needed).
+ Family w = 0^R s 1^R t (e = (P_t E1 P_s E0)^ω), coll.py, restricted to F:
+   |s|,|t| ≤ 3:  10/11, 16/17, 14/15, 12/13 (one short) on {0,2,8}, {0,2,8,14}, {0,4,6,12}, {0,2,10};
+   |s|,|t| ≤ 4:  11/11 ({0,2,8}), 13/13 ({0,2,10}) — FULL.
+ So two collapses with short words between them already certify U = Z on F. These idempotents are explicit: on F the map
+ x ↦ P_t E1 P_s x factors through E1, whose image {(F', c·1)} has the rigid form of §139.62, so e and λ∘e are computable in closed
+ form from the short operators P_s, P_t and Γ. Next: write λ∘(P_tE1P_sE0)^ω|_F in closed form and prove the spanning by the
+ §139.16-style descent (the functional now involves a_0∘Γ and short K/L words). Γ² = 0 (§139.63) would simplify this; still unproved.
