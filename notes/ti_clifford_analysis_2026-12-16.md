@@ -4379,3 +4379,12 @@ T1 (multiply by θ). To test next: does such J exist on the stable span (solve J
  the symmetry is the exchange c0 ↔ c1 of the two halves of the norm form q_v = c0 + c1θ.)
  Hence for every member and every word u:  P_ū = J P_u J, and every pump readout is  λ0 ∘ P_ū ∘ P_u = λ0 ∘ (J P_u)²,  λ0∘J = [y^0]g.
  Item (i) of §138.1 is DONE in general. Remaining for (P1): the squares statement.
+§138.3 Pump language = block-sum ≡ 0; a padding argument for (P1) and why it doesn't yet apply
+ Since 2^L ≡ 1 (mod 2^L − 1), m is a multiple of 2^L − 1 iff the sum of its L-bit blocks is ≡ 0 (mod 2^L − 1). So (with the 2^{iL} shifts)
+ the pump words are exactly the block-words whose block-sum vanishes mod 2^L − 1 — a much larger and cleaner language than u·ū.
+ Padding idea: if T0^{p0} and T1^{p1} acted as the identity on the readout-relevant space, then inserting 0^{p0} or 1^{p1} anywhere would
+ leave P_w unchanged while changing the residue by 2^k(2^{p}−1)·(…), reducing the block-sum constraint to one mod 2^{gcd(p0,p1)} − 1;
+ if gcd(p0, p1) = 1 the constraint disappears and (P1) follows.
+ Test (cmarg/per.py, deg-10 member): the eventual image of the descent has dim 22, the observable-functional space dim 20, but T0, T1 are
+ SINGULAR on both (rank 17/22 and 15/20), so they have no periods and the padding argument fails as stated. The nilpotent parts of
+ T0, T1 (rank defect 5) are exactly what a refined argument must handle; on the invertible (Fitting) parts the padding argument works.
