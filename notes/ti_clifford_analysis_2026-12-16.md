@@ -5206,3 +5206,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Next (the real proof step): show these readouts on short-string states are LOCAL — they depend only on boundedly many low-order data of A
  (a lemma of the form: for deg A ≥ D(W), λ(T0^bT1T0^a)^ω x_v depends only on v and the coefficients A_0..A_{c(W)}). Then for each W the
  separation is a finite A-independent check; and an induction in W (or a uniform pattern) gives unbounded windows.
+§139.74 KILL: the locality lemma of §139.73 is false
+ local.py: readout tables [λ(T0^bT1T0^a)^ω x_v] (a, b ≤ 6, strings width W) for members sharing all low coefficients of A but differing in
+ the top term — {0,2,8} vs {0,2,8,14}, {0,2,8,16}; {0,2,10} vs {0,2,10,16}; {0,4,6,12} vs {0,4,6,12,18} — differ in 30–48% of entries
+ (W = 2, 3). Reason: the idempotent power ω is a LONG-time object; (T0^bT1T0^a)^ω runs the K-dynamics around full Frobenius cycles of the
+ roots of τ, so every value is global in A even for short words and short strings. What §139.73 found is a RANK fact (bounded a, b suffice
+ to separate), not a locality of values; it cannot be converted into an A-independent finite check this way.
+ Remaining honest frontier unchanged: a uniform reason why the (global) idempotent readouts separate short-string states.
