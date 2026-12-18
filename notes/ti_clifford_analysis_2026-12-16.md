@@ -4998,3 +4998,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  missing ingredient: a dual observability statement for the left factor (the dual orbit {ρ'P_u} spans V*/Z^⊥ — true by §139.36 applied
  to ρ' via J) combined with a "rank-one separation" lemma: if Ξ̂(α_u ⊗ β_u) = 0 along a monoid orbit whose left factors span, then
  β ∈ Z. Not yet proved; this is the honest frontier of uniform (P1).
+§139.52 Rank-one separation attempt fails to close; WEAKENING: C8 does not need full (P1)
+ Attempt: ψ_u := ρ'P_uΞP_u. Peeling the outer letter (u = x u') gives ψ_{xu'} = λP_{ū'} T_{x̄} E1 P_{u'} T_x: middles evolve as
+ M ↦ T_{x̄} M with T_x on the input, and the middle at inner depth is itself M_{u_i} = P_{ū_i} E1 P_{u_i} — self-similar, no triangular
+ recursion found. Not closed.
+ Weakening (route change): C8 = unbounded certified thermal windows. A window of width W is certified iff no nonzero class of a string
+ of width ≤ W lies in U_pump. Since U_pump ⊇ U_all and U_all ∩ (stable states) = Z with Φ(Z) ⊆ F2 (§139.36, §139.45), it suffices that
+   (P1_W) pump readouts separate, modulo Z, the stable states coming from strings of width ≤ W,
+ with W → ∞ as deg A → ∞ (e.g. W ≥ c·deg A). Short strings give states of bounded Laurent support (span ≤ 3W+2, §134.29), so (P1_W) is a
+ separation statement on a LOW-DEGREE subspace of W² — where the spacer readouts of short v0 already act triangularly in degree?
+ Next: identify the image of width-≤W strings in W² and test whether spacer readouts with |v0| ≤ O(log) separate it uniformly.
