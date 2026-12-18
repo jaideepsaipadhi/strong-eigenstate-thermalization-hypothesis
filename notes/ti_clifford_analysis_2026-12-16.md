@@ -5246,3 +5246,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So the controlled-orbit design gives period exactly 2k (K order | k, doubled by the nilpotent/sign structure), and the certificate works on
  most split members. Next: diagnose the deg-18 failure (all-word idempotents vs single-1; check whether U = Z genuinely fails there), and
  restrict the split family by a simple condition (e.g. A_0 = 1) if needed; then attack existence (i) and a uniform proof inside ⟨σ⟩ ≅ Z/k.
+§139.79 Deg-18 split member is fine: U = Z certified by general idempotents; existence heuristics for split members
+ diag18.py (A exps [10,16], P deg 18, k = 6): all-word rank 36/38 on V (observability ✓), 19 of dim F 20 on F; idempotent readouts over all
+ |w| ≤ 7 reach 19/19 on F ✓. So only the single-1 sub-family is short there; the general idempotent criterion certifies U = Z.
+ All 4 split members tested are now certified. T0+T1 invertible ✓.
+ Existence (i), heuristic: for prime k, y^{2^k−1}+1 = (y+1)·∏ of N = (2^k−2)/k irreducibles of degree k. Products of m of them: ~C(N, m)
+ ≈ 2^{m(k − log2 k − log2 m)} choices vs ≈ mk/2 binary constraints (odd part = y³). Expected count ≫ 1 while log2 m < k/2 − log2 k, i.e.
+ degrees up to ≈ 2^{k/2}: unbounded in k. A proof needs equidistribution of the odd part over sub-products (multiplicative, not linear) —
+ a character-sum statement over F_{2^k}; plausible via Weil bounds but not done.
