@@ -5113,3 +5113,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  explicit source of the low-rank idempotents seen in §139.61. Next: (i) prove Γ² = 0; (ii) show the functionals {c + a_0(ΓQh)} over
  short Q, plus λ itself, span F*/(Z∩F)^⊥ — reducing again to a one-component K/L spanning lemma of the §139.16 type for the functional
  a_0∘Γ, which is exactly the kind of statement already proved.
+§139.64 Toward Γ² = 0: the commutation identity (proved) and what it gives
+ T1 commutes with E1 = T1^R. Block multiplication (T1 = [[K, L],[0, L]], E1 = [[I, Γ],[0, π]], Lπ = π since L1 = 1):
+   T1E1 = [[K, KΓ + π],[0, π]],  E1T1 = [[K, L + ΓL],[0, πL]]  ⇒  (*)  KΓ + ΓL = L + π.   (T0E0 = E0T0 gives the same identity.)
+ Also proved: Γπ = 0 (§139.63), hence Γ1 = 0; and πL = π? (a_0(Lf) = a_0(f) ⇒ πL = π) consistent with the second row.
+ From (*): Γ(*) gives ΓKΓ + Γ²L = ΓL; (*)Γ gives KΓ² + ΓLΓ = LΓ + πΓ. Products tested (gam2.py): ΓK ≠ KΓ, ΓL ≠ 0, LΓ ≠ 0 — no single
+ commutation shortcut. Γ² = 0 holds exactly on 3 members but is not yet derived; candidate route: (*) is a Sylvester-type equation
+ KΓ + ΓL = L + π with K invertible (finite order) and L nilpotent modulo π — its solution is unique and equals Σ_{i<R}K^iL^{R−i};
+ compute Γ² from the Sylvester form using L^{m0} = π and Γπ = 0. Not finished.
