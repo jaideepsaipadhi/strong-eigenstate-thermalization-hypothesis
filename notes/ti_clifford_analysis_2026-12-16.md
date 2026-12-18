@@ -5337,3 +5337,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  for target weight n is ≈ (number of exponents ≤ n in distinct cosets) · k, while unknowns ≈ 2^k/k; nullity stays positive for n up to a constant
  fraction of 2^k, and the weight constraint is met empirically. A proof needs a weight statement for this affine code (e.g. via MacWilliams /
  character sums over the coset power-sum matrix). Next: certify U = Z on the deg-112 member (dim E ≈ 224 — needs the C pipeline), then theory.
+§139.89 U = Z certified on the DEGREE-112 split member (k = 9; deg A = 55) — C pipeline
+ Member: A exps [0,2,8,18,20,36,38,56,64,74,92,110] (k9A.txt), P | y^{511}+1, dim W = 113, dim E = 226, dim F = 114.
+ C certifier (c/cert3.c): idempotent of a word = Fitting projection onto Im(P^256) along Ker(P^256) (exact, no period search — the hashed
+ power iteration skipped most words because their periods exceed 6000). Validated on the deg-46 member: 47/47 (matches Python).
+ Degree-112 member: single-1 words (a, b ≤ 19): rank 107/113; adding idempotents of ALL words |w| ≤ 4: 113/113 ✓.  Runtime < 1 s.
+ So U = Z on a member with deg A = 55: certified thermal window ≈ (2/3)·55 ≈ 37 cells (previous best ≈ 14).
+ Certified split members so far: deg A ∈ {5, 8, 10, 10, 22, 55}; the window grows ~ (2/3)·0.2·2^k per member.
