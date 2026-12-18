@@ -5144,3 +5144,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  P_t, P_s themselves collapse (contain further long runs or nilpotent K/L chains). Frontier unchanged: uniform spanning of idempotent
  readouts on F. Honest assessment: needs a structural idea about the idempotents of ⟨T0,T1⟩ (e.g. a description of the minimal ideal /
  the rank-≤3 J-classes via the log-differential model of K and the f·dy/y model of L) — not more family testing.
+§139.68 FOUND: single-defect words 0^a 1 0^b alone certify; reduction to one rank-one idempotent per N under the T0-group
+ r1.py: every rank-1 idempotent among words |w| ≤ 6 on {0,2,8} comes from a word with exactly ONE minority letter (0^a10^b or 1^a01^b).
+ one1.py: span{λ e_w|_F : w = 0^a 1 0^b} = dim F − 1 on {0,2,8} (11/11), {0,2,10} (13/13), {0,2,8,14} (17/17). [1^a01^b alone: not enough.]
+ Reduction (all members, exact): with N = a + b and G_N := T1 T0^N, the identity (gh)^ω = g(hg)^{ω−1}h (g = T0^b, h = T1T0^a) and λT0 = λ give
+   λ(T0^bT1T0^a)^ω = λ G_N^{ω−1} T1 T0^a = λ G_N^ω T0^{−b}   on F   (T0 is invertible on F).
+ So the certificate family is {λ∘e_N∘h : N ≥ 1, h ∈ H0 = ⟨T0|_F⟩}, e_N := (T1T0^N)^ω — the H0-orbits of ONE functional per N.
+ For N ≥ m0: T0^N = [[π, 0],[Γ_N, K^N]], so G_N(f,g) = (a_0(f)·(A + y^{−1}) + L(Γ_N f + K^N g),  L(Γ_N f + K^N g)), and e_N (observed
+ rank 1) = u_N ⊗ φ_N with readout λ(u_N)·φ_N; H0 acts on F by (c,h) ↦ (c, K^k h + c·Γ_k 1), i.e. essentially by K.
+ So C8 reduces to:  the K-cyclic (H0-)spans of the functionals φ_N (N ranging over residues mod p, λ(u_N) = 1) together cover F*/(Z∩F)^⊥.
+ This is a concrete, uniform statement about ONE explicit rank-one projection per residue class — computable in the log-differential
+ model of K. Next: compute u_N, φ_N in closed form.
