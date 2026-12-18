@@ -4500,3 +4500,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    T0(f,g) = (Λf, Λ(f+τg)),  T1(f,g) = (Λ(τf+g), Λg),
  whose difference T0+T1 = (Λ(τf+g+f), Λ(f+τg+g)) is the Cartier image of (1+τ)-twisted swap — i.e. the τ'=1 structure
  (b = y + y^{-2}) is what has to be used. Next: prove (N1),(N2) from this explicit form.
+§139.6 (N1) holds; T0+T1 is INVERTIBLE on the eventual image (all members tested)
+ Word form: T_x = Λ∘N_x with N0 = [[1,0],[1,τ]], N1 = [[τ,1],[0,1]] on (f,g); Λ(h²k) = hΛk gives T_w = Λ^n ∘ (Frobenius-twisted
+ product of N's); readout [y^0] is Λ-invariant, so readouts are [y^0] of first rows of twisted N-products (= §134.19 recursion).
+ (N1) checked on A={0,2,8}: even-length words ≤6 span all 20 observables (odd also).
+ NEW structural fact: D := T0+T1 = Λ∘[[1+τ,1],[1,1+τ]], det = τ². Exact F2 rank on E:
+   A={0,2,8}: 22/22, order 20 | {0,4,6}: 18/18, ord 16 | {0,2,4}: 14/14, ord 8 | {0,2,10}: 26/26, ord 20 | {0,2,8,12}: 30/30, ord 56.
+ D is invertible on E for every member, but of EVEN order, so the naive parity trick (λD_w = λD_wD^{ord}) does not convert odd to even.
+ Why D should be invertible: det N_D = τ² and Λ(τ²h) = τΛh, so D² ∝ Λ²∘(twisted adj)… conjecture: D² = Λ∘(τ·something unipotent)
+ on E. Proving D invertible on E is a clean target and is the (N2) "u vs ū separation" in concrete form.
