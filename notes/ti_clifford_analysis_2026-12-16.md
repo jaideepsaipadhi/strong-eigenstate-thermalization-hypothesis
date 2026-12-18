@@ -5471,3 +5471,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
      Hence task (1) ⟺ a_0(K^{−1}(s + 1 + Γs)) = 1, equivalent to (*) applied to h — no new information yet.
  (c) gfix.py: a_0(Γx) = a_0(x) fails on 11 of 56 K-fixed vectors (15 random members) — so task (1) is specific to x = s², not a general
      property of K-fixed vectors. A proof must use that h is a SQUARE (the Frobenius structure L(s²) = s).
+§139.104 Task (1) recast: equivalent to λE1·Δ(s²) = 0 (D-fixed diagonal state)
+ E1(f, 0) = (f, 0), so λE1X(h) = a_0(h) = A_0 = 1 for h = s² = τ + y. Since Δ(h) = X(h) + Y(h):
+   task (1) [λE1Y(h) = 1]  ⟺  λE1Δ(h) = 0.
+ Δ(h) is fixed by D = T0 + T1 (DΔ(h) = Δ(Kh) = Δ(h)), and T1X(s²) relations: T0X(h) = Δ(s) = T1Y(h); T1Δ(h) = Δ(s) + X(h), so (E1T1 = T1E1)
+   λT1E1Δ(h) = λE1Δ(s) + 1.
+ Not yet closed: E1 commutes with T1 but not with D, so D-fixedness of Δ(h) does not transfer through E1 directly. Recorded as the cleanest form.
