@@ -4602,3 +4602,16 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    ⇒ h_{2^j − 1} = 0 for all j ≥ 2 (and h_{−1} = 0).  Odd exponents NOT of the form 2^j − 1 (5, 9, 11, …) need longer words:
    next use a_0(K q) on q = K L^k p (exponents can drop to ≤ 0 via the y^{−1}Λ term) — the index map is 2-adic, and the general
    kill should follow by induction on the binary length of the exponent.
+§139.15 Positive-exponent sector S is K- and L-stable inside Ker; relations
+ S := {q ∈ Ker : q has only exponents ≥ 1}. Claim: KS ⊆ S, LS ⊆ S.
+   L: Λ of exps ≥ 1 has exps ≥ 1. K: Kq = (A + y^{−1})Λq + Λ(yq) has exps ≥ 0 and constant term (Λq)_1 = q_2; and q_2 = a_0(Kq) = 0
+   because Kq ∈ Ker. So Kq has exps ≥ 1. ∎
+ Hence every q ∈ S satisfies the linear relations ρ(q) := q_2 = 0 on all of its K/L-images:
+   (Lq)_2 = q_4 ⇒ q_{2^k} = 0 (k ≥ 1);
+   (Kq)_2 = Σ_j A_j q_{4−2j} + q_6 + q_3 = q_6 + q_3   (A-terms hit q_4, q_2, q_0 = 0)  ⇒  q_3 = q_6;
+   (K L q)_2: L q has (Lq)_m = q_{2m} ⇒ q_{12} = q_6 … so q_3 = q_6 = q_{12} = … = q_{3·2^k} → 0 (top exponent bound 2d) ⇒ q_3 = 0.
+ Same chain for any odd m: (Kq)_{2}-type relations at higher depth give q_m = q_{2m} + (A-taps at lower even indices, already 0),
+ and doubling to the top of the window kills it. Pattern: the even taps of K only reach indices already shown zero; the odd tap
+ relates q_m to q_{2m}; doubling exits the window. This is the 2-adic induction — writing it cleanly is next (induct on m upward over
+ odd m, using that all even indices reduce by halving to odd ones).
+ Applied to p = Kh from §139.14 (p ∈ S): p_m = h_{2m−1} = 0 for all m ≥ 2 once the induction is written ⇒ (i).
