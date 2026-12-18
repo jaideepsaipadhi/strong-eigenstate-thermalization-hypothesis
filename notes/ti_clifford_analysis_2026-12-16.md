@@ -4663,3 +4663,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  This replaces the S1/S2 detour: prove separation for the explicit family
    R_{a,b}(f,g) = a_0( K^a L^b f ) + Σ_{i<a} a_0( K^i L^{a−i} G_b ),   G_b = K^b g + Σ_{i<b} K^i L^{b−i} f,
  using §139.16 (K/L lemma) on each component: b ≥ m0 makes L^b f = a_0(f)·1, isolating the g-part through G_b.
+§139.20 Exact splitting of the observability problem along T0^∞
+ For b ≥ m0: T0^b(f,g) = (a_0(f)·1, K^{b−m0}Γ),  Γ := K^{m0}g + Σ_{j=1}^{m0−1}K^{m0−j}L^j f.
+ Im T0^∞ = {(c·1, h)} (dim W + 1: 12, 16 on {0,2,8}, {0,2,8,12} ✓ computed);
+ ker T0^∞ = {(f, Σ_{j=1}^{m0−1} K^{−j}L^j f) : a_0(f) = 0} (dim W − 1).
+ Hence N = Z ⟸ (A) + (B):
+  (A) the large-b readouts λ∘T1^a∘T0^b separate Im T0^∞ modulo (0, y).   Computed: rank 11 of 12, 15 of 16 — exactly (A). ✓ numerically.
+      In closed form (A) is: h ↦ a_0(Σ_{i<a} K^i L^{a−i} K^c h) (all a, c) plus c ↦ c separate W mod ⟨y⟩ — a pure K/L statement
+      on ONE component, the §139.16 setting restricted to words of the form (Σ_{i<a}K^iL^{a−i})K^c.
+  (B) the readouts with b < m0 separate ker T0^∞ modulo (y, 0), where the state is determined by f alone (g = Σ K^{−j}L^j f).
+ Both are now single-component statements about explicit K/L expressions; (A) is the closest to §139.16 and is next.
