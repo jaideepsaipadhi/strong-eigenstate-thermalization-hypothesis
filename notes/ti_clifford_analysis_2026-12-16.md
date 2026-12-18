@@ -5220,3 +5220,8 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Status: the single unproved uniform step of C8 is a finite-field statement about Frobenius orbits of the roots of y²τ relative to explicit
  low-degree functionals; every route (general A, uniserial subfamily, locality, monomial A) either depends on the member or on open
  problems about irreducible polynomials with prescribed coefficients.
+§139.76 KILL: Frobenius-period averaging of idempotent readouts
+ Idea: Σ_{b over a full period} λ(T0^bT1T0^a)^ω is a sum over the H0-orbit (a "Frobenius trace"), which by the residue theorem should collapse
+ to boundary data and become local in A. Result (tracelocal.py): over F2 these period sums vanish identically on short-string states for
+ {0,2,8} (rank 0) — periods are even, so orbit sums cancel — and the comparison is meaningless/non-local for others. Over F2 averaging over
+ an even-length orbit kills the signal; partial (sub-orbit) sums reintroduce the factorization dependence. Route closed.
