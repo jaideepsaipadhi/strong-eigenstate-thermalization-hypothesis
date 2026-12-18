@@ -5344,3 +5344,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Degree-112 member: single-1 words (a, b ≤ 19): rank 107/113; adding idempotents of ALL words |w| ≤ 4: 113/113 ✓.  Runtime < 1 s.
  So U = Z on a member with deg A = 55: certified thermal window ≈ (2/3)·55 ≈ 37 cells (previous best ≈ 14).
  Certified split members so far: deg A ∈ {5, 8, 10, 10, 22, 55}; the window grows ~ (2/3)·0.2·2^k per member.
+§139.90 k = 10: no split member found yet (search method limit, not a negative result)
+ Exhaustive enumeration needs nullity ≤ 20; at k = 10 the affine solution space for n ∈ [150, 258] has nullity 46 → 14, and for n > 258 the
+ system is inconsistent. Random sampling (2^20 samples per n, k10r.py) found no weight-n solution: random solutions concentrate near weight
+ ≈ |F^*|/2 ≈ 512, so weight ≈ 0.2·2^k is a far tail — finding it is a LOW-WEIGHT CODEWORD problem (information-set decoding / Stern),
+ not sampling. For n with nullity ≤ 20 (n ≥ 240) exhaustive enumeration found nothing. So k = 10 is open: either split members of degree
+ ≈ 200 exist only at the low-weight tail (need ISD), or the max degree at k = 10 is < 240 and lies in the 150–238 band.
+ Implication for (i): the growth 22 → 46 → 112 is established for k = 7, 8, 9; k = 10 needs a weight-targeted solver.
