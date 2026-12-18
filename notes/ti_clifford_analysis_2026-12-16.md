@@ -5296,3 +5296,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    • Charpin's conjecture d ≤ d_B + 4 (cf. arXiv:1603.07007) — our weight is d + 3, inside that window.
  Plan for (i): adapt the Augot–Sendrier idempotent machinery from weight δ to weight δ + 3 with the extra syndrome constraints, or find a
  Kasami–Lin/Gold-type explicit family whose weight-(δ+3) idempotent words satisfy p_δ = 1 and Σ1/t = 0. (ii) remains separate.
+§139.84 Trace/Gold-level-set constructions for split members: moment computation and why single-trace sets fail
+ For T = {x ∈ F^* : Tr(x^d) = 1}: 1_T(x) = Tr(x^d) on F (F2-valued), so p_j(T) = Σ_x x^j Tr(x^d) = Σ_l Σ_{x∈F^*} x^{j + d·2^l}
+ = #{l : j ≡ −d·2^l (mod M)} (mod 2). Hence the moments of T vanish EXCEPT on the cyclotomic coset of −d: the first nonzero moment is at
+ m(−d) := min of the cyclotomic coset of −d mod M.
+ Split member needs: n = |T|, first nonzero moment exactly at n − 3, Σ1/t = p_{−1} = p_{M−1} = 0.
+ Balanced case gcd(d, M) = 1: n = 2^{k−1}, need m(−d) = 2^{k−1} − 3. The coset of 2^{k−1} − 3 (bit pattern with zeros at positions k−1 and 1)
+ contains the smaller rotation 3·2^{k−3} − 1 for k ≥ 4, so m = 3·2^{k−3} − 1 < n − 3: single-trace level sets ALWAYS have their first nonzero
+ moment too early. (Consistent with tracecon.py: only k = 3, 4 worked.)
+ Next candidates: intersections/unions of trace level sets {Tr(x^{d1}) = c1, Tr(x^{d2}) = c2} (indicator = product of traces: moments live on
+ cosets of −(d1 2^a + d2 2^b)), unbalanced Gold/Kasami exponents (|T| = 2^{k−1} ± 2^{(k+e)/2−1}), aiming for first nonzero moment exactly
+ at |T| − 3. This is the Augot–Sendrier-type locator/idempotent analysis in our specific weight.
