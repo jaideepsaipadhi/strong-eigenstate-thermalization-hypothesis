@@ -5583,3 +5583,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  T1E1 = E1T1 are both already encoded in (*) and Γπ = 0. The remaining information is the explicit form Γ = Σ_{i<R}K^iL^{R−i} with R ≥ m0 — whose
  y^{−1} row involves (K^{i−1}x)_0, which climbs through the window (or, via K^{−1}, the high-end correction v_0).
  Status: a_0∘Γ = e_{−2} (task (1)) verified 20/20, proved modulo the y^{−1}-row identity; that identity is the precise local/global interface.
+§139.119 The y^{−1}-row identity is not a finite-n identity (kills induction on n)
+ Computed Γ_n = Σ_{i<n}K^iL^{n−i} via Γ_n = KΓ_{n−1}+L^n for n = 1..39 on 5 random members and tested (Γ_n u)_{−1} = 0 for u ∈ Im L
+ (rowrec.py). It FAILS for almost every n ≥ 2; it holds only on sporadic n, e.g. on A-support {0,1,3,5,6} the pattern is periodic with period 5.
+ So the identity holds at the idempotent exponent R because R is idempotent (E1 = T1^R a projection), not by any recursion in n.
+ Consequence: any proof of a_0∘Γ = e_{−2} must use the idempotence of E1 itself (equivalently the Fitting decomposition of T1, i.e. the
+ period of T1 on its invertible part — Frobenius-orbit data again). Local row recursions (§139.117–118) cannot close it, by this computation.
+ Task (1) therefore sits behind the same number-theoretic wall as §139.110, not on the local side of it. Remaining honest route: express Γ
+ through the Fitting projection directly, Γ = (top-right of the projection onto Im T1^∞ along Ker T1^∞), and read row −1 from the structure
+ of Ker T1^∞ (the nilpotent part), which IS local (Cartier nilpotence near y = 0). This is the next attack.
