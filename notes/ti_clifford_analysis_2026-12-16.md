@@ -4590,3 +4590,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    K(even e) = (A(y) + y^{−1})·Λ(e)
  is the key clean identity: on even inputs K = multiplication by A(y)+y^{−1} after Λ. With (c), K is explicitly "halve, then
  multiply by A + y^{-1} on the even part / shift on the odd part" — a triangular form in which the descent is now mechanical.
+§139.14 Descent: structure of the observability proof on (f,0) and first coefficient kills
+ Exact formula (all members): K f = (A(y) + y^{−1})·Λ(f) + Λ(y f).
+ Plan (finite-dim linear algebra, complete modulo (i),(ii)): on Ker, L is nilpotent and L(y) = 0. If
+   (i)  odd h ∈ Ker ⇒ h ∈ ⟨y⟩,   and   (ii) no element y² + (odd) lies in Ker,
+ then L: Ker/⟨y⟩ → Ker/⟨y⟩ is injective (its kernel would be odd elements or y²+odd mod y) and nilpotent, so Ker = ⟨y⟩. ∎(mod i,ii)
+ Progress on (i): h = Σ_{i≥−1} h_{2i+1} y^{2i+1} ∈ Ker.
+   a_0(Kh) = h_{−1} ⇒ h_{−1} = 0;  p := Kh = Σ_{i≥0} h_{2i+1} y^{i+1} ∈ Ker, exponents in [1, d].
+   For q ∈ W with exponents ≥ 1:  a_0(Kq) = Σ_j A_j (Λq)_{−j} + (Λq)_1 + q_{−1} = q_2   (first sum vanishes: Λq has exps ≥ 1).
+   Apply to q = L^k p: (L^k p)_m = p_{2^k m}, so a_0(K L^k p) = p_{2^{k+1}} = h_{2^{k+2} − 1}.
+   ⇒ h_{2^j − 1} = 0 for all j ≥ 2 (and h_{−1} = 0).  Odd exponents NOT of the form 2^j − 1 (5, 9, 11, …) need longer words:
+   next use a_0(K q) on q = K L^k p (exponents can drop to ≤ 0 via the y^{−1}Λ term) — the index map is 2-adic, and the general
+   kill should follow by induction on the binary length of the exponent.
