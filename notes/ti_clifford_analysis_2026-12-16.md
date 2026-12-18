@@ -5526,3 +5526,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  (2-power factor degrees — existence = Hansen–Mullen-type open problem), OR (β) a normal-element/equidistribution theorem for the explicit
  low-degree functionals relative to the roots of y²τ. Both are number theory beyond the current toolkit. The natural deliverable is a theorem
  conditional on (α) [with the local 2-power argument completed] — tasks (1), (2) of §139.101.
+§139.111 The trace-layer statement holds on GENERAL members (14/14) — the local part is universal
+ fixall.py: 14 random members (deg A 3–10). Fix := ker(T0 − 1) on F has dim 3–5 (= 1 + #Frobenius orbits of K-fixed log forms, i.e. the trace
+ layers), Z∩Fix = 1, and rank{λ e_N|_Fix : N ≤ 29} = dim Fix − 1 in every case.
+ Interpretation: the (x−1)-layer (trace-layer) part of the spanning problem is solved by the single-1 readouts on EVERY member, not just 2-power
+ ones. This is the part reachable by local (boundary/residue) arguments. For 2-power members it is the whole problem (§139.100); for general
+ members the remaining non-trace layers carry the global Frobenius content (§139.110).
+ Target theorem (local, all members): rank{λe_N|_Fix} = dim Fix − 1, where Fix = Y(K-fixed vectors) ⊕ ⟨c-branch⟩ — K-fixed vectors are the dlogs
+ of the irreducible factors (Y(τ + y) = Y(s²) being the dlog-sum combination). Proving it ⇒ (ii) on the 2-power subfamily ⇒ C8 conditional on (α).
