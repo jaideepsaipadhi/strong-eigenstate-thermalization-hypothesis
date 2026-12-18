@@ -5707,3 +5707,18 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  an N ≡ −1 with ε_N = 1 reads (∗, 1, 0) [Y(y): a_0(y) = 0]. So task (2) on the 2-power subfamily ⟸ ε_N = 1 for some N ≡ −1 mod R.
  ε_N is the readout of the explicit 2-step orbit (0,1) → (1, u) → … of Φ_N; u depends on N only through the parity of the number of
  complete K-orbits in κ_N (alternation in q). Next: compute ε_N in closed form ⇒ task (2) for 2-power members ⇒ C8 conditional on (α).
+§139.131 THEOREM (ε = 1 on N ≡ −1 mod 2R). For every member and every N ≥ m0 with N + 1 ≡ 0 (mod 2R):
+    λe_N Y(h) = a_0(h)   for every K-fixed h with h_{−2} = 0;  in particular λe_N Y(h_F) = F_1 for every factor F.
+ Proof. Put M = N+1, O_i := K^i·1, σ := Σ_{i<R} O_i. From κ_N = Σ_{i=0}^{M−m0−1} O_i and R'1 = Σ_{j=1}^{m0−1} O_{−j}:
+   u = 1 + Kκ_N + R'1 = Σ_{i=0}^{M−1} O_i = (M/R)·σ = 0   (M/R even, char 2);
+   γ = Γ_Nκ1 = κ_N + K^{−1}(Γκ1 + R'1) = Σ_{i=0}^{M−2} O_i + K^{−1}Γκ1 = O_{−1} + K^{−1}Γκ1 = y^{−1} + K^{−1}Γκ1 =: γ0   (K(y^{−1}) = 1).
+ Properties of γ0: Γκ1 = Γ(A + y^{−1}) is odd with exponents ≥ 1 (§139.128); K^{−1} preserves the y^{−2} coordinate and a_0K^{−1} = e_{−1}+e_{−2},
+ so (γ0)_{−2} = 0 and (γ0)_0 = 0; hence Γγ0 is odd (≥1) and Γ²γ0 = 0.
+ Orbit of the model state (0,1):  (0,1) → (1, u) = (1, 0) → (1, γ0) → (1, Γγ0 + γ0) → (1, Γγ0 + γ0)  (fixed; uses Γ² = 0 on x_{−2} = 0).
+ So the Fitting image of (0,1) is a fixed state with c = 1: ε_N = 1. Lemma §139.130 finishes. ∎
+ Check: explains eps2.py exactly — ε = 1 iff (N+1)/R even, or σ = 0 (constant-1 rows). nm2.py: readout on h_F = F_1 for all factors of
+ 13/13 members at N = 2R·q − 1, INCLUDING the 2-power member (which failed at odd (N+1)/R).
+ COROLLARY (task (2) on 2-power members). On Fix = ⟨Y(τ+y), Y(h_q), Y(y)⟩ (§139.100–101): N = 0 reads (1,0,0) (§139.124);
+ N ≡ −1 mod 2R reads (∗, a_0(h_q) = 1, a_0(y) = 0). Rank 2 = dim Fix − 1. So the local trace-layer theorem holds on the 2-power subfamily,
+ modulo the two structural inputs used from §139.100–101 that are so far only computed (deg A = 8, 16, 32): (i) T0|_F unipotent,
+ (ii) Fix(T0|_F) = Y(Fix K) (no c = 1 branch). These are the last gaps before "C8 conditional on (α)".
