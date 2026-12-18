@@ -4779,3 +4779,8 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Then (1 + Θ) = (1 − K^{−1}L)^{−1} preserves V, hence so does its inverse 1 − K^{−1}L, hence K^{−1}L V ⊆ V, hence L V ⊆ V (K V = V).
  ⇒ V is K- and L-stable with a_0 = 0 ⇒ V ⊆ ⟨y⟩ by §139.16.  [Needs: L nilpotent on V (true: L^n = a_0(·)·1 = 0 on V) and the
  K-reweighting step K^{c−j} → K^{−j}, i.e. that the m-dependence can be factored as K^c·Θ — check the exponents.]
+§139.29a CORRECTION: the resolvent trick in §139.29 is invalid as written
+ Σ_{j≥1} K^{−j} L^j ≠ Σ_{j≥1} (K^{−1}L)^j because K and L do not commute (K = (A + y^{−1})Λ + Λ∘y, L = Λ). So
+ Θ ≠ (1 − K^{−1}L)^{−1} − 1 and the deduction "L V ⊆ V" does not follow. (Core) stays open. What does hold: Ψ_m = K^m Σ_{j<m0} K^{−j} L^j,
+ so V is stable under Θ' := Σ_{1≤j<m0} K^{−j} L^j (the K^m factor is harmless since K V = V). Need a different way to extract pure L
+ from Θ' — e.g. use that L^j kills V for j ≥ height, and induct on the L-height filtration of V with Θ' acting as K^{−1}L + (higher L).
