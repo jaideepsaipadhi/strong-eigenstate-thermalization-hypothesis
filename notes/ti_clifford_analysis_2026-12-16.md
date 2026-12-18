@@ -5364,3 +5364,17 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  k = 10, n ∈ {150,…,224}: no exact hit from either (nullity 20–46; nullspace generators are dense, so single moves change the weight by
  ≈ 100 and the landscape is rough). Status: k = 10 split members of degree 150–238 are neither found nor excluded; the evidence (low-weight
  solutions at 156–200) is suggestive only. The growth record for (i) remains k = 7, 8, 9 → 22, 46, 112.
+§139.93 Structural form of split members: weights of trace sums (route to a proof of (i))
+ Any Frobenius-invariant 0/1 function on F^* is a sum of trace monomials: 1_T = f_D := Σ_{d∈D} Tr(x^d) (D ⊂ coset representatives; checked:
+ the deg-112 member's indicator lies in span{Tr(x^d)}; it is NOT an intersection of ≤ 3 trace level sets).
+ Moments of f_D (full-size cosets): p_j(T) = Σ_x x^j f_D(x) = Σ_{d∈D} [j ∈ coset(−d)] (mod 2). Hence, with μ(d) := min coset rep of −d mod M:
+   split member ⟺  wt(f_D) = 3 + μ_min,  μ_min := min_{d∈D} μ(d) attained an ODD number of times,  1 ∉ coset-set of D (p_{−1} = 0),
+   n = wt(f_D) even.
+ Since −d is the bitwise complement of d, μ(d) is LARGE exactly when d has SMALL binary weight. So D must consist of low-binary-weight
+ exponents ⇒ f_D is a LOW-DEGREE Boolean function (algebraic degree = max binary weight in D), and the condition is a statement about the
+ Hamming weight of a low-degree trace polynomial: wt(f_D) = 3 + μ_min ≈ 2^{k−1} − 2^{k−1−g} + 2 (g = gap structure of D).
+ Quadratic D (weight-2 exponents): weights are 2^{k−1} or 2^{k−1} ± 2^{k−1−h/2} (rank theory) — the "+2" offset is unattainable, consistent with
+ the two-trace sets needing degree ≥ 3 (Tr(x⁵)·Tr(x⁷) is cubic+). So (i) ⟺ existence, for infinitely many k, of CUBIC (or low-degree) trace
+ sums with prescribed weight 3 + μ_min — a question about weight distributions of punctured Reed–Muller-type codes R(3,k)/cyclic codes,
+ where explicit families (Kasami–Welch-type cubics) with computable weights exist. Next: search cubic D at k = 8, 9, 10 with the weight
+ formula, then look for an infinite family.
