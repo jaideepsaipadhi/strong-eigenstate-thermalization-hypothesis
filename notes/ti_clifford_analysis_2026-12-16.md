@@ -5477,3 +5477,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Δ(h) is fixed by D = T0 + T1 (DΔ(h) = Δ(Kh) = Δ(h)), and T1X(s²) relations: T0X(h) = Δ(s) = T1Y(h); T1Δ(h) = Δ(s) + X(h), so (E1T1 = T1E1)
    λT1E1Δ(h) = λE1Δ(s) + 1.
  Not yet closed: E1 commutes with T1 but not with D, so D-fixedness of Δ(h) does not transfer through E1 directly. Recorded as the cleanest form.
+§139.105 Task (1) reduced to a finite telescoping identity; key Frobenius identity K(u²) = s·u
+ Via the 3-state formula, λE1Δ(h) = Σ_{i=1}^{R−1} a_0(K^i L^{R−1−i} s) (verified = 0 on 4 random members, seqt.py). Using Σ_{i<R} K^i 1 = 0 and
+ L^j s = a_0(s)·1 = 1 for j ≥ m0, this becomes the FINITE statement
+     task (1)  ⟺  Σ_{j=1}^{m0−1} a_0( K^{−j}(1 + L^{j−1}s) ) = 1,      s = A(y) + y^{−1}.
+ New identity (all members, exact): for any Laurent u,  K(u²) = (A + y^{−1})·Λ(u²) + Λ(y u²) = s·u + 0 = s·u.  Hence K^{−1}(s·u) = u², and in
+ particular K(s²) = s² (the fixed vector), K^{−1}(s) = 1·… (u = 1: K(1) = s ⇒ K^{−1}(s) = 1).
+ So K^{−1} is explicit on the ideal s·(Laurent): it is "divide by s, then square". The terms K^{−j}(1 + L^{j−1}s) unwind by repeated
+ division by s where possible; the remaining non-divisible parts are what must sum to 1. This is a short explicit computation — next.
