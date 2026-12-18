@@ -4729,3 +4729,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  and for v_F: (v_F)_{−2} = F_1, (v_F)_4 = [y^5]((P/F)F') + F_1A_2. General ψ_a on v_F is a finite Laurent computation in F, P/F.
  Remaining for (A): (1) exactness of the K-cyclic deficiency (normal-basis statement); (2) the X_a-separation of {v_F} mod y in
  general — a statement about the coefficients of (P/F)F' for the irreducible factors F of P.
+§139.26 Tool for (A)(1): cyclic-module (normal-basis) formula for the K-cyclic readout span
+ Over F2, K on W decomposes by Frobenius orbits: W ≅ T ⊕ ⊕_{F | P irreducible} L_F, with L_F ≅ F_{2^{n_F}} (n_F = deg F), K acting as
+ inverse Frobenius σ; T = the 1-dim {0,∞} block (K = id). Normal basis theorem: L_F ≅ F2[x]/(x^{n_F} − 1) as F2[σ]-module, same for L_F*.
+ For a functional ℓ = (ℓ_T, ℓ_F)_F: dim span{ℓ∘K^c} = deg lcm( ann(ℓ_T), ann(ℓ_F) : F ), with
+   ann(ℓ_F) = (x^{n_F} − 1)/gcd(ℓ_F(x), x^{n_F} − 1)  (ℓ_F written in the dual normal basis), ann(ℓ_T) = x − 1 (ℓ_T = a_0(τ) = 1 ≠ 0).
+ So the K-cyclic deficiency = dim W − deg lcm(...) is a pure finite-field quantity: it depends on (i) the gcds of the block degrees
+ n_F (shared cyclotomic factors x^m − 1 of x^{n_F} − 1 collapse in the lcm), and (ii) whether each ℓ_F = a_0|_{L_F} is a
+ normal-basis functional. The fixed-vector bound of §139.24 is the (x − 1)-collapse alone.
+ CAUTION: the §139.22 numbers were measured on Im T0^∞ = {(c,h)} (dim W + 1, target dim W), not on W; the a = 1 family there is
+ a_0 composed with X_1 = L, which also reads c. Before claiming "deficiency = r exactly", recompute the K-cyclic span on W alone
+ and compare with this lcm formula; with block degrees {2, 10} (member {0,2,10}) the lcm already predicts extra collapse from the
+ shared factor (x+1)² unless the ℓ_F fail to be normal in a compensating way. Next: compute ℓ_F per block and check the formula.
