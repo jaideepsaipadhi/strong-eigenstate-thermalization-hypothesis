@@ -234,6 +234,18 @@ For two involutions $A,B$ on a finite-dimensional space, Halmos' two-subspace th
 The bound $2^{L/2}$ is not sharp. Refining the same count over all momentum and reflection sectors gives the multiplicities $(10,20)$, $(40,16)$, $(36,84)$ of the eigenvalues $(+1,-1)$ at $L=8,10,12$, and exact diagonalization finds exactly these multiplicities for a fixed $V$ at all three sizes (and for a second, Haar-random $V$ at $L=8,10$), so for generic $V$ the refined index bound appears to be attained. The degeneracy is invisible in level statistics restricted to a single momentum sector away from these two quasienergies, which is why the circuits still look random-matrix-like there. The dimer eigenvectors of Theorem~\ref{thm:scarb} lie in these degenerate eigenspaces, while translation averages of single-site Pauli operators vanish identically on them in all cases we computed. Choosing the eigenbasis inside these eigenspaces adversarially does not produce a stronger violation than the dimer: for the $V$ above, the largest translation-averaged two-site Pauli expectation over the $\pm1$ eigenspaces is $0.443$, $0.427$, $0.395$ at $L=8,10,12$, decreasing towards the dimer value $0.371$, which is attained for every $L$.
 \end{remark}
 
+\begin{remark}[odd rings]\label{rem:odd}
+Both mechanisms of this section see the parity of $L$. Dimer products need $L$ even, and on an odd ring conjugation by $X^{\otimes L}$ multiplies $\prod_j\mathrm{CZ}_{j,j+1}$ by $(-1)^L=-1$, so in the factorization $U_V=AB$ of Theorem~\ref{thm:index} one now has $A^2=1$ but $B^2=-1$, and nothing forces degeneracy. Numerically the difference is stark. For two single-qubit gates with eigenphase gap $1.41$ and $2.02$ (away from the near-involutive regime, where the dynamics is slow and even typical eigenvectors are not thermal at accessible sizes), the largest translation-averaged two-site Pauli expectation over all eigenvectors is
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$L$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ & $13$\\\hline
+gap $1.41$ & $0.341$ & $0.443$ & $0.244$ & $0.427$ & $0.182$ & $0.395$ & $0.107$\\
+gap $2.02$ & $0.462$ & & $0.231$ & $0.511$ & $0.169$ & &
+\end{tabular}
+\end{center}
+with degenerate eigenspaces treated adversarially. On even rings the values stay above the dimer bound; on odd rings, where the spectrum is simple, they decay. This suggests that strong ETH for these circuits holds along odd $L$ and fails along even $L$.
+\end{remark}
+
 \begin{corollary}[the kicked Ising circuit of the 127-qubit utility experiment, on a ring]\label{cor:ibm}
 Let $U_\theta:=\prod_j R_X(\theta)_j\,\prod_jR_{ZZ}(-\tfrac\pi2)_{j,j+1}$ with $R_X(\theta)=e^{-i\frac\theta2X}$ and $R_{ZZ}(\phi)=e^{-i\frac\phi2Z\otimes Z}$, the Trotterized transverse-field Ising circuit used in the experiment of Kim et al.~\cite{IBM}, placed on a ring of even length $L\ge4$. For every $\theta$ there is a joint eigenvector $\varphi$ of $U_\theta$ and the shift with
 \[
@@ -513,7 +525,7 @@ In all cases we computed ($m=2,3$ and several circuits) the index $[T':\langle\m
 
 \emph{Other gates.} The dimer mechanism needs a diagonal coupling with $ZZ$ angle $\pi/4$ and the same single-qubit gate on every site (Remark~\ref{rem:boundary}). Do brickwork circuits with generic two-qubit gates, for instance iSWAP-class gates, have exact local eigenvectors of any kind?
 
-\emph{Odd rings and other geometries.} Our scars need $L$ even. For odd $L$, and for two-dimensional lattices such as the heavy-hexagon geometry of \cite{IBM}, we know of no non-thermal eigenvector in the CZ class.
+\emph{Odd rings and other geometries.} Prove strong ETH for CZ circuits with generic $V$ along odd $L$, as Remark~\ref{rem:odd} suggests; this would give a translation-invariant chaotic circuit in which strong ETH holds or fails according to the parity of the ring. For two-dimensional lattices such as the heavy-hexagon geometry of \cite{IBM} we know of no non-thermal eigenvector in the CZ class.
 
 \emph{The order hypothesis.} Remove Hypothesis~\ref{hyp:H}, or weaken it to $\operatorname{ord}(\mu_m)\ge|T'|^{\delta}$.
 
