@@ -5485,3 +5485,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  particular K(s²) = s² (the fixed vector), K^{−1}(s) = 1·… (u = 1: K(1) = s ⇒ K^{−1}(s) = 1).
  So K^{−1} is explicit on the ideal s·(Laurent): it is "divide by s, then square". The terms K^{−j}(1 + L^{j−1}s) unwind by repeated
  division by s where possible; the remaining non-divisible parts are what must sum to 1. This is a short explicit computation — next.
+§139.106 Explicit inverse of K: K^{−1}u = u²/y + (kernel correction yτ·v²)
+ For odd x, Λx = 0, so K x = Λ(yx). Taking x = u²/y (odd): K(u²/y) = Λ(u²) = u. Hence on all Laurent series K(u²/y) = u, and on the window W
+     K_W^{−1}(u) = u²/y + yτ·v²   for the unique v making the right side lie in W   (ker K = yτ·squares, §139.7).
+ Examples: K(y^{−1}) = 1 ⇒ K^{−1}(1) = y^{−1} (already in W, v = 0);  K(u²) = s·u (§139.105).
+ First term of task (1): j = 1: K^{−1}(1 + s) = y^{−1} + 1 ⇒ a_0 = 1. So task (1) ⟺ Σ_{j=2}^{m0−1} a_0(K^{−j}(1 + L^{j−1}s)) = 0.
+ With the explicit inverse (square/y plus a yτ·v² window correction, a_0(u²/y) = 0 always since u²/y is odd), each term is
+ a_0(yτ·v_j²) = [y^{−1}](τ v_j²) — a boundary (y = 0) coefficient of the window correction. So task (1) is a statement about the
+ window corrections v_j only — a local computation at the low-degree end. Next: compute v_j.
