@@ -5548,3 +5548,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  This is the shape of a residue identity: Γ built from Cartier operators; dlog F has residues only at roots of F, dy/y only at 0 and ∞; a_0 is a
  residue at 0. Conjecture (residue form): ψ(h) = Res_{y=0}(ω_h) for the log form ω_h = h dy/(yτ) — which is 0 for dlog F and 1 for dy/y.
  If proved, task (1) follows (ψ(τ + y) = ψ(τ) = 1). Task (2) then needs further readouts (N ≥ 1) that separate the h_F among themselves (mod Σh_F = y).
+§139.114 Exact form of ψ: a_0(Γx) = x_{−2} for every K-fixed x (56/56 verified); reduction
+ Res_0 of the log form ω_x = x dy/(yτ) equals [y^{−2}](x/P)·… = x_{−2} (P = y²τ, P(0) = 1, x has no terms below y^{−2}). So the residue conjecture
+ of §139.113 is: ψ(x) = x_{−2} on Fix(K). gfix2.py: 56 K-fixed vectors (15 random members) — 0 violations.
+ Proof reduction: with β := a_0∘K^{−1} = (u ↦ u_{−1} + u_{−2}) (§139.107), apply β to (*) KΓx = Lx + a_0(x)·1 + ΓLx:
+     a_0(Γx) = β(Lx) + a_0(x)β(1) + β(ΓLx) = x_{−2} + 0 + β(ΓLx)        ((Lx)_{−1} = x_{−2}, (Lx)_{−2} = x_{−4} = 0, β(1) = 0).
+ So ψ(x) = x_{−2} on Fix(K)  ⟺  β(ΓLx) = 0 for K-fixed x. Low-coefficient transfer rules (exact): (Kx)_{−2} = x_{−2}, (Kx)_{−1} = x_0 + x_{−2},
+ (Lx)_{−1} = x_{−2}, (Lx)_{−2} = 0; but (Kx)_0 = x_0 + x_2 + x_{−1} climbs, so the remaining claim again couples to higher coefficients.
