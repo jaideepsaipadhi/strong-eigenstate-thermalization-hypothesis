@@ -4968,3 +4968,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  a uniform proof of (I) cannot rest on one explicit word; it needs a structural identity (diagonal-splitting style) for spacer readouts.
  Status: uniform (P1) remains the single open step of C8; it is needed because C8 (unbounded windows) requires infinitely many members,
  while per-member (P1) certificates (§139.40) are finite checks.
+§139.49 Spacer readouts at depth ≡ 0 (mod p): idempotent middle
+ For |u| ≡ 0 (mod p) the spacer is T1^R with R ≡ 0 (mod p), R ≥ ν: E1 := T1^R is idempotent, and (ord K | p) E1(f,g) = (f + Γg, a_0(g)·1).
+ With λP_ū = λ J P_u J:  S_u(v) = ρ'( P_u Ξ P_u v ),  Ξ := J E1 : (f,g) ↦ (a_0(g)·1, f + Γ g),  ρ' = [y^0](second comp).
+ So the pump readouts are the "Ξ-squares" of P_u. Ξ has rank dim W + 1 and Ξ² = J E1 J E1 = E0 E1 (E0 := T0^R = J E1 J).
+ A structural route: find a Ξ-adapted splitting of W² in which P_u acts triangularly (as X/Y/Δ did for diagonal splitting), so that
+ S_{xu} is expressible through S_u, S_{u'} with shorter/equal words. The X/Y/Δ pieces are not Ξ-adapted (Ξ maps X(h) to Y(h),
+ Y(h) to (a_0(h)·1, Γh)), which is why the §139.35 recursion does not transfer. Open.
