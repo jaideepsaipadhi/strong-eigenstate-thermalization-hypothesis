@@ -4784,3 +4784,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Θ ≠ (1 − K^{−1}L)^{−1} − 1 and the deduction "L V ⊆ V" does not follow. (Core) stays open. What does hold: Ψ_m = K^m Σ_{j<m0} K^{−j} L^j,
  so V is stable under Θ' := Σ_{1≤j<m0} K^{−j} L^j (the K^m factor is harmless since K V = V). Need a different way to extract pure L
  from Θ' — e.g. use that L^j kills V for j ≥ height, and induct on the L-height filtration of V with Θ' acting as K^{−1}L + (higher L).
+§139.30 In (s,f) coordinates the target is N_f = 0, N_s = ⟨y⟩; proved: N_f = 0 ⇒ N_s = ⟨y⟩
+ Z in (s,f) = span{(y,0), (y,y)}, so the expected structure is N_f = {f : (0,f) ∈ N} = 0 and N_s = {s : (s,0) ∈ N} = ⟨y⟩.
+ Lemma: if N_f = 0 then N_s = ⟨y⟩.
+   T1(s,0) = (0, Ls) ∈ N ⇒ Ls ∈ N_f = 0 ⇒ N_s ⊆ ker Λ = odd elements. N_s is K-stable with a_0 = 0. On odd h, K is the halving shift
+   y^{2i+1} ↦ y^{i+1} (§139.13(c)), injective on exponents. Kh ∈ N_s must again be odd, so every coefficient landing on an even
+   exponent vanishes; y^{−1} ↦ y^0 is excluded by a_0 = 0. Following each odd exponent e > 1 along e ↦ (e+1)/2 (strictly decreasing
+   for e > 1) it reaches an even exponent after finitely many steps, forcing h_e = 0; e = 1 is fixed (y ↦ y). Hence N_s ⊆ ⟨y⟩. ∎
+ Remaining single target: N_f = 0, i.e. no nonzero f with (f, f) [in (f,g) coordinates] invisible. Known: N_f is K-stable, a_0 = 0
+ on it, and T0(0,f) = (Kf, Lf), T1(0,f) = (Kf, Kf + Lf) lie in N. (These are states (f,g) = (Kf+Lf, Lf)-type; their T0^m images land
+ in N_s.) Next: combine the T0^m-collapse into N_s with N_s ⊆ odd∩⟨stuff⟩ to force f = 0 — a joint induction on L-height.
