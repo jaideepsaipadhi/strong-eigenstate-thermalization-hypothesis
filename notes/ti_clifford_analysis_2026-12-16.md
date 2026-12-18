@@ -4849,3 +4849,17 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    So N_Δ ⊆ ⟨y⟩ (§139.16), i.e. N_Δ = ⟨y⟩; and N_Y := {s : Y(s) ∈ N} ⊇ … = ⟨y⟩ by §139.32. Likewise N_X = ⟨y⟩.
  Remaining for N = Z: a general invisible v = X(a) + Y(b) with neither piece separately invisible. From T0^m v ∈ Y(N_Y) = Y(⟨y⟩)
  (§139.31) one gets b ≡ R'a (mod y), R' := Σ_{j≥1} K^{−j}L^j; need to show (a, R'a) invisible ⇒ a ∈ ⟨y⟩. Small, next.
+§139.36 THEOREM (observability, all members a = A(y²), b = y + y^{−2}): the all-word unobservable space is exactly Z
+ Setting: E = W² (§139.8), Z = span{(y,0),(0,y)} invariant and invisible (§139.9), N = all-word invisible space ⊇ Z.
+ Step 0 (axes). N_Δ := {a : Δ(a) ∈ N} = ⟨y⟩ (§139.35 + §139.16). N_Y := {s : Y(s) ∈ N} = ⟨y⟩ (§139.32, now unconditional).
+   N_X := {h : X(h) ∈ N}: K-stable (T1 X(h) = X(Kh)), a_0-null, and T0 X(h) = Δ(Lh) ∈ N ⇒ Lh ∈ N_Δ = ⟨y⟩, so h is odd or y² + odd;
+   the halving-chain argument and the yτ ∉ W exclusion (§139.16 Step 3, §139.30) give N_X = ⟨y⟩.
+ Step 1 (N/Z is a graph). Write v = Δ(a) + Y(c). If v ∈ N then readout ρ(v) = a_0(a) = 0. Modulo Z, N/Z meets each axis trivially
+   (Step 0), so N/Z is a T0, T1-stable subspace of W²/Z.
+ Step 2 (T0 nilpotent on N/Z). T0(Δ(α) + Y(β)) = Δ(Lα) + Y(K(α+β)). For m ≥ m0: L^m a = a_0(a)·1 = 0, so T0^m v = Y(β_m) ∈ N ⇒
+   β_m ∈ N_Y = ⟨y⟩ ⇒ T0^m v ∈ Z. So T0 is nilpotent on N/Z.
+ Step 3 (T0 injective on N/Z). If T0 v ∈ Z: La ∈ ⟨y⟩ and K(a + c) ∈ ⟨y⟩ ⇒ a + c ∈ ⟨y⟩ (K bijective, Ky = y) ⇒ v ≡ Δ(a) + Y(a) = X(a)
+   (mod Z); X(a) ∈ N + Z = N ⇒ a ∈ N_X = ⟨y⟩ ⇒ v ∈ Z.
+ Step 4. Nilpotent + injective on a finite-dim space ⇒ N/Z = 0, i.e. N = Z. ∎
+ So dim(all-word observables) = dim E − 2 = 4·deg A + 4 for EVERY member — matches all computed members (12…32).
+ Remaining for U = ⟨z⟩: (P1) pump words u·ū span the same space (certified on 7 members), and (P2).
