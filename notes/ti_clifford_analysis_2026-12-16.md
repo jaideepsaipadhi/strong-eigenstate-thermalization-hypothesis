@@ -4922,3 +4922,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  operator under which the invisible space is stable; for pump words the natural candidates are the middles M_x, which nest INWARD,
  so the right induction is on the inner word with the outer word fixed: define N^{(u)} := {v : λ P_{ū} M P_u v = 0 for all middles M
  in the closure} and induct on |u| from the outside. Not done; (P1) uniform proof remains open; per-member certificates (§139.40) stand.
+§139.43 Long-run decomposition of admissible pump words; the leading-spacer family sees only dim W
+ For huge admissible L, any u = x·1^s·y (one long run) gives the pump word x 1^s y x̄ 0^s ȳ with s ≡ −(|x|+|y|) mod p (runs reduced
+ by periodicity). Subfamily x = ∅: 1^s y 0^s ȳ — saturates at 11/20 ({0,2,8}) and 17/32 ({0,2,8,14}) = dim W exactly: the leading
+ T1^s collapses g to a_0(g)·1, so only the f-component (dim W, minus y, plus the a_0(g) bit) is visible. Subfamily y = ∅ (spacer,
+ x 1^s x̄) is full (§139.40). So the information-carrying mechanism is the spacer BETWEEN v0 and v̄0, not before them; the uniform proof
+ must exploit that the spacer collapse happens mid-word, after P_{v0} has mixed f and g.
