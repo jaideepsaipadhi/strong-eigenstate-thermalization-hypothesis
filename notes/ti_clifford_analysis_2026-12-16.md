@@ -4345,3 +4345,18 @@ Cartier machinery (Q[j·2^K] is read off by K applications of the Cartier operat
    Λ(σ(c0 u + c1)) = σ(c0′u + c1′),  (c0′, c1′) = (Λc0, Λc0 + Λ(τc1)) = T1 in the (f, g) = (c1, c0) convention.
  So Q1[j·2^K] = [y^j]Λ^K Q1 is exactly K applications of T1 — the §137 identity is a faithful but EQUIVALENT rewriting of the
  automaton (a = 1 ↔ all-ones words). The algebraic-series form gives closed formulas but no new handle on cyclicity by itself.
+
+## 138. New idea: the pump language is exactly {u·ū} — complement-doubled words
+For 1 ≤ a ≤ 2^L: a(2^L − 1) = (a−1)·2^L + (2^L − a). With u := the L-bit word of 2^L − a (LSB first), the high block a − 1 =
+(2^L − 1) − (2^L − a) is the BITWISE COMPLEMENT ū of u. So the pump words (LSB first) are exactly
+      w = u · ū,   u ∈ {0,1}^L \ {0…0},
+and the pump readouts are λ0 ∘ P_ū ∘ P_u (reading u first). Larger a just adds higher blocks (Lucas), but a ≤ 2^L already spans
+in the data (§135(e): a ≤ 256 sufficed for L ≈ 8 there).
+So (P1) becomes a clean word-combinatorics statement:  span{ λ0 P_ū P_u : u ∈ {0,1}^L }  =  span{ λ0 P_w : all words w }
+on stable states (where T0^L acts as the identity-period). Complementing a word swaps every T0 ↔ T1.
+Mechanism to look for: an involution J on the class module with J T0 J^{-1} = T1 (a "digit-swap" symmetry). If it exists then
+P_ū = J P_u J^{-1} and the pump readouts are λ0 J P_u J^{-1} P_u — a "twisted square" of P_u — and (P1) becomes a statement about
+twisted squares generating the full word algebra, which is a standard type of argument (e.g. via polarisation / the linear span of
+squares in a finite matrix semigroup). Candidate for J: the deck involution of the curve (s ↦ s + 1, θ ↦ θ^{-1}) composed with a
+boundary correction; at y = 0 it swaps the two points P0, P∞ where θ has a zero/pole — exactly the asymmetry between T0 (no θ) and
+T1 (multiply by θ). To test next: does such J exist on the stable span (solve J T0 = T1 J linearly)?
