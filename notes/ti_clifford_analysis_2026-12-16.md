@@ -4882,3 +4882,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  periods, e.g. 10, 20, 56 on our members), where 2^L − 1 is a genuine constraint.
  Correct (P1) target: for admissible L, the L-block-sum-zero language's readouts span 4degA+4. Route: §138.4 refined padding — inside
  runs of length ≥ ν, inserting 0^{p0}/1^{p1} is free, which rotates the block-sum residue; combine with observability (now proved).
+§139.39 (P1) reduced to a lift mod 2^p − 1 → mod 2^L − 1; the mod 2^p − 1 language already spans (on {0,2,8})
+ Residue DP (padres.py): states (value mod 2^p − 1, length mod p), functionals f ↦ f∘T_x on prepending digit x (first-applied),
+ value update r ↦ r + x·2^{len}. With p = lcm(period T0, period T1) = 10, (ν0, ν1) = (4, 4) on {0,2,8}:
+   readouts of words with value ≡ 0 (mod 2^10 − 1) [and length ≡ 0 mod 10] span 20 = 4degA + 4 (all observables). ✓
+ Since every admissible L is a multiple of p, 2^p − 1 | 2^L − 1, and §138.3–138.5 show padding cannot relax below mod 2^{gcd(p0,p1)} − 1
+ = 2^p − 1 here — so the mod 2^p − 1 language is exactly what padding can reach, and it suffices on this member.
+ Remaining gap (the lift): show every residue class needed mod 2^L − 1 inside (2^p − 1)Z is reachable by inserting 0^p / 1^p into
+ interior runs of length ≥ ν (Δm = (2^p − 1)·2^k·h, h = value of the part above position k), without changing P_w. Caveats: leading
+ zeros are free (the starting dual state (1,0) is T0*-fixed) but inserting into the LEADING zero-run has h = 0 and changes nothing;
+ interior runs must be created inside the word — e.g. by using words of the form w1·0^{ν+?}·w2, at the cost of the readout span
+ (check that words with a guaranteed interior run still span — next computation).
