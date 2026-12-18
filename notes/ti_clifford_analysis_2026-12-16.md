@@ -5033,3 +5033,19 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  coefficients of a bounded-degree series); the short-string restriction bounds h's degree but not the depth. No new leverage found here.
  Net state of C8 after §139: proved for every member — observability, (P2), diagonal splitting, E = W², T0+T1 invertible, Z exact,
  certificate logic (§139.54). Open — (P1_W) (equivalently the pump-vs-all-word gap on short-string states). Certified per member: (P1) on 4.
+§139.56 NEW IDEA: replace the pump progression by a REPETITION progression — the residue constraint disappears
+ Thermality (§111 item 3) only needs J pairwise anticommuting time-evolved copies. Commutation of Q_{t_i}, Q_{t_j} depends on t_j − t_i,
+ and c(2^{iL}m) = c(m) for L a multiple of the T0-period on the normalized x (§111 item 1). Choose a block word b of length L (L a multiple
+ of p, L ≥ ν) and times
+     t_j := b·(2^{jL} − 1)/(2^L − 1)   (= the word b repeated j times),   j = 1..J.
+ Then t_j − t_i = 2^{iL}·[b^{j−i}] (concatenation, no carries since b < 2^L), so the copies pairwise anticommute iff c(b^k) = 1 for all
+ 1 ≤ k < J, i.e. λ P_b^k x = 1 for all k. Take b := w^N with N a multiple of the period of P_w, N ≥ index, and |w|N ≡ 0 (mod p): then
+ e_w := P_b = P_w^ω is IDEMPOTENT, c(b^k) = λ e_w x for every k, and the condition is the single LINEAR readout λ e_w x = 1.
+ The old pump family (differences a(2^L − 1)) is the special case of two-block words; the residue condition mod 2^L − 1 never appears here.
+ New criterion: class x is thermal if λ∘e_w(x) = 1 for some word w, e_w = P_w^ω (the Fitting projection of P_w: identity on the part
+ where P_w is invertible, zero on its nilpotent part). Same rate √(2/J), J ≈ log2(L_ring)/L.
+ Hence U_new := {x : λ e_w x = 0 ∀w}, and U_new = Z ⟺ span{λ∘e_w} = all-word observable dual (dim 4degA+4).
+ Exact check (idem.py, e_w computed as the idempotent power, asserted e² = e): span{λ e_w : |w| ≤ 7} = 20/20 ({0,2,8}), 32/32
+ ({0,2,8,14}), 28/28 ({0,4,6,12}). So the new criterion certifies U = Z on these members WITHOUT (P1).
+ Remaining (uniform): span{λ∘(Fitting projection of P_w)} = observable dual for every member. This is a statement about the spectral
+ projections of words in the semigroup ⟨T0, T1⟩ — structurally simpler than pump squares: no residues, no squares, linear in each e_w.
