@@ -19,6 +19,8 @@ def best(L,J,b,h,tries=30,rng=np.random.default_rng(1)):
     for _ in range(tries):
         r=minimize(f,rng.normal(size=8),method='BFGS'); best=min(best,r.fun)
     return best
-L=6;pi4=np.pi/4
-for (J,b) in [(pi4,pi4),(pi4,0.6),(0.6,pi4),(0.7,0.7)]:
-    print(J,b,[f"{best(L,J,b,h):.2e}" for h in (0.37,1.0)],flush=True)
+if __name__=='__main__':
+    L=6;pi4=np.pi/4
+    for (J,b) in [(pi4,pi4),(pi4,0.6),(0.6,pi4),(0.7,0.7)]:
+        print(J,b,[f"{best(L,J,b,h):.2e}" for h in (0.37,1.0)],flush=True)
+    
