@@ -5131,3 +5131,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  x ↦ P_t E1 P_s x factors through E1, whose image {(F', c·1)} has the rigid form of §139.62, so e and λ∘e are computable in closed
  form from the short operators P_s, P_t and Γ. Next: write λ∘(P_tE1P_sE0)^ω|_F in closed form and prove the spanning by the
  §139.16-style descent (the functional now involves a_0∘Γ and short K/L words). Γ² = 0 (§139.63) would simplify this; still unproved.
+§139.66 One-parameter collapse families on F: none is universal
+ e = (P_t E1 P_s E0)^ω with t a function of s, |s| ≤ 5, rank on F (target dim F − 1):
+   t = ∅:  11/11, 12/13, 15/17;   t = s̄: 11/11, 11/13, 17/17;   t = s: 10/11, 13/13, 15/17   ({0,2,8}, {0,2,10}, {0,2,8,14}).
+ Each one-parameter family fails on some member; the two-parameter family (independent s, t) succeeds on all tested (§139.65).
+ So the spanning lemma genuinely needs both slots. The idempotent readout λ(P_tE1P_sE0)^ω mixes P_s and P_t through the ω-power;
+ its closed form is the next real computation (no further family-guessing).
