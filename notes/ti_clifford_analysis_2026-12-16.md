@@ -4479,3 +4479,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  by an exact F2 rank computation (pumpuu.py). Mechanism: λ0 P_{uū} = λ0 P_u J P_u J, a quadratic map u ↦ (λ0 P_u J)·P_u J;
  general (P1) ⟸ this quadratic map's image spans the observable space. Next: prove spanning by polarization over the free monoid
  (prefix/suffix splitting u = xy gives λ0 P_x P_y J P_x P_y J, bilinear-in-pieces terms), for all members.
+§139.4 (P1) certified on six members by u·ū words; member-label correction
+ Correction to §139.3: lamphi.py's A-replacement targets phisolve.py, which has no A line (no-op); the true member is set in phi.py
+ line 4 (A={0,2,8}). §139.3 is therefore the A={0,2,8} member (observable dim 20). Substituting in phi.py directly:
+   A exps        obs dim   u·ū span reaches full at |u| ≤
+   {0,2,8}         20          5
+   {0,4,6}         16          5
+   {0,2,4}         12          ≤4
+   {0,2,6}         16          ≤4
+   {0,2,10}        24          ≤4
+   {0,2,8,12}      28          5
+ (P1) holds exactly on all six. Full span at |u| ≤ 5 independent of observable dimension (12…28) — suggests a uniform,
+ dimension-free mechanism (the polarization route of §139.3), not a counting accident.
