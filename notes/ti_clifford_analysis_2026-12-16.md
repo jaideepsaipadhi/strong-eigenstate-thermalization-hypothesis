@@ -5501,3 +5501,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
      a_0(K_W^{−1}u) = u_{−1} + u_{−2}.
  Check: u = 1 + s ⇒ s = A + y^{−1}: u_{−1} = 1, u_{−2} = 0 ⇒ 1 ✓ (matches §139.106).
  Iterating needs v_0 (fixed by the HIGH end of the window), so a_0∘K^{−j} for j ≥ 2 mixes both boundary ends: not yet closed.
+§139.108 Task (1): terms j ≥ 2 are polynomials; remaining dependence is the high-end coefficient v_0
+ L s = Λ(A + y^{−1}) = Λ(A), so w_j := 1 + L^{j−1}s = 1 + Λ^{j−1}(A) for j ≥ 2 — polynomials with zero constant term and no negative powers.
+ With β := a_0∘K^{−1} = (u ↦ u_{−1} + u_{−2}) (§139.107): β(w_j) = 0, and a_0(K^{−j}w_j) = β(K^{−(j−1)}w_j).
+ For a polynomial w (w_{<0} = 0) the low-end correction vanishes (v_{−2} = v_{−1} = 0), so [y^{−1}](K^{−1}w) = w_0 + v_0 and [y^{−2}](K^{−1}w) = 0,
+ where v_0 is fixed by the HIGH end of the window (cancelling u²/y above y^{2d} with yτ·v²). So every term of task (1) reduces to high-end
+ window-correction coefficients — the dependence on all of A re-enters exactly there. Task (1) holds on every tested member but its proof
+ needs control of the high-end corrections (a degree-2d boundary computation at y = ∞). Pausing this sub-route.
