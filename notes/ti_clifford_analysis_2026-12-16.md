@@ -5101,3 +5101,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Rank-1/low-rank idempotents arise when Γ² has small recurrent part. Next: show R' is nilpotent on ker a_0 (L lowers L-height; check
  that K^{−j} does not undo it) ⇒ Γ restricted to ker a_0 is nilpotent ⇒ (E0E1)^ω has rank ≤ 2 explicitly, giving explicit idempotents
  and φ's; then build enough such words (with short insertions between collapses) to span.
+§139.63 Γ·1 = 0 (proved) and Γ² = 0 (computed); collapse words become rank ≤ 2 idempotents with explicit readouts
+ Proof of Γ1 = 0: T1^{2R} = T1^R; top-right block of T1^{2R} = K^R Γ + Γ L^R = Γ + Γπ (π := a_0(·)·1), so Γπ = 0, i.e. Γ1 = 0. ∎
+ Computed (gam.py): rank Γ = 5, 8, 7 and Γ² = 0 exactly on {0,2,8}, {0,2,8,14}, {0,4,6,12}. (Proof of Γ² = 0 pending.)
+ Consequence (given Γ² = 0): on F = {(c·1, h)},
+   E0E1(c·1, h) = ((c + a_0(Γh))·1, a_0(h)·1),
+ a RANK-≤2 IDEMPOTENT on F (on its image {(c·1, d·1)} it is the identity since Γ1 = 0, a_0(1) = 1), with readout
+   λ∘(E0E1)|_F : (c, h) ↦ c + a_0(Γh).
+ More generally, words  0^R s 1^R t  (s, t short) give operators E1? P_s … sandwiched between collapses, all of rank ≤ dim span{1, Γ(·)}
+ — explicit low-rank idempotents whose readouts are of the form c + a_0(Γ Q h) for short-word operators Q. This is the uniform,
+ explicit source of the low-rank idempotents seen in §139.61. Next: (i) prove Γ² = 0; (ii) show the functionals {c + a_0(ΓQh)} over
+ short Q, plus λ itself, span F*/(Z∩F)^⊥ — reducing again to a one-component K/L spanning lemma of the §139.16 type for the functional
+ a_0∘Γ, which is exactly the kind of statement already proved.
