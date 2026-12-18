@@ -5678,3 +5678,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So on dlog vectors (h_F)_{−2} = 0: the orbit of Φ_N alternates between K^{N+1}(odd vector) and Γ of it; the separation of the h_F is the
  question of when K^{N+1} moves the odd vector Γh_F back to a vector with nonzero y^0-coefficient or nonzero even part. Next: compute
  Γh_F in closed form (support ≤ 2 odd monomials suggests Γh_F = (q_ev/y)^{2^{j−1}}/y^{…} for a single small j).
+§139.128 THEOREM (Γ is universal off the y^{−2} column). For every member and every k ≥ −1,
+    Γ y^k = Σ_{j=1}^{v_2(k)} y^{k+1−2^j}     (k ≥ 1; Γ y^{−1} = Γ y^0 = 0),
+ independent of A. Equivalently, with S(w) := w²/y:  Γx = Σ_{j≥1} S^j(L^j x) = Σ_{j≥1} y^{1−2^j}·(Λ^j x)^{2^j}  for x_{−2} = 0.
+ Proof: by §139.124, K^{−j}L^jx = S^{j−1}((L^{j−1}x)_ev / y) and q_ev/y = (Λq)²/y = S(Lq), so K^{−j}L^jx = S^j(L^jx);
+ (Λ^jx)^{2^j} keeps exactly the exponents k with 2^j | k, and S^j multiplies by y^{1−2^j}. All exponents k+1−2^j lie in [1, 2d−1] ⊂ window. ∎
+ gamform.py: matches the Fitting-idempotent Γ entrywise on all columns k ≥ −1, 10/10 members, 0 mismatches.
+ Consequences: Γ² = 0 on these columns (outputs odd, Λ(odd) = 0); a_0Γ = e_{−2} is immediate (k+1−2^j is never 0); all A-dependence of
+ Γ sits in the single column Γ y^{−2}. In the readout dynamics Φ_N (core x ↦ K^{N+1}Γx) the A-dependence is therefore entirely in K^{N+1}
+ and that one column. Task (2) is now: the orbit of K^{N+1}∘Γ_univ on the explicit odd vectors Γh_F = Σ_{k∈supp h_F} Σ_{j≤v_2(k)} y^{k+1−2^j}.
