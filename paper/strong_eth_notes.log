@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 17:56
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 18:05
 entering extended mode
 **strong_eth_notes.tex
 (./strong_eth_notes.tex
@@ -455,15 +455,8 @@ Overfull \hbox (23.75548pt too wide) in paragraph at lines 351--352
 0.95 = [] [] 2\OML/cmm/m/it/10.95 h$\OT1/cmr/m/it/10.95 ,
  []
 
-[12]
-Overfull \hbox (15.0825pt too wide) in paragraph at lines 389--390
-[]\OT1/cmr/m/n/10.95 We test in-jec-tiv-ity at $\OML/cmm/m/it/10.95 L[] \OT1/cm
-r/m/n/10.95 = \OML/cmm/m/it/10.95 k \OT1/cmr/m/n/10.95 + 8$, rounded up to even
-. For ran-dom unit vec-tors $\OML/cmm/m/it/10.95 a[]; [] ; a[]; b[]; [] ; b[]$
- []
-
-[13] [14] [15]
-<scar_fig.pdf, id=321, 650.43pt x 245.718pt>
+[12] [13] [14] [15]
+<scar_fig.pdf, id=320, 650.43pt x 245.718pt>
 File: scar_fig.pdf Graphic file (type pdf)
 <use scar_fig.pdf>
 Package pdftex.def Info: scar_fig.pdf  used on input line 448.
@@ -527,13 +520,14 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 728.
 
-[24] [25] [26
+[24] [25] [26]
 pdfTeX warning (ext4): destination with the same identifier (name{cite.KR}) has
  been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.788 \end{thebibliography}
-                           ] [27] (./strong_eth_notes.aux)
+<to be read again> 
+                   \relax 
+l.785 \bibitem{KR}
+                   P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribu...
+[27] (./strong_eth_notes.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -552,7 +546,7 @@ Here is how much of TeX's memory you used:
  33060 multiletter control sequences out of 15000+600000
  567852 words of font info for 73 fonts, out of 8000000 for 9000
  220 hyphenation exceptions out of 8191
- 75i,12n,79p,2185b,682s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,2185b,678s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texl
@@ -575,7 +569,7 @@ public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
 ts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/symbols/msbm10.pfb>
-Output written on strong_eth_notes.pdf (27 pages, 529406 bytes).
+Output written on strong_eth_notes.pdf (27 pages, 530718 bytes).
 PDF statistics:
  696 PDF objects out of 1000 (max. 8388607)
  567 compressed objects within 6 object streams
