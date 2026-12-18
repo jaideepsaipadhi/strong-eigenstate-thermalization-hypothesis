@@ -4554,3 +4554,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Kill: is λ cyclic for D* alone? dim span{λ D^n} vs observables: 17/20, 12/16, 8/12, 19/24, 20/28 (A = {0,2,8},{0,4,6},{0,2,4},
  {0,2,10},{0,2,8,12}). No — D alone sees a proper subspace; the separation needs genuinely two-generator words. (Consistent with
  D being "residue-permutation", which cannot see the Λ-off-diagonal coupling to the 0/∞ part.)
+§139.11 Block form of T0, T1 on W² and the two scalar readouts
+ With L := Λ|_W (W → W, since Λ maps [−2, 2degA] into [−1, degA]) and K := Λ∘τ|_W (bijective, §139.8):
+   T0 = [[L, 0], [L, K]],     T1 = [[K, L], [0, L]]     acting on columns (f, g),     J = swap.
+ L is "Cartier on f dy/y": Λ(y^{−2}) = y^{−1}, Λ(y^{−1}) = 0, Λ(y) = 0, Λ(y²) = y, Λ(1) = 1, so L^n = π (projection
+ f ↦ [y^0]f · 1) for n ≥ ⌈log2(2degA)⌉+1: L is unipotent-on-constants ⊕ nilpotent, while K is a residue permutation.
+ Two scalar functionals generate everything: [y^0](L a) = a_0 and [y^0](K a) = [y^0](τ a) = Σ_i τ_i a_{−i} =: κ(a).
+ The readout of any word is therefore a sum over paths in the 2×2 block matrix product of terms
+   a_0 ∘ (K^{j1} L^{i1} K^{j2} …)   or   κ ∘ (…),
+ i.e. a "two-letter K/L automaton" with readouts {a_0, κ}. The u·ū constraint pairs each K-step in one component with an
+ L-step in the other (J swaps the diagonal roles of K and L). Next: show the {a_0, κ}-orbits under words in K, L separate W/⟨y⟩
+ using: K bijective (residue permutation), L → π, and κ(y^k) = τ_{−k} with τ = A(y²) + y + y^{−2} having the isolated odd
+ coefficient τ_1 = 1 (this is where τ' = 1 enters the separation).
