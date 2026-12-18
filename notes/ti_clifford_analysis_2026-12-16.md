@@ -5840,3 +5840,21 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  for Gauss periods (Gao, von zur Gathen, Popovych) are exp(c√d)-type, far below |T'|^{5/6}. So the result is CONDITIONAL on (H').
  Still to do: (1) Weil on the real torus with the multiplicative twist written carefully (Kloosterman on the conic); (2) lower levels
  when ⟨μ_j⟩ ⊄ ⟨μ_top⟩; (3) more data on (H') for m = 4 (field F_{2^27}, feasible in C); (4) look for a provable special case.
+§140.4 Attack on (H'): what can and cannot be removed
+ (a) Weakening via Bourgain–Chang (Gauss sums over subgroups in ARBITRARY finite fields): the top-level sum only needs |H| ≥ q^δ plus
+     a subfield condition, not |H| ≥ |T'|^{5/6}. In the non-split case x^{−1} = x^{q0} (Frobenius over the real field), so
+     Tr(a x + b x^{−1}) = Tr(c x) is LINEAR and Bourgain–Chang applies directly; split case needs a subgroup Kloosterman (binomial) bound.
+     The lower levels have joint period P_low ≤ |T'_{m−1}|·|T'_{m−2}|… ≈ |T'|^{1/3+1/9+…} = |T'|^{1/2}; removing them by residues mod
+     P_low leaves the subgroup ⟨μ^{P_low}⟩, so the requirement becomes
+        (H'') ord(μ_top) ≥ |T'|^{1/2+δ}   (+ subfield non-concentration).
+     Improvement over (H') (5/6 → 1/2 + δ), but still a POWER lower bound on a multiplicative order.
+ (b) Can the order bound be proved? μ + μ^{−1} = g(ζ + ζ^{−1}) for an explicit polynomial g. Counting roots of μ(ζ)^e = 1 (e ≤ K) against
+     the single primitive orbit of size φ(3^m) only gives ord μ ≥ c·√L = c·(log|T'|)^{1/2}. The best unconditional bounds for orders of
+     explicit elements of this type (Gauss periods / cyclotomic units: Gao, von zur Gathen, Popovych, Voloch) are exp(c√(log|T'|)) —
+     sub-power. A power bound |T'|^{1/2+δ} for an explicit element is a well-known open problem (primitivity of Gauss periods,
+     Artin-type). KILLED as an unconditional target.
+ (c) Choosing g so that μ is explicit (μ = ζ^a, 1+ζ, …): either the order divides L (glider, P ≍ L: light-cone regime, not Weil) or
+     the order is again unknown. KILLED.
+ Conclusion: on tower rings, strong ETH in every eigenbasis for 1-qubit moving TI Clifford circuits is PROVED CONDITIONALLY on (H''),
+ an Artin-type order hypothesis supported by all data (index ≤ L). Unconditional progress needs either a power-type order bound
+ (open number theory) or an averaging statement (over ring sizes or circuits) in the Garaev–Rudnick–Shparlinski style.
