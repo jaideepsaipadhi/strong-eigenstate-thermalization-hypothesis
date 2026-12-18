@@ -4718,3 +4718,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Remaining for (A): (1) equality (the non-fixed, Jordan part of K on each orbit block is seen by a_0∘K^c — a normal-basis-type
  statement for the a_0 functional); (2) the X_a readouts (a ≥ 2) separate the r vectors h_F + F_1τ — compute a_0(K X_a (h_F + F_1τ))
  explicitly: L = Λ acts on h_F = (P/F)F'/y concretely.
+§139.25 The invisible fixed vectors sum to y; the X_a readouts separate them mod y (3/3 members, standalone check)
+ Identity (all members): Σ_F v_F = Σ_F (h_F + F_1τ) = h(dlog P) + P_1·τ = y·τ·P'/P = y·τ·y²/(y²τ) = y   (P' = y², P_1 = 0).
+ So the r-dim space Fix(K) ∩ ker a_0 contains Z's direction y, and (A) needs the X_a readouts to have rank r − 1 on {v_F}.
+ Standalone exact check (fixA.py: own Laurent arithmetic, no harness): v_F are K-fixed with a_0 = 0 ✓; rank of {a_0(X_a v_F)}:
+   {0,2,8}: r = 1, need 0 → 0 ✓.   {0,2,10}: r = 2, need 1 → 1 at a ≤ 2 ✓.   {0,2,8,12}: r = 4, need 3 → 3 at a ≤ 5 ✓.
+ This matches the harness saturation profile (§139.22) exactly, so on these members (A) = [deficiency of K-cyclic part is exactly
+ r] + [X_a separate the v_F mod y]. Closed form for the first new readout on K-fixed v with a_0(v) = 0:
+   a_0(K X_1 … ) → ψ_2(v) = a_0(KLv) = v_4 + v_{−2}   (from a_0(Kx) = Σ_j A_j x_{−2j} + x_2 + x_{−1}),
+ and for v_F: (v_F)_{−2} = F_1, (v_F)_4 = [y^5]((P/F)F') + F_1A_2. General ψ_a on v_F is a finite Laurent computation in F, P/F.
+ Remaining for (A): (1) exactness of the K-cyclic deficiency (normal-basis statement); (2) the X_a-separation of {v_F} mod y in
+ general — a statement about the coefficients of (P/F)F' for the irreducible factors F of P.
