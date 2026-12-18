@@ -5314,3 +5314,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So the largest split members found (deg 18, 22) are exactly two-trace sets, but the two-trace family does not continue. Existence for large k
  needs more trace conditions (higher-order Boolean structure, |T| ≈ 2^{k−r}) — the moment profile requirement "first nonzero exactly at |T|−3"
  gets harder as |T| grows relative to the coset structure. Assessment: split members may be SPORADIC (k ≤ 7); infinitude unclear.
+§139.86 Split members are NOT sporadic: exact linear-algebra search finds degree 46 at k = 8
+ linsearch.py: unknowns = indicator of each cyclotomic coset (T = union of cosets); the moment conditions of §139.81 (p_j = 0 for odd
+ j ≤ n−4, p_{n−3} = 1, p_{−1} = 0) are F2-LINEAR in these indicators (each coset contributes Σ_{x∈coset} x^j ∈ F_{2^k} = k bits); solve the
+ affine system, enumerate the solution space when nullity ≤ 18, keep |T| = n.
+   k = 7: degrees 8, 14, 22 (all found);   k = 8: degrees 40, 42, 46 (n ≤ 32 skipped — nullity too large to enumerate, not excluded).
+ So the two-trace family's stop at k = 7 (§139.85) was an artifact of that family; split members exist at k = 8 with degree 46 > 22.
+ The search is a linear system whose nullity decreases as n grows — exactly the counting heuristic of §139.79 in exact form; it ran out
+ of time at k = 9. Infinitude is now strongly supported; a proof = showing the affine system has a weight-n solution for some n → ∞
+ (a covering/weight-distribution statement for an explicit binary code built from coset power sums).
