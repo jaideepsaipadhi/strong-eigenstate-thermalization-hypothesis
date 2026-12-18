@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{hyperref}
 \usepackage{braket}
+\usepackage{graphicx}
 
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem*{theorem*}{Main Theorem}
@@ -16,6 +17,7 @@
 \newtheorem{hypothesis}[theorem]{Hypothesis}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
 
 \newcommand{\F}{\mathbb{F}}
 \newcommand{\Z}{\mathbb{Z}}
@@ -33,7 +35,7 @@
 \begin{document}
 
 \begin{abstract}
-We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we prove, by a Cartier criterion and the Chevalley--Warning theorem, that every translation-invariant Clifford circuit on qubits has a local Pauli string with a commuting sub-orbit, so that its anticommuting cliques stay bounded, the circuit is not uniquely ergodic on the infinite chain, and on rings of $2^a$ cells strong ETH fails for that string: some Floquet eigenvector has $\langle P\rangle\ge1/p$. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
+We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. The mechanism persists off the self-dual point: with the Ising coupling at $\pi/4$ and any transverse kick $b$, exact dimer eigenvectors exist at every field, and strong ETH fails on an open set of parameters. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits on qubits, and on qudits of any odd prime dimension, we record two general tools, the pinching identity and an anticommuting-clique bound, and we prove, by a Cartier criterion and the Chevalley--Warning theorem, that every translation-invariant Clifford circuit on qubits has a local Pauli string with a commuting sub-orbit, so that its anticommuting cliques stay bounded, the circuit is not uniquely ergodic on the infinite chain, and on rings of $2^a$ cells strong ETH fails for that string: some Floquet eigenvector has $\langle P\rangle\ge1/p$. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
 \end{abstract}
 
 \maketitle
@@ -48,7 +50,7 @@ Our main result is negative. The self-dual kicked Ising chain is a standard exam
 For every longitudinal field $h$ and every even ring length $L\ge4$, the self-dual kicked Ising Floquet operator $U_h$ has an eigenvector $\varphi$, also an eigenvector of the translation, with $|\braket{\varphi|X_0X_1|\varphi}|\ge\frac12|\cos2h|$ or $|\braket{\varphi|X_0Y_1|\varphi}|\ge\frac14|\sin2h|$. Since $\max(\frac12|\cos2h|,\frac14|\sin2h|)\ge1/(2\sqrt5)$, strong ETH fails at every $h$.
 \end{theorem*}
 
-These notes are organized as follows. Section~\ref{sec:tools} records two elementary identities that underlie every operator-norm argument we know. Section~\ref{sec:scar} treats the self-dual kicked Ising chain and proves that strong ETH fails there at every field. Section~\ref{sec:rays} records the observables that do thermalize in every eigenvector of that model (light-cone rays) and a sharp magnetization bound. Section~\ref{sec:clifford} turns to translation-invariant Clifford circuits and explains the obstruction on rings with $2^a$ cells. Section~\ref{sec:family} contains the algebra of an explicit family of descent operators. Section~\ref{sec:tower} proves the conditional theorem on rings of size $3^m$. We state clearly which statements are proved in full and which depend on hypotheses or on computations recorded in our repository.
+These notes are organized as follows. Section~\ref{sec:tools} records two elementary identities that underlie every operator-norm argument we know. Section~\ref{sec:scar} treats the self-dual kicked Ising chain and proves that strong ETH fails there at every field. Section~\ref{sec:rays} records the observables that do thermalize in every eigenvector of that model (light-cone rays) and a sharp magnetization bound. Section~\ref{sec:clifford} turns to translation-invariant Clifford circuits, on qubits and on qudits of odd prime dimension, and proves that each has a local string that fails strong ETH on rings of $2^a$ (respectively $\ell^a$) cells. Section~\ref{sec:tower} proves the conditional theorem on rings of size $3^m$. We state clearly which statements are proved in full and which depend on hypotheses or on computations recorded in our repository.
 
 \section{Two general tools}\label{sec:tools}
 
@@ -129,6 +131,62 @@ On a ring, let $\lambda^2=c$ and $\Psi_\pm:=\frac12(\Psi_h\pm\lambda^{-1}U_h\Psi
 \begin{remark}
 Since $\max(\frac12|\cos2h|,\frac14|\sin2h|)\ge1/(2\sqrt5)$, strong ETH in its literal form fails for the self-dual kicked Ising chain at every field. The vectors $\varphi$ are superpositions of at most four dimer products and have entanglement bounded independently of $L$. We conjecture that for $h\notin\frac\pi4\Z$ the invariant states are exactly the mixtures $(1-p)\tau+p\,\omega_h$.
 \end{remark}
+
+\subsection{Away from the self-dual point}
+The dimer mechanism does not need the kick to be self-dual. Keep $J=\pi/4$, so that $D$ is as above, but let the kick be $k_b:=e^{-ibX}$ and $U_{b,h}:=(\prod_jk_{b,j})(\prod_jD_{j,j+1})(\prod_jF_j)$; the self-dual chain is $b=\pi/4$. Write a single-site vector as $\alpha\ket++\beta\ket-$ and call $r=\alpha/\beta\in\mathbb C\cup\{\infty\}$ its ratio. Put
+\[
+T:=\tan\big(\tfrac\pi4-b\big),\qquad \beta_h:=\tan h\,(1-T),\qquad \mu(r):=\frac{r\cos h-i\sin h}{\cos h-ir\sin h},
+\]
+so that $\mu$ is the action of $F$ on ratios. Multiplication by $Z$ sends $r$ to $1/r$, and $\mu(-r)=-\mu^{-1}(r)$.
+
+\begin{lemma}\label{lem:onestepb}
+If $D(k_b\otimes k_b)D\,(Fv\otimes Fu)=a\otimes c$, then $U_{b,h}\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm o}(a,c)$, and likewise with ${\rm e}$ and ${\rm o}$ exchanged.
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:onestep}, the pair $(2m+1,2m+2)$ ends up in $(k_b\otimes k_b)D(Fv\otimes Fu)=D^{*}\,[D(k_b\otimes k_b)D](Fv\otimes Fu)=D^{*}(a\otimes c)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Wb}
+$D(k_b\otimes k_b)D=-i\,e^{-ib(Y\otimes Z+Z\otimes Y)}(Z\otimes Z)$. If two vectors have ratios $\rho,\sigma$ with $\rho\sigma=-1/T$, then $e^{-ib(YZ+ZY)}$ maps their tensor product to a multiple of a product vector with ratios $(-1/\sigma,-1/\rho)$.
+\end{lemma}
+
+\begin{proof}
+Since $X\otimes1$ anticommutes with $Z\otimes Z$, $D(X\otimes1)D^{*}=D^2(X\otimes 1)=Y\otimes Z$, so $Dk_b\otimes k_bD^{*}=e^{-ib(YZ+ZY)}$, and $D^2=-iZ\otimes Z$. In the basis $\ket\pm\otimes\ket\pm$ the operator $G=YZ+ZY$ kills $\ket{+-}$ and $\ket{-+}$, and $e^{-ibG}$ acts on the coefficients $(P,Q)$ of $(\ket{++},\ket{--})$ by $(P,Q)\mapsto(CP+SQ,-SP+CQ)$ with $C=\cos2b$, $S=\sin2b$. For $(\alpha\ket++\beta\ket-)\otimes(\gamma\ket++\delta\ket-)$ we have $P=\alpha\gamma$, $Q=\beta\delta$ and $P=\rho\sigma Q=-Q/T$. Using $C/T=1+S$ one finds $CP+SQ=-Q$ and $-SP+CQ=Q/T$, so the image has coefficient matrix $\begin{psmallmatrix}-\beta\delta&\alpha\delta\\\beta\gamma&\beta\delta/T\end{psmallmatrix}$, whose determinant $-\beta\delta(\beta\delta/T+\alpha\gamma)$ vanishes. Its row and column ratios are $-\delta/\gamma=-1/\sigma$ and $-\beta/\alpha=-1/\rho$.
+\end{proof}
+
+\begin{theorem}\label{thm:scarb}
+Let $J=\pi/4$, $\cos h\ne0$ and $T\notin\{0,-1\}$. Let $x$ be a root of
+\begin{equation}\label{eq:quad}
+x^2-i\beta_h\,x-T=0,
+\end{equation}
+let $y:=-T/x$, and let $u,v$ have ratios $x,y$. Then on every even ring with $L\ge4$, $U_{b,h}^2\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm e}(u,v)$, and $U_{b,h}\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm o}(a,c)$, where $a,c$ have ratios $-\mu(x),-\mu(y)$.
+\end{theorem}
+
+\begin{proof}
+The vectors $Z Fv$ and $ZFu$ have ratios $\rho=1/\mu(y)$ and $\sigma=1/\mu(x)$. We claim $\mu(x)\mu(y)=-T$. Since $\mu(-r)=-\mu^{-1}(r)$, this says $\mu(x)\,\mu^{-1}(T/x)=T$, that is $(x\cos h-i\sin h)(T\cos h+ix\sin h)=T(\cos h-ix\sin h)(x\cos h+iT\sin h)$. Expanding, the difference of the two sides is $\sin h\,(1+T)\big(i\cos h\,x^2+\sin h\,(1-T)x-iT\cos h\big)$, which vanishes by \eqref{eq:quad}. So $\rho\sigma=-1/T$, and Lemmas~\ref{lem:onestepb} and~\ref{lem:Wb} give $U_{b,h}\Psi_{\rm e}(u,v)\propto\Psi_{\rm o}(a,c)$ with ratios $(-1/\sigma,-1/\rho)=(-\mu(x),-\mu(y))$. For the second step the ratios $-\mu(x),-\mu(y)$ have $\mu(-\mu(x))\mu(-\mu(y))=\mu^{-1}(\mu(x))\,\mu^{-1}(\mu(y))=xy=-T$, so the same lemmas apply and return the ratios $-\mu(-\mu(x))=x$ and $-\mu(-\mu(y))=y$.
+\end{proof}
+
+\begin{corollary}\label{cor:scarb}
+If $4T>\beta_h^2$, then on every even ring with $L\ge4$ some joint eigenvector $\varphi$ of $U_{b,h}$ and the shift has
+\[
+|\braket{\varphi|Z_0Z_1|\varphi}|\ \ge\ \frac{4T-\beta_h^2}{(1+T)^2}.
+\]
+In particular strong ETH fails on the open set $\{J=\pi/4,\ 4T>\tan^2h\,(1-T)^2\}$, which contains $\{J=\pi/4,\ |b|<\pi/4,\ h=0\}$ and, for each such $b$, an interval of fields around $h=0$.
+\end{corollary}
+
+\begin{proof}
+For a vector of ratio $r$ one has $\braket{Z}=2\operatorname{Re}r/(1+|r|^2)$. When $4T>\beta_h^2$ the roots of \eqref{eq:quad} are $x=\frac12(i\beta_h\pm\sqrt{4T-\beta_h^2})$, so $|x|^2=T$ and $y=-T/x=-\bar x$; hence $\braket Z_v=-\braket Z_u$ and $\braket Z_u\braket Z_v=-(4T-\beta_h^2)/(1+T)^2$. The operators $Z\otimes Z$ and $Z\otimes1$ commute with $D$, so in $\Psi_{\rm e}(u,v)$ every bond has $\braket{Z_jZ_{j+1}}=\braket Z_u\braket Z_v$, inside a dimer and across two dimers alike. The map $\mu$ is a rotation about the $Z$ axis and preserves $\braket Z$, while $r\mapsto-r$ reverses it, so the ratios $-\mu(x),-\mu(y)$ give the same product and $\Psi_{\rm o}(a,c)$ has the same bond value. The proof of Corollary~\ref{cor:scar}, with $A=L^{-1}\sum_jZ_jZ_{j+1}$, now gives the bound.
+\end{proof}
+
+\begin{remark}
+At $b=\pi/4$ we have $T=0$ and \eqref{eq:quad} has the root $x=0$, the vector $\ket-$ of Theorem~\ref{thm:scar}; the $Z_0Z_1$ bound degenerates to $0$ there, and $X_0X_1$, $X_0Y_1$ take over. At $b=0$ the circuit has no kick and the bound is trivially $1$. Between these, for instance $b=0.3$, $h=0.37$, the bound is $0.890$, and exact diagonalization on $L=10$ finds an eigenvector with $|\braket{Z_0Z_1}|=0.893$ (Figure~\ref{fig:scar}). These eigenvectors exist for all $b$ and $h$ with $\cos h\ne0$, $T\ne0,-1$; only the choice of a non-thermal witness needs $4T>\beta_h^2$.
+\end{remark}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{scar_fig.pdf}
+\caption{Bond expectations in a joint eigenbasis of $U_{b,h}$ and the shift (chosen within degenerate eigenspaces to diagonalize the observable), $L=10$. Left: self-dual point, $\braket{X_0X_1}$, with the guaranteed value $\frac12\cos(0.74)\approx0.37$. Right: $b=0.3$, $\braket{Z_0Z_1}$, guaranteed $0.890$. The circled points are the dimer eigenvectors.}\label{fig:scar}
+\end{figure}
 
 \section{What does thermalize: light-cone rays}\label{sec:rays}
 
@@ -312,139 +370,39 @@ So no time contributes $-1$. The times $t\in p\Z$ contribute $+1$. Averaging ove
 The same computation simplifies the proof of Theorem~\ref{thm:nonUE}: on the chain the kernel of $1+y^s$ is zero, so $k=0$ there, but the argument above shows that injectivity was never needed. What it does use is the doubling $P=P_v\tau^p(P_v)$: the sign of $\alpha^t(P)$ relative to $G$ is a product $\theta(\gamma,k)\theta(k,\gamma)$ of a phase and its reverse, which is always $1$.
 \end{remark}
 
-\section{An explicit family of descent operators}\label{sec:family}
+\begin{example}[the Clifford point of kicked Ising]\label{ex:clifford}
+At $J=b=\pi/4$, $h=0$ the Heisenberg map of Section~\ref{sec:rays} is $M=\begin{psmallmatrix}1&1\\y+y^{-1}&1+y+y^{-1}\end{psmallmatrix}$ on vectors $(x\,|\,z)$. Take $v=(0\,|\,1)$, the vector of $Z_0$. A direct check on rings of up to $64$ cells, over a full period of the orbit, shows that $\{y^{2j}M^{2k}v\}$ spans an isotropic space; so the conclusions of Theorems~\ref{thm:nonUE} and~\ref{thm:ring} hold with $p=2$ and $P=Z_0Z_2$. On rings with $4\mid L$ some joint eigenvector of $U$ and $\tau^2$ therefore has $\braket{Z_0Z_2}\ge\frac12$; exact diagonalization at $L=4$ and $L=8$ gives an eigenvector with $\braket{Z_0Z_2}=1$.
+\end{example}
 
-On rings with $2^a$ cells, commutation of a translation-invariant Clifford circuit is governed by the digits of the time $t$ in base two, and each digit acts through a Cartier-type operator. For the circuits with trace $\tau=A(y^2)+y+y^{-2}$, where $A\in\F_2[z]$ with $A(0)=1$ and $d:=\deg A$, this leads to the operators below. We do not reprove that reduction here; every statement in this section is a statement about these operators alone.
-
-\begin{definition}
-Let $W$ be the $\F_2$-span of $y^{-2},\dots,y^{2d}$ and let $\Lambda$ be the Cartier operator $\Lambda(\sum f_ky^k)=\sum f_{2k}y^k$. Put
+\subsection{Qudits of odd prime dimension}
+Let each cell carry $m$ qudits of odd prime dimension $\ell$, with $\omega_\ell=e^{2\pi i/\ell}$ and Weyl operators $W(x)$, $x\in\F_\ell[y^{\pm1}]^{2m}$, normalized so that
 \[
-L:=\Lambda,\qquad Kf:=(A+y^{-1})\Lambda f+\Lambda(yf),
+W(a)W(b)=\omega_\ell^{\,2^{-1}\omega(a,b)}\,W(a+b),\qquad 2^{-1}=\tfrac{\ell+1}2,
 \]
-and on $W\oplus W$ (columns $(f,g)$) put
-\[
-T_0=\begin{pmatrix}L&0\\L&K\end{pmatrix},\qquad T_1=\begin{pmatrix}K&L\\0&L\end{pmatrix},\qquad \lambda(f,g):=a_0(f),
-\]
-where $a_0$ is the $y^0$-coefficient. Write $\pi f:=a_0(f)\cdot1$, $Y(h):=(0,h)$, $P:=y^2\tau$, and $s:=A(y)+y^{-1}$.
-\end{definition}
+where $\omega$ is the (antisymmetric) symplectic form. A translation-invariant Clifford circuit acts by $\alpha(W(a))=\omega_\ell^{f(a)}W(Ma)$ with $M$ symplectic. Comparing $\alpha(W(a))\alpha(W(b))$ with $\alpha(W(a)W(b))$ and using $\omega(Ma,Mb)=\omega(a,b)$ shows that $f$ is additive, and $f(ya)=f(a)$ because $\alpha$ commutes with $\tau$.
 
-We use the following facts. Reading off coefficients in the definition of $K$ gives
-\begin{equation}\label{eq:Kcoef}
-(Kf)_k=\sum_iA_if_{2k-2i}+f_{2k+2}+f_{2k-1},
-\end{equation}
-so $L$ and $K$ map $W$ to itself, and in particular $(Kf)_{-2}=f_{-2}$ and $(Kf)_{-1}+(Kf)_{-2}=f_0$ (using $A_0=1$). The map $L$ fixes $1$ and is nilpotent on $\{g:g_0=0\}$, because repeated halving sends every exponent other than $0$ either to an odd exponent, which $\Lambda$ kills, or out of the window; let $m_0$ be such that $L^N=\pi$ for $N\ge m_0$. The operator $K$ is the Cartier operator on logarithmic forms: writing $\tau=y+s^2$, for every Laurent series $u$ one has
-\[
-K(\tau u)=s\Lambda(\tau u)+\Lambda(y\tau u)=s\big(\Lambda(yu)+s\Lambda u\big)+y\Lambda u+s\Lambda(yu)=\tau\Lambda u,
-\]
-so $Kh=\tau\,\Lambda(h/\tau)$, which is the statement that $h\,dy/(y\tau)\mapsto (Kh)\,dy/(y\tau)$ is the Cartier operator $C$ (recall $C(f\,dy/y)=\Lambda(f)\,dy/y$). In particular $K$ is invertible on $W$, with some finite order $R$. Consequently $T_1^N=\begin{psmallmatrix}K^N&\Gamma_N\\0&L^N\end{psmallmatrix}$ and $T_0^N=\begin{psmallmatrix}L^N&0\\ \Gamma_N&K^N\end{psmallmatrix}$ with $\Gamma_N:=\sum_{j=1}^{N}K^{N-j}L^j$, and for $N$ an even multiple of $R$ with $N\ge m_0$ the power $T_1^N$ is the Fitting idempotent
-\[
-E_1=\begin{pmatrix}I&\Gamma\\0&\pi\end{pmatrix},\qquad \Gamma:=\Gamma_N .
-\]
-(It is idempotent because $\Gamma\pi=\Gamma_N\cdot1\,a_0=\sum_{i<N}K^i1\,a_0=\tfrac NR\sigma\,a_0=0$ with $\sigma:=\sum_{i<R}K^i1$, and $\Gamma$ does not depend on the choice of $N$ since the Fitting idempotent is unique.) Splitting $\Gamma_N$ according to whether $j<m_0$ gives
-\begin{equation}\label{eq:GammaN}
-\Gamma_N=\kappa_N\otimes a_0+K^NR',\qquad \kappa_N:=\sum_{i=0}^{N-m_0}K^i1,\quad R':=\sum_{j=1}^{m_0-1}K^{-j}L^j .
-\end{equation}
-
-\subsection{Frobenius semilinearity}
-
-\begin{lemma}\label{lem:semilin}
-For Laurent polynomials $g,t$ one has $K(g^2t)=g\,K(t)$, and $K(y^{-1})=1$. Hence $K^{-1}w=w^2/y$ whenever $w^2/y\in W$.
-\end{lemma}
-
-\begin{proof}
-$\Lambda(g^2t)=g\Lambda(t)$ because squaring doubles every exponent, so $K(g^2t)=(A+y^{-1})g\Lambda t+g\Lambda(yt)=gK(t)$. Since $y^{-1}$ has odd exponent, $\Lambda(y^{-1})=0$ and $\Lambda(1)=1$, so $K(y^{-1})=1$. Therefore $K(w^2/y)=wK(y^{-1})=w$, and the last claim follows from injectivity of $K$ on $W$.
-\end{proof}
-
-\subsection{The Fitting series and the closed form of $\Gamma$}
-
-\begin{theorem}\label{thm:gammaseries}
-$\Gamma=\sum_{j\ge1}K^{-j}L^j(1-\pi)$, the sum being finite.
+\begin{theorem}\label{thm:qudit}
+For every translation-invariant Clifford circuit on qudits of odd prime dimension $\ell$ there are a local Weyl operator $P$ and a power $p$ of $\ell$ such that: the circuit has an invariant state $\omega$, also $\tau^p$-invariant, with $\operatorname{Re}\omega(P)\ge1/p$; and on every ring of $L$ cells with $p\mid L$ and $L\ge2p$, some joint eigenvector $\psi$ of the Floquet unitary and $\tau^p$ has $\operatorname{Re}\braket{\psi|P|\psi}\ge1/p$.
 \end{theorem}
 
 \begin{proof}
-Since $E_1$ is the Fitting projection of $T_1$, its kernel is the generalized kernel of $T_1$, and from the block form of $E_1$ this kernel is $\{(\Gamma g,g):g_0=0\}$. Fix such $g$ and put $f=\Gamma g$. For large $n$ the vector $T_1^n(f,g)$ vanishes, and its first component is $K^nf+\Gamma_ng$. Because $K$ is invertible, $f=K^{-n}\Gamma_ng=\sum_{j=1}^nK^{-j}L^jg$, and the terms with $L^jg=0$ drop out by nilpotence. Finally $\Gamma\cdot1=\Gamma\pi(1)=0$ by the idempotence computation above, which gives the factor $1-\pi$.
-\end{proof}
+Lemma~\ref{lem:cartier} and Theorem~\ref{thm:CW} hold verbatim over $\F_\ell$ with $p=\ell^J$: the Cartier step uses only $D(s,y)^p=D(s^p,y^p)$, which holds in characteristic $\ell$; the degree count is unchanged; the Chevalley--Warning theorem gives a number of common zeros divisible by $\ell$, hence a nonzero zero; and in the last step antisymmetry of $\omega$ replaces symmetry, which only changes a sign. So we get $v$, supported on at most $p$ cells, with $\Gamma=\operatorname{span}\{y^{pj}M^{pk}v\}$ isotropic.
 
-\begin{theorem}[$\Gamma$ is universal]\label{thm:gammaformula}
-For every member of the family and every $k\ge-1$,
+Put $P:=W(v)\,\tau^p(W(-v))=W(v)W(-y^pv)$; its vector is $(1-y^p)v$. Since $f$ is additive and translation invariant, $\alpha^t(P)=\omega_\ell^{f_t(v)-f_t(y^pv)}W(M^tv)W(-y^pM^tv)=W(x)W(-y^px)$ with $x=M^tv$. Let $G$ be generated by $\alpha^{pj}\tau^{pk}(P)$. All the vectors involved lie in $\Gamma$ or $y^p\Gamma=\Gamma$, which is isotropic, so the cocycle $\omega_\ell^{2^{-1}\omega(\cdot,\cdot)}$ is trivial on them: $G$ is abelian, and its element with vector $(1-y^p)\gamma$, $\gamma\in\Gamma$, is $W(\gamma)W(-y^p\gamma)$. A scalar in $G$ has $(1-y^p)\gamma=0$, so $y^p\gamma=\gamma$ and the element is $W(\gamma)W(-\gamma)=I$. Hence $G$ contains no scalar other than $I$.
+
+Suppose $\alpha^t(P)$ is a scalar multiple of an element of $G$. Then $(1-y^p)x\in(1-y^p)\Gamma$, so $x=\gamma+k$ with $\gamma\in\Gamma$ and $y^pk=k$ (on the chain $k=0$). Now $W(\gamma+k)W(-y^p\gamma-k)=\omega_\ell^{2^{-1}c}\,W((1-y^p)\gamma)$ with
 \[
-\Gamma y^k=\sum_{j=1}^{v_2(k)}y^{\,k+1-2^j}\quad(k\ge1),\qquad \Gamma y^{-1}=\Gamma y^{0}=0,
+c=\omega(\gamma+k,-y^p\gamma-k)=-\omega(\gamma,y^p\gamma)-\omega(\gamma,k)-\omega(k,y^p\gamma)=-\omega(\gamma,k)-\omega(y^{-p}k,\gamma)=0,
 \]
-where $v_2$ is the $2$-adic valuation. In particular $\Gamma$ does not depend on $A$ outside its $y^{-2}$ column.
-\end{theorem}
-
-\begin{proof}
-Let $x\in W$ with $x_{-2}=x_0=0$. Put $S(w):=w^2/y$. We claim that $K^{-j}L^jx=S^j(L^jx)$ for every $j\ge1$. Write $K^{-j}L^jx=K^{-(j-1)}\big(K^{-1}L(L^{j-1}x)\big)$. For $q:=L^{j-1}x$ we have $(Lq)^2/y=q_{\rm ev}/y$, where $q_{\rm ev}$ is the even part of $q$; since $q_0=x_0=0$ and $q_{-2}=0$, the exponents of $q_{\rm ev}/y$ are odd and lie in $[1,\deg q-1]\subset[1,2d]$, so $q_{\rm ev}/y\in W$ and Lemma~\ref{lem:semilin} gives $K^{-1}Lq=S(Lq)$. Applying $S$ repeatedly keeps every exponent odd and at least $1$, and sends the top exponent $e$ to $2e-1$; since the starting top exponent is at most $2d/2^{j-1}-1$, every intermediate top exponent stays below $2d$, so all intermediate vectors stay in $W$, and Lemma~\ref{lem:semilin} applies at each step. This proves the claim.
-
-Now $S^j(L^jx)=y^{1-2^j}(\Lambda^jx)^{2^j}$, and $(\Lambda^jx)^{2^j}$ keeps exactly the monomials of $x$ whose exponents are divisible by $2^j$. Summing over $j$ via Theorem~\ref{thm:gammaseries} gives the formula for $k\ge1$. For $k=-1$ every $L^j$ kills $y^{-1}$, and for $k=0$ the factor $1-\pi$ kills $y^0$.
-\end{proof}
-
-\begin{corollary}\label{cor:parity}
-If $x_{-2}=0$ then $\Gamma x$ has only odd exponents, all at least $1$, and $\Gamma^2x=0$. Moreover $a_0(\Gamma x)=x_{-2}$ for every $x\in W$.
-\end{corollary}
-
-\begin{proof}
-The exponents $k+1-2^j$ in Theorem~\ref{thm:gammaformula} are odd and at least $1$, and $\Lambda$ kills odd vectors, so $L^j\Gamma x=0$ and hence $\Gamma^2x=0$ by Theorem~\ref{thm:gammaseries}. Since $k+1-2^j$ is never $0$, $a_0\Gamma$ vanishes on all columns $k\ge-1$. On the column $y^{-2}$ we use Theorem~\ref{thm:gammaseries}: $Ly^{-2}=y^{-1}$ and $L^2y^{-2}=\Lambda(y^{-1})=0$, so $\Gamma y^{-2}=K^{-1}y^{-1}$. By \eqref{eq:Kcoef}, $a_0(f)=(Kf)_{-1}+(Kf)_{-2}$, that is $a_0\circ K^{-1}=e_{-1}+e_{-2}$, so $a_0(\Gamma y^{-2})=1$. Together with the vanishing on the other columns this is $a_0\circ\Gamma=e_{-2}$.
-\end{proof}
-
-\subsection{Readouts}
-
-For a word $N$ define $e_N:=(T_1T_0^N)^\omega$, the Fitting idempotent. For $N$ with $L^N=\pi$ write $\kappa_1:=K\cdot1=A+y^{-1}$.
-
-\begin{proposition}[reduced model]\label{prop:model}
-Let $N$ satisfy $L^N=\pi$. For $(f,g)$ put $c:=a_0(f)$ and $x:=\Gamma_Nf+K^Ng$. Then $\lambda\,e_N(f,g)$ is the first coordinate of the Fitting image of $(c,x)$ under the map
-\[
-\Phi_N(c,x)=\big(c+x_0,\;c\,\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1\big)
-\]
-on $\F_2\times W$.
-\end{proposition}
-
-\begin{proof}
-Put $G:=T_1T_0^N$ and $G':=T_0^NT_1$, and let $\omega$ be a common multiple of the periods of $G$ and $G'$ on their recurrent parts, larger than their nilpotency indices, so that $G^\omega=e_N$. Then $\lambda e_N=\lambda T_1(G')^{\omega-1}T_0^N$. Now $T_0^N(f,g)=(c\cdot1,x)$, and the image of $T_0^N$ consists of vectors of this shape. On such vectors $T_1(c\cdot1,x)=(c\kappa_1+Lx,\,Lx)$, so $\lambda T_1(c\cdot1,x)=c+x_0$, and
-\[
-G'(c\cdot1,x)=\big((c+x_0)\cdot1,\ \Gamma_N(c\kappa_1+Lx)+K^NLx\big).
-\]
-The identity $\Gamma_NL+K^NL=\Gamma_{N+1}=K\Gamma_N+L^{N+1}=K\Gamma_N+\pi$ turns the second coordinate into $c\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1$. Hence $G'$ acts on these vectors as $\Phi_N$, the readout $\lambda T_1$ is the first coordinate of $\Phi_N$, and $\lambda e_N(f,g)$ is the first coordinate of $\Phi_N^{\omega}(c,x)$, which is the Fitting image of $(c,x)$.
-\end{proof}
-
-\begin{theorem}[collapse at $N\equiv-1$]\label{thm:collapse}
-Let $N\ge m_0$ satisfy $N+1\equiv0\pmod{2R}$. Then $\lambda e_NY(h)=a_0(h)$ for every $h$ with $Kh=h$ and $h_{-2}=0$.
-\end{theorem}
-
-\begin{proof}
-Put $M:=N+1$ and $O_i:=K^i\cdot1$. Write $\Gamma_N$ as in \eqref{eq:GammaN}; note $R'=\Gamma+R'\pi$ because $L^j(1-\pi)=0$ for $j\ge m_0$, that $\kappa_N=\sum_{i\le M-m_0-1}O_i$, and that $R'1=\sum_{j=1}^{m_0-1}O_{-j}$. Using $K^M=I$, the model of Proposition~\ref{prop:model} becomes $\Phi(c,x)=(c+x_0,\,\Gamma x+x_0u+c\gamma)$ with
-\[
-u=1+K\kappa_N+R'1=\sum_{i<M}O_i=\tfrac{M}{R}\sum_{i<R}O_i=0,\qquad \gamma=\sum_{i\le M-2}O_i+K^{-1}\Gamma\kappa_1=y^{-1}+K^{-1}\Gamma\kappa_1=:\gamma_0,
-\]
-because $M/R$ is even and $O_{-1}=K^{-1}1=y^{-1}$ by Lemma~\ref{lem:semilin}. By Corollary~\ref{cor:parity}, $\Gamma\kappa_1$ is odd with exponents at least $1$; $K^{-1}$ preserves the $y^{-2}$ coordinate, and $a_0K^{-1}=e_{-1}+e_{-2}$, so $(\gamma_0)_{-2}=(\gamma_0)_0=0$ and $\Gamma^2\gamma_0=0$.
-
-The input $Y(h)$ becomes $(0,K^Nh)=(0,h)$. Split $(0,h)=(0,h-h_0\cdot1)+h_0(0,1)$. On the first piece $z=h-h_0$ has $z_0=z_{-2}=0$, so $\Phi(0,z)=(0,\Gamma z)$ and $\Phi(0,\Gamma z)=(0,\Gamma^2z)=0$: the piece is nilpotent and contributes $0$. On the second piece the orbit is $(0,1)\mapsto(1,u)=(1,0)\mapsto(1,\gamma_0)\mapsto(1,\Gamma\gamma_0+\gamma_0)$, and the last state is fixed by $\Phi$. Its first coordinate is $1$. Hence the readout equals $h_0=a_0(h)$.
-\end{proof}
-
-\begin{corollary}
-For every irreducible factor $F$ of $P$, the dlog vector $h_F:=(P/F)F'/y$ satisfies $\lambda e_NY(h_F)=F_1$, the linear coefficient of $F$, for every $N$ as in Theorem~\ref{thm:collapse}. The readout at $N=0$, namely $h\mapsto a_0(\Gamma h)=h_{-2}$, vanishes on every $h_F$.
-\end{corollary}
-
-\begin{proof}
-The vectors $h_F$ are fixed by $K$, since $K$ is the Cartier operator on the log forms $h\,dy/(y\tau)$ and Cartier fixes logarithmic differentials. They start at $y^{-1}$, so $(h_F)_{-2}=0$, and with $G:=P/F$ one has $a_0(h_F)=[y^1](GF')=G_1F'_0+G_0F'_1=G_1F_1$, since $F'_1=2F_2=0$; finally $P_1=0$ (because $P'=y^2$) and $P_1=G_1+F_1$ give $G_1=F_1$, so $a_0(h_F)=F_1^2=F_1$. The second statement is Corollary~\ref{cor:parity}.
-\end{proof}
-
-\subsection{The $2$-power members}
-
-\begin{theorem}\label{thm:twopower}
-Suppose $\deg A=2^{m-1}$ and $P=(y^2+y+1)Q$ with $Q$ irreducible of degree $2^m$, $m\ge2$. Then $K$ has order $R=2^m$ on $W$ and is unipotent; the fixed space of $T_0$ is $\{Y(h):Kh=h\}$; and $T_0$ is unipotent on $F:=\operatorname{Im}E_0$, where $E_0$ is the Fitting idempotent of $T_0$.
-\end{theorem}
-
-\begin{proof}
-Since $P'=y^2$ and $P(0)=1$, the polynomial $P$ is squarefree of degree $2d+2$. For $h\in W$ the form $h\,dy/(y\tau)=hy\,dy/P$ has at most simple poles, located at the roots of $P$ and at $0$ and $\infty$; comparing dimensions ($\dim W=2d+3=(2d+4)-1$) shows that $W\,dy/(y\tau)$ is exactly the space of such logarithmic forms, and a form is determined by its residues. Write $c(r)$ for the residue at a root $r$; because the form is defined over $\F_2$, $c(r^2)=c(r)^2$. The Cartier operator fixes $dy/(y-r)$ and is $\frac12$-semilinear, so $(Kc)(r)=c(r)^{1/2}=c(r^{1/2})$. The Frobenius orbits on roots have lengths $2$ and $2^m$, so $R=2^m$ and $(K+I)^R=K^R+I=0$.
-
-If $T_0(f,g)=(f,g)$ then $\Lambda f=f$, which forces $f=c\cdot1$, because $f_k=f_{2k}=f_{4k}=\cdots$ vanishes for $k\ne0$; and then $Kg+g=c\cdot1$. Suppose $c=1$. Then $\sigma:=\sum_{i<R}K^i1=(K+I)^{R-1}1=(K+I)^Rg=0$. In residues, the form $1\cdot dy/(y\tau)=y\,dy/P$ has residue $r/P'(r)=1/r$ at each root, since $P'=y^2$, and no residue at $0$ or $\infty$. So $\sigma$ has residue $\sum_{i<R}r^{-2^i}=(R/n_F)\Tr(1/r)$ on the roots of each factor $F$ of degree $n_F$. For the quadratic factor the multiplicity $R/2$ is even, giving $0$. For $Q$ it is $\Tr(1/r)=Q_1/Q_0=Q_1$, and $P_1=0$ together with $P_1=Q_1+Q_0=Q_1+1$ gives $Q_1=1$. Hence $\sigma\ne0$, a contradiction, so $c=0$ and the fixed vectors are $Y(h)$ with $Kh=h$. These lie in $F$ because $E_0Y(h)=Y(h)$.
-
-For the last claim take $N=2^kR\ge m_0$ with $k\ge1$. Then $T_0^N=\begin{psmallmatrix}\pi&0\\ \Gamma_N&I\end{psmallmatrix}$, and passing from $N$ to $2N$ adds to $\kappa_N$ exactly $N/R$ complete orbit sums $\sigma$, which cancel since $N/R$ is even. Hence $T_0^{2N}=T_0^N$, so $T_0^N=E_0$ acts as the identity on $F$; since $N$ is a power of two, $(T_0|_F-I)^N=0$.
+using isotropy, $\omega(k,k)=0$, translation invariance and $y^{-p}k=k$; and $W(\gamma)W(-y^p\gamma)=W((1-y^p)\gamma)$ for the same reason. So $\alpha^t(P)\in G$ exactly. With $\rho$ the stabilizer state of $G$ (Lemma~\ref{lem:chainstab} on the chain, $\ell^{-mL}\sum_{g\in G}g$ on a ring), $\operatorname{tr}(\rho\,\alpha^tP)\in\{0,1\}$ for every $t$ and equals $1$ for $t\in p\Z$. The two conclusions follow as in Theorems~\ref{thm:nonUE} and~\ref{thm:ring}, applied to the Hermitian observable $\frac12(P+P^{*})$; the vector of $P$ is nonzero on the ring because $v$ is not $p$-periodic.
 \end{proof}
 
 \begin{remark}
-These results reduce the certification of unbounded thermal windows for the $2$-power members to a rank statement on the socle of $F/(Z\cap F)$, where $Z=\mathrm{span}\{(y,0),(0,y)\}$ is the unobservable subspace. That socle is three-dimensional: besides the classes of $Y(\tau+y)$ and $Y(h_{y^2+y+1})$ it contains $Y(g)$ with $(K+I)g=y$. The readouts at $N=0$ and at $N\equiv-1\pmod{2R}$ detect the first two; a readout provably detecting $Y(g)$ is the remaining open step.
+For qubits the same choice $W(v)W(-y^pv)=W(v)W(y^pv)$ is the doubling used above. The difference is that for qubits the cocycle is not a function of $\omega$ alone, which is why Theorem~\ref{thm:ring} argues with the identity \eqref{eq:theta} instead.
+\end{remark}
+
+\begin{remark}[a family of descent operators]
+Behind the commutation sequences on rings of $2^a$ cells sits an explicit family of Cartier-type descent operators, $K f=(A+y^{-1})\Lambda f+\Lambda(yf)$ on a space of Laurent polynomials, for which we have proved a closed formula for the relevant Fitting projection, an exact readout identity and a collapse lemma at special times, and the unipotent structure of the family's $2$-power members. These results do not bear on the theorems above, and we will present them separately.
 \end{remark}
 
 \section{A conditional theorem on rings of size $3^m$}\label{sec:tower}

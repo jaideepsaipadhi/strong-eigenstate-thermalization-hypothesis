@@ -1,0 +1,136 @@
+% Removed from strong_eth_notes.tex on 2026-12-18; kept for a separate note.
+\section{An explicit family of descent operators}\label{sec:family}
+
+On rings with $2^a$ cells, commutation of a translation-invariant Clifford circuit is governed by the digits of the time $t$ in base two, and each digit acts through a Cartier-type operator. For the circuits with trace $\tau=A(y^2)+y+y^{-2}$, where $A\in\F_2[z]$ with $A(0)=1$ and $d:=\deg A$, this leads to the operators below. We do not reprove that reduction here; every statement in this section is a statement about these operators alone.
+
+\begin{definition}
+Let $W$ be the $\F_2$-span of $y^{-2},\dots,y^{2d}$ and let $\Lambda$ be the Cartier operator $\Lambda(\sum f_ky^k)=\sum f_{2k}y^k$. Put
+\[
+L:=\Lambda,\qquad Kf:=(A+y^{-1})\Lambda f+\Lambda(yf),
+\]
+and on $W\oplus W$ (columns $(f,g)$) put
+\[
+T_0=\begin{pmatrix}L&0\\L&K\end{pmatrix},\qquad T_1=\begin{pmatrix}K&L\\0&L\end{pmatrix},\qquad \lambda(f,g):=a_0(f),
+\]
+where $a_0$ is the $y^0$-coefficient. Write $\pi f:=a_0(f)\cdot1$, $Y(h):=(0,h)$, $P:=y^2\tau$, and $s:=A(y)+y^{-1}$.
+\end{definition}
+
+We use the following facts. Reading off coefficients in the definition of $K$ gives
+\begin{equation}\label{eq:Kcoef}
+(Kf)_k=\sum_iA_if_{2k-2i}+f_{2k+2}+f_{2k-1},
+\end{equation}
+so $L$ and $K$ map $W$ to itself, and in particular $(Kf)_{-2}=f_{-2}$ and $(Kf)_{-1}+(Kf)_{-2}=f_0$ (using $A_0=1$). The map $L$ fixes $1$ and is nilpotent on $\{g:g_0=0\}$, because repeated halving sends every exponent other than $0$ either to an odd exponent, which $\Lambda$ kills, or out of the window; let $m_0$ be such that $L^N=\pi$ for $N\ge m_0$. The operator $K$ is the Cartier operator on logarithmic forms: writing $\tau=y+s^2$, for every Laurent series $u$ one has
+\[
+K(\tau u)=s\Lambda(\tau u)+\Lambda(y\tau u)=s\big(\Lambda(yu)+s\Lambda u\big)+y\Lambda u+s\Lambda(yu)=\tau\Lambda u,
+\]
+so $Kh=\tau\,\Lambda(h/\tau)$, which is the statement that $h\,dy/(y\tau)\mapsto (Kh)\,dy/(y\tau)$ is the Cartier operator $C$ (recall $C(f\,dy/y)=\Lambda(f)\,dy/y$). In particular $K$ is invertible on $W$, with some finite order $R$. Consequently $T_1^N=\begin{psmallmatrix}K^N&\Gamma_N\\0&L^N\end{psmallmatrix}$ and $T_0^N=\begin{psmallmatrix}L^N&0\\ \Gamma_N&K^N\end{psmallmatrix}$ with $\Gamma_N:=\sum_{j=1}^{N}K^{N-j}L^j$, and for $N$ an even multiple of $R$ with $N\ge m_0$ the power $T_1^N$ is the Fitting idempotent
+\[
+E_1=\begin{pmatrix}I&\Gamma\\0&\pi\end{pmatrix},\qquad \Gamma:=\Gamma_N .
+\]
+(It is idempotent because $\Gamma\pi=\Gamma_N\cdot1\,a_0=\sum_{i<N}K^i1\,a_0=\tfrac NR\sigma\,a_0=0$ with $\sigma:=\sum_{i<R}K^i1$, and $\Gamma$ does not depend on the choice of $N$ since the Fitting idempotent is unique.) Splitting $\Gamma_N$ according to whether $j<m_0$ gives
+\begin{equation}\label{eq:GammaN}
+\Gamma_N=\kappa_N\otimes a_0+K^NR',\qquad \kappa_N:=\sum_{i=0}^{N-m_0}K^i1,\quad R':=\sum_{j=1}^{m_0-1}K^{-j}L^j .
+\end{equation}
+
+\subsection{Frobenius semilinearity}
+
+\begin{lemma}\label{lem:semilin}
+For Laurent polynomials $g,t$ one has $K(g^2t)=g\,K(t)$, and $K(y^{-1})=1$. Hence $K^{-1}w=w^2/y$ whenever $w^2/y\in W$.
+\end{lemma}
+
+\begin{proof}
+$\Lambda(g^2t)=g\Lambda(t)$ because squaring doubles every exponent, so $K(g^2t)=(A+y^{-1})g\Lambda t+g\Lambda(yt)=gK(t)$. Since $y^{-1}$ has odd exponent, $\Lambda(y^{-1})=0$ and $\Lambda(1)=1$, so $K(y^{-1})=1$. Therefore $K(w^2/y)=wK(y^{-1})=w$, and the last claim follows from injectivity of $K$ on $W$.
+\end{proof}
+
+\subsection{The Fitting series and the closed form of $\Gamma$}
+
+\begin{theorem}\label{thm:gammaseries}
+$\Gamma=\sum_{j\ge1}K^{-j}L^j(1-\pi)$, the sum being finite.
+\end{theorem}
+
+\begin{proof}
+Since $E_1$ is the Fitting projection of $T_1$, its kernel is the generalized kernel of $T_1$, and from the block form of $E_1$ this kernel is $\{(\Gamma g,g):g_0=0\}$. Fix such $g$ and put $f=\Gamma g$. For large $n$ the vector $T_1^n(f,g)$ vanishes, and its first component is $K^nf+\Gamma_ng$. Because $K$ is invertible, $f=K^{-n}\Gamma_ng=\sum_{j=1}^nK^{-j}L^jg$, and the terms with $L^jg=0$ drop out by nilpotence. Finally $\Gamma\cdot1=\Gamma\pi(1)=0$ by the idempotence computation above, which gives the factor $1-\pi$.
+\end{proof}
+
+\begin{theorem}[$\Gamma$ is universal]\label{thm:gammaformula}
+For every member of the family and every $k\ge-1$,
+\[
+\Gamma y^k=\sum_{j=1}^{v_2(k)}y^{\,k+1-2^j}\quad(k\ge1),\qquad \Gamma y^{-1}=\Gamma y^{0}=0,
+\]
+where $v_2$ is the $2$-adic valuation. In particular $\Gamma$ does not depend on $A$ outside its $y^{-2}$ column.
+\end{theorem}
+
+\begin{proof}
+Let $x\in W$ with $x_{-2}=x_0=0$. Put $S(w):=w^2/y$. We claim that $K^{-j}L^jx=S^j(L^jx)$ for every $j\ge1$. Write $K^{-j}L^jx=K^{-(j-1)}\big(K^{-1}L(L^{j-1}x)\big)$. For $q:=L^{j-1}x$ we have $(Lq)^2/y=q_{\rm ev}/y$, where $q_{\rm ev}$ is the even part of $q$; since $q_0=x_0=0$ and $q_{-2}=0$, the exponents of $q_{\rm ev}/y$ are odd and lie in $[1,\deg q-1]\subset[1,2d]$, so $q_{\rm ev}/y\in W$ and Lemma~\ref{lem:semilin} gives $K^{-1}Lq=S(Lq)$. Applying $S$ repeatedly keeps every exponent odd and at least $1$, and sends the top exponent $e$ to $2e-1$; since the starting top exponent is at most $2d/2^{j-1}-1$, every intermediate top exponent stays below $2d$, so all intermediate vectors stay in $W$, and Lemma~\ref{lem:semilin} applies at each step. This proves the claim.
+
+Now $S^j(L^jx)=y^{1-2^j}(\Lambda^jx)^{2^j}$, and $(\Lambda^jx)^{2^j}$ keeps exactly the monomials of $x$ whose exponents are divisible by $2^j$. Summing over $j$ via Theorem~\ref{thm:gammaseries} gives the formula for $k\ge1$. For $k=-1$ every $L^j$ kills $y^{-1}$, and for $k=0$ the factor $1-\pi$ kills $y^0$.
+\end{proof}
+
+\begin{corollary}\label{cor:parity}
+If $x_{-2}=0$ then $\Gamma x$ has only odd exponents, all at least $1$, and $\Gamma^2x=0$. Moreover $a_0(\Gamma x)=x_{-2}$ for every $x\in W$.
+\end{corollary}
+
+\begin{proof}
+The exponents $k+1-2^j$ in Theorem~\ref{thm:gammaformula} are odd and at least $1$, and $\Lambda$ kills odd vectors, so $L^j\Gamma x=0$ and hence $\Gamma^2x=0$ by Theorem~\ref{thm:gammaseries}. Since $k+1-2^j$ is never $0$, $a_0\Gamma$ vanishes on all columns $k\ge-1$. On the column $y^{-2}$ we use Theorem~\ref{thm:gammaseries}: $Ly^{-2}=y^{-1}$ and $L^2y^{-2}=\Lambda(y^{-1})=0$, so $\Gamma y^{-2}=K^{-1}y^{-1}$. By \eqref{eq:Kcoef}, $a_0(f)=(Kf)_{-1}+(Kf)_{-2}$, that is $a_0\circ K^{-1}=e_{-1}+e_{-2}$, so $a_0(\Gamma y^{-2})=1$. Together with the vanishing on the other columns this is $a_0\circ\Gamma=e_{-2}$.
+\end{proof}
+
+\subsection{Readouts}
+
+For a word $N$ define $e_N:=(T_1T_0^N)^\omega$, the Fitting idempotent. For $N$ with $L^N=\pi$ write $\kappa_1:=K\cdot1=A+y^{-1}$.
+
+\begin{proposition}[reduced model]\label{prop:model}
+Let $N$ satisfy $L^N=\pi$. For $(f,g)$ put $c:=a_0(f)$ and $x:=\Gamma_Nf+K^Ng$. Then $\lambda\,e_N(f,g)$ is the first coordinate of the Fitting image of $(c,x)$ under the map
+\[
+\Phi_N(c,x)=\big(c+x_0,\;c\,\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1\big)
+\]
+on $\F_2\times W$.
+\end{proposition}
+
+\begin{proof}
+Put $G:=T_1T_0^N$ and $G':=T_0^NT_1$, and let $\omega$ be a common multiple of the periods of $G$ and $G'$ on their recurrent parts, larger than their nilpotency indices, so that $G^\omega=e_N$. Then $\lambda e_N=\lambda T_1(G')^{\omega-1}T_0^N$. Now $T_0^N(f,g)=(c\cdot1,x)$, and the image of $T_0^N$ consists of vectors of this shape. On such vectors $T_1(c\cdot1,x)=(c\kappa_1+Lx,\,Lx)$, so $\lambda T_1(c\cdot1,x)=c+x_0$, and
+\[
+G'(c\cdot1,x)=\big((c+x_0)\cdot1,\ \Gamma_N(c\kappa_1+Lx)+K^NLx\big).
+\]
+The identity $\Gamma_NL+K^NL=\Gamma_{N+1}=K\Gamma_N+L^{N+1}=K\Gamma_N+\pi$ turns the second coordinate into $c\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1$. Hence $G'$ acts on these vectors as $\Phi_N$, the readout $\lambda T_1$ is the first coordinate of $\Phi_N$, and $\lambda e_N(f,g)$ is the first coordinate of $\Phi_N^{\omega}(c,x)$, which is the Fitting image of $(c,x)$.
+\end{proof}
+
+\begin{theorem}[collapse at $N\equiv-1$]\label{thm:collapse}
+Let $N\ge m_0$ satisfy $N+1\equiv0\pmod{2R}$. Then $\lambda e_NY(h)=a_0(h)$ for every $h$ with $Kh=h$ and $h_{-2}=0$.
+\end{theorem}
+
+\begin{proof}
+Put $M:=N+1$ and $O_i:=K^i\cdot1$. Write $\Gamma_N$ as in \eqref{eq:GammaN}; note $R'=\Gamma+R'\pi$ because $L^j(1-\pi)=0$ for $j\ge m_0$, that $\kappa_N=\sum_{i\le M-m_0-1}O_i$, and that $R'1=\sum_{j=1}^{m_0-1}O_{-j}$. Using $K^M=I$, the model of Proposition~\ref{prop:model} becomes $\Phi(c,x)=(c+x_0,\,\Gamma x+x_0u+c\gamma)$ with
+\[
+u=1+K\kappa_N+R'1=\sum_{i<M}O_i=\tfrac{M}{R}\sum_{i<R}O_i=0,\qquad \gamma=\sum_{i\le M-2}O_i+K^{-1}\Gamma\kappa_1=y^{-1}+K^{-1}\Gamma\kappa_1=:\gamma_0,
+\]
+because $M/R$ is even and $O_{-1}=K^{-1}1=y^{-1}$ by Lemma~\ref{lem:semilin}. By Corollary~\ref{cor:parity}, $\Gamma\kappa_1$ is odd with exponents at least $1$; $K^{-1}$ preserves the $y^{-2}$ coordinate, and $a_0K^{-1}=e_{-1}+e_{-2}$, so $(\gamma_0)_{-2}=(\gamma_0)_0=0$ and $\Gamma^2\gamma_0=0$.
+
+The input $Y(h)$ becomes $(0,K^Nh)=(0,h)$. Split $(0,h)=(0,h-h_0\cdot1)+h_0(0,1)$. On the first piece $z=h-h_0$ has $z_0=z_{-2}=0$, so $\Phi(0,z)=(0,\Gamma z)$ and $\Phi(0,\Gamma z)=(0,\Gamma^2z)=0$: the piece is nilpotent and contributes $0$. On the second piece the orbit is $(0,1)\mapsto(1,u)=(1,0)\mapsto(1,\gamma_0)\mapsto(1,\Gamma\gamma_0+\gamma_0)$, and the last state is fixed by $\Phi$. Its first coordinate is $1$. Hence the readout equals $h_0=a_0(h)$.
+\end{proof}
+
+\begin{corollary}
+For every irreducible factor $F$ of $P$, the dlog vector $h_F:=(P/F)F'/y$ satisfies $\lambda e_NY(h_F)=F_1$, the linear coefficient of $F$, for every $N$ as in Theorem~\ref{thm:collapse}. The readout at $N=0$, namely $h\mapsto a_0(\Gamma h)=h_{-2}$, vanishes on every $h_F$.
+\end{corollary}
+
+\begin{proof}
+The vectors $h_F$ are fixed by $K$, since $K$ is the Cartier operator on the log forms $h\,dy/(y\tau)$ and Cartier fixes logarithmic differentials. They start at $y^{-1}$, so $(h_F)_{-2}=0$, and with $G:=P/F$ one has $a_0(h_F)=[y^1](GF')=G_1F'_0+G_0F'_1=G_1F_1$, since $F'_1=2F_2=0$; finally $P_1=0$ (because $P'=y^2$) and $P_1=G_1+F_1$ give $G_1=F_1$, so $a_0(h_F)=F_1^2=F_1$. The second statement is Corollary~\ref{cor:parity}.
+\end{proof}
+
+\subsection{The $2$-power members}
+
+\begin{theorem}\label{thm:twopower}
+Suppose $\deg A=2^{m-1}$ and $P=(y^2+y+1)Q$ with $Q$ irreducible of degree $2^m$, $m\ge2$. Then $K$ has order $R=2^m$ on $W$ and is unipotent; the fixed space of $T_0$ is $\{Y(h):Kh=h\}$; and $T_0$ is unipotent on $F:=\operatorname{Im}E_0$, where $E_0$ is the Fitting idempotent of $T_0$.
+\end{theorem}
+
+\begin{proof}
+Since $P'=y^2$ and $P(0)=1$, the polynomial $P$ is squarefree of degree $2d+2$. For $h\in W$ the form $h\,dy/(y\tau)=hy\,dy/P$ has at most simple poles, located at the roots of $P$ and at $0$ and $\infty$; comparing dimensions ($\dim W=2d+3=(2d+4)-1$) shows that $W\,dy/(y\tau)$ is exactly the space of such logarithmic forms, and a form is determined by its residues. Write $c(r)$ for the residue at a root $r$; because the form is defined over $\F_2$, $c(r^2)=c(r)^2$. The Cartier operator fixes $dy/(y-r)$ and is $\frac12$-semilinear, so $(Kc)(r)=c(r)^{1/2}=c(r^{1/2})$. The Frobenius orbits on roots have lengths $2$ and $2^m$, so $R=2^m$ and $(K+I)^R=K^R+I=0$.
+
+If $T_0(f,g)=(f,g)$ then $\Lambda f=f$, which forces $f=c\cdot1$, because $f_k=f_{2k}=f_{4k}=\cdots$ vanishes for $k\ne0$; and then $Kg+g=c\cdot1$. Suppose $c=1$. Then $\sigma:=\sum_{i<R}K^i1=(K+I)^{R-1}1=(K+I)^Rg=0$. In residues, the form $1\cdot dy/(y\tau)=y\,dy/P$ has residue $r/P'(r)=1/r$ at each root, since $P'=y^2$, and no residue at $0$ or $\infty$. So $\sigma$ has residue $\sum_{i<R}r^{-2^i}=(R/n_F)\Tr(1/r)$ on the roots of each factor $F$ of degree $n_F$. For the quadratic factor the multiplicity $R/2$ is even, giving $0$. For $Q$ it is $\Tr(1/r)=Q_1/Q_0=Q_1$, and $P_1=0$ together with $P_1=Q_1+Q_0=Q_1+1$ gives $Q_1=1$. Hence $\sigma\ne0$, a contradiction, so $c=0$ and the fixed vectors are $Y(h)$ with $Kh=h$. These lie in $F$ because $E_0Y(h)=Y(h)$.
+
+For the last claim take $N=2^kR\ge m_0$ with $k\ge1$. Then $T_0^N=\begin{psmallmatrix}\pi&0\\ \Gamma_N&I\end{psmallmatrix}$, and passing from $N$ to $2N$ adds to $\kappa_N$ exactly $N/R$ complete orbit sums $\sigma$, which cancel since $N/R$ is even. Hence $T_0^{2N}=T_0^N$, so $T_0^N=E_0$ acts as the identity on $F$; since $N$ is a power of two, $(T_0|_F-I)^N=0$.
+\end{proof}
+
+\begin{remark}
+These results reduce the certification of unbounded thermal windows for the $2$-power members to a rank statement on the socle of $F/(Z\cap F)$, where $Z=\mathrm{span}\{(y,0),(0,y)\}$ is the unobservable subspace. That socle is three-dimensional: besides the classes of $Y(\tau+y)$ and $Y(h_{y^2+y+1})$ it contains $Y(g)$ with $(K+I)g=y$. The readouts at $N=0$ and at $N\equiv-1\pmod{2R}$ detect the first two; a readout provably detecting $Y(g)$ is the remaining open step.
+\end{remark}
+
