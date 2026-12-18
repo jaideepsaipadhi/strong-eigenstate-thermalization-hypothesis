@@ -5055,3 +5055,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Target lemma (would finish C8 with §139.36, §139.45, §139.54): I := span{λ∘P_w^ω : w} is invariant under right multiplication by T0, T1.
  Then I ∋ λ (= λ∘T0^ω, since λT0 = λ) and I ⊇ λ·⟨T0,T1⟩ = all-word observable dual. Tools: λT0 = λ, the semigroup identity
  (gh)^ω g = g(hg)^ω, finiteness (ω), and E = W² structure (T0+T1 invertible, K/L blocks). Not yet proved.
+§139.58 Reduction of the idempotent criterion to a monoid on F = Im E0 (dim W + 1)
+ The periodicity lemma (§111 item 1) normalizes the class to x ∈ F0 = Fitting part of T0 = Im E0 = {(c·1, h)} (E0 := T0^R, R a multiple of
+ p, R ≥ ν). On F, E0 = id and λ = (c,h) ↦ c. For a word s set Q_s := E0 P_s E0|_F. Then:
+   all-word readouts on F: λ∘P_s|_F = λ∘Q_s (λE0 = λ);   Q_t Q_s = Q_{s 0^R t};  Q_∅ = id_F.   So 𝒬 := {Q_s} is a MONOID on F.
+   idempotent readouts include λ∘(Q_s)^ω (from w = s 0^R: e_w|_F = (E0P_s)^ω|_F = Q_s^ω), hence λ∘g^ω for every g ∈ 𝒬.
+ So C8 (with §139.36, .45, .54) follows from the finite-monoid lemma
+   (M) for the monoid 𝒬 of operators on F:  span{λ∘g^ω : g ∈ 𝒬} ⊇ span{λ∘g : g ∈ 𝒬}   (restricted to F mod Z∩F).
+ Partial tool: if 𝒬 contains a rank-one idempotent ε = u ⊗ φ, then for g ∈ 𝒬, gε has rank ≤ 1 and (gε)^ω = gε if φ(gu) = 1, else 0;
+ so λ(gε)^ω = [φ(gu) = 1]·λ(gu)·φ. Whether such ε exist in 𝒬 (and enough of them) is the next check. (M) is false for general monoids
+ (a group gives only λ), so the K/L structure must enter — e.g. via the collapse E1 (which lowers rank to W+1 on V and further on F).
