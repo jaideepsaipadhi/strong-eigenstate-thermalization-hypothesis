@@ -5165,3 +5165,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    Ĝ_N = [[B_N, LΓ_Nκ1],[a_0, 1]]   on W × F2,
  and the certificate family is {λ e_N h}. Everything is now in terms of L, K on W (no 2×2 blocks). Next: B_N's recurrent part —
  L lowers degree (halving) and K permutes log residues, so B_N = L∘(K-twisted sum) should have a small, computable Fitting part.
+§139.70 B_N decomposed; why e_N has small rank; the remaining obstacle is the K-orbit step again
+ For N ≥ m0: Σ_{i=0}^{N} K^iL^{N−i} = κ_N ⊗ a_0 + K^N(I + R'),  κ_N := Σ_{i=0}^{N−m0} K^i 1,  R' := Σ_{j=1}^{m0−1} K^{−j}L^j.
+ Hence B_N = Lκ_N ⊗ a_0 + L K^N (I + R'), and on ker a_0, B_N = L K^N (I + R'). Both L and K are Cartier-type (K f = (A + y^{−1})Λf + Λ(yf)),
+ so L K^N is a degree-contracting map whose recurrent (Fitting) part sits in a bounded low-degree core — this is why rank e_N ∈ {1,…,4}
+ independently of deg A (§139.69).
+ But the certificate family is {λ e_N h : h ∈ H0}, and H0 acts on F through K (bijective on all of W). The span therefore depends on the
+ K-cyclic spans of the few functionals λ e_N — and §139.28 showed K-cyclic spans are member-specific (deficiency r … r+6). So the
+ uniform proof is again blocked at a K-orbit (normal-basis-type) statement, now for an explicit small set of functionals
+ {λ e_N : N mod p}. Honest status: the reduction is as small as it gets; the missing input is a number-theoretic statement about how these
+ low-degree functionals sit relative to the Frobenius orbits of the roots of τ (the factorization of y²τ). Not proved.
