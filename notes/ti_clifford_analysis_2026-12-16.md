@@ -4946,3 +4946,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So Φ(Z) = {0, 1} = F2. ∎  (Consistent with §135(d): the only invisible Φ-value is 1.)
  C8 status: U = ⟨z⟩ ⟺ (P1) + (P2). (P2) is now proved in general; (P1) is certified at genuine pump times on 4 members (§139.40)
  and its uniform proof is the single remaining step.
+§139.46 (P1) splits along T0^∞: spacer-invisible space is T0^{≥m0}-stable
+ Lemma (all members): for k ≥ m0 and any u, the spacer word for v0 = 0^k u is 0^k u 1^r 1^k ū = 0^k · [u 1^{r+k} ū], with r + k ≡ −|u|
+ (mod p) the correct spacer for u. Hence F_{0^k u}(v) = F_u(T0^k v), so N_P := spacer-invisible space satisfies T0^k N_P ⊆ N_P.
+ Consequence: N_P = Z ⟸ (I) + (II):
+   (I)  N_P ∩ Im T0^∞ = ⟨(0,y)⟩,  Im T0^∞ = {(c·1, h)};
+   (II) N_P ∩ ker T0^∞ = ⟨(y,0)⟩, ker T0^∞ = {(f, Σ_{j≥1}K^{−j}L^j f) : a_0(f) = 0} (§139.20).
+  Proof of ⟸: v ∈ N_P ⇒ T0^m v ∈ N_P ∩ Im = ⟨(0,y)⟩ ⊆ Z; T0 fixes (0,y), kills (y,0), so v ∈ Z + ker T0^∞, and v − z ∈ N_P ∩ ker ⊆ Z.
+ Numerics (split2.py): spacer rank on Im = dim Im − 1 (11/12, 17/18) and on ker = dim ker − 1 (9/10, 15/16) on {0,2,8}, {0,2,8,14} ✓.
+ So uniform (P1) = two half-size separation statements on explicit subspaces. Next: (I) on states (c·1, h).
