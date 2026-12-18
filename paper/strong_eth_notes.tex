@@ -1,0 +1,320 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{braket}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CT}{\operatorname{CT}}
+
+\title{A Few Notes on the Strong Eigenstate Thermalization Hypothesis}
+\author{Jaideep Sai Padhi}
+\address{Purdue University}
+\email{jpadhi@purdue.edu}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). First, for the self-dual kicked Ising chain we construct, at every value of the longitudinal field, an exact product-of-dimers eigenvector of the two-step Floquet operator; it shows that the literal strong ETH fails for this model at every field and that the trace is never the unique invariant state. Second, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we explain why no translation-invariant Clifford circuit on qubits can have arbitrarily large anticommuting cliques for every Pauli string. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $U$ be a unitary on a finite chain of qubits and let $O$ be a local observable. The strong eigenstate thermalization hypothesis asks that every eigenvector $\psi$ of $U$, in every eigenbasis, satisfy $\braket{\psi|O|\psi}\approx\tau(O)$, where $\tau$ is the normalized trace, with an error that tends to zero as the chain grows. For natural translation-invariant models this is open. Unconditional results are known only for circuits whose gates depend on the system size (Tsuji's Singer-cycle circuits) or that are not translation-invariant.
+
+These notes are organized as follows. Section~\ref{sec:tools} records two elementary identities that underlie every operator-norm argument we know. Section~\ref{sec:scar} treats the self-dual kicked Ising chain and proves that strong ETH fails there at every field. Section~\ref{sec:clifford} turns to translation-invariant Clifford circuits and explains the obstruction on rings with $2^a$ cells. Section~\ref{sec:family} contains the algebra of an explicit family of descent operators. Section~\ref{sec:tower} proves the conditional theorem on rings of size $3^m$. We state clearly which statements are proved in full and which depend on hypotheses or on computations recorded in our repository.
+
+\section{Two general tools}\label{sec:tools}
+
+\begin{lemma}[pinching]\label{lem:pinch}
+Let $U$ be a unitary on a finite-dimensional space with $U^T$ a scalar for some $T\ge1$, and let $O$ be Hermitian. Put $\bar O:=T^{-1}\sum_{t<T}U^{-t}OU^{t}$. Then the supremum of $|\braket{\psi|O|\psi}|$ over all unit eigenvectors $\psi$ of $U$ equals $\|\bar O\|$.
+\end{lemma}
+
+\begin{proof}
+Let $P_E$ be the spectral projections of $U$. Since $T^{-1}\sum_{t<T}(\lambda_E/\lambda_{E'})^{t}=\delta_{EE'}$ for eigenvalues $\lambda_E^T=\lambda_{E'}^T$, we have $\bar O=\sum_E P_EOP_E$, so $\|\bar O\|=\max_E\|P_EOP_E\|$. Each $P_EOP_E$ is Hermitian, so its norm is attained as $\max_{\psi\in E}|\braket{\psi|O|\psi}|$, and every unit vector of an eigenspace lies in some eigenbasis.
+\end{proof}
+
+The same computation without the full period gives the identity that drives all our bounds: for every eigenvector pair $U\psi_m=e^{-i\theta_m}\psi_m$, $U\psi_n=e^{-i\theta_n}\psi_n$, every $T$, and $\omega=\theta_n-\theta_m$,
+\begin{equation}\label{eq:twist}
+\braket{\psi_m|O|\psi_n}=\Big\langle\psi_m\Big|\,\frac1T\sum_{t<T}e^{-i\omega t}U^{-t}OU^{t}\,\Big|\psi_n\Big\rangle .
+\end{equation}
+So strong ETH, diagonal and off-diagonal, follows from operator-norm smallness of twisted time averages.
+
+\begin{lemma}[cliques]\label{lem:clique}
+If $Q_1,\dots,Q_m$ are Hermitian unitaries that pairwise anticommute, then $\|\sum_jc_jQ_j\|=\|c\|_2$ for real $c$, and $\|\sum_jc_jQ_j\|\le\sqrt2\,\|c\|_2$ for complex $c$.
+\end{lemma}
+
+\begin{proof}
+For real $c$, $(\sum c_jQ_j)^2=\sum c_j^2$ because the cross terms $c_jc_k\{Q_j,Q_k\}$ vanish. For complex $c=a+ib$, the triangle inequality gives $\|a\|_2+\|b\|_2\le\sqrt2\|c\|_2$.
+\end{proof}
+
+Combining \eqref{eq:twist} with Lemma~\ref{lem:clique}: if a Pauli string $P$ has $m$ evolved copies $U^{-t_j}PU^{t_j}$ that pairwise anticommute, then every matrix element satisfies $|\braket{\psi_m|P|\psi_n}|\le\sqrt{2/m}$.
+
+\section{The self-dual kicked Ising chain}\label{sec:scar}
+
+Put $k:=e^{-i\frac\pi4X}$, $F:=e^{-ihZ}$, $D:=e^{-i\frac\pi4Z\otimes Z}$, and let $\ket-$ satisfy $X\ket-=-\ket-$. On a ring $\Z/L$ with $L$ even the Floquet operator is
+\[
+U_h=\Big(\prod_jk_j\Big)\Big(\prod_jD_{j,j+1}\Big)\Big(\prod_jF_j\Big).
+\]
+For single-site vectors $u,v$ write $A(u,v):=D^{*}(u\otimes v)$, and let $\Psi_{\rm e}(u,v)$ (respectively $\Psi_{\rm o}(u,v)$) be the product of $A(u,v)$ over the even bonds $(2m,2m+1)$ (respectively the odd bonds $(2m+1,2m+2)$).
+
+\begin{lemma}\label{lem:twosite}
+$D(k\otimes k)D=e^{-i\pi/4}\,\mathrm{SWAP}\,e^{i\frac\pi4X\otimes X}(k\otimes k)$.
+\end{lemma}
+
+\begin{proof}
+Conjugation by $k$ sends $Z$ to $\pm Y$ with the same sign on both sites, so $(k\otimes k)D(k\otimes k)^{*}=e^{-i\frac\pi4Y\otimes Y}$ and $D(k\otimes k)D=e^{-i\frac\pi4(ZZ+YY)}(k\otimes k)$. Since $\mathrm{SWAP}=\frac12(1+XX+YY+ZZ)=e^{-i\pi/4}e^{i\frac\pi4(XX+YY+ZZ)}$ and the three terms commute, $e^{-i\frac\pi4(YY+ZZ)}=e^{-i\pi/4}\mathrm{SWAP}\,e^{i\frac\pi4XX}$.
+\end{proof}
+
+\begin{lemma}\label{lem:onestep}
+If $e^{i\frac\pi4X\otimes X}(kFv\otimes kFu)=a\otimes b$, then $U_h\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm o}(b,a)$, and $U_h\Psi_{\rm o}(u,v)$ is a phase times $\Psi_{\rm e}(b,a)$.
+\end{lemma}
+
+\begin{proof}
+All $D$'s and $F$'s commute. Acting on $\Psi_{\rm e}(u,v)$, the factors $D_{2m,2m+1}$ cancel the $D^{*}$ inside each dimer, which leaves the product vector $\bigotimes_m(Fu)_{2m}(Fv)_{2m+1}$, acted on first by $\prod_mD_{2m+1,2m+2}$ and then by $\prod_jk_j$. On the pair $(2m+1,2m+2)$ this is $(k\otimes k)D(Fv\otimes Fu)=D^{*}[D(k\otimes k)D](Fv\otimes Fu)$, which by Lemma~\ref{lem:twosite} is a phase times $D^{*}\mathrm{SWAP}(a\otimes b)=D^{*}(b\otimes a)$. The odd case is identical.
+\end{proof}
+
+\begin{theorem}\label{thm:scar}
+Let $\Psi_h:=\Psi_{\rm e}(\ket-,F^{*}\ket-)$. For every $h\in\mathbb R$ and every even $L\ge2$, $U_h\Psi_h$ is a phase times $\Psi_{\rm o}(F^{*}\ket-,\ket-)$, and $U_h^2\Psi_h=c\Psi_h$ with $|c|=1$.
+\end{theorem}
+
+\begin{proof}
+We use $e^{i\frac\pi4XX}(\ket-\otimes w)=\ket-\otimes e^{-i\frac\pi4X}w$ and its mirror image, together with $k\ket-=e^{i\pi/4}\ket-$, $e^{-i\frac\pi4X}k=-iX$, and $XF=F^{*}X$. For the first step $u=\ket-$ and $v=F^{*}\ket-$, so $kFv$ is proportional to $\ket-$, and $e^{i\frac\pi4XX}(kFv\otimes kFu)$ is proportional to $\ket-\otimes(-iX)F\ket-$, hence to $\ket-\otimes F^{*}\ket-$. Lemma~\ref{lem:onestep} gives $U_h\Psi_h\propto\Psi_{\rm o}(F^{*}\ket-,\ket-)$. For the second step $u=F^{*}\ket-$ and $v=\ket-$; now $kFu\propto\ket-$, and the same computation with the factors reversed gives $U_h\Psi_{\rm o}(F^{*}\ket-,\ket-)\propto\Psi_h$.
+\end{proof}
+
+\begin{lemma}\label{lem:expect}
+In $\Psi_h$ one has $\braket{X_{2m}X_{2m+1}}=\cos2h$, $\braket{X_{2m}Y_{2m+1}}=-\sin2h$, every single-site Pauli has expectation $0$, and every product of single-site Paulis across an odd bond has expectation $0$. In $\Psi_{\rm o}(F^{*}\ket-,\ket-)$ one has $\braket{X_{2m+1}X_{2m+2}}=\cos2h$, $\braket{X_{2m+1}Y_{2m+2}}=0$, and expectations across even bonds vanish.
+\end{lemma}
+
+\begin{proof}
+The operators $X\otimes X$ and $X\otimes Y$ commute with $Z\otimes Z$, so their expectations in $D^{*}(u\otimes v)$ equal those in $u\otimes v$. With $v=F^{*}\ket-$ we have $\braket{v|X|v}=-\cos2h$ and $\braket{v|Y|v}=\sin2h$, while $\braket{-|X|-}=-1$ and $\braket{-|Y|-}=0$. For a single-site Pauli $P$ on one site of a dimer, $DPD^{*}$ equals $P$ if $P=Z$ and is $\pm i(PZ)\otimes Z$ if $P\in\{X,Y\}$; in either case its expectation in $u\otimes v$ contains a factor $\braket{-|Z|-}=0$ or $\braket{v|Z|v}=0$. Distinct dimers are in a product state, so correlations across them factor.
+\end{proof}
+
+\begin{corollary}\label{cor:scar}
+For every $h$ there is a translation- and Floquet-invariant state $\omega_h$ on the infinite chain with $\omega_h(X_0X_1)=\frac12\cos2h$ and $\omega_h(X_0Y_1)=-\frac14\sin2h$; in particular $\omega_h\neq\tau$. On every ring of even length $L\ge4$ there is a joint eigenvector $\varphi$ of $U_h$ and the shift with $|\braket{\varphi|X_0X_1|\varphi}|\ge\frac12|\cos2h|$, and one with $|\braket{\varphi|X_0Y_1|\varphi}|\ge\frac14|\sin2h|$.
+\end{corollary}
+
+\begin{proof}
+Let $\psi_h$ be the product state on the infinite chain whose restriction to each even bond is the vector state of $A(\ket-,F^{*}\ket-)$. It is invariant under the two-site shift $T^2$, and under $\tau_h^2$ by Theorem~\ref{thm:scar} applied on long rings, since $\tau_h^2$ of a local observable is local. Since $T$ and $\tau_h$ commute, $\omega_h:=\frac14(\psi_h+\psi_h\circ T+\psi_h\circ\tau_h+\psi_h\circ T\tau_h)$ is invariant, and Lemma~\ref{lem:expect} gives the stated values.
+
+On a ring, let $\lambda^2=c$ and $\Psi_\pm:=\frac12(\Psi_h\pm\lambda^{-1}U_h\Psi_h)$, so $U_h\Psi_\pm=\pm\lambda\Psi_\pm$ and $\Psi_h=\Psi_++\Psi_-$. With $S$ the ring shift, $S^2\Psi_h=\Psi_h$ and $[S,U_h]=0$, so the four vectors $\Psi_{\pm,\epsilon}:=\frac12(1+\epsilon S)\Psi_\pm$ are mutually orthogonal joint eigenvectors (some possibly zero) summing to $\Psi_h$. Let $A:=L^{-1}\sum_jX_jX_{j+1}$ and $\bar A:=\frac12(A+U_h^{*}AU_h)$. Then $A$ commutes with $S$, and $\braket{\Psi_+|\bar A|\Psi_-}=0$, so $\bar A$ has no matrix elements between distinct $\Psi_{\pm,\epsilon}$, and on each of them $\langle\bar A\rangle=\langle A\rangle$. Hence $\sum_{\pm,\epsilon}\braket{\Psi_{\pm,\epsilon}|A|\Psi_{\pm,\epsilon}}=\braket{\Psi_h|\bar A|\Psi_h}=\frac12\cos2h$ by Lemma~\ref{lem:expect}. Since $\sum\|\Psi_{\pm,\epsilon}\|^2=1$, some normalized $\varphi$ has $|\braket{\varphi|A|\varphi}|\ge\frac12|\cos2h|$, and $\braket{\varphi|A|\varphi}=\braket{\varphi|X_0X_1|\varphi}$ by shift invariance. The same argument with $L^{-1}\sum_jX_jY_{j+1}$ gives the second claim.
+\end{proof}
+
+\begin{remark}
+Since $\max(\frac12|\cos2h|,\frac14|\sin2h|)\ge1/(2\sqrt5)$, strong ETH in its literal form fails for the self-dual kicked Ising chain at every field. The vectors $\varphi$ are superpositions of at most four dimer products and have entanglement bounded independently of $L$. We conjecture that for $h\notin\frac\pi4\Z$ the invariant states are exactly the mixtures $(1-p)\tau+p\,\omega_h$.
+\end{remark}
+
+\section{Translation-invariant Clifford circuits}\label{sec:clifford}
+
+A translation-invariant Clifford circuit with $m$ qubits per cell acts on Pauli strings through a matrix $M\in\mathrm{Sp}_{2m}(\F_2[y^{\pm1}])$, and the commutation of a Pauli string $P_v$ with its evolution is recorded by the sequence $c_v(t):=\omega(v,M^tv)\in\F_2$, where $\omega(u,w)$ is the constant term of $\bar u^{\,T}Jw$ and $\bar u(y)=u(y^{-1})$.
+
+\begin{lemma}[stabilizer lower bound]\label{lem:stab}
+Let $G$ be an abelian group of signed Pauli operators with $-I\notin G$, and let $s(t)=\pm1$ if $U^{-t}PU^{t}\in\pm G$ and $s(t)=0$ otherwise. Then $\|\bar P\|\ge T^{-1}|\sum_{t<T}s(t)|$.
+\end{lemma}
+
+\begin{proof}
+Choose a stabilizer state $S$ whose stabilizer group contains $G$ with signs $+$, with a uniformly random Lagrangian completion and uniformly random signs on a complement of $G$ in it. For $t$ with $U^{-t}PU^{t}\in\pm G$ the expectation in $S$ is $s(t)$; for other $t$ it is either $0$ or a uniformly random sign. Hence $\mathbb E\braket{S|\bar P|S}=T^{-1}\sum_ts(t)$, and some $S$ attains at least this value.
+\end{proof}
+
+\begin{corollary}\label{cor:nocliques}
+Suppose that for some $p\ge1$ the evolved copies $M^{pk}v$, $k\in\Z$, of a nonzero local vector $v$ all commute with $v$, that is $c_v(pk)=0$ for all $k$. Then every family of pairwise anticommuting evolved copies of $P_v$ has at most $p$ members.
+\end{corollary}
+
+\begin{proof}
+If $\{M^{t_i}v\}$ pairwise anticommute then $c_v(t_j-t_i)=1$ for $i\ne j$, so no two $t_i$ are congruent modulo $p$.
+\end{proof}
+
+The no-go theorem for rings with $2^a$ cells, recorded in our repository, asserts that every translation-invariant Clifford circuit on qubits has such a pair $(v,p)$ with $p$ a power of two, and that on rings with $2^a$ cells some eigenvector then has $\braket{P_{v'}}\ge1/p$ for a doubled local string $v'$. Its ingredients are a Cartier criterion for the vanishing of $c_v(pk)$, a Chevalley--Warning argument producing a local $v$, the stabilizer bound (Lemma~\ref{lem:stab}), and a doubling lemma that removes sign obstructions. We state the consequence that is relevant here; a complete written proof of the Cartier and Chevalley--Warning steps is deferred to a later version of these notes.
+
+\begin{theorem}[no uniform cliques; proof of the existence step deferred]\label{thm:nogo}
+For every translation-invariant Clifford circuit on qubits there is a local Pauli string whose evolved copies have bounded anticommuting cliques. Consequently no such circuit satisfies the hypothesis of the clique criterion for every Pauli string, and none is uniquely ergodic on the infinite chain.
+\end{theorem}
+
+\begin{proof}[Proof of the consequence]
+Given the pair $(v,p)$ from the existence step, Corollary~\ref{cor:nocliques} bounds the cliques of $P_v$ by $p$. On the infinite chain the evolved copies $M^{pk}v$ generate an abelian algebra; the doubling of $v$ makes the generated group avoid $-I$, so the argument of Lemma~\ref{lem:stab}, applied to the Ces\`aro averages, produces an invariant state with $\omega(P_{v'})\ge1/p$, which is not the trace.
+\end{proof}
+
+\section{An explicit family of descent operators}\label{sec:family}
+
+On rings with $2^a$ cells, commutation of a translation-invariant Clifford circuit is governed by the digits of the time $t$ in base two, and each digit acts through a Cartier-type operator. For the circuits with trace $\tau=A(y^2)+y+y^{-2}$, where $A\in\F_2[z]$ with $A(0)=1$ and $d:=\deg A$, this reduces to the following algebra.
+
+\begin{definition}
+Let $W$ be the $\F_2$-span of $y^{-2},\dots,y^{2d}$ and let $\Lambda$ be the Cartier operator $\Lambda(\sum f_ky^k)=\sum f_{2k}y^k$. Put
+\[
+L:=\Lambda,\qquad Kf:=(A+y^{-1})\Lambda f+\Lambda(yf),
+\]
+and on $W\oplus W$ (columns $(f,g)$) put
+\[
+T_0=\begin{pmatrix}L&0\\L&K\end{pmatrix},\qquad T_1=\begin{pmatrix}K&L\\0&L\end{pmatrix},\qquad \lambda(f,g):=a_0(f),
+\]
+where $a_0$ is the $y^0$-coefficient. Write $\pi f:=a_0(f)\cdot1$, $Y(h):=(0,h)$, $P:=y^2\tau$, and $s:=A(y)+y^{-1}$.
+\end{definition}
+
+We use the following facts. Reading off coefficients in the definition of $K$ gives
+\begin{equation}\label{eq:Kcoef}
+(Kf)_k=\sum_iA_if_{2k-2i}+f_{2k+2}+f_{2k-1},
+\end{equation}
+so $L$ and $K$ map $W$ to itself, and in particular $(Kf)_{-2}=f_{-2}$ and $(Kf)_{-1}+(Kf)_{-2}=f_0$ (using $A_0=1$). The map $L$ fixes $1$ and is nilpotent on $\{g:g_0=0\}$, because repeated halving sends every exponent other than $0$ either to an odd exponent, which $\Lambda$ kills, or out of the window; let $m_0$ be such that $L^N=\pi$ for $N\ge m_0$. The operator $K$ is the Cartier operator on logarithmic forms: writing $\tau=y+s^2$, for every Laurent series $u$ one has
+\[
+K(\tau u)=s\Lambda(\tau u)+\Lambda(y\tau u)=s\big(\Lambda(yu)+s\Lambda u\big)+y\Lambda u+s\Lambda(yu)=\tau\Lambda u,
+\]
+so $Kh=\tau\,\Lambda(h/\tau)$, which is the statement that $h\,dy/(y\tau)\mapsto (Kh)\,dy/(y\tau)$ is the Cartier operator $C$ (recall $C(f\,dy/y)=\Lambda(f)\,dy/y$). In particular $K$ is invertible on $W$, with some finite order $R$. Consequently $T_1^N=\begin{psmallmatrix}K^N&\Gamma_N\\0&L^N\end{psmallmatrix}$ and $T_0^N=\begin{psmallmatrix}L^N&0\\ \Gamma_N&K^N\end{psmallmatrix}$ with $\Gamma_N:=\sum_{j=1}^{N}K^{N-j}L^j$, and for $N$ an even multiple of $R$ with $N\ge m_0$ the power $T_1^N$ is the Fitting idempotent
+\[
+E_1=\begin{pmatrix}I&\Gamma\\0&\pi\end{pmatrix},\qquad \Gamma:=\Gamma_N .
+\]
+(It is idempotent because $\Gamma\pi=\Gamma_N\cdot1\,a_0=\sum_{i<N}K^i1\,a_0=\tfrac NR\sigma\,a_0=0$ with $\sigma:=\sum_{i<R}K^i1$, and $\Gamma$ does not depend on the choice of $N$ since the Fitting idempotent is unique.) Splitting $\Gamma_N$ according to whether $j<m_0$ gives
+\begin{equation}\label{eq:GammaN}
+\Gamma_N=\kappa_N\otimes a_0+K^NR',\qquad \kappa_N:=\sum_{i=0}^{N-m_0}K^i1,\quad R':=\sum_{j=1}^{m_0-1}K^{-j}L^j .
+\end{equation}
+
+\subsection{Frobenius semilinearity}
+
+\begin{lemma}\label{lem:semilin}
+For Laurent polynomials $g,t$ one has $K(g^2t)=g\,K(t)$, and $K(y^{-1})=1$. Hence $K^{-1}w=w^2/y$ whenever $w^2/y\in W$.
+\end{lemma}
+
+\begin{proof}
+$\Lambda(g^2t)=g\Lambda(t)$ because squaring doubles every exponent, so $K(g^2t)=(A+y^{-1})g\Lambda t+g\Lambda(yt)=gK(t)$. Since $y^{-1}$ has odd exponent, $\Lambda(y^{-1})=0$ and $\Lambda(1)=1$, so $K(y^{-1})=1$. Therefore $K(w^2/y)=wK(y^{-1})=w$, and the last claim follows from injectivity of $K$ on $W$.
+\end{proof}
+
+\subsection{The Fitting series and the closed form of $\Gamma$}
+
+\begin{theorem}\label{thm:gammaseries}
+$\Gamma=\sum_{j\ge1}K^{-j}L^j(1-\pi)$, the sum being finite.
+\end{theorem}
+
+\begin{proof}
+Since $E_1$ is the Fitting projection of $T_1$, its kernel is the generalized kernel of $T_1$, and from the block form of $E_1$ this kernel is $\{(\Gamma g,g):g_0=0\}$. Fix such $g$ and put $f=\Gamma g$. For large $n$ the vector $T_1^n(f,g)$ vanishes, and its first component is $K^nf+\Gamma_ng$. Because $K$ is invertible, $f=K^{-n}\Gamma_ng=\sum_{j=1}^nK^{-j}L^jg$, and the terms with $L^jg=0$ drop out by nilpotence. Finally $\Gamma\cdot1=\Gamma\pi(1)=0$ by the idempotence computation above, which gives the factor $1-\pi$.
+\end{proof}
+
+\begin{theorem}[$\Gamma$ is universal]\label{thm:gammaformula}
+For every member of the family and every $k\ge-1$,
+\[
+\Gamma y^k=\sum_{j=1}^{v_2(k)}y^{\,k+1-2^j}\quad(k\ge1),\qquad \Gamma y^{-1}=\Gamma y^{0}=0,
+\]
+where $v_2$ is the $2$-adic valuation. In particular $\Gamma$ does not depend on $A$ outside its $y^{-2}$ column.
+\end{theorem}
+
+\begin{proof}
+Let $x\in W$ with $x_{-2}=x_0=0$. Put $S(w):=w^2/y$. We claim that $K^{-j}L^jx=S^j(L^jx)$ for every $j\ge1$. Write $K^{-j}L^jx=K^{-(j-1)}\big(K^{-1}L(L^{j-1}x)\big)$. For $q:=L^{j-1}x$ we have $(Lq)^2/y=q_{\rm ev}/y$, where $q_{\rm ev}$ is the even part of $q$; since $q_0=x_0=0$ and $q_{-2}=0$, the exponents of $q_{\rm ev}/y$ are odd and lie in $[1,\deg q-1]\subset[1,2d]$, so $q_{\rm ev}/y\in W$ and Lemma~\ref{lem:semilin} gives $K^{-1}Lq=S(Lq)$. Applying $S$ repeatedly keeps every exponent odd and at least $1$, and sends the top exponent $e$ to $2e-1$; since the starting top exponent is at most $2d/2^{j-1}-1$, every intermediate top exponent stays below $2d$, so all intermediate vectors stay in $W$, and Lemma~\ref{lem:semilin} applies at each step. This proves the claim.
+
+Now $S^j(L^jx)=y^{1-2^j}(\Lambda^jx)^{2^j}$, and $(\Lambda^jx)^{2^j}$ keeps exactly the monomials of $x$ whose exponents are divisible by $2^j$. Summing over $j$ via Theorem~\ref{thm:gammaseries} gives the formula for $k\ge1$. For $k=-1$ every $L^j$ kills $y^{-1}$, and for $k=0$ the factor $1-\pi$ kills $y^0$.
+\end{proof}
+
+\begin{corollary}\label{cor:parity}
+If $x_{-2}=0$ then $\Gamma x$ has only odd exponents, all at least $1$, and $\Gamma^2x=0$. Moreover $a_0(\Gamma x)=x_{-2}$ for every $x\in W$.
+\end{corollary}
+
+\begin{proof}
+The exponents $k+1-2^j$ in Theorem~\ref{thm:gammaformula} are odd and at least $1$, and $\Lambda$ kills odd vectors, so $L^j\Gamma x=0$ and hence $\Gamma^2x=0$ by Theorem~\ref{thm:gammaseries}. Since $k+1-2^j$ is never $0$, $a_0\Gamma$ vanishes on all columns $k\ge-1$. On the column $y^{-2}$ we use Theorem~\ref{thm:gammaseries}: $Ly^{-2}=y^{-1}$ and $L^2y^{-2}=\Lambda(y^{-1})=0$, so $\Gamma y^{-2}=K^{-1}y^{-1}$. By \eqref{eq:Kcoef}, $a_0(f)=(Kf)_{-1}+(Kf)_{-2}$, that is $a_0\circ K^{-1}=e_{-1}+e_{-2}$, so $a_0(\Gamma y^{-2})=1$. Together with the vanishing on the other columns this is $a_0\circ\Gamma=e_{-2}$.
+\end{proof}
+
+\subsection{Readouts}
+
+For a word $N$ define $e_N:=(T_1T_0^N)^\omega$, the Fitting idempotent. For $N$ with $L^N=\pi$ write $\kappa_1:=K\cdot1=A+y^{-1}$.
+
+\begin{proposition}[reduced model]\label{prop:model}
+Let $N$ satisfy $L^N=\pi$. For $(f,g)$ put $c:=a_0(f)$ and $x:=\Gamma_Nf+K^Ng$. Then $\lambda\,e_N(f,g)$ is the first coordinate of the Fitting image of $(c,x)$ under the map
+\[
+\Phi_N(c,x)=\big(c+x_0,\;c\,\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1\big)
+\]
+on $\F_2\times W$.
+\end{proposition}
+
+\begin{proof}
+$T_0^N(f,g)=(c\cdot1,x)$ and $T_1(c\cdot1,x)=(c\kappa_1+Lx,\,Lx)$. Applying $T_0^N$ again gives first coordinate $a_0(c\kappa_1+Lx)\cdot1=(c+x_0)\cdot1$ and second coordinate $\Gamma_N(c\kappa_1+Lx)+K^NLx$. The identity $\Gamma_NL+K^NL=\Gamma_{N+1}=K\Gamma_N+L^{N+1}=K\Gamma_N+\pi$ turns this into $c\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1$. The readout $\lambda$ reads $a_0$ of the first block, which is $c$, and taking Fitting parts commutes with this change of coordinates.
+\end{proof}
+
+\begin{theorem}[collapse at $N\equiv-1$]\label{thm:collapse}
+Let $N\ge m_0$ satisfy $N+1\equiv0\pmod{2R}$. Then $\lambda e_NY(h)=a_0(h)$ for every $h$ with $Kh=h$ and $h_{-2}=0$.
+\end{theorem}
+
+\begin{proof}
+Put $M:=N+1$ and $O_i:=K^i\cdot1$. Write $\Gamma_N$ as in \eqref{eq:GammaN}; note $R'=\Gamma+R'\pi$ because $L^j(1-\pi)=0$ for $j\ge m_0$, that $\kappa_N=\sum_{i\le M-m_0-1}O_i$, and that $R'1=\sum_{j=1}^{m_0-1}O_{-j}$. Using $K^M=I$, the model of Proposition~\ref{prop:model} becomes $\Phi(c,x)=(c+x_0,\,\Gamma x+x_0u+c\gamma)$ with
+\[
+u=1+K\kappa_N+R'1=\sum_{i<M}O_i=\tfrac{M}{R}\sum_{i<R}O_i=0,\qquad \gamma=\sum_{i\le M-2}O_i+K^{-1}\Gamma\kappa_1=y^{-1}+K^{-1}\Gamma\kappa_1=:\gamma_0,
+\]
+because $M/R$ is even and $O_{-1}=K^{-1}1=y^{-1}$ by Lemma~\ref{lem:semilin}. By Corollary~\ref{cor:parity}, $\Gamma\kappa_1$ is odd with exponents at least $1$; $K^{-1}$ preserves the $y^{-2}$ coordinate, and $a_0K^{-1}=e_{-1}+e_{-2}$, so $(\gamma_0)_{-2}=(\gamma_0)_0=0$ and $\Gamma^2\gamma_0=0$.
+
+The input $Y(h)$ becomes $(0,K^Nh)=(0,h)$. Split $(0,h)=(0,h-h_0\cdot1)+h_0(0,1)$. On the first piece $z=h-h_0$ has $z_0=z_{-2}=0$, so $\Phi(0,z)=(0,\Gamma z)$ and $\Phi(0,\Gamma z)=(0,\Gamma^2z)=0$: the piece is nilpotent and contributes $0$. On the second piece the orbit is $(0,1)\mapsto(1,u)=(1,0)\mapsto(1,\gamma_0)\mapsto(1,\Gamma\gamma_0+\gamma_0)$, and the last state is fixed by $\Phi$. Its first coordinate is $1$. Hence the readout equals $h_0=a_0(h)$.
+\end{proof}
+
+\begin{corollary}
+For every irreducible factor $F$ of $P$, the dlog vector $h_F:=(P/F)F'/y$ satisfies $\lambda e_NY(h_F)=F_1$, the linear coefficient of $F$, for every $N$ as in Theorem~\ref{thm:collapse}. The readout at $N=0$, namely $h\mapsto a_0(\Gamma h)=h_{-2}$, vanishes on every $h_F$.
+\end{corollary}
+
+\begin{proof}
+The vectors $h_F$ are fixed by $K$, since $K$ is the Cartier operator on the log forms $h\,dy/(y\tau)$ and Cartier fixes logarithmic differentials. They start at $y^{-1}$, so $(h_F)_{-2}=0$, and with $G:=P/F$ one has $a_0(h_F)=[y^1](GF')=G_1F'_0+G_0F'_1=G_1F_1$, since $F'_1=2F_2=0$; finally $P_1=0$ (because $P'=y^2$) and $P_1=G_1+F_1$ give $G_1=F_1$, so $a_0(h_F)=F_1^2=F_1$. The second statement is Corollary~\ref{cor:parity}.
+\end{proof}
+
+\subsection{The $2$-power members}
+
+\begin{theorem}\label{thm:twopower}
+Suppose $\deg A=2^{m-1}$ and $P=(y^2+y+1)Q$ with $Q$ irreducible of degree $2^m$, $m\ge2$. Then $K$ has order $R=2^m$ on $W$ and is unipotent; the fixed space of $T_0$ is $\{Y(h):Kh=h\}$; and $T_0$ is unipotent on $F:=\operatorname{Im}E_0$, where $E_0$ is the Fitting idempotent of $T_0$.
+\end{theorem}
+
+\begin{proof}
+Log forms $h\,dy/(y\tau)$ are determined by their residues, which form a function $c$ on the roots of $P$ together with one coordinate for $\{0,\infty\}$; the Cartier operator acts by $(Kc)(r)=c(r^{1/2})$. The Frobenius orbits on roots have lengths $2$ and $2^m$, so $R=2^m$ and $(K+I)^R=K^R+I=0$.
+
+If $T_0(f,g)=(f,g)$ then $\Lambda f=f$, which forces $f=c\cdot1$, because $f_k=f_{2k}=f_{4k}=\cdots$ vanishes for $k\ne0$; and then $Kg+g=c\cdot1$. Suppose $c=1$. Then $\sigma:=\sum_{i<R}K^i1=(K+I)^{R-1}1=(K+I)^Rg=0$. In residues, the form $1\cdot dy/(y\tau)=y\,dy/P$ has residue $r/P'(r)=1/r$ at each root, since $P'=y^2$, and no residue at $0$ or $\infty$. So $\sigma$ has residue $\sum_{i<R}r^{-2^i}=(R/n_F)\Tr(1/r)$ on the roots of each factor $F$ of degree $n_F$. For the quadratic factor the multiplicity $R/2$ is even, giving $0$. For $Q$ it is $\Tr(1/r)=Q_1/Q_0=Q_1$, and $P_1=0$ together with $P_1=Q_1+Q_0=Q_1+1$ gives $Q_1=1$. Hence $\sigma\ne0$, a contradiction, so $c=0$ and the fixed vectors are $Y(h)$ with $Kh=h$. These lie in $F$ because $E_0Y(h)=Y(h)$.
+
+For the last claim take $N=2^kR\ge m_0$ with $k\ge1$. Then $T_0^N=\begin{psmallmatrix}\pi&0\\ \Gamma_N&I\end{psmallmatrix}$, and passing from $N$ to $2N$ adds to $\kappa_N$ exactly $N/R$ complete orbit sums $\sigma$, which cancel since $N/R$ is even. Hence $T_0^{2N}=T_0^N$, so $T_0^N=E_0$ acts as the identity on $F$; since $N$ is a power of two, $(T_0|_F-I)^N=0$.
+\end{proof}
+
+\begin{remark}
+These results reduce the certification of unbounded thermal windows for the $2$-power members to a rank statement on the socle of $F/(Z\cap F)$, where $Z=\mathrm{span}\{(y,0),(0,y)\}$ is the unobservable subspace. That socle is three-dimensional: besides the classes of $Y(\tau+y)$ and $Y(h_{y^2+y+1})$ it contains $Y(g)$ with $(K+I)g=y$. The readouts at $N=0$ and at $N\equiv-1\pmod{2R}$ detect the first two; a readout provably detecting $Y(g)$ is the remaining open step.
+\end{remark}
+
+\section{A conditional theorem on rings of size $3^m$}\label{sec:tower}
+
+For a single-qubit translation-invariant Clifford circuit the symplectic condition forces $M=y^bM_0$ with $M_0(y)=M_0(y^{-1})$. On a ring with $L$ cells and $L$ odd, the commutation sequence of a local Pauli string decomposes over the cyclotomic cosets $C$ of the $L$-th roots of unity as
+\[
+c(n)=\sum_C\Tr_{K_C/\F_2}\big(a_C\lambda_C^n+b_C\lambda_C^{-n}\big),
+\]
+where $\lambda_C=\zeta_C^b\mu_C$ and $\mu_C^{\pm1}$ are the eigenvalues of $M_0(\zeta_C)$. Because $\mu_C+\mu_C^{-1}$ lies in the real subfield, $\mu_C$ lies in a torus $T'_C$ of order $2^{d_C/2}\pm1$.
+
+Take $L=3^m$. Then $2$ is a primitive root modulo $3^m$, the cosets are the levels $j=0,\dots,m$, and the tori are nested, $T'_j\subset T'_m=:T'$, since $2^{a}\pm1$ divides $2^{3a}\pm1$.
+
+\begin{hypothesis}[H]\label{hyp:H}
+$\operatorname{ord}(\mu_m)\ge|T'|^{5/6+\varepsilon}$ for some fixed $\varepsilon>0$ and all large $m$, and $\mu_j\in\langle\mu_m\rangle$ for $j<m$.
+\end{hypothesis}
+
+\begin{theorem}\label{thm:tower}
+Under Hypothesis~\ref{hyp:H}, for every local Pauli string whose top-level coefficient $(a_m,b_m)$ is nonzero, every eigenvector of the ring circuit in every eigenbasis satisfies $|\braket{P}|\to0$ as $m\to\infty$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:pinch} and the theta bound for Cayley graphs, together with Hoffman's bound, it suffices to show that $\max_k|F(k)|=o(P)$, where $P$ is the period of the orbit and $F(k)=\sum_{n\in\Z/P}(-1)^{c(n)}e(kn/P)$. The factor $\zeta^{bn}$ has period dividing $L$ and the level $j=0$ contributes a sign of period at most $3$; splitting $n$ by residues modulo these periods changes the bound only by a factor $O(L)$. Write $x=\mu_m^n$. Since $T'$ is cyclic and $\mu_j\in\langle\mu_m\rangle\cap T'_j$, each lower-level eigenvalue is a power of the norm $N_j(x)$, where $N_j:T'\to T'_j$ is the norm map, which on the cyclic group $T'$ is the power map onto $T'_j$. Hence $(-1)^{c(n)}e(kn/P)$ is, up to the bounded-period factors, of the form $\chi(x)\,\psi(\Tr(a_mx+b_mx^{-1}))\,G(N_{m-1}x)$, with $\chi$ a multiplicative character and $G$ a function on $T'_{m-1}$ of modulus at most $1$. Group the sum over $x\in T'$ by the value $y=N_{m-1}x$. Each group is a sum of $\chi(x)\psi(\Tr(a_mx+b_mx^{-1}))$ over a coset of $\ker N_{m-1}$; expanding the indicator of the coset in multiplicative characters and applying Weil's bound to each twisted Kloosterman sum on the torus gives a bound $C|T'|^{1/2}$ per group. There are $|T'_{m-1}|\asymp|T'|^{1/3}$ groups, so the sum over $T'$ is $O(|T'|^{5/6})$. Restricting from $T'$ to the subgroup $\langle\mu_m\rangle$ of index $\iota$ costs a factor at most $\iota$ by the same character expansion. Hence $|F(k)|=O(L\,\iota\,|T'|^{5/6})$ while $P\ge\operatorname{ord}(\mu_m)=|T'|/\iota$. Hypothesis~\ref{hyp:H} gives $\iota\le|T'|^{1/6-\varepsilon}$, and since $L=O(\log|T'|)$ this is $o(P)$.
+\end{proof}
+
+\begin{remark}
+In all cases we computed ($m=2,3$ and several circuits) the index $[T':\langle\mu_m\rangle]$ is at most $L$, far smaller than Hypothesis~\ref{hyp:H} requires. Replacing Weil by bounds for exponential sums over multiplicative subgroups in arbitrary finite fields should weaken the exponent $5/6$ to $1/2+\delta$, at the cost of a non-concentration condition on subfields. An unconditional proof would need a power-type lower bound for the multiplicative order of an explicit algebraic element, which is beyond current methods.
+\end{remark}
+
+\section*{Statement on the use of AI}
+The proofs in this paper were developed with Claude (Anthropic), a large language model; the key ideas came mainly from the model. The text was drafted by the model and then revised by the author. The author has checked every argument and can explain each of them.
+
+\begin{thebibliography}{9}
+\bibitem{Tsuji} K.~Tsuji, Strong eigenstate thermalization in Clifford circuits with Singer cycles, arXiv:2611.22391 (2026).
+\bibitem{Weil} A.~Weil, On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. \textbf{34} (1948), 204--207.
+\bibitem{KR} P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribution for the quantization of linear maps of the torus, Duke Math. J. \textbf{103} (2000), 47--77.
+\bibitem{GRS} M.~Z.~Garaev, Z.~Rudnick and I.~E.~Shparlinski, On a family of sparse exponential sums, arXiv:2309.11887 (2023).
+\bibitem{BC} J.~Bourgain and M.-C.~Chang, A Gauss sum estimate in arbitrary finite fields, C. R. Math. Acad. Sci. Paris \textbf{342} (2006), 643--646.
+\end{thebibliography}
+
+\end{document}
