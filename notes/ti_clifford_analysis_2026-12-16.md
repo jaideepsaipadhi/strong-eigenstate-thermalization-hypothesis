@@ -5534,3 +5534,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  members the remaining non-trace layers carry the global Frobenius content (§139.110).
  Target theorem (local, all members): rank{λe_N|_Fix} = dim Fix − 1, where Fix = Y(K-fixed vectors) ⊕ ⟨c-branch⟩ — K-fixed vectors are the dlogs
  of the irreducible factors (Y(τ + y) = Y(s²) being the dlog-sum combination). Proving it ⇒ (ii) on the 2-power subfamily ⇒ C8 conditional on (α).
+§139.112 Local (trace-layer) theorem: no universal small set of N; residue/Cartier view of the needed functional
+ fixmin.py (14 members): the smallest N_max with rank{λe_N|_Fix : N ≤ N_max} = target ranges over 1, 2, 3, 4, 5, 7, 12 — member-dependent.
+ So the local theorem cannot be proved by evaluating a fixed finite list of readouts; it needs a structural argument over all N.
+ Useful formulation: on K-fixed h, the N = 0 readout is ψ(h) = a_0(Γh). In the differential model, with τ = y + s² (s = A + y^{−1}) and ω_F := dlog F
+ (Cartier-fixed), L acts on h_F dy/y = τ·ω_F as C((y + s²)ω_F) = C(yω_F) + s·ω_F — so the readouts of K-fixed vectors are Cartier iterates of
+ y·dlog F, a residue-computable object at the roots of F and at 0, ∞. Next: compute ψ(h_F) = a_0(Γh_F) via this Cartier formula.
