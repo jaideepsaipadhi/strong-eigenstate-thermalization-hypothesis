@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 14:21
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 14:24
 entering extended mode
 **strong_eth_notes.tex
 (./strong_eth_notes.tex
@@ -434,9 +434,12 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4] [5] [6]
-[7]
-<scar_fig.pdf, id=175, 650.43pt x 245.718pt>
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4]
+Underfull \vbox (badness 2368) has occurred while \output is active []
+
+ [5]
+[6] [7] [8]
+<scar_fig.pdf, id=188, 650.43pt x 245.718pt>
 File: scar_fig.pdf Graphic file (type pdf)
 <use scar_fig.pdf>
 Package pdftex.def Info: scar_fig.pdf  used on input line 273.
@@ -454,7 +457,7 @@ cmr/m/n/10.95 ([] 2\OML/cmm/m/it/10.95 h X[] \OT1/cmr/m/n/10.95 + [] 2\OML/cmm/
 m/it/10.95 h Y[]\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 Z[]:
  []
 
-[8] [9 <./scar_fig.pdf>]
+[9 <./scar_fig.pdf>]
 Overfull \hbox (5.45811pt too wide) in paragraph at lines 333--334
 []\OT1/cmr/m/n/10.95 Since $\OML/cmm/m/it/10.95 !\OT1/cmr/m/n/10.95 (\OML/cmm/m
 /it/10.95 S[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )) =
@@ -487,7 +490,7 @@ ML/cmm/m/it/10.95 v$\OT1/cmr/m/n/10.95 , if $\OML/cmm/m/it/10.95 M[]v \OMS/cmsy
 ]\OT1/cmr/m/n/10.95 ]\OML/cmm/m/it/10.95 M[]v \OMS/cmsy/m/n/10.95 ^^Z
  []
 
-[12] [13]
+[12] [13] [14]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 494.
@@ -500,7 +503,7 @@ Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
 (hyperref)                removing `math shift' on input line 494.
 
-[14] [15] [16] (./strong_eth_notes.aux)
+[15] [16] [17] (./strong_eth_notes.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -509,13 +512,13 @@ Package rerunfilecheck Info: File `strong_eth_notes.out' has not changed.
 (rerunfilecheck)             Checksum: 47A18EE8EA4A5FE96CCAD54F1C66DC9B;2386.
  ) 
 Here is how much of TeX's memory you used:
- 11403 strings out of 476106
- 172079 string characters out of 5793933
+ 11411 strings out of 476106
+ 172135 string characters out of 5793933
  1949975 words of memory out of 5000000
- 33023 multiletter control sequences out of 15000+600000
+ 33027 multiletter control sequences out of 15000+600000
  567684 words of font info for 72 fonts, out of 8000000 for 9000
  220 hyphenation exceptions out of 8191
- 75i,12n,79p,2120b,654s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,2120b,623s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texl
@@ -536,10 +539,10 @@ ts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
 c/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/symbols/msbm10.pfb>
-Output written on strong_eth_notes.pdf (16 pages, 432573 bytes).
+Output written on strong_eth_notes.pdf (17 pages, 434020 bytes).
 PDF statistics:
- 487 PDF objects out of 1000 (max. 8388607)
- 375 compressed objects within 4 object streams
- 94 named destinations out of 1000 (max. 500000)
+ 498 PDF objects out of 1000 (max. 8388607)
+ 385 compressed objects within 4 object streams
+ 98 named destinations out of 1000 (max. 500000)
  102 words of extra memory for PDF output out of 10000 (max. 10000000)
 
