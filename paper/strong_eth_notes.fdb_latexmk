@@ -1,5 +1,5 @@
 # Fdb version 4
-["pdflatex"] 1797613707.08763 "strong_eth_notes.tex" "strong_eth_notes.pdf" "strong_eth_notes" 1797613707.49543 0
+["pdflatex"] 1797613961.65391 "strong_eth_notes.tex" "strong_eth_notes.pdf" "strong_eth_notes" 1797613961.99535 0
   "/etc/texmf/tex/latex/sandbox/graphics.cfg" 1796278798 976 b9c872088b0e8d55cdc2b8771cca88d5 ""
   "/etc/texmf/web2c/texmf.cnf" 1796278798 1229 7706eb4027717dda55cce69422de04e0 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/amsfonts/cmextra/cmex7.tfm" 1246382020 1004 54797486969f23fa377b128694d548df ""
@@ -110,9 +110,9 @@
   "/usr/share/texmf/web2c/texmf.cnf" 1707919699 40399 f2c302f7d2af602abb742093540a5834 ""
   "/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map" 1796278798 124420 19feb0458b8681cc7c600be8c493a0f9 ""
   "/var/lib/texmf/web2c/pdftex/pdflatex.fmt" 1796278798 6830973 ec96d20819b162b09b4bb0e04244a196 ""
-  "strong_eth_notes.aux" 1797613707.42252 4514 1e32354572528dad5051146e43f57f51 "pdflatex"
-  "strong_eth_notes.out" 1797613707.42252 2821 d4db2fafc54ae9f2f09a55b1a990b480 "pdflatex"
-  "strong_eth_notes.tex" 1797613706.98953 42033 573946f397ed57be1e6f095952c3beb3 ""
+  "strong_eth_notes.aux" 1797613961.93256 4652 1c30c0ec2923a786943d18dd2747d7c4 "pdflatex"
+  "strong_eth_notes.out" 1797613961.93256 2821 d4db2fafc54ae9f2f09a55b1a990b480 "pdflatex"
+  "strong_eth_notes.tex" 1797613961.16677 44706 e2a7195d407e5494c1fd572c238134d6 ""
   (generated)
   "strong_eth_notes.aux"
   "strong_eth_notes.log"

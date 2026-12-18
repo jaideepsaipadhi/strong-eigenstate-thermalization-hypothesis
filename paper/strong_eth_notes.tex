@@ -27,12 +27,13 @@
 \address{Purdue University}
 \email{jpadhi@purdue.edu}
 \author{Prince Anand}
+\address{Independent researcher}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we show that a single commuting sub-orbit already rules out the clique mechanism for every Pauli string. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
+We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we prove, by a Cartier criterion and the Chevalley--Warning theorem, that every translation-invariant Clifford circuit on qubits has a local Pauli string with a commuting sub-orbit, so that its anticommuting cliques stay bounded. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
 \end{abstract}
 
 \maketitle
@@ -235,18 +236,37 @@ Suppose that for some $p\ge1$ the evolved copies $M^{pk}v$, $k\in\Z$, of a nonze
 If $\{M^{t_i}v\}$ pairwise anticommute then $c_v(t_j-t_i)=1$ for $i\ne j$, so no two $t_i$ are congruent modulo $p$.
 \end{proof}
 
-For every translation-invariant Clifford circuit on qubits that we have examined, a pair $(v,p)$ as in Corollary~\ref{cor:nocliques} exists with $p$ a power of two. A general argument, based on a Cartier criterion for the vanishing of $c_v(pk)$ and a Chevalley--Warning count, is sketched in our working notes; since it has not yet been written in a form we are willing to certify, we state its conclusion as a hypothesis.
+We now prove that such a pair always exists. Write $R:=\F_2[y^{\pm1}]$ and let $D(s,y):=\det(I-sM)\in R[s]$; note $D(0,y)=1$. For an integer $p=2^J$ let $\Lambda^J$ be the two-variable Cartier operator on $R[s]$ that keeps the monomials $s^{pa}y^{pb}$ and sends them to $s^ay^b$; it is $\F_2$-linear.
 
-\begin{hypothesis}[commuting sub-orbit]\label{hyp:CW}
-The circuit admits a nonzero local $v$ and a $p\ge1$ with $c_v(pk)=0$ for all $k\in\Z$.
-\end{hypothesis}
+\begin{lemma}[Cartier criterion]\label{lem:cartier}
+For $v\in R^{2m}$ put $N_v(s,y):=\bar v^{\,T}J\operatorname{adj}(I-sM)v\in R[s]$ and $Q_v:=N_vD^{p-1}$. Then, as power series in $s$,
+\[
+\sum_{k\ge0}c_v(pk)\,s^k=\CT_y\!\Big(\frac{\Lambda^J(Q_v)}{D(s,y)}\Big).
+\]
+\end{lemma}
 
-\begin{theorem}\label{thm:nogo}
-Under Hypothesis~\ref{hyp:CW}, the evolved copies of $P_v$ have anticommuting cliques of size at most $p$. In particular the clique mechanism of Section~\ref{sec:tools} cannot give strong ETH for every Pauli string of such a circuit.
+\begin{proof}
+Since $c_v(k)$ is the constant term of $\bar v^{\,T}JM^kv$, we have $\sum_kc_v(k)s^k=\CT_y\big(\bar v^{\,T}J(I-sM)^{-1}v\big)=\CT_y(N_v/D)$. Let $\Lambda_s$ keep the powers $s^{pa}$ and send them to $s^a$, and define $\Lambda_y$ likewise; then $\sum_kc_v(pk)s^k=\CT_y\Lambda_s(N_v/D)$. In characteristic $2$ we have $D(s,y)^p=D(s^p,y^p)$, so $N_v/D=Q_v/D(s^p,y^p)$, and since $\Lambda_s(F\cdot G(s^p))=\Lambda_s(F)\,G(s)$ we get $\Lambda_s(N_v/D)=\Lambda_s(Q_v)/D(s,y^p)$. Finally $\CT_y(F)=\CT_y(\Lambda_yF)$ for every $F$, and $\Lambda_y(F\cdot G(y^p))=\Lambda_y(F)\,G(y)$, which gives the formula.
+\end{proof}
+
+\begin{theorem}[commuting sub-orbits exist]\label{thm:CW}
+Every translation-invariant Clifford circuit on qubits admits a nonzero local $v$ and a power of two $p$ with $c_v(pk)=0$ for all $k\in\Z$.
 \end{theorem}
 
 \begin{proof}
-This is Corollary~\ref{cor:nocliques}.
+Let $e$ bound the $y$-degrees (in absolute value) of all coefficients of $D$, and $e'$ those of the entries of $\operatorname{adj}(I-sM)$. Fix an integer $n>2(2e+3)$ and consider vectors $v$ supported on $n$ consecutive cells; they form an $\F_2$-space of dimension $2mn$. Choose $p=2^J\ge n+2e'+1$.
+
+For such $v$ the polynomial $Q_v$ has $s$-degree at most $(2m-1)+2m(p-1)=2mp-1$, and $y$-degrees bounded in absolute value by $n+e'+(p-1)e$. Hence $\Lambda^J(Q_v)$ lies in the space $C$ of polynomials of $s$-degree less than $2m$ whose coefficients have $y$-degrees in $[-e-1,e+1]$, and $\dim_{\F_2}C\le 2m(2e+3)$, independently of $v$ and $J$. Let $\mathcal K\subset C$ be the subspace of $P$ with $\CT_y(P/D)=0$. By Lemma~\ref{lem:cartier}, $c_v(pk)=0$ for all $k\ge0$ if and only if $\Lambda^J(Q_v)\in\mathcal K$.
+
+The map $v\mapsto Q_v$ is quadratic over $\F_2$ in the coordinates of $v$, and $\Lambda^J$ is linear, so $v\mapsto\Lambda^J(Q_v)\bmod\mathcal K$ is given by at most $\dim(C/\mathcal K)\le2m(2e+3)$ quadratic forms in $2mn$ variables. Since $2mn>2\cdot2m(2e+3)$, the Chevalley--Warning theorem \cite{Chevalley} shows that the number of common zeros is even; as $v=0$ is one, there is a nonzero common zero $v$. For it $c_v(pk)=0$ for all $k\ge0$, and for $k<0$ because $c_v(-t)=\omega(v,M^{-t}v)=\omega(M^tv,v)=c_v(t)$.
+\end{proof}
+
+\begin{theorem}[no uniform cliques]\label{thm:nogo}
+For every translation-invariant Clifford circuit on qubits there is a local Pauli string whose evolved copies have anticommuting cliques of bounded size. In particular the clique mechanism of Section~\ref{sec:tools} cannot give strong ETH for every Pauli string of such a circuit.
+\end{theorem}
+
+\begin{proof}
+Combine Theorem~\ref{thm:CW} with Corollary~\ref{cor:nocliques}.
 \end{proof}
 
 \begin{remark}
@@ -420,6 +440,7 @@ The proofs in this paper were developed with Claude (Anthropic), a large languag
 \begin{thebibliography}{9}
 \bibitem{Tsuji} N.~Tsuji, Strong eigenstate thermalization in Singer-cycle Clifford circuits, arXiv:2611.22391 (2026).
 \bibitem{XSW} Z.-P.~Xu, R.~Schwonnek and A.~Winter, Bounding the joint numerical range of Pauli strings by graph parameters, PRX Quantum (2024); arXiv:2308.00753.
+\bibitem{Chevalley} C.~Chevalley, D\'emonstration d'une hypoth\`ese de M.~Artin, Abh. Math. Sem. Univ. Hamburg \textbf{11} (1935), 73--75; E.~Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, ibid., 76--83.
 \bibitem{Lovasz} L.~Lov\'asz, On the Shannon capacity of a graph, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
 \bibitem{Weil} A.~Weil, On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. \textbf{34} (1948), 204--207.
 \bibitem{KR} P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribution for the quantization of linear maps of the torus, Duke Math. J. \textbf{103} (2000), 47--77.
