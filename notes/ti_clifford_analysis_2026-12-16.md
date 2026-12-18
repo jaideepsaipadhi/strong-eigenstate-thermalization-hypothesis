@@ -5213,3 +5213,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  roots of τ, so every value is global in A even for short words and short strings. What §139.73 found is a RANK fact (bounded a, b suffice
  to separate), not a locality of values; it cannot be converted into an A-independent finite check this way.
  Remaining honest frontier unchanged: a uniform reason why the (global) idempotent readouts separate short-string states.
+§139.75 Controlled-factorization attempt via monomial A: no control
+ A = y^m gives P = y^{2m+2} + y³ + 1 (a trinomial). Factor degrees for m = 1..39 (galois): irreducible only at m = 1, 2, 4, 5, 8, 9, 13, 25, 32;
+ otherwise mixed factorizations (e.g. m = 3: 3+5, m = 7: 3+13, m = 15: 6+26, m = 31: 3+4+13+44). The 2-power-degree members (m = 2^{k−1}−1)
+ are NOT irreducible for k = 3, 4, 5, 6. No structural control of the Frobenius orbits from this choice.
+ Status: the single unproved uniform step of C8 is a finite-field statement about Frobenius orbits of the roots of y²τ relative to explicit
+ low-degree functionals; every route (general A, uniserial subfamily, locality, monomial A) either depends on the member or on open
+ problems about irreducible polynomials with prescribed coefficients.
