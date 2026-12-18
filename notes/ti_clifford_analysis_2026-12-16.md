@@ -4451,3 +4451,15 @@ This replaces the unproved cyclicity statement by (i) a triangularity check of e
 norm inequality. Next: verify triangularity of γ_{a,j} and test the bound numerically.
 §139 sanity (cmarg/liou.py): A = 1+y+y⁴ (span τ = 10), window D = 6, 3000 random nonzero (C0, C1): max ord_y(C0u + C1) = 8, below the
 proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + small). The norm argument is consistent with the data.
+§139.1 Triangularity check — the naive version of §139 fails
+ Since u² = τu + 1, u^a = α_a(τ)u + β_a(τ) with α_a, β_a ∈ F2[τ] (Chebyshev/Dickson type, degree ≈ a in τ). Hence Q_a = σ(c0u^a + c1u^{a−1})
+ = σ(C0^{(a)}u + C1^{(a)}) with C0^{(a)} = c0α_a + c1α_{a−1}, C1^{(a)} = c0β_a + c1β_{a−1}: every pump readout is a coefficient functional
+ of a series of the SAME quadratic form. Within one a the weights are triangular: the i = 0 term P_0 = τ^a has leading y^{-2a} with
+ coefficient 1, so the readout is [y^{2a}](Λ^K Q_a) + (lower coefficients).
+ BUT: deg C^{(a)} ≈ D + a·N, so the Liouville bound for Q_a is ≈ 3aN + O(D) ≫ 2a. One readout per (a, K mod period) reads coefficient 2a,
+ far below the bound — no injectivity. Back-substitution across different a fails because the series changes with a.
+ Salvage needed: control the stable images Λ^K Q_a directly (their degree is bounded by the window, not by aN — Cartier contracts
+ degrees), i.e. apply the norm bound to the STABLE pair (C0^{(a,K)}, C1^{(a,K)}) of bounded degree D_stab, where the bound is
+ O(D_stab + N), and then ask whether coefficient 2a ≥ that bound for large a: since a is unbounded and D_stab is not, this works IF
+ the readout at large a reads the 2a-th coefficient of the bounded-degree stable series — which is ZERO beyond the bound unless the
+ series is nonzero there… needs care: for 2a beyond the series' support pattern, the readout is a deep coefficient again.
