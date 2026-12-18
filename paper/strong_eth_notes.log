@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 12:06
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 12:08
 entering extended mode
 **strong_eth_notes.tex
 (./strong_eth_notes.tex
@@ -279,30 +279,30 @@ File: l3backend-pdftex.def 2024-01-04 L3 backend support: PDF output (pdfTeX)
 ) (./strong_eth_notes.aux)
 \openout1 = `strong_eth_notes.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 30.
-LaTeX Font Info:    ... okay on input line 30.
-LaTeX Font Info:    Trying to load font information for U+msa on input line 30.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 32.
+LaTeX Font Info:    ... okay on input line 32.
+LaTeX Font Info:    Trying to load font information for U+msa on input line 32.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsa.fd
 File: umsa.fd 2013/01/14 v3.01 AMS symbols A
 )
-LaTeX Font Info:    Trying to load font information for U+msb on input line 30.
+LaTeX Font Info:    Trying to load font information for U+msb on input line 32.
 
 (/usr/share/texlive/texmf-dist/tex/latex/amsfonts/umsb.fd
 File: umsb.fd 2013/01/14 v3.01 AMS symbols B
@@ -378,26 +378,54 @@ e
 \Gin@req@height=\dimen176
 \Gin@req@width=\dimen177
 )
-Package hyperref Info: Link coloring OFF on input line 30.
+Package hyperref Info: Link coloring OFF on input line 32.
 (./strong_eth_notes.out) (./strong_eth_notes.out)
 \@outlinefile=\write3
 \openout3 = `strong_eth_notes.out'.
 
-[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2] [3] [4]
+[1{/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}] [2]
+Overfull \hbox (44.20634pt too wide) detected at line 137
+[][][]\OML/cmm/m/it/10.95 ^^\[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 X[]\OT1/
+cmr/m/n/10.95 ) = \OMS/cmsy/m/n/10.95 ^^@\OML/cmm/m/it/10.95 Z[]\OT1/cmr/m/n/10
+.95 ([] 2\OML/cmm/m/it/10.95 h X[] \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.9
+5 2\OML/cmm/m/it/10.95 h Y[]\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 Z[];  ^^\[]
+\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 Y[]\OT1/cmr/m/n/10.95 ) = \OMS/cmsy/m/n
+/10.95 ^^@\OML/cmm/m/it/10.95 Z[];  ^^\[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.9
+5 Z[]\OT1/cmr/m/n/10.95 ) = \OMS/cmsy/m/n/10.95 ^^@\OML/cmm/m/it/10.95 Z[]\OT1/
+cmr/m/n/10.95 ([] 2\OML/cmm/m/it/10.95 h X[] \OT1/cmr/m/n/10.95 + [] 2\OML/cmm/
+m/it/10.95 h Y[]\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 Z[]:
+ []
+
+[3] [4]
+Overfull \hbox (5.45811pt too wide) in paragraph at lines 188--189
+[]\OT1/cmr/m/n/10.95 Since $\OML/cmm/m/it/10.95 !\OT1/cmr/m/n/10.95 (\OML/cmm/m
+/it/10.95 S[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )) =
+ \OML/cmm/m/it/10.95 !\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/1
+0.95 )$ for ev-ery $(\OML/cmm/m/it/10.95 T; ^^\[]\OT1/cmr/m/n/10.95 )$-invarian
+t state $\OML/cmm/m/it/10.95 !$\OT1/cmr/m/n/10.95 , we have $\OMS/cmsy/m/n/10.9
+5 j\OML/cmm/m/it/10.95 !\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n
+/10.95 )\OMS/cmsy/m/n/10.95 j ^^T [][] [][] \OML/cmm/m/it/10.95 S[]\OT1/cmr/m/n
+/10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )[] =
+ []
+
+
+LaTeX Warning: Reference `eq:alpha0' on page 5 undefined on input line 214.
+
+[5] [6]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 213.
+(hyperref)                removing `math shift' on input line 301.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `\Gamma' on input line 213.
+(hyperref)                removing `\Gamma' on input line 301.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 213.
+(hyperref)                removing `math shift' on input line 301.
 
-[5]
-Overfull \hbox (2.53148pt too wide) detected at line 271
+[7]
+Overfull \hbox (2.53148pt too wide) detected at line 359
 \OML/cmm/m/it/10.95 u \OT1/cmr/m/n/10.95 = 1 + \OML/cmm/m/it/10.95 K^^T[] \OT1/
 cmr/m/n/10.95 + \OML/cmm/m/it/10.95 R[]\OT1/cmr/m/n/10.95 1 = [] \OML/cmm/m/it/
 10.95 O[] \OT1/cmr/m/n/10.95 = [] [] \OML/cmm/m/it/10.95 O[] \OT1/cmr/m/n/10.95
@@ -408,43 +436,46 @@ cmr/m/n/10.95 + \OML/cmm/m/it/10.95 R[]\OT1/cmr/m/n/10.95 1 = [] \OML/cmm/m/it/
 /m/n/10.95 =: \OML/cmm/m/it/10.95 ^^M[];
  []
 
-[6]
+[8]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 287.
-
-
-Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 287.
+(hyperref)                removing `math shift' on input line 375.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 303.
+(hyperref)                removing `math shift' on input line 375.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 303.
+(hyperref)                removing `math shift' on input line 391.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 303.
+(hyperref)                removing `superscript' on input line 391.
 
-[7] [8] [9] (./strong_eth_notes.aux)
+
+Package hyperref Warning: Token not allowed in a PDF string (Unicode):
+(hyperref)                removing `math shift' on input line 391.
+
+[9] [10] [11] (./strong_eth_notes.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
  ***********
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `strong_eth_notes.out' has not changed.
-(rerunfilecheck)             Checksum: 98C308B6391CBE64EBEFD416AFF716F0;2562.
+(rerunfilecheck)             Checksum: D4DB2FAFC54AE9F2F09A55B1A990B480;2821.
  ) 
 Here is how much of TeX's memory you used:
- 11322 strings out of 476106
- 171116 string characters out of 5793933
- 1948975 words of memory out of 5000000
- 32980 multiletter control sequences out of 15000+600000
+ 11350 strings out of 476106
+ 171496 string characters out of 5793933
+ 1947975 words of memory out of 5000000
+ 32996 multiletter control sequences out of 15000+600000
  566983 words of font info for 70 fonts, out of 8000000 for 9000
  220 hyphenation exceptions out of 8191
- 75i,8n,79p,1881b,622s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,1881b,622s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texl
@@ -465,10 +496,10 @@ ts/type1/public/amsfonts/cm/cmti9.pfb></usr/share/texlive/texmf-dist/fonts/type
 1/public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/publi
 c/amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/symbols/msbm10.pfb>
-Output written on strong_eth_notes.pdf (9 pages, 329319 bytes).
+Output written on strong_eth_notes.pdf (11 pages, 345401 bytes).
 PDF statistics:
- 290 PDF objects out of 1000 (max. 8388607)
- 234 compressed objects within 3 object streams
- 58 named destinations out of 1000 (max. 500000)
- 97 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 326 PDF objects out of 1000 (max. 8388607)
+ 268 compressed objects within 3 object streams
+ 70 named destinations out of 1000 (max. 500000)
+ 105 words of extra memory for PDF output out of 10000 (max. 10000000)
 

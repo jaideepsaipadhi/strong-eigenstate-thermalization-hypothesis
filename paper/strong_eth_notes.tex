@@ -7,6 +7,8 @@
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem*{theorem*}{Main Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\symp}[2]{\langle #1,#2\rangle}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
 \theoremstyle{definition}
@@ -30,7 +32,7 @@
 \begin{document}
 
 \begin{abstract}
-We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Second, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we show that a single commuting sub-orbit already rules out the clique mechanism for every Pauli string. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
+We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we show that a single commuting sub-orbit already rules out the clique mechanism for every Pauli string. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
 \end{abstract}
 
 \maketitle
@@ -45,7 +47,7 @@ Our main result is negative. The self-dual kicked Ising chain is a standard exam
 For every longitudinal field $h$ and every even ring length $L\ge4$, the self-dual kicked Ising Floquet operator $U_h$ has an eigenvector $\varphi$, also an eigenvector of the translation, with $|\braket{\varphi|X_0X_1|\varphi}|\ge\frac12|\cos2h|$ or $|\braket{\varphi|X_0Y_1|\varphi}|\ge\frac14|\sin2h|$. Since $\max(\frac12|\cos2h|,\frac14|\sin2h|)\ge1/(2\sqrt5)$, strong ETH fails at every $h$.
 \end{theorem*}
 
-These notes are organized as follows. Section~\ref{sec:tools} records two elementary identities that underlie every operator-norm argument we know. Section~\ref{sec:scar} treats the self-dual kicked Ising chain and proves that strong ETH fails there at every field. Section~\ref{sec:clifford} turns to translation-invariant Clifford circuits and explains the obstruction on rings with $2^a$ cells. Section~\ref{sec:family} contains the algebra of an explicit family of descent operators. Section~\ref{sec:tower} proves the conditional theorem on rings of size $3^m$. We state clearly which statements are proved in full and which depend on hypotheses or on computations recorded in our repository.
+These notes are organized as follows. Section~\ref{sec:tools} records two elementary identities that underlie every operator-norm argument we know. Section~\ref{sec:scar} treats the self-dual kicked Ising chain and proves that strong ETH fails there at every field. Section~\ref{sec:rays} records the observables that do thermalize in every eigenvector of that model (light-cone rays) and a sharp magnetization bound. Section~\ref{sec:clifford} turns to translation-invariant Clifford circuits and explains the obstruction on rings with $2^a$ cells. Section~\ref{sec:family} contains the algebra of an explicit family of descent operators. Section~\ref{sec:tower} proves the conditional theorem on rings of size $3^m$. We state clearly which statements are proved in full and which depend on hypotheses or on computations recorded in our repository.
 
 \section{Two general tools}\label{sec:tools}
 
@@ -126,6 +128,92 @@ On a ring, let $\lambda^2=c$ and $\Psi_\pm:=\frac12(\Psi_h\pm\lambda^{-1}U_h\Psi
 \begin{remark}
 Since $\max(\frac12|\cos2h|,\frac14|\sin2h|)\ge1/(2\sqrt5)$, strong ETH in its literal form fails for the self-dual kicked Ising chain at every field. The vectors $\varphi$ are superpositions of at most four dimer products and have entanglement bounded independently of $L$. We conjecture that for $h\notin\frac\pi4\Z$ the invariant states are exactly the mixtures $(1-p)\tau+p\,\omega_h$.
 \end{remark}
+
+\section{What does thermalize: light-cone rays}\label{sec:rays}
+
+The scar of Section~\ref{sec:scar} lives on the bond observables $X_0X_1$ and $X_0Y_1$. The results of this section, due to the second author, show that three other observables are thermal in every joint eigenvector at every field, and give a sharp bound for the magnetization. We work on the quasi-local algebra $\mathcal A$ of the infinite chain with shift $T$ and Floquet automorphism $\tau_h$, given on single sites by
+\begin{equation}\label{eq:tauh}
+\tau_h(X_j)=-Z_{j-1}(\cos2h\,X_j-\sin2h\,Y_j)Z_{j+1},\quad \tau_h(Y_j)=-Z_j,\quad \tau_h(Z_j)=-Z_{j-1}(\sin2h\,X_j+\cos2h\,Y_j)Z_{j+1}.
+\end{equation}
+On a ring it is implemented by $U_h^{*}(\cdot)U_h$ with $U_h$ as in Section~\ref{sec:scar}.
+
+Call a Pauli operator at a site \emph{in-plane} if it lies in $\{X, Y\}$.
+
+\begin{lemma}[Light-cone edge structure for all $h$]\label{lem:edge}
+Let $h \in \mathbb R$.
+\begin{enumerate}
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(X_0)$ is supported in $[-d, d]$, carries $Z$ at sites $\pm d$, and carries an in-plane Pauli at sites $\pm(d-1)$ (for $d \ge 2$; at site $0$ for $d = 1$).
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(Z_0 Z_1)$ is supported in $[-d, d+1]$, carries $Z$ at sites $-d$ and $d+1$, and carries an in-plane Pauli at sites $-(d-1)$ and $d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), at $d = 1$, \eqref{eq:tauh} gives $\tau_h(X_0) = -Z_{-1}(\cos 2h\, X_0 - \sin 2h\, Y_0) Z_1$, which has $Z$ at $\pm 1$ and in-plane Paulis at $0$. Assume the statement holds for $d \ge 1$, and consider any Pauli branch $P$ of $\tau_h^d(X_0)$ supported in $[-d, d]$ with $Z$ at $d$. Applying \eqref{eq:tauh} site by site, site $d$ maps to $-Z_{d-1}(\sin 2h\, X_d + \cos 2h\, Y_d) Z_{d+1}$. No site strictly to the left of $d$ can reach site $d+1$, so every branch of $\tau_h(P)$ has rightmost site $d+1$ carrying $Z$. At site $d$, the only other possible factor is a $Z_d$ contributed by site $d-1$; since the product of an in-plane Pauli with $I$ or $Z$ is again in-plane (up to a phase), site $d$ carries an in-plane Pauli in every branch. Reflection symmetry gives the left edge $-d-1$ and $-d$.
+
+For (2), at $d = 1$, direct multiplication of \eqref{eq:tauh} gives
+\begin{align*}
+\tau_h(Z_0 Z_1) &= Z_{-1}\bigl(\sin 2h\, X_0 + \cos 2h\, Y_0\bigr) Z_1 \cdot Z_0 \bigl(\sin 2h\, X_1 + \cos 2h\, Y_1\bigr) Z_2 \\
+&= Z_{-1}\bigl(\cos 2h\, X_0 - \sin 2h\, Y_0\bigr)\bigl(\cos 2h\, X_1 - \sin 2h\, Y_1\bigr) Z_2,
+\end{align*}
+which is supported on $[-1, 2]$, carries $Z$ at $-1$ and $2$, and carries in-plane Paulis at $0$ and $1$. The same inductive step as in (1) preserves $Z$ at the outermost sites $-d, d+1$ and in-plane Paulis at $-(d-1), d$ for all $d \ge 1$.
+\end{proof}
+
+\begin{theorem}[All-$h$ Strong ETH for $X_0$, $Z_0 Z_1$, and $Y_0 Y_1$]\label{thm:all-h-rays}
+Let $h \in \mathbb R$ and define the light-cone shift automorphism $S_h := T^{-1} \circ \tau_h$. For each $\sigma \in \{X_0, Z_0 Z_1, Y_0 Y_1\}$, the infinite sequence $\{S_h^k(\sigma)\}_{k \ge 0}$ consists of pairwise-anticommuting Hermitian involutions. Consequently:
+\begin{enumerate}
+\item Every $(T, \tau_h)$-invariant state $\omega$ on $\mathcal A$ satisfies
+\[
+\omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0,
+\]
+and $\omega$ vanishes on the closed linear span of the $(T, \tau_h)$-orbits of $X_0$ and $Z_0 Z_1$.
+\item On every periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+\begin{aligned}
+|\langle \psi_L | X_0 | \psi_L \rangle| &\le \bigl(\lfloor (L-1)/2 \rfloor + 1\bigr)^{-1/2}, \\
+|\langle \psi_L | Z_0 Z_1 | \psi_L \rangle|,\, |\langle \psi_L | Y_0 Y_1 | \psi_L \rangle| &\le \bigl(\lfloor (L-2)/2 \rfloor + 1\bigr)^{-1/2}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $S_h$ is a $*$-automorphism, $\{S_h^k(\sigma), S_h^m(\sigma)\} = S_h^k(\{\sigma, S_h^{m-k}(\sigma)\})$ for $0 \le k < m$, so it suffices to verify $\{\sigma, S_h^d(\sigma)\} = 0$ for all $d \ge 1$.
+
+\emph{Case $\sigma = X_0$.} By Lemma~\ref{lem:edge}(1), $S_h^d(X_0) = T^{-d}\tau_h^d(X_0)$ is supported in $[-2d, 0]$ and carries $Z_0$ at site $0$ in every Pauli branch. Its only overlap with $\supp(X_0) = \{0\}$ is site $0$, where $X_0$ and $Z_0$ anticommute.
+
+\emph{Case $\sigma = Z_0 Z_1$.} By Lemma~\ref{lem:edge}(2), $S_h^d(Z_0 Z_1) = T^{-d}\tau_h^d(Z_0 Z_1)$ is supported in $[-2d, 1]$, carrying $Z$ at site $1$ and an in-plane Pauli at site $0$ in every Pauli branch. Its overlap with $\supp(Z_0 Z_1) = \{0, 1\}$ consists of commuting $Z_1$ with $Z_1$ and anticommuting $Z_0$ with an in-plane Pauli at site $0$; hence every branch anticommutes with $Z_0 Z_1$.
+
+\emph{Case $\sigma = Y_0 Y_1$.} By \eqref{eq:tauh}, $\tau_h(Y_0 Y_1) = (-Z_0)(-Z_1) = Z_0 Z_1$. For $d = 1$, $S_h(Y_0 Y_1) = Z_{-1} Z_0$ overlaps $Y_0 Y_1$ only at site $0$, where $Y_0$ and $Z_0$ anticommute. For $d \ge 2$, $S_h^d(Y_0 Y_1) = T^{-d}\tau_h^{d-1}(Z_0 Z_1)$ is supported in $[-2d+1, 0]$ with $Z_0$ at site $0$ in every branch by Lemma~\ref{lem:edge}(2), again overlapping $Y_0 Y_1$ only at site $0$ and anticommuting.
+
+Since $\omega(S_h^k(\sigma)) = \omega(\sigma)$ for every $(T, \tau_h)$-invariant state $\omega$, we have $|\omega(\sigma)| \le \bigl\|\frac{1}{N}\sum_{k=0}^{N-1} S_h^k(\sigma)\bigr\| = N^{-1/2}$ for all $N \ge 1$, giving (1). On a periodic ring of length $L$, the relative support of $S_h^d(\sigma)$ and $\sigma$ has width $2d + 1$ for $X_0$ and $2d + 2$ for $Z_0 Z_1, Y_0 Y_1$; there is no wrap-around whenever $2(N-1) + 1 \le L$ (resp.\ $2(N-1) + 2 \le L$), yielding $N = \lfloor (L-1)/2 \rfloor + 1$ (resp.\ $\lfloor (L-2)/2 \rfloor + 1$) and proving (2).
+\end{proof}
+
+\begin{theorem}[Sharp universal TI magnetization bound]\label{thm:half-bound}
+For every $h \in \mathbb R$ and every $(T, \tau_h)$-invariant state $\omega$ on $\mathcal A$,
+\begin{equation}\label{eq:half}
+|\omega(Z_0)| = |\omega(Y_0)| \le \frac{1}{2}.
+\end{equation}
+On any periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+|\langle \psi_L | Z_0 | \psi_L \rangle| = |\langle \psi_L | Y_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{\sqrt{\lfloor (L-2)/2 \rfloor + 1}}.
+\]
+Moreover, the constant $1/2$ is sharp: at $h = 0$, the product state $|\psi_0\rangle = \bigotimes_{m \in \Z} \bigl(|0\rangle_{2m} \otimes |-_y\rangle_{2m+1}\bigr)$ (where $Z|0\rangle = |0\rangle$ and $Y|-_y\rangle = -|-_y\rangle$) satisfies $\tau_0(\omega_{\psi_0}) = \omega_{\psi_0} \circ T$, so $\omega_0 := \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is a $(T, \tau_0)$-invariant state with $\omega_0(Z_0) = -\omega_0(Y_0) = 1/2$.
+\end{theorem}
+
+\begin{proof}
+Since $I \mp Z_0 \ge 0$ and $I \mp Z_1 \ge 0$ commute, their product $(I \mp Z_0)(I \mp Z_1)$ is positive semidefinite; likewise $(I \pm Y_0)(I \pm Y_1) \ge 0$. Adding the two positive operators gives
+\[
+0 \le (I \mp Z_0)(I \mp Z_1) + (I \pm Y_0)(I \pm Y_1) = 2 I \mp (Z_0 + Z_1 - Y_0 - Y_1) + Z_0 Z_1 + Y_0 Y_1.
+\]
+For any $(T, \tau_h)$-invariant state $\omega$, we have $\omega(Z_0) = \omega(Z_1)$ and $\omega(Y_0) = \omega(Y_1) = -\omega(\tau_h(Y_0)) = -\omega(Z_0)$ by \eqref{eq:tauh}. Evaluating $\omega$ on the inequality above gives
+\[
+0 \le 2 \mp 4\omega(Z_0) + \omega(Z_0 Z_1) + \omega(Y_0 Y_1).
+\]
+By Theorem~\ref{thm:all-h-rays}(1), $\omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0$, which yields $|\omega(Z_0)| \le 1/2$. On a periodic ring of length $L \ge 2$, the same identity gives $|\langle \psi_L | Z_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{4}(|\langle Z_0 Z_1 \rangle| + |\langle Y_0 Y_1 \rangle|)$, and Theorem~\ref{thm:all-h-rays}(2) gives the finite-$L$ bound.
+
+For sharpness at $h = 0$, $\omega_{\psi_0}$ is the unique stabilizer state stabilized by $\{Z_{2m}, -Y_{2m+1} : m \in \Z\}$. By \eqref{eq:alpha0}, $\tau_0(-Y_{2m+1}) = Z_{2m+1}$ and $\tau_0(Z_{2m}) = -Z_{2m-1} Y_{2m} Z_{2m+1}$; since $Z_{2m\pm 1} = +1$ on $\omega_{\psi_0} \circ T$ and $-Y_{2m} = +1$ on $\omega_{\psi_0} \circ T$, we have $\tau_0(\mathcal{S}_{\psi_0}) = T(\mathcal{S}_{\psi_0})$, hence $\omega_{\psi_0} \circ \tau_0 = \omega_{\psi_0} \circ T$. Since $T^2$ fixes $\omega_{\psi_0}$, the average $\omega_0 = \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is both $T$- and $\tau_0$-invariant, with $\omega_0(Z_0) = \frac{1}{2}(1 + 0) = 1/2$.
+\end{proof}
+
 
 \section{Translation-invariant Clifford circuits}\label{sec:clifford}
 
