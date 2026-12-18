@@ -5008,3 +5008,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  with W → ∞ as deg A → ∞ (e.g. W ≥ c·deg A). Short strings give states of bounded Laurent support (span ≤ 3W+2, §134.29), so (P1_W) is a
  separation statement on a LOW-DEGREE subspace of W² — where the spacer readouts of short v0 already act triangularly in degree?
  Next: identify the image of width-≤W strings in W² and test whether spacer readouts with |v0| ≤ O(log) separate it uniformly.
+§139.53 Short strings occupy a small, member-INDEPENDENT subspace of E — (P1_W) is genuinely weaker than (P1)
+ strspan.py: all string pairs (v1, v2) with support in [0, W), initial (c1, c0) from §131.5 with a = A(y²), b = y + y^{−2}, pushed into E
+ by 0^{12} and 1^{12} (asserted inside W²). Span of pushed states:
+   W = 1, 2, 3, 4:   {0,2,8}: 6, 12, 19, 21 of 22;   {0,2,8,14}: 6, 12, 19, 24 of 34.
+ The dimensions agree across members until the small member saturates — the width-≤W image looks like a fixed, member-independent
+ low-complexity subspace of dimension ≈ 6W. So for fixed W and large deg A, (P1_W) asks for separation on a vanishing fraction of E,
+ and the subspace is plausibly described uniformly (low Laurent degree in suitable coordinates).
+ Next: identify this subspace explicitly (degrees/coordinates) and prove spacer readouts with short v0 separate it mod Z — a finite
+ statement in W only, whose proof can be uniform in A because the subspace does not depend on A beyond its embedding.
