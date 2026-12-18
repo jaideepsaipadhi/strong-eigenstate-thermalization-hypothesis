@@ -5858,3 +5858,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Conclusion: on tower rings, strong ETH in every eigenbasis for 1-qubit moving TI Clifford circuits is PROVED CONDITIONALLY on (H''),
  an Artin-type order hypothesis supported by all data (index ≤ L). Unconditional progress needs either a power-type order bound
  (open number theory) or an averaging statement (over ring sizes or circuits) in the Garaev–Rudnick–Shparlinski style.
+§140.5 gkc on the averaged / unconditional routes for (H'')
+ 1. Average over m (fixed circuit, "almost all tower levels"), Erdős–Murty style: ord μ_m = e forces Φ_{3^m}(y) | R_e(y) :=
+    Res_μ(μ^e − 1, μ² + g(y+y^{−1})μ + 1), deg R_e ≍ e·deg g. This only forces e ≳ 3^{m−1}/deg g ≍ log|T'|. Erdős–Murty gains from MANY
+    primes sharing one fixed base; here each level has ONE orbit in a NEW field, so there is nothing to average. KILLED.
+ 2. Average over all odd L: reintroduces many small cosets (r → ∞ sparse terms), §139 core. KILLED (back to the open problem).
+ 3. Norm-compatible towers: if N_{T'_m→T'_{m−1}}(μ_m) = μ_{m−1}^{±1}, induction gives ord μ_m ≥ |T'_{m−1}| = |T'_m|^{1/3}, and fibering
+    over the norm (lower levels are functions of N x) needs only |H ∩ ker N| ≥ |T'|^δ, i.e. ord μ_m ≥ |T'|^{1/3+δ}: misses by exactly
+    the δ. Also, norm compatibility ∏_{ω³=1} μ(ζω) = μ(ζ³) is a char-3-type identity with no reason to hold in char 2. KILLED (borderline).
+ 4. Average over circuits at fixed L (g ranging over a large family): μ(g) should equidistribute in T', making (H'') true for all but a
+    tiny fraction of g. Provable in principle (character sums in the parameter g are Weil-accessible), but the circuit then depends on L:
+    loses "fixed circuit". KEPT only as a weaker statement.
+ Verdict: no unconditional route to (H'') for a fixed circuit. The honest end state of item 3 is the conditional theorem of §140.3–4.
