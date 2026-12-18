@@ -4741,3 +4741,16 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  a_0 composed with X_1 = L, which also reads c. Before claiming "deficiency = r exactly", recompute the K-cyclic span on W alone
  and compare with this lcm formula; with block degrees {2, 10} (member {0,2,10}) the lcm already predicts extra collapse from the
  shared factor (x+1)² unless the ℓ_F fail to be normal in a compensating way. Next: compute ℓ_F per block and check the formula.
+§139.27 Corrected count on W alone: K-cyclic deficiency = r + 1 (3/3 factored members), consistent with the lcm formula
+ Standalone (cyc2.py), K-cyclic span of a_0 on W (no constant channel):
+   {0,2,8}: dim 11, span 9, deficiency 2 (r = 1)   {0,2,10}: 13, 10, 3 (r = 2)   {0,2,8,12}: 15, 10, 5 (r = 4)
+   {0,4,6}: 9, 6, 3   {0,2,4}: 7, 4, 3   {0,2,6}: 9, 7, 2   (r not yet computed for these three).
+ So §139.23's "deficiency = r" was the Im T0^∞ count (which has the extra constant channel c); on W itself it is r + 1.
+ lcm-formula check: {0,2,8}: one block n = 10 with ℓ_F(1) = F_1 = 0 ⇒ gcd ⊇ (x+1), ann = (x^10−1)/(x+1) still ∋ (x+1)
+   (since (x+1)² | x^10 − 1) ⇒ lcm with T's (x+1) has degree 9 ⇒ deficiency 2 ✓.
+   {0,2,10}: blocks n = 2, 10, ℓ normal on both ⇒ lcm((x+1)², (x+1)²Φ5², x+1) has degree 10 ⇒ deficiency 3 ✓.
+ Mechanism of the "+1": every n_F here is even, so x^{n_F} − 1 = (x^{n_F/2} − 1)² has (x+1)² — the Jordan block of K at eigenvalue 1
+ has size 2, and the cyclic span of a_0 cannot separate the generalized-eigenvector direction from T. In odd-degree-only cases the
+ count should drop to r. The constant channel c (from T0^∞) supplies exactly this one missing direction (§139.22 profile).
+ Restated (A): the r+1 directions missed on W are {v_F} (spanning y) plus one generalized-1-eigenvector direction; the X_a family
+ together with c must separate them mod y.
