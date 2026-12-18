@@ -5254,3 +5254,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  ≈ 2^{m(k − log2 k − log2 m)} choices vs ≈ mk/2 binary constraints (odd part = y³). Expected count ≫ 1 while log2 m < k/2 − log2 k, i.e.
  degrees up to ≈ 2^{k/2}: unbounded in k. A proof needs equidistribution of the odd part over sub-products (multiplicative, not linear) —
  a character-sum statement over F_{2^k}; plausible via Weil bounds but not done.
+§139.80 Existence of split members ⟺ a clean finite-field condition; trace-set constructions fail beyond k = 4
+ Let M = 2^k − 1, T ⊂ F_{2^k}^* Frobenius-stable (roots of P), C = F^* ∖ T, Q_C := ∏_{s∈C}(y + s), so P·Q_C = y^M + 1.
+ For deg P ≥ 3: P' = y² ⟺ P'(r) = r² ∀ r ∈ T. Since ∏_{s∈F^*, s≠r}(r + s) = (y^M+1)'(r) = r^{−1}, we get P'(r) = r^{−1}/Q_C(r). Hence
+     split member  ⟺  Q_C(r) = r^{−3} for every r ∈ T   ⟺   G := y³Q_C takes only the values 0 (on C) and 1 (on T) on F^*.
+ So existence = a Frobenius-stable subset C whose "complement product" times y³ is a {0,1}-valued function on F_{2^k}^*. Degree bound:
+ deg P = |T| and G(G+1) ≡ 0 mod y^M + 1 forces nothing beyond |C| ≥ … (deg considerations give deg P ≤ (M+3)/2 when using P | y³Q_C + 1).
+ Explicit attempt: C = {r : Tr(β r^j) = c} (natural {0,1}-valued sets): works only for k = 3, 4 (deg P ≤ 4); none for k = 5, 6, 7
+ (tracecon.py; k ≥ 8 timed out). So no trace-type explicit family; existence for large k rests on the counting heuristic (§139.79).
