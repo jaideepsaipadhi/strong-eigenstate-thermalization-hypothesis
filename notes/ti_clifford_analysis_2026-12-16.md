@@ -5576,3 +5576,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    (Γz)_0   = z_{−2} + (ΓLz)_{−1} + (ΓLz)_{−2} = z_{−2} + (Lz)_{−2} + 0 = z_{−2}   — provided the y^{−1}-row identity holds for Lz.
  So a_0∘Γ = e_{−2} (hence task (1)) ⟸ the y^{−1}-row identity (Γu)_{−1} = u_{−2} (needed only for u ∈ Im L, where it reads (Γu)_{−1} = 0).
  The y^{−1} row is the one coefficient that K^{−1} ties to the HIGH end (v_0 in §139.107); it is the single remaining local/global interface.
+§139.118 The y^{−1}-row identity: the two available relations coincide (no closure)
+ From (*) read at y^{−1}: (ΓLz)_{−1} = (KΓz)_{−1} + (Lz)_{−1} = (Γz)_0 + (Γz)_{−2} + z_{−2}   (using (Kx)_{−1} = x_0 + x_{−2}).
+ Combined with the K^{−1}-route relation (Γz)_0 = z_{−2} + (ΓLz)_{−1} + (ΓLz)_{−2} (§139.117) this yields only (ΓLz)_{−2} = (Γz)_{−2} — the two relations
+ are the same identity (*), so they cannot pin down the y^{−1} row on their own. Independent input is required: the idempotence E1² = E1 and
+ T1E1 = E1T1 are both already encoded in (*) and Γπ = 0. The remaining information is the explicit form Γ = Σ_{i<R}K^iL^{R−i} with R ≥ m0 — whose
+ y^{−1} row involves (K^{i−1}x)_0, which climbs through the window (or, via K^{−1}, the high-end correction v_0).
+ Status: a_0∘Γ = e_{−2} (task (1)) verified 20/20, proved modulo the y^{−1}-row identity; that identity is the precise local/global interface.
