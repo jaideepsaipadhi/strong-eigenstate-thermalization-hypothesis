@@ -5437,3 +5437,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Plan: (a) prove the local trace-spanning statement for "2-power members" (this would make (ii) a theorem on that subfamily);
  (b) infinitude of 2-power members = an irreducibility statement for Q = y²τ/(y²+y+1) with constrained coefficients (Hansen–Mullen type; likely
  open), giving C8 CONDITIONAL on (b) with everything else proved. Next: (a).
+§139.100 (a) for 2-power members reduces to a 2-dimensional nonvanishing on the T0-fixed space
+ Checked (cert3): U = Z on the 2-power members A(z) = [0,2,3,5,6,7,8] (deg A 8, y²τ = (y²+y+1)·Q16), [0,4,…,16] (deg A 16, Q32), and
+ [0,6,8,9,12,19,21,24,26,30,32] (deg A 32, Q64) — single-1 words suffice (19/19, 35/35, 67/67).
+ Structure (fixcrit.py): T0|_F is UNIPOTENT (order 32, 64 — a 2-power, as predicted by the uniserial blocks). For a unipotent generator h, a set of
+ functionals generates F*/Z^⊥ as an F2[⟨h⟩]-module ⟺ their restrictions to Fix := ker(h − 1) span Fix*/(Z∩Fix)^⊥.
+ Measured: dim Fix = 3 (= number of blocks: {0,∞}, y²+y+1, Q), Z∩Fix = ⟨(0,y)⟩, and rank{λ e_N|_Fix : N} = 2 = target, using only N ≤ 39.
+ So on this subfamily the whole separation step is: two explicit readouts λ e_N, λ e_{N'} are independent on the explicit 3-dim space
+   Fix = {(c·1, h) : Kh + h = c·1}  (spanned by (0,y), (0, h_{y²+y+1}) — the dlog of the quadratic factor — and one vector with c = 1).
+ This is a closed-form, LOCAL-able statement (fixed vectors are dlog's of the factors; readouts of T1-moves on them reduce via the residue theorem).
+ Next: compute λ e_N on these three vectors in closed form for general Q (prove the 2×2 determinant ≠ 0).
