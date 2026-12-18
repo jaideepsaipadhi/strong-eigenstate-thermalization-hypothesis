@@ -4509,3 +4509,17 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  D is invertible on E for every member, but of EVEN order, so the naive parity trick (λD_w = λD_wD^{ord}) does not convert odd to even.
  Why D should be invertible: det N_D = τ² and Λ(τ²h) = τΛh, so D² ∝ Λ²∘(twisted adj)… conjecture: D² = Λ∘(τ·something unipotent)
  on E. Proving D invertible on E is a clean target and is the (N2) "u vs ū separation" in concrete form.
+§139.7 T0+T1 triangularizes; its kernel is explicit
+ In coordinates s = f+g, f:  D(f,g) = (Λ((1+τ)f+g), Λ(f+(1+τ)g)) becomes
+     s' = Λ(τ s),      f' = Λ(s) + Λ(τ f)          (block lower-triangular, both diagonal blocks = K := Λ∘τ).
+ Kernel of K on all Laurent polynomials (uses τ' = 1, i.e. τ = y + q², which holds for b = y + y^{-2}):
+   write h = A² + yB²; then Λh = A, Λ(yh) = yB, so K h = yB + qA. Hence K h = 0 ⟺ h = yτ·C² for some Laurent C.
+   (Check: τ·yτC² = y(τC)², an odd element, killed by Λ.)
+ Consequence (exact): since s(E) is K-stable and finite-dim, D is invertible on E ⟺
+   (i)  s(E) contains no nonzero element of yτ·F2[y^±]^(2) (squares), and
+   (ii) no nonzero (f,f) ∈ E has f ∈ yτ·F2[y^±]^(2).
+ So invertibility of T0+T1 = a "no τ-multiple of y·square" condition on the eventual image — a Cartier-type statement about E.
+ Iterates: K^n h = Λ^n(τ^{2^n−1} h) (from τΛx = Λ(τ²x)) — K is the descent operator twisted by τ^{-1}, i.e. Cartier on the
+ differential h·dy/τ … next: identify E with a space of regular differentials on the Artin–Schreier curve s²+s=1/τ², where
+ "Cartier injective" = the curve's Hasse–Witt matrix is invertible = ORDINARY, which Deuring–Shafarevich (§ earlier: (G′) free)
+ already gives. That would prove D invertible on E for every member.
