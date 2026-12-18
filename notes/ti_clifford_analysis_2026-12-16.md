@@ -5753,3 +5753,18 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  socv.py (deg-8 member, N < 64): rows include (0,0,1) at N = 4, 6, 10; total rank 3 — so the statement is TRUE there (consistent with the
  cert3 certificates), but the proof needs one more readout family that detects Y(g). C8-conditional-on-(α) is therefore NOT yet proved;
  the gap is exactly: some λe_N is nonzero on Y(g) modulo ⟨Y(τ+y), Y(h_q)⟩-combinations.
+§139.134 The third socle class Y(g): residue description, and which readouts can see it
+ Residues (2-power member, roots of Q form one Frobenius orbit r_i = r^{2^i}, i mod R = 2^m; quadratic factor roots ζ, ζ²):
+   y ↔ residue 1 at every root (y²/P' = 1), and K acts by (Kc)(r) = c(r^{1/2}). So (K+I)g = y ⟺ c_g(r_{i−1}) + c_g(r_i) = 1 on each orbit;
+   with Galois-equivariance c(r²) = c(r)² this forces c_g(r_i) = ω^{2^i} (ω ∈ F4 \ F2) on Q's orbit and on the quadratic pair, and
+   c_g = 0 at {0,∞} (choosable since τ ∈ Fix K). In particular g_{−2} = 0. Then:
+   a_0(g) = Σ_r c_g(r)/r = Tr_{F_{2^R}/F2}(ω/r) + Tr_{F4/F2}(ω/ζ) = Tr_{F_{2^R}/F2}(ω/r)   (label ζ = ω).
+ Which readouts can separate Y(g):
+  • N with K^{N+1} = I (any parity of (N+1)/R): by the §139.130 argument the readout on (0, z), z_{−2} = 0, is z_0·ε — always a multiple of
+    a_0. Together with ψ these give only the 2 functionals ψ, a_0 on ⟨Y(τ+y), Y(h_q), Y(g)⟩: rank ≤ 2. Never enough.
+  • N with N+1 EVEN: K^{N+1} fixes c_g (ω^{2^{even}} = ω), so K^{N+1}g = g and again only a_0-type information survives on the socle.
+  • N with N+1 ODD: K^{N+1}g = g + y, and the core map x ↦ K^{N+1}Γx (Γx odd, exponents ≥ 1) can produce a y^0 term: the new functional is
+    a_0∘K^{N+1}∘Γ on the socle. Data (socv.py, deg-8 member): the rows detecting g are exactly at N = 4, 6, 10 (N+1 odd), while N = 3, 9
+    (N+1 even) give (1,1,0) — consistent.
+ Remaining gap, now precise: show a_0K^{N+1}Γ (plus the rank-one x_0-corrections of Φ_N) is nonzero on g modulo h_q, τ+y for some odd N+1.
+ Γ is universal (§139.128), so this is a statement about K^{odd} on the explicit odd vector Γg.
