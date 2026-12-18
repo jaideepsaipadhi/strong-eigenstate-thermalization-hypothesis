@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 17:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 17:21
 entering extended mode
 **strong_eth_notes.tex
 (./strong_eth_notes.tex
@@ -456,13 +456,13 @@ Overfull \hbox (23.75548pt too wide) in paragraph at lines 351--352
  []
 
 [12] [13]
-<scar_fig.pdf, id=296, 650.43pt x 245.718pt>
+<scar_fig.pdf, id=297, 650.43pt x 245.718pt>
 File: scar_fig.pdf Graphic file (type pdf)
 <use scar_fig.pdf>
-Package pdftex.def Info: scar_fig.pdf  used on input line 395.
+Package pdftex.def Info: scar_fig.pdf  used on input line 410.
 (pdftex.def)             Requested size: 455.30013pt x 172.00517pt.
- [14 <./scar_fig.pdf>]
-Overfull \hbox (44.20634pt too wide) detected at line 431
+ [14] [15 <./scar_fig.pdf>]
+Overfull \hbox (44.20634pt too wide) detected at line 446
 [][][]\OML/cmm/m/it/10.95 ^^\[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 X[]\OT1/
 cmr/m/n/10.95 ) = \OMS/cmsy/m/n/10.95 ^^@\OML/cmm/m/it/10.95 Z[]\OT1/cmr/m/n/10
 .95 ([] 2\OML/cmm/m/it/10.95 h X[] \OMS/cmsy/m/n/10.95 ^^@ [] \OT1/cmr/m/n/10.9
@@ -474,8 +474,8 @@ cmr/m/n/10.95 ([] 2\OML/cmm/m/it/10.95 h X[] \OT1/cmr/m/n/10.95 + [] 2\OML/cmm/
 m/it/10.95 h Y[]\OT1/cmr/m/n/10.95 )\OML/cmm/m/it/10.95 Z[]:
  []
 
-[15]
-Overfull \hbox (5.45811pt too wide) in paragraph at lines 482--483
+[16]
+Overfull \hbox (5.45811pt too wide) in paragraph at lines 497--498
 []\OT1/cmr/m/n/10.95 Since $\OML/cmm/m/it/10.95 !\OT1/cmr/m/n/10.95 (\OML/cmm/m
 /it/10.95 S[]\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )) =
  \OML/cmm/m/it/10.95 !\OT1/cmr/m/n/10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/1
@@ -486,8 +486,8 @@ t state $\OML/cmm/m/it/10.95 !$\OT1/cmr/m/n/10.95 , we have $\OMS/cmsy/m/n/10.9
 /10.95 (\OML/cmm/m/it/10.95 ^^[\OT1/cmr/m/n/10.95 )[] =
  []
 
-[16] [17]
-Overfull \hbox (19.51164pt too wide) in paragraph at lines 545--546
+[17]
+Overfull \hbox (19.51164pt too wide) in paragraph at lines 560--561
 []\OT1/cmr/m/n/10.95 Since $\OML/cmm/m/it/10.95 !\OT1/cmr/m/n/10.95 (\OML/cmm/m
 /it/10.95 y[]v; w\OT1/cmr/m/n/10.95 )$ is the co-ef-fi-cient of $\OML/cmm/m/it/
 10.95 y[]$ \OT1/cmr/m/n/10.95 in $[]\OML/cmm/m/it/10.95 Jw$\OT1/cmr/m/n/10.95 ,
@@ -498,7 +498,7 @@ mm/m/it/10.95 y[]\OT1/cmr/m/n/10.95 ][][]\OML/cmm/m/it/10.95 J\OT1/cmr/m/n/10.9
  []
 
 [18]
-Overfull \hbox (6.51114pt too wide) in paragraph at lines 579--580
+Overfull \hbox (6.51114pt too wide) in paragraph at lines 594--595
 \OT1/cmr/m/n/10.95 Since $^^@$ is a mod-ule over $\U/msb/m/n/10.95 F[]\OT1/cmr/
 m/n/10.95 [\OML/cmm/m/it/10.95 y[]; M[]\OT1/cmr/m/n/10.95 ]$ gen-er-ated by $\O
 ML/cmm/m/it/10.95 v$\OT1/cmr/m/n/10.95 , if $\OML/cmm/m/it/10.95 M[]v \OMS/cmsy
@@ -510,23 +510,24 @@ ML/cmm/m/it/10.95 v$\OT1/cmr/m/n/10.95 , if $\OML/cmm/m/it/10.95 M[]v \OMS/cmsy
 [19] [20] [21]
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 675.
+(hyperref)                removing `math shift' on input line 690.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `superscript' on input line 675.
+(hyperref)                removing `superscript' on input line 690.
 
 
 Package hyperref Warning: Token not allowed in a PDF string (Unicode):
-(hyperref)                removing `math shift' on input line 675.
+(hyperref)                removing `math shift' on input line 690.
 
-[22] [23] [24
+[22] [23] [24]
 pdfTeX warning (ext4): destination with the same identifier (name{cite.KR}) has
  been already used, duplicate ignored
-<argument> ...shipout:D \box_use:N \l_shipout_box 
-                                                  \__shipout_drop_firstpage_...
-l.737 \end{document}
-                    ] (./strong_eth_notes.aux)
+<to be read again> 
+                   \relax 
+l.747 \bibitem{KR}
+                   P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribu...
+[25] (./strong_eth_notes.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
 L3 programming layer <2024-01-22>
@@ -539,13 +540,13 @@ Package rerunfilecheck Info: File `strong_eth_notes.out' has not changed.
 (rerunfilecheck)             Checksum: 4B87EB14053ACAF8E9C906A7367AF684;3070.
  ) 
 Here is how much of TeX's memory you used:
- 11473 strings out of 476106
- 172846 string characters out of 5793933
+ 11481 strings out of 476106
+ 172965 string characters out of 5793933
  1949975 words of memory out of 5000000
- 33052 multiletter control sequences out of 15000+600000
+ 33055 multiletter control sequences out of 15000+600000
  567684 words of font info for 72 fonts, out of 8000000 for 9000
  220 hyphenation exceptions out of 8191
- 75i,12n,79p,2185b,678s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 75i,12n,79p,2185b,682s stack positions out of 10000i,1000n,20000p,200000b,200000s
 </usr/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx10.pfb></us
 r/share/texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmbx9.pfb></usr/share
 /texlive/texmf-dist/fonts/type1/public/amsfonts/cm/cmcsc10.pfb></usr/share/texl
@@ -567,10 +568,10 @@ mf-dist/fonts/type1/public/amsfonts/cm/cmsy9.pfb></usr/share/texlive/texmf-dist
 public/amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/
 amsfonts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/a
 msfonts/symbols/msbm10.pfb>
-Output written on strong_eth_notes.pdf (24 pages, 500102 bytes).
+Output written on strong_eth_notes.pdf (25 pages, 503198 bytes).
 PDF statistics:
- 659 PDF objects out of 1000 (max. 8388607)
- 535 compressed objects within 6 object streams
- 135 named destinations out of 1000 (max. 500000)
+ 670 PDF objects out of 1000 (max. 8388607)
+ 545 compressed objects within 6 object streams
+ 140 named destinations out of 1000 (max. 500000)
  126 words of extra memory for PDF output out of 10000 (max. 10000000)
 
