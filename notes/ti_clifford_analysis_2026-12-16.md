@@ -4407,3 +4407,16 @@ T1 (multiply by θ). To test next: does such J exist on the stable span (solve J
  "eigenvalue label" under Frobenius: y ↦ y^2 acts on F_{2^N}^× with order N). Next idea: decompose the readout space under this grading —
  readouts of words with residue r should live in the r-isotypic part of a Z/(2^N−1)-action; (P1) then says all visible isotypic parts
  are the r = 0 part, i.e. the readout functional is Frobenius-INVARIANT.
+§138.6 Generate–kill round on (P1)
+ G1 Non-geometric certificates t_j = a_j 2^{jL}: pairwise condition → λ0 P_{a_j−1} T1^r P_{ā_i} x = 1; Ramsey on the finite sets forces a single a
+    playing both roles → back to the pump (u·ū) condition. KILLED (equivalent).
+ G2 Writing a = b·1·0^k: (a−1, ā) = (b·0·1^k, b̄·0·1^k): pump readout = λ0 P_{b01^k} T1^r P_{b̄01^k} x = λ0 P_{b01^k} T1^r J P_b J P_{01^k} x.
+    The pair (b, b̄) is unbreakable inside one certificate. CONSTRAINT: any proof must exploit J-twisted pairs, not single words.
+ G3 Summing over b of fixed length ℓ: Σ_b P_b ⊗ P_b̄ = (T0⊗T1 + T1⊗T0)^ℓ — but the readout is a composition P_b ∘ (…) ∘ J P_b J, i.e. the
+    contraction of Z^ℓ (Z := T0⊗T1^J + T1⊗T0^J on End V) against x and λ0. (P1) ⟺ these contractions, over ℓ, k, r, span all word readouts.
+    Plausible via the Fitting decomposition of Z, but Z acts on End V (dim 22² here): a finite but large linear-algebra statement. OPEN.
+ G4 Moment/trace bound on twisted averages instead of cliques (thermality via ‖Ō_θ‖ → 0): needs counting of products Q_{t1}…Q_{t2k} = ±I,
+    i.e. higher correlations, not just the pairwise c(m). Strictly more information required than (P1). KILLED as a shortcut.
+ G5 Choose the family so that λ0 is J-invariant (λ0∘J = λ0): then pump readouts λ0 (J P_u)² become λ0 J (P_u J)²… no simplification;
+    and λ0∘J = [y^0]g ≠ [y^0]f by construction. KILLED.
+ Net: (P1) ⟺ a spanning statement for contractions of Z = T0⊗T1 + T1⊗T0 (twisted by J) on End V. This is the sharpest form reached.
