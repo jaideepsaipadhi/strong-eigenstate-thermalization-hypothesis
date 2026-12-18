@@ -4615,3 +4615,21 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  relates q_m to q_{2m}; doubling exits the window. This is the 2-adic induction — writing it cleanly is next (induct on m upward over
  odd m, using that all even indices reduce by halving to odd ones).
  Applied to p = Kh from §139.14 (p ∈ S): p_m = h_{2m−1} = 0 for all m ≥ 2 once the induction is written ⇒ (i).
+§139.16 LEMMA (proved, all members): the K/L-monoid readouts a_0∘w on W have common kernel exactly ⟨y⟩
+ Setting: W = span{y^{−2..2d}}, d = deg A, L = Λ, K f = (A + y^{−1})Λf + Λ(yf); Ker := {f : a_0(wf) = 0 ∀ words w in K, L}.
+ Step 1 (S ⊆ ⟨y⟩). S = Ker ∩ {exps ≥ 1} is K, L-stable (§139.15). Let M = {n : q_n = 0 ∀ q ∈ S}; indices ∉ [1, 2d] are in M.
+   Coefficient identities (q ∈ S):  (Lq)_n = q_{2n};   (Kq)_n = Σ_j A_j q_{2n−2j} + q_{2n+2} + q_{2n−1}.
+   So n ∈ M ⇒ 2n ∈ M, and n ∈ M ⇒ [q_{2n−1} = q_{2n+2} + Σ_j A_j q_{2n−2j}] on S.
+   2 ∈ M (q_2 = a_0(Kq)). 3 ∈ M: q_3 = q_6 + A_0q_4 + A_1q_2 + A_2q_0 = q_6 = (Lq)_3, so q_3(q) = q_3(Lq) = … = q_{3·2^k} = 0.
+   Upward induction on k ≥ 4 assuming [2, k−1] ⊆ M: k even ⇒ k = 2(k/2), k/2 ∈ M. k odd ≥ 5: n = (k+1)/2 ∈ M, and the right side
+   involves q_{k+3} = q_{2(n+1)} with n+1 ≤ k−1 (k ≥ 5), q_{k+1} = q_{2n}, and q_{k+1−2j} (j ≥ 1) ≤ k−1 — all in M. So k ∈ M.
+   Hence [2, 2d] ⊆ M: S ⊆ ⟨y⟩.
+ Step 2 (odd elements). Odd h ∈ Ker: h_{−1} = a_0(Kh) = 0, and Kh = Σ_{i≥0} h_{2i+1}y^{i+1} ∈ S ⊆ ⟨y⟩ ⇒ h_{2m−1} = 0 for m ≥ 2 ⇒ h ∈ ⟨y⟩.
+ Step 3 (no y² + odd). If g = y² + o ∈ Ker (o odd): K(y²) = yA + 1, K(o) = Σ_{i≥−1} o_{2i+1}y^{i+1}; a_0(Kg) = 0 ⇒ o_{−1} = 1, then
+   Kg = yA + Σ_{i≥0} o_{2i+1}y^{i+1} ∈ S ⊆ ⟨y⟩ ⇒ o_{2m−1} = A_{m−1} (m ≥ 2). So g ≡ y² + y^{−1} + yA(y²) = yτ mod ⟨y⟩.
+   But yτ has the term y^{2d+1} (A_d = 1) ∉ W — contradiction. [The would-be invisible vector is yτ, killed by the window.]
+ Step 4. L^n f = a_0(f)·1 = 0 on Ker for large n (Λ^n kills W except constants), so L is nilpotent on Ker/⟨y⟩; by Steps 2–3 its
+   kernel there is 0 (Lx ∈ ⟨y⟩ ⇒ x odd or y² + odd). Injective + nilpotent ⇒ Ker = ⟨y⟩. ∎
+ CAVEAT (lift to the actual system): the true readouts on (f,0) are not exactly a_0∘w(K,L) — T0(f,0) = (Lf, Lf) feeds the second
+ component, and T1's first row is K(first) + L(second). The lemma is the single-component core; next: show the true readout space on
+ W² contains the K/L-monoid readouts on each component (via T0-prefixes, which act as L on both components and are J-symmetric).
