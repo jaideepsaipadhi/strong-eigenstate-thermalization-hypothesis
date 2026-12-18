@@ -5329,3 +5329,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  (words whose power-period exceeded 4000 skipped; computed with an exact hashed power iteration, idfast.py): rank on F = 47 = dim F − 1 ✓.
  So U = Z on this member, by the idempotent (repetition-progression) criterion — the largest certified member (deg A = 22 vs 10 before),
  giving a thermal window ≈ (2·22)/3 ≈ 14 cells. Split members: degrees 22 (k=7) → 46 (k=8), periods exactly 2k, all certified.
+§139.88 Split member of degree 112 at k = 9 — maximal degree roughly doubles with k
+ k9.py (same exact linear search, n ∈ [60,140), nullity ≤ 20 enumerated): split member with deg P = 112 at k = 9 (n ≤ 90 skipped by nullity).
+ Max degrees found: k = 7: 22, k = 8: 46, k = 9: 112  (≈ 0.17·2^k, 0.18·2^k, 0.22·2^k). Growth is exponential in k, i.e. deg A ≈ c·2^k,
+ so certified windows ≈ (2/3)deg A would grow without bound IF (i) continues and (ii) holds on these members.
+ Structural observation for a proof of (i): the moment conditions are F2-linear in the coset indicators; the number of independent constraints
+ for target weight n is ≈ (number of exponents ≤ n in distinct cosets) · k, while unknowns ≈ 2^k/k; nullity stays positive for n up to a constant
+ fraction of 2^k, and the weight constraint is met empirically. A proof needs a weight statement for this affine code (e.g. via MacWilliams /
+ character sums over the coset power-sum matrix). Next: certify U = Z on the deg-112 member (dim E ≈ 224 — needs the C pipeline), then theory.
