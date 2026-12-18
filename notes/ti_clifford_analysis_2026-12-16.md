@@ -5613,3 +5613,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Target of task (1) in this language: this functional, computed with truncation Tr at every step, lies in span(e_0).
  The truncations are the whole content; the next attack is to model Tr as reduction in a quotient ring (functionals on W = dual of
  W ⊂ k((y)) ≅ k[z,z^{-1}]/(window)), where σ-multiplication by τ(1/z) and the pole/zero structure of τ at y = ∞ vs y = 0 should decide it.
+§139.122 Cartier-residue form of each term of Γ (proved), and the reduced target
+ Write ω = dy/(yτ), ω0 = dy/y, C = Cartier. K u·ω = C(uω), L h·ω0 = C(hω0), and C(g^{2}η) = g·C(η).
+ For u_j := K^{−j}L^j h (h ∈ W, h_0 = 0):  C^j(uω) = (L^j h)ω = τ^{−1}C^j(hω0) = C^j(h τ^{−2^j} ω0), hence
+    u_j = h·τ^{1−2^j} + τ·κ_j   with  Λ^j κ_j = 0   (κ_j has no exponents divisible by 2^j).
+ Valuations: τ^{−1} = y^2/P, so hτ^{1−2^j} has degrees ≥ 2^{j+1}−4; with u_j ∈ W (degrees ≥ −2) this forces deg κ_j ≥ 0.
+ a_0 u_j = [y^0](hτ^{1−2^j}) + [y^0](τκ_j) = δ_{j1}h_{−2} + κ_{j,2}   (τ = y^{−2} + A(0) + y + …, κ_{j,0} = 0).
+ j = 1: κ_{1,2} = 0 since 2 | 2  ⇒  a_0u_1 = h_{−2}.  Therefore
+    a_0Γh = h_{−2} + Σ_{j≥2} κ_{j,2}.
+ Task (1) ⟺ Σ_{j≥2} κ_{j,2} = 0. Each κ_{j,2} is the y^2-coefficient of a series killed by Λ^j; the single linear relation
+ κ_{j,2} = (u_j)_0 + (u_j)_{−2} is tautological (it is a_0u_j = a_0u_j). The non-trivial constraints are κ_{j,2^j m} = 0 for m ≥ 1,
+ which involve window coefficients u_2, u_4, … — the honest remaining problem, now stated as a vanishing of a Λ^j-kernel coefficient sum.
