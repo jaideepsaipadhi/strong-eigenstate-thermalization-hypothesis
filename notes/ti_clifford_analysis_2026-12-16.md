@@ -5768,3 +5768,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
     (N+1 even) give (1,1,0) — consistent.
  Remaining gap, now precise: show a_0K^{N+1}Γ (plus the rank-one x_0-corrections of Φ_N) is nonzero on g modulo h_q, τ+y for some odd N+1.
  Γ is universal (§139.128), so this is a statement about K^{odd} on the explicit odd vector Γg.
+§139.135 Correction to §139.134 and new data on readouts detecting Y(g)
+ socv2.py (deg-8 2-power member, R = 16; N = 1..79): N detecting g include N+1 EVEN (N = 13, 17, 21, 25, 27, 33, … with rows 011/111/101).
+ So the bullet "N+1 even ⇒ only a_0-type information" in §139.134 is FALSE: the orbit of Φ_N leaves the socle (through Γx, which is not
+ K-fixed), and K^{N+1} acts nontrivially there even when it fixes c_g. Only the K^{N+1} = I statement (rank ≤ 2 from those N) stands.
+ (Also: the second test member [0,4,5,6,8,9,10,12,13,14,16] has R = 34, so it is NOT a 2-power member; ignore it for the subfamily.)
+ Pattern on the deg-8 member, N mod 32: g-detecting rows at N ≡ 1+{3,5,9,12,16,17,19,20,21,24,25,26} … — no single clean residue class yet.
+ The gap stays: a closed form for λe_N Y(g) at some N with K^{N+1} ≠ I. The cleanest candidate is N+1 ≡ 1 mod R (K^{N+1} = K), where
+ (*) gives K^sΓ = ΓL^s + Σ_{i<s}K^i(L+π)L^{s−1−i}, i.e. on x_0 = 0 the core is x ↦ ΓLx + Lx — but that N is ≡ 0 mod R and is blind (§139.126).
+ Next candidates: N+1 ≡ 2, 3 mod R (K^{N+1} = K², K³), where the core is ΓL^s + Γ_s with s small and a_0Γ_s is explicit via §139.124.
