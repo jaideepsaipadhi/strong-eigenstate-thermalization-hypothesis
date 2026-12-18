@@ -4812,3 +4812,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    N_s ∩ odd. For s = y² + o: exactly §139.16 Step 3 — K-stability and a_0 = 0 force s ≡ yτ mod ⟨y⟩, and yτ ∉ W (term y^{2d+1}).
    Then L is nilpotent on N_s/⟨y⟩ with trivial kernel ⇒ N_s = ⟨y⟩. ∎ (repaired)
  Remaining target: N_f = ⟨y⟩. Same obstruction as §139.31 (only the mixed sum R reaches L).
+§139.33 Sufficient condition for N_f = ⟨y⟩: diagonal splitting N_f ⊆ N_s
+ If N_f ⊆ N_s (in (f,g) terms: (f,f) invisible ⇒ (0,f) invisible), then L N_f ⊆ L N_s ⊆ N_f, so N_f is K- and L-stable with a_0 = 0,
+ hence N_f ⊆ ⟨y⟩ by §139.16; then N_s = ⟨y⟩ by §139.32 and N = Z. Observability for the whole family ⟸ diagonal splitting.
+ Note the J-mirror structure: on (0,f) [f,g-coords], T0 ↦ (0,Kf), T1 ↦ (Lf,Lf); on (f,0), T1 ↦ (Kf,0), T0 ↦ (Lf,Lf) — the two
+ axes are swapped by J, which exchanges T0 ↔ T1 but NOT the readout (first component). Diagonal splitting is therefore the precise
+ place where the readout's asymmetry must be overcome. Not yet proved.
