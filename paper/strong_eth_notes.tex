@@ -325,18 +325,40 @@ At $b=h=0.6$, where $c=0.3129$, the eigenspaces of $U_0$ have dimension up to $8
 \end{remark}
 
 \subsection{A non-degenerate counterexample}
-The degeneracy of Theorem~\ref{thm:index} can be removed without losing the scar, by a layer of single-qubit rotations inserted between the two half-layers of Ising gates. Let $T>0$, $4T>\beta_h^2$, $\cos h\ne0$, let $u,v$ be the vectors of Theorem~\ref{thm:scarb} (in the case of real roots), and let $a,c$ have ratios $-\mu(x),-\mu(y)$. For a unit vector $n$ write $R_\phi(n):=e^{-i\phi\, n\cdot\sigma}$, and for a single-qubit vector $w$ let $n(w)$ be its Bloch vector. Put
+The degeneracy of Theorem~\ref{thm:index} can be removed without losing the scar, by a layer of single-qubit rotations inserted between the two half-layers of Ising gates. Let $\cos h\ne0$ and $T\notin\{0,-1\}$, let $u,v$ be the vectors of Theorem~\ref{thm:scarb} for either root of \eqref{eq:quad}, and let $a,c$ have ratios $-\mu(x),-\mu(y)$. For a unit vector $n$ write $R_\phi(n):=e^{-i\phi\, n\cdot\sigma}$, and for a single-qubit vector $w$ let $n(w)$ be its Bloch vector. Put
 \[
 U_1:=K\,D_{\rm o}\,R^{(1)}\,D_{\rm e}\,\Phi,\qquad U_2:=K\,D_{\rm e}\,R^{(2)}\,D_{\rm o}\,\Phi,
 \]
 where $K=\prod_jk_{b,j}$, $\Phi=\prod_jF_j$, $D_{\rm e}$ and $D_{\rm o}$ are the products of $D$ over even and odd bonds, $R^{(1)}$ applies $R_\phi(n(Fu))$ on even sites and $R_\phi(n(Fv))$ on odd sites, and $R^{(2)}$ applies $R_\phi(n(Fc))$ on even sites and $R_\phi(n(Fa))$ on odd sites. At $\phi=0$, $U_2U_1=U_{b,h}^2$.
 
 \begin{theorem}\label{thm:nondeg}
-For every $\phi$ and every even $L\ge4$, $\Psi_{\rm e}(u,v)$ is an eigenvector of the two-step Floquet operator $U_2U_1$, which commutes with the shift by two sites, and in it $\braket{Z_jZ_{j+1}}=-(4T-\beta_h^2)/(1+T)^2$ for every $j$.
+For every $\phi$ and every even $L\ge4$, $\Psi_{\rm e}(u,v)$ is an eigenvector of the two-step Floquet operator $U_2U_1$, which commutes with the shift by two sites; its bond expectation values are those listed in Theorem~\ref{thm:simple}.
 \end{theorem}
 
 \begin{proof}
-In $U_1\Psi_{\rm e}(u,v)$ the layer $\Phi$ commutes with the $D^{*}$ inside each dimer and $D_{\rm e}$ cancels them, leaving the product vector $\bigotimes_m(Fu)_{2m}(Fv)_{2m+1}$, on which $R^{(1)}$ acts as a phase because each factor is an eigenvector of the rotation about its own Bloch axis. What remains, $KD_{\rm o}$, acts exactly as in the proof of Theorem~\ref{thm:scarb}, giving a phase times $\Psi_{\rm o}(a,c)$. In the same way $U_2$ cancels the odd dimers, $R^{(2)}$ acts on $\bigotimes_m(Fa)_{2m+1}(Fc)_{2m+2}$ as a phase, and $KD_{\rm e}$ returns $\Psi_{\rm e}(u,v)$ up to a phase. The value of $\braket{Z_jZ_{j+1}}$ was computed in Theorem~\ref{cor:scarb}(2).
+In $U_1\Psi_{\rm e}(u,v)$ the layer $\Phi$ commutes with the $D^{*}$ inside each dimer and $D_{\rm e}$ cancels them, leaving the product vector $\bigotimes_m(Fu)_{2m}(Fv)_{2m+1}$, on which $R^{(1)}$ acts as a phase because each factor is an eigenvector of the rotation about its own Bloch axis. What remains, $KD_{\rm o}$, acts exactly as in the proof of Theorem~\ref{thm:scarb}, giving a phase times $\Psi_{\rm o}(a,c)$. In the same way $U_2$ cancels the odd dimers, $R^{(2)}$ acts on $\bigotimes_m(Fa)_{2m+1}(Fc)_{2m+2}$ as a phase, and $KD_{\rm e}$ returns $\Psi_{\rm e}(u,v)$ up to a phase. \end{proof}
+
+\begin{theorem}[simplicity]\label{thm:simple}
+For all real $\phi$ outside a countable set $Z_{b,h}$, the eigenvalue of $U_2U_1$ on $\Psi_{\rm e}(u,v)$ is simple for every even $L\ge4$. Consequently, for such $\phi$ and every even $L\ge4$, every eigenbasis of $U_2U_1$ contains $\Psi_{\rm e}(u,v)$, in which
+\begin{itemize}
+\item[] $\braket{Z_jZ_{j+1}}=-(4T-\beta_h^2)/(1+T)^2$ for all $j$ if $4T>\beta_h^2$, and
+\item[] $\frac12\braket{(XX+YY)_{0,1}+(XX+YY)_{1,2}}=\frac d2$ and $\frac12\braket{(XX-YY)_{0,1}+(XX-YY)_{1,2}}=\frac12\cos2h$, not both zero, if $4T\le\beta_h^2$;
+\end{itemize}
+the infinite-temperature values are $0$. In particular strong ETH fails for $U_2U_1$ in its strictest form: no eigenbasis consists of thermal vectors.
+\end{theorem}
+
+\begin{proof}
+Fix $L$. The entries of $U(\phi):=U_2U_1$ are entire functions of $\phi\in\mathbb C$, and so is the eigenvalue $\lambda(\phi)$ of $\Psi_{\rm e}(u,v)$: by the proof of Theorem~\ref{thm:nondeg} each of the $2L$ rotations contributes the factor $e^{-i\phi}$ and the remaining gates contribute a $\phi$-independent phase $\lambda_0$, so $\lambda(\phi)=\lambda_0e^{-2iL\phi}$ (the eigenvector relation persists for complex $\phi$ since it is an identity between entire functions). Let $p_\phi(z)=\det(z-U(\phi))$ and $g_L(\phi):=\partial_zp_\phi(\lambda(\phi))$, an entire function; $\lambda(\phi)$ is a simple root of $p_\phi$ exactly when $g_L(\phi)\ne0$, and for real $\phi$, where $U(\phi)$ is unitary, algebraic and geometric multiplicities agree. Take $\phi=i\tau$, $\tau>0$. Then $R_{i\tau}(n)=e^{\tau n\cdot\sigma}=e^\tau\Pi_n+e^{-\tau}(1-\Pi_n)$ with $\Pi_n$ the projection onto the $+1$ eigenvector of $n\cdot\sigma$, so $e^{-\tau L}R^{(1)}=\bigotimes_j\Pi_{n_j}+O(e^{-2\tau})$ is a rank-one projection up to $O(e^{-2\tau})$, and likewise for $R^{(2)}$. Hence $e^{-2\tau L}U(i\tau)=M+O(e^{-2\tau})$ with $M$ of rank at most one. Since $e^{-2\tau L}U(i\tau)\Psi_{\rm e}=\lambda_0\Psi_{\rm e}$ with $|\lambda_0|=1$, $M$ has the eigenvalue $\lambda_0$ and all other eigenvalues of $e^{-2\tau L}U(i\tau)$ are $O(e^{-2\tau})$; so for large $\tau$ the eigenvalue $\lambda(i\tau)$ is simple and $g_L(i\tau)\ne0$. Thus $g_L\not\equiv0$, its real zeros form a discrete set $Z_L$, and $Z_{b,h}:=\bigcup_LZ_L$ is countable.
+
+For the values: in case $4T>\beta_h^2$ this is the computation in the proof of Theorem~\ref{cor:scarb}(2), which holds bond by bond. Otherwise $u,v$ have Bloch vectors in the $XY$ plane at angles $\phi_\pm$, single-site values of $X$ and $Y$ in a dimer vanish (proof of Theorem~\ref{cor:scarb}(3)), so the bonds between dimers contribute $0$ and the dimer bonds contribute $\cos(\phi_+\mp\phi_-)$; these are $d$ and $\cos 2h$ by the same proof, and they do not both vanish.
+\end{proof}
+
+\begin{corollary}[a family of strict counterexamples]\label{cor:strictfamily}
+Let $V$ be any single-qubit unitary, except those whose parameters have $T=-1$ (for which $U_V^2$ is diagonal). Reduce $U_V$ to $U_{b,h}$ as in Theorem~\ref{thm:cz}, take the dimer orbit of Theorem~\ref{thm:scar} (if $T=0$), of Theorem~\ref{cor:scarb}(4) (if $\cos h=0$), or of Theorem~\ref{thm:scarb} (otherwise), and insert the rotation layers $R^{(1)},R^{(2)}$ about the Bloch axes of its single-site factors, transported back by the conjugation of Theorem~\ref{thm:cz}. Then for all real $\phi$ outside a countable set, and every even $L\ge4$, the resulting two-step circuit has a simple eigenvalue whose eigenvector is a product of two-site blocks, belongs to every eigenbasis, and has a two-site expectation value bounded away from its thermal value $0$ by a constant independent of $L$.
+\end{corollary}
+
+\begin{proof}
+The proofs of Theorems~\ref{thm:nondeg} and~\ref{thm:simple} use only that each step maps the dimer product to a product state between the two half-layers of Ising gates, which holds for each of these orbits by Lemma~\ref{lem:onestep}, Lemma~\ref{lem:onestepb} and Theorem~\ref{cor:scarb}(4); the non-thermal values are those of Corollary~\ref{cor:scar} and Theorem~\ref{cor:scarb}, read off bond by bond. The conjugations of Theorem~\ref{thm:cz} preserve simplicity, products of two-site blocks, and norms and traces of two-site observables.
 \end{proof}
 
 \begin{remark}
