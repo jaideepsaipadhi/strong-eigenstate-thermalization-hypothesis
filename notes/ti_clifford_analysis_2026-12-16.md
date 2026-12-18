@@ -5696,3 +5696,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  to be trusted. Conclusion: β_N(F) is just a periodic sequence of the T0-period; the readout index N does not carry F's root data.
  So separation cannot come from recurrence-in-N. It must come from evaluating the F-dependence directly: β_N(F) as a function of the
  explicit odd vector Γh_F (§139.128) under K^{N+1}. Constraint logged: any proof of task (2) must be F-explicit, not N-spectral.
+§139.130 LEMMA (N ≡ −1 mod R collapses readouts to a_0). Let R = order of K on W and N ≥ m0 with N ≡ −1 (mod R), so K^{N+1} = I.
+ Then for every K-fixed h with h_{−2} = 0:   λe_N Y(h) = a_0(h)·ε_N,   ε_N := λe_N Y(K·1)  (K·1 = K^{−N}1 = κ1).
+ Proof: in the model Φ_N (§139.127), K^{N+1} = I gives Φ_N(c,x) = (c + x_0, Γx + x_0·u + c·γ), u := 1 + Kκ_N + R'1, γ := Γ_Nκ1.
+ Input Y(h) ↦ (0, h). Split (0,h) = (0, h − h_0·1) + h_0·(0,1). On (0, z) with z_0 = z_{−2} = 0: Φ_N(0,z) = (0, Γz), Γz odd with exponents ≥ 1
+ (§139.128), so Φ_N(0,Γz) = (0, Γ²z) = 0 — nilpotent, readout 0. And (0,1) is the model image of Y(K^{−N}1). ∎
+ nm1.py (13 members, one such N each): readout on h_F = F_1·ε exactly, all factors. eps2.py: ε_N over N = N_0 + qR − 1:
+   deg-8 2-power member [0,2,3,5,6,7,8]: 0101… (alternates with q);  [0,3]: 1010…;  [0,1,3,4], [0,1,2,3]: constant 1.
+ CONSEQUENCE (2-power members): Fix = ⟨Y(τ+y), Y(h_q), Y(y)⟩ with h_q = dlog of y²+y+1, a_0(h_q) = F_1 = 1. ψ (N = 0) reads (1,0,0);
+ an N ≡ −1 with ε_N = 1 reads (∗, 1, 0) [Y(y): a_0(y) = 0]. So task (2) on the 2-power subfamily ⟸ ε_N = 1 for some N ≡ −1 mod R.
+ ε_N is the readout of the explicit 2-step orbit (0,1) → (1, u) → … of Φ_N; u depends on N only through the parity of the number of
+ complete K-orbits in κ_N (alternation in q). Next: compute ε_N in closed form ⇒ task (2) for 2-power members ⇒ C8 conditional on (α).
