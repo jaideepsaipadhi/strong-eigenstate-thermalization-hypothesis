@@ -4653,3 +4653,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Status: (S1) open. Candidate fix: replace the L-height filtration by the Laurent-degree filtration used in §139.16 Step 1 (the M-index
  induction), where K's action on coefficients is explicit; Φ's coefficient identities are computable from (Lq)_n = q_{2n},
  (Kq)_n = Σ_j A_j q_{2n−2j} + q_{2n+2} + q_{2n−1}.
+§139.19 A two-parameter word family already separates W²/Z
+ Exact F2 ranks of readout families (a, b < 12; "T0^b first, then T1^a" = functional λ∘T1^a∘T0^b):
+   member      T1^a T0^b   T0^b-then... (reverse)   T1^a alone   T0^b T1^a T0^c
+   {0,2,8}       20/20          10/20                10/20          20/20
+   {0,2,8,12}    28/28          12/28                12/28          28/28
+ So observability (N = Z) is equivalent to: the doubly-indexed functionals v ↦ [y^0] first comp of T1^a T0^b v (T0 applied first)
+ separate W²/Z. Words T1^a alone see exactly HALF (10/20, 12/28 … = dim W − 1 for {0,2,8}: 11−1; for {0,2,8,12}: 15−3? — record only).
+ This replaces the S1/S2 detour: prove separation for the explicit family
+   R_{a,b}(f,g) = a_0( K^a L^b f ) + Σ_{i<a} a_0( K^i L^{a−i} G_b ),   G_b = K^b g + Σ_{i<b} K^i L^{b−i} f,
+ using §139.16 (K/L lemma) on each component: b ≥ m0 makes L^b f = a_0(f)·1, isolating the g-part through G_b.
