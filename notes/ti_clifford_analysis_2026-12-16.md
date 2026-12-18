@@ -4831,3 +4831,21 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  a_0(K^a f) for ρ and 0 for ρ' (X not read by ρ'): so hypothesis on w = 1^a ⇒ a_0(K^a f) = ρ'_{0^a}(Xf) = [path X→Δ via T0 …].
  Next: exploit the all-T1 / all-T0 extremes to force a_0(K^a f) = 0, then single-T0-insertion words to force a_0(K^a L K^b f) = 0,
  etc. — an induction on the number of T0 letters, which is the number of L's on the main path. Not yet proved.
+§139.35 THEOREM (diagonal splitting, all members): readouts of X(h) and Y(h) lie in the span of readouts of Δ(h)
+ Notation: for a word w (letters applied left to right, first letter first), X_w(h), Y_w(h), Δ_w(h) := readout ρ of P_w applied to
+ X(h) = (h,0), Y(h) = (0,h), Δ(h) = (h,h). Linear in h; Δ_w = X_w + Y_w since Δ(h) = X(h) + Y(h).
+ From the transition table (§139.34), for every word u:
+   (1) Y_{T0 u}(h) = Y_u(Kh)                      [T0 Y(h) = Y(Kh)]
+   (2) Y_{T1 u}(h) = Δ_u(Lh)                      [T1 Y(h) = Δ(Lh)]
+   (3) Δ_{T0 u}(h) = Δ_u(Lh) + Y_u(Kh) = Y_{T1u}(h) + Y_{T0u}(h)
+   (4) Δ_{T0 u}(h) + Δ_{T1 u}(h) = Y_u(Kh) + X_u(Kh) = Δ_u(Kh)      [T1 Δ(h) = Δ(Lh) + X(Kh)]
+ Claim: Y_w ∈ span{Δ_v : |v| ≤ |w|} for every w. Induction on |w|. Y_∅ = 0. If Y_u = Σ c_v Δ_v (|v| ≤ |u|), then by (1),(4)
+   Y_{T0u} = Y_u∘K = Σ c_v Δ_v∘K = Σ c_v (Δ_{T0v} + Δ_{T1v})      (lengths ≤ |u| + 1),
+ and by (3) Y_{T1u} = Δ_{T0u} + Y_{T0u}. ∎  Hence X_w = Δ_w + Y_w is in the same span.
+ Consequence: Δ(f) invisible ⇒ X(f) and Y(f) invisible ("diagonal splitting"). Verified numerically depth-by-depth (dsplit.py:
+ rank Δ = rank Δ+X at every depth on {0,2,8}, {0,2,8,14}).
+ Corollaries (with §139.16, §139.32, §139.33):
+   N_Δ := {f : Δ(f) ∈ N} is K-stable (by (4)-type identity D Δ(f) = Δ(Kf)), a_0-null, and L-stable: f ∈ N_Δ ⇒ Y(f) ∈ N ⇒ T1 Y(f) = Δ(Lf) ∈ N.
+   So N_Δ ⊆ ⟨y⟩ (§139.16), i.e. N_Δ = ⟨y⟩; and N_Y := {s : Y(s) ∈ N} ⊇ … = ⟨y⟩ by §139.32. Likewise N_X = ⟨y⟩.
+ Remaining for N = Z: a general invisible v = X(a) + Y(b) with neither piece separately invisible. From T0^m v ∈ Y(N_Y) = Y(⟨y⟩)
+ (§139.31) one gets b ≡ R'a (mod y), R' := Σ_{j≥1} K^{−j}L^j; need to show (a, R'a) invisible ⇒ a ∈ ⟨y⟩. Small, next.
