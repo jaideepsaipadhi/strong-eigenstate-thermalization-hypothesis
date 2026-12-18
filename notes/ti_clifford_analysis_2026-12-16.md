@@ -5648,3 +5648,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Γ·1 = 0 and e_{−2}(1) = 0 finish it. ∎   (Matches 20/20 numerics; also explains the termwise vanishing of §139.123.)
  Side result: K^{−1}Lx = x_ev/y + x_{−2}·τ/y exactly, for all x ∈ W (checked 8/8, mform.py).
  Consequence: task (1) of §139.116, λE1Y(τ+y) = 1, holds for every member. Remaining for the local trace-layer theorem: task (2).
+§139.125 Task (2) set-up after §139.124; readout table on dlog vectors
+ With task (1) proved, N = 0 gives the functional ψ = (τ-coefficient) on Fix(K) = ⟨τ, h_F⟩ (exactly, all members: ψ(h_F) = (h_F)_{−2} = 0).
+ Task (2) = the functionals h ↦ λe_N Y(h), N ≥ 1, separate the h_F modulo Σ_F h_F = y.
+ Reduction used: for K-fixed h, T0^N Y(h) = Y(h), so λe_N Y(h) = readout of Ĝ_N^{ω−1} on (Lh, 0) in the W×F2 model of §139.69.
+ readF.py (8 members, N = 1..24): rows for members with exactly two factors coincide (forced by Σh_F = y and λe_N Y(y) = 0 — consistency ✓);
+ every member has some N ≤ 3 with a nonzero readout on each factor, but the N-patterns are irregular (no common N, no clean period in N),
+ consistent with §139.112 (no universal finite N-list). The proof must therefore evaluate λe_N Y(h_F) structurally: the next step is the
+ Fitting part of Ĝ_N on the explicit input (Lh_F, 0), where L h_F ↔ C(y·dlog F) + s·dlog F (§139.112).
