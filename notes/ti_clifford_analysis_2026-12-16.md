@@ -5175,3 +5175,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  uniform proof is again blocked at a K-orbit (normal-basis-type) statement, now for an explicit small set of functionals
  {λ e_N : N mod p}. Honest status: the reduction is as small as it gets; the missing input is a number-theoretic statement about how these
  low-degree functionals sit relative to the Frobenius orbits of the roots of τ (the factorization of y²τ). Not proved.
+§139.71 Route around the K-orbit obstacle: 2-power degrees make the K-module UNISERIAL (trace criterion)
+ K on W ≅ T ⊕ ⊕_{F | P} F_{2^{d_F}}, K = inverse Frobenius on each block (§139.26), P := y²τ. As F2[σ]-modules, F_{2^d} ≅ F2[x]/(x^d − 1).
+ If d = 2^k then x^d − 1 = (x+1)^{2^k}: the module is UNISERIAL, its submodules form a chain, and the unique maximal one is the image of
+ σ − 1 = the trace-zero hyperplane. So a functional Tr(β·) generates the whole dual block under K iff Tr_{F_{2^d}/F2}(β) ≠ 0.
+ Consequence: on members with P irreducible of degree 2^k (deg A = 2^{k−1} − 1), the K-cyclic span of the certificate functionals
+ {λ e_N} is FULL on the F-block as soon as ONE of them has nonzero trace component, and the T-block is 1-dim. So the uniform step
+ reduces to: (a) a single trace computation Tr(β_N) ≠ 0 for some N (β_N := the F-block representative of λ e_N, explicit from the
+ low-degree core of §139.70), and (b) infinitely many such members.
+ Note P = y²A(y²) + y³ + 1 = E(y)² + y³ with E(z) := zA(z) + 1 (char 2), so (b) asks for infinitely many irreducible E² + y³ of
+ degree 2^k over F2 — existence examples at degrees 8, 16 (§135(a)); a proof needs an irreducibility-with-prescribed-odd-part result
+ (odd part of P is exactly y³). This is now the precise number-theoretic input C8 needs on this route.
