@@ -33,7 +33,7 @@
 \begin{document}
 
 \begin{abstract}
-We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we prove, by a Cartier criterion and the Chevalley--Warning theorem, that every translation-invariant Clifford circuit on qubits has a local Pauli string with a commuting sub-orbit, so that its anticommuting cliques stay bounded. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
+We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we prove, by a Cartier criterion and the Chevalley--Warning theorem, that every translation-invariant Clifford circuit on qubits has a local Pauli string with a commuting sub-orbit, so that its anticommuting cliques stay bounded and the circuit is not uniquely ergodic on the infinite chain. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
 \end{abstract}
 
 \maketitle
@@ -239,26 +239,25 @@ If $\{M^{t_i}v\}$ pairwise anticommute then $c_v(t_j-t_i)=1$ for $i\ne j$, so no
 We now prove that such a pair always exists. Write $R:=\F_2[y^{\pm1}]$ and let $D(s,y):=\det(I-sM)\in R[s]$; note $D(0,y)=1$. For an integer $p=2^J$ let $\Lambda^J$ be the two-variable Cartier operator on $R[s]$ that keeps the monomials $s^{pa}y^{pb}$ and sends them to $s^ay^b$; it is $\F_2$-linear.
 
 \begin{lemma}[Cartier criterion]\label{lem:cartier}
-For $v\in R^{2m}$ put $N_v(s,y):=\bar v^{\,T}J\operatorname{adj}(I-sM)v\in R[s]$ and $Q_v:=N_vD^{p-1}$. Then, as power series in $s$,
+For $v\in R^{2m}$ put $N_v(s,y):=\bar v^{\,T}J\operatorname{adj}(I-sM)v\in R[s]$ and $Q_v:=N_vD^{p-1}$. Then, as power series in $s$ and for every $j\in\Z$,
 \[
-\sum_{k\ge0}c_v(pk)\,s^k=\CT_y\!\Big(\frac{\Lambda^J(Q_v)}{D(s,y)}\Big).
+\sum_{k\ge0}\omega\big(y^{pj}v,M^{pk}v\big)\,s^k=[y^j]\Big(\frac{\Lambda^J(Q_v)}{D(s,y)}\Big),
 \]
+where $[y^j]$ extracts the coefficient of $y^j$. In particular, if $\Lambda^J(Q_v)=0$ then $\omega(y^{pj}v,M^{pk}v)=0$ for all $j\in\Z$ and $k\ge0$.
 \end{lemma}
 
 \begin{proof}
-Since $c_v(k)$ is the constant term of $\bar v^{\,T}JM^kv$, we have $\sum_kc_v(k)s^k=\CT_y\big(\bar v^{\,T}J(I-sM)^{-1}v\big)=\CT_y(N_v/D)$. Let $\Lambda_s$ keep the powers $s^{pa}$ and send them to $s^a$, and define $\Lambda_y$ likewise; then $\sum_kc_v(pk)s^k=\CT_y\Lambda_s(N_v/D)$. In characteristic $2$ we have $D(s,y)^p=D(s^p,y^p)$, so $N_v/D=Q_v/D(s^p,y^p)$, and since $\Lambda_s(F\cdot G(s^p))=\Lambda_s(F)\,G(s)$ we get $\Lambda_s(N_v/D)=\Lambda_s(Q_v)/D(s,y^p)$. Finally $\CT_y(F)=\CT_y(\Lambda_yF)$ for every $F$, and $\Lambda_y(F\cdot G(y^p))=\Lambda_y(F)\,G(y)$, which gives the formula.
+Since $\omega(y^{pj}v,w)$ is the coefficient of $y^{pj}$ in $\bar v^{\,T}Jw$, we have $\sum_k\omega(y^{pj}v,M^kv)s^k=[y^{pj}]\big(\bar v^{\,T}J(I-sM)^{-1}v\big)=[y^{pj}](N_v/D)$. Let $\Lambda_s$ keep the powers $s^{pa}$ and send them to $s^a$, and define $\Lambda_y$ likewise; then $\sum_k\omega(y^{pj}v,M^{pk}v)s^k=[y^{pj}]\Lambda_s(N_v/D)$. In characteristic $2$ we have $D(s,y)^p=D(s^p,y^p)$, so $N_v/D=Q_v/D(s^p,y^p)$, and since $\Lambda_s(F\cdot G(s^p))=\Lambda_s(F)\,G(s)$ we get $\Lambda_s(N_v/D)=\Lambda_s(Q_v)/D(s,y^p)$. Finally $[y^{pj}]F=[y^j]\Lambda_yF$ for every $F$, and $\Lambda_y(F\cdot G(y^p))=\Lambda_y(F)\,G(y)$, which gives the formula.
 \end{proof}
 
-\begin{theorem}[commuting sub-orbits exist]\label{thm:CW}
-Every translation-invariant Clifford circuit on qubits admits a nonzero local $v$ and a power of two $p$ with $c_v(pk)=0$ for all $k\in\Z$.
+\begin{theorem}[isotropic sub-orbits exist]\label{thm:CW}
+Every translation-invariant Clifford circuit on qubits admits a nonzero local $v$ and a power of two $p$ such that the $\F_2$-span $\Gamma$ of $\{y^{pj}M^{pk}v:j,k\in\Z\}$ is isotropic. In particular $c_v(pk)=0$ for all $k\in\Z$.
 \end{theorem}
 
 \begin{proof}
 Let $e$ bound the $y$-degrees (in absolute value) of all coefficients of $D$, and $e'$ those of the entries of $\operatorname{adj}(I-sM)$. Fix an integer $n>2(2e+3)$ and consider vectors $v$ supported on $n$ consecutive cells; they form an $\F_2$-space of dimension $2mn$. Choose $p=2^J\ge n+2e'+1$.
 
-For such $v$ the polynomial $Q_v$ has $s$-degree at most $(2m-1)+2m(p-1)=2mp-1$, and $y$-degrees bounded in absolute value by $n+e'+(p-1)e$. Hence $\Lambda^J(Q_v)$ lies in the space $C$ of polynomials of $s$-degree less than $2m$ whose coefficients have $y$-degrees in $[-e-1,e+1]$, and $\dim_{\F_2}C\le 2m(2e+3)$, independently of $v$ and $J$. Let $\mathcal K\subset C$ be the subspace of $P$ with $\CT_y(P/D)=0$. By Lemma~\ref{lem:cartier}, $c_v(pk)=0$ for all $k\ge0$ if and only if $\Lambda^J(Q_v)\in\mathcal K$.
-
-The map $v\mapsto Q_v$ is quadratic over $\F_2$ in the coordinates of $v$, and $\Lambda^J$ is linear, so $v\mapsto\Lambda^J(Q_v)\bmod\mathcal K$ is given by at most $\dim(C/\mathcal K)\le2m(2e+3)$ quadratic forms in $2mn$ variables. Since $2mn>2\cdot2m(2e+3)$, the Chevalley--Warning theorem \cite{Chevalley} shows that the number of common zeros is even; as $v=0$ is one, there is a nonzero common zero $v$. For it $c_v(pk)=0$ for all $k\ge0$, and for $k<0$ because $c_v(-t)=\omega(v,M^{-t}v)=\omega(M^tv,v)=c_v(t)$.
+For such $v$ the polynomial $Q_v$ has $s$-degree at most $(2m-1)+2m(p-1)=2mp-1$, and $y$-degrees bounded in absolute value by $n+e'+(p-1)e$. Hence $\Lambda^J(Q_v)$ lies in the space $C$ of polynomials of $s$-degree less than $2m$ whose coefficients have $y$-degrees in $[-e-1,e+1]$, and $\dim_{\F_2}C\le 2m(2e+3)$, independently of $v$ and $J$. The map $v\mapsto Q_v$ is quadratic over $\F_2$ in the coordinates of $v$, and $\Lambda^J$ is linear, so the equation $\Lambda^J(Q_v)=0$ consists of at most $\dim C\le2m(2e+3)$ quadratic equations in $2mn$ variables. Since $2mn>2\cdot2m(2e+3)$, the Chevalley--Warning theorem \cite{Chevalley} shows that the number of common zeros is even; as $v=0$ is one, there is a nonzero solution $v$. By Lemma~\ref{lem:cartier}, $\omega(y^{pj}v,M^{pk}v)=0$ for all $j\in\Z$ and $k\ge0$. For $k<0$ we use invariance of $\omega$ under $M$ and under translation, together with its symmetry: $\omega(y^{pj}v,M^{-pk}v)=\omega(M^{pk}y^{pj}v,v)=\omega(v,y^{pj}M^{pk}v)=\omega(y^{-pj}v,M^{pk}v)=0$. Finally, by the same invariance, $\omega(y^{pa}M^{pb}v,y^{pc}M^{pd}v)=\omega(v,y^{p(c-a)}M^{p(d-b)}v)=0$, so $\Gamma$ is isotropic.
 \end{proof}
 
 \begin{theorem}[no uniform cliques]\label{thm:nogo}
@@ -269,8 +268,28 @@ For every translation-invariant Clifford circuit on qubits there is a local Paul
 Combine Theorem~\ref{thm:CW} with Corollary~\ref{cor:nocliques}.
 \end{proof}
 
+\begin{lemma}[stabilizer states on the chain]\label{lem:chainstab}
+Let $G$ be an abelian group of Hermitian Pauli operators on the infinite chain with $-I\notin G$. Then there is a state $\Phi_G$ on the quasi-local algebra with $\Phi_G(g)=1$ for $g\in G$ and $\Phi_G(Q)=0$ for every Pauli $Q\notin\pm G$.
+\end{lemma}
+
+\begin{proof}
+For a finite interval $\Lambda$ let $G_\Lambda$ be the elements of $G$ supported in $\Lambda$, and put $\rho_\Lambda:=2^{-m|\Lambda|}\sum_{g\in G_\Lambda}g$. Since $G_\Lambda$ is a finite abelian group of commuting involutions not containing $-I$, $|G_\Lambda|^{-1}\sum_{g\in G_\Lambda}g$ is the projection onto their joint $+1$ eigenspace, so $\rho_\Lambda\ge0$; and $\operatorname{tr}\rho_\Lambda=1$ because only the identity has nonzero trace. Taking the partial trace of $\rho_{\Lambda'}$ for $\Lambda'\supset\Lambda$ kills every Pauli not supported in $\Lambda$, so it gives $\rho_\Lambda$. The states $Q\mapsto\operatorname{tr}(\rho_\Lambda Q)$ are therefore consistent and define $\Phi_G$, and the stated values follow from orthogonality of Pauli operators under the trace.
+\end{proof}
+
+\begin{theorem}[failure of unique ergodicity]\label{thm:nonUE}
+Let $\alpha$ be a translation-invariant Clifford circuit on qubits, acting on the quasi-local algebra of the infinite chain, and let $\tau$ be the translation. There is a local Pauli string $P$, a power of two $p$, and a state $\omega$ invariant under $\alpha$ and $\tau^p$ with $\omega(P)\ge1/p$. In particular $\alpha$ is not uniquely ergodic.
+\end{theorem}
+
+\begin{proof}
+Take $v$, $p$ and the isotropic space $\Gamma$ from Theorem~\ref{thm:CW}, and let $H:=\{t\in\Z:M^tv\in\Gamma\}$. Since $\Gamma$ is a module over $\F_2[y^{\pm p},M^{\pm p}]$ generated by $v$, if $M^{t}v\in\Gamma$ then $M^t\Gamma=\F_2[y^{\pm p},M^{\pm p}]M^tv\subset\Gamma$; hence $H$ is a subgroup of $\Z$ containing $p\Z$, and $\Gamma$ is $M^h$-stable for $h\in H$.
+
+Fix $s$ a positive multiple of $p$ and put $P:=P_v\,\tau^s(P_v)$. The two factors commute because $y^sv\in\Gamma$, so $P$ is a Hermitian Pauli string with vector $v':=(1+y^s)v$. Let $G$ be the group generated by $\kappa(P)$ for $\kappa$ in the group generated by $\alpha^h$ ($h\in H$) and $\tau^{p}$. Each generator equals $A\,\tau^s(A)$ with $A=\kappa(P_v)$, a Hermitian Pauli whose vector $a$ lies in $\Gamma$. All these vectors and their $\tau^s$-translates lie in $\Gamma$, which is isotropic, so $G$ is abelian. If a product of generators $\prod_i A_i\tau^s(A_i)$ is a scalar, reorder it as $(\prod_iA_i)\,\tau^s(\prod_iA_i)$, which costs no sign by isotropy; writing $\prod_iA_i=\varepsilon P(a)$ with $a=\sum a_i$, the product is $\varepsilon^2P(a)P(y^sa)$, and it is a scalar only if $(1+y^s)a=0$, that is $a=0$, in which case it equals $\varepsilon^2I=I$. Hence $-I\notin G$.
+
+Let $\Phi:=\Phi_G$ from Lemma~\ref{lem:chainstab}. For $t\in H$ we have $\alpha^t(P)\in G$, so $\Phi(\alpha^tP)=1$. For $t\notin H$, if $\alpha^t(P)\in\pm G$ then its vector $(1+y^s)M^tv$ would equal $(1+y^s)g$ for some $g\in\Gamma$, and since multiplication by $1+y^s$ is injective on Laurent polynomial vectors this would give $M^tv=g\in\Gamma$, a contradiction; so $\Phi(\alpha^tP)=0$. Let $\omega$ be a weak-$*$ limit point of $T^{-1}\sum_{t<T}\Phi\circ\alpha^t$. It is $\alpha$-invariant, it is $\tau^p$-invariant because $\Phi$ is (the group $G$ is $\tau^p$-stable) and $\tau$ commutes with $\alpha$, and $\omega(P)$ is the density of $H$, which is at least $1/p$. Since $P$ is a non-identity Pauli string, $\omega$ is not the trace.
+\end{proof}
+
 \begin{remark}
-On rings with $2^a$ cells the same input, combined with Lemma~\ref{lem:stab} and a doubling $v'=(1+y^s)v$ with $p\mid s$ that removes the sign obstruction, is expected to give eigenvectors with $\braket{P_{v'}}\ge1/p$, and on the infinite chain a non-tracial invariant state. We do not use these statements here.
+On a ring with $2^a$ cells the same construction gives an abelian group $G$ with $-I\notin G$ (the sign argument above does not use injectivity: if $(1+y^s)a=0$ then $P(y^sa)=P(a)$ and the product is again $\varepsilon^2I$), and Lemma~\ref{lem:stab} bounds $\|\bar P\|$ from below by $T^{-1}\sum_{t<T}s(t)$. The terms with $t\in H$ contribute $+1$. On the ring, however, $1+y^s$ has a kernel, consisting of vectors of the form $\sum_iy^{pi}z$, so a time $t\notin H$ may still have $\alpha^t(P)\in\pm G$, possibly with sign $-1$. Excluding or controlling these exceptional times is what remains for the eigenvector statement $\sup_\psi\braket{\psi|P|\psi}\ge1/p$ on rings of $2^a$ cells; we do not claim it here.
 \end{remark}
 
 \section{An explicit family of descent operators}\label{sec:family}
