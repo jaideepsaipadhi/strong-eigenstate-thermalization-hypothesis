@@ -5742,3 +5742,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  STATUS: C8 is proved CONDITIONAL ON (α) (infinitely many 2-power members, i.e. infinitely many m with (y²+y+1)·Q of the required shape
  having Q irreducible). Every other step of the chain is now a proof: §139.36 (N = Z), §139.45, §139.54, §139.56 (repetition-progression
  criterion and single-1 reduction), §139.120/124/128/130/131/132. Remaining risk: a referee pass over the full chain.
+§139.133 REFEREE CATCH: the socle criterion must be applied to M = F/(Z∩F), whose socle is 3-dimensional, not 2
+ The functionals all vanish on Z, so they live in M* with M := F/(Z∩F). They generate M* (over the local ring F2[⟨T0⟩]) iff they span
+ (soc M)* — and soc M = {v : (T0 − I)v ∈ Z∩F}/(Z∩F) is NOT just (Fix + Z)/Z. socq.py (deg A 8 and 16 two-power members):
+ dim Z∩F = 1 (= ⟨Y(y)⟩), dim soc M = 3. The extra class is Y(g) with (K + I)g = y (g exists; deg-8 member: supp g = {3,4,7,8,11,12,13,14,16},
+ g_0 = g_{−2} = 0), since T0Y(g) − Y(g) = Y(Kg + g) = Y(y) ∈ Z.
+ So §139.132's "rank 2 on Fix" is NOT sufficient; the correct target on 2-power members is rank 3 on ⟨Y(τ+y), Y(h_q), Y(g)⟩.
+ Status of the known rows on (τ+y, h_q, g): N = 0 → (1,0,0) [ψ(g) = g_{−2} = 0 since g_{−2} = (K^{-1}...)…, check]; N ≡ −1 mod 2R →
+ (∗, 1, g_0 + y_0 = g_0) — the lemma applies to (0, K^Ng) = (0, g + y) and gives a_0(g)·ε = 0 here. Neither sees g.
+ socv.py (deg-8 member, N < 64): rows include (0,0,1) at N = 4, 6, 10; total rank 3 — so the statement is TRUE there (consistent with the
+ cert3 certificates), but the proof needs one more readout family that detects Y(g). C8-conditional-on-(α) is therefore NOT yet proved;
+ the gap is exactly: some λe_N is nonzero on Y(g) modulo ⟨Y(τ+y), Y(h_q)⟩-combinations.
