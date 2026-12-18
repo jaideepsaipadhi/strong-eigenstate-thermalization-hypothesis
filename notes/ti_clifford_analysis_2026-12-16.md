@@ -5508,3 +5508,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  where v_0 is fixed by the HIGH end of the window (cancelling u²/y above y^{2d} with yτ·v²). So every term of task (1) reduces to high-end
  window-correction coefficients — the dependence on all of A re-enters exactly there. Task (1) holds on every tested member but its proof
  needs control of the high-end corrections (a degree-2d boundary computation at y = ∞). Pausing this sub-route.
+§139.109 New-idea attempt: lacunary family A = A_low + z^{2^m} (self-similar Cartier cascade) — readouts NOT stable in m
+ Idea: with a single far top term z^{2^m}, Λ maps y^{2^{m+1}} → y^{2^m} → … deterministically, so the high-end window corrections should be a
+ self-similar cascade, making the idempotent readouts stable (or periodic) in m and enabling induction on m.
+ Test (lacun.py, short strings W = 2, single-1 words a, b ≤ 3): readout tables for m = 3, 4, 5 with A_low = 1 + z and 1 + z + z² are pairwise
+ DIFFERENT. The idempotent ω-power still runs the full Frobenius cycles of the roots of y²τ, which change with m. Killed as stated
+ (stability of values); ranks/certificates still pass. Records: the global dependence is through the root structure of y²τ, not through the
+ window ends specifically.
