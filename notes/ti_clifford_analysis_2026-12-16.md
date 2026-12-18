@@ -5378,3 +5378,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  sums with prescribed weight 3 + μ_min — a question about weight distributions of punctured Reed–Muller-type codes R(3,k)/cyclic codes,
  where explicit families (Kasami–Welch-type cubics) with computable weights exist. Next: search cubic D at k = 8, 9, 10 with the weight
  formula, then look for an infinite family.
+§139.94 Trace-sum form validated; small low-degree D do not reach k ≥ 8
+ The k = 7 deg-22 member decomposes as f_D with D = {3, 5, 9, 19, 27} (binary weights 2,2,2,3,4; μ = 31,47,55,27,19): μ_min = 19 = n − 3 ✓,
+ attained once ✓ — the §139.93 criterion holds exactly, and the minimum is carried by the weight-4 exponent 27 (Boolean degree 4).
+ Search over D ⊂ {binary weight ≤ 4, full cosets, 1 ∉ D}, |D| ≤ 5, weight criterion wt(f_D) = 3 + μ_min (quart.py):
+   k = 7: recovers exactly the deg-22 member;  k = 8, 9, 10: none.
+ So the known k = 8, 9 members (deg 40–46, 112) need |D| ≥ 6 and/or higher-degree terms. The criterion is right; an infinite explicit family
+ needs a structured choice of D (e.g. D = all exponents of a given binary-weight profile, or Kasami/Welch-type exponent sets) with a
+ computable weight. Not found yet.
