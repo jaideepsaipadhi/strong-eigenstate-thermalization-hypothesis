@@ -5406,3 +5406,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So split members are rare objects (unique where found at k = 9), not a dense family — the counting heuristic of §139.79 overestimated.
  Infinitude (i) is genuinely in doubt. The degrees found (22, 46, 112) may be sporadic. Honest status of the split route: certified
  members up to deg A = 55, but no evidence of an infinite family beyond k = 9.
+§139.97 Original family: U = Z certified on 18/18 random members up to deg A = 60
+ sweep.sh: random A with A_0 = 1, top term y^{2degA}, other even exponents w.p. 0.3; two members each at deg A = 12, 16, 20, 24, 30, 36, 44,
+ 52, 60; C certifier (Fitting-projection idempotents). All 18 pass (rank on F = dim F − 1):
+   deg A ≤ 36: single-1 words (a, b ≤ 12) already suffice;  deg A = 44, 52, 60: all words |w| ≤ 4–6 needed.
+ Largest certified: deg A = 60, dim F = 124 ⇒ thermal window ≈ (2/3)·60 = 40 cells. Runtime seconds per member.
+ So in the ORIGINAL family the certificate passes generically (no failures observed); what is missing for C8 is a proof that it holds for an
+ infinite sequence of members (the Frobenius-orbit statement), not new members. The split route (§139.77–96) is not needed for evidence.
