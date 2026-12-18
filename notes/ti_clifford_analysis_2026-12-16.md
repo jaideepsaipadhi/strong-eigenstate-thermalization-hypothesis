@@ -5413,3 +5413,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Largest certified: deg A = 60, dim F = 124 ⇒ thermal window ≈ (2/3)·60 = 40 cells. Runtime seconds per member.
  So in the ORIGINAL family the certificate passes generically (no failures observed); what is missing for C8 is a proof that it holds for an
  infinite sequence of members (the Frobenius-orbit statement), not new members. The split route (§139.77–96) is not needed for evidence.
+§139.98 Candidate proof strategies for the last step, assessed (no new computation)
+ (1) Probabilistic/generic: show the bad set of A (some nonzero short-string state x ∉ Z killed by all idempotent readouts) is "small" for each
+     degree. Obstacle: coefficients live in F2 — no Schwartz–Zippel over a large field; the condition is a rank-deficiency over F2 of a matrix
+     whose entries are idempotents (Fitting projections), which are not polynomial in A. Would need a lift to F_{2^r}-coefficients (A over an
+     extension) — changes the circuit family (qubit → qudit-like), probably not allowed.
+ (2) Induction on deg A (A ↦ A + y^{2m}): killed by §139.74 (readouts are global in A).
+ (3) Explicit sub-family with known factorization of y²τ: split route — rare (§139.96); monomial A — uncontrolled (§139.75).
+ (4) Frobenius-orbit statement head-on: per irreducible factor F | y²τ, the K-module is F2[x]/(x^{deg F} − 1); need the explicit low-rank
+     idempotent readouts to generate the dual of each block modulo the (x−1)-collapse. Requires knowing where the readouts' F-block components
+     lie relative to the Frobenius-cyclic submodules — an equidistribution/normal-element statement for specific explicit elements of F2[y]/F.
+     This is the genuine open core; no known theorem covers it.
+ Conclusion: C8 = proved reduction + one open normal-element-type statement; extensive certification (U = Z on every member tested, deg A ≤ 60).
