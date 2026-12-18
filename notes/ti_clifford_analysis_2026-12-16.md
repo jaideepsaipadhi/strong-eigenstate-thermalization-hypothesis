@@ -5812,3 +5812,16 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  statement in a tower; generic, but unproved), the split/non-split bookkeeping, the case where λ_j ∉ ⟨λ_m⟩, multi-qubit cells.
  Next: (1) test (H) and the |T|^{5/6} bound numerically for m = 3, 4, 5 (fields F_{2^{18}}, F_{2^{54}}: m = 4 already large; m ≤ 4 only);
  (2) look for a circuit family where λ(ζ) is explicit enough to prove (H) (e.g. τ(y) chosen so λ is a Gauss-period / norm-generator).
+§140.2 Tower test at L = 27: hypothesis (H) FAILS — the eigenvalues have small order; cancellation is nevertheless random-like
+ code/ti_clifford/tower.py: 1-qubit moving circuits M = x^b[[0,1],[1,f]], single-site X, exact ring orbit on L = 27 (top field F_{2^18},
+ |T| ≈ 2^18, 2^18 − 1 = 3^3·7·19·73). Orbit periods P = 1026, 3591, 27594 (P/27 = 38, 133, 1022): ord(λ_top) ≲ 2^10, far below
+ |T|^{5/6} ≈ 2^15. So (H) is false for every circuit tried; the tower proposition of §140.1 is vacuous here (P ≪ |T|^{5/6}).
+ Yet max_{k≠0}|F(k)| / √P = 3.0–7.6 and |mean| ≤ .09: square-root-type cancellation persists in the SMALL-subgroup regime.
+ Diagnosis: the orbit lives in a small subgroup H ⊂ T (|H| ≈ |T|^{1/2} or less), where Weil/completion gives nothing (it costs
+ |T|^{1/2} ≥ |H|). This is precisely the Bourgain–Glibichuk–Konyagin small-subgroup regime, now in a NESTED-tower form; it is not
+ bypassed by choosing L = 3^m. Killed: "tower rings make the core Weil-accessible". Kept: the norm-fibering identity (useful if a
+ circuit family with ord λ ≥ |T|^{5/6} exists — none found).
+ Status of option (b): the odd-ring core is a genuine small-subgroup sparse-sum problem in every regime tested; literature
+ (Garaev–Rudnick–Shparlinski 2023) has only averaged bounds even for 2–3 terms. Realistic sub-targets: (i) an averaged statement
+ (over circuits, or over L) in the GRS style; (ii) Bourgain–Chang for subgroups |H| ≥ |T|^δ in F_{2^n} applied to the SINGLE top
+ level when the lower levels have period ≪ |H|^{small} — needs |H| ≥ |T|^δ, which the data (|H| ≈ 2^{10} vs 2^{18}) do satisfy.
