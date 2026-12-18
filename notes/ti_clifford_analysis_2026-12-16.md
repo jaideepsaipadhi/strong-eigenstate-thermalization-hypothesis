@@ -5447,3 +5447,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    Fix = {(c·1, h) : Kh + h = c·1}  (spanned by (0,y), (0, h_{y²+y+1}) — the dlog of the quadratic factor — and one vector with c = 1).
  This is a closed-form, LOCAL-able statement (fixed vectors are dlog's of the factors; readouts of T1-moves on them reduce via the residue theorem).
  Next: compute λ e_N on these three vectors in closed form for general Q (prove the 2×2 determinant ≠ 0).
+§139.101 The T0-fixed space is explicit: Fix = Y(⟨τ + y, h₁, y⟩); the readouts realizing the 2×2 are found
+ fixvals.py (deg A 8 and 16 two-power members): every fixed vector has f = 0, i.e. Fix ⊂ Y-axis, with basis
+   Y(τ + y)  [τ + y = A(y²) + y^{−2}, the even part of τ],   Y(h₁)  [a second K-fixed vector],   Y(y)  [= Z ∩ Fix].
+ Proof that Y(τ + y) is fixed (all members): T0 Y(h) = Y(Kh) and, for even h = A(y²) + y^{−2}, Λh = A(y) + y^{−1}, so
+   K h = (A + y^{−1})·Λh + Λ(yh) = (A + y^{−1})² + 0 = A(y²) + y^{−2} = h. ∎
+ Readouts λ(T1T0^N)^ω on (Y(τ+y), Y(h₁), Y(y)), N = 0..23 (deg-8 member): N = 0 → (1,0,0), N = 3 → (1,1,0), N = 11 → (0,1,0); the Y(y) column
+ is always 0 (Z ✓). So {N = 0, N = 3} already give rank 2 = target.
+ Remaining closed-form tasks on the 2-power subfamily: (1) λE1·Y(τ + y) = 1 for every member (E1 = T1^ω; readout of T1^R on Y(τ+y) =
+ a_0-moments of s := Λ(τ+y) = A(y) + y^{−1} under the K/L words — a single explicit sum); (2) identify h₁ (dlog of the quadratic factor
+ y²+y+1, up to the K-fixed span) and one N with λe_N·Y(h₁) = 1. Both are explicit finite computations in K, L on low-degree inputs.
