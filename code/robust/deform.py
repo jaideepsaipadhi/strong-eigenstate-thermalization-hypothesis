@@ -66,3 +66,5 @@ for kk in range(L//2):
     th=np.sort(np.angle(np.diag(np.linalg.inv(Es)@UU@Es)[sel]));d=np.diff(np.r_[th,th[0]+2*np.pi]);d=d[d>1e-9]
     rs.append((np.minimum(d[1:],d[:-1])/np.maximum(d[1:],d[:-1])).mean())
 print("<r> over sectors",np.round(rs,3))
+Z0=layer([Z if j==0 else np.eye(2) for j in range(L)]);Z1=layer([Z if j==1 else np.eye(2) for j in range(L)])
+print("scar <Z_0>",round(np.vdot(psi,Z0@psi).real,4),"<Z_1>",round(np.vdot(psi,Z1@psi).real,4),"formula sqrt(4T-b^2)/(1+T)",round(np.sqrt(4*T-B**2)/(1+T),4))
