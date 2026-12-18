@@ -5722,3 +5722,23 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  N ≡ −1 mod 2R reads (∗, a_0(h_q) = 1, a_0(y) = 0). Rank 2 = dim Fix − 1. So the local trace-layer theorem holds on the 2-power subfamily,
  modulo the two structural inputs used from §139.100–101 that are so far only computed (deg A = 8, 16, 32): (i) T0|_F unipotent,
  (ii) Fix(T0|_F) = Y(Fix K) (no c = 1 branch). These are the last gaps before "C8 conditional on (α)".
+§139.132 The two structural inputs for 2-power members are PROVED. (Closes task (2) on the subfamily.)
+ Setting: deg A = 2^{m−1}, P = y²τ = (y²+y+1)·Q, Q irreducible of degree 2^m (m ≥ 2). R := order of K on W.
+ (0) R = 2^m. K is the Cartier operator on the log forms h·dy/(yτ); in residues these are functions c on the roots of P (plus the {0,∞}
+     coordinate), and Cartier acts by (Kc)(r) = c(r^{1/2}) — the inverse-Frobenius shift on roots. Orbits have lengths 2 and 2^m, so R = 2^m.
+     Hence (K+I)^R = K^R + I = 0 (char 2): K is unipotent on W.
+ (ii) Fix(T0) = Y(Fix K).  T0(f,g) = (Lf, Lf+Kg) fixed ⇒ Λf = f ⇒ f = c·1 (Λ-fixed vectors in the window are multiples of 1:
+     f_k = f_{2k} = f_{4k} = … forces f_k = 0 for k ≠ 0), and Kg + g = c·1. Claim c = 0: if 1 = (K+I)g then
+     σ := Σ_{i<R}K^i1 = (K+I)^{R−1}·1 = (K+I)^R g = 0. But in residues, 1 ↔ c(r) = r/P'(r) = 1/r (P' = y²; no residue at 0, ∞), so
+     σ ↔ Σ_{i<R} r^{−2^i} = (R/n_F)·Tr_{F}(1/r) on the roots of each factor F. For y²+y+1 the multiplicity R/2 is even → 0. For Q
+     (n = R) it is Tr(1/r) = Q_1/Q_0 = Q_1. And P_1 = 0 (P' = y²) with P_1 = Q_1 + Q_0 = Q_1 + 1 gives Q_1 = 1. So σ ≠ 0: contradiction.
+     Hence Fix(T0) = {Y(h) : Kh = h}, and Y(h) ∈ F = Im E0 since E0Y(h) = (0, Γ·0 + h) = Y(h).
+ (i) T0|_F is unipotent. For N = 2^k R ≥ m0 (k ≥ 1): T0^N = [[π,0],[Γ_N, I]], Γ_N = κ_N⊗a_0 + Γ + R'π, and
+     κ_{2N} − κ_N = Σ over N consecutive orbit points = (N/R)·σ = 0 (N/R even). So T0^{2N} = T0^N, i.e. T0^N = E0, which is the identity
+     on F = Im E0. N is a power of 2, so (T0|_F − I)^N = 0. ∎
+ With the standard socle criterion (F is a module over the local ring F2[C_{2^j}]; functionals generate F* modulo Z^⊥ iff their
+ restrictions span Fix*/(Z∩Fix)^⊥), §139.124 (N = 0 row (1,0,0)) and §139.131 (N ≡ −1 mod 2R row (∗,1,0)) give rank 2 = dim Fix − 1
+ on Fix = ⟨Y(τ+y), Y(h_q), Y(y)⟩ (dim Fix K = #factors + 1 = 3). So condition (a)/(ii) holds for EVERY 2-power member.
+ STATUS: C8 is proved CONDITIONAL ON (α) (infinitely many 2-power members, i.e. infinitely many m with (y²+y+1)·Q of the required shape
+ having Q irreducible). Every other step of the chain is now a proof: §139.36 (N = Z), §139.45, §139.54, §139.56 (repetition-progression
+ criterion and single-1 reduction), §139.120/124/128/130/131/132. Remaining risk: a referee pass over the full chain.
