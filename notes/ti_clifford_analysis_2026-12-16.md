@@ -5464,3 +5464,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
    λT1^R Y(h) = a_0(L^{R−1}s) + Σ_{i=1}^{R−1} a_0(K^i L^{R−1−i} s) = 1 + Σ_{i=1}^{R−m0} a_0(K^i·1) + Σ_{j=0}^{m0−2} a_0(K^{−1−j} L^j s).
  So task (1) ⟺ Σ_{i=1}^{R−m0} a_0(K^i 1) + Σ_{j=0}^{m0−2} a_0(K^{−1−j}L^j s) = 0. Known: Σ_{i=0}^{R−1} K^i 1 = 0 (from Γ1 = 0, §139.63); and
  (*) KΓ + ΓL = L + π applied to the K-fixed h gives KΓh + Γs = s + 1. Closing (1) = combining these into the needed a_0-identity. In progress.
+§139.103 Task (1) partial: h = τ + y = s² and a recursion for Γ; the general "a_0Γ = a_0 on K-fixed vectors" is FALSE
+ (a) h = A(y²) + y^{−2} = (A(y) + y^{−1})² = s², so Lh = s and Kh = (A + y^{−1})s + Λ(ys²) = s² (K-fixedness re-derived).
+ (b) Γ_n := Σ_{i<n} K^iL^{n−i} satisfies Γ_{n+1} = KΓ_n + L^{n+1} (top-right of T1^{n+1} = T1·T1^n), so Γ = Γ_R = KΓ_{R−1} + π, and
+     Γh = Σ_{i<R}K^iL^{R−1−i}s = K^{−1}s + Γ_{R−1}s = K^{−1}(s + 1 + Γs)   (a_0(s) = 1).
+     Hence task (1) ⟺ a_0(K^{−1}(s + 1 + Γs)) = 1, equivalent to (*) applied to h — no new information yet.
+ (c) gfix.py: a_0(Γx) = a_0(x) fails on 11 of 56 K-fixed vectors (15 random members) — so task (1) is specific to x = s², not a general
+     property of K-fixed vectors. A proof must use that h is a SQUARE (the Frobenius structure L(s²) = s).
