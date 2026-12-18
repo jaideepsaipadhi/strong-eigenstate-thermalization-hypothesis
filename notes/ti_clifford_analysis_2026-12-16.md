@@ -4420,3 +4420,8 @@ T1 (multiply by θ). To test next: does such J exist on the stable span (solve J
  G5 Choose the family so that λ0 is J-invariant (λ0∘J = λ0): then pump readouts λ0 (J P_u)² become λ0 J (P_u J)²… no simplification;
     and λ0∘J = [y^0]g ≠ [y^0]f by construction. KILLED.
  Net: (P1) ⟺ a spanning statement for contractions of Z = T0⊗T1 + T1⊗T0 (twisted by J) on End V. This is the sharpest form reached.
+§138.7 Option "simple boundary branch" killed
+ If the local branch Θ at y = 0 were a monomial y^{-k}, then τ = Θ + Θ^{-1} = y^{-k} + y^{k} is ι-symmetric (y ↦ 1/y). Symmetric τ is the
+ time-reversal case: §127 and §133 (b = y + y^{-1}) show it produces universal short chains (e.g. v = (y, 1)), so windows stay bounded.
+ More generally any family where Θ (hence T1) is "simple" forces τ close to symmetric. Asymmetry of τ is exactly what makes T1 complicated
+ and windows grow — the difficulty of (P1) is intrinsic to the C8 mechanism, not an artefact of the chosen family.
