@@ -5049,3 +5049,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  ({0,2,8,14}), 28/28 ({0,4,6,12}). So the new criterion certifies U = Z on these members WITHOUT (P1).
  Remaining (uniform): span{λ∘(Fitting projection of P_w)} = observable dual for every member. This is a statement about the spectral
  projections of words in the semigroup ⟨T0, T1⟩ — structurally simpler than pump squares: no residues, no squares, linear in each e_w.
+§139.57 Idempotent criterion: simple word families do not suffice; target lemma stated
+ idem2.py: span{λ e_w} over w = 0^a1^b (a,b ≤ 8): 13/20, 23/32, 20/28, 18/24; over 0^a1^b0^c: 15/20, 24/32, 21/28, 18/24 — not full.
+ Full span needs general words (|w| ≤ 6–7, §139.56). So no explicit two/three-parameter family; a structural lemma is required.
+ Target lemma (would finish C8 with §139.36, §139.45, §139.54): I := span{λ∘P_w^ω : w} is invariant under right multiplication by T0, T1.
+ Then I ∋ λ (= λ∘T0^ω, since λT0 = λ) and I ⊇ λ·⟨T0,T1⟩ = all-word observable dual. Tools: λT0 = λ, the semigroup identity
+ (gh)^ω g = g(hg)^ω, finiteness (ω), and E = W² structure (T0+T1 invertible, K/L blocks). Not yet proved.
