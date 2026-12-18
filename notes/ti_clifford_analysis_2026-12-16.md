@@ -5195,3 +5195,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Assessment of C8 after §139: everything is proved uniformly EXCEPT one normal-basis-type statement (the K-orbits of the explicit
  functionals {λ e_N} cover F mod Z). Each attempted uniform route lands on Frobenius-orbit arithmetic of y²τ: either member-specific
  (general factorization) or an open irreducibility problem (2-power irreducible subfamily). Per-member certification is exact and fast.
+§139.73 LOCAL route: short strings are separated by single-1 idempotents with BOUNDED a, b — no global Frobenius arithmetic needed
+ Target for C8 is only (P1_W)-type: separate the normalized short-string states S_W (⊂ F) modulo Z. shortsep.py: S_W = span of
+ normalized initial states of all string pairs with support in [0, W); readouts λ(T0^b T1 T0^a)^ω with a, b ≤ B. Required rank = dim S_W − dim(S_W ∩ Z).
+   W = 2 (dim S = 6, S∩Z = 0): B = 6 suffices on {0,2,8}, {0,2,8,14}, {0,2,10}, {0,4,6,12} (rank 6).
+   W = 3 (dim S = 9): {0,2,8}: S ∋ Z-direction, need 8 → 8 at B = 6;  {0,2,8,14}, {0,2,10}, {0,4,6,12}: need 9 → 9 at B ≤ 6.
+ So the needed idempotents have N = a + b ≤ 12, i.e. the separation of short strings uses only SHORT single-defect words, with a bound that
+ looks independent of A. This sidesteps the K-orbit/normal-basis obstacle of §139.70–72 entirely: that obstacle concerns spanning all of F,
+ which C8 does not need.
+ Next (the real proof step): show these readouts on short-string states are LOCAL — they depend only on boundedly many low-order data of A
+ (a lemma of the form: for deg A ≥ D(W), λ(T0^bT1T0^a)^ω x_v depends only on v and the coefficients A_0..A_{c(W)}). Then for each W the
+ separation is a finite A-independent check; and an induction in W (or a uniform pattern) gives unbounded windows.
