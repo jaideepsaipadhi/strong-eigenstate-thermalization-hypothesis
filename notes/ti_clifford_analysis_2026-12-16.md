@@ -4566,3 +4566,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  L-step in the other (J swaps the diagonal roles of K and L). Next: show the {a_0, κ}-orbits under words in K, L separate W/⟨y⟩
  using: K bijective (residue permutation), L → π, and κ(y^k) = τ_{−k} with τ = A(y²) + y + y^{−2} having the isolated odd
  coefficient τ_1 = 1 (this is where τ' = 1 enters the separation).
+§139.12 Dual index model: observability becomes a combinatorial spanning problem on indices
+ Functionals on W: e_k := coefficient of y^k, k ∈ I := [−2, 2degA]; e_m := 0 for m ∉ I. Duals (Λ*e_k = e_{2k}):
+   L*: e_k ↦ e_{2k},      K*: e_k ↦ Σ_i τ_i e_{2k−i} = Σ_j A_j e_{2k−2j} + e_{2k−1} + e_{2k+2}.
+ Readout functionals of words on (f,0) = span of the orbit of e_0 under the monoid ⟨L*, K*⟩ (T1 acts as K on (f,0); T0 gives L
+ into both comps). Invisible direction explained combinatorially: e_1 is produced only as the odd term e_{2k−1} with k = 1, so the
+ orbit of e_0 never contains e_1 unless it already did — exactly Z.
+ First steps: K*e_0 = e_0 + A_1e_{−2} + e_{−1} + e_2;  L*K*e_0 = e_0 + e_{−2} + e_4;  L* doubles indices, K* doubles and adds the
+ τ-stencil {+2, −1, −2j: A_j = 1}. Target lemma (all members): orbit of e_0 spans {e_k : k ∈ I, k ≠ 1}. The stencil's isolated
+ odd tap (−1, from τ_1 = 1) is the only source of odd indices; even indices come from doubling. This is a 2-adic carry argument:
+ every k ∈ I∖{1} is reached by a doubling chain ending with one odd tap — to be proved by induction on |k| with A_0 = 1 as the
+ diagonal pivot. Then lift to W² via J and the off-diagonal L-coupling.
