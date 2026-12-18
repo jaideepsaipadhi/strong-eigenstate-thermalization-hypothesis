@@ -5017,3 +5017,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  and the subspace is plausibly described uniformly (low Laurent degree in suitable coordinates).
  Next: identify this subspace explicitly (degrees/coordinates) and prove spacer readouts with short v0 separate it mod Z — a finite
  statement in W only, whose proof can be uniform in A because the subspace does not depend on A beyond its embedding.
+§139.54 Where exactly (P1_W) enters the C8 certificate; subspace is A-dependent
+ Logic (all members): string v of width ≤ W. If class(v) ∉ U_pump ⇒ thermal (§111). If class(v) ∈ U_all, then its stable state ∈ Z
+ (§139.36) ⇒ Φ ∈ F2 (§139.45) ⇒ τ | R_v or R_v ≡ 1 (mod τ); R_v ≢ 0, ∉ {1, r∞, 1+r∞} (§134.8–134.11) and span R_v ≤ 3W+2 (§134.29)
+ ⇒ impossible when 3W + 2 < deg τ = 2deg A + 2. So for W < (2deg A)/3 every width-≤W class is outside U_all. The ONLY gap is
+ U_pump ⊋ U_all on such classes, i.e. (P1_W): pump readouts separate the width-≤W stable states modulo Z.
+ Correction to §139.53: the pushed subspace is NOT literally member-independent — pushing uses K (A-dependent) and c0 contains a·v2
+ (degree 2deg A); only its DIMENSION (6, 12, 19 at W = 1, 2, 3) agrees across members. A uniform description must be in pre-push
+ coordinates (c1, c0) or via R_v. Not proved.
