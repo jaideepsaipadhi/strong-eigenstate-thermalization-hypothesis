@@ -5666,3 +5666,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  K^N ≠ I. The separation of the h_F is carried by the K^N twist (T0^N = [[L^N,0],[Γ_N,K^N]]), not by the idempotent parts.
  Next: the same reduction for general N: x := Γ_N f + K^N g gives Φ_N(c,x) = (c + x_0, cΓ_Nκ1 + (Γ_N + K^N)Lx·?), to be derived from
  (*)_N : KΓ_N + Γ_N L relations; then evaluate on (0, h_F) where K^N acts on the non-fixed Fitting part.
+§139.127 General-N reduction (verified) and the parity theorem for Γ
+ (a) For every N with L^N = π (N ≥ m0): with x := Γ_N f + K^N g, c := a_0(f), the readout λ(T1T0^N)^ω is the Fitting readout (coord c) of
+    Φ_N(c, x) = ( c + x_0 ,  c·Γ_Nκ1 + KΓ_N x + x_0·1 ),   input Y(h) ↦ (0, K^N h).
+  Proof: T1(c·1, x) = (cκ1 + Lx, Lx), and Γ_N L + K^N L = Γ_{N+1} = KΓ_N + L^{N+1} = KΓ_N + π. phiN.py: 0 mismatches, 5 members, all such N.
+  With Γ_N = κ_N⊗a_0 + K^N(Γ + R'π) (§139.70): on x_0 = 0 the core map is x ↦ K^{N+1}Γx.
+ (b) PARITY THEOREM. If x ∈ W has x_0 = x_{−2} = 0 then Γx has only ODD exponents, all ≥ 1, and Γ(Γx) = 0.
+  Proof: by §139.124, K^{−j}L^jx = (w ↦ w²/y)^{j−1}(q_ev/y), q = L^{j−1}x, all inside W; q_ev/y is odd and w ↦ w²/y preserves oddness.
+  For odd z, L z = Λz = 0, so Γz = Σ K^{−j}L^j z = 0. ∎  (gamF.py: Γh_F is odd, supported on ≤ 2 monomials, for all 20 factors checked.)
+  This proves Γ² = 0 on {x_0 = x_{−2} = 0} (previously only computed).
+ So on dlog vectors (h_F)_{−2} = 0: the orbit of Φ_N alternates between K^{N+1}(odd vector) and Γ of it; the separation of the h_F is the
+ question of when K^{N+1} moves the odd vector Γh_F back to a vector with nonzero y^0-coefficient or nonzero even part. Next: compute
+ Γh_F in closed form (support ≤ 2 odd monomials suggests Γh_F = (q_ev/y)^{2^{j−1}}/y^{…} for a single small j).
