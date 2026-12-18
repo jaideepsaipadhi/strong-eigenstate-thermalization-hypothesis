@@ -4360,3 +4360,14 @@ twisted squares generating the full word algebra, which is a standard type of ar
 squares in a finite matrix semigroup). Candidate for J: the deck involution of the curve (s ↦ s + 1, θ ↦ θ^{-1}) composed with a
 boundary correction; at y = 0 it swaps the two points P0, P∞ where θ has a zero/pole — exactly the asymmetry between T0 (no θ) and
 T1 (multiply by θ). To test next: does such J exist on the stable span (solve J T0 = T1 J linearly)?
+§138.1 The digit-swap symmetry EXISTS (cmarg/jsym.py; τ irreducible deg 10, exact stable span of dim 22)
+ On the stable span, T0 and T1 have the same rank (17) and are SIMILAR: the solutions of J T0 = T1 J form a 54-dim space containing
+ invertible J. Imposing both J T0 = T1 J and J T1 = T0 J leaves a 5-dim space (32 elements): 16 singular, 12 invertible non-involutive,
+ and 4 INVOLUTIONS J (J² = I) that swap T0 ↔ T1. None of the 32 fixes λ0.
+ Consequence: with J an involutive swap, P_ū = J P_u J for every word u, so every pump readout is
+      λ0 ∘ P_ū ∘ P_u = λ0 ∘ J P_u J P_u = λ0 ∘ (J P_u)²   — a SQUARE.
+ (P1) becomes: span{ λ0 ∘ X² : X ∈ J·P_{u}, u ∈ {0,1}^L } = span{ λ0 ∘ P_w : all w } on stable states.
+ This is the structural reason the pump language suffices (when it does): squares of the "twisted words" J P_u generate the readout
+ algebra. Next: (i) identify J concretely (deck involution θ ↦ θ^{-1} at y = 0 swapping P0, P∞, plus boundary correction) and prove
+ its existence for every member; (ii) prove the squares statement (polarisation: X² + Y² + (X+Y)² = XY + YX, so squares of a set
+ closed under T0/T1-composition generate all anticommutators; need that the anticommutators plus squares reach every word).
