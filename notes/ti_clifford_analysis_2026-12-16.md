@@ -5283,3 +5283,16 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  (Kasami–Lin-type weight results / Reed–Muller subcode structure), plus the two extra syndrome conditions. Subspace-based sets (V∖{0},
  V Δ W) have moments vanishing one step too far (p_{n−3} = 0), so the needed codewords are genuinely non-RM. Next: literature on weights
  d+1, d+2, d+3 in BCH codes with cyclotomic-invariant supports.
+§139.83 Literature anchor for split-member existence: IDEMPOTENT low-weight BCH codewords
+ A 0/1 vector on F^* with Frobenius-stable support is an IDEMPOTENT of the cyclic algebra F2[x]/(x^M−1). So split members = idempotent
+ codewords of weight δ+3 in BCH(k, δ) (δ = n−3) with two extra syndrome conditions (p_δ = 1, Σ1/t = 0).
+ Directly relevant literature:
+   • Augot–Sendrier, IEEE IT 1994: characterize narrow-sense primitive BCH codes whose designed distance is attained by an idempotent;
+     table for δ ≤ 49 (lix.polytechnique.fr/~augot/IEEE_IT94.pdf).
+   • Augot–Charpin–Sendrier: locator polynomials of minimum-weight words; Newton-identity method for existence of words of given weight.
+   • Kasami–Lin (1972): extended BCH of designed distance d(m,s,i) = 2^{m−1−s} − 2^{m−1−i−s} have minimum distance = designed distance;
+     Shany–Berman arXiv:2305.17764 give explicit supports via Gold functions; Shany–Berman arXiv:2408.08218: the generating idempotent is
+     a minimum-weight codeword for some BCH codes.
+   • Charpin's conjecture d ≤ d_B + 4 (cf. arXiv:1603.07007) — our weight is d + 3, inside that window.
+ Plan for (i): adapt the Augot–Sendrier idempotent machinery from weight δ to weight δ + 3 with the extra syndrome constraints, or find a
+ Kasami–Lin/Gold-type explicit family whose weight-(δ+3) idempotent words satisfy p_δ = 1 and Σ1/t = 0. (ii) remains separate.
