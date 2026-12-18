@@ -5604,3 +5604,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  With the series, (Γh)_{−1} = Σ_j (K^{−j}L^jh)_{−1}; the obstruction is now concrete: row −1 of K^{−1} is e_{−1}+e_0 plus HIGH-END terms
  (e.g. y^{13},…,y^{24}) coming from the window correction yτv². Next: show those high-end contributions telescope over j (they hit
  L^jh, whose support shrinks under halving, so high coordinates of L^j h vanish for j ≥ 1 once h ∈ Im L has small top degree? — test).
+§139.121 Dual form of K and L (proved; checked 8/8, kdual.py)
+ Identify functionals on W with Laurent polys φ(z) = Σ φ_k z^k on the window [−2, 2d]; Tr = truncation to the window.
+   L^T φ = Tr(φ(z²))   (Frobenius),      K^T φ = Tr(σ(z)·φ(z²)),   σ(z) = z^{−1} + z^2 + A(z^{−2}) = τ(1/z).
+ Proof: e_k(Kf) = Σ_i A_i f_{2k−2i} + f_{2k+2} + f_{2k−1} read off K f = (A+y^{−1})Λf + Λ(yf). ∎
+ So K^T is the Frobenius twisted by the family polynomial τ itself (in 1/z), and Γ^T = Σ_j F^j (σF)^{−j}(1−π)^T.
+ Untruncated, F^j(σF)^{−j} = σ^{−(2^j−1)} (telescoping), so formally e_{−1}ΓL = Σ_{j≥1} z^{−2}σ^{−(2^{j+1}−2)} = z^{-2}·Σ_j τ(1/z)^{-(2^{j+1}-2)}.
+ Target of task (1) in this language: this functional, computed with truncation Tr at every step, lies in span(e_0).
+ The truncations are the whole content; the next attack is to model Tr as reduction in a quotient ring (functionals on W = dual of
+ W ⊂ k((y)) ≅ k[z,z^{-1}]/(window)), where σ-multiplication by τ(1/z) and the pole/zero structure of τ at y = ∞ vs y = 0 should decide it.
