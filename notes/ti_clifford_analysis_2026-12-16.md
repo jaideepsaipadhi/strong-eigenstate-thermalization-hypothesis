@@ -4961,3 +4961,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Missing for (I): (a) a_0-type vanishing on H and an L-type closure, so §139.16 applies; the empty-u spacer readout on Y(h) is
  a_0(Γ_r h) (Γ_r = Σ_{i<r} K^i L^{r−i}), not a_0(h); (b) the c-direction. Other prefix moves (1^k u) change the middle to T0^kT1^r,
  suffix moves give nothing new (trailing zeros free; u1^k re-merges into the spacer). Not done.
+§139.48 Y-slice: a_0 IS in the spacer span (combination), but no single universal word realizes it
+ Spacer readouts restricted to Y(h) = (0,h): span 10/11 ({0,2,8}), 16/17 ({0,2,8,14}) = dim W − 1, and a_0 lies in the span on both
+ ⇒ a_0 = 0 on H := {h : Y(h) ∈ N_P} for these members. A single u with spacer readout ≡ a_0 on the Y-slice exists only on {0,2,8}
+ (u = 10100); none with |u| ≤ 5 on {0,2,8,14}, {0,2,10}, {0,4,6,12}. So the a_0-vanishing on H comes from member-specific combinations —
+ a uniform proof of (I) cannot rest on one explicit word; it needs a structural identity (diagonal-splitting style) for spacer readouts.
+ Status: uniform (P1) remains the single open step of C8; it is needed because C8 (unbounded windows) requires infinitely many members,
+ while per-member (P1) certificates (§139.40) are finite checks.
