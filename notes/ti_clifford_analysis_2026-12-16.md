@@ -5323,3 +5323,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  The search is a linear system whose nullity decreases as n grows — exactly the counting heuristic of §139.79 in exact form; it ran out
  of time at k = 9. Infinitude is now strongly supported; a proof = showing the affine system has a weight-n solution for some n → ∞
  (a covering/weight-distribution statement for an explicit binary code built from coset power sums).
+§139.87 U = Z certified on the degree-46 split member (k = 8)
+ Member (k8cert.py): P | y^{255} + 1, deg P = 46, A exps [0,2,8,14,22,30,34,38,40,42,44] (deg A = 22, dim W = 47, dim E = 94).
+ Periods of T0, T1: 16 = 2k (as designed), nilpotency index 6. k8run.py: single-1 idempotent readouts λ(T0^bT1T0^a)^ω, a, b ≤ 17
+ (words whose power-period exceeded 4000 skipped; computed with an exact hashed power iteration, idfast.py): rank on F = 47 = dim F − 1 ✓.
+ So U = Z on this member, by the idempotent (repetition-progression) criterion — the largest certified member (deg A = 22 vs 10 before),
+ giving a thermal window ≈ (2·22)/3 ≈ 14 cells. Split members: degrees 22 (k=7) → 46 (k=8), periods exactly 2k, all certified.
