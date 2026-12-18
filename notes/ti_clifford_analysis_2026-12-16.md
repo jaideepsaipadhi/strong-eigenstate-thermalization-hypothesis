@@ -4683,3 +4683,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So q_3 = q_6 = q_12; each larger a contributes one more L-power. Unlike §139.16, L is not a free operator on H, so the doubling
  chain q_m = q_{2m} = q_{4m} = … must come from the a-recursion, one step per a. Conjecture (A'): a_0(K X_a ·) ≡ Σ over the
  binary expansions …, i.e. the X_a-relations generate the same index constraints as the free K/L monoid. Proving (A') completes (A).
+§139.22 (A) saturation profile: K-cyclic part does most, X_a fills a small deficiency
+ Rank of {λ T1^a T0^c : a ≤ amax, c large} on Im T0^∞ (target = dim W; full means separation mod (0,y)):
+   {0,2,8} (target 11):    a≤1: 10, a≤2: 11.
+   {0,2,10} (target 13):   a≤1: 11, a≤2: 12, a≤4: 13.
+   {0,2,8,12} (target 15): a≤1: 11, a≤2: 12, …, a≤5: 15.
+ So span{a_0∘K^c} (+ the constant) has deficiency 1, 2, 4 = number of K*-cyclic components a_0 misses; each extra a adds ≤ 1.
+ Structural reading: K on W ≅ Cartier on log forms = Frobenius-permutation of residues at roots of τ, orbits = irreducible
+ factors of τ·y² over F2. a_0 = residue at y = 0 pairing; its K*-cyclic span sees the orbits a_0 "touches"; the X_a (which carry
+ L = Cartier on f·dy/y, a DIFFERENT pole set {0, ∞}) couple in the remaining factors one at a time.
+ Conjecture: deficiency = (#irreducible factors of y²τ over F2) − 1 (or similar), and each a ≤ deficiency+1 adds exactly one.
+ Next: factor y²τ for these members and compare with deficiencies 1, 2, 4.
