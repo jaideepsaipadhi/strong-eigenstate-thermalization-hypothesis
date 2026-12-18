@@ -5273,3 +5273,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  This is a "design/code" condition: the indicator of T is orthogonal to the monomials t^j, j ≤ n − 4 — i.e. 1_T lies in a dual-BCH-type code
  of designed distance ≈ n. Affine subspaces a + V have p_j = 0 for j ≤ |V| − 2 but p_{−1} ≠ 0 and p_{n−3} = 0, so they just miss. Existence
  for large k ⟺ near-affine Frobenius-stable sets with this exact moment profile — a coding-theory construction problem (next).
+§139.82 Moment characterization VERIFIED on the deg-22 member; BCH reformulation of existence
+ k = 7, P deg 22 (factors 1+7+7+7), root set T ⊂ F_128^*: p_j(T) = 0 for all 1 ≤ j ≤ 18, p_19(T) = 1 (= p_{n−3}), Σ1/t = 0 — exactly §139.81.
+ T is not affine (F2-rank 7, |T+T| = 112).
+ Coding form: a 0/1 vector c on F^* with Σ_t c_t t^j = 0 (1 ≤ j ≤ δ−1) is a codeword of the narrow-sense binary BCH code of length 2^k−1 and
+ designed distance δ. So split members of degree n ⟺ Frobenius-invariant (cyclotomic-coset-union support) codewords of weight n in the BCH code
+ of designed distance n − 3, whose (n−3)-rd syndrome is 1 and whose "(−1)-syndrome" Σ1/t vanishes — i.e. codewords of weight designed
+ distance + 3 with prescribed next syndrome. Existence for unbounded n would follow from results on low-weight codewords of BCH codes
+ (Kasami–Lin-type weight results / Reed–Muller subcode structure), plus the two extra syndrome conditions. Subspace-based sets (V∖{0},
+ V Δ W) have moments vanishing one step too far (p_{n−3} = 0), so the needed codewords are genuinely non-RM. Next: literature on weights
+ d+1, d+2, d+3 in BCH codes with cyclotomic-invariant supports.
