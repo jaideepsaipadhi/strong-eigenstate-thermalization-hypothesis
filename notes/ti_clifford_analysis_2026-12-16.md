@@ -4643,3 +4643,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Sub-lemmas now needed: (S1) N' = ⟨y⟩ — the K/L lemma §139.16 applies once N' is shown L-stable mod the Λ-coupling;
  (S2) a v with g ≡ Σ K^{−k}L^k f is invisible only if f ∈ ⟨y⟩ — use T1-words whose first row K(first)+L(second) then reduces to
  a K/L-monoid word on f alone (substituting g), and apply §139.16. Both are finite manipulations of the explicit block form.
+§139.18 (S1) attempt: K realized on N', L only through the operator Φ
+ For h ∈ N': T0(0,h) = (0, Kh) ⇒ K N' ⊆ N' (K bijective on N'). T1(0,h) = (Lh, Lh), then T0^n with n ≥ m0 kills the first comp
+ (L^m h = a_0(h)·1 = 0) and, after cancelling the invertible K^{n+1−m0}, gives
+     Φ(h) := Σ_{j=1}^{m0−1} K^{m0−j} L^j h ∈ N'.
+ So N' is stable under K and Φ, not visibly under L. §139.16's descent used L-nilpotency + the odd/y²+odd kernel description; with
+ Φ = K^{m0−1}L + (terms with L^{≥2}) the leading term is K^{m0−1}L, so on the L-height filtration (h ↦ smallest r with L^r h = 0)
+ Φ acts as K^{m0−1}L modulo LOWER... but K does not preserve L-height, so this filtration argument does not close directly.
+ Status: (S1) open. Candidate fix: replace the L-height filtration by the Laurent-degree filtration used in §139.16 Step 1 (the M-index
+ induction), where K's action on coefficients is explicit; Φ's coefficient identities are computable from (Lq)_n = q_{2n},
+ (Kq)_n = Σ_j A_j q_{2n−2j} + q_{2n+2} + q_{2n−1}.
