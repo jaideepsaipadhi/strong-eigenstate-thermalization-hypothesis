@@ -5351,3 +5351,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  not sampling. For n with nullity ≤ 20 (n ≥ 240) exhaustive enumeration found nothing. So k = 10 is open: either split members of degree
  ≈ 200 exist only at the low-weight tail (need ISD), or the max degree at k = 10 is < 240 and lies in the 150–238 band.
  Implication for (i): the growth 22 → 46 → 112 is established for k = 7, 8, 9; k = 10 needs a weight-targeted solver.
+§139.91 k = 10: Prange-type low-weight solver reaches the right weight range, no exact hit yet
+ c/isd.c: random column order + Gaussian elimination + sparse random free variables on the affine moment system (k10dump.py exports it).
+ Lowest weighted weights found (target n in parentheses): 165 (168), 191 (194), 156 (150), 160 (152), 170–200 for n ∈ [154, 192].
+ So solutions of weight ≈ n exist in the solution space (weights at and BELOW the targets 168, 194 occur), but the exact equality
+ Σ sizes·x = n has not been hit (weights move in steps of the coset sizes 10, 5, 2, 1). This strongly suggests k = 10 split members of
+ degree ≈ 150–200 exist; an exact hit needs a smarter local search (flip small sets of free variables around a low-weight base solution
+ to adjust the weight by the needed amount). Not a negative result.
