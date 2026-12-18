@@ -5262,3 +5262,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  deg P = |T| and G(G+1) ≡ 0 mod y^M + 1 forces nothing beyond |C| ≥ … (deg considerations give deg P ≤ (M+3)/2 when using P | y³Q_C + 1).
  Explicit attempt: C = {r : Tr(β r^j) = c} (natural {0,1}-valued sets): works only for k = 3, 4 (deg P ≤ 4); none for k = 5, 6, 7
  (tracecon.py; k ≥ 8 timed out). So no trace-type explicit family; existence for large k rests on the counting heuristic (§139.79).
+§139.81 Split members ⟺ power-moment conditions on the root set T (coding-theory form)
+ With G = y³Q_C ∈ F2[y], deg G = 3 + M − n < 2^k (n := |T|), and G = 1_T as functions on F_{2^k}, the two polynomials coincide.
+ Interpolation: 1_T(y) = Σ_{r∈T}(1 + (y+r)^M) = Σ_{i=1}^{M} S_i y^i, S_i = Σ_{r∈T} r^{−i} (all C(M,i) odd since M = 2^k − 1).
+ Matching with y³Q_C (monic, degree 3 + M − n, no y¹, y² terms) and using S_{M−j} = p_j(T) := Σ_{t∈T} t^j:
+     split member with root set T  ⟺  T ⊂ F_{2^k}^* Frobenius-stable, n = |T| ≥ 4 even, and
+        p_j(T) = 0 for 1 ≤ j ≤ n − 4,   p_{n−3}(T) = 1,   p_{−1}(T) = Σ 1/t = 0   (p_{2j} = p_j², so only odd j matter).
+ (Caution: in char 2 vanishing power sums do NOT force vanishing elementary symmetric functions — Newton fails at even indices — so this
+ does not make P sparse; consistent with the non-sparse deg-22 members.)
+ This is a "design/code" condition: the indicator of T is orthogonal to the monomials t^j, j ≤ n − 4 — i.e. 1_T lies in a dual-BCH-type code
+ of designed distance ≈ n. Affine subspaces a + V have p_j = 0 for j ≤ |V| − 2 but p_{−1} ≠ 0 and p_{n−3} = 0, so they just miss. Existence
+ for large k ⟺ near-affine Frobenius-stable sets with this exact moment profile — a coding-theory construction problem (next).
