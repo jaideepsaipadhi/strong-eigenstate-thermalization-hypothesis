@@ -4804,3 +4804,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  K-stable, a_0-null subspace". All other pieces are proved (§139.8, .9, .16, .30). Candidate idea for next round: use the
  Cartier/log-differential model of K (§139.8) together with the f·dy/y model of L to compute K^{−j}L^j explicitly on residues —
  K^{−1} is Frobenius on residues, so K^{−j}L^j may collapse to a residue-wise formula in which R is visibly triangular.
+§139.32 CORRECTION to §139.30/.31: N_f = ⟨y⟩, not 0
+ Z in (f,g) = span{(y,0),(0,y)}. Map (f,g) ↦ (s,f) = (f+g, f): (y,0) ↦ (y,y), (0,y) ↦ (y,0), and (y,y)+(y,0) = (0,y).
+ So Z in (s,f) = span{(y,0),(0,y)} and the expected structure is N_s = ⟨y⟩ AND N_f = ⟨y⟩. §139.30's target "N_f = 0" was wrong,
+ and its lemma's hypothesis can never hold. Repaired lemma: if N_f = ⟨y⟩ then N_s = ⟨y⟩.
+   L N_s ⊆ N_f = ⟨y⟩, so each s ∈ N_s is odd or y² + odd (Λs = y). Odd part: the halving-shift chain argument of §139.30 applies to
+   N_s ∩ odd. For s = y² + o: exactly §139.16 Step 3 — K-stability and a_0 = 0 force s ≡ yτ mod ⟨y⟩, and yτ ∉ W (term y^{2d+1}).
+   Then L is nilpotent on N_s/⟨y⟩ with trivial kernel ⇒ N_s = ⟨y⟩. ∎ (repaired)
+ Remaining target: N_f = ⟨y⟩. Same obstruction as §139.31 (only the mixed sum R reaches L).
