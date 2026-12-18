@@ -4794,3 +4794,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Remaining single target: N_f = 0, i.e. no nonzero f with (f, f) [in (f,g) coordinates] invisible. Known: N_f is K-stable, a_0 = 0
  on it, and T0(0,f) = (Kf, Lf), T1(0,f) = (Kf, Kf + Lf) lie in N. (These are states (f,g) = (Kf+Lf, Lf)-type; their T0^m images land
  in N_s.) Next: combine the T0^m-collapse into N_s with N_s ⊆ odd∩⟨stuff⟩ to force f = 0 — a joint induction on L-height.
+§139.31 N_f = 0 attempt — stuck on the same core; exact bookkeeping recorded
+ In (s,f): T0^m(s,f) = (K^m s + Σ_{j<m0} K^{m−j}L^j f, 0) for m ≥ m0 (f-component dies). So T0^∞ maps N into N_s, with
+   N ∩ ker T0^∞ = N ∩ {(R f, f)},  R := Σ_{j<m0} K^{−j}L^j   (contains (y,y): R y = y).
+ Available closure: K N_s ⊆ N_s, L N_s ⊆ N_f, K N_f ⊆ N_f, R-type mixed sums map N_f into N_s. Each route to N_f = 0 needs L acting
+ alone on N_f (or on N_s), which the dynamics only provide inside the non-commuting sum R. J-stability of N would help but does not
+ hold a priori (second-component readouts are not readouts).
+ Diagnosis: the single missing ingredient for observability of the whole family is "extract pure L from R = Σ K^{−j}L^j on a
+ K-stable, a_0-null subspace". All other pieces are proved (§139.8, .9, .16, .30). Candidate idea for next round: use the
+ Cartier/log-differential model of K (§139.8) together with the f·dy/y model of L to compute K^{−j}L^j explicitly on residues —
+ K^{−1} is Frobenius on residues, so K^{−j}L^j may collapse to a residue-wise formula in which R is visibly triangular.
