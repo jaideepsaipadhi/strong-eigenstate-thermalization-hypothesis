@@ -46,6 +46,10 @@ Let $U$ be a unitary on a finite chain of qubits and let $O$ be a local observab
 
 Our main result is negative. The self-dual kicked Ising chain is a standard example of a maximally chaotic local circuit, and it is widely expected to satisfy strong ETH. We show that it does not. Rigorous counterexamples to the Floquet version of ETH were known before, but for drives designed to host them: Sugiura, Kuwahara and Saito gave exact scar states for driven Hamiltonians of PXP type \cite{SKS}, Mizuta, Takasan and Kawakami for two-step drives with Rydberg blockade \cite{MTK}, and Logari\'c, Dooley, Pappalardi and Goold embedded scars into dual-unitary circuits by construction \cite{LDPG}. Here no engineering is involved: the non-thermal eigenvectors belong to a textbook model and to every circuit built from a CZ layer and a layer of identical single-qubit gates.
 
+\begin{theorem*}[a strict counterexample; Theorem~\ref{thm:certified}]
+There is an explicit translation-invariant (under shifts by two sites) local Floquet circuit of qubits on rings of every even length $L\ge4$, built from a CZ-type Ising layer and single-qubit gates, with the following property: for every $L$ it has a simple eigenvalue whose eigenvector, a product of two-site blocks, has $|\braket{Z_0}|=\sqrt7/4\approx0.661$ and $\braket{Z_0Z_1}=-7/16$, while the infinite-temperature values are $0$. Since the eigenvalue is simple, this eigenvector belongs to every eigenbasis, so strong ETH fails for this circuit for a single-site observable in its strictest form. Numerically the circuit is chaotic: the mean ratio of consecutive gaps in its momentum sectors is $0.515$--$0.537$ at $L=10$.
+\end{theorem*}
+
 \begin{theorem*}[an explicit counterexample; Theorem~\ref{thm:canon}]
 Let $U_\delta=\prod_je^{-i\,0.5\,X_j}\prod_je^{-i(\frac\pi4+\delta)Z_jZ_{j+1}}\prod_je^{-i\,0.6\,Z_j}$ be the kicked Ising chain with transverse kick $0.5$, longitudinal field $0.6$ and Ising angle $\frac\pi4+\delta$, on a ring of even length $L\ge4$. At $\delta=0$ this circuit shows every numerical sign of quantum chaos: level statistics of circular orthogonal random matrices (the mean ratio of consecutive gaps, averaged over the momentum sectors other than $0$ and $\pi$ and excluding exactly degenerate pairs, is $0.511$, $0.539$, $0.525$ at $L=10,12,14$), and typical eigenvectors are thermal (the root-mean-square of $\braket{Z_0Z_1}$ over the eigenvectors of a generic momentum sector is $0.104$, $0.068$, $0.040$ at $L=10,12,14$). Nevertheless, for every even $L\ge4$, in the eigenbasis that the circuit selects as $\delta\to0$, there is an eigenvector $\varphi$, also an eigenvector of the translation, with
 \[
@@ -359,6 +363,18 @@ Let $V$ be any single-qubit unitary, except those whose parameters have $T=-1$ (
 
 \begin{proof}
 The proofs of Theorems~\ref{thm:nondeg} and~\ref{thm:simple} use only that each step maps the dimer product to a product state between the two half-layers of Ising gates, which holds for each of these orbits by Lemma~\ref{lem:onestep}, Lemma~\ref{lem:onestepb} and Theorem~\ref{cor:scarb}(4); the non-thermal values are those of Corollary~\ref{cor:scar} and Theorem~\ref{cor:scarb}, read off bond by bond. The conjugations of Theorem~\ref{thm:cz} preserve simplicity, products of two-site blocks, and norms and traces of two-site observables.
+\end{proof}
+
+\begin{theorem}[a certified strict counterexample]\label{thm:certified}
+Let $\tan b=\frac35$, $\tan h=\frac34$ and $\phi=\frac13$. Then $T=\frac14$, $\beta_h=\frac9{16}$, and for every even $L\ge4$ the two-step circuit $U_2U_1$ of Theorem~\ref{thm:nondeg} has a simple eigenvalue whose eigenvector $\Psi_{\rm e}(u,v)$ satisfies
+\[
+\braket{Z_{2m}}=-\braket{Z_{2m+1}}=\pm\frac{\sqrt7}4,\qquad \braket{Z_jZ_{j+1}}=-\frac7{16}\qquad\text{for all }m,j.
+\]
+Hence no eigenbasis of $U_2U_1$ consists of vectors that are thermal for the single-site observable $Z_0$.
+\end{theorem}
+
+\begin{proof}
+The values follow from Theorem~\ref{thm:simple}: $4T-\beta_h^2=1-\frac{81}{256}=\frac{175}{256}$ and $1+T=\frac54$. For simplicity, every gate other than the rotations has algebraic entries: $\cos b,\sin b=\frac5{\sqrt{34}},\frac3{\sqrt{34}}$, $\cos h,\sin h=\frac45,\frac35$, and $e^{\pm i\pi/4}$. The roots of \eqref{eq:quad}, hence $u,v,a,c$ and the Bloch vectors $n_j$, are algebraic as well. Since $R_\phi(n)=\frac{w+w^{-1}}2-\frac{w^{-1}-w}{2i}\,n\cdot\sigma$ with $w=e^{-i\phi}$, the entries of $U_2U_1$ are Laurent polynomials in $w$ with algebraic coefficients, and so is $g_L$ from the proof of Theorem~\ref{thm:simple}, because $\lambda=\lambda_0w^{2L}$ with $\lambda_0$ an eigenvalue of an algebraic matrix. That proof shows $g_L\not\equiv0$, so every zero $w$ of $g_L$ is algebraic. By the Lindemann--Weierstrass theorem $e^{-i/3}$ is transcendental. Hence $g_L(e^{-i/3})\ne0$ for every $L$.
 \end{proof}
 
 \begin{remark}
