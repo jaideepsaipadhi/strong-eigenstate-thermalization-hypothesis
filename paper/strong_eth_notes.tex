@@ -218,6 +218,21 @@ For every single-qubit unitary $V$, the automorphism of the quasi-local algebra 
 After the reductions in the proof of Theorem~\ref{thm:cz}, which are implemented on the infinite chain by products of identical single-site unitaries and, if needed, complex conjugation, it suffices to treat $U_{b,h}$. The dimer product $\Psi_{\rm e}(u,v)$ of Theorem~\ref{thm:scarb} (or of Theorem~\ref{thm:scar} when $T=0$, and of Theorem~\ref{cor:scarb}(4),(5) in the remaining degenerate cases) defines a two-periodic product state on the chain that is invariant under two steps, because the dynamics has finite propagation speed and the identities hold on all long rings. Averaging over one step and one shift, as in Corollary~\ref{cor:scar}, gives an invariant state in which the witness of Theorem~\ref{cor:scarb} has the same nonzero value.
 \end{proof}
 
+\begin{corollary}[the kicked Ising circuit of the 127-qubit utility experiment, on a ring]\label{cor:ibm}
+Let $U_\theta:=\prod_j R_X(\theta)_j\,\prod_jR_{ZZ}(-\tfrac\pi2)_{j,j+1}$ with $R_X(\theta)=e^{-i\frac\theta2X}$ and $R_{ZZ}(\phi)=e^{-i\frac\phi2Z\otimes Z}$, the Trotterized transverse-field Ising circuit used in the experiment of Kim et al.~\cite{IBM}, placed on a ring of even length $L\ge4$. For every $\theta$ there is a joint eigenvector $\varphi$ of $U_\theta$ and the shift with
+\[
+|\braket{\varphi|Z_0Z_1|\varphi}|\ge1-\tan^2\tfrac\theta2\quad(|\theta|<\tfrac\pi2),\qquad |\braket{\varphi|X_0X_1|\varphi}|+|\braket{\varphi|Y_0Y_1|\varphi}|\ge\tfrac12\quad(\text{otherwise}).
+\]
+\end{corollary}
+
+\begin{proof}
+Up to complex conjugation (which changes $\theta$ to $-\theta$ and leaves the observables unchanged) this is $U_{b,h}$ with $b=\theta/2$ and $h=0$. Then $\beta_h=0$ and $T=\tan(\frac\pi4-\frac\theta2)$, and $(1-T)/(1+T)=\tan\frac\theta2$. For $|\theta|<\pi/2$ we have $T>0$, and Theorem~\ref{cor:scarb}(2) gives $4T/(1+T)^2=1-\big(\frac{1-T}{1+T}\big)^2=1-\tan^2\frac\theta2$. At $\theta\equiv\pi/2$ (the self-dual point with $h=0$) Corollary~\ref{cor:scar} gives $|\braket{X_0X_1}|\ge\frac12$; at $\theta\equiv\pi$ Theorem~\ref{cor:scarb}(5) applies; otherwise $T<0$ and Theorem~\ref{cor:scarb}(3) with $\cos2h=1$ gives $\frac12$.
+\end{proof}
+
+\begin{remark}
+The scar vector is cheap to prepare on the hardware that runs these circuits: $\Psi_{\rm e}(u,v)=\bigotimes D^{*}(u\otimes v)$ is one layer of single-qubit gates followed by one layer of $R_{ZZ}$ gates on alternate bonds, and it returns to itself, up to a phase, after every two Floquet periods. We stress that at $h=0$ the one-dimensional circuit $U_\theta$ is mapped to free fermions by the Jordan--Wigner transformation, so non-thermal eigenvectors are to be expected there; what Corollary~\ref{cor:ibm} adds is an explicit product-type witness with an $L$-independent bound. The chaotic members of the CZ class need $h\ne0$ (and $b\ne0,\pi/2$). The experiment itself was run on a heavy-hexagon lattice rather than a ring, where the circuit is not integrable, and our result does not cover that geometry: on a $4\times4$ square torus with $\mathrm{CZ}$ on every bond, a numerical search finds no eigenvector of $U^p$, $p\le4$, that is a product of two-site blocks.
+\end{remark}
+
 \begin{remark}
 These circuits are not special in any spectral sense. For a Haar-random $V$ at $L=12$, the ratio of consecutive quasienergy gaps in the momentum-$2\pi/12$ sector (dimension $335$) averages to $0.536$, the value for circular orthogonal random matrices; for another draw it is $0.374$, close to the Poisson value, so the family contains both chaotic and non-chaotic members. In every case there is an explicit, $L$-independent dimer eigenvector that is not thermal. The dimer construction itself appears rigid: allowing the Ising angle $J$ to vary in a joint numerical minimization over the dimer and $J$, at several fixed $(b,h)$, only ever returns $J\equiv\pi/4$ or the trivial $J\equiv\pi/2$. The mechanism also seems specific to qubits: for the qutrit controlled-phase gate $\ket{a,b}\mapsto e^{\pm2\pi iab/3}\ket{a,b}$ and Haar-random single-qutrit gates, a numerical search on six sites finds no eigenvector of $U^p$, $p\le6$, that is a product of blocks of two or three sites. (On ladders and other bilayers in which every site has even degree within its layer, products of singlets on the rungs are exact eigenvectors of every CZ circuit with identical single-qubit gates, since $V\otimes V$ multiplies a singlet by $\det V$ and the CZ phases cancel; this is a different and much simpler mechanism of the type known as rainbow or EPR scars, and we do not pursue it.)
 \end{remark}
@@ -477,11 +492,12 @@ In all cases we computed ($m=2,3$ and several circuits) the index $[T':\langle\m
 \section*{Statement on the use of AI}
 The proofs in this paper were developed with Claude (Anthropic), a large language model; the key ideas came mainly from the model. The text was drafted by the model and then revised by the author. The author has checked every argument and can explain each of them.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \bibitem{Tsuji} N.~Tsuji, Strong eigenstate thermalization in Singer-cycle Clifford circuits, arXiv:2611.22391 (2026).
 \bibitem{XSW} Z.-P.~Xu, R.~Schwonnek and A.~Winter, Bounding the joint numerical range of Pauli strings by graph parameters, PRX Quantum (2024); arXiv:2308.00753.
 \bibitem{Chevalley} C.~Chevalley, D\'emonstration d'une hypoth\`ese de M.~Artin, Abh. Math. Sem. Univ. Hamburg \textbf{11} (1935), 73--75; E.~Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, ibid., 76--83.
 \bibitem{Lovasz} L.~Lov\'asz, On the Shannon capacity of a graph, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
+\bibitem{IBM} Y.~Kim, A.~Eddins, S.~Anand, K.~X.~Wei, E.~van den Berg, S.~Rosenblatt, H.~Nayfeh, Y.~Wu, M.~Zaletel, K.~Temme and A.~Kandala, Evidence for the utility of quantum computing before fault tolerance, Nature \textbf{618} (2023), 500--505.
 \bibitem{Weil} A.~Weil, On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. \textbf{34} (1948), 204--207.
 \bibitem{KR} P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribution for the quantization of linear maps of the torus, Duke Math. J. \textbf{103} (2000), 47--77.
 \bibitem{GRS} M.~Z.~Garaev, Z.~Rudnick and I.~E.~Shparlinski, On a family of sparse exponential sums, arXiv:2309.11887 (2023).
