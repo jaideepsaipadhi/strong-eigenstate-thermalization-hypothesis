@@ -4694,3 +4694,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  L = Cartier on f·dy/y, a DIFFERENT pole set {0, ∞}) couple in the remaining factors one at a time.
  Conjecture: deficiency = (#irreducible factors of y²τ over F2) − 1 (or similar), and each a ≤ deficiency+1 adds exactly one.
  Next: factor y²τ for these members and compare with deficiencies 1, 2, 4.
+§139.23 Deficiency = number of irreducible factors of y²τ over F2 (3/3 members)
+ y²τ = y²A(y²) + y³ + 1 factors over F2:
+   {0,2,8}: one factor (deg 10)                    → deficiency 1 ✓
+   {0,2,10}: degs 2, 10 (two factors)              → deficiency 2 ✓
+   {0,2,8,12}: degs 1, 2, 4, 7 (four factors)      → deficiency 4 ✓
+ Interpretation: K = Frobenius-permutation of log residues; W = ⊕_{factors F} (residues on roots of F) ⊕ (0/∞ part). The K*-cyclic
+ span of a_0 loses exactly one dimension per Frobenius orbit (per irreducible factor) — the "trace" direction of each orbit block
+ — and each X_a (a ≥ 2) restores one, through L = Cartier on f·dy/y which mixes the orbit blocks via the 0/∞ residues.
+ Precise conjecture (A''): span{a_0∘K^c} = annihilator of the r-dim space spanned by one K-eigen(-trace) vector per factor (r = #factors),
+ and a_0∘K∘X_a, a = 2..r+1 (suitably ordered), hit these r vectors triangularly. Proving (A'') proves (A) for every member, with the
+ factorization of y²τ as the only member-dependent input.
