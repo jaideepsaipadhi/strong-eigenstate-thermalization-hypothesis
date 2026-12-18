@@ -5568,3 +5568,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Proof structure (partial): Γ = Σ_{j=1}^{R} K^{−j}L^j (K^R = I). The j = 1 term is a_0K^{−1}L = β∘L = e_{−2} exactly (β = e_{−1} + e_{−2}, (Lx)_{−1} = x_{−2},
  (Lx)_{−2} = 0). So the identity ⟺ Σ_{j=2}^{R} a_0∘K^{−j}∘L^j = 0 on W. Checked by hand for x = 1: Σ_{j=2}^{R} K^{−j}1 = K^{−1}1 = y^{−1} (orbit sum 0),
  a_0 = 0 ✓. General x: the terms with j ≥ m0 give a_0(x)·a_0(Σ K^{−j}1) and the finitely many j ∈ [2, m0) remain — next.
+§139.117 Low rows of Γ and an induction proving a_0∘Γ = e_{−2} modulo ONE row identity
+ gamlow.py (6 members): rows of Γ at y^{−2}: 0;  at y^{−1}: e_{−2};  at y^0: e_{−2}. I.e. (Γz)_{−2} = 0, (Γz)_{−1} = z_{−2}, (Γz)_0 = z_{−2}.
+ Induction (on L-height; base z = c·1: Γ1 = 0): write Γz = K^{−1}w, w := Lz + ΓLz + a_0(z)·1 (from (*)), and use the exact low-end rules for K^{−1}
+ (§139.107): [y^{−2}]K^{−1}w = w_{−2}, [y^0]K^{−1}w = w_{−1} + w_{−2}. With (Lz)_{−2} = 0, (Lz)_{−1} = z_{−2}:
+   (Γz)_{−2} = (ΓLz)_{−2} = 0                                    (induction)
+   (Γz)_0   = z_{−2} + (ΓLz)_{−1} + (ΓLz)_{−2} = z_{−2} + (Lz)_{−2} + 0 = z_{−2}   — provided the y^{−1}-row identity holds for Lz.
+ So a_0∘Γ = e_{−2} (hence task (1)) ⟸ the y^{−1}-row identity (Γu)_{−1} = u_{−2} (needed only for u ∈ Im L, where it reads (Γu)_{−1} = 0).
+ The y^{−1} row is the one coefficient that K^{−1} ties to the HIGH end (v_0 in §139.107); it is the single remaining local/global interface.
