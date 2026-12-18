@@ -68,3 +68,12 @@ def period2(R):
         if np.array_equal(P,np.eye(n_,dtype=np.uint8)): return p
     return None
 print("periods:",period2(D0),period2(D1))
+def nu_p(R):
+    n_=R.shape[0];Pw=[np.eye(n_,dtype=np.uint8)]
+    for a in range(1,400): Pw.append((R@Pw[-1])%2)
+    for a in range(0,200):
+        for p in range(1,200):
+            if a+p<len(Pw) and np.array_equal(Pw[a+p],Pw[a]): return a,p
+    return None
+print("T0 (nu,p) on E:",nu_p(R0),"T1:",nu_p(R1))
+print("T0* (nu,p) on observables:",nu_p(D0),"T1*:",nu_p(D1))

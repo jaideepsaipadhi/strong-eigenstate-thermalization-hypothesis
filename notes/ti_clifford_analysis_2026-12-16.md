@@ -4399,3 +4399,11 @@ T1 (multiply by θ). To test next: does such J exist on the stable span (solve J
  by the nilpotent parts N0 ∩ N1-type subspace. So (P1) ⟸ (P1′) + "no visible x ∈ E lies in the joint transient part" — a finite
  invariant-subspace statement about the Fitting decompositions of T0, T1 on E. Next: compute ν0, p0, ν1, p1 and the joint transient
  subspace on the deg-10 member.
+§138.5 Padding gives nothing: p0 = p1 = N
+ deg-10 member: on E, T0 and T1 have (ν, p) = (4, 10); on observables (3, 10). Both periods equal N = 10 (the Frobenius order of F_{2^10}).
+ Padding moves therefore shift the block-sum only by multiples of 2^{10} − 1, i.e. they preserve the residue mod 2^N − 1 — which is
+ exactly the pump constraint for L = N. So padding cannot relax the constraint; (P1) genuinely requires that words with nonzero
+ residue mod 2^N − 1 contribute no new readouts. The residue r(w) mod 2^N − 1 is a natural Z/(2^N−1)-grading on words (it is the
+ "eigenvalue label" under Frobenius: y ↦ y^2 acts on F_{2^N}^× with order N). Next idea: decompose the readout space under this grading —
+ readouts of words with residue r should live in the r-isotypic part of a Z/(2^N−1)-action; (P1) then says all visible isotypic parts
+ are the r = 0 part, i.e. the readout functional is Frobenius-INVARIANT.
