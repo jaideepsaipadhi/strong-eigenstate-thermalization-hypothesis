@@ -18,7 +18,7 @@ def sinv(X):
     return {e-m for e in inv}
 tauS=set(tau)
 Th=set(tauS)
-for _ in range(30):
+for _ in range(90):
     Th=tauS ^ sinv(Th)
     Th={e for e in Th if e<=TOP}
 G=None

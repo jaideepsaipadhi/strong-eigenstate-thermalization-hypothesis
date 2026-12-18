@@ -4324,3 +4324,19 @@ c_v(m) = [y^0]((c0 Θ^m + c1 Θ^{m+1})/τ) agrees with the exact commutation for
  is between σ-moments (negative powers of τ, i.e. the expansion of 1/τ) and τ^{e}-moments with 2-power index patterns. Since Θ^{-1} =
  Σ σ^{2^{j+1}−1} and Θ = τ + Θ^{-1}, the pump's τ^e-patterns arise exactly from expanding (1+w)^m with w = Σσ^{2^k}: the σ-moments enter
  through w. This is the precise algebraic link to establish next.
+
+## 137. Pump readouts = coefficients of one algebraic power series at multiples of 2^K
+Setup at y = 0: u := Θ^{-1} = Σ_{j≥0} σ^{2^{j+1}−1} ∈ y²F2[[y]], σ = 1/τ; Θ = τ + u.
+Key: Θ^{2^K} = τ^{2^K} + u^{2^K} and u^{2^K} = O(y^{2^{K+1}}) — invisible in the readout window for K large.
+(a = 1) m = 2^K − 1:  Θ^m/τ ≡ τ^{2^K−1}u,  Θ^{m+1}/τ ≡ τ^{2^K−1}, and τ^{2^K} = τ(y^{2^K}) (Frobenius). Hence, with
+   Q_1 := σ·(c0·u + c1)  (a power series-with-finite-tail at y = 0, linear in the string data),
+   c_v(2^K − 1) = Σ_{e ∈ supp τ} Q_1[−e·2^K] = Q_1[0] + Q_1[2^{K+1}]   (only e = 0 and e = −2 survive for large K).
+ VERIFIED: 3 strings × K = 4, 5, 6: 9/9 agree with the exact commutation (cmarg/rk.py; needs series precision > 2^{K+1}).
+(general a) m = a(2^K − 1): Θ^m = (τ^{2^K} + u^{2^K})^a·u^a, so
+   c_v(a(2^K−1)) = Σ_{i} C(a,i) Σ_n P_i[n]·Q_a[−n·2^K],   P_i := τ^{a−i}u^i,  Q_a := σ·(c0·u^a + c1·u^{a−1}),
+ and for K large only n ∈ [−2(a−i), 0] contribute: the readout is a fixed F2-combination of the coefficients Q_a[j·2^K], 0 ≤ j ≤ 2a.
+CONSEQUENCE. The pump criterion becomes: for every a, Σ_j γ_{a,j}·Q_a[j·2^K] = 0 for all large K in the pump progression, where
+Q_a is an ALGEBRAIC power series over F2(y) (built from u, which satisfies u = σ(1+u²)), linear in the string. By Christol, n ↦ Q_a[n]
+is 2-automatic, so K ↦ Q_a[j·2^K] is eventually periodic. U = ⟨z⟩ ⟺ these eventually-periodic "2-adic tails" of the Q_a vanish only for
+chains (τ | R_v). This is now a statement about the 2-adic tails of explicit algebraic series — the natural object, with Christol/
+Cartier machinery (Q[j·2^K] is read off by K applications of the Cartier operator Λ to y^{-j}·Q... i.e. Λ^K(y^{?}Q) at 0).
