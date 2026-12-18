@@ -4705,3 +4705,16 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Precise conjecture (A''): span{a_0∘K^c} = annihilator of the r-dim space spanned by one K-eigen(-trace) vector per factor (r = #factors),
  and a_0∘K∘X_a, a = 2..r+1 (suitably ordered), hit these r vectors triangularly. Proving (A'') proves (A) for every member, with the
  factorization of y²τ as the only member-dependent input.
+§139.24 PROPOSITION: the K-cyclic readouts miss at least r = #irreducible factors of P := y²τ (all members)
+ K on W ≅ Cartier on log forms ω_h = h dy/(yτ) with poles {0, ∞} ∪ roots(P) (P(0) = 1, P' = y², P squarefree).
+ K-fixed vectors: log forms with F2 residues constant on Frobenius orbits ⇒ dim Fix(K) = (#orbits) − 1 = (r + 2) − 1 = r + 1
+ (orbits: roots of each irreducible F | P, plus {0}, {∞}; minus one for the residue theorem). Explicit basis:
+   ω = dlog F  ⇒ h_F = yτ·F'/F = (P/F)·F'/y      (one per factor F),      ω = dy/y ⇒ h = τ.
+ a_0 on Fix(K): a_0(τ) = A_0 = 1;  a_0(h_F) = [y^1]((P/F)F') = G_0F'_1 + G_1F'_0 = G_1F_1 with G = P/F; since P_1 = 0 and
+ F_0 = G_0 = 1, G_1 = F_1, so a_0(h_F) = F_1 (the linear coefficient of F).
+ Every a_0∘K^c restricts to a_0 on Fix(K), so the common kernel of {a_0∘K^c} contains Fix(K) ∩ ker a_0, of dimension (r+1) − 1 = r.
+ Hence deficiency ≥ r. ∎  Observed deficiency = r exactly on 3/3 members (§139.23).
+ Explicit invisible-to-K-cyclic vectors: h_F + F_1·τ for each factor F (they span Fix ∩ ker a_0).
+ Remaining for (A): (1) equality (the non-fixed, Jordan part of K on each orbit block is seen by a_0∘K^c — a normal-basis-type
+ statement for the a_0 functional); (2) the X_a readouts (a ≥ 2) separate the r vectors h_F + F_1τ — compute a_0(K X_a (h_F + F_1τ))
+ explicitly: L = Λ acts on h_F = (P/F)F'/y concretely.
