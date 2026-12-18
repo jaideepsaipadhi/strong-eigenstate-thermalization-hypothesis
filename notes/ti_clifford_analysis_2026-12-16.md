@@ -5555,3 +5555,8 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
      a_0(Γx) = β(Lx) + a_0(x)β(1) + β(ΓLx) = x_{−2} + 0 + β(ΓLx)        ((Lx)_{−1} = x_{−2}, (Lx)_{−2} = x_{−4} = 0, β(1) = 0).
  So ψ(x) = x_{−2} on Fix(K)  ⟺  β(ΓLx) = 0 for K-fixed x. Low-coefficient transfer rules (exact): (Kx)_{−2} = x_{−2}, (Kx)_{−1} = x_0 + x_{−2},
  (Lx)_{−1} = x_{−2}, (Lx)_{−2} = 0; but (Kx)_0 = x_0 + x_2 + x_{−1} climbs, so the remaining claim again couples to higher coefficients.
+§139.115 Residue-model attempt for ψ(x) = x_{−2}: Cartier preserves residues, but the τ-twist blocks closure
+ Models: K ↔ Cartier C on ω_u = u dy/(yτ); L ↔ C on η_u = u dy/y = τ·ω_u; a_0(z) = Res_0(z dy/y). In the η-model K^i acts as η ↦ τ·C^i(η/τ),
+ so each term of ψ(x) = a_0(Γx) is Res_0( τ·C^i( C^{R−i}(η_x)/τ ) ). Cartier preserves residues (Res C(ω) = Res(ω)^{1/2} = Res(ω) over F2), but
+ the outer multiplication by τ = y + s² does not commute with C: s²C^i(β) = C^i(s^{2^{i+1}}β) is fine, y·C^i(β) is not. The y-part of τ (the τ' = 1
+ term) is exactly what breaks a one-line residue proof. Status: ψ(x) = x_{−2} on Fix(K) verified 56/56, unproved.
