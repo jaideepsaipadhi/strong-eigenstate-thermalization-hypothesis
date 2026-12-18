@@ -5425,3 +5425,15 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
      lie relative to the Frobenius-cyclic submodules — an equidistribution/normal-element statement for specific explicit elements of F2[y]/F.
      This is the genuine open core; no known theorem covers it.
  Conclusion: C8 = proved reduction + one open normal-element-type statement; extensive certification (U = Z on every member tested, deg A ≤ 60).
+§139.99 Frontier attack: make the Frobenius-orbit step LOCAL via uniserial blocks; abundant 2-power members
+ Module picture: F*/Z^⊥ is a module over F2[H0] (H0 = ⟨T0|_F⟩, acting via K); its blocks are F2[x]/(x^{n_F} − 1), one per irreducible factor F | y²τ
+ (n_F = deg F) plus the 1-dim {0,∞} block. The single-1 readouts {λe_N} generate everything ⟺ for every irreducible φ | x^{n_F} − 1 (every block,
+ every "layer"), some λe_N has nonzero φ-top component. Only the (x − 1)-layer is a TRACE (Σ over the roots of F), and traces of residues are
+ computable by the residue theorem from the boundary points y = 0, ∞ — i.e. LOCALLY (the §136.3 mechanism). Other φ-layers are character sums.
+ If every n_F is a power of 2 then x^{n_F} − 1 = (x + 1)^{n_F}: every block is uniserial with the (x−1)-layer as its ONLY top layer ⇒ spanning
+ reduces to: the trace components (one bit per block) of the readouts λe_N span F2^{#blocks} — a finite LOCAL computation at y = 0, ∞.
+ Frequency (random A, galois factorization): members whose y²τ has only 2-power-degree factors: deg A = 8: 15/300; 12: 1/300; 16: 10/300;
+ 24: 0/300; 32: 3/300; 48: 0/299. Striking pattern: deg A = 2^{m−1} ⇒ y²τ = (y² + y + 1)·Q with Q IRREDUCIBLE of degree 2^m (all examples).
+ Plan: (a) prove the local trace-spanning statement for "2-power members" (this would make (ii) a theorem on that subfamily);
+ (b) infinitude of 2-power members = an irreducibility statement for Q = y²τ/(y²+y+1) with constrained coefficients (Hansen–Mullen type; likely
+ open), giving C8 CONDITIONAL on (b) with everything else proved. Next: (a).
