@@ -4371,3 +4371,11 @@ T1 (multiply by θ). To test next: does such J exist on the stable span (solve J
  algebra. Next: (i) identify J concretely (deck involution θ ↦ θ^{-1} at y = 0 swapping P0, P∞, plus boundary correction) and prove
  its existence for every member; (ii) prove the squares statement (polarisation: X² + Y² + (X+Y)² = XY + YX, so squares of a set
  closed under T0/T1-composition generate all anticommutators; need that the anticommutators plus squares reach every word).
+§138.2 J is the coordinate swap — exact for EVERY member (proof)
+ In the adjoint pair coordinates (f, g) = (c1, c0) with T0(f,g) = (Λf, Λ(f + τg)), T1(f,g) = (Λ(τf + g), Λg), let J(f, g) := (g, f). Then
+   T1(J(f,g)) = T1(g, f) = (Λ(τg + f), Λf) = J(Λf, Λ(f + τg)) = J T0(f,g),
+   T0(J(f,g)) = T0(g, f) = (Λg, Λ(g + τf)) = J(Λ(τf + g), Λg) = J T1(f,g).
+ So J T0 = T1 J, J T1 = T0 J, J² = I identically — no dependence on A, N, or stability. (The deck involution θ ↦ θ^{-1} was the wrong guess;
+ the symmetry is the exchange c0 ↔ c1 of the two halves of the norm form q_v = c0 + c1θ.)
+ Hence for every member and every word u:  P_ū = J P_u J, and every pump readout is  λ0 ∘ P_ū ∘ P_u = λ0 ∘ (J P_u)²,  λ0∘J = [y^0]g.
+ Item (i) of §138.1 is DONE in general. Remaining for (P1): the squares statement.
