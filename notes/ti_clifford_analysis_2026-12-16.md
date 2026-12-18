@@ -4754,3 +4754,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  count should drop to r. The constant channel c (from T0^∞) supplies exactly this one missing direction (§139.22 profile).
  Restated (A): the r+1 directions missed on W are {v_F} (spanning y) plus one generalized-1-eigenvector direction; the X_a family
  together with c must separate them mod y.
+§139.28 KILL: K-cyclic deficiency is member-specific number theory; the T1^aT0^b family is not universal. (P1) survives.
+ Sweep over A = {0, 2m1, 2m2, 2d}, d ≤ 7 (fac2.py): K-cyclic deficiency of a_0 on W vs r = #factors of y²τ ranges over
+ r, r+1, r+2, …, up to r + 6 (e.g. {0,2,8,14}: factors (1,15), r = 2, deficiency 8). The r+1 of §139.27 was coincidence.
+ So any proof that leans on the K-cyclic span (normal-basis per factor, lcm collapse) is member-dependent — abandon as a uniform route.
+ Second kill: the two-parameter family λ∘T1^a∘T0^b (§139.19) is NOT universal: {0,2,8,14}: 30/32 even with a, b < 40;
+ {0,4,10,14}: 31/32, {0,4,6,12}: 27/28 at a, b < 12. So (A)/(B) as stated (via this family) are false in general.
+ BUT on {0,2,8,14} the all-word observable dim is still 32 = dim E − 2 and the u·ū pump words with |u| ≤ 5 span all 32.
+ So (P1) holds there too — 7 members now — and it is STRONGER than what the simple families give: the mixing of T0, T1 inside u·ū
+ is essential. The single-component K/L lemma (§139.16, proved) remains valid; the decomposition along T0^∞ (§139.20) does not lead
+ to a uniform proof. Next route: prove (P1) directly with the full K/L monoid on both components (the §139.16 descent applied to
+ the 2×2 block system), not via restricted word families.
