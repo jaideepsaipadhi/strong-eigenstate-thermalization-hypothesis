@@ -5155,3 +5155,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So C8 reduces to:  the K-cyclic (H0-)spans of the functionals φ_N (N ranging over residues mod p, λ(u_N) = 1) together cover F*/(Z∩F)^⊥.
  This is a concrete, uniform statement about ONE explicit rank-one projection per residue class — computable in the log-differential
  model of K. Next: compute u_N, φ_N in closed form.
+§139.69 Correction + exact reduction of G_N = T1T0^N to an operator on W × F2
+ Correction to §139.68: e_N = (T1T0^N)^ω is NOT always rank 1 — on {0,2,8} its rank cycles with N mod p (=10): N≡4,5: rank 1 (λ(u)=0);
+ N≡9: rank 1 (λ(u)=1); others rank 2–4 (uN.py). The reduction "λ(T0^bT1T0^a)^ω = λ e_N T0^{−b} on F" stands; only the rank-1 claim fails.
+ Exact structure (all members, N ≥ m0): G_N(f,g) = (a_0(f)·κ1 + w, w), w := L(Γ_N f + K^N g), κ1 := K·1 = A + y^{−1} (a_0(κ1) = 1).
+ So the image of G_N lies in {Δ(w) + c·X(κ1)} and G_N acts on these by
+   (w, c) ↦ ( B_N w + c·LΓ_Nκ1 ,  a_0(w) + c ),   B_N := L·Σ_{i=0}^{N} K^i L^{N−i},
+ with readout λ(Δ(w) + cX(κ1)) = a_0(w) + c. So e_N is the idempotent power of the explicit (dim W + 1) matrix
+   Ĝ_N = [[B_N, LΓ_Nκ1],[a_0, 1]]   on W × F2,
+ and the certificate family is {λ e_N h}. Everything is now in terms of L, K on W (no 2×2 blocks). Next: B_N's recurrent part —
+ L lowers degree (halving) and K permutes log residues, so B_N = L∘(K-twisted sum) should have a small, computable Fitting part.
