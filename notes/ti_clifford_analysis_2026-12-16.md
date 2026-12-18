@@ -4818,3 +4818,16 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Note the J-mirror structure: on (0,f) [f,g-coords], T0 ↦ (0,Kf), T1 ↦ (Lf,Lf); on (f,0), T1 ↦ (Kf,0), T0 ↦ (Lf,Lf) — the two
  axes are swapped by J, which exchanges T0 ↔ T1 but NOT the readout (first component). Diagonal splitting is therefore the precise
  place where the readout's asymmetry must be overcome. Not yet proved.
+§139.34 Diagonal splitting as a 3-state path automaton
+ Pieces: X(h) = (h,0), Y(h) = (0,h), Δ(h) = (h,h) [(f,g) coords]. Exact transitions (K, L on W):
+   T0: X(h) → Δ(Lh);  Y(h) → Y(Kh);  Δ(h) → Δ(Lh) + Y(Kh)
+   T1: X(h) → X(Kh);  Y(h) → Δ(Lh);  Δ(h) → Δ(Lh) + X(Kh)
+   readout ρ: X(h), Δ(h) ↦ a_0(h);  Y(h) ↦ 0.
+ The swap σ: T0 ↔ T1, X ↔ Y, Δ fixed, is an automorphism of the transition graph but sends ρ to ρ' (reads Y, Δ).
+ Every readout of a word w on X(f) is Σ over σ-labelled paths of a_0(path word in K, L applied to f).
+ Diagonal splitting ⟺: if for all w, X_w(f) + Y_w(f) = 0 then X_w(f) = 0 ∀w, where X_w, Y_w = ρ-readouts from X(f), Y(f).
+ By σ: Y_w(f) = ρ'-readout from X(f) under w̄. So the hypothesis is ρ_w(X f) = ρ'_{w̄}(X f) for all w — a self-duality between the
+ two readouts along mirrored words; the claim is that self-duality forces both to vanish. Paths that stay at X (all-T1 words) give
+ a_0(K^a f) for ρ and 0 for ρ' (X not read by ρ'): so hypothesis on w = 1^a ⇒ a_0(K^a f) = ρ'_{0^a}(Xf) = [path X→Δ via T0 …].
+ Next: exploit the all-T1 / all-T0 extremes to force a_0(K^a f) = 0, then single-T0-insertion words to force a_0(K^a L K^b f) = 0,
+ etc. — an induction on the number of T0 letters, which is the number of L's on the main path. Not yet proved.
