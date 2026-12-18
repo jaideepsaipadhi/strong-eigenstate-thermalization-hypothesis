@@ -4425,3 +4425,27 @@ T1 (multiply by θ). To test next: does such J exist on the stable span (solve J
  time-reversal case: §127 and §133 (b = y + y^{-1}) show it produces universal short chains (e.g. v = (y, 1)), so windows stay bounded.
  More generally any family where Θ (hence T1) is "simple" forces τ close to symmetric. Asymmetry of τ is exactly what makes T1 complicated
  and windows grow — the difficulty of (P1) is intrinsic to the C8 mechanism, not an artefact of the chosen family.
+
+## 139. NEW IDEA: a Liouville/Padé (norm) bound for the stable series — injectivity of the pump readouts
+Ingredients. (§137, §137.1) The stable state after K descent steps is encoded by the series
+   S(y) := σ·(C0·u + C1),   C0, C1 ∈ F2[y^±] of bounded degree D (window), u = Θ^{-1} ∈ y²F2[[y]],
+and Λ (Cartier) maps this form to itself. Pump readouts at m = a(2^K − 1) are fixed F2-combinations of the coefficients S_a[j·2^K]
+(j ≤ 2a) of the analogous series with u^a, u^{a−1}; for K in the pump progression these are low coefficients [y^j], j ≤ 2a, of the
+Cartier-stable cycle.
+Key observation. u is QUADRATIC over F2(y): u² + τu + 1 = 0, with conjugate u′ = 1/u (u·u′ = 1, u + u′ = τ). For any nonzero (C0, C1)
+the NORM
+   N(C0, C1) := (C0u + C1)(C0u′ + C1) = C0² + τ·C0C1 + C1²   ∈ F2[y^±]
+is a NONZERO Laurent polynomial (u ∉ F2(y)), of degree span ≤ 2D + N. Since u′ = 1/u has a pole of order 2 at y = 0, ord_y(C0u′ + C1)
+≥ −2 − D, hence
+   ord_y(C0u + C1) = ord_y N − ord_y(C0u′ + C1) ≤ (2D + N) + D + 2 = O(D + N).
+That is a LIOUVILLE-TYPE bound: a nonzero element of the stable form cannot vanish to high order at y = 0. Consequently the first
+O(D + N) coefficients of S determine (C0, C1) completely (two stable states agreeing to that order are equal — apply the bound to the
+difference). This is the injectivity that every root-side coordinate lacked: it uses the QUADRATIC (Galois) structure u ↔ 1/u at the
+boundary, i.e. the two points over y = 0 — exactly where §136.3 located all the information.
+Route to (P1)+(P2): (i) show the pump weights γ_{a,j} (from P_i = τ^{a−i}u^i) are "triangular" in j (leading term j = 2a with
+coefficient 1), so taking a = 1, 2, …, A with 2A ≥ the Liouville bound recovers the first 2A coefficients of the stable series by
+back-substitution; (ii) then pump-invisible ⇒ all those coefficients vanish ⇒ (by the norm bound) the stable state is 0 — except for
+the finitely many explicit exceptions where the window/Frobenius bookkeeping degenerates (z and the F2 slack), which should be the
+states with N(C0, C1) ≡ 0 mod the relevant power of y.
+This replaces the unproved cyclicity statement by (i) a triangularity check of explicit binomial/Lucas weights and (ii) an elementary
+norm inequality. Next: verify triangularity of γ_{a,j} and test the bound numerically.
