@@ -5624,3 +5624,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Task (1) ⟺ Σ_{j≥2} κ_{j,2} = 0. Each κ_{j,2} is the y^2-coefficient of a series killed by Λ^j; the single linear relation
  κ_{j,2} = (u_j)_0 + (u_j)_{−2} is tautological (it is a_0u_j = a_0u_j). The non-trivial constraints are κ_{j,2^j m} = 0 for m ≥ 1,
  which involve window coefficients u_2, u_4, … — the honest remaining problem, now stated as a vanishing of a Λ^j-kernel coefficient sum.
+§139.123 Termwise vanishing (computed 8/8, j = 2..11, kapj.py) and the sharpened target
+ a_0 K^{−j} L^j (1−π) = 0 for EVERY j ≥ 2, individually. So task (1) ⟺ for each j ≥ 2: κ_{j,2} = 0 ⟺ (K^{−m}L^m h')_{−1} = 0 for all
+ m ≥ 1, h' ∈ L(ker π)  (via a_0K^{−1} = e_{−1}+e_{−2} and (L^j h)_{−2} = 0).
+ Characterisation: u = K^{−m}L^m h' is the UNIQUE u ∈ W with u ≡ h'τ^{1−2^m} mod τ·Ker Λ^m (uniqueness = injectivity of K^m on W).
+ Every single-coefficient reading of this congruence at the low end is tautological (checked for κ_1, κ_2, ρ_2 and the squared form
+ u² = hτ^{2−2^{m+1}} + τ²ρ). The vanishing therefore comes from membership u ∈ W at the TOP of the window (degree ≤ 2d), i.e. from
+ the requirement that the Ker Λ^m correction τκ cancel all of h'τ^{1−2^m}'s coefficients above 2d. Next: write the top-end
+ cancellation as a linear system in κ's odd-exponent coefficients and show its solution has κ_1 = 0 when h' ∈ Im L.
