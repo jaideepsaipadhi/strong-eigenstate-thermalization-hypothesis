@@ -5307,3 +5307,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Next candidates: intersections/unions of trace level sets {Tr(x^{d1}) = c1, Tr(x^{d2}) = c2} (indicator = product of traces: moments live on
  cosets of −(d1 2^a + d2 2^b)), unbalanced Gold/Kasami exponents (|T| = 2^{k−1} ± 2^{(k+e)/2−1}), aiming for first nonzero moment exactly
  at |T| − 3. This is the Augot–Sendrier-type locator/idempotent analysis in our specific weight.
+§139.85 Two-trace intersections explain the known split members but stop at k = 7
+ twotrace.py (moment criterion, T = {Tr(x^{d1}) = c1, Tr(x^{d2}) = c2}, d_i coset representatives):
+   k = 5: deg 6 (e.g. d = 1,5);  k = 6: deg 18 = {Tr(x³) = 0, Tr(x^{15}) = 1}, deg 6;  k = 7: deg 22 = {Tr(x⁵) = 1, Tr(x⁷) = 1};
+   k = 8, 9: NONE.
+ So the largest split members found (deg 18, 22) are exactly two-trace sets, but the two-trace family does not continue. Existence for large k
+ needs more trace conditions (higher-order Boolean structure, |T| ≈ 2^{k−r}) — the moment profile requirement "first nonzero exactly at |T|−3"
+ gets harder as |T| grows relative to the coset structure. Assessment: split members may be SPORADIC (k ≤ 7); infinitude unclear.
