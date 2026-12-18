@@ -4473,3 +4473,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  element h with (J h)² = id on the observable quotient and h S ⊆ {(Jg)²}-span — e.g. if S∩J S J contains a group whose squaring map
  is onto (odd order ⇒ squaring is a bijection). Period p = 10 (§138.5): the unit group of S on the eventual image has order dividing
  a power-of-2 times odd part; squaring is bijective on its odd part. Next: prove the 2-part is killed by the observable quotient.
+§139.3 (P1) via u·ū words alone — finite certificate on the jsym member
+ Functionals λ0 P_{u ū} on the observable space (dim 20), |u| ≤ n: span 2, 6, 12, 18, 20, 20, … (both word orders).
+ So the u·ū words with |u| ≤ 5 already span ALL observables: (P1) holds on this member with no long pump times needed, certified
+ by an exact F2 rank computation (pumpuu.py). Mechanism: λ0 P_{uū} = λ0 P_u J P_u J, a quadratic map u ↦ (λ0 P_u J)·P_u J;
+ general (P1) ⟸ this quadratic map's image spans the observable space. Next: prove spanning by polarization over the free monoid
+ (prefix/suffix splitting u = xy gives λ0 P_x P_y J P_x P_y J, bilinear-in-pieces terms), for all members.
