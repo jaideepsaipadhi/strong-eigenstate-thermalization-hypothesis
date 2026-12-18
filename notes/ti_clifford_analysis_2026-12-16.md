@@ -5870,3 +5870,9 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
     tiny fraction of g. Provable in principle (character sums in the parameter g are Weil-accessible), but the circuit then depends on L:
     loses "fixed circuit". KEPT only as a weaker statement.
  Verdict: no unconditional route to (H'') for a fixed circuit. The honest end state of item 3 is the conditional theorem of §140.3–4.
+
+## §141 (2026-12-18) Single-site observables in the CZ class
+- Earlier "single-site failure" (max|<X>| ~0.5, L=6..10) is an artefact of Haar-random V having eigenphase gap near pi (V^2 ~ phase): slow dynamics; typical |<X>| ~0.15 at L=14, i.e. not even typical ETH. Not scars (dimer states have zero single-site averages, computed).
+- For V with gap 1.41 (V=e^{-0.45iX}e^{-0.3iZ}e^{-0.2iX}): max over all eigenvectors |<X>| = 0.134, 0.086, 0.056 at L=10,12,14 (k=1 sector); typical 0.05,0.03,0.015. Consistent with single-site strong ETH.
+- Conjecture (split): in the CZ class, away from involutive V, every eigenvector is thermal for single-site observables, while bond observables fail (Thm cz).
+- Structural lemma (all b,h at J=pi/4): the right-edge operator of tau^d(sigma), for sigma in-plane, is exactly Z_d (F*ZF=Z, D generates Z_{r+1} from in-plane part). Obstruction to extending Prince's rays: k_b^* Z k_b = cos2b Z + sin2b Y leaves a non-extending part of norm O(|cos 2b|) at every step, so {sigma, S^d sigma} does not decay and the summable-error clique bound ||avg||^2 <= (1+2 sum_d eps_d)/m does not apply.
