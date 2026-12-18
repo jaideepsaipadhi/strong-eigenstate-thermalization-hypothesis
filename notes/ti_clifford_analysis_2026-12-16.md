@@ -4633,3 +4633,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  CAVEAT (lift to the actual system): the true readouts on (f,0) are not exactly a_0∘w(K,L) — T0(f,0) = (Lf, Lf) feeds the second
  component, and T1's first row is K(first) + L(second). The lemma is the single-component core; next: show the true readout space on
  W² contains the K/L-monoid readouts on each component (via T0-prefixes, which act as L on both components and are J-symmetric).
+§139.17 Lift to W²: structure of the true invisible space N (partial)
+ N := {v ∈ W² : [y^0](first comp of P_w v) = 0 ∀ words w}; T0, T1-stable, Z ⊆ N. Goal N = Z.
+ Words: T0^n = [[L^n, 0], [Σ_{i=0}^{n−1} K^i L^{n−i}, K^n]],  T1^n = J T0^n J. L^m = a_0(·)·1 for m ≥ m0 := ⌈log2 2d⌉+1.
+ (a) For v = (f, g) ∈ N, a_0(f) = 0, so T0^n v = (0, g_n) for n ≥ m0 with g_n = K^{n−m0}( K^{m0}g + Σ_{k=1}^{m0} K^{m0−k}L^k f ).
+ (b) N' := {h : (0, h) ∈ N} is K-stable (T0(0,h) = (0,Kh)), and T1(0,h) = (Lh, Lh) ∈ N gives a_0(h) = 0 on N'.
+ (c) IF N' = ⟨y⟩, then since K is bijective and K⟨y⟩ = ⟨y⟩, (a) gives   g ≡ Σ_{k=1}^{m0} K^{−k}L^k f  (mod y),   and by J-symmetry
+     (T1^n) the mirror f ≡ Σ_k K^{−k}L^k g (mod y) holds only for the second-comp readout — NOT available (readout is first comp).
+ Sub-lemmas now needed: (S1) N' = ⟨y⟩ — the K/L lemma §139.16 applies once N' is shown L-stable mod the Λ-coupling;
+ (S2) a v with g ≡ Σ K^{−k}L^k f is invisible only if f ∈ ⟨y⟩ — use T1-words whose first row K(first)+L(second) then reduces to
+ a K/L-monoid word on f alone (substituting g), and apply §139.16. Both are finite manipulations of the explicit block form.
