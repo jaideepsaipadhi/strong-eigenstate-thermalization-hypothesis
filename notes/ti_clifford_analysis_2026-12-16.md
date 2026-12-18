@@ -4388,3 +4388,14 @@ T1 (multiply by θ). To test next: does such J exist on the stable span (solve J
  Test (cmarg/per.py, deg-10 member): the eventual image of the descent has dim 22, the observable-functional space dim 20, but T0, T1 are
  SINGULAR on both (rank 17/22 and 15/20), so they have no periods and the padding argument fails as stated. The nilpotent parts of
  T0, T1 (rank defect 5) are exactly what a refined argument must handle; on the invertible (Fitting) parts the padding argument works.
+§138.4 Refined padding: pad only inside long runs
+ Fitting: T0^{a+p0} = T0^a for all a ≥ ν0 (ν0 = nilpotency index of T0's nilpotent part, p0 = period of its invertible part); same for T1
+ with (ν1, p1). So inserting 0^{p0} into an existing zero-run of length ≥ ν0 (or 1^{p1} into a one-run of length ≥ ν1) leaves P_w unchanged
+ while shifting the block-sum by 2^k(2^{p}−1)·(value of the higher part). Hence:
+  (P1′) Every word readout λ0∘P_w with w containing a zero-run ≥ ν0 and a one-run ≥ ν1 (suitably placed) is a pump readout, provided
+        gcd(p0, p1) = 1 (or after reducing the constraint mod 2^{gcd}−1).
+ What remains: words without long runs. On x ∈ eventual image E: if λ0 P_w x = 1 for some w, is there also a long-run word w′ with
+ λ0 P_{w′} x = 1? Candidates: prefix-pad (apply first) 0^c or 1^c with c ≥ ν; this fails only for x whose visibility is carried entirely
+ by the nilpotent parts N0 ∩ N1-type subspace. So (P1) ⟸ (P1′) + "no visible x ∈ E lies in the joint transient part" — a finite
+ invariant-subspace statement about the Fitting decompositions of T0, T1 on E. Next: compute ν0, p0, ν1, p1 and the joint transient
+ subspace on the deg-10 member.
