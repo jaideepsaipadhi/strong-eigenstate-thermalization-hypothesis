@@ -5137,3 +5137,10 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Each one-parameter family fails on some member; the two-parameter family (independent s, t) succeeds on all tested (§139.65).
  So the spanning lemma genuinely needs both slots. The idempotent readout λ(P_tE1P_sE0)^ω mixes P_s and P_t through the ω-power;
  its closed form is the next real computation (no further family-guessing).
+§139.67 Closed-form attempt for λ(P_tE1P_sE0)^ω|_F — no collapse in rank, stuck
+ On F ∋ (c,h): P_s(c·1,h) = (f_s, g_s); E1 ↦ (Φ, d·1), Φ := f_s + Γg_s ∈ W, d := a_0(g_s); P_t ↦ (f', g'); E0 ↦ (a_0(f')·1, Γf' + g').
+ The middle E1 keeps the full W-component Φ, so M := E0P_tE1P_s has generic rank up to dim F — no automatic low-rank structure, and the
+ ω-power is not computable from the rigid shape of E1 alone. The low-rank idempotents of §139.61 must come from specific (s,t) where
+ P_t, P_s themselves collapse (contain further long runs or nilpotent K/L chains). Frontier unchanged: uniform spanning of idempotent
+ readouts on F. Honest assessment: needs a structural idea about the idempotents of ⟨T0,T1⟩ (e.g. a description of the minimal ideal /
+ the rank-≤3 J-classes via the log-differential model of K and the f·dy/y model of L) — not more family testing.
