@@ -5560,3 +5560,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  so each term of ψ(x) = a_0(Γx) is Res_0( τ·C^i( C^{R−i}(η_x)/τ ) ). Cartier preserves residues (Res C(ω) = Res(ω)^{1/2} = Res(ω) over F2), but
  the outer multiplication by τ = y + s² does not commute with C: s²C^i(β) = C^i(s^{2^{i+1}}β) is fine, y·C^i(β) is not. The y-part of τ (the τ' = 1
  term) is exactly what breaks a one-line residue proof. Status: ψ(x) = x_{−2} on Fix(K) verified 56/56, unproved.
+§139.116 Universal identity: the y^0-row of Γ is exactly e_{−2}, i.e. a_0(Γx) = x_{−2} for ALL x ∈ W (20/20 members)
+ a0gam.py / gam0.py: on 20 random members the row of Γ (top-right block of E1 = T1^ω) at y^0 has support {y^{−2}} only. (The §139.114 restriction to
+ K-fixed x was unnecessary; mu.py found the obstruction μ = 0 identically.)
+ Consequences: task (1) is immediate from it — ψ(τ + y) = (τ + y)_{−2} = 1 and ψ(h_F) = 0 (h_F starts at y^{−1}).
+ Also: λE1(f, g) = a_0(f + Γg) = a_0(f) + g_{−2} — the N = 0 idempotent readout is an explicit LOCAL functional.
+ Proof structure (partial): Γ = Σ_{j=1}^{R} K^{−j}L^j (K^R = I). The j = 1 term is a_0K^{−1}L = β∘L = e_{−2} exactly (β = e_{−1} + e_{−2}, (Lx)_{−1} = x_{−2},
+ (Lx)_{−2} = 0). So the identity ⟺ Σ_{j=2}^{R} a_0∘K^{−j}∘L^j = 0 on W. Checked by hand for x = 1: Σ_{j=2}^{R} K^{−j}1 = K^{−1}1 = y^{−1} (orbit sum 0),
+ a_0 = 0 ✓. General x: the terms with j ≥ m0 give a_0(x)·a_0(Σ K^{−j}1) and the finitely many j ∈ [2, m0) remain — next.
