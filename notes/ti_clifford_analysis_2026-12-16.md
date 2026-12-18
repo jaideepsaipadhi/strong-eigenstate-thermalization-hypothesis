@@ -4577,3 +4577,16 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  odd tap (−1, from τ_1 = 1) is the only source of odd indices; even indices come from doubling. This is a 2-adic carry argument:
  every k ∈ I∖{1} is reached by a doubling chain ending with one odd tap — to be proved by induction on |k| with A_0 = 1 as the
  diagonal pivot. Then lift to W² via J and the off-diagonal L-coupling.
+§139.13 Observability on (f,0): reduction to odd (or y²+odd) kernel elements
+ Ker := {f ∈ W : a_0(w f) = 0 for all words w in K, L}. Ker is K- and L-stable, contains y (Ky = y, Ly = 0). Want Ker = ⟨y⟩.
+ (a) a_0∘L = a_0, so for f ∈ Ker, L^n f = a_0(f)·1 = 0: L is NILPOTENT on Ker; K is bijective on Ker (K-stable subspace of W).
+ (b) If Ker ≠ ⟨y⟩, take g ∈ Ker∖⟨y⟩ with Lg ∈ ⟨y⟩ (last nonzero class of the nilpotent L on Ker/⟨y⟩). ker Λ = odd parts, and
+     Λg = y ⟺ g = y² + odd. So there is g ∈ Ker∖⟨y⟩ with g ODD or g = y² + ODD.
+ (c) K on odd h = Σ h_{2i+1}y^{2i+1}: τh has even part y·h (the even part of τ times odd h is odd), so
+       K h = Λ(yh) = Σ_i h_{2i+1} y^{i+1}   (index map 2i+1 ↦ i+1, a "halving shift"),   a_0(Kh) = h_{−1}.
+     So h ∈ Ker forces h_{−1} = 0, and Kh is again in Ker with exponents in [1, d]: degrees halve under K on odd elements.
+ Remaining: iterate (c) together with the even part (K on even e: Λ(τe) = Λ(A(y²)e + y^{-2}e) = (A + y^{-1})·Λe) to show the
+ halving forces every coefficient except h_1 to vanish (descent to exponent 1 = the y direction). The even-part formula
+   K(even e) = (A(y) + y^{−1})·Λ(e)
+ is the key clean identity: on even inputs K = multiplication by A(y)+y^{−1} after Λ. With (c), K is explicitly "halve, then
+ multiply by A + y^{-1} on the even part / shift on the odd part" — a triangular form in which the descent is now mechanical.
