@@ -5687,3 +5687,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Consequences: Γ² = 0 on these columns (outputs odd, Λ(odd) = 0); a_0Γ = e_{−2} is immediate (k+1−2^j is never 0); all A-dependence of
  Γ sits in the single column Γ y^{−2}. In the readout dynamics Φ_N (core x ↦ K^{N+1}Γx) the A-dependence is therefore entirely in K^{N+1}
  and that one column. Task (2) is now: the orbit of K^{N+1}∘Γ_univ on the explicit odd vectors Γh_F = Σ_{k∈supp h_F} Σ_{j≤v_2(k)} y^{k+1−2^j}.
+§139.129 Killed route: "β_N(F) := λe_N Y(h_F) is a trace sequence Tr_F(r^{cN}) with recurrence F"
+ Idea: if each factor's readout sequence in N satisfied the linear recurrence of F (or a polynomial built from F's roots), distinct
+ irreducibles would give independent sequences and task (2) would follow from linear independence of trace sequences.
+ bmF.py (Berlekamp–Massey on N = 21..69, 9 members): the minimal polynomials are products of cyclotomic factors Φ_m with m | period of
+ T0 (e.g. x^12+1, x^20+1, x^9+1, x^8+1), the SAME for all factors of a member when there are two factors (forced by Σh_F = y), and
+ unrelated to F (e.g. F = x^5+x^2+1, order 31, gets Φ_5-type factors). Where BM returned degrees ≥ 24 the window (49 terms) is too short
+ to be trusted. Conclusion: β_N(F) is just a periodic sequence of the T0-period; the readout index N does not carry F's root data.
+ So separation cannot come from recurrence-in-N. It must come from evaluating the F-dependence directly: β_N(F) as a function of the
+ explicit odd vector Γh_F (§139.128) under K^{N+1}. Constraint logged: any proof of task (2) must be F-explicit, not N-spectral.
