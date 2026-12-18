@@ -4905,3 +4905,12 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  For a uniform proof: show span{λP_{v0 1^r v̄0}} = all-word span for every member — the 1^r spacer is K-heavy (T1 = [[K,L],[0,L]]),
  so by the 3-state automaton T1^r X(h) = X(K^r h), T1^r Δ(h) = Δ(L^r h) + Σ X(K^i L^{r−i} h): with r ≥ ν the Δ-part collapses to a_0·1.
  Next: use this collapse + diagonal splitting to prove the spacer words span.
+§139.41 Closed form of the spacer readouts
+ F_{v0} := λ∘P_{v̄0}∘T1^r∘P_{v0} (v0 applied first), ℓ = |v0|, r ≥ max(ν, m0), r ≡ −ℓ (mod p).
+ T1^r = [[K^r, Γ_r], [0, L^r]] with Γ_r = Σ_{i<r} K^i L^{r−i}; for r ≥ m0, L^r g = a_0(g)·1. If ord(K|_W) | p (K is a block of T1's
+ Fitting part, so its order divides T1's period p) then K^r = K^{−ℓ}. Hence, with (f, g) := P_{v0} v,
+   F_{v0}(v) = λ∘P_{v̄0}( K^{−ℓ} f + Γ_r g ,  a_0(g)·1 ),   P_{v̄0} = J P_{v0} J.
+ So the spacer readouts are "v0 forward, scramble (f,g) ↦ (K^{−ℓ}f + Γg, a_0(g)), v0 mirrored back". The K^{−ℓ} twist exactly undoes
+ the K-weight that the forward pass gives to the f-component along all-T1 stretches — the mechanism by which u·ū-type words recover the
+ all-word span. Uniform proof target: show the map v ↦ (F_{v0}(v))_{v0} has kernel Z, mimicking §139.36 (nilpotent + injective on
+ the quotient) with the spacer collapse replacing T0^∞. Not yet done.
