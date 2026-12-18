@@ -5236,3 +5236,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  there are 2^{#factors} ≈ 2^{2^k/k} subsets vs 2^{k−1}·… constraints); (ii) with orbit lengths | k, the normal-basis step of §139.70 becomes a
  statement inside F_{2^k}[σ]/(σ^k − 1) acting on a module of dimension ≈ deg P — small cyclic group, explicit idempotents. Next: (ii) on the
  k = 6 (deg 18) and k = 7 (deg 22) members, then (i).
+§139.78 Split members: periods are small (p = 2k) as designed; certificate passes on k = 7 (deg 22), one k = 6 member fails
+ splittest.py (single-1 idempotents λ(T0^bT1T0^a)^ω, a, b ≤ p+1, rank on F vs dim F − 1):
+   k = 6, P deg 18, A exps [10,16]:            p = 12, rank 15 / 19  — FAILS (note A_0 = 0: a(0) = 0, so a_0(κ1) = A_0 = 0 — the §139.69
+                                                 normalisation a_0(κ1) = 1 breaks; this member is degenerate for the single-1 mechanism).
+   k = 6, P deg 12, A exps [4,10]:             p = 12, rank 13 / 13  ✓ (also A_0 = 0 — so A_0 = 0 alone is not fatal).
+   k = 7, P deg 22, A exps [0,2,4,12,14,20]:   p = 14, rank 23 / 23  ✓
+   k = 7, P deg 22, A exps [6,8,10,14,16,20]:  p = 14, rank 23 / 23  ✓
+ So the controlled-orbit design gives period exactly 2k (K order | k, doubled by the nilpotent/sign structure), and the certificate works on
+ most split members. Next: diagnose the deg-18 failure (all-word idempotents vs single-1; check whether U = Z genuinely fails there), and
+ restrict the split family by a simple condition (e.g. A_0 = 1) if needed; then attack existence (i) and a uniform proof inside ⟨σ⟩ ≅ Z/k.
