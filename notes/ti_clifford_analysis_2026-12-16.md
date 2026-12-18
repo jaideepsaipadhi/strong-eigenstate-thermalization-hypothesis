@@ -5386,3 +5386,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  So the known k = 8, 9 members (deg 40–46, 112) need |D| ≥ 6 and/or higher-degree terms. The criterion is right; an infinite explicit family
  needs a structured choice of D (e.g. D = all exponents of a given binary-weight profile, or Kasami/Welch-type exponent sets) with a
  computable weight. Not found yet.
+§139.95 Trace-sum decompositions of the known split members; small-D search incl. subfield cosets
+ decomp.py (subfield traces for short cosets):
+   k = 7, n = 22:  D = {3, 5, 9, 19, 27}            binary weights 2,2,2,3,4   μ_min = 19 at 27.
+   k = 8, n = 46:  D = {3,5,19,37,45,51,53,85}      weights 2,2,3,3,4,4,4,4    μ_min = 43 at 53.
+   k = 9, n = 112: D = {3, 5, 41, 73, 75}           weights 2,2,3,3,4 (73 a short F_8-coset)   μ_min = 109 at 75.
+ Bug fixed: earlier searches excluded short (subfield) cosets; with them (quart2.py, |D| ≤ 6, binary weight ≤ 4):
+   k = 7: the deg-22 member; k = 9: the deg-112 member; k = 8, 10: none with |D| ≤ 6;  k = 11 (D ⊇ {3,5}, |D| ≤ 6): none.
+ Pattern: D always contains the Gold exponents 3, 5, and the minimum μ is carried by ONE binary-weight-4 exponent; Boolean degree 4.
+ An explicit infinite family would need a rule for D (weight-3/4 exponents as functions of k) with a provable weight — not found; k = 11
+ small-D search negative. (i) remains open; evidence k = 7, 8, 9.
