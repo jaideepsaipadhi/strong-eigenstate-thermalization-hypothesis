@@ -5825,3 +5825,18 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  (Garaev–Rudnick–Shparlinski 2023) has only averaged bounds even for 2–3 terms. Realistic sub-targets: (i) an averaged statement
  (over circuits, or over L) in the GRS style; (ii) Bourgain–Chang for subgroups |H| ≥ |T|^δ in F_{2^n} applied to the SINGLE top
  level when the lower levels have period ≪ |H|^{small} — needs |H| ≥ |T|^δ, which the data (|H| ≈ 2^{10} vs 2^{18}) do satisfy.
+§140.3 Correction to §140.2: the right torus is the REAL one, and there (H) holds in the data
+ For 1-qubit cells the symplectic condition forces M = x^b·M̃ with M̃(x) = M̃(x^{−1}) (§ ce518de / 40c90b2 parity theorem). So at a
+ 3^m-th root ζ, λ = ζ^b μ with μ² + τ̃(ζ)μ + 1 = 0 and τ̃(ζ) in the REAL subfield F_{2^{d/2}} (fixed by ζ ↦ ζ^{−1}). Hence μ lies in
+ the torus T' of order 2^{3^{m−1}} ± 1 ≈ |T|^{1/2}, not in T. ord.py (m = 2, f = 1 + x + x^{−1}): ord μ = 7 = 2³ − 1, full.
+ Re-reading §140.2's periods with this: P/27 = 1022 = 2·511 (511 = 2⁹ − 1: μ generates the full split T'), and 133, 38 → top μ of order
+ 19 in T' of order 513 = 27·19 (index 27 = 3^m = L; v_3(2^{3^{m−1}} + 1) = m by lifting-the-exponent). So in every case
+ index[T' : ⟨μ⟩] ≤ L. The ζ^{bt} factor has period L and decouples by CRT when gcd(ord μ, L) = 1.
+ Corrected tower bound (same fibering as §140.1, on T' instead of T): for every frequency k,
+    |F(k)| ≤ C·L·|T'_{m−1}|·|T'|^{1/2} ≈ C·L·|T'|^{5/6},   while P ≈ L·ord(μ).
+ PROPOSITION' (1-qubit cells, L = 3^m): if (H') ord(μ_top) ≥ |T'|^{5/6+ε} then max_k|F(k)| = o(P), ϑ/P → 0, and every eigenvector in
+ every eigenbasis has |⟨O⟩| → 0 for that string. Data: (H') holds with index ≤ L for all 5 circuits at m = 3 (and m = 2).
+ Status: (H') is an Artin/Gauss-period-type multiplicative-order lower bound for τ̃(ζ)-eigenvalues; known unconditional order bounds
+ for Gauss periods (Gao, von zur Gathen, Popovych) are exp(c√d)-type, far below |T'|^{5/6}. So the result is CONDITIONAL on (H').
+ Still to do: (1) Weil on the real torus with the multiplicative twist written carefully (Kloosterman on the conic); (2) lower levels
+ when ⟨μ_j⟩ ⊄ ⟨μ_top⟩; (3) more data on (H') for m = 4 (field F_{2^27}, feasible in C); (4) look for a provable special case.
