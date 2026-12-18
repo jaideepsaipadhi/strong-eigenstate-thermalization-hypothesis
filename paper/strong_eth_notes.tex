@@ -505,6 +505,18 @@ Let $\alpha$ be a translation-invariant Clifford circuit on $\Z^d$, $d\ge1$, wit
 Replace $R=\F_\ell[y^{\pm1}]$ by $R_d=\F_\ell[y_1^{\pm1},\dots,y_d^{\pm1}]$ and let $\Lambda_y$ act on each $y_i$. The proof of Lemma~\ref{lem:cartier} uses only that $D(s,y)^p=D(s^p,y^p)$ in characteristic $\ell$ and that $[y^{pj}]F=[y^j]\Lambda_yF$, both of which hold with multi-indices $j\in\Z^d$. In Theorem~\ref{thm:CW}, take $v$ supported in a box of side $n$; then $\Lambda^J(Q_v)$ lies in a space of dimension at most $2m(2e+3)^d$, while $v$ ranges over $\F_\ell^{2mn^d}$, so Chevalley--Warning applies as soon as $n>2(2e+3)$, and $p=\ell^J\ge n+2e'+1$ as before. The invariance arguments in its last step are unchanged. This gives (1) by Corollary~\ref{cor:nocliques}. Lemma~\ref{lem:stab} and Lemma~\ref{lem:chainstab} make no use of the dimension. For (2) and (3) we double along the first coordinate, $P=W(v)\,\tau_1^{p}(W(\mp v))$ (sign $+$ for $\ell=2$): multiplication by $1\pm y_1^{p}$ is injective on $R_d^{2m}$, its kernel on a torus consists of vectors invariant under $y_1^p$, and the sign computations in the proofs of Theorems~\ref{thm:ring} and~\ref{thm:qudit} use only isotropy of $\Gamma$, translation invariance of $\omega$, and $y_1^pk=k$. Finally $v$, supported in a box of side $n<p$, is not $y_1^p$-periodic on a torus with $L_1\ge2p$, so $P\ne I$.
 \end{proof}
 
+\begin{corollary}[scope and size]\label{cor:scope}
+Theorem~\ref{thm:alld} applies to every Clifford circuit that is periodic in space and time on any lattice with a $\Z^d$ translation group: grouping a spatial unit cell into one cell (with $m$ qudits) and one time period into one step makes it translation-invariant. The power $p$ can be taken with
+\[
+p<\ell\,(4e+2e'+9),
+\]
+where $e$ and $e'$ bound, in each coordinate, the degrees of the Laurent coefficients of $\det(I-sM)$ and of the entries of $\operatorname{adj}(I-sM)$; in particular $e,e'\le 2m\,r$ if $M$ has interaction range $r$. So the violation of strong ETH in Theorem~\ref{thm:alld}(3) is at least $1/(\ell\,(4e+2e'+9))$, polynomial in the range.
+\end{corollary}
+
+\begin{proof}
+The first statement is the regrouping described. For the bound, the proof of Theorem~\ref{thm:CW} takes $n=2(2e+3)+1$ and $p$ the least power of $\ell$ with $p\ge n+2e'+1=4e+2e'+8$, so $p<\ell(4e+2e'+9)$. If the entries of $M$ have degrees at most $r$ in each coordinate, the entries of $\operatorname{adj}(I-sM)$ and the coefficients of $\det(I-sM)$, being sums of products of at most $2m$ entries, have degrees at most $2mr$.
+\end{proof}
+
 \begin{example}
 For the Clifford point of the kicked Ising model on the square lattice, $M=\begin{psmallmatrix}1&1\\t&1+t\end{psmallmatrix}$ with $t=y_1+y_1^{-1}+y_2+y_2^{-1}$, the single-site vector $v$ of $Z_0$ already works with $p=2$: on a $16\times16$ torus, over a full period ($16$ steps), every $y^{2j}M^{2k}v$ commutes with $v$. By the argument of Theorem~\ref{thm:ring}, $P=Z_0Z_{(2,0)}$ then has a joint eigenvector with $\braket{P}\ge\frac12$ on that torus.
 \end{example}
