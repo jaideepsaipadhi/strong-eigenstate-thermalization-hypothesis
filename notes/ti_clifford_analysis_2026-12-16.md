@@ -5792,3 +5792,23 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  "no TI Clifford QCA on qubits is uniquely ergodic (or even has uniform cliques for all Paulis)" is itself a clean, citable no-go.
  For a non-Clifford TI centre the clique mechanism is unavailable and the needed input is norm-uniform weak mixing of a TI
  QCA — which is exactly the kicked-Ising "wall" (STATUS.md). That is the real open problem behind item 3.
+§140.1 Attack on the odd-ring core (option b): literature status, and a tower-ring reduction
+ Literature (checked): Garaev–Rudnick–Shparlinski (arXiv:2309.11887) study exactly these sparse sums Σ_x e_p(Σ a_i h_i^x) as models of
+ quantum-cat-map sums; even for t = 2, 3 terms they get bounds only after AVERAGING over the bases h; Bourgain (JAMS 2005) gives p^{1−δ}
+ for FIXED t with inexplicit δ, prime fields. Our many-coset regime has t ≍ L/ord_L(2) → ∞ terms in char-2 fields of growing degree:
+ individual bounds are beyond current technology. So the general odd-ring statement should not be attacked head-on.
+ New idea — choose ring sizes where the cosets form a NORM TOWER. L = 3^m (2 is a primitive root mod 3^m; also L = p^m whenever 2 is
+ primitive mod p²). The ×2-orbits on Z/3^m are the levels j = 0..m (units of Z/3^j), of sizes d_j = 2·3^{j−1}; the eigenvalue tori
+ T_j (order 2^{d_j} ± 1, split/non-split) are NESTED: 2^{d_j} ± 1 | 2^{3d_j} ± 1. So every λ_j lives in the top torus T = T_m, and
+ when λ_m generates T (or a subgroup containing the λ_j), λ_j^t = N_j(x)^{s_j} with x = λ_m^t and N_j: T → T_j the norm (= power map).
+ Then (−1)^{c(t)} = ψ(Tr g_m(x))·Π_{j<m} ψ(Tr g_j(N_j x))·(periodic sign from ζ = 1), g_j Laurent monomial-binomials.
+ Fibering over N_{m−1}: Σ_{x∈T} χ(x)(·) = Σ_{y∈T_{m−1}} G(y)·Σ_{N x = y} χ(x)ψ(Tr g_m(x)); each inner sum is a complete twisted
+ Kloosterman sum over a coset of ker N, bounded by completion + Weil by C·|T|^{1/2}; there are |T_{m−1}| ≈ |T|^{1/3} fibres. So
+    |Σ_{x∈T} χ(x)(−1)^{c}| ≤ C·|T|^{5/6}   for every multiplicative character χ (i.e. every frequency k).
+ PROPOSITION (tower rings, 1 qubit/cell, generic M; proof as above, to be written carefully): on L = 3^m, if the top eigenvalue λ_m has
+ index ι = |T|/ord(λ_m) ≤ |T|^{1/6−ε} and the top coefficient (a_m, b_m) ≠ 0 (the string sees the top level), then
+ max_k |F(k)| ≤ C·ι·|T|^{5/6} = o(P), hence (Hoffman) ϑ(G_P)/P → 0 and every eigenvector in EVERY eigenbasis has |⟨O⟩| → 0.
+ Remaining inputs: (H) ord(λ_m) ≥ |T|^{5/6+ε} for the eigenvalue of M(ζ) at a primitive 3^m-th root of unity (an Artin-type order
+ statement in a tower; generic, but unproved), the split/non-split bookkeeping, the case where λ_j ∉ ⟨λ_m⟩, multi-qubit cells.
+ Next: (1) test (H) and the |T|^{5/6} bound numerically for m = 3, 4, 5 (fields F_{2^{18}}, F_{2^{54}}: m = 4 already large; m ≤ 4 only);
+ (2) look for a circuit family where λ(ζ) is explicit enough to prove (H) (e.g. τ(y) chosen so λ is a Gauss-period / norm-generator).
