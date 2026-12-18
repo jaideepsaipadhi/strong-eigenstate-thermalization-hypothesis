@@ -5515,3 +5515,14 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  DIFFERENT. The idempotent ω-power still runs the full Frobenius cycles of the roots of y²τ, which change with m. Killed as stated
  (stability of values); ranks/certificates still pass. Records: the global dependence is through the root structure of y²τ, not through the
  window ends specifically.
+§139.110 Why every route hits "global in A": a structural explanation (meta)
+ Thermality needs J → ∞ pairwise anticommuting copies, i.e. control of c(·) along an infinite progression. Any progression's differences form an
+ infinite set of words; linear certificates arise only through idempotents e = P_b^ω (the repetition criterion) — and conversely if λP_b^k x = 1
+ for all k then P_b^k x stays in an affine set, forcing control of the recurrent (Fitting) part of P_b. The recurrent part of any word operator
+ lives on the Frobenius-periodic part of W (log forms at roots of y²τ, K = inverse Frobenius on residues). Hence: ANY certificate for unbounded J
+ must evaluate functionals on the Frobenius-recurrent part — information about the Galois orbits of the roots of y²τ. Local (boundary y = 0, ∞)
+ data alone can only see trace-type layers ((x−1)-layers), which is exactly what the uniserial 2-power idea exploited (§139.99).
+ Consequence: an unconditional C8 for an explicit infinite family needs EITHER (α) an infinite family where all Frobenius layers are trace-type
+ (2-power factor degrees — existence = Hansen–Mullen-type open problem), OR (β) a normal-element/equidistribution theorem for the explicit
+ low-degree functionals relative to the roots of y²τ. Both are number theory beyond the current toolkit. The natural deliverable is a theorem
+ conditional on (α) [with the local 2-power argument completed] — tasks (1), (2) of §139.101.
