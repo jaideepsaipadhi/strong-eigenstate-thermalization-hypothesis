@@ -5025,3 +5025,11 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  Correction to §139.53: the pushed subspace is NOT literally member-independent — pushing uses K (A-dependent) and c0 contains a·v2
  (degree 2deg A); only its DIMENSION (6, 12, 19 at W = 1, 2, 3) agrees across members. A uniform description must be in pre-push
  coordinates (c1, c0) or via R_v. Not proved.
+§139.55 (P1_W) via §136.3 residues: reduces to the boundary deep-coefficient problem again (no closure)
+ §136.3: c_v(m) = Res_{y=∞}(θ^m h dy/y) + A_v + m·B_v, h = (c0 + c1θ)/τ. At y = ∞ the small branch (θ ~ 1/τ) contributes 0 for large m
+ (h has a bounded pole); the big branch Θ_∞ ~ τ (pole order 2deg A) gives a DEEP coefficient of Θ_∞^m·h — the mirror image at ∞ of the
+ §137 boundary series at 0. So for short strings, (P1_W) ⟺ the deep-coefficient sequence m ↦ Res_∞(Θ_∞^m h) along pump m together with
+ the two bits (A_v, B_v) detects every non-chain short string. This is the same obstruction met in §137–139.1 (pump reads deep
+ coefficients of a bounded-degree series); the short-string restriction bounds h's degree but not the depth. No new leverage found here.
+ Net state of C8 after §139: proved for every member — observability, (P2), diagonal splitting, E = W², T0+T1 invertible, Z exact,
+ certificate logic (§139.54). Open — (P1_W) (equivalently the pump-vs-all-word gap on short-string states). Certified per member: (P1) on 4.
