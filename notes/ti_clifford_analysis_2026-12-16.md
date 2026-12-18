@@ -5080,3 +5080,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  — the K/L block form gives Q_{sx} = E0 T_x (P_s E0) and P_sE0 has image outside F in general, so no clean recursion in s on F.
  Status: (M) [hence C8] holds exactly on the 3 tested members via §139.56; uniform proof open. The cleanest remaining formulation:
    for the finite monoid S = ⟨T0, T1⟩ on E and λ with λT0 = λ:  span{λ∘e : e ∈ E(S)} ⊇ λ·S  modulo Z^⊥.
+§139.61 Low-rank idempotents suffice
+ Idempotents e_w (|w| ≤ 7), grouped by rank; cumulative span of λ∘e:
+   {0,2,8}:      rank ≤ 1: 15/20, ≤ 2: 19/20, ≤ 3: 20/20.
+   {0,2,8,14}:   rank ≤ 1: 8/32, ≤ 2: 11/32, ≤ 3: 29/32, ≤ 4: 32/32.
+ Many short words have NILPOTENT P_w (rank-0 idempotent): 24 resp. 26 words — e.g. those mixing T0, T1 so that the K/L collapses chain.
+ Structure: a rank-1 idempotent is e = u ⊗ φ (φ(u) = 1, u = a unit-eigen fixed vector of P_w, φ the left one); its readout is λ(u)·φ.
+ So the rank-1 contribution is span{φ_w : P_w^ω rank 1, λ(u_w) = 1} — the LEFT fixed functionals of "rank-one-recurrent" words.
+ This is a concrete, uniform-looking object: words whose operator has a 1-dim recurrent part. Next: characterize rank-1-recurrent words
+ via the K/L block form (the recurrent part of a word lives where all its K-steps act bijectively and L-steps have collapsed to constants)
+ and compute their φ_w explicitly; then show {φ_w} plus a few rank-2/3 terms span. Uniform proof still open.
