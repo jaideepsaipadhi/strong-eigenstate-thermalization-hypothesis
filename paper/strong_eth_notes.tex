@@ -5,6 +5,7 @@
 \usepackage{braket}
 
 \newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Main Theorem}
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
@@ -23,19 +24,26 @@
 \author{Jaideep Sai Padhi}
 \address{Purdue University}
 \email{jpadhi@purdue.edu}
+\author{Prince Anand}
 \date{December 2026}
 
 \begin{document}
 
 \begin{abstract}
-We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). First, for the self-dual kicked Ising chain we construct, at every value of the longitudinal field, an exact product-of-dimers eigenvector of the two-step Floquet operator; it shows that the literal strong ETH fails for this model at every field and that the trace is never the unique invariant state. Second, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we explain why no translation-invariant Clifford circuit on qubits can have arbitrarily large anticommuting cliques for every Pauli string. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
+We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is a disproof of strong ETH for the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. Second, for translation-invariant Clifford circuits we record two general tools, the pinching identity and an anticommuting-clique bound, and we show that a single commuting sub-orbit already rules out the clique mechanism for every Pauli string. Third, for an explicit family of Cartier-type descent operators that governs commutation of such circuits on rings with $2^a$ cells we prove a closed formula for the relevant Fitting projection, an exact readout identity, and a collapse lemma for readouts at special times, and we establish the unipotent structure of the family's $2$-power members. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
 \end{abstract}
 
 \maketitle
 
 \section{Introduction}
 
-Let $U$ be a unitary on a finite chain of qubits and let $O$ be a local observable. The strong eigenstate thermalization hypothesis asks that every eigenvector $\psi$ of $U$, in every eigenbasis, satisfy $\braket{\psi|O|\psi}\approx\tau(O)$, where $\tau$ is the normalized trace, with an error that tends to zero as the chain grows. For natural translation-invariant models this is open. Unconditional results are known only for circuits whose gates depend on the system size (Tsuji's Singer-cycle circuits) or that are not translation-invariant.
+Let $U$ be a unitary on a finite chain of qubits and let $O$ be a local observable. The strong eigenstate thermalization hypothesis asks that every eigenvector $\psi$ of $U$, in every eigenbasis, satisfy $\braket{\psi|O|\psi}\approx\tau(O)$, where $\tau$ is the normalized trace, with an error that tends to zero as the chain grows. For natural translation-invariant models this is open. Unconditional results are known only for circuits whose gates depend on the system size, such as Tsuji's Singer-cycle circuits \cite{Tsuji}, or that are not translation-invariant.
+
+Our main result is negative. The self-dual kicked Ising chain is a standard example of a maximally chaotic local circuit, and it is widely expected to satisfy strong ETH. We show that it does not.
+
+\begin{theorem*}[Theorem~\ref{thm:scar} and Corollary~\ref{cor:scar}]
+For every longitudinal field $h$ and every even ring length $L\ge4$, the self-dual kicked Ising Floquet operator $U_h$ has an eigenvector $\varphi$, also an eigenvector of the translation, with $|\braket{\varphi|X_0X_1|\varphi}|\ge\frac12|\cos2h|$ or $|\braket{\varphi|X_0Y_1|\varphi}|\ge\frac14|\sin2h|$. Since $\max(\frac12|\cos2h|,\frac14|\sin2h|)\ge1/(2\sqrt5)$, strong ETH fails at every $h$.
+\end{theorem*}
 
 These notes are organized as follows. Section~\ref{sec:tools} records two elementary identities that underlie every operator-norm argument we know. Section~\ref{sec:scar} treats the self-dual kicked Ising chain and proves that strong ETH fails there at every field. Section~\ref{sec:clifford} turns to translation-invariant Clifford circuits and explains the obstruction on rings with $2^a$ cells. Section~\ref{sec:family} contains the algebra of an explicit family of descent operators. Section~\ref{sec:tower} proves the conditional theorem on rings of size $3^m$. We state clearly which statements are proved in full and which depend on hypotheses or on computations recorded in our repository.
 
@@ -65,7 +73,7 @@ For real $c$, $(\sum c_jQ_j)^2=\sum c_j^2$ because the cross terms $c_jc_k\{Q_j,
 
 Combining \eqref{eq:twist} with Lemma~\ref{lem:clique}: if a Pauli string $P$ has $m$ evolved copies $U^{-t_j}PU^{t_j}$ that pairwise anticommute, then every matrix element satisfies $|\braket{\psi_m|P|\psi_n}|\le\sqrt{2/m}$.
 
-\section{The self-dual kicked Ising chain}\label{sec:scar}
+\section{Strong ETH fails for the self-dual kicked Ising chain}\label{sec:scar}
 
 Put $k:=e^{-i\frac\pi4X}$, $F:=e^{-ihZ}$, $D:=e^{-i\frac\pi4Z\otimes Z}$, and let $\ket-$ satisfy $X\ket-=-\ket-$. On a ring $\Z/L$ with $L$ even the Floquet operator is
 \[
@@ -90,7 +98,7 @@ All $D$'s and $F$'s commute. Acting on $\Psi_{\rm e}(u,v)$, the factors $D_{2m,2
 \end{proof}
 
 \begin{theorem}\label{thm:scar}
-Let $\Psi_h:=\Psi_{\rm e}(\ket-,F^{*}\ket-)$. For every $h\in\mathbb R$ and every even $L\ge2$, $U_h\Psi_h$ is a phase times $\Psi_{\rm o}(F^{*}\ket-,\ket-)$, and $U_h^2\Psi_h=c\Psi_h$ with $|c|=1$.
+Let $\Psi_h:=\Psi_{\rm e}(\ket-,F^{*}\ket-)$. For every $h\in\mathbb R$ and every even $L\ge4$, $U_h\Psi_h$ is a phase times $\Psi_{\rm o}(F^{*}\ket-,\ket-)$, and $U_h^2\Psi_h=c\Psi_h$ with $|c|=1$.
 \end{theorem}
 
 \begin{proof}
@@ -139,19 +147,27 @@ Suppose that for some $p\ge1$ the evolved copies $M^{pk}v$, $k\in\Z$, of a nonze
 If $\{M^{t_i}v\}$ pairwise anticommute then $c_v(t_j-t_i)=1$ for $i\ne j$, so no two $t_i$ are congruent modulo $p$.
 \end{proof}
 
-The no-go theorem for rings with $2^a$ cells, recorded in our repository, asserts that every translation-invariant Clifford circuit on qubits has such a pair $(v,p)$ with $p$ a power of two, and that on rings with $2^a$ cells some eigenvector then has $\braket{P_{v'}}\ge1/p$ for a doubled local string $v'$. Its ingredients are a Cartier criterion for the vanishing of $c_v(pk)$, a Chevalley--Warning argument producing a local $v$, the stabilizer bound (Lemma~\ref{lem:stab}), and a doubling lemma that removes sign obstructions. We state the consequence that is relevant here; a complete written proof of the Cartier and Chevalley--Warning steps is deferred to a later version of these notes.
+For every translation-invariant Clifford circuit on qubits that we have examined, a pair $(v,p)$ as in Corollary~\ref{cor:nocliques} exists with $p$ a power of two. A general argument, based on a Cartier criterion for the vanishing of $c_v(pk)$ and a Chevalley--Warning count, is sketched in our working notes; since it has not yet been written in a form we are willing to certify, we state its conclusion as a hypothesis.
 
-\begin{theorem}[no uniform cliques; proof of the existence step deferred]\label{thm:nogo}
-For every translation-invariant Clifford circuit on qubits there is a local Pauli string whose evolved copies have bounded anticommuting cliques. Consequently no such circuit satisfies the hypothesis of the clique criterion for every Pauli string, and none is uniquely ergodic on the infinite chain.
+\begin{hypothesis}[commuting sub-orbit]\label{hyp:CW}
+The circuit admits a nonzero local $v$ and a $p\ge1$ with $c_v(pk)=0$ for all $k\in\Z$.
+\end{hypothesis}
+
+\begin{theorem}\label{thm:nogo}
+Under Hypothesis~\ref{hyp:CW}, the evolved copies of $P_v$ have anticommuting cliques of size at most $p$. In particular the clique mechanism of Section~\ref{sec:tools} cannot give strong ETH for every Pauli string of such a circuit.
 \end{theorem}
 
-\begin{proof}[Proof of the consequence]
-Given the pair $(v,p)$ from the existence step, Corollary~\ref{cor:nocliques} bounds the cliques of $P_v$ by $p$. On the infinite chain the evolved copies $M^{pk}v$ generate an abelian algebra; the doubling of $v$ makes the generated group avoid $-I$, so the argument of Lemma~\ref{lem:stab}, applied to the Ces\`aro averages, produces an invariant state with $\omega(P_{v'})\ge1/p$, which is not the trace.
+\begin{proof}
+This is Corollary~\ref{cor:nocliques}.
 \end{proof}
+
+\begin{remark}
+On rings with $2^a$ cells the same input, combined with Lemma~\ref{lem:stab} and a doubling $v'=(1+y^s)v$ with $p\mid s$ that removes the sign obstruction, is expected to give eigenvectors with $\braket{P_{v'}}\ge1/p$, and on the infinite chain a non-tracial invariant state. We do not use these statements here.
+\end{remark}
 
 \section{An explicit family of descent operators}\label{sec:family}
 
-On rings with $2^a$ cells, commutation of a translation-invariant Clifford circuit is governed by the digits of the time $t$ in base two, and each digit acts through a Cartier-type operator. For the circuits with trace $\tau=A(y^2)+y+y^{-2}$, where $A\in\F_2[z]$ with $A(0)=1$ and $d:=\deg A$, this reduces to the following algebra.
+On rings with $2^a$ cells, commutation of a translation-invariant Clifford circuit is governed by the digits of the time $t$ in base two, and each digit acts through a Cartier-type operator. For the circuits with trace $\tau=A(y^2)+y+y^{-2}$, where $A\in\F_2[z]$ with $A(0)=1$ and $d:=\deg A$, this leads to the operators below. We do not reprove that reduction here; every statement in this section is a statement about these operators alone.
 
 \begin{definition}
 Let $W$ be the $\F_2$-span of $y^{-2},\dots,y^{2d}$ and let $\Lambda$ be the Cartier operator $\Lambda(\sum f_ky^k)=\sum f_{2k}y^k$. Put
@@ -237,7 +253,11 @@ on $\F_2\times W$.
 \end{proposition}
 
 \begin{proof}
-$T_0^N(f,g)=(c\cdot1,x)$ and $T_1(c\cdot1,x)=(c\kappa_1+Lx,\,Lx)$. Applying $T_0^N$ again gives first coordinate $a_0(c\kappa_1+Lx)\cdot1=(c+x_0)\cdot1$ and second coordinate $\Gamma_N(c\kappa_1+Lx)+K^NLx$. The identity $\Gamma_NL+K^NL=\Gamma_{N+1}=K\Gamma_N+L^{N+1}=K\Gamma_N+\pi$ turns this into $c\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1$. The readout $\lambda$ reads $a_0$ of the first block, which is $c$, and taking Fitting parts commutes with this change of coordinates.
+Put $G:=T_1T_0^N$ and $G':=T_0^NT_1$, and let $\omega$ be a common multiple of the periods of $G$ and $G'$ on their recurrent parts, larger than their nilpotency indices, so that $G^\omega=e_N$. Then $\lambda e_N=\lambda T_1(G')^{\omega-1}T_0^N$. Now $T_0^N(f,g)=(c\cdot1,x)$, and the image of $T_0^N$ consists of vectors of this shape. On such vectors $T_1(c\cdot1,x)=(c\kappa_1+Lx,\,Lx)$, so $\lambda T_1(c\cdot1,x)=c+x_0$, and
+\[
+G'(c\cdot1,x)=\big((c+x_0)\cdot1,\ \Gamma_N(c\kappa_1+Lx)+K^NLx\big).
+\]
+The identity $\Gamma_NL+K^NL=\Gamma_{N+1}=K\Gamma_N+L^{N+1}=K\Gamma_N+\pi$ turns the second coordinate into $c\Gamma_N\kappa_1+K\Gamma_Nx+x_0\cdot1$. Hence $G'$ acts on these vectors as $\Phi_N$, the readout $\lambda T_1$ is the first coordinate of $\Phi_N$, and $\lambda e_N(f,g)$ is the first coordinate of $\Phi_N^{\omega}(c,x)$, which is the Fitting image of $(c,x)$.
 \end{proof}
 
 \begin{theorem}[collapse at $N\equiv-1$]\label{thm:collapse}
@@ -269,7 +289,7 @@ Suppose $\deg A=2^{m-1}$ and $P=(y^2+y+1)Q$ with $Q$ irreducible of degree $2^m$
 \end{theorem}
 
 \begin{proof}
-Log forms $h\,dy/(y\tau)$ are determined by their residues, which form a function $c$ on the roots of $P$ together with one coordinate for $\{0,\infty\}$; the Cartier operator acts by $(Kc)(r)=c(r^{1/2})$. The Frobenius orbits on roots have lengths $2$ and $2^m$, so $R=2^m$ and $(K+I)^R=K^R+I=0$.
+Since $P'=y^2$ and $P(0)=1$, the polynomial $P$ is squarefree of degree $2d+2$. For $h\in W$ the form $h\,dy/(y\tau)=hy\,dy/P$ has at most simple poles, located at the roots of $P$ and at $0$ and $\infty$; comparing dimensions ($\dim W=2d+3=(2d+4)-1$) shows that $W\,dy/(y\tau)$ is exactly the space of such logarithmic forms, and a form is determined by its residues. Write $c(r)$ for the residue at a root $r$; because the form is defined over $\F_2$, $c(r^2)=c(r)^2$. The Cartier operator fixes $dy/(y-r)$ and is $\frac12$-semilinear, so $(Kc)(r)=c(r)^{1/2}=c(r^{1/2})$. The Frobenius orbits on roots have lengths $2$ and $2^m$, so $R=2^m$ and $(K+I)^R=K^R+I=0$.
 
 If $T_0(f,g)=(f,g)$ then $\Lambda f=f$, which forces $f=c\cdot1$, because $f_k=f_{2k}=f_{4k}=\cdots$ vanishes for $k\ne0$; and then $Kg+g=c\cdot1$. Suppose $c=1$. Then $\sigma:=\sum_{i<R}K^i1=(K+I)^{R-1}1=(K+I)^Rg=0$. In residues, the form $1\cdot dy/(y\tau)=y\,dy/P$ has residue $r/P'(r)=1/r$ at each root, since $P'=y^2$, and no residue at $0$ or $\infty$. So $\sigma$ has residue $\sum_{i<R}r^{-2^i}=(R/n_F)\Tr(1/r)$ on the roots of each factor $F$ of degree $n_F$. For the quadratic factor the multiplicity $R/2$ is even, giving $0$. For $Q$ it is $\Tr(1/r)=Q_1/Q_0=Q_1$, and $P_1=0$ together with $P_1=Q_1+Q_0=Q_1+1$ gives $Q_1=1$. Hence $\sigma\ne0$, a contradiction, so $c=0$ and the fixed vectors are $Y(h)$ with $Kh=h$. These lie in $F$ because $E_0Y(h)=Y(h)$.
 
@@ -299,7 +319,7 @@ Under Hypothesis~\ref{hyp:H}, for every local Pauli string whose top-level coeff
 \end{theorem}
 
 \begin{proof}
-By Lemma~\ref{lem:pinch} and the theta bound for Cayley graphs, together with Hoffman's bound, it suffices to show that $\max_k|F(k)|=o(P)$, where $P$ is the period of the orbit and $F(k)=\sum_{n\in\Z/P}(-1)^{c(n)}e(kn/P)$. The factor $\zeta^{bn}$ has period dividing $L$ and the level $j=0$ contributes a sign of period at most $3$; splitting $n$ by residues modulo these periods changes the bound only by a factor $O(L)$. Write $x=\mu_m^n$. Since $T'$ is cyclic and $\mu_j\in\langle\mu_m\rangle\cap T'_j$, each lower-level eigenvalue is a power of the norm $N_j(x)$, where $N_j:T'\to T'_j$ is the norm map, which on the cyclic group $T'$ is the power map onto $T'_j$. Hence $(-1)^{c(n)}e(kn/P)$ is, up to the bounded-period factors, of the form $\chi(x)\,\psi(\Tr(a_mx+b_mx^{-1}))\,G(N_{m-1}x)$, with $\chi$ a multiplicative character and $G$ a function on $T'_{m-1}$ of modulus at most $1$. Group the sum over $x\in T'$ by the value $y=N_{m-1}x$. Each group is a sum of $\chi(x)\psi(\Tr(a_mx+b_mx^{-1}))$ over a coset of $\ker N_{m-1}$; expanding the indicator of the coset in multiplicative characters and applying Weil's bound to each twisted Kloosterman sum on the torus gives a bound $C|T'|^{1/2}$ per group. There are $|T'_{m-1}|\asymp|T'|^{1/3}$ groups, so the sum over $T'$ is $O(|T'|^{5/6})$. Restricting from $T'$ to the subgroup $\langle\mu_m\rangle$ of index $\iota$ costs a factor at most $\iota$ by the same character expansion. Hence $|F(k)|=O(L\,\iota\,|T'|^{5/6})$ while $P\ge\operatorname{ord}(\mu_m)=|T'|/\iota$. Hypothesis~\ref{hyp:H} gives $\iota\le|T'|^{1/6-\varepsilon}$, and since $L=O(\log|T'|)$ this is $o(P)$.
+By Lemma~\ref{lem:pinch}, the Lovász-theta bound $\|\bar P\|\le\sqrt{\vartheta(G)/\mathcal P}$ for the anticommutation graph $G$ of the orbit \cite{XSW}, and Hoffman's bound for $\vartheta$ of a Cayley graph \cite{Lovasz}, it suffices to show that $\max_k|F(k)|=o(\mathcal P)$, where $\mathcal P$ is the period of the orbit and $F(k)=\sum_{n\in\Z/\mathcal P}(-1)^{c(n)}e(kn/\mathcal P)$. The factor $\zeta^{bn}$ has period dividing $L$ and the level $j=0$ contributes a sign of period at most $3$; splitting $n$ by residues modulo these periods changes the bound only by a factor $O(L)$. Write $x=\mu_m^n$. Since $T'$ is cyclic and $\mu_j\in\langle\mu_m\rangle\cap T'_j$, each lower-level eigenvalue is a power of the norm $N_j(x)$, where $N_j:T'\to T'_j$ is the norm map, which on the cyclic group $T'$ is the power map onto $T'_j$. Hence $(-1)^{c(n)}e(kn/\mathcal P)$ is, up to the bounded-period factors, of the form $\chi(x)\,\psi(\Tr(a_mx+b_mx^{-1}))\,G(N_{m-1}x)$, with $\chi$ a multiplicative character and $G$ a function on $T'_{m-1}$ of modulus at most $1$. Group the sum over $x\in T'$ by the value $y=N_{m-1}x$. Each group is a sum of $\chi(x)\psi(\Tr(a_mx+b_mx^{-1}))$ over a coset of $\ker N_{m-1}$; expanding the indicator of the coset in multiplicative characters and applying Weil's bound to each twisted Kloosterman sum on the torus gives a bound $C|T'|^{1/2}$ per group. There are $|T'_{m-1}|\asymp|T'|^{1/3}$ groups, so the sum over $T'$ is $O(|T'|^{5/6})$. Restricting from $T'$ to the subgroup $\langle\mu_m\rangle$ of index $\iota$ costs a factor at most $\iota$ by the same character expansion. Hence $|F(k)|=O(L\,\iota\,|T'|^{5/6})$ while $\mathcal P\ge\operatorname{ord}(\mu_m)=|T'|/\iota$. Hypothesis~\ref{hyp:H} gives $\iota\le|T'|^{1/6-\varepsilon}$, and since $L=O(\log|T'|)$ this is $o(\mathcal P)$.
 \end{proof}
 
 \begin{remark}
@@ -310,11 +330,13 @@ In all cases we computed ($m=2,3$ and several circuits) the index $[T':\langle\m
 The proofs in this paper were developed with Claude (Anthropic), a large language model; the key ideas came mainly from the model. The text was drafted by the model and then revised by the author. The author has checked every argument and can explain each of them.
 
 \begin{thebibliography}{9}
-\bibitem{Tsuji} K.~Tsuji, Strong eigenstate thermalization in Clifford circuits with Singer cycles, arXiv:2611.22391 (2026).
+\bibitem{Tsuji} N.~Tsuji, Strong eigenstate thermalization in Singer-cycle Clifford circuits, arXiv:2611.22391 (2026).
+\bibitem{XSW} Z.-P.~Xu, R.~Schwonnek and A.~Winter, Bounding the joint numerical range of Pauli strings by graph parameters, PRX Quantum (2024); arXiv:2308.00753.
+\bibitem{Lovasz} L.~Lov\'asz, On the Shannon capacity of a graph, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
 \bibitem{Weil} A.~Weil, On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. \textbf{34} (1948), 204--207.
 \bibitem{KR} P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribution for the quantization of linear maps of the torus, Duke Math. J. \textbf{103} (2000), 47--77.
 \bibitem{GRS} M.~Z.~Garaev, Z.~Rudnick and I.~E.~Shparlinski, On a family of sparse exponential sums, arXiv:2309.11887 (2023).
-\bibitem{BC} J.~Bourgain and M.-C.~Chang, A Gauss sum estimate in arbitrary finite fields, C. R. Math. Acad. Sci. Paris \textbf{342} (2006), 643--646.
+\bibitem{BC} J.~Bourgain and M.-C.~Chang, A Gauss sum estimate in arbitrary finite fields, C. R. Math. Acad. Sci. Paris \textbf{342} (2006), no.~9, 643--646.
 \end{thebibliography}
 
 \end{document}
