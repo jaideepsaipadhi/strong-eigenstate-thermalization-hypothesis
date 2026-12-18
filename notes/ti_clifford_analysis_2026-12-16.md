@@ -4673,3 +4673,13 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
       on ONE component, the §139.16 setting restricted to words of the form (Σ_{i<a}K^iL^{a−i})K^c.
   (B) the readouts with b < m0 separate ker T0^∞ modulo (y, 0), where the state is determined by f alone (g = Σ K^{−j}L^j f).
  Both are now single-component statements about explicit K/L expressions; (A) is the closest to §139.16 and is next.
+§139.21 (A) in progress: recursion for the readout operators and first relations
+ X_a := Σ_{i<a} K^i L^{a−i} (first comp of T1^a(0,·)) satisfies X_1 = L, X_{a+1} = K X_a + L^{a+1}.
+ H := {h ∈ W : a_0(X_a K^c h) = 0 ∀ a ≥ 1, c ≥ 0}; (A) ⟺ H = ⟨y⟩. H is K-stable.
+ From X_1: a_0(K^c h) = 0 ∀c. From the recursion: a_0(K X_a x) = 0 for x ∈ H (the L^{a+1} term gives a_0(x) = 0).
+ Positive sector S_H = H ∩ {exps ≥ 1} is K-stable (constant term of Kq is q_2 = a_0(Kq) = 0). Relations on S_H:
+   a_0(Kq) = q_2 = 0;   a_0(KLq) = (Lq)_2 = q_4 = 0;   (Kq)_2 = 0 ⇒ q_3 = q_6;
+   a_0(K X_2 q) = a_0(K²Lq) + a_0(KL²q) = [x_8 + A_1x_4 + x_12 + x_6] + x_8 ⇒ q_6 = q_12.
+ So q_3 = q_6 = q_12; each larger a contributes one more L-power. Unlike §139.16, L is not a free operator on H, so the doubling
+ chain q_m = q_{2m} = q_{4m} = … must come from the a-recursion, one step per a. Conjecture (A'): a_0(K X_a ·) ≡ Σ over the
+ binary expansions …, i.e. the X_a-relations generate the same index constraints as the free K/L monoid. Proving (A') completes (A).
