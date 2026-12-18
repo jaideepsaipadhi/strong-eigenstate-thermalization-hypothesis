@@ -4765,3 +4765,17 @@ proved bound 3D + N + 2 = 30 (bound is far from tight; the true order is ~D + sm
  is essential. The single-component K/L lemma (§139.16, proved) remains valid; the decomposition along T0^∞ (§139.20) does not lead
  to a uniform proof. Next route: prove (P1) directly with the full K/L monoid on both components (the §139.16 descent applied to
  the 2×2 block system), not via restricted word families.
+§139.29 Full 2×2 descent attempt in (s, f) coordinates — reaches the same core obstacle
+ With s = f + g:  T0: (s, f) ↦ (K(s + f), L f),   T1: (s, f) ↦ (K f, K f + L(s + f)),   readout a_0(f).  Z = span{(y,0), (y,y)}.
+ N_s := {s : (s,0) ∈ N}, N_f := {f : (0,f) ∈ N}. Facts: K N_s ⊆ N_s (T0), L N_s ⊆ N_f (T1), K N_f ⊆ N_f (T0(0,f) + T1(0,f) = (0, Kf)),
+ a_0 = 0 on N_s, N_f; and T0^m v ∈ (N_s, 0) for m ≥ m0 (the f-component L^m f dies), with
+   T0^m(0, h) = (Ψ_m h, 0),  Ψ_m = Σ_{j<m0} K^{m−j} L^j.
+ So N_s is stable under K and under the MIXED operator s ↦ Ψ_m(L s) = Σ_j K^{m−j} L^{j+1} s, but not visibly under pure L.
+ This is exactly the obstruction of §139.18 (Φ) in different coordinates: the system realizes K freely but L only inside fixed
+ K-weighted sums. The §139.16 descent needs pure L (for the doubling chain q_m = q_{2m}). Core open lemma, now stated cleanly:
+   (Core) A subspace V ⊆ W with K V ⊆ V, a_0|_V = 0, and Σ_{j≥1} K^{c−j} L^j V ⊆ V (for the relevant c) satisfies V ⊆ ⟨y⟩.
+ Since K is invertible on V of finite order, one may replace K^{c−j} by K^{−j} (absorbing K^c), so the hypothesis is
+   Θ V ⊆ V with Θ := Σ_{j≥1} K^{−j} L^j = (1 − K^{−1}L)^{−1} − 1 (formal, L nilpotent on a_0-kernel).
+ Then (1 + Θ) = (1 − K^{−1}L)^{−1} preserves V, hence so does its inverse 1 − K^{−1}L, hence K^{−1}L V ⊆ V, hence L V ⊆ V (K V = V).
+ ⇒ V is K- and L-stable with a_0 = 0 ⇒ V ⊆ ⟨y⟩ by §139.16.  [Needs: L nilpotent on V (true: L^n = a_0(·)·1 = 0 on V) and the
+ K-reweighting step K^{c−j} → K^{−j}, i.e. that the m-dependence can be factored as K^c·Θ — check the exponents.]
