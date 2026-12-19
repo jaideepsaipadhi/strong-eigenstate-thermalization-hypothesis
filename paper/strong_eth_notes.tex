@@ -286,6 +286,16 @@ The eigenvectors of Theorem~\ref{thm:cz} lie in the degenerate eigenspaces of Th
 
 Theorem~\ref{thm:canon} below shows that the violation nevertheless survives in the eigenbasis that the circuit selects when the Ising angle is moved off $\pi/4$.\end{remark}
 
+\begin{theorem}[no local conservation laws on the plane]\label{thm:nointeg}
+Let $J=\pi/4$ and suppose $\cos2b\ne0$, $\sin2b\ne0$ and $\sin2h\ne0$. Then no nonzero traceless operator $Q=\sum_jT^j(q)$ with $q$ of finite support, of any range, satisfies $U_{b,h}^{*}QU_{b,h}=\lambda Q$ for a scalar $\lambda$, on the infinite chain or on any ring of length $L\ge 2W+3$, where $W$ is the range of $q$. In particular no power of $U_{b,h}$ has a nontrivial local translation-invariant conserved quantity.
+\end{theorem}
+
+\begin{proof}
+Conjugating by $F^{\otimes L}$ turns $U_{b,h}=KDF$ into $(FK)^{\otimes L}D$, and a uniform $Z$-rotation brings $FK$ to the normal form $M=e^{-ibX}e^{-ihZ}$, with $n_z(M)=\cos2b$ and $\Delta(M)=2\sin^22b\,\sin2h$. The statement is then the all-range rigidity theorem for $M^{\otimes L}D$ proved in \texttt{notes/all\_gates\_conserved\_charge\_rigidity\_and\_general\_su2\_scars.tex}. That proof works by endpoint rigidity, an exact norm-saturation identity for the top-range part, and an induction on a family of boundary-intertwining equations. We have checked it line by line (\texttt{notes/review\_all\_gates\_rigidity.md}), with one correction: the lemma that $\tau_M(H)=T(H)$ forces $H=0$ when $\cos2b\ne0$. A corrected proof of that lemma runs as follows. Let $r$ be the rightmost site of $H$. The operator $\tau_M(H)$ carries only $I$ or $Z$ at site $r+1$, so $H=R\otimes Z_r+E\otimes I_r$. The $Z_{r+1}$-component of $\tau_M(H)$ is $\sin2b\cdot D^{*}(M^{*}RM\otimes e_r)D$, and that of $T(H)$ is $T(R)\otimes Z_{r+1}$. Taking normalised Hilbert--Schmidt norms gives $\|R\|=|\sin2b|\,\|R\|$, hence $R=0$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:nointeg} covers the explicit example $(b,h)=(0.5,0.6)$ of Theorem~\ref{thm:canon} and every point of the plane in Theorem~\ref{cor:scarb} away from $\cos2b\sin2b\sin2h=0$. So the exact scars there live in circuits that provably have no local conservation laws at any range, which is non-integrability in the sense of Shiraishi. The theorem does not cover the two-step circuit of Theorem~\ref{thm:certified}, where Theorem~\ref{thm:nolcq} gives ranges up to $6$.
+
 \begin{theorem}[the canonical eigenbasis]\label{thm:canon}
 Let $T>0$, $4T>\beta_h^2$ and $\cos h\ne0$, put $c:=(4T-\beta_h^2)/(1+T)^2$, and let $U_\delta$ denote $U_{b,h}$ with Ising angle $\frac\pi4+\delta$, on an even ring with $L\ge4$. There are eigenvectors $\varphi_\delta$ of $U_\delta$, also eigenvectors of the shift and real-analytic in $\delta$ near $0$, with
 \[
