@@ -75,3 +75,10 @@ Remaining base cycles have degree < D and need Riesz (digit) certificates; for K
 Open example: t = sum_{|i|<=3} y^i, gamma = 1 and gamma = y^-1+y: no certificate in bases 4/8/16, directions q<=24;
 no odd-q or 2-adic obstruction; no root of the characteristic polynomial of low degree; Delsarte LP mass grows
 (6.8, 10.9, 14.8 at windows 6, 12, 18), so most likely thermal with a larger certificate.
+
+## Update (hc2.py)
+t = sum_{|i|<=3} y^i: gamma = 1 certified with base 64 along (2,-1); gamma = y^-1+y certified with base 64 along (6,-12).
+So all primitive (t not in F2[y^{+-m}], m>1) irreducible traces with D <= 3 are fully certified.
+Still open at D=3: t = y^-3+1+y^3 = t_KIM(y^3) (decoupled into 3 interleaved KIM chains; cross-copy cycle gamma = y^-1+y),
+and t = y^-3+y^3 (glider, reducible). Both are degenerate classes to be treated separately.
+Observed certificate bases: 4 (KIM), 16, 64 -- the general digit lemma should predict the base from t.
