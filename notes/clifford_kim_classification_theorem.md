@@ -105,3 +105,4 @@ Open cycle t=y^{+-4}+y^{+-3}+y^{+-1}, gamma=y^{+-3}+y^{+-1}: no family with p<=2
 (7.4, 12.9, 17.3 at windows 6, 12, 18). Literature: vdC => intersective (Kamae-Mendes France); converse false (Bourgain);
 Bergelson-Lesigne "Van der Corput sets in Z^d" is the reference for the Z^2 setting. No off-the-shelf theorem for
 automatic sets found.
+- big_search.py: same open cycle, single direction (q<=16), bases 4..64: none.
