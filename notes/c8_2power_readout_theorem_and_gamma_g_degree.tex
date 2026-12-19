@@ -1,0 +1,123 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Fix}{\operatorname{Fix}}
+
+\title{\textbf{C8 2-Power Programme: Exact Readout Vanishing at $N \equiv -2 \pmod R$, Residue-Theorem Top Degree $\deg(\Gamma g) = R - 1$, and Exact Non-Vanishing Criterion for $Y(g)$}}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We advance Open Target~\#1 of \texttt{notes/RESULTS\_COMPILED.md} (\S G) on the C8 2-power subfamily ($\deg A = d = 2^{m-1}$, $R = 2d = 2^m$, $P(y) = y^2\tau(y) = (y^2+y+1)Q(y)$ with $Q$ irreducible of degree $R$, $m \ge 2$):
+\begin{enumerate}
+  \item \textbf{Exact vanishing at $N \equiv -2 \pmod{R}$ (all C8 members):} We prove unconditionally that for every C8 member and every $N \ge m_0$ with $N \equiv -2 \pmod R$, the Fitting readout satisfies $\lambda e_N Y(z) = 0$ identically for all $z \in W$ with $z_0 = z_{-2} = 0$, explaining the exact $0/6$ ($d=8$) and $0/12$ ($d=16$) vanishing observed at $N = R-2, 2R-2$.
+  \item \textbf{Residue-theorem forced top degree of $g$ and $\Gamma g$ (all 2-power members, $m \ge 2$):} Using the residue theorem on $\mathbb{P}^1$ and the universal formula for $\Gamma$, we prove unconditionally that every solution $g \in W$ of $(K+I)g = y$ satisfies $g_{-2} + g_{2d} = 1 \pmod 2$. Consequently, the normalized representative with $g_{-2} = g_0 = 0$ has $g_{2d} = 1$, and $\Gamma g$ is an odd polynomial of \emph{exact} degree
+  \[
+    \deg(\Gamma g) = 2d - 1 = R - 1 \ge 3
+  \]
+  (in particular, $\Gamma g \notin \{0, y\}$ and $Q \nmid \Gamma g$ for every $m \ge 2$).
+  \item \textbf{Exact non-vanishing reduction for $\{a_0 \circ K^{-s} \circ \Gamma g\}_{s=2}^{R-1}$:} By linear independence of Frobenius powers on the irreducible factor $Q$, the vanishing $a_0(K^{-s}\Gamma g) = 0$ for all $s \in \{2,\dots,R-1\}$ forces $c_{\Gamma g}(r) \in \F_4$ at a root $r$ of $Q$; since $\Gamma g \notin \{0, y\}$ by~(2), this reduces non-vanishing to the single algebraic condition $Q \nmid ((\Gamma g)^2 + y\Gamma g + y^2)$.
+  \item \textbf{Exact readout data across $d = 2, 8, 16$:} On all $6/6$ $d=8$ ($R=16$) 2-power members, $N = 25 = 2R - 7$ achieves $\lambda e_N Y(g) = 1$ ($6/6$) and $s \in \{2,3,4,5\}$ achieves $a_0(K^{-s}\Gamma g) = 1$ ($6/6$). On $12$ sampled $d=16$ ($R=32$) 2-power members, $N = 2R-3$ achieves $10/12$ and $N = 2R-8$ achieves $9/12$, while $R-2, 2R-2$ remain $0/12$.
+\end{enumerate}
+\end{abstract}
+
+\section{Exact Vanishing at $N \equiv -2 \pmod R$}
+
+Recall from \S 139.127--128 of \texttt{notes/ti\_clifford\_analysis\_2026-12-16.md} that on $W = \operatorname{span}_{\F_2}\{y^{-2},\dots,y^{2d}\}$, the universal formula for the Fitting block $\Gamma$ off the $y^{-2}$-column is
+\begin{equation}\label{eq:gamma-univ}
+  \Gamma y^k = \sum_{j=1}^{v_2(k)} y^{k + 1 - 2^j} \qquad (k \ge 1;\quad \Gamma y^{-1} = \Gamma y^0 = 0),
+\end{equation}
+and for every $N \ge m_0$ with $L^N = \pi$, the readout $\lambda e_N Y(h)$ equals the $c$-coordinate of the Fitting idempotent of
+\begin{equation}\label{eq:phi-n}
+  \Phi_N(c, x) = \bigl(c + x_0,\; c\,\Gamma_N\kappa_1 + K\Gamma_N x + x_0\cdot\mathbf{1}\bigr),
+  \qquad Y(h) \mapsto (0, K^N h).
+\end{equation}
+
+\begin{theorem}[Exact vanishing at $N \equiv -2 \pmod R$]\label{thm:nm2}
+For every C8 member (with $R = \operatorname{ord}(K|_W)$), every $N \ge m_0$ with $N \equiv -2 \pmod R$, and every $z \in W$ satisfying $z_0 = z_{-2} = 0$, we have $\lambda e_N Y(z) = 0$.
+\end{theorem}
+
+\begin{proof}
+Since $N \equiv -2 \pmod R$, we have $K^{N+1} = K^{-1}$. On the subspace $S := \{(0, x) \in \F_2 \times W : x_0 = x_{-2} = 0\}$, the map~\eqref{eq:phi-n} reduces to $\Phi_N(0, x) = (0, K^{-1}\Gamma x)$ (since $x_0 = x_{-2} = 0$ implies $\Gamma_N x = K^N \Gamma x$, so $K\Gamma_N x = K^{N+1}\Gamma x = K^{-1}\Gamma x$). By~\eqref{eq:gamma-univ}, for any $x \in W$ with $x_{-2} = 0$, the vector $\Gamma x$ is supported exclusively on odd exponents in $[1, 2d-1]$; in particular, $(\Gamma x)_{-1} = (\Gamma x)_{-2} = 0$. As noted in \S 139.131, $a_0 \circ K^{-1} = e_{-1} + e_{-2}$ and $K^{-1}$ preserves the $y^{-2}$-coordinate, so $w := K^{-1}\Gamma x$ satisfies $w_0 = (\Gamma x)_{-1} + (\Gamma x)_{-2} = 0$ and $w_{-2} = (\Gamma x)_{-2} = 0$. Thus $S$ is strictly $\Phi_N$-invariant and carries $c = 0$ identically, yielding $\lambda e_N Y(z) = 0$ for every $(0, z) \in S$.
+\end{proof}
+
+\section{Forced Top Degree of $g$ and $\Gamma g$ on All 2-Power Members}
+
+Now restrict to the 2-power subfamily: $m \ge 2$, $d = 2^{m-1}$, $R = 2d = 2^m$, and $P(y) = y^2\tau(y) = (y^2 + y + 1)Q(y)$ with $Q \in \F_2[y]$ irreducible of degree $R$.
+
+\begin{theorem}[Residue-sum parity and exact degree of $\Gamma g$]\label{thm:gamma-g-deg}
+For every 2-power member ($m \ge 2$, $R = 2^m$):
+\begin{enumerate}
+  \item Every solution $g \in W$ of $(K + I)g = y$ satisfies $g_{-2} + g_{2d} = 1 \pmod 2$.
+  \item After normalizing $g$ by adding multiples of $\tau + y, h_q \in \Fix(K)$ so that $g_{-2} = g_0 = 0$, we have $g_{2d} = 1$, and $\Gamma g$ is an odd polynomial of \emph{exact} degree
+  \[
+    \deg(\Gamma g) = 2d - 1 = R - 1 \ge 3.
+  \]
+  In particular, $\Gamma g \notin \{0, y\}$ and $Q \nmid \Gamma g$.
+  \item If $a_0(K^{-s}\Gamma g) = 0$ for all $s \in \{2,\dots,R-1\}$ (note $s = 0, 1$ always vanish by~\eqref{eq:gamma-univ} and $a_0\circ K^{-1} = e_{-1}+e_{-2}$), then the residue $c_{\Gamma g}(r) = (\Gamma g)(r)/r$ at a root $r$ of $Q$ lies in $\F_4$, and hence $Q \mid \bigl((\Gamma g)^2 + y\,\Gamma g + y^2\bigr)$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} Consider the logarithmic differential $\eta_g = g(y)\,\frac{dy}{y\tau} = g(y)\,y\,\frac{dy}{P(y)}$ on $\mathbb{P}^1_{\overline{\F}_2}$. Since $P$ is monic of degree $2d+2$ with $P(0) = 1$, its residues at $0$ and $\infty$ are $\operatorname{Res}_0(\eta_g) = g_{-2}$ and $\operatorname{Res}_\infty(\eta_g) = g_{2d}$. At the finite roots of $P$, the equation $(K+I)g = y$ becomes $c_g(r^{1/2}) + c_g(r) = 1$ with Galois equivariance $c_g(r^2) = c_g(r)^2$ (\S 139.134), forcing $c_g(r_i) = \omega^{2^i}$ ($\omega \in \F_4 \setminus \F_2$, $\omega + \omega^2 = 1$) on both the orbit of $Q$ (length $R = 2^m$) and the root pair of $y^2 + y + 1$ (length $2$). Since $R/2 = 2^{m-1}$ is even,
+\[
+  \sum_{P(r)=0} c_g(r) = \frac{R}{2}(\omega + \omega^2) + (\omega + \omega^2) = 0 + 1 = 1 \in \F_2.
+\]
+By the residue theorem on $\mathbb{P}^1$, $g_{-2} + g_{2d} = \sum_{P(r)=0} c_g(r) = 1 \pmod 2$.
+
+\emph{(2)} With $g_{-2} = 0$, part~(1) forces $g_{2d} = 1$. In the universal formula~\eqref{eq:gamma-univ} applied to $k \in [-2, 2d]$ with $g_{-2} = g_0 = 0$, every term $y^{k+1-2^j}$ ($j \ge 1$) is odd and satisfies $1 \le k + 1 - 2^j \le 2d - 1$, with equality $k + 1 - 2^j = 2d - 1$ occurring uniquely at $k = 2d, j = 1$. Thus $[y^{2d-1}](\Gamma g) = g_{2d} = 1$, giving $\deg(\Gamma g) = 2d - 1 = R - 1 \ge 3$ (for $m \ge 2$). In particular $\Gamma g \notin \{0, y\}$, and since $0 < \deg(\Gamma g) < R = \deg Q$ with $Q$ irreducible, $Q \nmid \Gamma g$.
+
+\emph{(3)} In residue coordinates, $a_0(K^{-s}\Gamma g) = \Tr_{\F_{2^R}/\F_2}\bigl(r^{-2^s} c_{\Gamma g}(r)\bigr) + \Tr_{\F_4/\F_2}\bigl(\zeta^{-2^s} c_{\Gamma g}(\zeta)\bigr)$ for a root $r$ of $Q$ and root $\zeta$ of $y^2+y+1$ (note $c_{\Gamma g}(0) = c_{\Gamma g}(\infty) = 0$ since $\Gamma g$ has exponents in $[1, 2d-1]$). As $s$ ranges over $\{0,\dots,R-1\}$, the Frobenius conjugates $\{r^{-2^s}\}$ form an $\F_2$-basis of $\F_{2^R}$. If $a_0(K^{-s}\Gamma g) = 0$ for all $s$, then by $\F_2$-linearity $\Tr_{\F_{2^R}/\F_2}(\lambda\, c_{\Gamma g}(r)) = 0$ for all $\lambda \in \ker(\Tr_{\F_{2^R}/\F_4})$ (whose $\F_4$-trace projection vanishes), forcing $c_{\Gamma g}(r) \in \F_4$. Since $c_{\Gamma g}(r) = (\Gamma g)(r)/r \neq 0$ by~(2) and $\Gamma g \neq y$ rules out $c_{\Gamma g}(r) = 1$ (if $(\Gamma g)(r) = r$, then $Q \mid (\Gamma g - y)$ contradicts $\deg(\Gamma g - y) = R-1 < R$), we must have $c_{\Gamma g}(r) \in \F_4 \setminus \F_2$, so $c_{\Gamma g}(r)^2 + c_{\Gamma g}(r) + 1 = 0$, i.e., $Q \mid \bigl((\Gamma g)^2 + y\,\Gamma g + y^2\bigr)$.
+\end{proof}
+
+\section{Exact Computational Verification ($d = 2, 8, 16$)}
+
+\begin{itemize}
+  \item \textbf{$d = 2$ ($R = 4$, $A = [0,1,2]$):} $\supp(\Gamma g) = \{1, 3\}$ ($\deg = 3 = R-1$).
+  \item \textbf{$d = 8$ ($R = 16$, all $6$ 2-power members):} Every member satisfies $\deg(\Gamma g) = 15 = R-1$ and $a_0(K^{-s}\Gamma g) = 1$ for some $s \in \{2,3,4,5\}$ ($6/6$):
+  \begin{center}\small
+  \begin{tabular}{@{}llc@{}}
+  \toprule
+  $A$ support & $\supp(\Gamma g)$ & $a_0(K^{-s}\Gamma g)$, $s=1\dots 8$ \\
+  \midrule
+  $[0,4,8]$ & $[3,5,11,15]$ & $[0,0,0,0,1,1,0,1]$ \\
+  $[0,2,4,5,8]$ & $[1,3,7,13,15]$ & $[0,1,1,1,0,0,0,1]$ \\
+  $[0,1,3,6,8]$ & $[3,9,15]$ & $[0,0,0,0,1,1,0,0]$ \\
+  $[0,1,2,3,5,6,8]$ & $[1,3,7,9,15]$ & $[0,0,0,1,1,1,0,1]$ \\
+  $[0,1,3,4,6,7,8]$ & $[3,5,9,11,13,15]$ & $[0,1,1,0,1,1,1,1]$ \\
+  $[0,2,3,5,6,7,8]$ & $[1,3,5,7,11,15]$ & $[0,1,1,1,0,1,1,0]$ \\
+  \bottomrule
+  \end{tabular}
+  \end{center}
+  Across all $6$ members, $N = 25 = 2R - 7$ gives $\lambda e_N Y(g) = 1$ in $6/6$, and $N = 14, 15, 16, 30, 31$ give $0/6$.
+  \item \textbf{$d = 16$ ($R = 32$, $12$ sampled 2-power members):} $N = 2R-3$ gives $10/12$, $N = 2R-8$ gives $9/12$, and $N = R-2, 2R-2$ give $0/12$ (confirming Theorem~\ref{thm:nm2}).
+\end{itemize}
+
+\begin{remark}[Remaining step for C8 conditional on ($\alpha$)]
+Theorem~\ref{thm:gamma-g-deg} eliminates the possibility $\Gamma g \in \{0, y\}$ unconditionally for all $m \ge 2$ and reduces non-vanishing of $\{a_0 \circ K^{-s} \circ \Gamma g\}_{s=2}^{R-1}$ to ruling out the single algebraic coincidence $Q \mid ((\Gamma g)^2 + y\,\Gamma g + y^2)$ (and then extracting a linearly independent readout row for $Y(g)$ modulo $\langle Y(\tau+y), Y(h_q)\rangle$).
+\end{remark}
+
+\end{document}
