@@ -1,0 +1,237 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{braket}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\title{What thermalizes in the self-dual kicked Ising chain}
+\author{Jaideep Sai Padhi}
+\address{Purdue University}
+\email{jpadhi@purdue.edu}
+\author{Prince Anand}
+\address{Independent researcher}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+The self-dual kicked Ising chain violates strong eigenstate thermalization: at every value of the longitudinal field it has exact eigenvectors in which certain two-site observables are not thermal. We study the opposite question, which local observables are thermal in every eigenvector. We prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector of the Floquet operator and the translation, at every field, with error at most $(L/2)^{-1/2}$ on a ring of $L$ sites. The reason is that their evolved copies along the light cone pairwise anticommute. For the magnetization $Z_0$, whose strong thermalization remains open, we prove three bounds. Every eigenvector, with no symmetry assumed, has $|\langle Z_0\rangle|\le\sqrt{(1+\kappa)/(3+\kappa)}$, where $\kappa=|\cos2h|$. All but a fraction $1/(T\delta^2)$ of the eigenvectors have $|\langle Z_0\rangle|\le\delta$ for $T<L/2$. Every invariant state of the infinite chain has $|\omega(Z_0)|\le\frac12\sqrt{(1+|\sin h|)/(1+3|\sin h|)}$; this equals the sharp constant $\frac12$ at $h=0$ and is smaller elsewhere. The proofs combine operator-norm bounds on time averages with explicit coboundaries and a two-site positivity certificate.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $k=e^{-i\frac\pi4X}$, $F=e^{-ihZ}$ and $D=e^{-i\frac\pi4Z\otimes Z}$. The self-dual kicked Ising chain on a ring $\Z/L$ is the Floquet operator $U_h=\big(\prod_jk_j\big)\big(\prod_jD_{j,j+1}\big)\big(\prod_jF_j\big)$. It is dual-unitary, and its spectral form factor agrees with random-matrix theory \cite{BKP}. Strong eigenstate thermalization nevertheless fails for it. At every field there are exact eigenvectors of $U_h^2$, products of two-site blocks, in which $\braket{X_0X_1}$ or $\braket{X_0Y_1}$ stays bounded away from its infinite-temperature value $0$ \cite{paper1}. Entangled exact eigenvectors also exist \cite{paper4}. It is then natural to ask which local observables are thermal in every eigenvector.
+
+Our first result (Theorem~\ref{thm:all-h-rays}) is that three observables are: $X_0$, $Z_0Z_1$ and $Y_0Y_1$ have expectation at most $(\lfloor(L-2)/2\rfloor+1)^{-1/2}$ in every joint eigenvector of $U_h$ and the translation, at every field. The mechanism is exact: composing one Floquet step with a shift moves these operators along a light cone, and the resulting sequence of operators pairwise anticommutes (Lemma~\ref{lem:edge}). The operator norm of an average of $N$ pairwise anticommuting Hermitian unitaries is $N^{-1/2}$. A pinching identity turns this norm into a bound on every eigenvector.
+
+For the magnetization $Z_0$ no such sequence exists at generic field, and strong thermalization of $Z_0$ is open. We prove three bounds that hold at every field (Section~\ref{sec:mag}). The first, Theorem~\ref{thm:everyeig}, needs no symmetry at all: every eigenvector of $U_h$ has $|\braket{Z_0}|\le\sqrt{(1+\kappa)/(3+\kappa)}\le1/\sqrt2$ with $\kappa=|\cos2h|$. The second, Theorem~\ref{thm:weak}, is a weak form of thermalization with a power-law rate. The third, Theorem~\ref{thm:rank1}, bounds every invariant state of the infinite chain by $\lambda(h)=\frac12\sqrt{(1+|\sin h|)/(1+3|\sin h|)}$. This equals the sharp constant $\frac12$ at $h=0$ (Theorem~\ref{thm:half-bound}) and is smaller for every other field.
+
+\section{Operator-norm tools}
+
+\begin{lemma}[pinching]\label{lem:pinch}
+Let $U$ be a unitary on a finite-dimensional space with $U^T$ a scalar for some $T\ge1$, and let $O$ be Hermitian. Put $\bar O:=T^{-1}\sum_{t<T}U^{-t}OU^{t}$. Then the supremum of $|\braket{\psi|O|\psi}|$ over all unit eigenvectors $\psi$ of $U$ equals $\|\bar O\|$.
+\end{lemma}
+
+\begin{proof}
+If $P_E$ are the spectral projections of $U$, then $\bar O=\sum_EP_EOP_E$, so $\|\bar O\|=\max_E\|P_EOP_E\|$. Each $P_EOP_E$ is Hermitian, so its norm is attained as $\max_{\psi\in E}|\braket{\psi|O|\psi}|$.
+\end{proof}
+
+More simply, for every eigenvector $\psi$ of $U$ and every operator $C$ we have $\braket{\psi|C-U^{*}CU|\psi}=0$, and if $\psi$ is also an eigenvector of the translation $T$, then $\braket{\psi|C-T(C)|\psi}=0$. We use this in the form $\braket{\psi|O|\psi}=\braket{\psi|O+\tau(B)-B|\psi}\le\|O+\tau(B)-B\|$ for any operator $B$, where $\tau=U^{*}(\cdot)U$.
+
+\begin{lemma}[cliques]\label{lem:clique}
+If $Q_1,\dots,Q_m$ are Hermitian unitaries that pairwise anticommute, then $\|\sum_jc_jQ_j\|=\|c\|_2$ for real $c$.
+\end{lemma}
+
+\begin{proof}
+$(\sum c_jQ_j)^2=\sum c_j^2$, because the cross terms $c_jc_k\{Q_j,Q_k\}$ vanish.
+\end{proof}
+
+\section{Light-cone rays}\label{sec:rays}
+
+We work on the quasi-local algebra $\mathcal A$ of the infinite chain with shift $T$ and Floquet automorphism $\tau_h$, given on single sites by
+\begin{equation}\label{eq:tauh}
+\tau_h(X_j)=-Z_{j-1}(\cos2h\,X_j-\sin2h\,Y_j)Z_{j+1},\quad \tau_h(Y_j)=-Z_j,\quad \tau_h(Z_j)=-Z_{j-1}(\sin2h\,X_j+\cos2h\,Y_j)Z_{j+1}.
+\end{equation}
+On a ring it is implemented by $U_h^{*}(\cdot)U_h$.
+
+Call a Pauli operator at a site \emph{in-plane} if it lies in $\{X, Y\}$.
+
+\begin{lemma}[Light-cone edge structure for all $h$]\label{lem:edge}
+Let $h \in \mathbb R$.
+\begin{enumerate}
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(X_0)$ is supported in $[-d, d]$, carries $Z$ at sites $\pm d$, and carries an in-plane Pauli at sites $\pm(d-1)$ (for $d \ge 2$; at site $0$ for $d = 1$).
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(Z_0 Z_1)$ is supported in $[-d, d+1]$, carries $Z$ at sites $-d$ and $d+1$, and carries an in-plane Pauli at sites $-(d-1)$ and $d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), at $d = 1$, \eqref{eq:tauh} gives $\tau_h(X_0) = -Z_{-1}(\cos 2h\, X_0 - \sin 2h\, Y_0) Z_1$, which has $Z$ at $\pm 1$ and in-plane Paulis at $0$. Assume the statement holds for $d \ge 1$, and consider any Pauli branch $P$ of $\tau_h^d(X_0)$ supported in $[-d, d]$ with $Z$ at $d$. Applying \eqref{eq:tauh} site by site, site $d$ maps to $-Z_{d-1}(\sin 2h\, X_d + \cos 2h\, Y_d) Z_{d+1}$. No site strictly to the left of $d$ can reach site $d+1$, so every branch of $\tau_h(P)$ has rightmost site $d+1$ carrying $Z$. At site $d$, the only other possible factor is a $Z_d$ contributed by site $d-1$; since the product of an in-plane Pauli with $I$ or $Z$ is again in-plane (up to a phase), site $d$ carries an in-plane Pauli in every branch. Reflection symmetry gives the left edge $-d-1$ and $-d$.
+
+For (2), at $d = 1$, direct multiplication of \eqref{eq:tauh} gives
+\begin{align*}
+\tau_h(Z_0 Z_1) &= Z_{-1}\bigl(\sin 2h\, X_0 + \cos 2h\, Y_0\bigr) Z_1 \cdot Z_0 \bigl(\sin 2h\, X_1 + \cos 2h\, Y_1\bigr) Z_2 \\
+&= Z_{-1}\bigl(\cos 2h\, X_0 - \sin 2h\, Y_0\bigr)\bigl(\cos 2h\, X_1 - \sin 2h\, Y_1\bigr) Z_2,
+\end{align*}
+which is supported on $[-1, 2]$, carries $Z$ at $-1$ and $2$, and carries in-plane Paulis at $0$ and $1$. The same inductive step as in (1) preserves $Z$ at the outermost sites $-d, d+1$ and in-plane Paulis at $-(d-1), d$ for all $d \ge 1$.
+\end{proof}
+
+\begin{theorem}[All-$h$ Strong ETH for $X_0$, $Z_0 Z_1$, and $Y_0 Y_1$]\label{thm:all-h-rays}
+Let $h \in \mathbb R$ and define the light-cone shift automorphism $S_h := T^{-1} \circ \tau_h$. For each $\sigma \in \{X_0, Z_0 Z_1, Y_0 Y_1\}$, the infinite sequence $\{S_h^k(\sigma)\}_{k \ge 0}$ consists of pairwise-anticommuting Hermitian involutions. Consequently:
+\begin{enumerate}
+\item Every $(T, \tau_h)$-invariant state $\omega$ on $\mathcal A$ satisfies
+\[
+\omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0,
+\]
+and $\omega$ vanishes on the closed linear span of the $(T, \tau_h)$-orbits of $X_0$ and $Z_0 Z_1$.
+\item On every periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+\begin{aligned}
+|\langle \psi_L | X_0 | \psi_L \rangle| &\le \bigl(\lfloor (L-1)/2 \rfloor + 1\bigr)^{-1/2}, \\
+|\langle \psi_L | Z_0 Z_1 | \psi_L \rangle|,\, |\langle \psi_L | Y_0 Y_1 | \psi_L \rangle| &\le \bigl(\lfloor (L-2)/2 \rfloor + 1\bigr)^{-1/2}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $S_h$ is a $*$-automorphism, $\{S_h^k(\sigma), S_h^m(\sigma)\} = S_h^k(\{\sigma, S_h^{m-k}(\sigma)\})$ for $0 \le k < m$, so it suffices to verify $\{\sigma, S_h^d(\sigma)\} = 0$ for all $d \ge 1$.
+
+\emph{Case $\sigma = X_0$.} By Lemma~\ref{lem:edge}(1), $S_h^d(X_0) = T^{-d}\tau_h^d(X_0)$ is supported in $[-2d, 0]$ and carries $Z_0$ at site $0$ in every Pauli branch. Its only overlap with $\supp(X_0) = \{0\}$ is site $0$, where $X_0$ and $Z_0$ anticommute.
+
+\emph{Case $\sigma = Z_0 Z_1$.} By Lemma~\ref{lem:edge}(2), $S_h^d(Z_0 Z_1) = T^{-d}\tau_h^d(Z_0 Z_1)$ is supported in $[-2d, 1]$, carrying $Z$ at site $1$ and an in-plane Pauli at site $0$ in every Pauli branch. Its overlap with $\supp(Z_0 Z_1) = \{0, 1\}$ consists of commuting $Z_1$ with $Z_1$ and anticommuting $Z_0$ with an in-plane Pauli at site $0$; hence every branch anticommutes with $Z_0 Z_1$.
+
+\emph{Case $\sigma = Y_0 Y_1$.} By \eqref{eq:tauh}, $\tau_h(Y_0 Y_1) = (-Z_0)(-Z_1) = Z_0 Z_1$. For $d = 1$, $S_h(Y_0 Y_1) = Z_{-1} Z_0$ overlaps $Y_0 Y_1$ only at site $0$, where $Y_0$ and $Z_0$ anticommute. For $d \ge 2$, $S_h^d(Y_0 Y_1) = T^{-d}\tau_h^{d-1}(Z_0 Z_1)$ is supported in $[-2d+1, 0]$ with $Z_0$ at site $0$ in every branch by Lemma~\ref{lem:edge}(2), again overlapping $Y_0 Y_1$ only at site $0$ and anticommuting.
+
+Since $\omega(S_h^k(\sigma)) = \omega(\sigma)$ for every $(T, \tau_h)$-invariant state $\omega$, we have $|\omega(\sigma)| \le \bigl\|\frac{1}{N}\sum_{k=0}^{N-1} S_h^k(\sigma)\bigr\| = N^{-1/2}$ for all $N \ge 1$, giving (1). On a periodic ring of length $L$, the relative support of $S_h^d(\sigma)$ and $\sigma$ has width $2d + 1$ for $X_0$ and $2d + 2$ for $Z_0 Z_1, Y_0 Y_1$; there is no wrap-around whenever $2(N-1) + 1 \le L$ (resp.\ $2(N-1) + 2 \le L$), yielding $N = \lfloor (L-1)/2 \rfloor + 1$ (resp.\ $\lfloor (L-2)/2 \rfloor + 1$) and proving (2).
+\end{proof}
+
+
+\section{The magnetization}\label{sec:mag}
+
+\begin{theorem}[every eigenvector]\label{thm:everyeig}
+Let $L\ge3$, let $\kappa=|\cos2h|$, and let $\psi$ be any eigenvector of $U_h$ on the ring $\Z/L$. Then
+\[
+|\braket{\psi|Z_0|\psi}|\le\sqrt{\frac{1+\kappa}{3+\kappa}}\ \le\ \frac1{\sqrt2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Take $B=a(Y_0+Z_0)$ with $a=1/(3+\kappa)$. By \eqref{eq:tauh}, $\tau_h(Y_0)=-Z_0$ and $\tau_h(Z_0)=-Z_{-1}(\sin2h\,X_0+\cos2h\,Y_0)Z_1$, so
+\[
+Z_0+\tau_h(B)-B=(1-2a)Z_0-aY_0+a\,\tau_h(Z_0).
+\]
+On each eigenspace of $Z_{-1}Z_1=\varepsilon=\pm1$ this operator acts on site $0$ as $v\cdot\sigma$ with $|v|^2=(1-2a)^2+a^2(1+\varepsilon\cos2h)^2+a^2\sin^22h\le(1-2a)^2+2a^2(1+\kappa)$, and with our choice of $a$ the right side equals $(1+\kappa)/(3+\kappa)$. Hence $\braket{\psi|Z_0|\psi}=\braket{\psi|Z_0+\tau_h(B)-B|\psi}$ is at most $\sqrt{(1+\kappa)/(3+\kappa)}$ in modulus.
+\end{proof}
+
+\begin{theorem}[weak thermalization]\label{thm:weak}
+Let $1\le T<L/2$. For every orthonormal eigenbasis $\{\psi_n\}$ of $U_h$ on the ring $\Z/L$ and every $\delta>0$,
+\[
+2^{-L}\,\#\{n:|\braket{\psi_n|Z_0|\psi_n}|>\delta\}\le\frac1{T\delta^2}.
+\]
+\end{theorem}
+
+\begin{proof}
+Put $A_T:=T^{-1}\sum_{t<T}\tau_h^t(Z_0)$. By the light-cone structure of $\tau_h^t(Z_0)$, which is the analogue for $Z_0$ of Lemma~\ref{lem:edge}(1), every Pauli string in $\tau_h^t(Z_0)$ carries $Z$ at site $t$ and is supported in $[-t,t]$. So for $s<t<L/2$ the product $\tau_h^s(Z_0)\tau_h^t(Z_0)$ carries a single $Z$ at site $t$ and is traceless, and $2^{-L}\Tr A_T^2=1/T$. Since $\braket{\psi_n|Z_0|\psi_n}=\braket{\psi_n|A_T|\psi_n}$ and $\braket{\psi_n|A_T|\psi_n}^2\le\braket{\psi_n|A_T^2|\psi_n}$, summing over $n$ gives $\sum_n\braket{\psi_n|Z_0|\psi_n}^2\le\Tr A_T^2=2^L/T$, and Chebyshev's inequality concludes.
+\end{proof}
+
+\begin{theorem}[Sharp universal TI magnetization bound]\label{thm:half-bound}
+For every $h \in \mathbb R$ and every $(T, \tau_h)$-invariant state $\omega$ on $\mathcal A$,
+\begin{equation}\label{eq:half}
+|\omega(Z_0)| = |\omega(Y_0)| \le \frac{1}{2}.
+\end{equation}
+On any periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+|\langle \psi_L | Z_0 | \psi_L \rangle| = |\langle \psi_L | Y_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{\sqrt{\lfloor (L-2)/2 \rfloor + 1}}.
+\]
+Moreover, the constant $1/2$ is sharp: at $h = 0$, the product state $|\psi_0\rangle = \bigotimes_{m \in \Z} \bigl(|0\rangle_{2m} \otimes |-_y\rangle_{2m+1}\bigr)$ (where $Z|0\rangle = |0\rangle$ and $Y|-_y\rangle = -|-_y\rangle$) satisfies $\tau_0(\omega_{\psi_0}) = \omega_{\psi_0} \circ T$, so $\omega_0 := \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is a $(T, \tau_0)$-invariant state with $\omega_0(Z_0) = -\omega_0(Y_0) = 1/2$.
+\end{theorem}
+
+\begin{proof}
+Since $I \mp Z_0 \ge 0$ and $I \mp Z_1 \ge 0$ commute, their product $(I \mp Z_0)(I \mp Z_1)$ is positive semidefinite; likewise $(I \pm Y_0)(I \pm Y_1) \ge 0$. Adding the two positive operators gives
+\[
+0 \le (I \mp Z_0)(I \mp Z_1) + (I \pm Y_0)(I \pm Y_1) = 2 I \mp (Z_0 + Z_1 - Y_0 - Y_1) + Z_0 Z_1 + Y_0 Y_1.
+\]
+For any $(T, \tau_h)$-invariant state $\omega$, we have $\omega(Z_0) = \omega(Z_1)$ and $\omega(Y_0) = \omega(Y_1) = -\omega(\tau_h(Y_0)) = -\omega(Z_0)$ by \eqref{eq:tauh}. Evaluating $\omega$ on the inequality above gives
+\[
+0 \le 2 \mp 4\omega(Z_0) + \omega(Z_0 Z_1) + \omega(Y_0 Y_1).
+\]
+By Theorem~\ref{thm:all-h-rays}(1), $\omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0$, which yields $|\omega(Z_0)| \le 1/2$. On a periodic ring of length $L \ge 2$, the same identity gives $|\langle \psi_L | Z_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{4}(|\langle Z_0 Z_1 \rangle| + |\langle Y_0 Y_1 \rangle|)$, and Theorem~\ref{thm:all-h-rays}(2) gives the finite-$L$ bound.
+
+For sharpness at $h = 0$, $\omega_{\psi_0}$ is the unique stabilizer state stabilized by $\{Z_{2m}, -Y_{2m+1} : m \in \Z\}$. By \eqref{eq:tauh} at $h=0$, $\tau_0(-Y_{2m+1}) = Z_{2m+1}$ and $\tau_0(Z_{2m}) = -Z_{2m-1} Y_{2m} Z_{2m+1}$; since $Z_{2m\pm 1} = +1$ on $\omega_{\psi_0} \circ T$ and $-Y_{2m} = +1$ on $\omega_{\psi_0} \circ T$, we have $\tau_0(\mathcal{S}_{\psi_0}) = T(\mathcal{S}_{\psi_0})$, hence $\omega_{\psi_0} \circ \tau_0 = \omega_{\psi_0} \circ T$. Since $T^2$ fixes $\omega_{\psi_0}$, the average $\omega_0 = \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is both $T$- and $\tau_0$-invariant, with $\omega_0(Z_0) = \frac{1}{2}(1 + 0) = 1/2$.
+\end{proof}
+
+
+
+The constant $\frac12$ is attained only at $h\in\pi\Z$. For every other field the next theorem improves it, using two exact coboundaries.
+
+\begin{lemma}\label{lem:2site}
+For every $h$,
+\[
+\tau_h(Z_0Y_1)=Z_{-1}(\sin2h\,X_0+\cos2h\,Y_0),\qquad \tau_h(X_0Y_1)=Z_{-1}(\cos2h\,X_0-\sin2h\,Y_0),
+\]
+and the reflections $j\mapsto1-j$ of these identities hold. Consequently, for $h\notin\pi\Z$ and every $(T,\tau_h)$-invariant state $\omega$, and likewise for every joint eigenvector of $U_h$ and $T$ on a ring with $L\ge3$,
+\[
+\sin h\,\omega(Z_0Y_1)-\cos h\,\omega(Z_0X_1)=0,\qquad\omega(X_0Y_1)+\omega(Z_0X_1)=0,
+\]
+together with the reflected relations.
+\end{lemma}
+
+\begin{proof}
+The identities follow from \eqref{eq:tauh}, since the factor $Z_1$ produced by $\tau_h(Z_0)$ or $\tau_h(X_0)$ cancels against $\tau_h(Y_1)=-Z_1$. Applying $\omega$ to the first identity and using translation invariance gives $(1-\cos2h)\omega(Z_0Y_1)=\sin2h\,\omega(Z_0X_1)$; dividing by $2\sin h$ gives the first relation. Writing $\omega(Z_0Y_1)=r\cos h$ and $\omega(Z_0X_1)=r\sin h$, the second identity gives $\omega(X_0Y_1)=r(\cos2h\sin h-\sin2h\cos h)=-r\sin h$.
+\end{proof}
+
+\begin{theorem}[magnetization of invariant states]\label{thm:rank1}
+For every $h$ and every $(T,\tau_h)$-invariant state $\omega$ of the infinite chain,
+\[
+|\omega(Z_0)|\le\lambda(h):=\frac12\sqrt{\frac{1+|\sin h|}{1+3|\sin h|}}.
+\]
+On a ring with $L\ge4$, every joint eigenvector of $U_h$ and $T$ has $|\braket{Z_0}|\le\lambda(h)+(\lfloor(L-2)/2\rfloor+1)^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+For $h\in\pi\Z$ this is Theorem~\ref{thm:half-bound}; let $s=|\sin h|>0$. Put $D=(Y-Z)/\sqrt2$ and $E=(Y+Z)/\sqrt2$, so that $(D,E,X)$ is a rotated Pauli triple, and choose a basis in which it is $(\sigma_z,\sigma_x,\sigma_y)$. Let
+\[
+u=\sqrt{\frac{1+3s}{2(1+s)}},\qquad a=\frac{1+u}2,\qquad c=\frac{1-u}2,\qquad b=\sqrt{2ac},
+\]
+let $\eta=-1$ if $\sin h\cos h\ge0$ and $\eta=+1$ otherwise, and let
+\[
+\phi=a\ket{{+}{+}}+i\eta b\,\tfrac{1}{\sqrt2}\big(\ket{{+}{-}}+\ket{{-}{+}}\big)+c\ket{{-}{-}}.
+\]
+Then $\lambda(h)=1/(2\sqrt2u)$, and the operator $M:=\lambda(h)\big(I-4\ket\phi\bra\phi\big)$ on sites $0,1$ satisfies $M\le\lambda(h)I$. A direct computation of $\braket{\phi|P\otimes Q|\phi}$ for the Pauli operators shows that $M$ is
+\[
+\tfrac14\big(Z_0+Z_1-Y_0-Y_1\big)
+\]
+plus a combination of $X_0$, $X_1$, $Z_0Z_1$, $Y_0Y_1$ and the two symmetric combinations $\sin h(Z_0Y_1+Y_0Z_1)-\cos h(Z_0X_1+X_0Z_1)$ and $(X_0Y_1+Y_0X_1)+(Z_0X_1+X_0Z_1)$. (The point of the choice of $\phi$ is that the coefficients of $X_0X_1$ and of the remaining symmetric direction vanish.) For an invariant state, $\omega(Y_0)=\omega(Y_1)=-\omega(Z_0)$ because $\tau_h(Y_0)=-Z_0$; the terms $X_0$, $X_1$, $Z_0Z_1$, $Y_0Y_1$ vanish by Theorem~\ref{thm:all-h-rays}; and the two symmetric combinations vanish by Lemma~\ref{lem:2site}. Hence $\omega(Z_0)=\omega(M)\le\lambda(h)$. Exchanging $a$ and $c$ changes the sign of the one-site part and gives $-\omega(Z_0)\le\lambda(h)$. On a ring, Lemma~\ref{lem:2site} holds exactly, and the coefficients of the four remaining terms have absolute values summing to at most $1$, so Theorem~\ref{thm:all-h-rays}(2) gives the finite-ring bound.
+\end{proof}
+
+We checked numerically that $M\le\lambda(h)I$ with equality of the top eigenvalue, and that $M-\frac14(Z_0+Z_1-Y_0-Y_1)$ lies in the stated span, at several fields (\texttt{code/robust/rank1\_check.py}).
+
+\section{Open problems}
+
+\emph{Strong thermalization of $Z_0$.} Show that $\braket{\psi|Z_0|\psi}\to0$ for every joint eigenvector, at generic $h$. At generic $h$ the light-cone copies $\tau_h^t(Z_0)$ do not form large anticommuting families: $Z_0$ anticommutes with $\tau_h(Z_0)$, but already $\{Z_0,\tau_h^2(Z_0)\}=2\cos2h\,\tau_h(Z_{-1}Z_1)\neq0$. So the clique method stops at a constant, and a proof needs a genuinely new operator-norm mechanism.
+
+\emph{Which observables thermalize.} Classify the local observables that are thermal in every joint eigenvector. By \cite{paper1,paper4} the answer is a proper subspace, which contains the rays of Theorem~\ref{thm:all-h-rays} and excludes $X_0X_1$ and $X_0Y_1$.
+
+\section*{Code availability}
+The numerical checks are in \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}, directory \texttt{code/robust}.
+
+\section*{Statement on the use of AI}
+The proofs in this paper were developed with Claude (Anthropic), a large language model; the key ideas came mainly from the model. The text was drafted by the model and then revised by the author. The author has checked every argument and can explain each of them.
+
+\begin{thebibliography}{9}
+\bibitem{BKP} B.~Bertini, P.~Kos and T.~Prosen, Exact spectral form factor in a minimal model of many-body quantum chaos, Phys. Rev. Lett. \textbf{121} (2018), 264101.
+\bibitem{paper1} J.~S.~Padhi and P.~Anand, Strong eigenstate thermalization fails in chaotic local circuits, preprint (2026).
+\bibitem{paper4} J.~S.~Padhi and P.~Anand, Entangled exact scars of the self-dual kicked Ising chain, preprint (2026).
+\end{thebibliography}
+\end{document}
