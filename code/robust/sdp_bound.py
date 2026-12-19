@@ -66,6 +66,9 @@ cP=Mre@cp.vec(Re,order='C')-Mim@cp.vec(Im,order='C')
 rhs=Tm@b; e=np.zeros(K); e[keys[()]]=1
 z=np.zeros(K); z[keys[(3,)]]=1
 cons=[cP==lam*e - sgn*z + rhs, Im==-Im.T, cp.bmat([[Re,-Im],[Im,Re]])>>0]
-pr=cp.Problem(cp.Minimize(lam),cons); pr.solve(solver='SCS',eps=1e-7,max_iters=200000)
+pr=cp.Problem(cp.Minimize(lam),cons); pr.solve(solver='SCS',eps=float(__import__('os').environ.get('EPS','1e-7')),max_iters=200000)
 lamh=0.5*np.sqrt((1+abs(np.sin(h)))/(1+3*abs(np.sin(h))))
 print(f"h={h} r={r} (window {w}): sup omega({'+' if sgn>0 else '-'}Z0) <= {lam.value:.4f}   [paper-3 lambda(h)={lamh:.4f}]  status {pr.status}",flush=True)
+np.savez(f"cert_h{h}_r{r}_s{int(sgn)}.npz",b=b.value,lam=lam.value,P=Re.value+1j*Im.value,Tm=Tm,
+         Bstr=np.array(Bstr),keyZ=keys[(3,)],keyI=keys[()],K=K)
+import pickle; pickle.dump(keys,open(f"keys_h{h}_r{r}.pkl","wb"))
