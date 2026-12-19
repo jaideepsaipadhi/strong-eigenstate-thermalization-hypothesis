@@ -63,6 +63,7 @@ Strong thermalization fails for this chain: Section~\ref{sec:scars} gives exact 
 observable & what we prove & where\\ \hline
 $X_0X_1$, $X_0Y_1$ & not thermal, at every $h$ & Theorem~\ref{thm:dimer}\\
 $X_0X_3$ & not thermal, for $h\notin\frac\pi2\Z$ & Corollary~\ref{cor:indep}\\
+$X_0X_1$, $h=\pi/4$ & not thermal (cluster scar) & Proposition~\ref{prop:cluster}\\
 $X_0$, $Z_0Z_1$, $Y_0Y_1$ & thermal, at every $h$, rate $L^{-1/2}$ & Theorem~\ref{thm:rays}\\
 $Z_0$ & $|\braket{Z_0}|\le1/\sqrt2$ in every eigenvector & Theorem~\ref{thm:everyeig}\\
 $Z_0$ & $|\omega(Z_0)|\le\lambda(h)\le\frac12$ for invariant states & Theorem~\ref{thm:rank1}\\
@@ -177,6 +178,16 @@ The value comes from the transfer matrix of $K_h$ and of the tensor after one st
 \end{proof}
 
 There is also an injective scar of bond dimension four at every field, given by explicit $4\times4$ matrices and verified exactly as Laurent polynomial identities in $e^{ih}$; we list it in Appendix~\ref{app:d4}. Finally, the product of singlets on the antipodal pairs $(j,j+L/2)$ is an eigenvector of $U_h$ for every $h$. That eigenvector is maximally entangled across every cut into two halves, and it is locally thermal.
+
+
+\subsection{Stabilizer scars at the Clifford field}
+At $h=\pi/4$ the dimer scar gives $X_0X_1$ the value $\cos2h=0$. A different scar takes over there. Anand \cite{AnandTower} shows that for every Pauli string $P$ the product $P\cdot T^{-2}\tau^2(P)\cdot\tau^2(P)\cdot T^2\tau^2(P)\cdot\tau^4(P)$ is a scalar, and uses this to turn every Pauli string that commutes with all its copies under $T^2$ and $\tau^2$ into an invariant stabilizer state. The simplest case is $P=X_0X_1$.
+
+\begin{proposition}[\cite{AnandTower}]\label{prop:cluster}
+On every even ring with $L\ge4$, the state stabilized by $-X_{2m}X_{2m+1}$ and $-Z_{2m-2}Y_{2m-1}Z_{2m}Z_{2m+1}Y_{2m+2}Z_{2m+3}$, for all $m$, is unique and is invariant under $U_{\pi/4}^2$ up to a phase. In it, $\braket{X_0X_1}=-1$. It is entangled, with bond dimension $2$.
+\end{proposition}
+
+The average of $X_jX_{j+1}$ over the ring is $-\frac12$ in this state and $0$ after one step. So the argument in the proof of Theorem~\ref{thm:dimer} gives, on these rings, a joint eigenvector of $U_{\pi/4}$ and the shift with $|\braket{X_0X_1}|\ge\frac14$. We checked these statements on rings of $8$ sites (\texttt{code/robust/cluster\_scar\_check.py}). The same construction gives an infinite family of such stabilizer scars at $h=\pi/4$ \cite{AnandTower}.
 
 \section{Observables that thermalize at every field}\label{sec:rays}
 
@@ -293,7 +304,7 @@ Q=\frac12\begin{pmatrix}
 \sqrt2&0&e^{4ih}&-e^{-2ih}
 \end{pmatrix}.
 \]
-The factorized tensor built from these matrices satisfies $U_h^2\Psi_{\rm e}(K)=(-1)^{L/2}\Psi_{\rm e}(K)$ for every $h$ and every even $L$. Two applications of Proposition~\ref{prop:mpsstep} return $-VKV^{-1}$ for an explicit unitary $V$, and every entry is a Laurent polynomial in $e^{ih}$ over $\mathbb Q(i,\sqrt2)$; we verified the identities exactly. For $h\notin\frac\pi2\Z$ the transfer matrix is primitive.
+The factorized tensor built from these matrices satisfies $U_h^2\Psi_{\rm e}(K)=(-1)^{L/2}\Psi_{\rm e}(K)$ for every $h$ and every even $L$. Two applications of Proposition~\ref{prop:mpsstep} return $-VKV^{-1}$ for an explicit unitary $V$, and every entry is a Laurent polynomial in $e^{ih}$ over $\mathbb Q(i,\sqrt2)$; we verified the identities exactly. A direct check that $U_h^2$ fixes the state on rings of $4$, $6$ and $8$ sites at $h=0.3$ and $0.9$ is in \texttt{code/robust/scar\_mps\_check.py}. For $h\notin\frac\pi2\Z$ the transfer matrix is primitive.
 
 \section{The two-site certificate}\label{app:rank1}
 Let $s=|\sin h|>0$. Put $D=(Y-Z)/\sqrt2$ and $E=(Y+Z)/\sqrt2$, and use a basis in which $(D,E,X)$ is $(\sigma_z,\sigma_x,\sigma_y)$. Let
@@ -313,5 +324,6 @@ The proofs in this paper were developed with Claude (Anthropic), Neon and Helium
 \bibitem{BKP} B.~Bertini, P.~Kos and T.~Prosen, Exact spectral form factor in a minimal model of many-body quantum chaos, Phys. Rev. Lett. \textbf{121} (2018), 264101.
 \bibitem{classif} J.~S.~Padhi and P.~Anand, Which observables thermalize in the Clifford kicked Ising chain, preprint (2026).
 \bibitem{paperA} J.~S.~Padhi and P.~Anand, Strong eigenstate thermalization fails in chaotic local circuits, preprint (2026).
+\bibitem{AnandTower} P.~Anand, An infinite tower of stabilizer scars at $h=\pi/4$, note in the repository (2026).
 \end{thebibliography}
 \end{document}
