@@ -97,3 +97,11 @@ M^2 acts on R[lambda] by lambda^2, M(y^2) on R[mu] ~ R[lambda^2], and R[lambda] 
 entry supports <= 3 (solution space of N M^2 = M(y^2) N has dimension 10, no unit determinant).
 So exact digit-by-digit factorization fails; the obstruction is precisely the conductor t, which is the factor in
 p_{2m} = t p_m(y^2). Certificates must come from cancellations of the conductor terms across scales -- open.
+
+## Adaptive (level-dependent) Riesz families (adaptive_prover.py, adaptive_search.py)
+Signed 2-adic machine (handles negative coordinates by stopping at carries in {0,-1}); generators B^i h_{i mod p}.
+Regression: KIM gamma=1 (2,1) base 4 True; (1,1) False; gamma=y+1/y (1,1) True.
+Open cycle t=y^{+-4}+y^{+-3}+y^{+-1}, gamma=y^{+-3}+y^{+-1}: no family with p<=2, s<=4, |h| small; LP mass still grows
+(7.4, 12.9, 17.3 at windows 6, 12, 18). Literature: vdC => intersective (Kamae-Mendes France); converse false (Bourgain);
+Bergelson-Lesigne "Van der Corput sets in Z^d" is the reference for the Z^2 setting. No off-the-shelf theorem for
+automatic sets found.
