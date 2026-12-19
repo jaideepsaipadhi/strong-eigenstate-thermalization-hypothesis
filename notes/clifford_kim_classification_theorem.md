@@ -157,3 +157,12 @@ positive-digit sums, which is weaker than the signed Riesz families -- that is w
   <= 5, idempotent powers up to 15. Total: every base cycle of all 51 primitive non-glider traces with D <= 5.
   The diagonal word (1,1) (cliques (2^{mj}-1)(1,1)) is the most common certificate.
 Conjecture (now the only gap on the thermal side): every base cycle of a primitive, irreducible trace admits an idempotent clique.
+
+## Toward the clique conjecture: the diagonal criterion
+- Reading the letter (1,1) N times is the diagonal point (2^N-1, 2^N-1); reading (0,0) is the restriction R. So the diagonal
+  word certifies a base cycle iff value(e_11(z)) = 1 for every z on the R-orbit, where e_11 is the idempotent power of the
+  (1,1)-transition: i.e. d_gamma'(2^N - 1) = 1 for all large N in a fixed residue class, for every gamma' in the R-cycle.
+- Closed form (verified N <= 7 for two traces): p_{2^N - 1} = sum_{k=0}^{N-1} prod_{i=N-k}^{N-1} t(y^{2^i}) ("tail products").
+  Hence d_gamma(2^N - 1) = parity of the number of ways to write 2^N - 1 - g (g in gamma) as sum_{i >= N-k} c_i 2^i with
+  c_i in supp t, summed over k. Divisibility forces k >= N - v_2(1+g) unless g = -1. This is a carry-automaton count; a
+  general proof of the conjecture would show this parity is eventually 1 on a residue class unless an isotropic sublattice exists.
