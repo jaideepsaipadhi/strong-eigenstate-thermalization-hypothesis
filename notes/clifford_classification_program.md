@@ -19,3 +19,10 @@ Data, self-dual KIM at h = pi/4 (cliff_classify.py, subcheck.py, cosets.py, sdp_
   joint eigenvectors |<XX>| = 0.667, 0.268, 0.383 at L=6,8,10 (not decaying). XZ: SDP 0.374 (window 6).
 - XIX: commuting sub-lattice 4Z x 4Z; mass 7.1 -> 8.0 (bounded by 16).
 - Every observed case is consistent with: thermal <=> no commuting sub-lattice.
+
+## Dichotomy test (dichotomy.py, dichotomy.out)
+For all 48 Pauli strings of length <= 3 in the Clifford KIM: exactly one of
+ (A) a base-4 Riesz family {sum eps_i 4^i (q,r)}, depth 4, lies in S_P (directions found: (1,-1),(2,-1),(2,+-2),(4,-4),(8,-4));
+ (B) a commuting sub-lattice exists (2Z x 2Z for XX,XY,XZ,YX,YZ,ZX,ZY; 4Z x 4Z for XIX).
+No string has both or neither (search ranges: directions q<=8, |r|<=8; sub-lattice steps <= 8, checked to depth 80).
+Depth-4 Riesz families are numerical; full proofs need the exact recursion machine (as exact_proof.py for Z0) per case.
