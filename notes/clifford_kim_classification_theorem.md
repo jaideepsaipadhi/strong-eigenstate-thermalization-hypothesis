@@ -120,3 +120,13 @@ automatic sets found.
 - Two-line interleaved Riesz families (generators B^{i} u, B^{i} v alternating, 12 lines, scale patterns up to (4,4)): none.
 Insight: for D >= 4 the certificate must be genuinely two-dimensional, combining lines whose holes have different moduli
 (a CRT-type construction). Designing it is the open step for the general single-qubit classification.
+
+## Why one-dimensional certificates cannot exist for the open cycle (proved argument + data)
+On the line (n,n) the anticommutation set misses every multiple of 5. Any Riesz family along a single line uses signed sums
+of at least 5 generators; by the Davenport constant of Z/5 (any 5 elements of Z/5 have a nonempty zero-sum subsequence),
+some such sum is a multiple of 5 -- a hole. So no lacunary family along (n,n) exists at any base or depth, and likewise along
+every line whose hole set contains a nontrivial subgroup. Fejer kernels fail for the same reason (mass <= 5 on that line).
+Deep checks (depth 400) show apparent avoided sublattices of index 64 at depth 60 were artifacts: S hits (k, a) with
+2^s | a at k = 2^s. The union of lines avoids no sublattice. A certificate must therefore use generators in different
+directions at different scales, chosen so that no signed sum lands in any line's hole subgroup. Period-<=2 direction
+patterns from small sets fail; longer periods / CRT-style choices are the next thing to try.
