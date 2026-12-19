@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 19:08
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023/Debian) (preloaded format=pdflatex 2026.12.3)  18 DEC 2026 19:12
 entering extended mode
 **strong_eth_notes.tex
 (./strong_eth_notes.tex
@@ -464,7 +464,7 @@ Overfull \hbox (23.75548pt too wide) in paragraph at lines 361--362
  []
 
 [12] [13] [14] [15] [16]
-<scar_fig.pdf, id=331, 650.43pt x 245.718pt>
+<scar_fig.pdf, id=333, 650.43pt x 245.718pt>
 File: scar_fig.pdf Graphic file (type pdf)
 <use scar_fig.pdf>
 Package pdftex.def Info: scar_fig.pdf  used on input line 458.
@@ -533,7 +533,7 @@ pdfTeX warning (ext4): destination with the same identifier (name{cite.KR}) has
  been already used, duplicate ignored
 <argument> ...shipout:D \box_use:N \l_shipout_box 
                                                   \__shipout_drop_firstpage_...
-l.800 \end{document}
+l.801 \end{document}
                     ] (./strong_eth_notes.aux)
  ***********
 LaTeX2e <2023-11-01> patch level 1
@@ -547,10 +547,10 @@ Package rerunfilecheck Info: File `strong_eth_notes.out' has not changed.
 (rerunfilecheck)             Checksum: 4B87EB14053ACAF8E9C906A7367AF684;3070.
  ) 
 Here is how much of TeX's memory you used:
- 11494 strings out of 476106
- 173120 string characters out of 5793933
- 1949975 words of memory out of 5000000
- 33061 multiletter control sequences out of 15000+600000
+ 11496 strings out of 476106
+ 173151 string characters out of 5793933
+ 1948975 words of memory out of 5000000
+ 33062 multiletter control sequences out of 15000+600000
  567852 words of font info for 73 fonts, out of 8000000 for 9000
  220 hyphenation exceptions out of 8191
  75i,12n,79p,2185b,648s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -576,10 +576,10 @@ public/amsfonts/cm/cmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /amsfonts/cm/cmtt9.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfon
 ts/symbols/msam10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/amsfont
 s/symbols/msbm10.pfb>
-Output written on strong_eth_notes.pdf (27 pages, 535253 bytes).
+Output written on strong_eth_notes.pdf (27 pages, 536336 bytes).
 PDF statistics:
- 702 PDF objects out of 1000 (max. 8388607)
- 573 compressed objects within 6 object streams
- 146 named destinations out of 1000 (max. 500000)
+ 704 PDF objects out of 1000 (max. 8388607)
+ 575 compressed objects within 6 object streams
+ 147 named destinations out of 1000 (max. 500000)
  126 words of extra memory for PDF output out of 10000 (max. 10000000)
 
