@@ -1,0 +1,268 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes}
+\usepackage{hyperref}
+\usepackage{braket}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\ev}{\mathrm{ev}}
+
+\begin{document}
+
+\title{Which observables thermalize in the Clifford kicked Ising chain}
+\author{Jaideep Sai Padhi}
+\address{Purdue University}
+\email{jpadhi@purdue.edu}
+\author{Prince Anand}
+\address{Independent researcher}
+
+\begin{abstract}
+At the Clifford point, the self-dual kicked Ising chain sends Pauli strings to Pauli strings. We decide, for every Pauli string $P$, whether every state that is invariant under translations and under the dynamics gives $P$ zero expectation. The answer comes from iterating a simple map on two polynomials over $\F_2$ that are attached to $P$. If the iteration reaches zero after $j$ steps, we write down an invariant state with $|\omega(P)|=4^{-j}$. If it does not, the iteration lands on one of three fixed points, $\omega(P)=0$ for every invariant state, and every joint eigenvector on a ring of $L$ sites has $|\braket{P}|=O(L^{-1/4})$. Of the $48$ Pauli strings of length at most three, $40$ thermalize and $8$ do not.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Strong eigenstate thermalization asks that every eigenvector of a chaotic evolution give local observables their thermal value. For a Floquet circuit with no conservation laws the thermal value is the trace. In the infinite chain the question becomes: does every state that is invariant under translations and under one period of the dynamics give the observable zero expectation?
+
+Clifford circuits are the natural place to answer this exactly. They map Pauli strings to Pauli strings, so their action is a $2\times2$ matrix over a ring of Laurent polynomials. We study one such circuit: the self-dual kicked Ising chain at field $h=\pi/4$. Up to a change of basis on each site it is the fractal automaton $Z_r\mapsto X_r$, $X_r\mapsto X_{r-1}Y_rX_{r+1}$ of Zimbor\'as, Farrelly, Farkas and Masanes \cite{ZFFM}, who showed it has no local conserved quantities. One period acts by
+\[
+\tau(X_j)=Z_{j-1}Y_jZ_{j+1},\qquad \tau(Z_j)=-Z_{j-1}X_jZ_{j+1}.
+\]
+
+Our main result says exactly which Pauli strings thermalize. Figure~\ref{fig:sets} shows the two behaviours side by side. For $Z_0$ the copies that anticommute with $Z_0$ are spread over the whole light cone, with no pattern that a sublattice could avoid. For $X_0X_1$ every copy on the sublattice $2\Z\times2\Z$ commutes with $X_0X_1$, and that is enough to build a nonthermal state.
+
+\begin{figure}[h]
+\centering
+\begin{tabular}{cc}
+\input{figZ.tex} & \input{figXX.tex}\\
+\small (a) $P=Z_0$: thermal & \small (b) $P=X_0X_1$: not thermal
+\end{tabular}
+\caption{Black dots mark the shifts $(a,k)$ at which $P$ anticommutes with its copy $T^a\tau^k(P)$, for $1\le k\le12$. Time runs upward. In (a) the red circles mark the first two points $(1,2)$ and $(5,10)$ of an infinite family of copies of $Z_0$ that pairwise anticommute. In (b) the red circles mark the sublattice $2\Z\times2\Z$; no black dot lies on it.}\label{fig:sets}
+\end{figure}
+
+The proof has two halves. To show that $P$ thermalizes we find infinitely many copies of $P$ that pairwise anticommute; then the expectation of $P$ is at most $K^{-1/2}$ for every $K$. To show that $P$ does not thermalize we take copies of $P$ that commute on a sublattice and build a stabilizer state from them. The algebra that makes both halves work is the doubling identity for Chebyshev polynomials over $\F_2$.
+
+Two earlier results fit inside this picture. The case $P=Z_0$ was settled in our earlier notes by an explicit family of anticommuting copies at base-$4$ sums of shifts \cite{AnandNotes}. The same notes show that no Pauli string commutes with all of its copies, so $|\omega(P)|\le1/\sqrt2$ for every $P$. Theorem~\ref{thm:main} sharpens this to the exact dichotomy between $0$ and $4^{-j}$.
+
+\section{Pauli strings as polynomials}
+
+Write a Pauli string, up to sign, by two Laurent polynomials $x(y),z(y)$ over $\F_2$. The polynomial $x$ records the sites with an $X$ factor and $z$ the sites with a $Z$ factor; a $Y$ counts for both. Multiplying Pauli strings adds their polynomials, and translation by one site multiplies both by $y$.
+
+Two Pauli strings with polynomials $u$ and $w$ commute exactly when the constant term of
+\[
+\Lambda(u,w)(y)=u_x(y^{-1})w_z(y)+u_z(y^{-1})w_x(y)
+\]
+is $0$. The same rule with the coefficient of $y^{-a}$ decides whether $u$ commutes with the translate of $w$ by $a$ sites.
+
+The circuit acts on polynomials by the matrix
+\[
+M=\begin{pmatrix}1&1\\ t&t+1\end{pmatrix},\qquad t=y^{-1}+1+y .
+\]
+Its trace is $t$ and its determinant is $1$, so $M^2=tM+1$. By induction $M^k=p_kM+p_{k-1}$ for all $k\in\Z$, where
+\[
+p_0=0,\qquad p_1=1,\qquad p_k=t\,p_{k-1}+p_{k-2}.
+\]
+These are Chebyshev polynomials in $t$. Each $p_k$ is unchanged by $y\mapsto y^{-1}$, and $p_{-k}=p_k$.
+
+Fix a Pauli string $P$ with polynomial pair $v$. Put
+\[
+\gamma=\Lambda(v,Mv),\qquad \beta=\Lambda(v,v),
+\]
+and write $O_{(k,a)}=T^a\tau^k(P)$. Since $\Lambda$ is linear in its second argument,
+\begin{equation}\label{eq:S}
+P\text{ anticommutes with }O_{(k,a)}\iff\text{the coefficient of }y^{-a}\text{ in }\gamma p_k+\beta p_{k-1}\text{ is }1.
+\end{equation}
+Call this set of shifts $S_P$. It is symmetric under $g\mapsto-g$, because $O_g$ and $O_0$ anticommute exactly when $O_0$ and $O_{-g}$ do. The constant term of $\beta$ is $0$.
+
+\section{The result}
+
+For a Laurent polynomial $F$, let $F_\ev$ be the polynomial whose coefficient of $Y^b$ is the coefficient of $y^{2b}$ in $F$. Define
+\[
+R(\gamma,\beta)=\bigl((t\gamma+\beta)_\ev,\ \beta_\ev\bigr).
+\]
+
+\begin{theorem}\label{thm:main}
+Let $P$ be a Pauli string and put $(\gamma_j,\beta_j)=R^j(\gamma,\beta)$.
+\begin{enumerate}
+\item If $(\gamma_j,\beta_j)=(0,0)$ for some $j$, take the least such $j$. Then the copies $O_g$ with $g\in2^j\Z^2$ commute with each other, and some state invariant under translations and $\tau$ has $|\omega(P)|=4^{-j}$.
+\item Otherwise some $\beta_j$ is $0$ and $\gamma_j$ is one of $1$, $y^{-1}+y$, $y^{-1}+1+y$. Then $\omega(P)=0$ for every state invariant under translations and $\tau$.
+\end{enumerate}
+In both cases $j$ is at most a constant times $\log\ell$, where $\ell$ is the length of $P$.
+\end{theorem}
+
+\begin{corollary}\label{cor:ring}
+In case (2), every joint eigenvector $\psi$ of the Floquet operator and the translation on the ring $\Z/L$ satisfies $|\braket{\psi|P|\psi}|\le2\bigl(2^j/(L-\ell-1)\bigr)^{1/4}$ when $L>2^j+\ell+1$.
+\end{corollary}
+
+Figure~\ref{fig:flow} shows how the iteration runs. Table~\ref{tab:counts} counts the outcome for all strings whose first and last factors are not the identity.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[node distance=1.2cm and 1.6cm, every node/.style={font=\small}, box/.style={draw,rounded corners,align=center,inner sep=4pt}]
+\node[box] (start) {$(\gamma,\beta)$ from $P$};
+\node[box,right=of start] (iter) {apply $R$\\(restrict to $2\Z\times2\Z$)};
+\node[box,above right=0.4cm and 1.4cm of iter] (zero) {reaches $(0,0)$ at step $j$\\ $\Rightarrow$ state with $|\omega(P)|=4^{-j}$};
+\node[box,below right=0.4cm and 1.4cm of iter] (fix) {reaches $(1,0)$, $(y^{-1}+y,0)$\\ or $(y^{-1}+1+y,0)$ $\Rightarrow$ $\omega(P)=0$};
+\draw[-{Latex}] (start)--(iter);
+\draw[-{Latex}] (iter) to[loop below] (iter);
+\draw[-{Latex}] (iter)--(zero);
+\draw[-{Latex}] (iter)--(fix);
+\end{tikzpicture}
+\caption{The decision procedure. Each step of $R$ restricts the question to the copies on a sublattice twice as coarse. The sequence always stops after $O(\log\ell)$ steps.}\label{fig:flow}
+\end{figure}
+
+\begin{table}[h]
+\centering
+\begin{tabular}{c|ccccccc}
+length & 1 & 2 & 3 & 4 & 5 & 6 & 7\\ \hline
+thermal & 3 & 2 & 35 & 92 & 456 & 1652 & 7040\\
+not thermal & 0 & 7 & 1 & 52 & 120 & 652 & 2176
+\end{tabular}
+\caption{Pauli strings by length. For length at most three the eight nonthermal strings are $X_0X_1$, $X_0Y_1$, $X_0Z_1$, $Y_0X_1$, $Y_0Z_1$, $Z_0X_1$, $Z_0Y_1$ (with $j=1$) and $X_0X_2$ (with $j=2$).}\label{tab:counts}
+\end{table}
+
+\section{Restricting to a sublattice}
+
+\begin{lemma}\label{lem:double}
+For every $m\in\Z$, $p_{2m}=t\,p_m(y^2)$ and $p_{2m-1}=p_m(y^2)+p_{m-1}(y^2)$.
+\end{lemma}
+
+\begin{proof}
+The recursion gives $p_{a+b}=p_{a+1}p_b+p_ap_{b-1}$ for $b\ge1$. This is clear for $b=1$, and it passes from $b$ to $b+1$ by the recursion. Signs do not matter in characteristic $2$. Taking $a=b=m$ gives $p_{2m}=p_m(p_{m+1}+p_{m-1})=t\,p_m^2$. Taking $a=m-1$ and $b=m$ gives $p_{2m-1}=p_m^2+p_{m-1}^2$. Over $\F_2$ we have $g(y)^2=g(y^2)$. Negative $m$ follow from $p_{-k}=p_k$.
+\end{proof}
+
+\begin{lemma}\label{lem:restrict}
+The coefficient of $y^{2b}$ in $\gamma p_{2m}+\beta p_{2m-1}$ equals the coefficient of $Y^b$ in $\gamma'p_m(Y)+\beta'p_{m-1}(Y)$, where $(\gamma',\beta')=R(\gamma,\beta)$.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:double}, $\gamma p_{2m}+\beta p_{2m-1}=(t\gamma+\beta)p_m(y^2)+\beta p_{m-1}(y^2)$. The coefficient of $y^{2b}$ in $F(y)G(y^2)$ is the coefficient of $Y^b$ in $F_\ev(Y)G(Y)$.
+\end{proof}
+
+So $S_P\cap2^j\Z^2=2^jS_j$, where $S_j$ is the set defined by $(\gamma_j,\beta_j)$ through \eqref{eq:S}. Each $S_j$ is symmetric under $g\mapsto-g$.
+
+\begin{lemma}\label{lem:term}
+The sequence $(\gamma_j,\beta_j)$ reaches $(0,0)$ or one of $(1,0)$, $(y^{-1}+y,0)$, $(y^{-1}+1+y,0)$ after $O(\log\ell)$ steps. These three pairs are fixed by $R$.
+\end{lemma}
+
+\begin{proof}
+Taking even parts keeps the constant term of $\beta$ equal to $0$ and halves the range of exponents. So $\beta_j=0$ after about $\log_2\ell$ steps. After that, $\gamma\mapsto(t\gamma)_\ev$ sends exponents in $[-A,B]$ into $[-(A+1)/2,(B+1)/2]$, so $\gamma$ soon has exponents in $\{-1,0,1\}$. On such $\gamma=c_{-1}y^{-1}+c_0+c_1y$ the map is $(c_{-1},c_0,c_1)\mapsto(c_{-1},\,c_{-1}+c_0+c_1,\,c_1)$. When $\beta=0$, symmetry of the set says that $\gamma p_k$ is unchanged by $y\mapsto y^{-1}$ for every $k$, and $k=1$ gives $c_{-1}=c_1$. The polynomials left are $0$, $1$, $y^{-1}+y$ and $y^{-1}+1+y$, and each is fixed.
+\end{proof}
+
+\section{The thermal side}
+
+\begin{lemma}[Clique bound]\label{lem:clique}
+If $A_1,\dots,A_K$ are Hermitian, square to $1$, pairwise anticommute, and $\omega(A_i)=m$ for all $i$, then $|m|\le K^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+$(A_1+\dots+A_K)^2=K$, so the sum has norm $\sqrt K$ and $K|m|\le\sqrt K$.
+\end{proof}
+
+Every copy $O_g$ has the same expectation as $P$ in an invariant state, so it is enough to find large families of copies that pairwise anticommute. Copies $O_g$ and $O_{g'}$ anticommute exactly when $g'-g\in S_P$.
+
+\begin{proposition}\label{prop:base}
+Let $\beta=0$.
+\begin{enumerate}
+\item If $\gamma=y^{-1}+y$ or $\gamma=y^{-1}+1+y$, then $(n,n)\in S$ for every $n\ne0$.
+\item If $\gamma=1$, then $(2n,n)\in S$ for every nonzero integer $n=\sum_i\varepsilon_i4^i$ with digits $\varepsilon_i\in\{-1,0,1\}$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Write $d(k,j)$ for the coefficient of $y^j$ in $p_k$. For $k\ge1$, $p_k$ has degree $k-1$ in $t$, hence degree $k-1$ in $y$ with top coefficient $1$. So $d(k,k-1)=1$ and $d(k,j)=0$ for $j\ge k$. In case (1) the relevant coefficient at $(n,n)$, $n\ge1$, is $d(n,n-1)+d(n,n+1)=1$, or $d(n,n-1)+d(n,n)+d(n,n+1)=1$. Negative $n$ follow by symmetry.
+
+For (2) put $c(n)=d(2n,n)$, and take $n>0$ by symmetry. Lemma~\ref{lem:double} gives four rules:
+\[
+d(2M,2I)=d(M,I),\quad d(2M,2I+1)=d(M,I)+d(M,I+1),\quad d(2M+1,2I+1)=0,\quad d(2M+1,2I)=d(M+1,I)+d(M,I).
+\]
+Put $e(i)=d(2i+1,i)$ and $e'(i)=d(2i+1,i+1)$. The rules give $c(2m)=c(m)$, $c(4i+1)=c(i)+e(i)$, $c(4i+3)=c(i+1)+e'(i)$, $e(2l)=e(l)+c(l)$, $e(2l+1)=0$, $e'(2l)=0$ and $e'(2l+1)=c(l+1)+e'(l)$. Now put $F(i)=c(i)+e(i)$ and $G(i)=c(i+1)+e'(i)$. Then
+\[
+F(4N')=F(4N'+1)=F(N'),\quad F(4N'-1)=G(N'-1),\quad G(4N'-1)=G(4N'-2)=G(N'-1),\quad G(4N')=F(N'),
+\]
+with $F(0)=G(0)=1$. Induction on the number of digits gives $F(N)=1$ for every $N\ge0$ with balanced digits, and $G(N-1)=1$ for every such $N\ge1$. A positive $n$ with balanced digits is $4^sn_1$ with $n_1\equiv\pm1\pmod4$. Then $c(n)=c(n_1)$, and $c(n_1)$ is $F((n_1-1)/4)$ or $G((n_1+1)/4-1)$, which is $1$ either way.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(2)]
+By Lemma~\ref{lem:term} some $(\gamma_j,\beta_j)$ is a base pair. In case (1) of Proposition~\ref{prop:base}, all points $n\cdot2^j(1,1)$, $n\ne0$, lie in $S_P$. So the copies $O_{n2^j(1,1)}$, $0\le n<K$, pairwise anticommute. In case (2), put $g_i=2^j\frac{4^i-1}{3}(2,1)$. The difference $g_{i'}-g_i$ is $2^j(2,1)$ times $4^i(1+4+\dots+4^{i'-i-1})$, which has balanced base-$4$ digits, so the copies $O_{g_i}$ pairwise anticommute. In both cases Lemma~\ref{lem:clique} gives $|\omega(P)|\le K^{-1/2}$ for every $K$.
+\end{proof}
+
+The clique in case (2) is sparse: its $K$ points spread over a time span of about $4^K$. For the rate in Corollary~\ref{cor:ring} we use a denser certificate.
+
+\begin{lemma}\label{lem:spectral}
+Let $\alpha$ be an automorphism, $\omega$ an $\alpha$-invariant state and $A$ a Hermitian operator with $A^2=1$. Then $f(n)=\operatorname{Re}\omega(A\,\alpha^n(A))$ is positive definite. Its spectral measure $\mu$ is a probability measure with $\mu(\{0\})\ge\omega(A)^2$. If $\phi$ is an even function with finite support, $\phi(0)=1$, $f=0$ on the support of $\phi$ away from $0$, and nonnegative Fourier transform, then $\omega(A)^2\le1/\sum_n\phi(n)$.
+\end{lemma}
+
+\begin{proof}
+The kernel $\omega(\alpha^i(A)\alpha^j(A))$ is positive semidefinite and Hermitian, and its real part is $f(j-i)$. Herglotz's theorem gives $\mu$. With $B_N=N^{-1}\sum_{j<N}\alpha^j(A)$ we get $\omega(A)^2\le\omega(B_N^2)=\int|N^{-1}\sum_{j<N}e^{ij\theta}|^2d\mu\to\mu(\{0\})$. Finally $1=\sum_n\phi(n)f(n)=\int\hat\phi\,d\mu\ge\hat\phi(0)\mu(\{0\})$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:ring}]
+On the ring $\Z/L$ the dynamics acts by the same matrix modulo $y^L-1$. Whether $P$ anticommutes with $O_{(k,a)}$ is decided by the coefficients of $y^{mL}$ in $y^a(\gamma p_k+\beta p_{k-1})$. This polynomial has exponents in $[a-|k|-\ell-1,\,a+|k|+\ell+1]$, so when $|a|+|k|+\ell+1<L$ only $m=0$ counts and \eqref{eq:S} holds as on the infinite chain. A joint eigenvector defines a state on the ring that is invariant under translation and $\tau$. Lemma~\ref{lem:spectral} applies with the Riesz product $\hat\phi_J(\theta)=\prod_{i<J}(1+\cos4^i\theta)$, along the direction $h=2^j(2,1)$ or $2^j(1,1)$. Its support is the balanced base-$4$ integers up to $4^J/3$, and its mass is $2^J$. The copies used have $|a|+|k|\le2^j4^J$, so we may take any $J$ with $2^j4^J+\ell+1<L$. Then $\omega_\psi(P)^2\le2^{-J}$, and the largest such $J$ gives the bound.
+\end{proof}
+
+\section{The nonthermal side}
+
+Let $K=\F_2(y)(\lambda)$, where $\lambda^2+t\lambda+1=0$.
+
+\begin{lemma}\label{lem:field}
+The polynomial $\lambda^2+t\lambda+1$ is irreducible over $\F_2(y)$, and none of $y$, $\lambda$, $y\lambda$ is a square in $K$. Hence if $y^a\lambda^k$ is a $2^j$-th power in $K$, then $2^j$ divides both $a$ and $k$.
+\end{lemma}
+
+\begin{proof}
+Suppose $u\in\F_2(y)$ is a root. Put $w=y/(1+y+y^2)$ and $Z=u/t+w$. Then $Z^2+Z=w$. But $w$ has simple poles at the roots of $1+y+y^2$, while $Z^2+Z$ can only have poles of even order. So there is no root.
+
+Every element of $K$ is $a+b\lambda$ with $a,b\in\F_2(y)$, and $(a+b\lambda)^2=(a^2+b^2)+b^2t\lambda$. If this equals $y$, then $b=0$ and $y=a^2$, which is impossible. If it equals $\lambda$, then $t=b^{-2}$ is a square in $\F_2(y)$, which is impossible because $t$ has odd exponents. If it equals $y\lambda$, then $b^2t=y$, so $1+y+y^2$ is a square, which is again impossible.
+
+For the last claim, if $a$ and $k$ are both even we take a square root and use induction. Otherwise $y^a\lambda^k$ is a square times one of $y$, $\lambda$, $y\lambda$, so it is not a square.
+\end{proof}
+
+Since $\lambda\notin\F_2(y)$, a nonzero polynomial pair $v$ is never an eigenvector of $M$. So the pairs of the copies $O_{(k,a)}$ correspond one to one to the elements $y^a\lambda^k$ of $K$.
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(1)]
+Let $\Gamma=2^j\Z^2$. By Lemma~\ref{lem:restrict}, $(\gamma_j,\beta_j)=(0,0)$ means that $S_P$ misses $\Gamma$. So the copies $O_g$, $g\in\Gamma$, pairwise commute.
+
+\emph{Relations.} A finite set $F\subset\Gamma$ has $\prod_{g\in F}O_g=\pm1$ exactly when $\sum_{(k,a)\in F}y^a\lambda^k=0$ in $K$. Put $Y=y^{2^j}$ and $\Lambda=\lambda^{2^j}$. Then $\Lambda^2+t(Y)\Lambda+1=0$ and $\Lambda$ has degree $2$ over $\F_2(Y)$. So every relation comes from translates of one five-term relation,
+\[
+O_{(2^{j+1},0)}\,O_{(2^j,-2^j)}\,O_{(2^j,0)}\,O_{(2^j,2^j)}\,O_{(0,0)}=s\cdot1,\qquad s=\pm1.
+\]
+All translates have the same sign $s$. A relation built from $m$ translates has $5m\equiv m\pmod2$ factors, and its product is $s^m$. So if we replace each $O_g$ by $sO_g$, every relation multiplies to $+1$. The group $G$ generated by the $sO_g$ is abelian and does not contain $-1$.
+
+\emph{The state.} Let $\omega_\Gamma(Q)=\pm1$ if $\pm Q\in G$, and $\omega_\Gamma(Q)=0$ otherwise. On each finite box this is the normalized projection onto the joint $+1$ eigenspace of the elements of $G$ in the box, so it is a state. It is invariant under shifts in $\Gamma$, and $\omega_\Gamma(O_g)=s$ for $g\in\Gamma$.
+
+\emph{Averaging.} If $c=(k,a)\notin\Gamma$, then $y^a\lambda^k$ is not a $2^j$-th power by Lemma~\ref{lem:field}, while all of $G$ corresponds to $2^j$-th powers. So $\pm O_c\notin G$ and $\omega_\Gamma(O_c)=0$. Averaging $\omega_\Gamma$ over the $4^j$ cosets of $\Gamma$ gives a state invariant under translation and $\tau$, with $\omega(P)=s/4^j$.
+\end{proof}
+
+\section{Remarks}
+
+\emph{Checks.} Separately from the proof, we checked all $12{,}288$ Pauli strings of length at most seven by two independent computer searches. One searched for anticommuting families in $S_P$ directly, and the other tested commutation on the sublattices $2^j\Z^2$. Every string fell on exactly one side, with the same $j$. For $X_0X_1$, exact diagonalization gives maximal joint-eigenvector values $|\braket{X_0X_1}|=0.667$, $0.268$ and $0.383$ for $L=6,8,10$.
+
+\emph{Earlier work.} Farshi, Richter, Toniolo, Pal and Masanes write \cite[Sec.~IV.B]{FRTPM} that in the model of \cite{ZFFM} all eigenstates are maximally entangled in the thermodynamic limit. We could not find this statement in \cite{ZFFM}. Theorem~\ref{thm:main}(1) shows it cannot hold for invariant states: some invariant state has $\omega(X_0X_1)=\pm\tfrac14$. Kapustin and Radamovich \cite{KR} prove that fractal Clifford automata thermalize large classes of initial states. That is a statement about time evolution, not about all invariant states. A version of our question that uses invariance under $\tau$ alone, without translation, is studied in \cite{CliffordPaper}. There the answer can differ: in time alone, $Z_0$ commutes with $\tau^{3k}(Z_0)$ for every $k$.
+
+\emph{Other circuits.} Lemmas~\ref{lem:double} and~\ref{lem:restrict} hold for every single-qubit translation-invariant Clifford circuit, with $t$ replaced by the trace of its matrix. The base cases then depend on $t$. We treat that case in \cite{CliffordPaper}.
+
+\section*{Code availability}
+\url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}, directory \texttt{code/robust}.
+
+\section*{Statement on the use of AI}
+The proofs in this paper were developed with Claude (Anthropic), Neon and Helium, large language models; the key ideas came mainly from the models. The text was drafted by the models and then revised by the author. The author has checked every argument and can explain each of them.
+
+\begin{thebibliography}{9}
+\bibitem{AnandNotes} P.~Anand and J.~S.~Padhi, Vanishing of single-site magnetization and fractal anticommuting cliques at $h=\pi/4$, research notes (2026).
+\bibitem{CliffordPaper} J.~S.~Padhi and P.~Anand, Strong eigenstate thermalization in translation-invariant Clifford automata, preprint (2026).
+\bibitem{FRTPM} T.~Farshi, J.~Richter, D.~Toniolo, A.~Pal and L.~Masanes, Absence of localization in two-dimensional Clifford circuits, arXiv:2210.10129.
+\bibitem{KR} A.~Kapustin and D.~Radamovich, Chaos and thermalization in Clifford--Floquet dynamics, arXiv:2601.00511.
+\bibitem{ZFFM} Z.~Zimbor\'as, T.~Farrelly, S.~Farkas and L.~Masanes, Does causal dynamics imply local interactions?, Quantum \textbf{6} (2022), 748.
+\end{thebibliography}
+\end{document}
