@@ -1,0 +1,209 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Fix}{\operatorname{Fix}}
+\newcommand{\soc}{\operatorname{soc}}
+
+\title{\textbf{Complete Closure of the C8 2-Power Socle Criterion: Perfect-Square Parity, Normal-Element Non-Vanishing, and an Explicit Global Rank-1 Idempotent Detecting $Y(g)$}}
+\author{}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We completely close Open Target~\#1 of \texttt{notes/RESULTS\_COMPILED.md} (\S G) and resolve the referee catch of \S 139.133 in \texttt{notes/ti\_clifford\_analysis\_2026-12-16.md}, thereby completing the proof of \textbf{C8 conditional on ($\alpha$)} across the entire 2-power subfamily ($\deg A = d = 2^{m-1}$, $R = 2d = 2^m$, $P(y) = y^2\tau(y) = (y^2+y+1)Q(y)$ with $Q \in \F_2[y]$ irreducible of degree $R$, $m \ge 2$). The proof proceeds in five self-contained algebraic steps:
+\begin{enumerate}
+  \item \textbf{Exact vanishing at $N \equiv -2 \pmod R$ (all C8 members):} $\lambda e_N Y(z) = 0$ identically for every $N \ge m_0$ with $N \equiv -2 \pmod R$ and every $z \in W$ with $z_0 = z_{-2} = 0$.
+  \item \textbf{Residue-theorem forced top degree:} For every 2-power member ($m \ge 2$), every solution $g \in W$ of $(K+I)g = y$ satisfies $g_{-2} + g_{2d} = 1 \pmod 2$. Normalizing $g_{-2} = g_0 = 0$ forces $g_{2d} = 1$, and by the universal formula for $\Gamma$, $\Gamma g \in \F_2[y]$ is an odd polynomial of \emph{exact} degree $\deg(\Gamma g) = 2d - 1 = R - 1 \ge 3$.
+  \item \textbf{Characteristic-2 perfect-square parity obstruction:} Because $\Gamma g$ is odd of exact degree $R-1$, the polynomial $H(y) = (\Gamma g(y))^2 + y\,\Gamma g(y) + y^2$ has exclusively \emph{even} exponents and exact degree $2R - 2$, so $H(y) = U(y)^2$ for a unique nonzero $U \in \F_2[y]$ of degree $R - 1 < R = \deg Q$. Irreducibility of $Q$ immediately forces $Q \nmid H$.
+  \item \textbf{Unipotent normal-element non-vanishing:} Since $R = 2^m$ and $\Tr_{\F_{2^R}/\F_2}(r^{-1}) = Q_1 = 1$, $r^{-1}$ is automatically a normal element of $\F_{2^R}/\F_2$. Canceling the $\F_4$-factor via $s \mapsto s+2$ and applying Step~3 unconditionally yields an index $s \in \{2,\dots,R-1\}$ with $a_0(K^{-s}\Gamma g) = 1$.
+  \item \textbf{Global rank-1 idempotent detecting $Y(g)$:} Let $N_2 \ge m_0$ satisfy $N_2 \equiv -1 \pmod{2R}$ and $N_0 \ge m_0$ satisfy $N_0 + 1 \equiv -s \pmod R$. Shifting $N_0 \mapsto N_0 + R$ preserves $K^{N+1}\Gamma g$ while toggling the fixed-vector eigenvalue by $a_0(\sigma) = Q_1^2 = 1 \pmod 2$. Hence for a unique $N_* \in \{N_0, N_0 + R\}$, the explicit semigroup word
+  \[
+    w_* := (T_0^{N_2} T_1)^4\, T_0^{N_*} T_1 \in \langle T_0, T_1\rangle
+  \]
+  is a \emph{global rank-1 idempotent} on all of $E = W \times W$ ($w_*^2 = w_*$) satisfying $\lambda(w_* Y(g)) = 1$. Together with $\lambda E_1$ (\S 139.124) and $\lambda e_{N_2}$ (\S 139.131), the readout matrix on the 3-dimensional socle $\soc(F/(Z\cap F)) = \langle Y(\tau+y), Y(h_q), Y(g)\rangle$ has exact rank~$3$.
+\end{enumerate}
+\end{abstract}
+
+\section{Setup, Invariant Subspace $H_0$, and Exact Vanishing at $N \equiv -2 \pmod R$}
+
+Throughout, we follow the notation of \S 139 of \texttt{notes/ti\_clifford\_analysis\_2026-12-16.md}: $W = \operatorname{span}_{\F_2}\{y^{-2}, y^{-1}, \dots, y^{2d}\}$ ($\dim W = 2d+3$), $\tau(y) = A(y^2) + y + y^{-2}$ ($A_0 = A_d = 1$), $P(y) = y^2\tau(y)$, $L = \Lambda$ on $W$ ($L y^{2k} = y^k$, $L y^{2k+1} = 0$), $K h = \sqrt{(h\tau)_{\mathrm{ev}}}$, and on $E = W \times W$:
+\[
+  T_0 = \begin{pmatrix} L & 0 \\ L & K \end{pmatrix}, \qquad
+  T_1 = \begin{pmatrix} K & L \\ 0 & L \end{pmatrix}, \qquad
+  \lambda(f, g) = a_0(f) = f_0.
+\]
+Recall from \S 139.127--128 that the Fitting block $\Gamma$ of $T_0$ satisfies the universal formula
+\begin{equation}\label{eq:gamma-univ}
+  \Gamma y^k = \sum_{j=1}^{v_2(k)} y^{k + 1 - 2^j} \qquad (k \ge 1;\quad \Gamma y^{-1} = \Gamma y^0 = 0),
+\end{equation}
+and for every $N \ge m_0$ (where $L^N = \pi = \mathbf{1}\otimes a_0$), $T_0^N = \begin{pmatrix} \pi & 0 \\ \Gamma_N & K^N \end{pmatrix}$ with $\Gamma_N = \kappa_N\otimes a_0 + K^N(\Gamma + R'\pi)$ and $\Gamma_N L + K^N L = K\Gamma_N + \pi$.
+
+\begin{lemma}[Invariant subspace $H_0$ and absorption]\label{lem:H0}
+Define $H_0 := \{(f, g) \in W \times W : f_{-2} = g_{-2} = 0\}$. Then:
+\begin{enumerate}
+  \item $K$ and $K^{-1}$ preserve $\{h \in W : h_{-2} = 0\}$ and $\{h \in W : h_{-2} = h_{2d} = 0\}$, and $L(W) \subset \{h \in W : h_{-2} = 0\}$.
+  \item $H_0$ is strictly invariant under both $T_0$ and $T_1$, and $T_0 T_1(E) \subseteq H_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For any $h \in W$, $(Lh)_{-2} = h_{-4} = 0$ since $-4 \notin [-2, 2d]$. If $h_{-2} = 0$, the minimum exponent of $h\tau = h(A(y^2)+y+y^{-2})$ is at least $-3$, so its minimum even exponent is at least $-2$, giving $(Kh)_{-2} = 0$; since $K$ is invertible on $W$, $K^{-1}$ also preserves $\{h_{-2}=0\}$. Similarly, if $h_{2d} = 0$, the maximum exponent of $h\tau$ is at most $(2d-1) + 2d = 4d - 1$, so $(Kh)_{2d} = 0$. Part~(2) follows immediately: for $(f, g) \in H_0$, $T_0(f,g) = (Lf, Lf+Kg) \in H_0$ and $T_1(f,g) = (Kf+Lg, Lg) \in H_0$; for any $(f, g) \in E$, $T_1(f,g) = (f', g')$ has $g'_{-2} = (Lg)_{-2} = 0$, whence $T_0(f', g') = (Lf', Lf' + Kg') \in H_0$.
+\end{proof}
+
+\begin{proposition}[Exact vanishing at $N \equiv -2 \pmod R$]\label{prop:nm2}
+For every C8 member ($R = \operatorname{ord}(K|_W)$), every $N \ge m_0$ with $N \equiv -2 \pmod R$, and every $z \in W$ with $z_0 = z_{-2} = 0$, we have $\lambda e_N Y(z) = 0$.
+\end{proposition}
+
+\begin{proof}
+Since $K^{N+1} = K^{-1}$, on $S = \{(0, x) \in \F_2 \times W : x_0 = x_{-2} = 0\}$ the reduced model $\Phi_N$ (\S 139.127) acts as $\Phi_N(0, x) = (0, K^{-1}\Gamma x)$. By~\eqref{eq:gamma-univ}, $\supp(\Gamma x) \subseteq [1, 2d-1]$ (odd exponents), so $(\Gamma x)_{-1} = (\Gamma x)_{-2} = 0$. Using $a_0 \circ K^{-1} = e_{-1} + e_{-2}$ (\S 139.131) and Lemma~\ref{lem:H0}(1), $w = K^{-1}\Gamma x$ satisfies $w_0 = w_{-2} = 0$. Thus $S$ is $\Phi_N$-invariant with $c = 0$ identically, giving $\lambda e_N Y(z) = 0$.
+\end{proof}
+
+\section{Forced Top Degree, Perfect-Square Parity, and Normal-Element Non-Vanishing}
+
+Now restrict to the 2-power subfamily: $m \ge 2$, $d = 2^{m-1}$, $R = 2d = 2^m$, and $P(y) = y^2\tau(y) = (y^2 + y + 1)Q(y)$ with $Q \in \F_2[y]$ irreducible of degree $R$.
+
+\begin{lemma}[Residue expansion of $a_0$ and normal-element property]\label{lem:residue-a0}
+Let $h \in W$ satisfy $h_{-2} = h_{2d} = 0$, and let $c_h(r) := \operatorname{Res}_r\bigl(h(y)\,y\,\frac{dy}{P(y)}\bigr) = h(r)/r$ at each root $r$ of $P(y)$ (note $P'(y) = y^2$ in $\F_2[y]$). Then:
+\begin{enumerate}
+  \item $a_0(h) = \sum_{P(r)=0} c_h(r) / r^2$.
+  \item For a root $r \in \F_{2^R}$ of $Q$, $\Tr_{\F_{2^R}/\F_2}(r^{-1}) = Q_1 = 1$, and $r^{-1}$ is a normal element of $\F_{2^R}/\F_2$ (i.e., $\{r^{-2^s}\}_{s=0}^{R-1}$ is an $\F_2$-basis of $\F_{2^R}$).
+  \item The K-orbit sum $\sigma := \sum_{i=0}^{R-1} K^i \mathbf{1}$ satisfies $\sigma_{-2} = \sigma_{2d} = 0$ and $a_0(\sigma) = 1$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} Since $h_{-2} = h_{2d} = 0$, $y h(y) \in \F_2[y]$ has degree $\le 2d < 2d+2 = \deg P$, so partial fractions over $\overline{\F}_2$ is exact:
+\[
+  \frac{y\, h(y)}{P(y)} = \sum_{P(r)=0} \frac{c_h(r)}{y + r} = \sum_{P(r)=0}\frac{c_h(r)}{r} + y\sum_{P(r)=0}\frac{c_h(r)}{r^2} + O(y^2).
+\]
+Since $P(y) = 1 + y^2 A(y^2) + y^3 = 1 + y^2 + y^3 + O(y^4)$ (using $A_0 = 1$), the LHS expands at $y = 0$ as $h_{-1} + h_0 y + O(y^2)$. Equating the $y^1$-coefficients gives $h_0 = a_0(h) = \sum_{P(r)=0} c_h(r)/r^2$.
+
+\emph{(2)} From $P(y) = (y^2+y+1)Q(y)$ and $P_1 = 0$, $P_0 = Q_0 = 1$, we have $0 = P_1 = Q_1 + Q_0 = Q_1 + 1$, so $\Tr_{\F_{2^R}/\F_2}(r^{-1}) = Q_1 / Q_0 = 1$. On the $\F_2$-vector space $V = \F_{2^R}$, the Frobenius operator $\Phi(x) = x^2$ satisfies $(\Phi - I)^R = \Phi^R - I = 0$ (since $R = 2^m$) and $\ker(\Phi - I) = \F_2$ has dimension $1$. Thus $V$ is a single Jordan block for $\Phi - I$ with unique maximal $\Phi$-invariant subspace $\operatorname{Im}(\Phi - I) = \ker(\Tr_{\F_{2^R}/\F_2})$. Because $\Tr_{\F_{2^R}/\F_2}(r^{-1}) = 1 \neq 0$, $r^{-1} \notin \operatorname{Im}(\Phi - I)$ generates $V$ over $\F_2[\Phi]$, i.e., $r^{-1}$ is a normal element.
+
+\emph{(3)} By Lemma~\ref{lem:H0}(1), $\mathbf{1}_{-2} = \mathbf{1}_{2d} = 0$ implies $\sigma_{-2} = \sigma_{2d} = 0$. In residues (\S 139.132), $c_{\mathbf{1}}(r) = 1/r$, so $c_\sigma$ equals $(R/2)\Tr_{\F_4/\F_2}(\zeta^{-1}) = 0$ on $y^2+y+1$ (as $R/2 = 2^{m-1}$ is even) and $\Tr_{\F_{2^R}/\F_2}(r^{-1}) = Q_1 = 1$ on $Q$. By~(1), $a_0(\sigma) = \sum_{Q(r)=0} 1/r^2 = (\sum_{Q(r)=0} 1/r)^2 = Q_1^2 = 1$.
+\end{proof}
+
+\begin{theorem}[Unconditional non-vanishing of $a_0(K^{-s}\Gamma g)$]\label{thm:nonvanish}
+For every 2-power member ($m \ge 2$, $R = 2^m$):
+\begin{enumerate}
+  \item Every solution $g \in W$ of $(K+I)g = y$ satisfies $g_{-2} + g_{2d} = 1 \pmod 2$. After normalizing $g$ by $\tau + y, h_q \in \Fix(K)$ so that $g_{-2} = g_0 = 0$, we have $g_{2d} = 1$, and $\Gamma g \in \F_2[y]$ is an odd polynomial of \emph{exact} degree $\deg(\Gamma g) = 2d - 1 = R - 1 \ge 3$.
+  \item $Q \nmid \bigl((\Gamma g)^2 + y\,\Gamma g + y^2\bigr)$.
+  \item There exists $s \in \{2, \dots, R-1\}$ such that $a_0(K^{-s}\Gamma g) = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{(1)} For $\eta_g = g(y)\,y\,\frac{dy}{P(y)}$ on $\mathbb{P}^1_{\overline{\F}_2}$, direct expansion gives $\operatorname{Res}_0(\eta_g) = g_{-2}$ and $\operatorname{Res}_\infty(\eta_g) = g_{2d}$. At every root $r$ of $P$, $(K+I)g = y$ gives $c_g(r^{1/2}) + c_g(r) = 1$ with $c_g(r^2) = c_g(r)^2$, forcing $c_g(r) \in \F_4\setminus\F_2 = \{\omega, \omega^2\}$ alternating along each Frobenius orbit. Since $R/2 = 2^{m-1}$ is even, $\sum_{Q(r)=0} c_g(r) = (R/2)(\omega+\omega^2) = 0$ while $\sum_{\zeta^2+\zeta+1=0} c_g(\zeta) = \omega+\omega^2 = 1$. By the residue theorem on $\mathbb{P}^1$, $g_{-2} + g_{2d} = 1 \pmod 2$. With $g_{-2} = g_0 = 0$, we obtain $g_{2d} = 1$. In~\eqref{eq:gamma-univ}, every term $y^{k+1-2^j}$ ($k \in [1, 2d]$, $1 \le j \le v_2(k)$) is odd and lies in $[1, 2d-1]$, with $2d-1$ attained uniquely at $k = 2d, j = 1$ (since $v_2(2d) = m \ge 2$). Hence $[y^{2d-1}](\Gamma g) = g_{2d} = 1$ and $\deg(\Gamma g) = 2d - 1 = R - 1 \ge 3$.
+
+\emph{(2)} Set $H(y) := (\Gamma g(y))^2 + y\,\Gamma g(y) + y^2 \in \F_2[y]$. Because every exponent in $\Gamma g$ is odd and $\deg(\Gamma g) = R - 1$:
+\begin{itemize}
+  \item $(\Gamma g)^2$ has only even exponents and exact degree $2R - 2$;
+  \item $y\,\Gamma g$ has only even exponents and exact degree $R < 2R - 2$ (since $R = 2^m \ge 4$);
+  \item $y^2$ has even exponent $2 < 2R - 2$.
+\end{itemize}
+Thus $H(y) \in \F_2[y^2]$ is a nonzero even polynomial of exact degree $2R - 2$. In characteristic~$2$, $H(y) = U(y)^2$ for a unique nonzero polynomial $U \in \F_2[y]$ of exact degree $R - 1$. Since $Q$ is irreducible of degree $R > R - 1 = \deg U$, $Q \nmid U$ and hence $Q \nmid U^2 = H$.
+
+\emph{(3)} Suppose for contradiction that $a_0(K^{-s}\Gamma g) = 0$ for all $s \in \{2,\dots,R-1\}$. Since $\supp(\Gamma g) \subseteq [1, 2d-1]$, we also have $a_0(\Gamma g) = 0$ and $a_0(K^{-1}\Gamma g) = (\Gamma g)_{-1} + (\Gamma g)_{-2} = 0$, so $a_0(K^{-s}\Gamma g) = 0$ for all $s \in \Z/R\Z$. By Lemma~\ref{lem:H0}(1) and Lemma~\ref{lem:residue-a0}(1), using $c_{K^{-s}\Gamma g}(r) = c_{\Gamma g}(r)^{2^s}$ and raising the $\F_2$-identity to the $2^{-s}$-th power,
+\[
+  0 = a_0(K^{-s}\Gamma g) = \Tr_{\F_{2^R}/\F_2}\!\left(c_{\Gamma g}(r)\, r^{-2^{1-s}}\right) + \Tr_{\F_4/\F_2}\!\left(c_{\Gamma g}(\zeta)\, \zeta^{-2^{1-s}}\right) \qquad (\forall\, s \in \Z/R\Z).
+\]
+Adding the equations for $s$ and $s+2$ cancels the $\F_4$-term identically (since $\zeta^{2^2} = \zeta$), giving
+\[
+  \Tr_{\F_{2^R}/\F_2}\!\left(c_{\Gamma g}(r)\cdot (\Phi^2 + I)(r^{-2^{-1-s}})\right) = 0 \qquad (\forall\, s \in \Z/R\Z).
+\]
+By Lemma~\ref{lem:residue-a0}(2), $\{r^{-2^{-1-s}}\}_{s=0}^{R-1}$ spans $\F_{2^R}$, so $\{(\Phi^2+I)(r^{-2^{-1-s}})\}$ spans $\operatorname{Im}(\Phi^2 + I) = \ker(\Tr_{\F_{2^R}/\F_4})$. Non-degeneracy of the trace pairing forces $c_{\Gamma g}(r) \in \F_4$. Since $0 < \deg(\Gamma g) = R - 1 < R = \deg Q$ and $\deg(\Gamma g + y) = R - 1 < R$, we have $c_{\Gamma g}(r) = (\Gamma g)(r)/r \notin \{0, 1\}$, so $c_{\Gamma g}(r) \in \F_4 \setminus \F_2$. Hence $c_{\Gamma g}(r)^2 + c_{\Gamma g}(r) + 1 = 0$, meaning $Q \mid \bigl((\Gamma g)^2 + y\,\Gamma g + y^2\bigr)$, contradicting~(2).
+\end{proof}
+
+\section{Explicit Global Rank-1 Idempotent and Complete Closure of C8 Conditional on ($\alpha$)}
+
+\begin{theorem}[Global rank-1 idempotent detecting $Y(g)$ and full-rank socle closure]\label{thm:c8-closure}
+Let $m \ge 2$ and let $A$ define any 2-power C8 member ($d = 2^{m-1}$, $R = 2^m$). Pick $s \in \{2, \dots, R-1\}$ with $a_0(K^{-s}\Gamma g) = 1$ (Theorem~\ref{thm:nonvanish}), fix $N_2 \ge m_0$ with $N_2 \equiv -1 \pmod{2R}$, and fix $N_0 \ge m_0$ with $N_0 + 1 \equiv -s \pmod R$. Then:
+\begin{enumerate}
+  \item For a unique $N_* \in \{N_0, N_0 + R\}$, the explicit semigroup word
+  \begin{equation}\label{eq:wstar}
+    w_* := (T_0^{N_2} T_1)^4\, T_0^{N_*} T_1 \in \langle T_0, T_1\rangle
+  \end{equation}
+  is a \emph{global rank-1 idempotent} on all of $E = W \times W$ ($w_*^2 = w_*$, hence $e_{w_*} = w_*^\omega = w_*$) with image $\F_2 \cdot v_0$, where $v_0 := (\mathbf{1},\, \gamma_0 + \Gamma\gamma_0)$ and $\gamma_0 = \Gamma_{N_2}\kappa_1$.
+  \item $\lambda\bigl(w_* Y(g)\bigr) = 1$.
+  \item On the 3-dimensional socle $\soc(F/(Z\cap F)) = \langle Y(\tau+y), Y(h_q), Y(g)\rangle$, the three idempotent readout functionals $\lambda E_1$ (\S 139.124), $\lambda e_{N_2}$ (\S 139.131), and $\lambda e_{w_*} = \lambda w_*$ have the upper-triangular evaluation matrix
+  \[
+    \begin{pmatrix}
+      1 & 0 & 0 \\
+      * & 1 & 0 \\
+      * & * & 1
+    \end{pmatrix}
+  \]
+  of exact rank~$3$. By the local-ring socle criterion (\S 139.132--133), the local trace-layer theorem holds for \emph{every} 2-power member ($m \ge 2$), closing C8 conditional on ($\alpha$).
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+\emph{Step 1 (Exact rank-1 formula for $e' := (T_0^{N_2} T_1)^4$ on $H_0$).}
+Since $N_2 \ge m_0$ and $N_2 \equiv -1 \pmod{2R}$, we have $L^{N_2} = \pi$, $K^{N_2+1} = I$, and by \S 139.131, $u_{\mathrm{col}} = \mathbf{1} + K\kappa_{N_2} + R'\mathbf{1} = \frac{N_2+1}{R}\sigma = 0$ and $(\gamma_0)_{-2} = (\gamma_0)_0 = 0$. For any $(f, g) \in H_0$, write $T_0^{N_2}(f, g) = (c\cdot\mathbf{1},\, x)$ with $c = a_0(f)$ and $x = \Gamma_{N_2} f + K^{N_2} g$ ($x_{-2} = 0$ by Lemma~\ref{lem:H0}). Applying $T_0^{N_2} T_1$ maps $(c\cdot\mathbf{1}, x) \mapsto (c'\cdot\mathbf{1}, x')$ via $\Phi_{N_2}(c, x) = (c + x_0,\, c\gamma_0 + \Gamma x)$. Iterating three times (using $(\gamma_0)_0 = (\gamma_0)_{-2} = 0$, $(\Gamma x)_0 = (\Gamma x)_{-2} = 0$, and $\Gamma^2 = 0$ on $\{x_{-2}=0\}$) gives:
+\begin{align*}
+  (c, x)
+  &\xmapsto{\Phi_{N_2}} (c+x_0,\; c\gamma_0 + \Gamma x)
+  \xmapsto{\Phi_{N_2}} (c+x_0,\; (c+x_0)\gamma_0 + c\Gamma\gamma_0) \\
+  &\xmapsto{\Phi_{N_2}} (c+x_0,\; (c+x_0)(\gamma_0 + \Gamma\gamma_0)),
+\end{align*}
+which is fixed by $\Phi_{N_2}$. Setting $v_0 := (\mathbf{1},\, \gamma_0 + \Gamma\gamma_0) \in H_0$ and $\phi(f,g) := a_0(f) + a_0(\Gamma_{N_2}f + K^{N_2}g)$, we obtain for every $z \in H_0$:
+\begin{equation}\label{eq:eprime}
+  e'(z) = (T_0^{N_2} T_1)^4(z) = (T_0^{N_2} T_1)^3 T_0^{N_2}(T_1 z) = \phi(T_1 z)\cdot v_0,
+\end{equation}
+with $\lambda(v_0) = a_0(\mathbf{1}) = 1$. In particular, for any $u \in W$ with $u_{-2} = 0$, $T_1(0, u) = (Lu, Lu)$ satisfies $T_0^{N_2}(Lu, Lu) = (u_0\mathbf{1}, (K\Gamma_{N_2}+\pi)u) = (u_0\mathbf{1}, \Gamma u)$ (since $u_{\mathrm{col}} = 0$ and $K^{N_2+1} = I$), so $\phi(T_1(0, u)) = u_0 + a_0(\Gamma u) = u_0$, hence
+\begin{equation}\label{eq:eprime-Y}
+  e'(0, u) = u_0 \cdot v_0 \qquad (\forall\, u \in W,\; u_{-2} = 0).
+\end{equation}
+
+\emph{Step 2 (Evaluation on $Y(g)$ for both $N \in \{N_0, N_0 + R\}$).}
+For $N \in \{N_0, N_0 + R\}$, since $g_0 = g_{-2} = 0$, $N \ge m_0$, and $K^R = I$,
+\[
+  T_0^N T_1 Y(g) = T_0^N(Lg, Lg) = \bigl(\pi(g),\; (K\Gamma_N + \pi)g\bigr) = \bigl(0,\; K^{N+1}\Gamma g\bigr) = (0,\, K^{-s}\Gamma g).
+\]
+Set $u := K^{-s}\Gamma g$; by Lemma~\ref{lem:H0}(1) and Theorem~\ref{thm:nonvanish}(3), $u_{-2} = 0$ and $u_0 = 1$. Hence~\eqref{eq:eprime-Y} gives $e'(T_0^N T_1 Y(g)) = e'(0, u) = v_0$ for \emph{both} $N \in \{N_0, N_0 + R\}$.
+
+\emph{Step 3 ($\sigma$-parity toggle on $v_0$ and global idempotence).}
+Since $\Gamma\gamma_0$ is odd, $L\Gamma\gamma_0 = 0$, so $T_1 v_0 = (\kappa_1 + L\gamma_0,\, L\gamma_0)$. Applying $T_0^N$ ($N \ge m_0$) gives
+\[
+  T_0^N T_1 v_0 = \bigl(\mathbf{1},\; x_1(N)\bigr), \qquad x_1(N) := \Gamma_N\kappa_1 + (K\Gamma_N + \pi)\gamma_0,
+\]
+using $a_0(\kappa_1) = A_0 = 1$, $(\gamma_0)_0 = 0$, and $(x_1(N))_{-2} = 0$. Applying $T_0^{N_2} T_1$ to $(\mathbf{1}, x_1(N))$ yields
+\[
+  T_0^{N_2}(\kappa_1 + L x_1(N),\, L x_1(N)) = \bigl((1 + (x_1(N))_0)\mathbf{1},\; \gamma_0 + \Gamma x_1(N)\bigr),
+\]
+so $\phi(T_1 T_0^N T_1 v_0) = 1 + (x_1(N))_0 + a_0(\gamma_0 + \Gamma x_1(N)) = 1 + (x_1(N))_0$, and hence
+\[
+  e'(T_0^N T_1 v_0) = \bigl(1 + (x_1(N))_0\bigr)\, v_0.
+\]
+When $N_0 \mapsto N_0 + R$, we have $\Gamma_{N_0+R} - \Gamma_{N_0} = \sigma \otimes a_0$ (\S 139.132). Since $a_0(\kappa_1) = 1$ and $a_0(\gamma_0) = 0$,
+\[
+  x_1(N_0 + R) - x_1(N_0) = \sigma.
+\]
+By Lemma~\ref{lem:residue-a0}(3), $a_0(\sigma) = 1 \pmod 2$, so $(x_1(N_0+R))_0 - (x_1(N_0))_0 = 1 \pmod 2$. Therefore, for a unique $N_* \in \{N_0, N_0 + R\}$, $(x_1(N_*))_0 = 0$, giving $e'(T_0^{N_*} T_1 v_0) = v_0$.
+
+Finally, by Lemma~\ref{lem:H0}(2), $T_0^{N_*} T_1(E) \subseteq H_0$ (as $N_* \ge 1$). Thus $w_* := e' \circ T_0^{N_*} T_1$ maps all of $E$ into $\F_2 \cdot v_0$ and satisfies $w_*(v_0) = v_0$, proving $w_*^2 = w_*$ on all of $E$. By Step~2, $w_* Y(g) = v_0$, so $\lambda(w_* Y(g)) = \lambda(v_0) = 1$. Part~(3) follows immediately from \S 139.124, \S 139.131, and \S 139.132--133.
+\end{proof}
+
+\end{document}
