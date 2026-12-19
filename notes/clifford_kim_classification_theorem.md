@@ -130,3 +130,13 @@ Deep checks (depth 400) show apparent avoided sublattices of index 64 at depth 6
 2^s | a at k = 2^s. The union of lines avoids no sublattice. A certificate must therefore use generators in different
 directions at different scales, chosen so that no signed sum lands in any line's hole subgroup. Period-<=2 direction
 patterns from small sets fail; longer periods / CRT-style choices are the next thing to try.
+
+## Dec 19: open D=4 cycle, more evidence and a reformulation
+- Fine-grid LP safe masses: 6.5, 9.4, 12.1, 14.6, 16.3 at windows 6, 10, 14, 18, 22 (sublinear growth like proven-thermal cases).
+- Dual LP measure (lp_dual.py, window 14) is spread out; no atoms forming at torsion points -> no emerging obstruction.
+- Algebraic reformulation: with v cyclic, the orbit module is A = F2[x^{+-1}, y^{+-1}]/(x^2 + t(y) x + 1), O_(k,a) <-> monomial
+  m = x^k y^a, and S = { m : psi(m) = 1 } for one F2-linear functional psi on A (psi = constant term of theta * m).
+  Dilation by 2 is Frobenius m -> m^2; Cartier operators give psi(F^s(a) b) = psi_b(a) with finitely many twisted
+  functionals psi_b. Riesz families = closed subgraphs of this finite "Cartier graph" on which every functional is 1 at 1.
+  The general lemma = existence of such a closed subgraph (for some s, h) whenever no Frobenius-stable isotropic sublattice
+  exists. Open.
