@@ -52,3 +52,12 @@ XIX (4Z x 4Z): proved, |omega| = 1/16.
    which is not even in K^2 because y is not a square in K ([K:K^2] = 2 and K^2(y) = K).
  - Average over the 16 cosets: omega(XIX) = -1/16.
 All 48 Pauli strings of length <= 3 are now classified rigorously: 40 thermal, 8 non-thermal.
+
+## Exact sweep up to length 7 (sweep4.py, sweep_L4..7.out)
+For every Pauli string of length L (first and last factor non-identity), checked exactly:
+ thermal = some direction among 20 carries a base-4 Riesz family (exact prover, all depths);
+ sub     = copies on 2^j Z x 2^j Z commute (exact Frobenius criterion, j <= 4).
+ L=3: 35/1, L=4: 92/52, L=5: 456/120, L=6: 1652/652, L=7: 7040/2176  (thermal/sub).  'both' = 'neither' = 0 throughout.
+ (L=1,2: 3/0 and 2/7.)  12,312 strings, perfect dichotomy.
+Non-thermal invariant states are constructed rigorously only for the 8 strings of length <= 3; for longer 'sub' strings the
+coset average needs the free-coset membership check (y^a lambda^k in K^{2^j}?) to rule out cancellation.
