@@ -121,7 +121,10 @@ automatic sets found.
 Insight: for D >= 4 the certificate must be genuinely two-dimensional, combining lines whose holes have different moduli
 (a CRT-type construction). Designing it is the open step for the general single-qubit classification.
 
-## Why one-dimensional certificates cannot exist for the open cycle (proved argument + data)
+## [RETRACTED Dec 19] Why one-dimensional certificates cannot exist for the open cycle
+RETRACTED: the premise is false. The line (n,n) does NOT miss all multiples of 5 (25 is in S); the holes 5,10,15,20,21,30,31,...
+do not form a subgroup, so the Davenport argument does not apply. In fact the line carries an infinite clique (below).
+
 On the line (n,n) the anticommutation set misses every multiple of 5. Any Riesz family along a single line uses signed sums
 of at least 5 generators; by the Davenport constant of Z/5 (any 5 elements of Z/5 have a nonempty zero-sum subsequence),
 some such sum is a multiple of 5 -- a hole. So no lacunary family along (n,n) exists at any base or depth, and likewise along
@@ -140,3 +143,13 @@ patterns from small sets fail; longer periods / CRT-style choices are the next t
   functionals psi_b. Riesz families = closed subgraphs of this finite "Cartier graph" on which every functional is 1 at 1.
   The general lemma = existence of such a closed subgraph (for some s, h) whenever no Frobenius-stable isotropic sublattice
   exists. Open.
+
+## Dec 19: 2D idempotent cliques certify EVERY primitive non-glider trace up to degree 4 (idem_all.py, idem_all.out)
+Certificate class (2D version of Anand's idempotent criterion): build the LSD-first automaton of the base pair on letters
+(k-bit, a-bit); find a word u whose transition map has an idempotent power e = f_u^m with value(e(z)) = 1 for every state z
+on the zero-padding orbit (blocks of length m|u|). Then t_j = val(u^{mj}) is an infinite clique in the anticommutation
+graph (differences read as zeros followed by powers of u), and the clique lemma gives omega(P) = 0. This only needs
+positive-digit sums, which is weaker than the signed Riesz families -- that is why it succeeds where they failed.
+- KIM gamma=1: word (0,1)(1,0) -> points (2,1)(4^j-1)/3 (the base-4 digit family).
+- Open D=4 cycle t=y^{+-4}+y^{+-3}+y^{+-1}, gamma=y^{+-3}+y^{+-1}: word (1,1), power 6 -> clique (2^{6j}-1)(1,1).
+- All 21 primitive non-glider traces with D <= 4: every base cycle certified with words of length <= 5.
