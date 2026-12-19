@@ -35,3 +35,25 @@ Proof.
 
 Checks: the chain's verdict agrees with the independent sweep (Riesz prover + sublattice test) for all 12,288 Pauli strings of
 length <= 7, including the level j (renorm.py; sweep_L*.out).
+
+## Literature check (Dec 18 2026)
+- Zimboras, Farrelly, Farkas, Masanes, Quantum 6, 748 (2022) ("Does causal dynamics imply local interactions?"): the
+  "fractal QCA" Z -> X, X -> X Y X. Its matrix [[t,1],[1,0]] is conjugate to ours by a single-site Clifford
+  (N = [[1,0],[1,1]] then a Hadamard swap), so it is THE SAME MODEL as the Clifford KIM. They prove no local/quasi-local
+  conserved quantities. Farshi et al. (arXiv:2210.10129, Sec. IV B) attribute to that paper "a strong form of eigenstate
+  thermalization (all eigenstates maximally entangled in the thermodynamic limit)"; I could not find such a statement in
+  the paper's text, and our invariant states with omega(X0X1) = +-1/4 and ring data (|<X0X1>| = 0.27-0.67 for L <= 10)
+  contradict the strongest reading. Must be checked by hand and discussed in any paper.
+- Gutschow-Uphoff-Werner-Zimboras, J. Math. Phys. 51, 015203 (2010): periodic / glider / fractal classes; invariant
+  stabilizer and quasifree states; no classification of thermalizing observables.
+- Kapustin-Radamovich, arXiv:2601.00511 (2026): weak/strong thermalization of initial (product, stabilizer, SRE) states
+  under soliton-free Clifford QCAs; no statement about all invariant states / eigenstates.
+- Tsuji, arXiv:2611.22391 (2026): strong ETH for Singer-cycle circuits (size-dependent).
+Conclusion: the observable-by-observable classification appears new.
+
+## General single-qubit circuits (gen_t.py, t_sweep.py, probe_t.py)
+Doubling identities hold for any trace t (Frobenius), so the renormalization (gamma,beta) -> ((gamma t+beta)_e, beta_e) and
+the Riesz machine work for every t. Base cycles (beta=0, gamma symmetric) were certified thermal for t = y^{-1}+y,
+y^{-1}+1+y, y^{-2}+y^2, y^{-2}+1+y^2. For t = y^{-2}+y^{-1}+y+y^2 and y^{-2}+y^{-1}+1+y+y^2 some base cycles have no Riesz
+family and instead a commuting sub-lattice with ODD time step (7, 8): new obstructions invisible to the 2-power renormalization.
+The general classification must also restrict to odd time steps q (trace of M^q) -- open.
