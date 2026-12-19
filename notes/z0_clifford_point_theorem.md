@@ -23,3 +23,19 @@ i.e. |<Z0>| = O(L^{-1/4}), in every joint eigenbasis.
 Remarks: anticommuting cliques in this orbit appear bounded (largest found: 8), so the clique method fails; the Riesz-product
 certificate only needs f to vanish on supp(phi) - {0}, not on all pairwise differences.
 Checks: recursions on a table (k<=300), machine == table, direct Pauli propagation for all 121 positive n in D with n <= 341.
+
+## Perturbation away from the Clifford point
+
+**Theorem.** Let delta = |h - pi/4| <= 2^{-5}. Every (T, tau_h)-invariant state satisfies |omega(Z0)| <= 2 delta^{1/10}.
+
+**Proof.** U_h = U_{pi/4} e^{-i delta' M}, M = sum_j Z_j, delta' = h - pi/4, so tau_h(B) = e^{i delta' M} tau_0(B) e^{-i delta' M}
+(tau_0 := tau_{pi/4}) and ||tau_h(B) - tau_0(B)|| <= |delta| ||[M, tau_0(B)]|| <= 2 delta |supp tau_0(B)|.
+Telescoping, ||tau_h^k(Z0) - tau_0^k(Z0)|| <= sum_{s=1}^k 2 delta (2s+1) = 2 delta (k^2 + 2k).
+With O_n^h = T^n tau_h^{2n}(Z0) and f_h(d) = Re omega(O_0^h O_d^h): for d in D_J (balanced base-4, |d| <= (4^J-1)/3),
+O_0 anticommutes with O_d at delta = 0, so |f_h(d)| <= ||O_d^h - O_d^0|| <= 2 delta (k^2+2k) with k = 2|d|, hence <= 2 delta 16^J.
+The Riesz identity becomes  m^2 2^J <= sum_d f_h(d) phi_J(d) <= 1 + (2^J - 1) * 2 delta 16^J, i.e.
+  m^2 <= 2^{-J} + 2 delta 16^J.
+Take J = floor(log2(1/delta)/5) >= 1: 2^{-J} <= 2 delta^{1/5}, 16^J <= delta^{-4/5}, so m^2 <= 4 delta^{1/5}.
+
+Comment: this is the first bound of this type off the Clifford point, but it is weak (it beats lambda(h) only for delta < ~5e-8).
+The loss is the crude growth estimate 2 delta k^2; a light-cone-edge estimate of the anticommutators would improve the exponent.
