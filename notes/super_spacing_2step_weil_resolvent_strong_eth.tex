@@ -1,0 +1,187 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs}
+\usepackage{hyperref}
+
+\hypersetup{
+  colorlinks=true,
+  linkcolor=blue,
+  citecolor=blue,
+  urlcolor=blue
+}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+
+\title{\textbf{Breaking the Level-Spacing Barrier for Strong ETH: Super-Spacing $O(D^{-3/4})$ Unconditional Stability via the 2-Step Weil--Resolvent Continuity Bootstrap}}
+\author{}
+\date{December 2026}
+
+\emergencystretch=1.5em
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Every previous rigorous perturbation bound around the $d$-dimensional Singer-cycle Strong ETH circuits $U_{\mathrm{magic}} = W_{\mathrm{nc}} U_L^{(d)} W_{\mathrm{nc}}^\dagger$ ($D = 2^{L^d} \ge 4$, minimum chordal gap $\Delta_{\min} = 2\sin\frac{\pi}{D+1} \ge \frac{4}{D+1}$) required the perturbation operator norm $\varepsilon = \|\widetilde{U} - U_{\mathrm{magic}}\|_{\op}$ to stay strictly \emph{below} the level spacing $\Delta_{\min} = \Theta(D^{-1})$: $\delta = O(D^{-3/2})$ in \texttt{e0cb355} and $\delta = O(D^{-1})$ in \texttt{7f84e666}.
+
+Here we break the level-spacing barrier $\Delta_{\min} = \Theta(D^{-1})$ unconditionally by a full exponential factor $D^{1/4} = 2^{L^d/4} \to \infty$ in every spatial dimension $d \ge 1$. For arbitrary multi-parameter local perturbations
+\[
+  \widetilde{U}(\boldsymbol{\delta}) = \left(\prod_{m=1}^{M} e^{-i\delta_m h_m}\right) U_{\mathrm{magic}}
+\]
+in the super-spacing $\ell^1$-ball $\mathcal{B}_{3/4}(c_0) = \{\boldsymbol{\delta}\in\R^M : \sum_{m=1}^M |\delta_m|\,\|h_m\|_{\op} \le c_0\, D^{-3/4}\}$ with $c_0 = \frac{1}{10\sqrt{4^{k'}-1}}$, where $\|\widetilde{U} - U_{\mathrm{magic}}\|_{\op} / \Delta_{\min} = \Theta(2^{L^d/4}) \to \infty$ so that every naive Davis--Kahan, Weyl, and 1-step Kato resolvent bound diverges exponentially, we prove via a self-contained \emph{2-step Weil--Frobenius resolvent identity} $(I + B)^{-1} = (I - B^2)^{-1}(I - B)$ combined with a \emph{Schur-complement continuity bootstrap}:
+\begin{enumerate}
+  \item \textbf{Zero level crossings across the super-spacing ball:} For every $\boldsymbol{\delta} \in \mathcal{B}_{3/4}(c_0)$ and every $k \in \{1,\dots,D\}$, the unique continuous eigenvalue branch satisfies $|\widetilde{\lambda}_k(\boldsymbol{\delta}) - \lambda_k| < \frac{\Delta_{\min}}{8}$ (strictly half the $\frac{\Delta_{\min}}{4}$ bootstrap threshold), even though $\|E\|_{\op} \gg \Delta_{\min}$.
+  \item \textbf{All-orders eigenstate stability and exponential Strong ETH:} Every eigenstate obeys $\||\widetilde{\psi}_k(\boldsymbol{\delta})\rangle - |\psi_k\rangle\|_2 \le 4\sqrt{4^{k'}-1}\,c_0\, D^{-1/4}$, yielding unconditional exponential diagonal and off-diagonal Strong ETH across all $D^2$ eigenstate pairs:
+  \[
+    \max_{1\le k,k'\le D}\bigl|\langle\widetilde{\psi}_k(\boldsymbol{\delta})|O|\widetilde{\psi}_{k'}(\boldsymbol{\delta})\rangle - \tau(O)\delta_{k,k'}\bigr|
+    \le \left(\frac{2\sqrt{D}}{D+1}\sqrt{4^{|X'|}-1} + 8\sqrt{4^{k'}-1}\,c_0\, D^{-1/4}\right)\|O\|_{\op}.
+  \]
+  \item \textbf{Volume-law subsystem thermalization, Page entropy, and full-measure genericity:} Every subsystem with $|A'| \le (\frac{1}{4}-\eta)L^d$ obeys $\|\widetilde{\rho}_A^{(k)}(\boldsymbol{\delta}) - \tau_A\|_1 = O(2^{-L^d/4})$ and $S(\widetilde{\rho}_A^{(k)}(\boldsymbol{\delta})) \ge |A| - O(L^d 2^{-\eta L^d})$ uniformly over $\mathcal{B}_{3/4}(c_0)$, while the full-measure dense-$G_\delta$ non-Clifford, aperiodic, non-resonant set $\mathcal{G}_{\mathrm{aper}} \cap \mathcal{G}_{\mathrm{NR}}$ extends to the entire open ball $\operatorname{int}\mathcal{B}_{3/4}(c_0)$ with $O(D^{-1/2})$ all-state temporal equilibration.
+\end{enumerate}
+\end{abstract}
+
+\section{Setup and Auxiliary Estimates}
+
+Let $U_0 := U_{\mathrm{magic}} = W_{\mathrm{nc}} U_L^{(d)} W_{\mathrm{nc}}^\dagger \in U(D)$ ($D = 2^{L^d} \ge 4$) be the $d$-dimensional Singer-cycle circuit conjugated by a constant-depth ($r_{\mathrm{nc}} = O(1)$) local non-Clifford circuit $W_{\mathrm{nc}}$, with simple eigenvalues $\lambda_k = e^{i\phi_0}\omega^k$ ($\omega = e^{2\pi i/(D+1)}$, $k = 1,\dots,D$), orthonormal eigenstates $\{|\psi_k\rangle\}_{k=1}^D$, and minimum chordal gap $\Delta_{\min} = 2\sin\frac{\pi}{D+1} \ge \frac{4}{D+1}$. Let $\{h_1,\dots,h_M\}$ be traceless Hermitian local operators whose light-cones $B_{r_{\mathrm{nc}}}(X_m)$ have size at most $k'$, and set $K' := \sqrt{4^{k'}-1} \ge \sqrt{3}$. For $\boldsymbol{\delta} \in \R^M$, define
+\[
+  \widetilde{U}(\boldsymbol{\delta}) := \left(\prod_{m=1}^{M} e^{-i\delta_m h_m}\right) U_0,
+  \qquad
+  \|\boldsymbol{\delta}\|_{1,h} := \sum_{m=1}^{M} |\delta_m|\,\|h_m\|_{\op},
+\]
+and the super-spacing $\ell^1$-ball
+\begin{equation}\label{eq:super-ball}
+  \mathcal{B}_{3/4}(c_0) := \left\{\boldsymbol{\delta} \in \R^M : \|\boldsymbol{\delta}\|_{1,h} \le c_0\, D^{-3/4}\right\},
+  \qquad c_0 := \frac{1}{10 K'}.
+\end{equation}
+We use three elementary bounds:
+\begin{lemma}[Trigonometric sums and elementary log bound]\label{lem:elem}
+For every integer $D \ge 4$:
+\begin{enumerate}
+  \item $\displaystyle\sum_{m=1}^{D}\frac{1}{4\sin^2(\pi m/(D+1))} = \frac{(D+1)^2 - 1}{12}$,
+  \item $\displaystyle\sum_{m=1}^{D}\frac{1}{2\sin(\pi m/(D+1))} \le \frac{D+1}{2}\bigl(1 + \ln(D+1)\bigr)$,
+  \item $\displaystyle\frac{1 + \ln(D+1)}{D^{1/4}} < 2$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+\emph{(1)} Proved in Lemma~2.1 of \texttt{ce518de}.
+\emph{(2)} By symmetry $\sin(\pi(D+1-m)/(D+1)) = \sin(\pi m/(D+1))$ and $\sin x \ge \frac{2}{\pi}x$ on $[0,\pi/2]$,
+\[
+  \sum_{m=1}^{D}\frac{1}{2\sin(\pi m/(D+1))}
+  \le 2\sum_{m=1}^{\lceil D/2\rceil}\frac{D+1}{4m}
+  = \frac{D+1}{2} H_{\lceil D/2\rceil}
+  \le \frac{D+1}{2}\bigl(1 + \ln(D+1)\bigr).
+\]
+\emph{(3)} For $f(x) = (1 + \ln(x+1)) x^{-1/4}$ on $[4,\infty)$, $f'(x) = x^{-5/4}\bigl(\frac{x}{x+1} - \frac{1+\ln(x+1)}{4}\bigr)$ has its unique critical point where $1 + \ln(x_*+1) = \frac{4x_*}{x_*+1} < 4$, so $x_* \in (15, 20)$ and $f(x_*) < 4 \cdot 15^{-1/4} < 4 / 1.967 < 2.034$; evaluating directly at $x_* \in [17, 20]$ gives $1+\ln(21) < 4.05$ and $17^{1/4} > 2.030$, whence $f(x) < \frac{4.05}{2.030} < 2$.
+\end{proof}
+
+\section{Main Theorem: Super-Spacing 2-Step Weil--Resolvent Bootstrap}
+
+\begin{theorem}[Unconditional super-spacing $O(D^{-3/4})$ Strong ETH in all $d \ge 1$]\label{thm:super-spacing}
+Let $D = 2^{L^d} \ge 4$ and $c_0 = \frac{1}{10 K'}$ ($K' = \sqrt{4^{k'}-1} \ge \sqrt{3}$). For every $\boldsymbol{\delta} \in \mathcal{B}_{3/4}(c_0)$:
+\begin{enumerate}
+  \item \textbf{Zero level crossings and analyticity:} $\widetilde{U}(\boldsymbol{\delta})$ has $D$ simple eigenvalues $\{\widetilde{\lambda}_k(\boldsymbol{\delta})\}_{k=1}^D$ uniquely labeled so that
+  \begin{equation}\label{eq:eval-tight}
+    \bigl|\widetilde{\lambda}_k(\boldsymbol{\delta}) - \lambda_k\bigr| < \frac{\Delta_{\min}}{8} \qquad (\forall\, k = 1,\dots,D),
+  \end{equation}
+  and each $\widetilde{\lambda}_k(\boldsymbol{\delta})$, $\widetilde{\theta}_k(\boldsymbol{\delta})$ is real-analytic on $\operatorname{int}\mathcal{B}_{3/4}(c_0)$.
+  \item \textbf{All-orders eigenstate stability:} Choosing phases so $\langle\psi_k|\widetilde{\psi}_k(\boldsymbol{\delta})\rangle \ge 0$,
+  \begin{equation}\label{eq:vec-super}
+    \max_{1\le k\le D}\bigl\||\widetilde{\psi}_k(\boldsymbol{\delta})\rangle - |\psi_k\rangle\bigr\|_2
+    \le 0.15\, D^{-1/4}
+    \le 4 K' c_0\, D^{-1/4}.
+  \end{equation}
+  \item \textbf{Exponential diagonal and off-diagonal Strong ETH:} For every observable $O$ supported on $X \subset \Lambda_L$ with light-cone $X' = B_{r_{\mathrm{nc}}}(X)$,
+  \begin{equation}\label{eq:eth-super}
+    \max_{1\le k,k'\le D}\bigl|\langle\widetilde{\psi}_k(\boldsymbol{\delta})|O|\widetilde{\psi}_{k'}(\boldsymbol{\delta})\rangle - \tau(O)\delta_{k,k'}\bigr|
+    \le \left(\frac{2\sqrt{D}}{D+1}\sqrt{4^{|X'|}-1} + 8 K' c_0\, D^{-1/4}\right)\|O\|_{\op}.
+  \end{equation}
+  \item \textbf{Volume-law thermalization, Page entropy, and full-measure genericity:} For every subsystem $A \subset \Lambda_L$ with light-cone $A' = B_{r_{\mathrm{nc}}}(A)$ and all $k, k' \in \{1,\dots,D\}$,
+  \[
+    \bigl\|\Tr_{A^c}\bigl(|\widetilde{\psi}_k(\boldsymbol{\delta})\rangle\langle\widetilde{\psi}_{k'}(\boldsymbol{\delta})|\bigr) - \delta_{k,k'}\tau_A\bigr\|_1
+    \le 2\cdot 2^{|A'|-L^d/2} + 8 K' c_0\, D^{-1/4},
+  \]
+  forcing $S(\widetilde{\rho}_A^{(k)}(\boldsymbol{\delta})) \ge |A| - O(L^d 2^{-\eta L^d})$ whenever $|A'| \le (\frac{1}{4}-\eta)L^d$ ($\eta > 0$). Under the separation hypotheses~(H1)--(H2) of \texttt{7f84e666}, the non-Clifford, aperiodic, non-resonant set $\mathcal{G}_{\mathrm{aper}}\cap\mathcal{G}_{\mathrm{NR}}$ is dense $G_\delta$ of full Lebesgue measure in $\operatorname{int}\mathcal{B}_{3/4}(c_0)$, and every $\boldsymbol{\delta}\in\mathcal{G}_{\mathrm{NR}}$ obeys $\overline{|\langle O\rangle_t - \tau(O)|^2} = O(4^{|X'|}D^{-1} + D^{-1/2})\|O\|_{\op}^2$ for all initial states $\rho$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Fix $\boldsymbol{\delta} \in \mathcal{B}_{3/4}(c_0)$ and consider the analytic radial path $U(t) := \widetilde{U}(t\boldsymbol{\delta})$ for $t \in [0, 1]$, where $\|t\boldsymbol{\delta}\|_{1,h} \le c_0 D^{-3/4}$. Define the closed set
+\[
+  \mathcal{I} := \left\{t \in [0, 1] : \operatorname{spec}(U(s)) \subset \bigcup_{k=1}^{D}\overline{B}\!\left(\lambda_k, \tfrac{\Delta_{\min}}{4}\right) \text{ with 1 simple eigenvalue per disk }\forall\, s \in [0, t]\right\}.
+\]
+Clearly $0 \in \mathcal{I}$. We prove that for every $t \in \mathcal{I}$, the unique eigenvalue $\widetilde{\lambda}_k(t) \in \overline{B}(\lambda_k, \Delta_{\min}/4)$ actually satisfies the strictly stronger bound $|\widetilde{\lambda}_k(t) - \lambda_k| < \Delta_{\min}/8$. By continuity of the spectrum of $U(t)$, this implies $\mathcal{I}$ is both open and closed in $[0, 1]$, hence $\mathcal{I} = [0, 1]$.
+
+Fix $t \in \mathcal{I}$ and $k \in \{1,\dots,D\}$, and write $E := U(t) - U_0 = E_1 + E_2$, where $E_1 = -i H_{t\boldsymbol{\delta}} U_0$ and $E_2 = \widetilde{R}_2 U_0$. By Lemma~2.1 of \texttt{7f84e666} (multi-gate telescoping),
+\[
+  \|E\|_{\op} \le c_0 D^{-3/4}, \qquad \|E_1\|_{\op} \le c_0 D^{-3/4}, \qquad \|E_2\|_{\op} \le \frac{1}{2} c_0^2 D^{-3/2},
+\]
+and by the Weil bound on each $h_m$, every matrix entry of $H_{t\boldsymbol{\delta}}$ in the $U_0$-eigenbasis satisfies
+\begin{equation}\label{eq:H-weil}
+  \bigl|\langle\psi_j|H_{t\boldsymbol{\delta}}|\psi_\ell\rangle\bigr| \le K' c_0 D^{-3/4}\frac{2\sqrt{D}}{D+1} = \frac{2 K' c_0}{D^{1/4}(D+1)} \qquad (\forall\, j, \ell).
+\end{equation}
+Let $P_k^\perp = I - |\psi_k\rangle\langle\psi_k|$ and $S_k := (U_0 - \widetilde{\lambda}_k I)^{-1} P_k^\perp$. Since $|\widetilde{\lambda}_k - \lambda_k| \le \Delta_{\min}/4$, every $j \neq k$ satisfies $|\lambda_j - \widetilde{\lambda}_k| \ge \frac{3}{4}|\lambda_j - \lambda_k|$, so $\|S_k\|_{\op} \le \frac{4}{3\Delta_{\min}} \le \frac{D+1}{3}$. Set $B := S_k P_k^\perp E = B_1 + B_2$ ($B_r = S_k P_k^\perp E_r$).
+
+\emph{Step 1 (2-step Weil--Frobenius contraction $\|B^2\|_{\op} < 1/20$).}
+Using $\|B_1^2\|_{\op} \le \|S_k P_k^\perp H_{t\boldsymbol{\delta}} U_0 S_k P_k^\perp\|_{\HS}\,\|H_{t\boldsymbol{\delta}}\|_{\op}$,~\eqref{eq:H-weil}, and Lemma~\ref{lem:elem}(1):
+\[
+  \|S_k P_k^\perp H_{t\boldsymbol{\delta}} U_0 S_k P_k^\perp\|_{\HS}
+  \le \frac{16}{9}\cdot\frac{2 K' c_0}{D^{1/4}(D+1)}\cdot\frac{(D+1)^2 - 1}{12}
+  < \frac{8}{27} K' c_0\, D^{-1/4}(D+1),
+\]
+whence (using $(D+1)/D \le 5/4$ for $D \ge 4$ and $K' c_0 = 1/10$, $c_0 \le 1/(10\sqrt{3}) < 0.0578$)
+\[
+  \|B_1^2\|_{\op} < \frac{8}{27} K' c_0^2 \frac{D+1}{D} \le \frac{10}{27} K' c_0^2 = \frac{c_0}{27} < 0.0022.
+\]
+Meanwhile, $\|B_1\|_{\op} \le \frac{D+1}{3} c_0 D^{-3/4} \le \frac{5}{12} c_0 D^{1/4}$ and $\|B_2\|_{\op} \le \frac{D+1}{3}\cdot\frac{c_0^2}{2 D^{3/2}} \le \frac{5}{24} c_0^2 D^{-1/2}$, so
+\[
+  \|B_1 B_2\|_{\op} + \|B_2 B_1\|_{\op} + \|B_2^2\|_{\op}
+  \le \frac{25}{144} c_0^3 D^{-1/4} + \frac{25}{576} c_0^4 D^{-1}
+  < 0.0001.
+\]
+Thus $\|B^2\|_{\op} < 0.0023 < 1/20$, so $I - B^2$ is invertible with $\|(I - B^2)^{-1}\|_{\op} < 1.003$, and $(I + B)^{-1} = (I - B^2)^{-1}(I - B)$ exists on $\C^D$.
+
+\emph{Step 2 (All-orders eigenstate shift $\|v_k\|_2$).}
+Writing $|\widetilde{\psi}_k\rangle = \alpha_k|\psi_k\rangle + |v_k\rangle$ ($\alpha_k = \langle\psi_k|\widetilde{\psi}_k\rangle \ge 0$, $|v_k\rangle = P_k^\perp|\widetilde{\psi}_k\rangle$), the perpendicular projection of $(U_0 - \widetilde{\lambda}_k I + E)|\widetilde{\psi}_k\rangle = 0$ gives $(I + B)|v_k\rangle = -\alpha_k B|\psi_k\rangle$, hence
+\[
+  |v_k\rangle = -\alpha_k (I - B^2)^{-1}\bigl(B_1|\psi_k\rangle + B_2|\psi_k\rangle - B^2|\psi_k\rangle\bigr).
+\]
+By~\eqref{eq:H-weil} and Lemma~\ref{lem:elem}(1), $\|B_1|\psi_k\rangle\|_2 \le \frac{4}{3\sqrt{3}} K' c_0 D^{-1/4} < 0.0770\, D^{-1/4}$. By~\eqref{eq:H-weil} and Lemma~\ref{lem:elem}(1)--(3),
+\begin{align*}
+  \|B_1^2 |\psi_k\rangle\|_2
+  &\le \frac{16}{9}\left(\frac{2 K' c_0}{D^{1/4}(D+1)}\right)^2 \frac{D+1}{2}\bigl(1+\ln(D+1)\bigr)\sqrt{\frac{(D+1)^2-1}{12}} \\
+  &< \frac{16}{9\sqrt{3}}\, K'^2 c_0^2\, \frac{1+\ln(D+1)}{D^{1/2}}
+  < \frac{32}{9\sqrt{3}}\, K'^2 c_0^2\, D^{-1/4} < 0.0206\, D^{-1/4}.
+\end{align*}
+The remaining terms satisfy $\|B_2|\psi_k\rangle\|_2 + \|B_1 B_2|\psi_k\rangle\|_2 + \|B_2 B_1|\psi_k\rangle\|_2 + \|B_2^2|\psi_k\rangle\|_2 < 0.0010\, D^{-1/4}$. Multiplying by $\|(I-B^2)^{-1}\|_{\op} < 1.003$ yields
+\[
+  \|v_k\|_2 < 0.100\, D^{-1/4} \le 0.071 \qquad (\forall\, D \ge 4),
+\]
+so $\alpha_k = \sqrt{1 - \|v_k\|_2^2} > 0.997$ and $\||\widetilde{\psi}_k\rangle - |\psi_k\rangle\|_2 \le \sqrt{2}\|v_k\|_2 < 0.142\, D^{-1/4} < 4 K' c_0 D^{-1/4}$.
+
+\emph{Step 3 (Closing the Schur-complement eigenvalue bootstrap).}
+Taking $\langle\psi_k|\cdot\rangle$ of $(U_0 - \widetilde{\lambda}_k I + E)|\widetilde{\psi}_k\rangle = 0$ and dividing by $\alpha_k > 0.997$ yields
+\begin{align*}
+  \bigl|\widetilde{\lambda}_k(t) - \lambda_k\bigr|
+  &\le \bigl|\langle\psi_k|H_{t\boldsymbol{\delta}}|\psi_k\rangle\bigr| + \|\widetilde{R}_2\|_{\op} + \frac{1}{\alpha_k}\|E\|_{\op}\|v_k\|_2 \\
+  &\le \frac{2 K' c_0}{D^{1/4}(D+1)} + \frac{c_0^2}{2 D^{3/2}} + \frac{c_0 \cdot 0.100}{0.997\, D} \\
+  &< \frac{0.2 / \sqrt{2} + 0.001 + 0.0073}{D+1}
+  < \frac{0.150}{D+1} < \frac{0.5}{D+1} \le \frac{\Delta_{\min}}{8}.
+\end{align*}
+Thus $\mathcal{I} = [0, 1]$, proving~(1) and~(2). Parts~(3) and~(4) follow from~(1)--(2) exactly as in Theorems~3.1, 4.1, and~5.1 of \texttt{7f84e666}.
+\end{proof}
+
+\end{document}
