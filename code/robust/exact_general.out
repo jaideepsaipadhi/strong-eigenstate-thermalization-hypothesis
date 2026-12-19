@@ -1,0 +1,48 @@
+X    direction (1,-1): PROVED for all depths  (5 states)
+Y    direction (2,-1): PROVED for all depths  (3 states)
+Z    direction (2,-1): PROVED for all depths  (3 states)
+XX   non-thermal side (commuting sub-lattice) -- skipped
+XY   non-thermal side (commuting sub-lattice) -- skipped
+XZ   non-thermal side (commuting sub-lattice) -- skipped
+YX   non-thermal side (commuting sub-lattice) -- skipped
+YY   direction (1,-1): PROVED for all depths  (5 states)
+YZ   non-thermal side (commuting sub-lattice) -- skipped
+ZX   non-thermal side (commuting sub-lattice) -- skipped
+ZY   non-thermal side (commuting sub-lattice) -- skipped
+ZZ   direction (1,-1): PROVED for all depths  (5 states)
+XIX  non-thermal side (commuting sub-lattice) -- skipped
+XIY  direction (2,2): PROVED for all depths  (9 states)
+XIZ  direction (2,-2): PROVED for all depths  (9 states)
+XXX  direction (4,-4): PROVED for all depths  (14 states)
+XXY  direction (2,2): PROVED for all depths  (9 states)
+XXZ  direction (2,-2): PROVED for all depths  (9 states)
+XYX  direction (8,-4): PROVED for all depths  (10 states)
+XYY  direction (2,2): PROVED for all depths  (9 states)
+XYZ  direction (8,-4): PROVED for all depths  (11 states)
+XZX  direction (8,-4): PROVED for all depths  (10 states)
+XZY  direction (8,-4): PROVED for all depths  (11 states)
+XZZ  direction (2,-2): PROVED for all depths  (9 states)
+YIX  direction (2,-2): PROVED for all depths  (9 states)
+YIY  direction (2,-2): PROVED for all depths  (8 states)
+YIZ  direction (2,-2): PROVED for all depths  (9 states)
+YXX  direction (2,-2): PROVED for all depths  (9 states)
+YXY  direction (2,-1): PROVED for all depths  (3 states)
+YXZ  direction (8,-4): PROVED for all depths  (11 states)
+YYX  direction (2,-2): PROVED for all depths  (9 states)
+YYY  direction (2,-2): PROVED for all depths  (8 states)
+YYZ  direction (8,-4): PROVED for all depths  (11 states)
+YZX  direction (8,-4): PROVED for all depths  (11 states)
+YZY  direction (1,-1): PROVED for all depths  (5 states)
+YZZ  direction (8,-4): PROVED for all depths  (11 states)
+ZIX  direction (2,2): PROVED for all depths  (9 states)
+ZIY  direction (2,2): PROVED for all depths  (9 states)
+ZIZ  direction (2,-2): PROVED for all depths  (8 states)
+ZXX  direction (2,2): PROVED for all depths  (9 states)
+ZXY  direction (8,-4): PROVED for all depths  (11 states)
+ZXZ  direction (2,-1): PROVED for all depths  (3 states)
+ZYX  direction (8,-4): PROVED for all depths  (11 states)
+ZYY  direction (8,-4): PROVED for all depths  (11 states)
+ZYZ  direction (1,-1): PROVED for all depths  (5 states)
+ZZX  direction (2,2): PROVED for all depths  (9 states)
+ZZY  direction (8,-4): PROVED for all depths  (11 states)
+ZZZ  direction (2,-2): PROVED for all depths  (8 states)
