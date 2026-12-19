@@ -1,6 +1,6 @@
 import itertools, sys
 exec(open('cliff_classify.py').read().split('for L in (1,2,3):')[0].replace("Rs=[int(x) for x in sys.argv[1].split(',')]; G=int(sys.argv[2])","Rs=[40]; G=8"))
-for name in ["XX","XY","XZ","ZX","XIX","Z","X"]:
+for name in sys.argv[1:]:
     s=tuple("IXYZ".index(c) for c in name); S=Sset(s)
     found=[]
     for q in range(1,9):

@@ -48,3 +48,4 @@ while stack:
         st=(co,pv,s2,nz or e!=0)
         if st not in seen: seen.add(st); stack.append(st)
 print("reachable product states:",len(seen),"max offset",maxoff,"violations:",len(bad))
+for st in seen: print("state:",st)
