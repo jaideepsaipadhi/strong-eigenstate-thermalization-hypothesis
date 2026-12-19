@@ -113,7 +113,7 @@ $D(k\otimes k)D=e^{-i\pi/4}\,\mathrm{SWAP}\,e^{i\frac\pi4X\otimes X}(k\otimes k)
 Conjugation by $k$ sends $Z$ to $\pm Y$ with the same sign on both sites, so $D(k\otimes k)D=e^{-i\frac\pi4(ZZ+YY)}(k\otimes k)$. Since $\mathrm{SWAP}=e^{-i\pi/4}e^{i\frac\pi4(XX+YY+ZZ)}$ and the three terms commute, $e^{-i\frac\pi4(YY+ZZ)}=e^{-i\pi/4}\mathrm{SWAP}\,e^{i\frac\pi4XX}$. For the second statement, the Ising gates on the even bonds cancel the $D^*$ inside each dimer. What is left on an odd bond is $(k\otimes k)D(Fv\otimes Fu)=D^*[D(k\otimes k)D](Fv\otimes Fu)$, which is a phase times $D^*(b\otimes a)$.
 \end{proof}
 
-\begin{theorem}[Dimer scar]\label{thm:dimer}
+\begin{theorem}[Dimer scar \cite{paperA}]\label{thm:dimer}
 Let $\Psi_h=\Psi_{\rm e}(\ket-,F^*\ket-)$. For every $h$ and every even $L\ge2$, $U_h\Psi_h$ is a phase times $\Psi_{\rm o}(F^*\ket-,\ket-)$, and $U_h^2\Psi_h$ is a phase times $\Psi_h$. In $\Psi_h$, $\braket{X_{2m}X_{2m+1}}=\cos2h$ and $\braket{X_{2m}Y_{2m+1}}=-\sin2h$. On every even ring with $L\ge4$ there is a joint eigenvector of $U_h$ and the shift with $|\braket{X_0X_1}|\ge\frac12|\cos2h|$, and one with $|\braket{X_0Y_1}|\ge\frac14|\sin2h|$.
 \end{theorem}
 
@@ -312,5 +312,6 @@ The proofs in this paper were developed with Claude (Anthropic), Neon and Helium
 \begin{thebibliography}{9}
 \bibitem{BKP} B.~Bertini, P.~Kos and T.~Prosen, Exact spectral form factor in a minimal model of many-body quantum chaos, Phys. Rev. Lett. \textbf{121} (2018), 264101.
 \bibitem{classif} J.~S.~Padhi and P.~Anand, Which observables thermalize in the Clifford kicked Ising chain, preprint (2026).
+\bibitem{paperA} J.~S.~Padhi and P.~Anand, Strong eigenstate thermalization fails in chaotic local circuits, preprint (2026).
 \end{thebibliography}
 \end{document}
