@@ -1,0 +1,801 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{braket}
+\usepackage{graphicx}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Main Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\symp}[2]{\langle #1,#2\rangle}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CT}{\operatorname{CT}}
+
+\title{A Few Notes on the Strong Eigenstate Thermalization Hypothesis}
+\author{Jaideep Sai Padhi}
+\address{Purdue University}
+\email{jpadhi@purdue.edu}
+\author{Prince Anand}
+\address{Independent researcher}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+We collect several results on strong eigenstate thermalization (every eigenvector of a local quantum circuit is thermal for every local observable). Our main result is that strong ETH fails for every translation-invariant Floquet circuit built from a layer of controlled-$Z$ gates and a layer of identical single-qubit gates. It rests on the self-dual kicked Ising chain: at every value of the longitudinal field we construct an exact product-of-dimers eigenvector of the two-step Floquet operator, and deduce that on every even ring some eigenvector has $|\langle X_0X_1\rangle|\ge\frac12|\cos2h|$ or $|\langle X_0Y_1\rangle|\ge\frac14|\sin2h|$, and that the trace is never the unique invariant state. The mechanism persists off the self-dual point: with the Ising coupling at $\pi/4$ and any transverse kick $b$, strong ETH fails at every point of the two-parameter family, with an explicit dimer eigenvector as witness. Extending the Floquet supersymmetry of Iadecola and Hsieh, every such circuit is a product of two involutions, which forces its quasienergies $0$ and $\pi$ to have combined multiplicity at least $2^{L/2}$. Complementing this, we prove that $X_0$, $Z_0Z_1$ and $Y_0Y_1$ are thermal in every joint eigenvector at every field, at rate $L^{-1/2}$, and that $|\omega(Z_0)|\le\frac12$ sharply for every invariant state. Next, for translation-invariant Clifford circuits in every dimension, on qubits and on qudits of any prime dimension, we record two general tools, the pinching identity and an anticommuting-clique bound, and we prove, by a Cartier criterion and the Chevalley--Warning theorem, that every translation-invariant Clifford circuit on qubits has a local Pauli string with a commuting sub-orbit, so that its anticommuting cliques stay bounded, the circuit is not uniquely ergodic on the infinite chain, and on rings of $2^a$ cells strong ETH fails for that string: some Floquet eigenvector has $\langle P\rangle\ge1/p$. Finally, on rings of size $3^m$ we prove strong ETH in every eigenbasis for single-qubit moving Clifford circuits, conditionally on a multiplicative-order hypothesis that all our data support.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $U$ be a unitary on a finite chain of qubits and let $O$ be a local observable. The strong eigenstate thermalization hypothesis asks that every eigenvector $\psi$ of $U$, in every eigenbasis, satisfy $\braket{\psi|O|\psi}\approx\tau(O)$, where $\tau$ is the normalized trace, with an error that tends to zero as the chain grows. For natural translation-invariant models this is open. Unconditional results are known only for circuits whose gates depend on the system size, such as Tsuji's Singer-cycle circuits \cite{Tsuji}, or that are not translation-invariant.
+
+Our main result is negative. The self-dual kicked Ising chain is a standard example of a maximally chaotic local circuit, and it is widely expected to satisfy strong ETH. We show that it does not. For Hamiltonians, Shiraishi and Mori constructed translation-invariant local Hamiltonians without local conserved quantities that violate ETH by embedding target states \cite{ShiraishiMori} (see \cite{MMSR} for a discussion of the block structure such embeddings create). A textbook Hamiltonian also fails without embedding: on a four-parameter family of couplings and fields, the XYZ chain in a magnetic field, which has no local conserved quantities \cite{ShiraishiXYZ}, has the uniform product state $|\theta\rangle^{\otimes L}$ as an exact eigenstate at a finite energy density, non-degenerate for almost every point of the family (\texttt{notes/nonintegrable\_hamiltonian\_strong\_eth\_disproof.tex}; we checked it numerically, for instance at $L=10$, where the state sits at the $35$th percentile of the spectrum). Rigorous counterexamples to the Floquet version of ETH were also known, again for drives designed to host them: Sugiura, Kuwahara and Saito gave exact scar states for driven Hamiltonians of PXP type \cite{SKS}, Mizuta, Takasan and Kawakami for two-step drives with Rydberg blockade \cite{MTK}, and Logari\'c, Dooley, Pappalardi and Goold embedded scars into dual-unitary circuits by construction \cite{LDPG}. Here no engineering is involved: the non-thermal eigenvectors belong to a textbook model and to every circuit built from a CZ layer and a layer of identical single-qubit gates.
+
+\begin{theorem*}[a strict counterexample; Theorem~\ref{thm:certified}]
+There is an explicit translation-invariant (under shifts by two sites) local Floquet circuit of qubits on rings of every even length $L\ge4$, built from a CZ-type Ising layer and single-qubit gates, with the following property: for every $L$ it has a simple eigenvalue whose eigenvector, a product of two-site blocks, has $|\braket{Z_0}|=\sqrt7/4\approx0.661$ and $\braket{Z_0Z_1}=-7/16$, while the infinite-temperature values are $0$. Since the eigenvalue is simple, this eigenvector belongs to every eigenbasis, so strong ETH fails for this circuit for a single-site observable in its strictest form. Numerically the circuit is chaotic: the mean ratio of consecutive gaps in its momentum sectors is $0.515$--$0.537$ at $L=10$, and it has no local conserved quantities: on the ring with $L=8$, no nonzero operator $\sum_m\tau^{2m}(q)$ with $q$ supported on at most $4$ consecutive sites commutes with the two-step Floquet operator (the smallest singular value of the corresponding linear map is $15.4$).
+\end{theorem*}
+
+\begin{theorem*}[an explicit counterexample; Theorem~\ref{thm:canon}]
+Let $U_\delta=\prod_je^{-i\,0.5\,X_j}\prod_je^{-i(\frac\pi4+\delta)Z_jZ_{j+1}}\prod_je^{-i\,0.6\,Z_j}$ be the kicked Ising chain with transverse kick $0.5$, longitudinal field $0.6$ and Ising angle $\frac\pi4+\delta$, on a ring of even length $L\ge4$. At $\delta=0$ this circuit shows every numerical sign of quantum chaos: level statistics of circular orthogonal random matrices (the mean ratio of consecutive gaps, averaged over the momentum sectors other than $0$ and $\pi$ and excluding exactly degenerate pairs, is $0.511$, $0.539$, $0.525$ at $L=10,12,14$), and typical eigenvectors are thermal (the root-mean-square of $\braket{Z_0Z_1}$ over the eigenvectors of a generic momentum sector is $0.104$, $0.068$, $0.040$ at $L=10,12,14$). Nevertheless, for every even $L\ge4$, in the eigenbasis that the circuit selects as $\delta\to0$, there is an eigenvector $\varphi$, also an eigenvector of the translation, with
+\[
+|\braket{\varphi|Z_0Z_1|\varphi}|\ \ge\ \frac{4T-\beta^2}{(1+T)^2}=0.561\ldots,\qquad T=\tan(\tfrac\pi4-0.5),\ \beta=\tan(0.6)\,(1-T),
+\]
+while the infinite-temperature value is $0$. So strong ETH fails for this circuit. At $\delta=10^{-3}$ the spectrum of $U_\delta$ is simple in every momentum sector (smallest spacing $1.5\cdot10^{-5}$ and $2.1\cdot10^{-6}$ at $L=10,12$), so there the eigenbasis is unique; its eigenvectors reach $|\braket{Z_0Z_1}|=0.604$, $0.596$, $0.592$ at $L=8,10,12$. The same holds, with the constant $(4T-\beta^2)/(1+T)^2$, at every point of the open region $\{\,|b|<\pi/4,\ 4T>\beta^2,\ \cos h\ne0\,\}$ of the plane $J=\pi/4$, which contains this point. Within it the circuits become less chaotic near the integrable line $h=0$: we found random-matrix statistics also at $(b,h)=(0.55,0.5)$ and $(0.6,0.6)$, but intermediate statistics (mean gap ratio $0.46$--$0.47$ at $L=12$) at $(0.4,0.3)$ and $(0.45,0.4)$, where the constant is larger ($0.80$ and $0.73$).
+\end{theorem*}
+
+\begin{theorem*}[the general picture; Theorem~\ref{thm:cz}]
+Let $V$ be any single-qubit unitary. On every ring of even length $L\ge4$ the translation-invariant Floquet circuit $U_V=V^{\otimes L}\prod_j\mathrm{CZ}_{j,j+1}$ has an eigenvector, also an eigenvector of the translation, in which a fixed two-site observable has expectation bounded away from its thermal value $0$ by a constant independent of $L$. So strong ETH fails for every circuit of this form. Moreover every such circuit is a product of two involutions, and its quasienergies $0$ and $\pi$ (for $V\in SU(2)$) have combined multiplicity at least $2^{L/2}$ (Theorem~\ref{thm:index}, extending \cite{IH}). This class contains the self-dual kicked Ising chain, where the eigenvector satisfies $|\braket{X_0X_1}|\ge\frac12|\cos2h|$ or $|\braket{X_0Y_1}|\ge\frac14|\sin2h|$ (Theorem~\ref{thm:scar}, Corollary~\ref{cor:scar}), and it contains circuits whose level statistics are those of random matrices.
+\end{theorem*}
+
+\emph{Scope.} Strong ETH is a statement about a fixed model as $L\to\infty$, and our counterexamples violate it along all even $L$, a set of density $\frac12$. On odd rings the mechanism is absent for a structural reason (the involution index of Theorem~\ref{thm:index} vanishes there), and numerically these circuits thermalize, which we record as a parity effect rather than hide. The strict counterexample commutes with the shift by two sites, as does the standard brickwork circuit; a one-step circuit with a uniform single-qubit layer and a uniform CZ-type layer always lies in the class of Theorem~\ref{thm:index} and has exponentially degenerate quasienergies on even rings, so some sublattice structure is necessary for a simple spectrum with this mechanism. The coupling must have $ZZ$ angle $\pm\pi/4$; off this angle the scars become approximate and, as expected for perturbed scars, eventually hybridize (Remark~\ref{rem:pert}), so we make no claim about strong ETH for generic circuits. Finally, our results concern Floquet circuits, not time-independent Hamiltonians.
+
+These notes are organized as follows. Section~\ref{sec:tools} records two elementary identities that underlie every operator-norm argument we know. Section~\ref{sec:scar} proves that strong ETH fails for the self-dual kicked Ising chain at every field, then for the whole plane $J=\pi/4$, and then for every circuit made of a CZ layer and identical single-qubit gates; it also shows that each such circuit is a product of two involutions with exponentially degenerate quasienergies $0$ and $\pi$. Section~\ref{sec:rays} records the observables that do thermalize in every eigenvector of that model (light-cone rays) and a sharp magnetization bound. Section~\ref{sec:clifford} turns to translation-invariant Clifford circuits, in every dimension and on qudits of every prime dimension $\ell$, and proves that each has a local string that fails strong ETH on tori of side $\ell^a$ and is not uniquely ergodic. Section~\ref{sec:tower} proves the conditional theorem on rings of size $3^m$. Section~\ref{sec:open} lists open problems. We state clearly which statements are proved in full and which depend on hypotheses or on computations recorded in our repository.
+
+\section{Two general tools}\label{sec:tools}
+
+\begin{lemma}[pinching]\label{lem:pinch}
+Let $U$ be a unitary on a finite-dimensional space with $U^T$ a scalar for some $T\ge1$, and let $O$ be Hermitian. Put $\bar O:=T^{-1}\sum_{t<T}U^{-t}OU^{t}$. Then the supremum of $|\braket{\psi|O|\psi}|$ over all unit eigenvectors $\psi$ of $U$ equals $\|\bar O\|$.
+\end{lemma}
+
+\begin{proof}
+Let $P_E$ be the spectral projections of $U$. Since $T^{-1}\sum_{t<T}(\lambda_E/\lambda_{E'})^{t}=\delta_{EE'}$ for eigenvalues $\lambda_E^T=\lambda_{E'}^T$, we have $\bar O=\sum_E P_EOP_E$, so $\|\bar O\|=\max_E\|P_EOP_E\|$. Each $P_EOP_E$ is Hermitian, so its norm is attained as $\max_{\psi\in E}|\braket{\psi|O|\psi}|$, and every unit vector of an eigenspace lies in some eigenbasis.
+\end{proof}
+
+The same computation without the full period gives the identity that drives all our bounds: for every eigenvector pair $U\psi_m=e^{-i\theta_m}\psi_m$, $U\psi_n=e^{-i\theta_n}\psi_n$, every $T$, and $\omega=\theta_n-\theta_m$,
+\begin{equation}\label{eq:twist}
+\braket{\psi_m|O|\psi_n}=\Big\langle\psi_m\Big|\,\frac1T\sum_{t<T}e^{-i\omega t}U^{-t}OU^{t}\,\Big|\psi_n\Big\rangle .
+\end{equation}
+So strong ETH, diagonal and off-diagonal, follows from operator-norm smallness of twisted time averages.
+
+\begin{lemma}[cliques]\label{lem:clique}
+If $Q_1,\dots,Q_m$ are Hermitian unitaries that pairwise anticommute, then $\|\sum_jc_jQ_j\|=\|c\|_2$ for real $c$, and $\|\sum_jc_jQ_j\|\le\sqrt2\,\|c\|_2$ for complex $c$.
+\end{lemma}
+
+\begin{proof}
+For real $c$, $(\sum c_jQ_j)^2=\sum c_j^2$ because the cross terms $c_jc_k\{Q_j,Q_k\}$ vanish. For complex $c=a+ib$, the triangle inequality gives $\|a\|_2+\|b\|_2\le\sqrt2\|c\|_2$.
+\end{proof}
+
+Combining \eqref{eq:twist} with Lemma~\ref{lem:clique}: if a Pauli string $P$ has $m$ evolved copies $U^{-t_j}PU^{t_j}$ that pairwise anticommute, then every matrix element satisfies $|\braket{\psi_m|P|\psi_n}|\le\sqrt{2/m}$.
+
+\section{Strong ETH fails for CZ circuits}\label{sec:scar}
+
+Put $k:=e^{-i\frac\pi4X}$, $F:=e^{-ihZ}$, $D:=e^{-i\frac\pi4Z\otimes Z}$, and let $\ket-$ satisfy $X\ket-=-\ket-$. On a ring $\Z/L$ with $L$ even the Floquet operator is
+\[
+U_h=\Big(\prod_jk_j\Big)\Big(\prod_jD_{j,j+1}\Big)\Big(\prod_jF_j\Big).
+\]
+For single-site vectors $u,v$ write $A(u,v):=D^{*}(u\otimes v)$, and let $\Psi_{\rm e}(u,v)$ (respectively $\Psi_{\rm o}(u,v)$) be the product of $A(u,v)$ over the even bonds $(2m,2m+1)$ (respectively the odd bonds $(2m+1,2m+2)$).
+
+\begin{lemma}\label{lem:twosite}
+$D(k\otimes k)D=e^{-i\pi/4}\,\mathrm{SWAP}\,e^{i\frac\pi4X\otimes X}(k\otimes k)$.
+\end{lemma}
+
+\begin{proof}
+Conjugation by $k$ sends $Z$ to $\pm Y$ with the same sign on both sites, so $(k\otimes k)D(k\otimes k)^{*}=e^{-i\frac\pi4Y\otimes Y}$ and $D(k\otimes k)D=e^{-i\frac\pi4(ZZ+YY)}(k\otimes k)$. Since $\mathrm{SWAP}=\frac12(1+XX+YY+ZZ)=e^{-i\pi/4}e^{i\frac\pi4(XX+YY+ZZ)}$ and the three terms commute, $e^{-i\frac\pi4(YY+ZZ)}=e^{-i\pi/4}\mathrm{SWAP}\,e^{i\frac\pi4XX}$.
+\end{proof}
+
+\begin{lemma}\label{lem:onestep}
+If $e^{i\frac\pi4X\otimes X}(kFv\otimes kFu)=a\otimes b$, then $U_h\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm o}(b,a)$, and $U_h\Psi_{\rm o}(u,v)$ is a phase times $\Psi_{\rm e}(b,a)$.
+\end{lemma}
+
+\begin{proof}
+All $D$'s and $F$'s commute. Acting on $\Psi_{\rm e}(u,v)$, the factors $D_{2m,2m+1}$ cancel the $D^{*}$ inside each dimer, which leaves the product vector $\bigotimes_m(Fu)_{2m}(Fv)_{2m+1}$, acted on first by $\prod_mD_{2m+1,2m+2}$ and then by $\prod_jk_j$. On the pair $(2m+1,2m+2)$ this is $(k\otimes k)D(Fv\otimes Fu)=D^{*}[D(k\otimes k)D](Fv\otimes Fu)$, which by Lemma~\ref{lem:twosite} is a phase times $D^{*}\mathrm{SWAP}(a\otimes b)=D^{*}(b\otimes a)$. The odd case is identical.
+\end{proof}
+
+\begin{theorem}\label{thm:scar}
+Let $\Psi_h:=\Psi_{\rm e}(\ket-,F^{*}\ket-)$. For every $h\in\mathbb R$ and every even $L\ge4$, $U_h\Psi_h$ is a phase times $\Psi_{\rm o}(F^{*}\ket-,\ket-)$, and $U_h^2\Psi_h=c\Psi_h$ with $|c|=1$.
+\end{theorem}
+
+\begin{proof}
+We use $e^{i\frac\pi4XX}(\ket-\otimes w)=\ket-\otimes e^{-i\frac\pi4X}w$ and its mirror image, together with $k\ket-=e^{i\pi/4}\ket-$, $e^{-i\frac\pi4X}k=-iX$, and $XF=F^{*}X$. For the first step $u=\ket-$ and $v=F^{*}\ket-$, so $kFv$ is proportional to $\ket-$, and $e^{i\frac\pi4XX}(kFv\otimes kFu)$ is proportional to $\ket-\otimes(-iX)F\ket-$, hence to $\ket-\otimes F^{*}\ket-$. Lemma~\ref{lem:onestep} gives $U_h\Psi_h\propto\Psi_{\rm o}(F^{*}\ket-,\ket-)$. For the second step $u=F^{*}\ket-$ and $v=\ket-$; now $kFu\propto\ket-$, and the same computation with the factors reversed gives $U_h\Psi_{\rm o}(F^{*}\ket-,\ket-)\propto\Psi_h$.
+\end{proof}
+
+\begin{lemma}\label{lem:expect}
+In $\Psi_h$ one has $\braket{X_{2m}X_{2m+1}}=\cos2h$, $\braket{X_{2m}Y_{2m+1}}=-\sin2h$, every single-site Pauli has expectation $0$, and every product of single-site Paulis across an odd bond has expectation $0$. In $\Psi_{\rm o}(F^{*}\ket-,\ket-)$ one has $\braket{X_{2m+1}X_{2m+2}}=\cos2h$, $\braket{X_{2m+1}Y_{2m+2}}=0$, and expectations across even bonds vanish.
+\end{lemma}
+
+\begin{proof}
+The operators $X\otimes X$ and $X\otimes Y$ commute with $Z\otimes Z$, so their expectations in $D^{*}(u\otimes v)$ equal those in $u\otimes v$. With $v=F^{*}\ket-$ we have $\braket{v|X|v}=-\cos2h$ and $\braket{v|Y|v}=\sin2h$, while $\braket{-|X|-}=-1$ and $\braket{-|Y|-}=0$. For a single-site Pauli $P$ on one site of a dimer, $DPD^{*}$ equals $P$ if $P=Z$ and is $\pm i(PZ)\otimes Z$ if $P\in\{X,Y\}$; in either case its expectation in $u\otimes v$ contains a factor $\braket{-|Z|-}=0$ or $\braket{v|Z|v}=0$. Distinct dimers are in a product state, so correlations across them factor.
+\end{proof}
+
+\begin{corollary}\label{cor:scar}
+For every $h$ there is a translation- and Floquet-invariant state $\omega_h$ on the infinite chain with $\omega_h(X_0X_1)=\frac12\cos2h$ and $\omega_h(X_0Y_1)=-\frac14\sin2h$; in particular $\omega_h\neq\tau$. On every ring of even length $L\ge4$ there is a joint eigenvector $\varphi$ of $U_h$ and the shift with $|\braket{\varphi|X_0X_1|\varphi}|\ge\frac12|\cos2h|$, and one with $|\braket{\varphi|X_0Y_1|\varphi}|\ge\frac14|\sin2h|$.
+\end{corollary}
+
+\begin{proof}
+Let $\psi_h$ be the product state on the infinite chain whose restriction to each even bond is the vector state of $A(\ket-,F^{*}\ket-)$. It is invariant under the two-site shift $T^2$, and under $\tau_h^2$ by Theorem~\ref{thm:scar} applied on long rings, since $\tau_h^2$ of a local observable is local. Since $T$ and $\tau_h$ commute, $\omega_h:=\frac14(\psi_h+\psi_h\circ T+\psi_h\circ\tau_h+\psi_h\circ T\tau_h)$ is invariant, and Lemma~\ref{lem:expect} gives the stated values.
+
+On a ring, let $\lambda^2=c$ and $\Psi_\pm:=\frac12(\Psi_h\pm\lambda^{-1}U_h\Psi_h)$, so $U_h\Psi_\pm=\pm\lambda\Psi_\pm$ and $\Psi_h=\Psi_++\Psi_-$. With $S$ the ring shift, $S^2\Psi_h=\Psi_h$ and $[S,U_h]=0$, so the four vectors $\Psi_{\pm,\epsilon}:=\frac12(1+\epsilon S)\Psi_\pm$ are mutually orthogonal joint eigenvectors (some possibly zero) summing to $\Psi_h$. Let $A:=L^{-1}\sum_jX_jX_{j+1}$ and $\bar A:=\frac12(A+U_h^{*}AU_h)$. Then $A$ commutes with $S$, and $\braket{\Psi_+|\bar A|\Psi_-}=0$, so $\bar A$ has no matrix elements between distinct $\Psi_{\pm,\epsilon}$, and on each of them $\langle\bar A\rangle=\langle A\rangle$. Hence $\sum_{\pm,\epsilon}\braket{\Psi_{\pm,\epsilon}|A|\Psi_{\pm,\epsilon}}=\braket{\Psi_h|\bar A|\Psi_h}=\frac12\cos2h$ by Lemma~\ref{lem:expect}. Since $\sum\|\Psi_{\pm,\epsilon}\|^2=1$, some normalized $\varphi$ has $|\braket{\varphi|A|\varphi}|\ge\frac12|\cos2h|$, and $\braket{\varphi|A|\varphi}=\braket{\varphi|X_0X_1|\varphi}$ by shift invariance. The same argument with $L^{-1}\sum_jX_jY_{j+1}$ gives the second claim.
+\end{proof}
+
+\begin{remark}
+Since $\max(\frac12|\cos2h|,\frac14|\sin2h|)\ge1/(2\sqrt5)$, strong ETH in its literal form fails for the self-dual kicked Ising chain at every field. The vectors $\varphi$ are superpositions of at most four dimer products and have entanglement bounded independently of $L$. We conjecture that for $h\notin\frac\pi4\Z$ the invariant states are exactly the mixtures $(1-p)\tau+p\,\omega_h$.
+\end{remark}
+
+\subsection{Away from the self-dual point}
+The dimer mechanism does not need the kick to be self-dual. Keep $J=\pi/4$, so that $D$ is as above, but let the kick be $k_b:=e^{-ibX}$ and $U_{b,h}:=(\prod_jk_{b,j})(\prod_jD_{j,j+1})(\prod_jF_j)$; the self-dual chain is $b=\pi/4$. Write a single-site vector as $\alpha\ket++\beta\ket-$ and call $r=\alpha/\beta\in\mathbb C\cup\{\infty\}$ its ratio. Put
+\[
+T:=\tan\big(\tfrac\pi4-b\big),\qquad \beta_h:=\tan h\,(1-T),\qquad \mu(r):=\frac{r\cos h-i\sin h}{\cos h-ir\sin h},
+\]
+so that $\mu$ is the action of $F$ on ratios. Multiplication by $Z$ sends $r$ to $1/r$, and $\mu(-r)=-\mu^{-1}(r)$.
+
+\begin{lemma}\label{lem:onestepb}
+If $D(k_b\otimes k_b)D\,(Fv\otimes Fu)=a\otimes c$, then $U_{b,h}\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm o}(a,c)$, and likewise with ${\rm e}$ and ${\rm o}$ exchanged.
+\end{lemma}
+
+\begin{proof}
+As in Lemma~\ref{lem:onestep}, the pair $(2m+1,2m+2)$ ends up in $(k_b\otimes k_b)D(Fv\otimes Fu)=D^{*}\,[D(k_b\otimes k_b)D](Fv\otimes Fu)=D^{*}(a\otimes c)$.
+\end{proof}
+
+\begin{lemma}\label{lem:Wb}
+$D(k_b\otimes k_b)D=-i\,e^{-ib(Y\otimes Z+Z\otimes Y)}(Z\otimes Z)$. If two vectors have ratios $\rho,\sigma$ with $\rho\sigma=-1/T$, then $e^{-ib(YZ+ZY)}$ maps their tensor product to a multiple of a product vector with ratios $(-1/\sigma,-1/\rho)$.
+\end{lemma}
+
+\begin{proof}
+Since $X\otimes1$ anticommutes with $Z\otimes Z$, $D(X\otimes1)D^{*}=D^2(X\otimes 1)=Y\otimes Z$, so $Dk_b\otimes k_bD^{*}=e^{-ib(YZ+ZY)}$, and $D^2=-iZ\otimes Z$. In the basis $\ket\pm\otimes\ket\pm$ the operator $G=YZ+ZY$ kills $\ket{+-}$ and $\ket{-+}$, and $e^{-ibG}$ acts on the coefficients $(P,Q)$ of $(\ket{++},\ket{--})$ by $(P,Q)\mapsto(CP+SQ,-SP+CQ)$ with $C=\cos2b$, $S=\sin2b$. For $(\alpha\ket++\beta\ket-)\otimes(\gamma\ket++\delta\ket-)$ we have $P=\alpha\gamma$, $Q=\beta\delta$ and $P=\rho\sigma Q=-Q/T$. Using $C/T=1+S$ one finds $CP+SQ=-Q$ and $-SP+CQ=Q/T$, so the image has coefficient matrix $\begin{psmallmatrix}-\beta\delta&\alpha\delta\\\beta\gamma&\beta\delta/T\end{psmallmatrix}$, whose determinant $-\beta\delta(\beta\delta/T+\alpha\gamma)$ vanishes. Its row and column ratios are $-\delta/\gamma=-1/\sigma$ and $-\beta/\alpha=-1/\rho$.
+\end{proof}
+
+\begin{theorem}\label{thm:scarb}
+Let $J=\pi/4$, $\cos h\ne0$ and $T\notin\{0,-1\}$. Let $x$ be a root of
+\begin{equation}\label{eq:quad}
+x^2-i\beta_h\,x-T=0,
+\end{equation}
+let $y:=-T/x$, and let $u,v$ have ratios $x,y$. Then on every even ring with $L\ge4$, $U_{b,h}^2\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm e}(u,v)$, and $U_{b,h}\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm o}(a,c)$, where $a,c$ have ratios $-\mu(x),-\mu(y)$.
+\end{theorem}
+
+\begin{proof}
+The vectors $Z Fv$ and $ZFu$ have ratios $\rho=1/\mu(y)$ and $\sigma=1/\mu(x)$. We claim $\mu(x)\mu(y)=-T$. Since $\mu(-r)=-\mu^{-1}(r)$, this says $\mu(x)\,\mu^{-1}(T/x)=T$, that is $(x\cos h-i\sin h)(T\cos h+ix\sin h)=T(\cos h-ix\sin h)(x\cos h+iT\sin h)$. Expanding, the difference of the two sides is $\sin h\,(1+T)\big(i\cos h\,x^2+\sin h\,(1-T)x-iT\cos h\big)$, which vanishes by \eqref{eq:quad}. So $\rho\sigma=-1/T$, and Lemmas~\ref{lem:onestepb} and~\ref{lem:Wb} give $U_{b,h}\Psi_{\rm e}(u,v)\propto\Psi_{\rm o}(a,c)$ with ratios $(-1/\sigma,-1/\rho)=(-\mu(x),-\mu(y))$. For the second step the ratios $-\mu(x),-\mu(y)$ have $\mu(-\mu(x))\mu(-\mu(y))=\mu^{-1}(\mu(x))\,\mu^{-1}(\mu(y))=xy=-T$, so the same lemmas apply and return the ratios $-\mu(-\mu(x))=x$ and $-\mu(-\mu(y))=y$.
+\end{proof}
+
+\begin{theorem}[strong ETH fails on the plane $J=\pi/4$]\label{cor:scarb}
+Let $J=\pi/4$ and let $b,h$ be arbitrary. On every even ring with $L\ge4$ there is a joint eigenvector $\varphi$ of $U_{b,h}$ and the shift whose bond expectations satisfy a lower bound independent of $L$:
+\begin{enumerate}
+\item if $T=0$ or $T=\infty$ (that is, $b\equiv\pm\pi/4$ modulo $\pi$), the bounds of Corollary~\ref{cor:scar};
+\item if $T>0$ and $4T>\beta_h^2$: $|\braket{Z_0Z_1}|\ge(4T-\beta_h^2)/(1+T)^2$;
+\item if $T\ne0,-1$, $\cos h\ne0$ and $4T\le\beta_h^2$: $|\braket{X_0X_1}|+|\braket{Y_0Y_1}|\ge\frac12\max\big(|d|,|\cos2h|\big)$, where $d=\dfrac{(1+T)^2+4T-\beta_h^2}{(1-T)^2+\beta_h^2}$, and $d$ and $\cos 2h$ do not vanish together;
+\item if $\cos h=0$: $|\braket{X_0X_1}|+|\braket{Y_0Y_1}|\ge\frac12$;
+\item if $T=-1$: $\braket{Z_0Z_1}=1$.
+\end{enumerate}
+Hence strong ETH fails for the kicked Ising chain at every point of the plane $J=\pi/4$, and so at every point of $J\in\pm\frac\pi4+\pi\Z$.
+\end{theorem}
+
+\begin{proof}
+For a vector of ratio $r$ write $(n_X,n_Y,n_Z)$ for its Bloch vector; $n_Z=2\operatorname{Re}r/(1+|r|^2)$. The map $\mu$ is a rotation about the $Z$ axis, by the same angle for every vector, and $r\mapsto-r$ is the reflection $(n_X,n_Y,n_Z)\mapsto(n_X,-n_Y,-n_Z)$. Every observable used below is a sum of $L^{-1}\sum_jO_jO'_{j+1}$ with $O\otimes O'$ commuting with $D$, so its value in $\Psi_{\rm e}(u,v)$ is $\frac12\braket{O\otimes O'}_{u\otimes v}$ from the dimers plus $\frac12\braket{O}_{v'}\braket{O'}_{u'}$ from the bonds between dimers, where $\braket{O}_{v'}$ denotes the single-site value in the dimer; and by the proof of Corollary~\ref{cor:scar} it suffices to show that the average of the values in $\Psi_{\rm e}(u,v)$ and in $U_{b,h}\Psi_{\rm e}(u,v)=\Psi_{\rm o}(a,c)$ is bounded below.
+
+(1) For $T=0$ this is Corollary~\ref{cor:scar}. Conjugation by $Z^{\otimes L}$ commutes with $D$ and $F$ and sends $k_b$ to $k_{-b}$, so $U_{-\pi/4,h}$ is conjugate to $U_{\pi/4,h}$; the conjugation fixes $X_0X_1$ and $X_0Y_1$, since it changes the sign of both $X$ and $Y$.
+
+(2) is the computation already made: $|x|^2=T$, $y=-\bar x$, and $Z\otimes Z$ and $Z\otimes1$ commute with $D$.
+
+(3) If $4T\le\beta_h^2$ both roots of \eqref{eq:quad} are imaginary, $x=iq_+$ and $y=-T/x=iq_-$ with $q_\pm=\frac12(\beta_h\pm\sqrt{\beta_h^2-4T})$, so $q_+q_-=T$ and $q_++q_-=\beta_h$. For a ratio $iq$ one has $n_X+in_Y=(q+i)^2/(q^2+1)$, so $n_Z=0$ and the Bloch vector lies in the $XY$ plane at angle $\phi=\pi-2\arctan q$. Since $D(X\otimes1)D^{*}=Y\otimes Z$ and $D(Y\otimes1)D^{*}=-X\otimes Z$, the single-site values of $X$ and $Y$ in a dimer vanish, so only the dimers contribute, and $\braket{XX\pm YY}_{u\otimes v}=\cos(\phi_+\mp\phi_-)$. The step $r\mapsto-\mu(r)$ rotates by $2h$ and then reflects, so it sends $\phi$ to $-\phi-2h$: it preserves $\cos(\phi_+-\phi_-)$ and sends the sum $\Sigma=\phi_++\phi_-$ to $-\Sigma-4h$. Now $\tan(\arctan q_++\arctan q_-)=\beta_h/(1-T)=\tan h$, so $\Sigma\equiv-2h$ modulo $2\pi$, and then $-\Sigma-4h\equiv-2h$ as well. Hence in both $\Psi_{\rm e}(u,v)$ and $\Psi_{\rm o}(a,c)$ the translation average of $XX-YY$ is $\frac12\cos2h$, and that of $XX+YY$ is $\frac12\cos(\phi_+-\phi_-)$. With $t=\tan\frac{\phi_+-\phi_-}2$ we have $t^2=\big((q_++q_-)^2-4q_+q_-\big)/(1+q_+q_-)^2=(\beta_h^2-4T)/(1+T)^2$, and $\cos(\phi_+-\phi_-)=(1-t^2)/(1+t^2)=d$. Finally, if $d=0$ and $\cos2h=0$, then $\tan h=\pm1$ gives $\beta_h^2=(1-T)^2$, while $d=0$ gives $\beta_h^2=(1+T)^2+4T$; together these force $T=0$.
+
+(4) If $\cos h=0$, $F=-iZ$ up to sign, and $u=\ket-$, $v=\ket+$ works for every $b$: $ZZ(Fv\otimes Fu)\propto\ket+\otimes\ket-$ lies in the kernel of $YZ+ZY$, so the first step gives $\Psi_{\rm o}(\ket+,\ket-)$ and the second returns $\Psi_{\rm e}(\ket-,\ket+)$. Here $\braket{XX-YY}=-1$ on dimers and $0$ across them, in both vectors.
+
+(5) If $T=-1$ then $k_b=-iX$ and $U_{b,h}^2$ is a phase times $\prod_jD_{j,j+1}^2$, which is diagonal in the $Z$ basis; the all-up vector and its image under $U_{b,h}$ are product states with $\braket{Z_jZ_{j+1}}=1$.
+\end{proof}
+
+\begin{remark}
+At $b=0$ the circuit has no kick and the bound is trivially $1$; at $b=0.3$, $h=0.37$ the bound in (2) is $0.890$, and exact diagonalization on $L=10$ finds an eigenvector with $|\braket{Z_0Z_1}|=0.893$ (Figure~\ref{fig:scar}). We checked the dimer eigenvectors and the values in (2) and (3) on rings of $8$ sites at several dozen parameter points. Whether a similar mechanism exists for $J\notin\pm\frac\pi4+\frac\pi2\Z$ is open; a numerical search for dimer eigenvectors of $U^2$ at other couplings found none.
+\end{remark}
+
+\subsection{Every CZ circuit}
+The plane $J=\pi/4$ is, up to conjugation, the set of all circuits built from a layer of controlled-$Z$ gates and a layer of identical single-qubit gates.
+
+\begin{theorem}\label{thm:cz}
+Let $V$ be any single-qubit unitary, and on a ring $\Z/L$ with $L\ge4$ even let
+\[
+U_V:=V^{\otimes L}\prod_{j}\mathrm{CZ}_{j,j+1}.
+\]
+Then there is a joint eigenvector $\varphi$ of $U_V$ and the shift and a traceless Hermitian two-site operator $O$ with $\|O\|\le2$ that do not depend on $L$, such that $|\braket{\varphi|O_{0,1}|\varphi}|\ge c(V)>0$, with $c(V)$ independent of $L$. In particular every such circuit violates strong ETH. The same holds with $\mathrm{CZ}$ replaced by any diagonal two-qubit gate $G$ whose $ZZ$ angle is $\pm\pi/4$ modulo $\pi/2$, that is, $G=e^{i\theta}(e^{-i\alpha Z}\otimes e^{-i\beta Z})e^{\mp i\frac\pi4Z\otimes Z}$.
+\end{theorem}
+
+\begin{proof}
+Since $\mathrm{CZ}=e^{i\frac\pi4(1-Z\otimes1-1\otimes Z+Z\otimes Z)}$ and every site lies on two bonds, $\prod_j\mathrm{CZ}_{j,j+1}$ is a phase times $\prod_jZ_j\cdot\prod_je^{i\frac\pi4Z_jZ_{j+1}}$; similarly a general $G$ contributes the single-site factor $e^{-i(\alpha+\beta)Z}$ at every site. All these factors are diagonal, so they commute with the coupling layer and can be absorbed into $V$. Replacing $U_V$ by its complex conjugate, if necessary, changes $e^{+i\frac\pi4ZZ}$ into $e^{-i\frac\pi4ZZ}$ and $V$ into $\bar V$; eigenvectors are conjugated and the expectations of real operators are unchanged. So we may assume $U_V=W^{\otimes L}\prod_jD_{j,j+1}$ with $D=e^{-i\frac\pi4Z\otimes Z}$ and $W$ a single-qubit unitary. Write $W=e^{i\theta}e^{-iaZ}e^{-ibX}e^{-icZ}$ (Euler angles). Since $e^{-icZ}$, $e^{-iaZ}$ and $D$ are all diagonal, conjugating by $R^{\otimes L}$ with $R=e^{-iaZ}$ gives $R^{*\otimes L}U_VR^{\otimes L}=e^{iL\theta}(\prod_jk_{b,j})(\prod_jD_{j,j+1})(\prod_je^{-i(a+c)Z_j})$, which is $U_{b,h}$ with $h=a+c$, up to a phase. Theorem~\ref{cor:scarb} gives $\varphi$ and a bond observable, a sum of at most two products of Pauli operators across the bond, for $U_{b,h}$; transporting them back by the single-qubit conjugations, which preserve translation invariance, traces and norms, proves the claim.
+\end{proof}
+
+\begin{corollary}\label{cor:czUE}
+For every single-qubit unitary $V$, the automorphism of the quasi-local algebra of the infinite chain implemented by $V^{\otimes\Z}\prod_j\mathrm{CZ}_{j,j+1}$ has a translation-invariant invariant state other than the trace; in particular it is not uniquely ergodic.
+\end{corollary}
+
+\begin{proof}
+After the reductions in the proof of Theorem~\ref{thm:cz}, which are implemented on the infinite chain by products of identical single-site unitaries and, if needed, complex conjugation, it suffices to treat $U_{b,h}$. The dimer product $\Psi_{\rm e}(u,v)$ of Theorem~\ref{thm:scarb} (or of Theorem~\ref{thm:scar} when $T=0$, and of Theorem~\ref{cor:scarb}(4),(5) in the remaining degenerate cases) defines a two-periodic product state on the chain that is invariant under two steps, because the dynamics has finite propagation speed and the identities hold on all long rings. Averaging over one step and one shift, as in Corollary~\ref{cor:scar}, gives an invariant state in which the witness of Theorem~\ref{cor:scarb} has the same nonzero value.
+\end{proof}
+
+The next result extends the Floquet supersymmetry of Iadecola and Hsieh \cite{IH}. They observed that $e^{i\frac\pi4\sum ZZ}$ followed by transverse-field rotations is a product of two time-reflection operators, and deduced, from Floquet analogues of the Witten index, at least $2^{L/2}$ states at quasienergies $0$ and $\pi$ on even rings (and a vanishing index on odd rings). Their factorization needs the kick to be a rotation about $X$; the following version allows an arbitrary single-qubit gate, in particular longitudinal fields, which is what makes the circuits of Theorem~\ref{thm:cz} non-integrable.
+
+\begin{theorem}[exponential degeneracy at quasienergies $0$ and $\pi$]\label{thm:index}
+Let $V\in SU(2)$ and $L\ge4$ even. Then $U_V=V^{\otimes L}\prod_j\mathrm{CZ}_{j,j+1}$ is a product $U_V=AB$ of two translation-invariant involutions, and the combined multiplicity of the eigenvalues $+1$ and $-1$ of $U_V$ is at least $2^{L/2}$. For general $V\in U(2)$ the same holds for the two eigenvalues $\pm(\det V)^{L/2}$.
+\end{theorem}
+
+\begin{proof}
+Write $V=\cos\varphi+i\sin\varphi\,(n\cdot\sigma)$ and choose a unit vector $m$ in the $XY$ plane orthogonal to $n$; put $\sigma_m=m\cdot\sigma$. Then $\sigma_mV\sigma_m=V^{*}$, so $W:=V\sigma_m$ satisfies $W^2=V\sigma_mV\sigma_m=VV^{*}=1$; $W=\cos\varphi\,\sigma_m-\sin\varphi\,(n\times m)\cdot\sigma$ is a traceless Hermitian unitary, hence $W=Q ZQ^{*}$ for a single-qubit unitary $Q$. Since $\sigma_m=X e^{i\alpha Z}$ for some $\alpha$, and conjugating $\prod_j\mathrm{CZ}_{j,j+1}$ by $X^{\otimes L}$ multiplies it by $(-1)^{L}=1$ (every site lies on two bonds), $\sigma_m^{\otimes L}$ commutes with $C:=\prod_j\mathrm{CZ}_{j,j+1}$. Hence $U_V=W^{\otimes L}\cdot\sigma_m^{\otimes L}C=:AB$ with $A^2=B^2=1$, and both commute with the shift $S$.
+
+For two involutions $A,B$ on a finite-dimensional space, Halmos' two-subspace theorem decomposes the space into the four intersections of their eigenspaces, on which $AB=\pm1$, and a generic part, on which $AB$ has no eigenvalue $\pm1$. On the intersections, $\dim(E^A_+\cap E^B_+)-\dim(E^A_-\cap E^B_-)=\frac12(\operatorname{tr}A+\operatorname{tr}B)$ and $\dim(E^A_+\cap E^B_-)-\dim(E^A_-\cap E^B_+)=\frac12(\operatorname{tr}A-\operatorname{tr}B)$, so the combined multiplicity of $\pm1$ is at least $\frac12|\operatorname{tr}A+\operatorname{tr}B|+\frac12|\operatorname{tr}A-\operatorname{tr}B|\ge|\operatorname{tr}A|$. Apply this on each eigenspace $H_\pm$ of $S^{L/2}$, which $A$ and $B$ preserve. There $\operatorname{tr}_{H_\pm}A=\frac12\big(\operatorname{tr}A\pm\operatorname{tr}(AS^{L/2})\big)$. Now $\operatorname{tr}A=\operatorname{tr}Z^{\otimes L}=0$, and $\operatorname{tr}(AS^{L/2})=\operatorname{tr}(Z^{\otimes L}S^{L/2})$ is the sum of $(-1)^{\#\{j:s_j=1\}}$ over configurations with $s_{j+L/2}=s_j$; each such configuration has an even number of ones, so the trace is $2^{L/2}$. Hence $|\operatorname{tr}_{H_\pm}A|=2^{L/2-1}$, and summing over $H_+$ and $H_-$ gives the bound. For $V\in U(2)$ apply this to $(\det V)^{-1/2}V$.
+\end{proof}
+
+\begin{remark}
+The bound $2^{L/2}$ is not sharp. Refining the same count over all momentum and reflection sectors gives the multiplicities $(10,20)$, $(40,16)$, $(36,84)$ of the eigenvalues $(+1,-1)$ at $L=8,10,12$, and exact diagonalization finds exactly these multiplicities for a fixed $V$ at all three sizes (and for a second, Haar-random $V$ at $L=8,10$), so for generic $V$ the refined index bound appears to be attained. The degeneracy is invisible in level statistics restricted to a single momentum sector away from these two quasienergies, which is why the circuits still look random-matrix-like there. The dimer eigenvectors of Theorem~\ref{thm:scarb} lie in these degenerate eigenspaces, while translation averages of single-site Pauli operators vanish identically on them in all cases we computed. Choosing the eigenbasis inside these eigenspaces adversarially does not produce a stronger violation than the dimer: for the $V$ above, the largest translation-averaged two-site Pauli expectation over the $\pm1$ eigenspaces is $0.443$, $0.427$, $0.395$ at $L=8,10,12$, decreasing towards the dimer value $0.371$, which is attained for every $L$.
+\end{remark}
+
+\begin{remark}[odd rings]\label{rem:odd}
+Both mechanisms of this section see the parity of $L$ (for the second, this was observed in \cite{IH}). Dimer products need $L$ even, and on an odd ring conjugation by $X^{\otimes L}$ multiplies $\prod_j\mathrm{CZ}_{j,j+1}$ by $(-1)^L=-1$, so in the factorization $U_V=AB$ of Theorem~\ref{thm:index} one now has $A^2=1$ but $B^2=-1$, and nothing forces degeneracy. Numerically the difference is stark. For two single-qubit gates with eigenphase gap $1.41$ and $2.02$ (away from the near-involutive regime, where the dynamics is slow and even typical eigenvectors are not thermal at accessible sizes), the largest translation-averaged two-site Pauli expectation over all eigenvectors is
+\begin{center}
+\begin{tabular}{c|ccccccc}
+$L$ & $7$ & $8$ & $9$ & $10$ & $11$ & $12$ & $13$\\\hline
+gap $1.41$ & $0.341$ & $0.443$ & $0.244$ & $0.427$ & $0.182$ & $0.395$ & $0.107$\\
+gap $2.02$ & $0.462$ & & $0.231$ & $0.511$ & $0.169$ & &
+\end{tabular}
+\end{center}
+with degenerate eigenspaces treated adversarially. On even rings the values stay above the dimer bound; on odd rings, where the spectrum is simple, they decay. This suggests that strong ETH for these circuits holds along odd $L$ and fails along even $L$.
+\end{remark}
+
+\begin{corollary}[the kicked Ising circuit of the 127-qubit utility experiment, on a ring]\label{cor:ibm}
+Let $U_\theta:=\prod_j R_X(\theta)_j\,\prod_jR_{ZZ}(-\tfrac\pi2)_{j,j+1}$ with $R_X(\theta)=e^{-i\frac\theta2X}$ and $R_{ZZ}(\phi)=e^{-i\frac\phi2Z\otimes Z}$, the Trotterized transverse-field Ising circuit used in the experiment of Kim et al.~\cite{IBM}, placed on a ring of even length $L\ge4$. For every $\theta$ there is a joint eigenvector $\varphi$ of $U_\theta$ and the shift with
+\[
+|\braket{\varphi|Z_0Z_1|\varphi}|\ge1-\tan^2\tfrac\theta2\quad(|\theta|<\tfrac\pi2),\qquad |\braket{\varphi|X_0X_1|\varphi}|+|\braket{\varphi|Y_0Y_1|\varphi}|\ge\tfrac12\quad(\text{otherwise}).
+\]
+\end{corollary}
+
+\begin{proof}
+Up to complex conjugation (which changes $\theta$ to $-\theta$ and leaves the observables unchanged) this is $U_{b,h}$ with $b=\theta/2$ and $h=0$. Then $\beta_h=0$ and $T=\tan(\frac\pi4-\frac\theta2)$, and $(1-T)/(1+T)=\tan\frac\theta2$. For $|\theta|<\pi/2$ we have $T>0$, and Theorem~\ref{cor:scarb}(2) gives $4T/(1+T)^2=1-\big(\frac{1-T}{1+T}\big)^2=1-\tan^2\frac\theta2$. At $\theta\equiv\pi/2$ (the self-dual point with $h=0$) Corollary~\ref{cor:scar} gives $|\braket{X_0X_1}|\ge\frac12$; at $\theta\equiv\pi$ Theorem~\ref{cor:scarb}(5) applies; otherwise $T<0$ and Theorem~\ref{cor:scarb}(3) with $\cos2h=1$ gives $\frac12$.
+\end{proof}
+
+\begin{remark}
+The scar vector is cheap to prepare on the hardware that runs these circuits: $\Psi_{\rm e}(u,v)=\bigotimes D^{*}(u\otimes v)$ is one layer of single-qubit gates followed by one layer of $R_{ZZ}$ gates on alternate bonds, and it returns to itself, up to a phase, after every two Floquet periods. We stress that at $h=0$ the one-dimensional circuit $U_\theta$ is mapped to free fermions by the Jordan--Wigner transformation, so non-thermal eigenvectors are to be expected there; what Corollary~\ref{cor:ibm} adds is an explicit product-type witness with an $L$-independent bound. The chaotic members of the CZ class need $h\ne0$ (and $b\ne0,\pi/2$). The experiment itself was run on a heavy-hexagon lattice rather than a ring, where the circuit is not integrable, and our result does not cover that geometry: on a $4\times4$ square torus with $\mathrm{CZ}$ on every bond, a numerical search finds no eigenvector of $U^p$, $p\le4$, that is a product of two-site blocks.
+\end{remark}
+
+\begin{remark}
+These circuits are not special in any spectral sense. For a Haar-random $V$ at $L=12$, the ratio of consecutive quasienergy gaps in the momentum-$2\pi/12$ sector (dimension $335$) averages to $0.536$, the value for circular orthogonal random matrices; for another draw it is $0.374$, close to the Poisson value, so the family contains both chaotic and non-chaotic members. In every case there is an explicit, $L$-independent dimer eigenvector that is not thermal. The dimer construction itself appears rigid: allowing the Ising angle $J$ to vary in a joint numerical minimization over the dimer and $J$, at several fixed $(b,h)$, only ever returns $J\equiv\pi/4$ or the trivial $J\equiv\pi/2$. The mechanism also seems specific to qubits: for the qutrit controlled-phase gate $\ket{a,b}\mapsto e^{\pm2\pi iab/3}\ket{a,b}$ and Haar-random single-qutrit gates, a numerical search on six sites finds no eigenvector of $U^p$, $p\le6$, that is a product of blocks of two or three sites. (On ladders and other bilayers in which every site has even degree within its layer, products of singlets on the rungs are exact eigenvectors of every CZ circuit with identical single-qubit gates, since $V\otimes V$ multiplies a singlet by $\det V$ and the CZ phases cancel; this is a different and much simpler mechanism of the type known as rainbow or EPR scars, and we do not pursue it.)
+\end{remark}
+
+\begin{remark}[degeneracy and the choice of eigenbasis]\label{rem:basis}
+The eigenvectors of Theorem~\ref{thm:cz} lie in the degenerate eigenspaces of Theorem~\ref{thm:index}, so at $J=\pi/4$ exactly they are one choice of basis inside a degenerate eigenspace. Resolving every symmetry we know does not remove this: for the gate $V$ of Remark~\ref{rem:odd} at $L=10$, after fixing quasienergy, momentum $0$ or $\pi$, reflection parity and the eigenvalue of the involution $A$, the sectors still have dimension $2$ to $6$, and in them the basis-independent average of the witnesses is only $0.005$--$0.10$. The degeneracy is index-protected rather than a symmetry multiplet, so it is generic within the class.
+
+Theorem~\ref{thm:canon} below shows that the violation nevertheless survives in the eigenbasis that the circuit selects when the Ising angle is moved off $\pi/4$.\end{remark}
+
+\begin{theorem}[no local conservation laws on the plane]\label{thm:nointeg}
+Let $J=\pi/4$ and suppose $\cos2b\ne0$, $\sin2b\ne0$ and $\sin2h\ne0$. Then no nonzero traceless operator $Q=\sum_jT^j(q)$ with $q$ of finite support, of any range, satisfies $U_{b,h}^{*}QU_{b,h}=\lambda Q$ for a scalar $\lambda$, on the infinite chain or on any ring of length $L\ge 2W+3$, where $W$ is the range of $q$. In particular no power of $U_{b,h}$ has a nontrivial local translation-invariant conserved quantity.
+\end{theorem}
+
+\begin{proof}
+Conjugating by $F^{\otimes L}$ turns $U_{b,h}=KDF$ into $(FK)^{\otimes L}D$, and a uniform $Z$-rotation brings $FK$ to the normal form $M=e^{-ibX}e^{-ihZ}$, with $n_z(M)=\cos2b$ and $\Delta(M)=2\sin^22b\,\sin2h$. The statement is then the all-range rigidity theorem for $M^{\otimes L}D$ proved in \texttt{notes/all\_gates\_conserved\_charge\_rigidity\_and\_general\_su2\_scars.tex}. That proof works by endpoint rigidity, an exact norm-saturation identity for the top-range part, and an induction on a family of boundary-intertwining equations. We have checked it line by line (\texttt{notes/review\_all\_gates\_rigidity.md}), with one correction: the lemma that $\tau_M(H)=T(H)$ forces $H=0$ when $\cos2b\ne0$. A corrected proof of that lemma runs as follows. Let $r$ be the rightmost site of $H$. The operator $\tau_M(H)$ carries only $I$ or $Z$ at site $r+1$, so $H=R\otimes Z_r+E\otimes I_r$. The $Z_{r+1}$-component of $\tau_M(H)$ is $\sin2b\cdot D^{*}(M^{*}RM\otimes e_r)D$, and that of $T(H)$ is $T(R)\otimes Z_{r+1}$. Taking normalised Hilbert--Schmidt norms gives $\|R\|=|\sin2b|\,\|R\|$, hence $R=0$, a contradiction.
+\end{proof}
+
+Theorem~\ref{thm:nointeg} covers the explicit example $(b,h)=(0.5,0.6)$ of Theorem~\ref{thm:canon} and every point of the plane in Theorem~\ref{cor:scarb} away from $\cos2b\sin2b\sin2h=0$. So the exact scars there live in circuits that provably have no local conservation laws at any range, which is non-integrability in the sense of Shiraishi. The theorem does not cover the two-step circuit of Theorem~\ref{thm:certified}, where Theorem~\ref{thm:nolcq} gives ranges up to $6$.
+
+\begin{theorem}[the canonical eigenbasis]\label{thm:canon}
+Let $T>0$, $4T>\beta_h^2$ and $\cos h\ne0$, put $c:=(4T-\beta_h^2)/(1+T)^2$, and let $U_\delta$ denote $U_{b,h}$ with Ising angle $\frac\pi4+\delta$, on an even ring with $L\ge4$. There are eigenvectors $\varphi_\delta$ of $U_\delta$, also eigenvectors of the shift and real-analytic in $\delta$ near $0$, with
+\[
+\lim_{\delta\to0}\braket{\varphi_\delta|Z_0Z_1|\varphi_\delta}\le-c .
+\]
+More precisely, every eigenbasis of $U_0$ that arises as the limit of analytic eigenbases of $U_\delta$ contains a vector with $\braket{Z_0Z_1}\le-c$. In particular, if for small $\delta\ne0$ the spectrum of $U_\delta$ is simple in each momentum sector (as it is in all cases we computed), then for every $\varepsilon>0$ and all sufficiently small $\delta\ne0$ every eigenbasis of $U_\delta$ adapted to momentum contains a vector with $\braket{Z_0Z_1}\le-c+\varepsilon$.
+\end{theorem}
+
+\begin{proof}
+Since all diagonal layers commute, $U_\delta=U_0\,e^{-i\delta H_1}$ with $H_1=\sum_jZ_jZ_{j+1}$, and $U_\delta$, $H_1$ and the shift commute; work in one momentum sector. By Rellich's theorem for analytic families of normal operators (apply it to the Cayley transform), there are real-analytic eigenvalues $\lambda_i(\delta)$ and an analytic orthonormal eigenbasis $\varphi_i(\delta)$. Fix an eigenspace $E$ of $U_0$ with eigenvalue $\lambda$ in this sector, and let $I$ be the set of branches with $\lambda_i(0)=\lambda$; then $\{\varphi_i(0)\}_{i\in I}$ is an orthonormal basis of $E$. Differentiating $U_\delta\varphi_i=\lambda_i\varphi_i$ at $\delta=0$ and applying $P_E$, using $P_EU_0=\lambda P_E$, gives $-i\lambda P_EH_1\varphi_i(0)=\lambda_i'(0)\varphi_i(0)$. So the $\varphi_i(0)$ are eigenvectors of $P_EH_1P_E$, and for each of them $\braket{\varphi_i(0)|Z_0Z_1|\varphi_i(0)}=L^{-1}\braket{H_1}$ is the corresponding eigenvalue of $L^{-1}P_EH_1P_E$, independently of any further choice. By the proof of Corollary~\ref{cor:scar} applied to Theorem~\ref{cor:scarb}(2), the four joint eigenvectors $\Psi_{\pm,\epsilon}$ have translation averages of $Z_jZ_{j+1}$ whose weighted mean is $\braket Z_u\braket Z_v=-c$, so one of them, say $\Psi'\in E$ for a suitable eigenspace and sector, has $L^{-1}\braket{\Psi'|H_1|\Psi'}\le-c$. Hence the smallest eigenvalue of $L^{-1}P_EH_1P_E$ is at most $-c$, and the corresponding branch $\varphi_i(\delta)$ has $\braket{Z_0Z_1}\to$ that eigenvalue. The last statement follows because a simple spectrum makes the eigenbasis unique up to phases, hence equal to the analytic one.
+\end{proof}
+
+\begin{corollary}[the CZ family, loophole-free]\label{cor:czcanon}
+For an even ring with $L\ge4$ and a single-qubit unitary $V$ let $U_{V,\delta}:=V^{\otimes L}\prod_j\big(\mathrm{CZ}\,e^{-i\delta Z\otimes Z}\big)_{j,j+1}$, so that $U_{V,0}=U_V$ and $\delta$ moves the $ZZ$ angle of the coupling away from $\pi/4$. Let $\mathcal O\subset U(2)$ be the set of $V$ whose parameters $(b,h)$, obtained by the reduction in the proof of Theorem~\ref{thm:cz}, satisfy $T>0$, $4T>\beta_h^2$ and $\cos h\ne0$; it is a nonempty open set. For every $V\in\mathcal O$ and every $L$, the eigenbasis of $U_V$ selected by analytic eigenbases of $U_{V,\delta}$ as $\delta\to0$ contains a joint eigenvector of $U_V$ and the shift with $|\braket{Z_0Z_1}|\ge(4T-\beta_h^2)/(1+T)^2$.
+\end{corollary}
+
+\begin{proof}
+All the gates $\mathrm{CZ}_{j,j+1}$ and $e^{-i\delta Z_jZ_{j+1}}$ are diagonal, so $U_{V,\delta}=U_V\,e^{-i\delta H_1}$ with $H_1=\sum_jZ_jZ_{j+1}$. The reductions in the proof of Theorem~\ref{thm:cz} are conjugation by a product of identical diagonal single-site unitaries, which fixes $H_1$, and possibly complex conjugation, which fixes $H_1$ and replaces $\delta$ by $-\delta$. They carry $U_{V,\delta}$ to a phase times $U_{b,h}\,e^{\mp i\delta H_1}$, which is the family of Theorem~\ref{thm:canon}, and they preserve the shift and $Z_0Z_1$. Theorem~\ref{thm:canon} now applies.
+\end{proof}
+
+\begin{theorem}[perturbation-selected eigenbases]\label{thm:select}
+Let $U$ be a unitary on an even ring commuting with the shift, let $O$ be a Hermitian operator on two adjacent sites, and put $H_O:=\sum_jO_{j,j+1}$ and $U_\delta:=U\,e^{-i\delta H_O}$. Suppose some joint eigenvector $\Psi'$ of $U$ and the shift has $\braket{\Psi'|O_{0,1}|\Psi'}\ge m$ (respectively $\le m$). Then the eigenbasis of $U$ selected by analytic eigenbases of $U_\delta$ as $\delta\to0$ contains a joint eigenvector $\varphi$ of $U$ and the shift with $\braket{\varphi|O_{0,1}|\varphi}\ge m$ (respectively $\le m$).
+\end{theorem}
+
+\begin{proof}
+This is the proof of Theorem~\ref{thm:canon} with $H_1$ replaced by $H_O$, which again commutes with the shift: the selected vectors in the eigenspace $E\ni\Psi'$ are eigenvectors of $P_EH_OP_E$, each has $\braket{O_{0,1}}=L^{-1}\braket{H_O}$ equal to its eigenvalue, and the largest (smallest) eigenvalue is at least (at most) $L^{-1}\braket{\Psi'|H_O|\Psi'}=\braket{\Psi'|O_{0,1}|\Psi'}$.
+\end{proof}
+
+\begin{corollary}[every CZ circuit]\label{cor:allcz}
+For every single-qubit unitary $V$ there is a two-site observable $O_V$, of norm at most $2$ and traceless, and a constant $c(V)>0$ such that for every even $L\ge4$ the eigenbasis of $U_V$ selected by the perturbation $e^{-i\delta\sum_j(O_V)_{j,j+1}}$ contains a joint eigenvector of $U_V$ and the shift with $|\braket{O_V}|\ge c(V)$. For $V\in\mathcal O$ one may take $O_V=Z\otimes Z$, a perturbation of the Ising angle; elsewhere $O_V$ is, up to the single-site conjugation of Theorem~\ref{thm:cz}, $X\otimes X+Y\otimes Y$ (an XY coupling), $X\otimes X-Y\otimes Y$, or $X\otimes X$.
+\end{corollary}
+
+\begin{proof}
+Reduce to $U_{b,h}$ as in Theorem~\ref{thm:cz}; the conjugations carry bond observables to bond observables of the same norm and trace. In each case of Theorem~\ref{cor:scarb} the proof of Corollary~\ref{cor:scar} shows that the four joint eigenvectors $\Psi_{\pm,\epsilon}$ have values of the witness $O$ whose weighted mean, with weights summing to $1$, is the dimer value $m$ ($m=-(4T-\beta_h^2)/(1+T)^2$ for $O=ZZ$ in case~(2); $m=d/2$ or $\frac12\cos2h$ for $O=XX\pm YY$ in case~(3), whichever is nonzero; $m=-\frac12$ for $O=XX-YY$ in case~(4); $m=1$ for $ZZ$ in case~(5); and $m=\frac12\cos2h$ for $O=X\otimes X$ at $T=0$, with $X\otimes Y$ and $m=-\frac14\sin 2h$ if $\cos2h=0$). So one of them has $\braket{O}$ on the same side of $m$ as $m$ is of $0$, and Theorem~\ref{thm:select} applies with $c(V)=|m|$.
+\end{proof}
+
+\begin{remark}
+At $b=0.7$, $h=0.6$, outside $\mathcal O$, where $|d|/2=0.460$, the eigenvectors of $U_{b,h}\,e^{-i10^{-3}\sum_j(XX+YY)_{j,j+1}}$ reach $|\braket{X_0X_1+Y_0Y_1}|=0.563$ and $0.532$ at $L=8,10$, against a median of $0.06$ and $0.05$. The perturbation used in Corollary~\ref{cor:allcz} depends on where $V$ lies; for $V\in\mathcal O$ it is the canonical one, a change of the Ising angle. Whether that single perturbation already selects a non-thermal eigenvector for every $V$ is the remaining question. Numerically it does: at $L=10$ the extreme eigenvalue of the compression of $L^{-1}\sum_jZ_jZ_{j+1}$ to the degenerate eigenspaces is $0.208$, $0.272$, $0.304$, $0.233$, $0.321$, $0.344$ at $(b,h)=(0.7,0.6)$, $(0.7,0.8)$, $(0.6,0.9)$, $(0.75,0.5)$, $(1.0,0.5)$, $(1.2,0.7)$, all outside $\mathcal O$, and at $(0.7,0.6)$ it is $0.232$, $0.208$, $0.209$ at $L=8,10,12$. A proof would need a vector in these eigenspaces with $\braket{Z_0Z_1}$ bounded below; after a global rotation the eigenspaces are intersections of eigenspaces of the $V$-independent involution $X^{\otimes L}\prod_j\mathrm{CZ}_{j,j+1}$ with those of a product reflection $W^{\otimes L}$, and the extremal vectors we found are fully entangled.
+\end{remark}
+
+\begin{remark}
+At $b=h=0.6$, where $c=0.3129$, the eigenspaces of $U_0$ have dimension up to $84$ at $L=12$; the four symmetrized dimer eigenvectors have $\braket{Z_0Z_1}=-0.278,-0.196,-0.323,-0.376$, the last two in a $36$-dimensional eigenspace on which the compression reaches $-0.378$, and the eigenvectors of $U_{\pm10^{-3}}$ attain $|\braket{Z_0Z_1}|=0.423,0.396,0.378$ at $L=8,10,12$. At $b=0.3$, $h=0.37$, where $c=0.8899$, the eigenspaces of $U_0$ have dimension up to $40$ at $L=10$; the smallest eigenvalue of the compression is $-0.8927$ for $L=8$ and $10$, and the eigenvectors of $U_{\pm10^{-3}}$ attain $|\braket{Z_0Z_1}|=0.8927$, as the theorem predicts. In case~(3) of Theorem~\ref{cor:scarb} the witness is not the generator $H_1$, and the argument does not apply; there the evidence is numerical: at $b=0.7$, $h=0.6$ (guaranteed value $\frac d2\approx0.46$) and $\delta=10^{-3}$, where the spectrum has no degeneracy beyond momentum, the largest $|\braket{X_0X_1}|+|\braket{Y_0Y_1}|$ over all eigenvectors is $0.561$, $0.495$, $0.497$ at $L=8,10,12$, while the median is $0.109$, $0.065$, $0.035$. Moreover, the proof of Theorem~\ref{thm:canon} needs only some vector of the degenerate eigenspace with $\braket{Z_0Z_1}$ bounded away from $0$, not the dimer. At these parameters the extreme eigenvalue of the compression of $L^{-1}\sum_jZ_jZ_{j+1}$ to the degenerate eigenspaces is $0.232$, $0.208$, $0.209$ at $L=8,10,12$ (eigenspaces of dimension up to $84$), so numerically the canonical basis has a $Z_0Z_1$-witness here too; an explicit such vector would extend Theorem~\ref{thm:canon} to the whole plane.
+\end{remark}
+
+\subsection{A non-degenerate counterexample}
+The degeneracy of Theorem~\ref{thm:index} can be removed without losing the scar, by a layer of single-qubit rotations inserted between the two half-layers of Ising gates. Let $\cos h\ne0$ and $T\notin\{0,-1\}$, let $u,v$ be the vectors of Theorem~\ref{thm:scarb} for either root of \eqref{eq:quad}, and let $a,c$ have ratios $-\mu(x),-\mu(y)$. For a unit vector $n$ write $R_\phi(n):=e^{-i\phi\, n\cdot\sigma}$, and for a single-qubit vector $w$ let $n(w)$ be its Bloch vector. Put
+\[
+U_1:=K\,D_{\rm o}\,R^{(1)}\,D_{\rm e}\,\Phi,\qquad U_2:=K\,D_{\rm e}\,R^{(2)}\,D_{\rm o}\,\Phi,
+\]
+where $K=\prod_jk_{b,j}$, $\Phi=\prod_jF_j$, $D_{\rm e}$ and $D_{\rm o}$ are the products of $D$ over even and odd bonds, $R^{(1)}$ applies $R_\phi(n(Fu))$ on even sites and $R_\phi(n(Fv))$ on odd sites, and $R^{(2)}$ applies $R_\phi(n(Fc))$ on even sites and $R_\phi(n(Fa))$ on odd sites. At $\phi=0$, $U_2U_1=U_{b,h}^2$.
+
+\begin{theorem}\label{thm:nondeg}
+For every $\phi$ and every even $L\ge4$, $\Psi_{\rm e}(u,v)$ is an eigenvector of the two-step Floquet operator $U_2U_1$, which commutes with the shift by two sites; its bond expectation values are those listed in Theorem~\ref{thm:simple}.
+\end{theorem}
+
+\begin{proof}
+In $U_1\Psi_{\rm e}(u,v)$ the layer $\Phi$ commutes with the $D^{*}$ inside each dimer and $D_{\rm e}$ cancels them, leaving the product vector $\bigotimes_m(Fu)_{2m}(Fv)_{2m+1}$, on which $R^{(1)}$ acts as a phase because each factor is an eigenvector of the rotation about its own Bloch axis. What remains, $KD_{\rm o}$, acts exactly as in the proof of Theorem~\ref{thm:scarb}, giving a phase times $\Psi_{\rm o}(a,c)$. In the same way $U_2$ cancels the odd dimers, $R^{(2)}$ acts on $\bigotimes_m(Fa)_{2m+1}(Fc)_{2m+2}$ as a phase, and $KD_{\rm e}$ returns $\Psi_{\rm e}(u,v)$ up to a phase. \end{proof}
+
+\begin{theorem}[simplicity]\label{thm:simple}
+For all real $\phi$ outside a countable set $Z_{b,h}$, the eigenvalue of $U_2U_1$ on $\Psi_{\rm e}(u,v)$ is simple for every even $L\ge4$. Consequently, for such $\phi$ and every even $L\ge4$, every eigenbasis of $U_2U_1$ contains $\Psi_{\rm e}(u,v)$, in which
+\begin{itemize}
+\item[] $\braket{Z_jZ_{j+1}}=-(4T-\beta_h^2)/(1+T)^2$ for all $j$, and even the single-site values $\braket{Z_{2m}}=-\braket{Z_{2m+1}}=\pm\sqrt{4T-\beta_h^2}/(1+T)$, if $4T>\beta_h^2$, and
+\item[] $\frac12\braket{(XX+YY)_{0,1}+(XX+YY)_{1,2}}=\frac d2$ and $\frac12\braket{(XX-YY)_{0,1}+(XX-YY)_{1,2}}=\frac12\cos2h$, not both zero, if $4T\le\beta_h^2$;
+\end{itemize}
+the infinite-temperature values are $0$. In particular strong ETH fails for $U_2U_1$ in its strictest form: no eigenbasis consists of thermal vectors.
+\end{theorem}
+
+\begin{proof}
+Fix $L$. The entries of $U(\phi):=U_2U_1$ are entire functions of $\phi\in\mathbb C$, and so is the eigenvalue $\lambda(\phi)$ of $\Psi_{\rm e}(u,v)$: by the proof of Theorem~\ref{thm:nondeg} each of the $2L$ rotations contributes the factor $e^{-i\phi}$ and the remaining gates contribute a $\phi$-independent phase $\lambda_0$, so $\lambda(\phi)=\lambda_0e^{-2iL\phi}$ (the eigenvector relation persists for complex $\phi$ since it is an identity between entire functions). Let $p_\phi(z)=\det(z-U(\phi))$ and $g_L(\phi):=\partial_zp_\phi(\lambda(\phi))$, an entire function; $\lambda(\phi)$ is a simple root of $p_\phi$ exactly when $g_L(\phi)\ne0$, and for real $\phi$, where $U(\phi)$ is unitary, algebraic and geometric multiplicities agree. Take $\phi=i\tau$, $\tau>0$. Then $R_{i\tau}(n)=e^{\tau n\cdot\sigma}=e^\tau\Pi_n+e^{-\tau}(1-\Pi_n)$ with $\Pi_n$ the projection onto the $+1$ eigenvector of $n\cdot\sigma$, so $e^{-\tau L}R^{(1)}=\bigotimes_j\Pi_{n_j}+O(e^{-2\tau})$ is a rank-one projection up to $O(e^{-2\tau})$, and likewise for $R^{(2)}$. Hence $e^{-2\tau L}U(i\tau)=M+O(e^{-2\tau})$ with $M$ of rank at most one. Since $e^{-2\tau L}U(i\tau)\Psi_{\rm e}=\lambda_0\Psi_{\rm e}$ with $|\lambda_0|=1$, $M$ has the eigenvalue $\lambda_0$ and all other eigenvalues of $e^{-2\tau L}U(i\tau)$ are $O(e^{-2\tau})$; so for large $\tau$ the eigenvalue $\lambda(i\tau)$ is simple and $g_L(i\tau)\ne0$. Thus $g_L\not\equiv0$, its real zeros form a discrete set $Z_L$, and $Z_{b,h}:=\bigcup_LZ_L$ is countable.
+
+For the values: in case $4T>\beta_h^2$ this is the computation in the proof of Theorem~\ref{cor:scarb}(2), which holds bond by bond; moreover $Z\otimes1$ commutes with $D$, so $\braket{Z_{2m}}=\braket Z_u=2\operatorname{Re}x/(1+|x|^2)=\pm\sqrt{4T-\beta_h^2}/(1+T)$ and $\braket{Z_{2m+1}}=\braket Z_v=-\braket Z_u$. (In $U_{b,h}$ itself the joint eigenvectors with the one-site shift average the two sublattices, and these single-site values cancel; in $U_2U_1$, which only commutes with the shift by two sites, the simple eigenvector is $\Psi_{\rm e}$ itself.) Otherwise $u,v$ have Bloch vectors in the $XY$ plane at angles $\phi_\pm$, single-site values of $X$ and $Y$ in a dimer vanish (proof of Theorem~\ref{cor:scarb}(3)), so the bonds between dimers contribute $0$ and the dimer bonds contribute $\cos(\phi_+\mp\phi_-)$; these are $d$ and $\cos 2h$ by the same proof, and they do not both vanish.
+\end{proof}
+
+\begin{corollary}[a family of strict counterexamples]\label{cor:strictfamily}
+Let $V$ be any single-qubit unitary, except those whose parameters have $T=-1$ (for which $U_V^2$ is diagonal). Reduce $U_V$ to $U_{b,h}$ as in Theorem~\ref{thm:cz}, take the dimer orbit of Theorem~\ref{thm:scar} (if $T=0$), of Theorem~\ref{cor:scarb}(4) (if $\cos h=0$), or of Theorem~\ref{thm:scarb} (otherwise), and insert the rotation layers $R^{(1)},R^{(2)}$ about the Bloch axes of its single-site factors, transported back by the conjugation of Theorem~\ref{thm:cz}. Then for all real $\phi$ outside a countable set, and every even $L\ge4$, the resulting two-step circuit has a simple eigenvalue whose eigenvector is a product of two-site blocks, belongs to every eigenbasis, and has a two-site expectation value bounded away from its thermal value $0$ by a constant independent of $L$.
+\end{corollary}
+
+\begin{proof}
+The proofs of Theorems~\ref{thm:nondeg} and~\ref{thm:simple} use only that each step maps the dimer product to a product state between the two half-layers of Ising gates, which holds for each of these orbits by Lemma~\ref{lem:onestep}, Lemma~\ref{lem:onestepb} and Theorem~\ref{cor:scarb}(4); the non-thermal values are those of Corollary~\ref{cor:scar} and Theorem~\ref{cor:scarb}, read off bond by bond. The conjugations of Theorem~\ref{thm:cz} preserve simplicity, products of two-site blocks, and norms and traces of two-site observables.
+\end{proof}
+
+\begin{theorem}[a certified strict counterexample]\label{thm:certified}
+Let $\tan b=\frac35$, $\tan h=\frac34$ and $\phi=\frac13$. Then $T=\frac14$, $\beta_h=\frac9{16}$, and for every even $L\ge4$ the two-step circuit $U_2U_1$ of Theorem~\ref{thm:nondeg} has a simple eigenvalue whose eigenvector $\Psi_{\rm e}(u,v)$ satisfies
+\[
+\braket{Z_{2m}}=-\braket{Z_{2m+1}}=\pm\frac{\sqrt7}4,\qquad \braket{Z_jZ_{j+1}}=-\frac7{16}\qquad\text{for all }m,j.
+\]
+Hence no eigenbasis of $U_2U_1$ consists of vectors that are thermal for the single-site observable $Z_0$.
+\end{theorem}
+
+\begin{proof}
+The values follow from Theorem~\ref{thm:simple}: $4T-\beta_h^2=1-\frac{81}{256}=\frac{175}{256}$ and $1+T=\frac54$. For simplicity, every gate other than the rotations has algebraic entries: $\cos b,\sin b=\frac5{\sqrt{34}},\frac3{\sqrt{34}}$, $\cos h,\sin h=\frac45,\frac35$, and $e^{\pm i\pi/4}$. The roots of \eqref{eq:quad}, hence $u,v,a,c$ and the Bloch vectors $n_j$, are algebraic as well. Since $R_\phi(n)=\frac{w+w^{-1}}2-\frac{w^{-1}-w}{2i}\,n\cdot\sigma$ with $w=e^{-i\phi}$, the entries of $U_2U_1$ are Laurent polynomials in $w$ with algebraic coefficients, and so is $g_L$ from the proof of Theorem~\ref{thm:simple}, because $\lambda=\lambda_0w^{2L}$ with $\lambda_0$ an eigenvalue of an algebraic matrix. That proof shows $g_L\not\equiv0$, so every zero $w$ of $g_L$ is algebraic. By the Lindemann--Weierstrass theorem $e^{-i/3}$ is transcendental. Hence $g_L(e^{-i/3})\ne0$ for every $L$.
+\end{proof}
+
+\begin{theorem}[no short-range conservation laws]\label{thm:nolcq}
+Let $U$ be the circuit of Theorem~\ref{thm:certified} on a ring of even length $L$, and let $1\le k\le6$ with $L\ge k+6$. If $q$ is an operator supported on $k$ consecutive sites and $Q=\sum_{m}T^{2m}qT^{-2m}$ satisfies $U^{*}QU=Q$, then $Q$ is a multiple of the identity.
+\end{theorem}
+
+\begin{proof}
+Expand $q$ in Pauli strings and reduce each string modulo even translations. The operators $Q$ then range over the span of the translation sums $Q_s$ of strings $s$ whose first and last letters are non-trivial and which start at site $0$ or $1$, together with the identity. Write $X=U^{*}qU-q$. In the Heisenberg picture the two-site layers act on $q$ in the order even, odd, odd, even, separated only by single-site gates. Each layer moves an edge of the support out by at most one site, and the second of the two consecutive odd layers acts on the same bonds as the first, so it moves neither edge further. Hence each edge moves by at most three sites, and $X$ is supported on at most $k+6$ consecutive sites. Since $L\ge k+6$, these sites are distinct on the ring, no gate joins the two ends of the support while it is being built, and distinct translation classes of strings of support at most $k+6$ stay distinct on the ring. Hence the linear map $\Lambda_k\colon q\mapsto U^{*}QU-Q$, written in the classes of the $Q_s$, is the same for every even $L\ge k+6$, and the statement is that $\Lambda_k$ is injective on the span of the $Q_s$; the identity is excluded since $\operatorname{tr}(U^{*}QU-Q)=0$ and $Q_s$ is traceless.
+
+We test injectivity at $L_0=k+8$, rounded up to even, for $k\le4$, and at $L_0=12$ for $k=5,6$. For random unit vectors $a_1,\dots,a_r,b_1,\dots,b_r$ the functionals $\Lambda\mapsto\langle a_i|\Lambda|b_j\rangle$ give a matrix with one column per string $s$. If this matrix has full column rank then $\Lambda_k$ is injective. In double precision its smallest singular value, relative to the largest, is $0.45$, $0.22$, $0.15$, $0.10$ and $0.073$ for $k=1,\dots,5$, with $6$, $24$, $96$, $384$ and $1536$ columns. For $k=6$ ($6144$ columns) we use as functionals all $2\cdot 2^{12}$ coordinates of $(U^{*}QU-Q)b_1$ and $(U^{*}QU-Q)b_2$ for two random vectors $b_1,b_2$; after normalising the columns, the smallest singular value is $0.027$. The rounding errors are of order $10^{-13}$, so the rank is full in each case (\texttt{code/robust/lcq\_inf.py}, \texttt{lcq\_inf2.py}, \texttt{lcq\_fast.py}).
+\end{proof}
+
+Theorem~\ref{thm:nolcq} holds for every large ring at once, unlike a check at a single system size. It does not exclude conservation laws of longer range, so it falls short of non-integrability in the sense of Shiraishi, which needs every range from $3$ to $L/2$. Closing that gap needs an argument for all $k$. A natural route is induction on range: the part of $U^{*}QU-Q$ of maximal range comes only from the strings of $q$ of maximal range, through a linear map $T_k$, and injectivity of every $T_k$ would remove the strings of top range one level at a time. Unlike the Hamiltonian case, the edge of an evolved string does not factor from its interior here, because every gate on the extreme ray spawns a letter that later layers mix inward, so the injectivity of $T_k$ for all $k$ needs a transfer-operator argument for the bulk tensor of $T_k$. We leave this open.
+
+\begin{remark}
+For $(b,h)=(0.5,0.6)$ and $\phi=0.3$ the eigenvalue of $U_2U_1$ on $\Psi_{\rm e}(u,v)$ is simple for $L=8,10,12$, so this vector belongs to every eigenbasis and no choice of basis is involved; no eigenvalue of $U_2U_1$ has multiplicity above $2$. The level statistics are those of random matrices (mean gap ratio $0.517$--$0.529$ over the momentum sectors at $L=10$). Here $\braket{Z_jZ_{j+1}}=-0.5619$ in the scar, against $0$ at infinite temperature. The rotation axes are those of the single-site states of the scar at the moment the rotations act, so this circuit is a deformation adapted to the scar; it is not engineered in the sense of \cite{SKS,LDPG}, since it uses only single-qubit gates, and at $\phi=0$ it is the kicked Ising chain itself.
+\end{remark}
+
+\begin{remark}[perturbing the coupling]\label{rem:pert}
+The exact mechanism needs $J\equiv\pm\pi/4$, but its footprint survives small perturbations at accessible sizes. At $b=0.7$, $h=0.6$, where typical eigenvectors thermalize quickly (the root-mean-square of the translation-averaged $Y_0Z_1$ over all eigenvectors is $0.109$, $0.064$, $0.036$ at $L=8,10,12$), the largest value over eigenvectors is $0.479$, $0.473$, $0.460$ at $J=\pi/4$ and $0.475$, $0.465$, $0.429$ at $J=0.83$. We expect, as for perturbed scars in Hamiltonian systems, that these approximate scars eventually hybridize with the thermal bulk as $L$ grows; the first decrease is visible at $L=12$. We make no claim about $J\ne\pm\pi/4$ in the limit.
+\end{remark}
+
+\begin{proposition}[mid-step products are forced]\label{prop:forced}
+Let $U=W_{\rm o}W_{\rm e}$ on an even ring, where $W_{\rm e}$ applies a two-qubit unitary $G_1$ on every even bond and $W_{\rm o}$ a two-qubit unitary $G_2$ on every odd bond.
+\begin{enumerate}
+\item A vector that is a product over the even bonds and also a product over the odd bonds is a product over sites.
+\item If $U\Psi_{\rm e}(A)$ is a multiple of a product $\Psi_{\rm o}(C)$ over the odd bonds, then $W_{\rm e}\Psi_{\rm e}(A)$ is a product over sites; hence $A=G_1^{*}(p\otimes q)$ and $C=G_2(q\otimes p)$ for single-site vectors $p,q$.
+\item If $\Psi_{\rm e}(A)$ is an eigenvector of $U$ itself, then either it is a product over sites, or $G_2$ restricted to $\operatorname{supp}\rho_{2m+1}\otimes\operatorname{supp}\rho_{2m+2}$ is a product of single-qubit maps, where $\rho_j$ are the single-site reduced states of $G_1A$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+(1) Across every cut between neighbouring sites the vector has Schmidt rank one, since each cut separates either two even blocks or two odd blocks. (2) $W_{\rm e}\Psi_{\rm e}(A)$ is a product over even bonds, and it equals a multiple of $W_{\rm o}^{*}\Psi_{\rm o}(C)$, a product over odd bonds; apply (1). (3) Write $B=G_1A$. Across the cut between sites $2m+1$ and $2m+2$ the vector $\bigotimes_{\rm e}B$ has Schmidt rank one, the odd gates other than the one on $(2m+1,2m+2)$ do not change the rank, and the result must have rank one because $\Psi_{\rm e}(A)$ does. Expanding the two neighbouring blocks in their Schmidt bases shows that the rank after the gate on $(2m+1,2m+2)$ equals the operator Schmidt rank of $G_2$ restricted to $\operatorname{supp}\rho_{2m+1}\otimes\operatorname{supp}\rho_{2m+2}$. If $B$ is entangled these supports are everything and $G_2$ must be a product; if $B$ is a product, then $\bigotimes_{\rm e}B$ is a product over sites and so is its image under $W_{\rm o}$, which equals $\Psi_{\rm e}(A)$.
+\end{proof}
+
+Part (2) shows that the mechanism of this section, a product vector between the two half-layers, is not a choice but forced for any dimer orbit that alternates between even and odd bonds. For the circuits of Theorem~\ref{thm:cz} the second half of each orbit closes because the even and odd layers commute; we do not know how to prove that such a commutation is necessary in general, and the classification of natural brickwork circuits with exact dimer orbits of period two remains open.
+
+\begin{theorem}[period-two dimer orbits are non-generic]\label{thm:nongeneric}
+Fix an even $L$. For $(G,V)\in U(4)\times U(2)$ let $U=V^{\otimes L}W_{\rm o}W_{\rm e}$, where $W_{\rm e}$, $W_{\rm o}$ apply $G$ on every even, respectively odd, bond of the ring, and let $\mathcal S_L$ be the set of $(G,V)$ for which some eigenvector of $U^2$ that is a product over the even bonds is carried by $U$ to a product over the odd bonds. Then $\mathcal S_L$ is the intersection of $U(4)\times U(2)$ with a Zariski-closed subset of $M_4(\mathbb C)\times M_2(\mathbb C)$. For $L\in\{4,6,8,10\}$ it is a proper subset, hence closed, nowhere dense and of Haar measure zero.
+\end{theorem}
+
+\begin{proof}
+Write $W_{\rm o}'=V^{\otimes L}W_{\rm o}$; it applies the gate $(V\otimes V)G$ on every odd bond, so Proposition~\ref{prop:forced}(2) applies to $U=W_{\rm o}'W_{\rm e}$. Hence an orbit exists if and only if there is a product vector $P=p_1\otimes\cdots\otimes p_L$ with $(W_{\rm e}W_{\rm o}')^2P\in\mathbb CP$: take $P=W_{\rm e}\Psi_{\rm e}(A)$, and conversely $\Psi_{\rm e}(A):=W_{\rm e}^{*}P$, $\Psi_{\rm o}(C):=W_{\rm o}'P$. The condition is the vanishing of the $2\times2$ minors of $[\,P\mid (W_{\rm e}W_{\rm o}')^2P\,]$, which are polynomials in the entries of $G$ and $V$ and multihomogeneous in $p_1,\dots,p_L$; on the unitary group $W_{\rm e}^{*}$ is a polynomial in $G$ as well, since we may replace it by the adjugate. The incidence set is therefore Zariski-closed in $M_4(\mathbb C)\times M_2(\mathbb C)\times(\mathbb P^1)^L$; as $(\mathbb P^1)^L$ is complete, its projection $Z_L$ is Zariski-closed. Since $U(4)\times U(2)$ is Zariski-dense in $M_4(\mathbb C)\times M_2(\mathbb C)$, either $Z_L$ contains it or meets it in a proper real-analytic subset, which is closed, nowhere dense and null.
+
+For $L=4$ the second alternative holds, by the following witness. Let $H$ be the Hermitian matrix with rows $(1,2+i,0,1)$, $(2-i,-1,3,i)$, $(0,3,2,1-i)$, $(1,-i,1+i,0)$, divided by $3$, let $G=(1-iH)(1+iH)^{-1}$, which is unitary with entries in $\mathbb Q(i)$, and let $V=1$. The matrix $M=(W_{\rm e}W_{\rm o})^2$ is computed exactly. Its spectrum consists of $14$ simple eigenvalues and one double eigenvalue, any two distinct eigenvalues being at distance at least $2.8\times10^{-3}$; computed at $60$ digits, the eigenvector residuals are below $10^{-59}$, so by the Davis--Kahan theorem every computed eigenvector, and the computed basis $a,b$ of the double eigenspace, is correct to better than $10^{-55}$. Each simple eigenvector has, across some cut, a second singular value at least $0.37$, so it is not a product. A product vector $\alpha a+\beta b$ in the double eigenspace would make every $2\times2$ minor of every cut reshaping vanish. These minors are binary quadratic forms in $(\alpha,\beta)$. We fix one with nonzero leading coefficient; its two roots are the only candidates besides $\beta=0$. At each of the three candidates some other minor has absolute value at least $0.23\,\|\alpha a+\beta b\|^2$. So $M$ has no product eigenvector, and $(G,1)\notin\mathcal S_4$. (Script: \texttt{code/robust/witness.py}.) For $L=6,8,10$ the same gate works and the check is simpler: in double precision all $2^L$ eigenvalues of $M$ are simple, with minimal separations $1.0\times10^{-3}$, $8.8\times10^{-5}$ and $7.8\times10^{-6}$ and residuals below $5\times10^{-14}$. Including the rounding in forming $M$, every computed eigenvector is therefore within $10^{-7}$ of a true one, while each has a second singular value at least $0.52$, $0.56$ and $0.61$ across some cut, so none is a product (\texttt{code/robust/witnessL.py}).
+\end{proof}
+
+The CZ circuits of Theorem~\ref{thm:cz} have this form, with $G=\mathrm{CZ}$, and lie in $\mathcal S_L$. Theorem~\ref{thm:nongeneric} therefore says that, at least for $L\le 10$, the counterexamples of this section sit on a proper algebraic locus of brickwork circuits: natural circuits have to be tuned to fail strong ETH in this way. For larger $L$ the same proof applies as soon as one witness is found, and we expect this gate to work for every $L$; random gates at $L=4$ miss the locus by a wide margin, with overlap residuals $0.06$ to $0.45$ (\texttt{code/robust/twostep.py}).
+
+\begin{theorem}[localisation of the scar condition]\label{thm:local}
+In the setting of Theorem~\ref{thm:nongeneric}, write $M=(W_{\rm e}W_{\rm o}')^2$. A product vector $P=\bigotimes_j p_j$ satisfies $MP\in\mathbb CP$ if and only if, for every site $j$, the single-site reduced state of $M^{*}P$ at $j$ equals $|p_j\rangle\langle p_j|$. This reduced state depends only on $p_{j-4},\dots,p_{j+4}$, through a map $F_{j\bmod 2}\colon(\mathbb P^1)^9\to\{\text{states on }\mathbb C^2\}$ that does not depend on $L$ once $L\ge 10$. Consequently, if for one parity $\varepsilon$
+\[
+\delta_\varepsilon(G,V):=\min_{(p_{-4},\dots,p_4)\in(\mathbb P^1)^9}\bigl(1-\langle p_0|F_\varepsilon(p_{-4},\dots,p_4)|p_0\rangle\bigr)>0,
+\]
+then $(G,V)\notin\mathcal S_L$ for every even $L\ge 10$.
+\end{theorem}
+
+\begin{proof}
+If $MP=\lambda P$ then $M^{*}P=\bar\lambda P$ and all single-site reduced states of $M^{*}P$ are the pure states $|p_j\rangle\langle p_j|$. Conversely, if every reduced state of the unit vector $M^{*}P$ at $j$ is $|p_j\rangle\langle p_j|$, then $M^{*}P$ lies in the $+1$ eigenspace of every projector $|p_j\rangle\langle p_j|\otimes 1$, whose intersection is $\mathbb CP$. The reduced state at $j$ is the expectation in $P$ of the Heisenberg-evolved local operators $M\,(E\otimes 1)M^{*}$, and four brickwork layers enlarge the support of a one-site operator by at most four sites on each side; the expectation of an operator supported on $\{j-4,\dots,j+4\}$ in a product state depends only on those factors. For $L\ge 10$ these nine sites are distinct and the gates acting on them are the same as on the infinite chain, which gives $F_\varepsilon$. If $\delta_\varepsilon>0$, the condition fails at every site of parity $\varepsilon$, so no product eigenvector exists.
+\end{proof}
+
+Theorem~\ref{thm:local} turns the statement for all $L$ into one finite-dimensional inequality, a minimum over $18$ real parameters independent of $L$. Together with the certified cases $L\le10$, a single gate with $\delta_\varepsilon>0$ shows that $\mathcal S_L$ is proper for every $L$. For the witness gate of Theorem~\ref{thm:nongeneric}, multistart minimisation (\texttt{code/robust/window.py}) gives $\delta_0\approx 6.3\times10^{-3}$ and $\delta_1\approx 5.8\times10^{-3}$. This is not a certificate: a rigorous lower bound needs a global method on a compact $18$-dimensional domain, for instance interval branch-and-bound or a sum-of-squares certificate, and that remains to be done.
+
+\begin{remark}[how far the mechanism reaches]\label{rem:boundary}
+In brickwork language a dimer scar is a closed orbit of product states under the two-site map that a period induces on a bond. Requiring the image of a product vector to be a product is two real conditions, and closing the orbit is four more, on the four-dimensional manifold of product states, so for a generic two-qubit gate no such orbit exists and exact dimer scars are a codimension phenomenon. In the CZ class the conditions collapse because the coupling generator acts on a two-dimensional subspace only (Lemma~\ref{lem:Wb}) and the step $r\mapsto-\mu(r)$ is an involution up to $\mu$ (proof of Theorem~\ref{thm:scarb}); both use that the single-qubit gate is the same on every site and that the coupling layer is diagonal. Numerically the class appears sharp: on rings of eight sites a search for eigenvectors of $U^p$, $p\le4$, that are products of two-site blocks finds none for brickwork circuits with a CZ-equivalent gate dressed by random single-qubit gates, none for random dual-unitary gates $(A\otimes B)\,\mathrm{SWAP}\,e^{-iJZZ}(C\otimes D)$ with $J=\pi/4$, none when the single-qubit layer alternates between two sublattices, and none for two CZ layers separated by two different single-qubit layers.
+\end{remark}
+
+\begin{figure}[t]
+\centering\includegraphics[width=\textwidth]{scar_fig.pdf}
+\caption{Bond expectations in a joint eigenbasis of $U_{b,h}$ and the shift (chosen within degenerate eigenspaces to diagonalize the observable), $L=10$. Left: self-dual point, $\braket{X_0X_1}$, with the guaranteed value $\frac12\cos(0.74)\approx0.37$. Right: $b=0.3$, $\braket{Z_0Z_1}$, guaranteed $0.890$. The circled points are the dimer eigenvectors.}\label{fig:scar}
+\end{figure}
+
+\subsection{Every two-qubit gate, every lattice}
+The mechanism of this section needs only that the scar become a product state midway through each layer of two-qubit gates. This can be arranged for every two-qubit gate on every lattice, at the price of choosing the single-qubit gates in terms of the two-qubit gate.
+
+\begin{lemma}\label{lem:schmidt}
+Let $G$ be a two-qubit unitary. For every product vector $v$ there is a product vector $w$ such that $Gv$ and $G^{*}w$ have the same Schmidt coefficients, hence $Gv=(s\otimes s')G^{*}w$ for some single-qubit unitaries $s,s'$. Moreover $Gv$ is not maximally entangled for some product $v$.
+\end{lemma}
+
+\begin{proof}
+Write $G=(A\otimes B)\,e^{i(c_1XX+c_2YY+c_3ZZ)}(C\otimes D)$ (canonical decomposition). Since $XX$, $YY$, $ZZ$ are real matrices, complex conjugation $\kappa$ satisfies $\kappa\, e^{i c\cdot\sigma\sigma}\kappa=e^{-ic\cdot\sigma\sigma}$ and preserves Schmidt coefficients. With $w:=(A\otimes B)\,\kappa\big((C\otimes D)v\big)$, $G^{*}w=(C^{*}\otimes D^{*})e^{-ic\cdot\sigma\sigma}\kappa\big((C\otimes D)v\big)=(C^{*}\otimes D^{*})\kappa\big(e^{ic\cdot\sigma\sigma}(C\otimes D)v\big)$, which has the Schmidt coefficients of $Gv$. Two vectors with the same Schmidt coefficients are related by a product of single-qubit unitaries. Finally, product vectors form a real $4$-dimensional submanifold of $\mathbb{CP}^3$ and maximally entangled vectors a real $3$-dimensional one, so the injective image of the former under $G$ is not contained in the latter.
+\end{proof}
+
+\begin{theorem}\label{thm:anygate}
+Let $\Lambda$ be a finite graph whose edges are partitioned into perfect matchings $M_1,\dots,M_r$ (for example, a torus $\prod_i\Z/L_i$ with all $L_i$ even and the $2d$ matchings of bonds of each direction and parity), and let $G$ be any two-qubit unitary. There are single-qubit layers $S_1,\dots,S_{2r}$, which can be chosen invariant under the translations preserving every $M_i$ when $\Lambda$ is a torus, and product vectors $p,q$, such that $\Psi:=\bigotimes_{e\in M_1}G^{*}(p\otimes q)$ is an eigenvector of the Floquet operator
+\[
+U:=S_{2r}\,G_{M_1}\,S_{2r-1}\,G_{M_r}\,S_{2r-2}\,G_{M_r}\cdots S_3\,G_{M_2}\,S_2\,G_{M_2}\,S_1\,G_{M_1},
+\]
+where $G_M$ applies $G$ on every edge of $M$. Every site has a reduced state with Bloch vector of length at least some $r_0>0$ depending only on $G,p,q$, so some single-site Pauli operator has $|\braket{\Psi|\sigma_j|\Psi}|\ge r_0/\sqrt3$, while its infinite-temperature value is $0$.
+\end{theorem}
+
+\begin{proof}
+Choose $p,q$ by Lemma~\ref{lem:schmidt} so that $G^{*}(p\otimes q)$ is not maximally entangled (apply the lemma to $G^{*}$). Then $G_{M_1}\Psi$ is the product vector $\bigotimes(p\otimes q)$. Let $S_1$ be arbitrary. On each edge of $M_2$ the vector is now $G v$ for a product $v$; by Lemma~\ref{lem:schmidt} choose $S_2$ on that edge with $S_2Gv=G^{*}w$, so $G_{M_2}S_2G_{M_2}S_1G_{M_1}\Psi$ is again a product vector. Repeat through $M_3,\dots,M_r$. For the last stage, a product vector $u$ on the edges of $M_1$ must be mapped by $S_{2r-1}$ to a product $x$ with $Gx$ having the Schmidt coefficients of $G^{*}(p\otimes q)$; such $x$ exists by Lemma~\ref{lem:schmidt} applied to $G^{*}$, and single-qubit unitaries map $u$ to $x$ factorwise. Finally $S_{2r}$ maps $Gx$ to $G^{*}(p\otimes q)$. So $U\Psi$ is a phase times $\Psi$. On a torus all choices depend only on the edge class, so the layers are translation invariant. The single-site reduced state of a non-maximally entangled two-qubit pure state has a Bloch vector of positive length.
+\end{proof}
+
+\begin{remark}
+Adding the rotation layers of Theorem~\ref{thm:nondeg} at the product stages, the proof of Theorem~\ref{thm:simple} applies verbatim: for all rotation angles outside a countable set the eigenvalue of $\Psi$ is simple for every system size, so $\Psi$ belongs to every eigenbasis. Numerically the rotations are not even needed: for a Haar-random $G$ on rings of $L=8,10$ sites, with $S_1$ Haar-random, the eigenvalue of $\Psi$ is simple, the single-site Bloch length is $0.96$, and the mean gap ratio in the sectors of the shift by two sites is $0.56$--$0.63$, the value for circular unitary random matrices. These circuits are adapted to their scar through the single-qubit layers, as in \cite{ShiraishiMori}; their interest is that no two-qubit gate and no lattice is immune.
+\end{remark}
+
+\section{What does thermalize: light-cone rays}\label{sec:rays}
+
+The scar of Section~\ref{sec:scar} lives on the bond observables $X_0X_1$ and $X_0Y_1$. The results of this section, due to the second author, show that three other observables are thermal in every joint eigenvector at every field, and give a sharp bound for the magnetization. We work on the quasi-local algebra $\mathcal A$ of the infinite chain with shift $T$ and Floquet automorphism $\tau_h$, given on single sites by
+\begin{equation}\label{eq:tauh}
+\tau_h(X_j)=-Z_{j-1}(\cos2h\,X_j-\sin2h\,Y_j)Z_{j+1},\quad \tau_h(Y_j)=-Z_j,\quad \tau_h(Z_j)=-Z_{j-1}(\sin2h\,X_j+\cos2h\,Y_j)Z_{j+1}.
+\end{equation}
+On a ring it is implemented by $U_h^{*}(\cdot)U_h$ with $U_h$ as in Section~\ref{sec:scar}.
+
+Call a Pauli operator at a site \emph{in-plane} if it lies in $\{X, Y\}$.
+
+\begin{lemma}[Light-cone edge structure for all $h$]\label{lem:edge}
+Let $h \in \mathbb R$.
+\begin{enumerate}
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(X_0)$ is supported in $[-d, d]$, carries $Z$ at sites $\pm d$, and carries an in-plane Pauli at sites $\pm(d-1)$ (for $d \ge 2$; at site $0$ for $d = 1$).
+\item For every integer $d \ge 1$, every Pauli string appearing with nonzero coefficient in $\tau_h^d(Z_0 Z_1)$ is supported in $[-d, d+1]$, carries $Z$ at sites $-d$ and $d+1$, and carries an in-plane Pauli at sites $-(d-1)$ and $d$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+For (1), at $d = 1$, \eqref{eq:tauh} gives $\tau_h(X_0) = -Z_{-1}(\cos 2h\, X_0 - \sin 2h\, Y_0) Z_1$, which has $Z$ at $\pm 1$ and in-plane Paulis at $0$. Assume the statement holds for $d \ge 1$, and consider any Pauli branch $P$ of $\tau_h^d(X_0)$ supported in $[-d, d]$ with $Z$ at $d$. Applying \eqref{eq:tauh} site by site, site $d$ maps to $-Z_{d-1}(\sin 2h\, X_d + \cos 2h\, Y_d) Z_{d+1}$. No site strictly to the left of $d$ can reach site $d+1$, so every branch of $\tau_h(P)$ has rightmost site $d+1$ carrying $Z$. At site $d$, the only other possible factor is a $Z_d$ contributed by site $d-1$; since the product of an in-plane Pauli with $I$ or $Z$ is again in-plane (up to a phase), site $d$ carries an in-plane Pauli in every branch. Reflection symmetry gives the left edge $-d-1$ and $-d$.
+
+For (2), at $d = 1$, direct multiplication of \eqref{eq:tauh} gives
+\begin{align*}
+\tau_h(Z_0 Z_1) &= Z_{-1}\bigl(\sin 2h\, X_0 + \cos 2h\, Y_0\bigr) Z_1 \cdot Z_0 \bigl(\sin 2h\, X_1 + \cos 2h\, Y_1\bigr) Z_2 \\
+&= Z_{-1}\bigl(\cos 2h\, X_0 - \sin 2h\, Y_0\bigr)\bigl(\cos 2h\, X_1 - \sin 2h\, Y_1\bigr) Z_2,
+\end{align*}
+which is supported on $[-1, 2]$, carries $Z$ at $-1$ and $2$, and carries in-plane Paulis at $0$ and $1$. The same inductive step as in (1) preserves $Z$ at the outermost sites $-d, d+1$ and in-plane Paulis at $-(d-1), d$ for all $d \ge 1$.
+\end{proof}
+
+\begin{theorem}[All-$h$ Strong ETH for $X_0$, $Z_0 Z_1$, and $Y_0 Y_1$]\label{thm:all-h-rays}
+Let $h \in \mathbb R$ and define the light-cone shift automorphism $S_h := T^{-1} \circ \tau_h$. For each $\sigma \in \{X_0, Z_0 Z_1, Y_0 Y_1\}$, the infinite sequence $\{S_h^k(\sigma)\}_{k \ge 0}$ consists of pairwise-anticommuting Hermitian involutions. Consequently:
+\begin{enumerate}
+\item Every $(T, \tau_h)$-invariant state $\omega$ on $\mathcal A$ satisfies
+\[
+\omega(X_0) = \omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0,
+\]
+and $\omega$ vanishes on the closed linear span of the $(T, \tau_h)$-orbits of $X_0$ and $Z_0 Z_1$.
+\item On every periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+\begin{aligned}
+|\langle \psi_L | X_0 | \psi_L \rangle| &\le \bigl(\lfloor (L-1)/2 \rfloor + 1\bigr)^{-1/2}, \\
+|\langle \psi_L | Z_0 Z_1 | \psi_L \rangle|,\, |\langle \psi_L | Y_0 Y_1 | \psi_L \rangle| &\le \bigl(\lfloor (L-2)/2 \rfloor + 1\bigr)^{-1/2}.
+\end{aligned}
+\]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $S_h$ is a $*$-automorphism, $\{S_h^k(\sigma), S_h^m(\sigma)\} = S_h^k(\{\sigma, S_h^{m-k}(\sigma)\})$ for $0 \le k < m$, so it suffices to verify $\{\sigma, S_h^d(\sigma)\} = 0$ for all $d \ge 1$.
+
+\emph{Case $\sigma = X_0$.} By Lemma~\ref{lem:edge}(1), $S_h^d(X_0) = T^{-d}\tau_h^d(X_0)$ is supported in $[-2d, 0]$ and carries $Z_0$ at site $0$ in every Pauli branch. Its only overlap with $\supp(X_0) = \{0\}$ is site $0$, where $X_0$ and $Z_0$ anticommute.
+
+\emph{Case $\sigma = Z_0 Z_1$.} By Lemma~\ref{lem:edge}(2), $S_h^d(Z_0 Z_1) = T^{-d}\tau_h^d(Z_0 Z_1)$ is supported in $[-2d, 1]$, carrying $Z$ at site $1$ and an in-plane Pauli at site $0$ in every Pauli branch. Its overlap with $\supp(Z_0 Z_1) = \{0, 1\}$ consists of commuting $Z_1$ with $Z_1$ and anticommuting $Z_0$ with an in-plane Pauli at site $0$; hence every branch anticommutes with $Z_0 Z_1$.
+
+\emph{Case $\sigma = Y_0 Y_1$.} By \eqref{eq:tauh}, $\tau_h(Y_0 Y_1) = (-Z_0)(-Z_1) = Z_0 Z_1$. For $d = 1$, $S_h(Y_0 Y_1) = Z_{-1} Z_0$ overlaps $Y_0 Y_1$ only at site $0$, where $Y_0$ and $Z_0$ anticommute. For $d \ge 2$, $S_h^d(Y_0 Y_1) = T^{-d}\tau_h^{d-1}(Z_0 Z_1)$ is supported in $[-2d+1, 0]$ with $Z_0$ at site $0$ in every branch by Lemma~\ref{lem:edge}(2), again overlapping $Y_0 Y_1$ only at site $0$ and anticommuting.
+
+Since $\omega(S_h^k(\sigma)) = \omega(\sigma)$ for every $(T, \tau_h)$-invariant state $\omega$, we have $|\omega(\sigma)| \le \bigl\|\frac{1}{N}\sum_{k=0}^{N-1} S_h^k(\sigma)\bigr\| = N^{-1/2}$ for all $N \ge 1$, giving (1). On a periodic ring of length $L$, the relative support of $S_h^d(\sigma)$ and $\sigma$ has width $2d + 1$ for $X_0$ and $2d + 2$ for $Z_0 Z_1, Y_0 Y_1$; there is no wrap-around whenever $2(N-1) + 1 \le L$ (resp.\ $2(N-1) + 2 \le L$), yielding $N = \lfloor (L-1)/2 \rfloor + 1$ (resp.\ $\lfloor (L-2)/2 \rfloor + 1$) and proving (2).
+\end{proof}
+
+\begin{theorem}[Sharp universal TI magnetization bound]\label{thm:half-bound}
+For every $h \in \mathbb R$ and every $(T, \tau_h)$-invariant state $\omega$ on $\mathcal A$,
+\begin{equation}\label{eq:half}
+|\omega(Z_0)| = |\omega(Y_0)| \le \frac{1}{2}.
+\end{equation}
+On any periodic ring of length $L \ge 2$ and for every joint $(U_h, T)$-eigenstate $|\psi_L\rangle$,
+\[
+|\langle \psi_L | Z_0 | \psi_L \rangle| = |\langle \psi_L | Y_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{\sqrt{\lfloor (L-2)/2 \rfloor + 1}}.
+\]
+Moreover, the constant $1/2$ is sharp: at $h = 0$, the product state $|\psi_0\rangle = \bigotimes_{m \in \Z} \bigl(|0\rangle_{2m} \otimes |-_y\rangle_{2m+1}\bigr)$ (where $Z|0\rangle = |0\rangle$ and $Y|-_y\rangle = -|-_y\rangle$) satisfies $\tau_0(\omega_{\psi_0}) = \omega_{\psi_0} \circ T$, so $\omega_0 := \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is a $(T, \tau_0)$-invariant state with $\omega_0(Z_0) = -\omega_0(Y_0) = 1/2$.
+\end{theorem}
+
+\begin{proof}
+Since $I \mp Z_0 \ge 0$ and $I \mp Z_1 \ge 0$ commute, their product $(I \mp Z_0)(I \mp Z_1)$ is positive semidefinite; likewise $(I \pm Y_0)(I \pm Y_1) \ge 0$. Adding the two positive operators gives
+\[
+0 \le (I \mp Z_0)(I \mp Z_1) + (I \pm Y_0)(I \pm Y_1) = 2 I \mp (Z_0 + Z_1 - Y_0 - Y_1) + Z_0 Z_1 + Y_0 Y_1.
+\]
+For any $(T, \tau_h)$-invariant state $\omega$, we have $\omega(Z_0) = \omega(Z_1)$ and $\omega(Y_0) = \omega(Y_1) = -\omega(\tau_h(Y_0)) = -\omega(Z_0)$ by \eqref{eq:tauh}. Evaluating $\omega$ on the inequality above gives
+\[
+0 \le 2 \mp 4\omega(Z_0) + \omega(Z_0 Z_1) + \omega(Y_0 Y_1).
+\]
+By Theorem~\ref{thm:all-h-rays}(1), $\omega(Z_0 Z_1) = \omega(Y_0 Y_1) = 0$, which yields $|\omega(Z_0)| \le 1/2$. On a periodic ring of length $L \ge 2$, the same identity gives $|\langle \psi_L | Z_0 | \psi_L \rangle| \le \frac{1}{2} + \frac{1}{4}(|\langle Z_0 Z_1 \rangle| + |\langle Y_0 Y_1 \rangle|)$, and Theorem~\ref{thm:all-h-rays}(2) gives the finite-$L$ bound.
+
+For sharpness at $h = 0$, $\omega_{\psi_0}$ is the unique stabilizer state stabilized by $\{Z_{2m}, -Y_{2m+1} : m \in \Z\}$. By \eqref{eq:tauh} at $h=0$, $\tau_0(-Y_{2m+1}) = Z_{2m+1}$ and $\tau_0(Z_{2m}) = -Z_{2m-1} Y_{2m} Z_{2m+1}$; since $Z_{2m\pm 1} = +1$ on $\omega_{\psi_0} \circ T$ and $-Y_{2m} = +1$ on $\omega_{\psi_0} \circ T$, we have $\tau_0(\mathcal{S}_{\psi_0}) = T(\mathcal{S}_{\psi_0})$, hence $\omega_{\psi_0} \circ \tau_0 = \omega_{\psi_0} \circ T$. Since $T^2$ fixes $\omega_{\psi_0}$, the average $\omega_0 = \frac{1}{2}(\omega_{\psi_0} + \omega_{\psi_0} \circ T)$ is both $T$- and $\tau_0$-invariant, with $\omega_0(Z_0) = \frac{1}{2}(1 + 0) = 1/2$.
+\end{proof}
+
+
+\section{Translation-invariant Clifford circuits}\label{sec:clifford}
+
+Invariant states of translation-invariant Clifford cellular automata were studied by G\"utschow, Uphoff, Werner and Zimbor\'as \cite{GUWZ}, who found invariant stabilizer states for periodic and some period-two automata, and mixing with respect to the trace was characterized by Kapustin and Radamovich \cite{KR}; specific translation-invariant Clifford circuits with non-thermal eigenstates were constructed by Gopalakrishnan and Zakirov \cite{GZ}. The results below hold for every translation-invariant Clifford circuit.
+
+A translation-invariant Clifford circuit with $m$ qubits per cell acts on Pauli strings through a matrix $M\in\mathrm{Sp}_{2m}(\F_2[y^{\pm1}])$, and the commutation of a Pauli string $P_v$ with its evolution is recorded by the sequence $c_v(t):=\omega(v,M^tv)\in\F_2$, where $\omega(u,w)$ is the constant term of $\bar u^{\,T}Jw$ and $\bar u(y)=u(y^{-1})$.
+
+\begin{lemma}[stabilizer lower bound]\label{lem:stab}
+Let $G$ be an abelian group of signed Pauli operators with $-I\notin G$, and let $s(t)=\pm1$ if $U^{-t}PU^{t}\in\pm G$ and $s(t)=0$ otherwise. Then $\|\bar P\|\ge T^{-1}|\sum_{t<T}s(t)|$.
+\end{lemma}
+
+\begin{proof}
+Choose a stabilizer state $S$ whose stabilizer group contains $G$ with signs $+$, with a uniformly random Lagrangian completion and uniformly random signs on a complement of $G$ in it. For $t$ with $U^{-t}PU^{t}\in\pm G$ the expectation in $S$ is $s(t)$; for other $t$ it is either $0$ or a uniformly random sign. Hence $\mathbb E\braket{S|\bar P|S}=T^{-1}\sum_ts(t)$, and some $S$ attains at least this value.
+\end{proof}
+
+\begin{corollary}\label{cor:nocliques}
+Suppose that for some $p\ge1$ the evolved copies $M^{pk}v$, $k\in\Z$, of a nonzero local vector $v$ all commute with $v$, that is $c_v(pk)=0$ for all $k$. Then every family of pairwise anticommuting evolved copies of $P_v$ has at most $p$ members.
+\end{corollary}
+
+\begin{proof}
+If $\{M^{t_i}v\}$ pairwise anticommute then $c_v(t_j-t_i)=1$ for $i\ne j$, so no two $t_i$ are congruent modulo $p$.
+\end{proof}
+
+We now prove that such a pair always exists. Write $R:=\F_2[y^{\pm1}]$ and let $D(s,y):=\det(I-sM)\in R[s]$; note $D(0,y)=1$. For an integer $p=2^J$ let $\Lambda^J$ be the two-variable Cartier operator on $R[s]$ that keeps the monomials $s^{pa}y^{pb}$ and sends them to $s^ay^b$; it is $\F_2$-linear.
+
+\begin{lemma}[Cartier criterion]\label{lem:cartier}
+For $v\in R^{2m}$ put $N_v(s,y):=\bar v^{\,T}J\operatorname{adj}(I-sM)v\in R[s]$ and $Q_v:=N_vD^{p-1}$. Then, as power series in $s$ and for every $j\in\Z$,
+\[
+\sum_{k\ge0}\omega\big(y^{pj}v,M^{pk}v\big)\,s^k=[y^j]\Big(\frac{\Lambda^J(Q_v)}{D(s,y)}\Big),
+\]
+where $[y^j]$ extracts the coefficient of $y^j$. In particular, if $\Lambda^J(Q_v)=0$ then $\omega(y^{pj}v,M^{pk}v)=0$ for all $j\in\Z$ and $k\ge0$.
+\end{lemma}
+
+\begin{proof}
+Since $\omega(y^{pj}v,w)$ is the coefficient of $y^{pj}$ in $\bar v^{\,T}Jw$, we have $\sum_k\omega(y^{pj}v,M^kv)s^k=[y^{pj}]\big(\bar v^{\,T}J(I-sM)^{-1}v\big)=[y^{pj}](N_v/D)$. Let $\Lambda_s$ keep the powers $s^{pa}$ and send them to $s^a$, and define $\Lambda_y$ likewise; then $\sum_k\omega(y^{pj}v,M^{pk}v)s^k=[y^{pj}]\Lambda_s(N_v/D)$. In characteristic $2$ we have $D(s,y)^p=D(s^p,y^p)$, so $N_v/D=Q_v/D(s^p,y^p)$, and since $\Lambda_s(F\cdot G(s^p))=\Lambda_s(F)\,G(s)$ we get $\Lambda_s(N_v/D)=\Lambda_s(Q_v)/D(s,y^p)$. Finally $[y^{pj}]F=[y^j]\Lambda_yF$ for every $F$, and $\Lambda_y(F\cdot G(y^p))=\Lambda_y(F)\,G(y)$, which gives the formula.
+\end{proof}
+
+\begin{theorem}[isotropic sub-orbits exist]\label{thm:CW}
+Every translation-invariant Clifford circuit on qubits admits a nonzero local $v$ and a power of two $p$ such that the $\F_2$-span $\Gamma$ of $\{y^{pj}M^{pk}v:j,k\in\Z\}$ is isotropic. In particular $c_v(pk)=0$ for all $k\in\Z$.
+\end{theorem}
+
+\begin{proof}
+Let $e$ bound the $y$-degrees (in absolute value) of all coefficients of $D$, and $e'$ those of the entries of $\operatorname{adj}(I-sM)$. Fix an integer $n>2(2e+3)$ and consider vectors $v$ supported on $n$ consecutive cells; they form an $\F_2$-space of dimension $2mn$. Choose $p=2^J\ge n+2e'+1$.
+
+For such $v$ the polynomial $Q_v$ has $s$-degree at most $(2m-1)+2m(p-1)=2mp-1$, and $y$-degrees bounded in absolute value by $n+e'+(p-1)e$. Hence $\Lambda^J(Q_v)$ lies in the space $C$ of polynomials of $s$-degree less than $2m$ whose coefficients have $y$-degrees in $[-e-1,e+1]$, and $\dim_{\F_2}C\le 2m(2e+3)$, independently of $v$ and $J$. The map $v\mapsto Q_v$ is quadratic over $\F_2$ in the coordinates of $v$, and $\Lambda^J$ is linear, so the equation $\Lambda^J(Q_v)=0$ consists of at most $\dim C\le2m(2e+3)$ quadratic equations in $2mn$ variables. Since $2mn>2\cdot2m(2e+3)$, the Chevalley--Warning theorem \cite{Chevalley} shows that the number of common zeros is even; as $v=0$ is one, there is a nonzero solution $v$. By Lemma~\ref{lem:cartier}, $\omega(y^{pj}v,M^{pk}v)=0$ for all $j\in\Z$ and $k\ge0$. For $k<0$ we use invariance of $\omega$ under $M$ and under translation, together with its symmetry: $\omega(y^{pj}v,M^{-pk}v)=\omega(M^{pk}y^{pj}v,v)=\omega(v,y^{pj}M^{pk}v)=\omega(y^{-pj}v,M^{pk}v)=0$. Finally, by the same invariance, $\omega(y^{pa}M^{pb}v,y^{pc}M^{pd}v)=\omega(v,y^{p(c-a)}M^{p(d-b)}v)=0$, so $\Gamma$ is isotropic.
+\end{proof}
+
+\begin{theorem}[no uniform cliques]\label{thm:nogo}
+For every translation-invariant Clifford circuit on qubits there is a local Pauli string whose evolved copies have anticommuting cliques of bounded size. In particular the clique mechanism of Section~\ref{sec:tools} cannot give strong ETH for every Pauli string of such a circuit.
+\end{theorem}
+
+\begin{proof}
+Combine Theorem~\ref{thm:CW} with Corollary~\ref{cor:nocliques}.
+\end{proof}
+
+\begin{lemma}[stabilizer states on the chain]\label{lem:chainstab}
+Let $G$ be an abelian group of Hermitian Pauli operators on the infinite chain with $-I\notin G$. Then there is a state $\Phi_G$ on the quasi-local algebra with $\Phi_G(g)=1$ for $g\in G$ and $\Phi_G(Q)=0$ for every Pauli $Q\notin\pm G$.
+\end{lemma}
+
+\begin{proof}
+For a finite interval $\Lambda$ let $G_\Lambda$ be the elements of $G$ supported in $\Lambda$, and put $\rho_\Lambda:=2^{-m|\Lambda|}\sum_{g\in G_\Lambda}g$. Since $G_\Lambda$ is a finite abelian group of commuting involutions not containing $-I$, $|G_\Lambda|^{-1}\sum_{g\in G_\Lambda}g$ is the projection onto their joint $+1$ eigenspace, so $\rho_\Lambda\ge0$; and $\operatorname{tr}\rho_\Lambda=1$ because only the identity has nonzero trace. Taking the partial trace of $\rho_{\Lambda'}$ for $\Lambda'\supset\Lambda$ kills every Pauli not supported in $\Lambda$, so it gives $\rho_\Lambda$. The states $Q\mapsto\operatorname{tr}(\rho_\Lambda Q)$ are therefore consistent and define $\Phi_G$, and the stated values follow from orthogonality of Pauli operators under the trace.
+\end{proof}
+
+\begin{theorem}[failure of unique ergodicity]\label{thm:nonUE}
+Let $\alpha$ be a translation-invariant Clifford circuit on qubits, acting on the quasi-local algebra of the infinite chain, and let $\tau$ be the translation. There is a local Pauli string $P$, a power of two $p$, and a state $\omega$ invariant under $\alpha$ and $\tau^p$ with $\omega(P)\ge1/p$. In particular $\alpha$ is not uniquely ergodic.
+\end{theorem}
+
+\begin{proof}
+Take $v$, $p$ and the isotropic space $\Gamma$ from Theorem~\ref{thm:CW}, and let $H:=\{t\in\Z:M^tv\in\Gamma\}$. Since $\Gamma$ is a module over $\F_2[y^{\pm p},M^{\pm p}]$ generated by $v$, if $M^{t}v\in\Gamma$ then $M^t\Gamma=\F_2[y^{\pm p},M^{\pm p}]M^tv\subset\Gamma$; hence $H$ is a subgroup of $\Z$ containing $p\Z$, and $\Gamma$ is $M^h$-stable for $h\in H$.
+
+Fix $s$ a positive multiple of $p$ and put $P:=P_v\,\tau^s(P_v)$. The two factors commute because $y^sv\in\Gamma$, so $P$ is a Hermitian Pauli string with vector $v':=(1+y^s)v$. Let $G$ be the group generated by $\kappa(P)$ for $\kappa$ in the group generated by $\alpha^h$ ($h\in H$) and $\tau^{p}$. Each generator equals $A\,\tau^s(A)$ with $A=\kappa(P_v)$, a Hermitian Pauli whose vector $a$ lies in $\Gamma$. All these vectors and their $\tau^s$-translates lie in $\Gamma$, which is isotropic, so $G$ is abelian. If a product of generators $\prod_i A_i\tau^s(A_i)$ is a scalar, reorder it as $(\prod_iA_i)\,\tau^s(\prod_iA_i)$, which costs no sign by isotropy; writing $\prod_iA_i=\varepsilon P(a)$ with $a=\sum a_i$, the product is $\varepsilon^2P(a)P(y^sa)$, and it is a scalar only if $(1+y^s)a=0$, that is $a=0$, in which case it equals $\varepsilon^2I=I$. Hence $-I\notin G$.
+
+Let $\Phi:=\Phi_G$ from Lemma~\ref{lem:chainstab}. For $t\in H$ we have $\alpha^t(P)\in G$, so $\Phi(\alpha^tP)=1$. For $t\notin H$, if $\alpha^t(P)\in\pm G$ then its vector $(1+y^s)M^tv$ would equal $(1+y^s)g$ for some $g\in\Gamma$, and since multiplication by $1+y^s$ is injective on Laurent polynomial vectors this would give $M^tv=g\in\Gamma$, a contradiction; so $\Phi(\alpha^tP)=0$. Let $\omega$ be a weak-$*$ limit point of $T^{-1}\sum_{t<T}\Phi\circ\alpha^t$. It is $\alpha$-invariant, it is $\tau^p$-invariant because $\Phi$ is (the group $G$ is $\tau^p$-stable) and $\tau$ commutes with $\alpha$, and $\omega(P)$ is the density of $H$, which is at least $1/p$. Since $P$ is a non-identity Pauli string, $\omega$ is not the trace.
+\end{proof}
+
+\begin{theorem}[eigenvectors on rings]\label{thm:ring}
+Let $v$, $p$ be as in Theorem~\ref{thm:CW}, with $v$ supported on at most $p$ consecutive cells, and put $P:=P_v\,\tau^p(P_v)$. On every ring of $L$ cells with $p\mid L$ and $L\ge2p$, $P$ is a non-identity Pauli string and some joint eigenvector $\psi$ of the Floquet unitary and of $\tau^p$ has $\braket{\psi|P|\psi}\ge1/p$. In particular strong ETH fails for $P$ on rings of $2^a$ cells, $2^a\ge2p$.
+\end{theorem}
+
+\begin{proof}
+On the ring we use $\F_2[y]/(y^L-1)$-vectors and the folded form $\omega_L(a,b)=\sum_i\omega(a,y^{iL}b)$ for lifts $a,b$. Because $p\mid L$, each $\omega(y^{pj}v,y^{iL}M^{pk}v)$ vanishes by Theorem~\ref{thm:CW}, so the ring image $\Gamma_L$ of $\Gamma$ is again isotropic, and it is stable under $y^{p}$ and $M^{p}$. Write $W(x)$ for the Hermitian Pauli string with vector $x$, built from the same single-site convention on every site, so that $\tau^r W(x)=W(y^rx)$, and $W(a)W(b)=\theta(a,b)W(a+b)$ with $\theta(y^ra,y^rb)=\theta(a,b)$. Since $W(a)W(b)\cdot W(b)W(a)=I$ we have $\theta(a,b)\theta(b,a)W(a+b)^2=I$, hence
+\begin{equation}\label{eq:theta}
+\theta(a,b)\,\theta(b,a)=1\qquad\text{for all }a,b.
+\end{equation}
+The vector of $P$ is $(1+y^p)v$; it is nonzero, since an element of the kernel of $1+y^p$ is $p$-periodic and a nonzero $v$ supported on at most $p$ of $L\ge2p$ cells is not.
+
+Let $G$ be generated by $\alpha^{pj}\tau^{pk}(P)$, $j,k\in\Z$. The argument in the proof of Theorem~\ref{thm:nonUE} shows that $G$ is abelian, that $-I\notin G$, and that for each $\gamma\in\Gamma_L$ the element of $G$ with vector $(1+y^p)\gamma$ is $W(\gamma)W(y^p\gamma)$: indeed if $\gamma=\sum_i\gamma_i$ with $\gamma_i=y^{pk_i}M^{pj_i}v$, the product of the corresponding generators $\pm W(\gamma_i)\tau^p(\pm W(\gamma_i))=W(\gamma_i)W(y^p\gamma_i)$ is, after reordering at no cost, $\eta W(\gamma)\cdot\tau^p(\eta W(\gamma))=W(\gamma)W(y^p\gamma)$. Let $\rho$ be the stabilizer state of $G$, $\rho=2^{-mL}\sum_{g\in G}g$; it is $\tau^p$-invariant and $\operatorname{tr}(\rho Q)$ equals $1$ for $Q\in G$, $-1$ for $Q\in-G$, and $0$ otherwise.
+
+We claim $\operatorname{tr}(\rho\,\alpha^tP)\in\{0,1\}$ for every $t$. Suppose $\alpha^tP\in\pm G$. Since $\alpha^t$ commutes with $\tau^p$, $\alpha^tP=A\,\tau^p(A)$ with $A=\alpha^t(P_v)=\sigma W(M^tv)$, $\sigma=\pm1$, so $\alpha^tP=W(M^tv)W(y^pM^tv)$. Its vector $(1+y^p)M^tv$ lies in $(1+y^p)\Gamma_L$, so $M^tv=\gamma+k$ with $\gamma\in\Gamma_L$ and $y^pk=k$. Then $W(\gamma+k)=\theta(\gamma,k)^{-1}W(\gamma)W(k)$ and, using $y^pk=k$ and translation invariance of $\theta$, $W(y^p\gamma+k)=\theta(k,y^p\gamma)^{-1}W(k)W(y^p\gamma)=\theta(k,\gamma)^{-1}W(k)W(y^p\gamma)$. Multiplying and using $W(k)^2=I$ and \eqref{eq:theta},
+\[
+\alpha^tP=\big(\theta(\gamma,k)\theta(k,\gamma)\big)^{-1}W(\gamma)W(y^p\gamma)=W(\gamma)W(y^p\gamma)\in G .
+\]
+So no time contributes $-1$. The times $t\in p\Z$ contribute $+1$. Averaging over a period $\mathcal P$ of the circuit on the ring (which may be taken to be a multiple of $p$), $\operatorname{tr}(\rho\bar P)\ge1/p$, so $\bar P$ has an eigenvalue at least $1/p$. Since $\bar P$ commutes with the Floquet unitary and with $\tau^p$, that eigenspace contains a joint eigenvector $\psi$, and $\braket{\psi|P|\psi}=\braket{\psi|\bar P|\psi}\ge1/p$ by Lemma~\ref{lem:pinch}.
+\end{proof}
+
+\begin{remark}
+The same computation simplifies the proof of Theorem~\ref{thm:nonUE}: on the chain the kernel of $1+y^s$ is zero, so $k=0$ there, but the argument above shows that injectivity was never needed. What it does use is the doubling $P=P_v\tau^p(P_v)$: the sign of $\alpha^t(P)$ relative to $G$ is a product $\theta(\gamma,k)\theta(k,\gamma)$ of a phase and its reverse, which is always $1$.
+\end{remark}
+
+\begin{example}[the Clifford point of kicked Ising]\label{ex:clifford}
+At $J=b=\pi/4$, $h=0$ the Heisenberg map of Section~\ref{sec:rays} is $M=\begin{psmallmatrix}1&1\\y+y^{-1}&1+y+y^{-1}\end{psmallmatrix}$ on vectors $(x\,|\,z)$. Take $v=(0\,|\,1)$, the vector of $Z_0$. A direct check on rings of up to $64$ cells, over a full period of the orbit, shows that $\{y^{2j}M^{2k}v\}$ spans an isotropic space; so the conclusions of Theorems~\ref{thm:nonUE} and~\ref{thm:ring} hold with $p=2$ and $P=Z_0Z_2$. On rings with $4\mid L$ some joint eigenvector of $U$ and $\tau^2$ therefore has $\braket{Z_0Z_2}\ge\frac12$; exact diagonalization at $L=4$ and $L=8$ gives an eigenvector with $\braket{Z_0Z_2}=1$.
+\end{example}
+
+\subsection{Qudits of odd prime dimension}
+Let each cell carry $m$ qudits of odd prime dimension $\ell$, with $\omega_\ell=e^{2\pi i/\ell}$ and Weyl operators $W(x)$, $x\in\F_\ell[y^{\pm1}]^{2m}$, normalized so that
+\[
+W(a)W(b)=\omega_\ell^{\,2^{-1}\omega(a,b)}\,W(a+b),\qquad 2^{-1}=\tfrac{\ell+1}2,
+\]
+where $\omega$ is the (antisymmetric) symplectic form. A translation-invariant Clifford circuit acts by $\alpha(W(a))=\omega_\ell^{f(a)}W(Ma)$ with $M$ symplectic. Comparing $\alpha(W(a))\alpha(W(b))$ with $\alpha(W(a)W(b))$ and using $\omega(Ma,Mb)=\omega(a,b)$ shows that $f$ is additive, and $f(ya)=f(a)$ because $\alpha$ commutes with $\tau$.
+
+\begin{theorem}\label{thm:qudit}
+For every translation-invariant Clifford circuit on qudits of odd prime dimension $\ell$ there are a local Weyl operator $P$ and a power $p$ of $\ell$ such that: the circuit has an invariant state $\omega$, also $\tau^p$-invariant, with $\operatorname{Re}\omega(P)\ge1/p$; and on every ring of $L$ cells with $p\mid L$ and $L\ge2p$, some joint eigenvector $\psi$ of the Floquet unitary and $\tau^p$ has $\operatorname{Re}\braket{\psi|P|\psi}\ge1/p$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:cartier} and Theorem~\ref{thm:CW} hold verbatim over $\F_\ell$ with $p=\ell^J$: the Cartier step uses only $D(s,y)^p=D(s^p,y^p)$, which holds in characteristic $\ell$; the degree count is unchanged; the Chevalley--Warning theorem gives a number of common zeros divisible by $\ell$, hence a nonzero zero; and in the last step antisymmetry of $\omega$ replaces symmetry, which only changes a sign. So we get $v$, supported on at most $p$ cells, with $\Gamma=\operatorname{span}\{y^{pj}M^{pk}v\}$ isotropic.
+
+Put $P:=W(v)\,\tau^p(W(-v))=W(v)W(-y^pv)$; its vector is $(1-y^p)v$. Since $f$ is additive and translation invariant, $\alpha^t(P)=\omega_\ell^{f_t(v)-f_t(y^pv)}W(M^tv)W(-y^pM^tv)=W(x)W(-y^px)$ with $x=M^tv$. Let $G$ be generated by $\alpha^{pj}\tau^{pk}(P)$. All the vectors involved lie in $\Gamma$ or $y^p\Gamma=\Gamma$, which is isotropic, so the cocycle $\omega_\ell^{2^{-1}\omega(\cdot,\cdot)}$ is trivial on them: $G$ is abelian, and its element with vector $(1-y^p)\gamma$, $\gamma\in\Gamma$, is $W(\gamma)W(-y^p\gamma)$. A scalar in $G$ has $(1-y^p)\gamma=0$, so $y^p\gamma=\gamma$ and the element is $W(\gamma)W(-\gamma)=I$. Hence $G$ contains no scalar other than $I$.
+
+Suppose $\alpha^t(P)$ is a scalar multiple of an element of $G$. Then $(1-y^p)x\in(1-y^p)\Gamma$, so $x=\gamma+k$ with $\gamma\in\Gamma$ and $y^pk=k$ (on the chain $k=0$). Now $W(\gamma+k)W(-y^p\gamma-k)=\omega_\ell^{2^{-1}c}\,W((1-y^p)\gamma)$ with
+\[
+c=\omega(\gamma+k,-y^p\gamma-k)=-\omega(\gamma,y^p\gamma)-\omega(\gamma,k)-\omega(k,y^p\gamma)=-\omega(\gamma,k)-\omega(y^{-p}k,\gamma)=0,
+\]
+using isotropy, $\omega(k,k)=0$, translation invariance and $y^{-p}k=k$; and $W(\gamma)W(-y^p\gamma)=W((1-y^p)\gamma)$ for the same reason. So $\alpha^t(P)\in G$ exactly. With $\rho$ the stabilizer state of $G$ (Lemma~\ref{lem:chainstab} on the chain, $\ell^{-mL}\sum_{g\in G}g$ on a ring), $\operatorname{tr}(\rho\,\alpha^tP)\in\{0,1\}$ for every $t$ and equals $1$ for $t\in p\Z$. The two conclusions follow as in Theorems~\ref{thm:nonUE} and~\ref{thm:ring}, applied to the Hermitian observable $\frac12(P+P^{*})$; the vector of $P$ is nonzero on the ring because $v$ is not $p$-periodic.
+\end{proof}
+
+\begin{remark}
+For qubits the same choice $W(v)W(-y^pv)=W(v)W(y^pv)$ is the doubling used above. The difference is that for qubits the cocycle is not a function of $\omega$ alone, which is why Theorem~\ref{thm:ring} argues with the identity \eqref{eq:theta} instead.
+\end{remark}
+
+\subsection{Every dimension}
+\begin{theorem}\label{thm:alld}
+Let $\alpha$ be a translation-invariant Clifford circuit on $\Z^d$, $d\ge1$, with $m$ qudits of prime dimension $\ell$ per cell ($\ell=2$ allowed). Then there are a local Weyl operator $P$ and a power $p$ of $\ell$ such that:
+\begin{enumerate}
+\item the evolved copies of some local Weyl operator have anticommuting (for $\ell=2$) cliques of size at most $p$;
+\item $\alpha$ has an invariant state $\omega$, also invariant under translations by $p\Z^d$, with $\operatorname{Re}\omega(P)\ge1/p$; in particular $\alpha$ is not uniquely ergodic;
+\item on every torus $\prod_{i=1}^d\Z/L_i$ with $p\mid L_i$ for all $i$ and $L_1\ge2p$, some joint eigenvector $\psi$ of the Floquet unitary and the translations by $p$ has $\operatorname{Re}\braket{\psi|P|\psi}\ge1/p$, so strong ETH fails for $P$ along such tori.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Replace $R=\F_\ell[y^{\pm1}]$ by $R_d=\F_\ell[y_1^{\pm1},\dots,y_d^{\pm1}]$ and let $\Lambda_y$ act on each $y_i$. The proof of Lemma~\ref{lem:cartier} uses only that $D(s,y)^p=D(s^p,y^p)$ in characteristic $\ell$ and that $[y^{pj}]F=[y^j]\Lambda_yF$, both of which hold with multi-indices $j\in\Z^d$. In Theorem~\ref{thm:CW}, take $v$ supported in a box of side $n$; then $\Lambda^J(Q_v)$ lies in a space of dimension at most $2m(2e+3)^d$, while $v$ ranges over $\F_\ell^{2mn^d}$, so Chevalley--Warning applies as soon as $n>2(2e+3)$, and $p=\ell^J\ge n+2e'+1$ as before. The invariance arguments in its last step are unchanged. This gives (1) by Corollary~\ref{cor:nocliques}. Lemma~\ref{lem:stab} and Lemma~\ref{lem:chainstab} make no use of the dimension. For (2) and (3) we double along the first coordinate, $P=W(v)\,\tau_1^{p}(W(\mp v))$ (sign $+$ for $\ell=2$): multiplication by $1\pm y_1^{p}$ is injective on $R_d^{2m}$, its kernel on a torus consists of vectors invariant under $y_1^p$, and the sign computations in the proofs of Theorems~\ref{thm:ring} and~\ref{thm:qudit} use only isotropy of $\Gamma$, translation invariance of $\omega$, and $y_1^pk=k$. Finally $v$, supported in a box of side $n<p$, is not $y_1^p$-periodic on a torus with $L_1\ge2p$, so $P\ne I$.
+\end{proof}
+
+\begin{corollary}[scope and size]\label{cor:scope}
+Theorem~\ref{thm:alld} applies to every Clifford circuit that is periodic in space and time on any lattice with a $\Z^d$ translation group: grouping a spatial unit cell into one cell (with $m$ qudits) and one time period into one step makes it translation-invariant. The power $p$ can be taken with
+\[
+p<\ell\,(4e+2e'+9),
+\]
+where $e$ and $e'$ bound, in each coordinate, the degrees of the Laurent coefficients of $\det(I-sM)$ and of the entries of $\operatorname{adj}(I-sM)$; in particular $e,e'\le 2m\,r$ if $M$ has interaction range $r$. So the violation of strong ETH in Theorem~\ref{thm:alld}(3) is at least $1/(\ell\,(4e+2e'+9))$, polynomial in the range.
+\end{corollary}
+
+\begin{proof}
+The first statement is the regrouping described. For the bound, the proof of Theorem~\ref{thm:CW} takes $n=2(2e+3)+1$ and $p$ the least power of $\ell$ with $p\ge n+2e'+1=4e+2e'+8$, so $p<\ell(4e+2e'+9)$. If the entries of $M$ have degrees at most $r$ in each coordinate, the entries of $\operatorname{adj}(I-sM)$ and the coefficients of $\det(I-sM)$, being sums of products of at most $2m$ entries, have degrees at most $2mr$.
+\end{proof}
+
+\begin{example}
+For the Clifford point of the kicked Ising model on the square lattice, $M=\begin{psmallmatrix}1&1\\t&1+t\end{psmallmatrix}$ with $t=y_1+y_1^{-1}+y_2+y_2^{-1}$, the single-site vector $v$ of $Z_0$ already works with $p=2$: on a $16\times16$ torus, over a full period ($16$ steps), every $y^{2j}M^{2k}v$ commutes with $v$. By the argument of Theorem~\ref{thm:ring}, $P=Z_0Z_{(2,0)}$ then has a joint eigenvector with $\braket{P}\ge\frac12$ on that torus.
+\end{example}
+
+\begin{remark}[a family of descent operators]
+Behind the commutation sequences on rings of $2^a$ cells sits an explicit family of Cartier-type descent operators, $K f=(A+y^{-1})\Lambda f+\Lambda(yf)$ on a space of Laurent polynomials, for which we have proved a closed formula for the relevant Fitting projection, an exact readout identity and a collapse lemma at special times, and the unipotent structure of the family's $2$-power members. These results do not bear on the theorems above, and we will present them separately.
+\end{remark}
+
+\section{A conditional theorem on rings of size $3^m$}\label{sec:tower}
+
+For a single-qubit translation-invariant Clifford circuit the symplectic condition forces $M=y^bM_0$ with $M_0(y)=M_0(y^{-1})$. On a ring with $L$ cells and $L$ odd, the commutation sequence of a local Pauli string decomposes over the cyclotomic cosets $C$ of the $L$-th roots of unity as
+\[
+c(n)=\sum_C\Tr_{K_C/\F_2}\big(a_C\lambda_C^n+b_C\lambda_C^{-n}\big),
+\]
+where $\lambda_C=\zeta_C^b\mu_C$ and $\mu_C^{\pm1}$ are the eigenvalues of $M_0(\zeta_C)$. Because $\mu_C+\mu_C^{-1}$ lies in the real subfield, $\mu_C$ lies in a torus $T'_C$ of order $2^{d_C/2}\pm1$.
+
+Take $L=3^m$. Then $2$ is a primitive root modulo $3^m$, the cosets are the levels $j=0,\dots,m$, and the tori are nested, $T'_j\subset T'_m=:T'$, since $2^{a}\pm1$ divides $2^{3a}\pm1$.
+
+\begin{hypothesis}[H]\label{hyp:H}
+$\operatorname{ord}(\mu_m)\ge|T'|^{5/6+\varepsilon}$ for some fixed $\varepsilon>0$ and all large $m$, and $\mu_j\in\langle\mu_m\rangle$ for $j<m$.
+\end{hypothesis}
+
+\begin{theorem}\label{thm:tower}
+Under Hypothesis~\ref{hyp:H}, for every local Pauli string whose top-level coefficient $(a_m,b_m)$ is nonzero, every eigenvector of the ring circuit in every eigenbasis satisfies $|\braket{P}|\to0$ as $m\to\infty$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:pinch}, the Lovász-theta bound $\|\bar P\|\le\sqrt{\vartheta(G)/\mathcal P}$ for the anticommutation graph $G$ of the orbit \cite{XSW}, and Hoffman's bound for $\vartheta$ of a Cayley graph \cite{Lovasz}, it suffices to show that $\max_k|F(k)|=o(\mathcal P)$, where $\mathcal P$ is the period of the orbit and $F(k)=\sum_{n\in\Z/\mathcal P}(-1)^{c(n)}e(kn/\mathcal P)$. The factor $\zeta^{bn}$ has period dividing $L$ and the level $j=0$ contributes a sign of period at most $3$; splitting $n$ by residues modulo these periods changes the bound only by a factor $O(L)$. Write $x=\mu_m^n$. Since $T'$ is cyclic and $\mu_j\in\langle\mu_m\rangle\cap T'_j$, each lower-level eigenvalue is a power of the norm $N_j(x)$, where $N_j:T'\to T'_j$ is the norm map, which on the cyclic group $T'$ is the power map onto $T'_j$. Hence $(-1)^{c(n)}e(kn/\mathcal P)$ is, up to the bounded-period factors, of the form $\chi(x)\,\psi(\Tr(a_mx+b_mx^{-1}))\,G(N_{m-1}x)$, with $\chi$ a multiplicative character and $G$ a function on $T'_{m-1}$ of modulus at most $1$. Group the sum over $x\in T'$ by the value $y=N_{m-1}x$. Each group is a sum of $\chi(x)\psi(\Tr(a_mx+b_mx^{-1}))$ over a coset of $\ker N_{m-1}$; expanding the indicator of the coset in multiplicative characters and applying Weil's bound to each twisted Kloosterman sum on the torus gives a bound $C|T'|^{1/2}$ per group. There are $|T'_{m-1}|\asymp|T'|^{1/3}$ groups, so the sum over $T'$ is $O(|T'|^{5/6})$. Restricting from $T'$ to the subgroup $\langle\mu_m\rangle$ of index $\iota$ costs a factor at most $\iota$ by the same character expansion. Hence $|F(k)|=O(L\,\iota\,|T'|^{5/6})$ while $\mathcal P\ge\operatorname{ord}(\mu_m)=|T'|/\iota$. Hypothesis~\ref{hyp:H} gives $\iota\le|T'|^{1/6-\varepsilon}$, and since $L=O(\log|T'|)$ this is $o(\mathcal P)$.
+\end{proof}
+
+\begin{remark}
+In all cases we computed ($m=2,3$ and several circuits) the index $[T':\langle\mu_m\rangle]$ is at most $L$, far smaller than Hypothesis~\ref{hyp:H} requires. Replacing Weil by bounds for exponential sums over multiplicative subgroups in arbitrary finite fields should weaken the exponent $5/6$ to $1/2+\delta$, at the cost of a non-concentration condition on subfields. An unconditional proof would need a power-type lower bound for the multiplicative order of an explicit algebraic element, which is beyond current methods.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\emph{Strong ETH for one-site observables in CZ circuits.} (For the deformed circuits of Theorem~\ref{thm:simple} one-site observables already fail, with $|\braket{Z_0}|=0.750$ at $b=0.5$, $h=0.6$; the question here concerns the undeformed, one-site-translation-invariant circuits.) In the circuits of Theorem~\ref{thm:cz} the witnesses are two-site observables, and translation averages of single-site Pauli operators vanish on the dimer eigenvectors and on the degenerate eigenspaces of Theorem~\ref{thm:index}. Numerically, for a single-qubit gate $V$ far from an involution, the largest value of $|\braket{X_0}|$ over all eigenvectors decreases from $0.134$ to $0.056$ as $L$ goes from $10$ to $14$. We conjecture that for such $V$ every eigenvector is thermal for every single-site observable, so that strong ETH holds for one-site and fails for two-site observables in the same circuit. The light-cone method of Section~\ref{sec:rays} does not extend: for $b\ne\pi/4$ the right edge of the evolved operator is still exactly $Z$, but at every step a part of size of order $|\cos2b|$ fails to reach it, so exact anticommutation is lost, and its defect does not decay.
+
+\emph{An operator-norm mechanism beyond exact algebra.} By Lemma~\ref{lem:pinch}, strong ETH is an operator-norm bound on the time average $\bar O$. Arguments from decay of correlations control $\|\bar O\|_2$ and hence only typical eigenvectors; the only operator-norm arguments we know (Lemma~\ref{lem:clique}, the rays of Section~\ref{sec:rays}, and the Singer-cycle circuits of \cite{Tsuji}) rest on exact anticommutation and so live on algebraic loci. A proof of strong ETH for any translation-invariant, non-Clifford, non-self-dual circuit would need a new way to bound $\|\bar O\|$.
+
+\emph{Other gates.} The dimer mechanism needs a diagonal coupling with $ZZ$ angle $\pi/4$ and the same single-qubit gate on every site (Remark~\ref{rem:boundary}). Do brickwork circuits with generic two-qubit gates, for instance iSWAP-class gates, have exact local eigenvectors of any kind?
+
+\emph{Odd rings and other geometries.} Prove strong ETH for CZ circuits with generic $V$ along odd $L$, as Remark~\ref{rem:odd} suggests; this would give a translation-invariant chaotic circuit in which strong ETH holds or fails according to the parity of the ring. For two-dimensional lattices such as the heavy-hexagon geometry of \cite{IBM} we know of no non-thermal eigenvector in the CZ class.
+
+\emph{The order hypothesis.} Remove Hypothesis~\ref{hyp:H}, or weaken it to $\operatorname{ord}(\mu_m)\ge|T'|^{\delta}$.
+
+\section*{Statement on the use of AI}
+The proofs in this paper were developed with Claude (Anthropic), a large language model; the key ideas came mainly from the model. The text was drafted by the model and then revised by the author. The author has checked every argument and can explain each of them.
+
+\begin{thebibliography}{99}
+\bibitem{Tsuji} N.~Tsuji, Strong eigenstate thermalization in Singer-cycle Clifford circuits, arXiv:2611.22391 (2026).
+\bibitem{XSW} Z.-P.~Xu, R.~Schwonnek and A.~Winter, Bounding the joint numerical range of Pauli strings by graph parameters, PRX Quantum (2024); arXiv:2308.00753.
+\bibitem{Chevalley} C.~Chevalley, D\'emonstration d'une hypoth\`ese de M.~Artin, Abh. Math. Sem. Univ. Hamburg \textbf{11} (1935), 73--75; E.~Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, ibid., 76--83.
+\bibitem{Lovasz} L.~Lov\'asz, On the Shannon capacity of a graph, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
+\bibitem{IBM} Y.~Kim, A.~Eddins, S.~Anand, K.~X.~Wei, E.~van den Berg, S.~Rosenblatt, H.~Nayfeh, Y.~Wu, M.~Zaletel, K.~Temme and A.~Kandala, Evidence for the utility of quantum computing before fault tolerance, Nature \textbf{618} (2023), 500--505.
+\bibitem{SKS} S.~Sugiura, T.~Kuwahara and K.~Saito, Many-body scar state intrinsic to periodically driven system, Phys. Rev. Research \textbf{3} (2021), L012010.
+\bibitem{MTK} K.~Mizuta, K.~Takasan and N.~Kawakami, Exact Floquet quantum many-body scars under Rydberg blockade, Phys. Rev. Research \textbf{2} (2020), 033284.
+\bibitem{LDPG} L.~Logari\'c, S.~Dooley, S.~Pappalardi and J.~Goold, Quantum many-body scars in dual-unitary circuits, Phys. Rev. Lett. \textbf{132} (2024), 010401.
+\bibitem{IH} T.~Iadecola and T.~H.~Hsieh, Floquet supersymmetry, Phys. Rev. Lett. \textbf{120} (2018), 210603.
+\bibitem{GUWZ} J.~G\"utschow, S.~Uphoff, R.~F.~Werner and Z.~Zimbor\'as, Time asymptotics and entanglement generation of Clifford quantum cellular automata, J. Math. Phys. \textbf{51} (2010), 015203.
+\bibitem{KR} A.~Kapustin and D.~Radamovich, Chaos and thermalization in Clifford--Floquet dynamics, arXiv:2601.00511 (2026).
+\bibitem{GZ} S.~Gopalakrishnan and B.~Zakirov, Facilitated quantum cellular automata as simple models with nonthermal eigenstates and dynamics, arXiv:1802.07729 (2018).
+\bibitem{ShiraishiMori} N.~Shiraishi and T.~Mori, Systematic construction of counterexamples to the eigenstate thermalization hypothesis, Phys. Rev. Lett. \textbf{119} (2017), 030601.
+\bibitem{ShiraishiXYZ} N.~Shiraishi, Proof of the absence of local conserved quantities in the XYZ chain with a magnetic field, EPL \textbf{128} (2019), 17002.
+\bibitem{MMSR} R.~Mondaini, K.~Mallayya, L.~F.~Santos and M.~Rigol, Comment on ``Systematic construction of counterexamples to the eigenstate thermalization hypothesis'', Phys. Rev. Lett. \textbf{121} (2018), 038901.
+\bibitem{Weil} A.~Weil, On some exponential sums, Proc. Nat. Acad. Sci. U.S.A. \textbf{34} (1948), 204--207.
+\bibitem{KR} P.~Kurlberg and Z.~Rudnick, Hecke theory and equidistribution for the quantization of linear maps of the torus, Duke Math. J. \textbf{103} (2000), 47--77.
+\bibitem{GRS} M.~Z.~Garaev, Z.~Rudnick and I.~E.~Shparlinski, On a family of sparse exponential sums, arXiv:2309.11887 (2023).
+\bibitem{BC} J.~Bourgain and M.-C.~Chang, A Gauss sum estimate in arbitrary finite fields, C. R. Math. Acad. Sci. Paris \textbf{342} (2006), no.~9, 643--646.
+\end{thebibliography}
+
+\end{document}

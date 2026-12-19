@@ -1,0 +1,304 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{hyperref}
+\usepackage{braket}
+\usepackage{graphicx}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem*{theorem*}{Main Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\symp}[2]{\langle #1,#2\rangle}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{hypothesis}[theorem]{Hypothesis}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newtheorem{example}[theorem]{Example}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\CT}{\operatorname{CT}}
+
+\title{Translation-invariant Clifford circuits are never uniquely ergodic}
+\author{Jaideep Sai Padhi}
+\address{Purdue University}
+\email{jpadhi@purdue.edu}
+\author{Prince Anand}
+\address{Independent researcher}
+\date{December 2026}
+
+\begin{document}
+
+\begin{abstract}
+A translation-invariant Clifford circuit is the simplest model of chaotic quantum dynamics that one can analyse exactly, because it acts on Pauli strings by a matrix over a Laurent polynomial ring. We prove that no such circuit is uniquely ergodic. In every dimension $d$, for qudits of every prime dimension $\ell$, and for every circuit that is periodic in space and time, there is a local Pauli (or Weyl) operator $P$ and a power $p$ of $\ell$, bounded polynomially in the interaction range, such that the circuit has an invariant state, invariant under translations by $p$, in which $P$ has expectation at least $1/p$. On every torus whose side lengths are multiples of $p$, some eigenvector of the Floquet unitary has $\langle P\rangle\ge1/p$, so strong eigenstate thermalization fails for $P$ along these tori. The proof finds a commuting sub-orbit of a local operator: a Cartier-operator identity reduces the problem to a bounded number of quadratic equations over $\mathbb F_\ell$, which have a nonzero solution by the Chevalley--Warning theorem. A doubling trick then controls the signs needed to build the invariant state and the eigenvectors. As a consequence, the anticommuting-clique method, which gives strong ETH for some Clifford circuits and some observables, cannot reach every observable of any translation-invariant Clifford circuit. In the opposite direction, we prove strong ETH in every eigenbasis for single-qubit Clifford circuits on rings of $3^m$ sites, assuming a hypothesis on the multiplicative order of an explicit algebraic element.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $U$ be a local unitary circuit on a lattice of qudits and $O$ a local observable. The strong eigenstate thermalization hypothesis (strong ETH) asks that every eigenvector $\psi$ of $U$, in every eigenbasis, satisfy $\braket{\psi|O|\psi}\approx\tau(O)$, where $\tau$ is the normalized trace, with an error tending to zero as the system grows. On the infinite lattice the corresponding statement, at least along a subsequence of system sizes, is that the trace is the only invariant state, that is, that the dynamics is uniquely ergodic.
+
+Clifford circuits are the natural testing ground: they map Pauli strings to Pauli strings, and for translation-invariant circuits this action is a symplectic matrix $M$ over $\F_\ell[y_1^{\pm1},\dots,y_d^{\pm1}]$, so questions about eigenvectors become questions about orbits of vectors under $M$. Invariant states of translation-invariant Clifford automata were studied by G\"utschow, Uphoff, Werner and Zimbor\'as \cite{GUWZ}, who constructed invariant stabilizer states for periodic and some period-two automata. Kapustin and Radamovich \cite{KR} characterized mixing with respect to the trace. Gopalakrishnan and Zakirov \cite{GZ} constructed specific translation-invariant Clifford circuits with non-thermal eigenstates. In the positive direction, Tsuji \cite{Tsuji} proved strong ETH for Clifford circuits built from Singer cycles. Those circuits depend on the system size, which is what makes the clique method of Section~\ref{sec:tools} work for every observable.
+
+Our main result is that the obstruction found in special cases is universal.
+
+\begin{theorem*}[Theorems~\ref{thm:nonUE}, \ref{thm:ring}, \ref{thm:alld} and Corollary~\ref{cor:scope}]
+Let $\alpha$ be a Clifford circuit on $\Z^d$ that is periodic in space and time, with qudits of prime dimension $\ell$. There are a local Weyl operator $P\ne I$ and a power $p$ of $\ell$, with $p<\ell(4e+2e'+9)$ where $e,e'$ are explicit degree bounds polynomial in the interaction range, such that:
+\begin{enumerate}
+\item $\alpha$ has an invariant state, invariant under translations by $p\Z^d$, with $\operatorname{Re}\omega(P)\ge1/p$; so $\alpha$ is not uniquely ergodic;
+\item on every torus whose sides are multiples of $p$, the first at least $2p$, some joint eigenvector of the Floquet unitary and the translations by $p$ has $\operatorname{Re}\braket{\psi|P|\psi}\ge1/p$;
+\item the evolved copies of some local operator have pairwise anticommuting families of size at most $p$.
+\end{enumerate}
+\end{theorem*}
+
+The key step (Theorem~\ref{thm:CW}) is the existence of a local vector $v$ whose sub-orbit $\{y^{pj}M^{pk}v\}$ spans an isotropic space. The commutation of $v$ with its evolved copies along a sublattice of space-time is encoded by a rational function, and the Cartier operator of characteristic $\ell$ isolates the coefficients along the sublattice (Lemma~\ref{lem:cartier}). Their vanishing amounts to a number of quadratic equations that does not grow with the support of $v$, so the Chevalley--Warning theorem gives a solution once the support is large enough. Turning an isotropic sub-orbit into an invariant state with a positive expectation needs control of signs. For qubits this is where the doubled operator $P=P_v\,\tau^p(P_v)$ enters (Theorem~\ref{thm:ring}): its signs relative to the stabilizer group are products of a phase and its reverse, and hence always $+1$.
+
+The result is sharp in a weak sense: it concerns some local observable, not all. For many Clifford circuits and many observables, strong ETH does hold, by the clique bound of Section~\ref{sec:tools}. Theorem~\ref{thm:nogo} shows that this method can never cover every observable of a translation-invariant circuit. Section~\ref{sec:tower} gives a result in the positive direction for rings of $3^m$ sites, where the relevant exponential sums can be bounded by Weil's theorem; it depends on a hypothesis about multiplicative orders that our data support but that seems out of reach of current methods.
+
+Section~\ref{sec:tools} records the two general tools. Section~\ref{sec:clifford} treats qubit chains, then qudits of odd prime dimension, and then every dimension. Section~\ref{sec:tower} contains the conditional theorem, and Section~\ref{sec:open} lists open problems.
+
+\section{Two general tools}\label{sec:tools}
+
+\begin{lemma}[pinching]\label{lem:pinch}
+Let $U$ be a unitary on a finite-dimensional space with $U^T$ a scalar for some $T\ge1$, and let $O$ be Hermitian. Put $\bar O:=T^{-1}\sum_{t<T}U^{-t}OU^{t}$. Then the supremum of $|\braket{\psi|O|\psi}|$ over all unit eigenvectors $\psi$ of $U$ equals $\|\bar O\|$.
+\end{lemma}
+
+\begin{proof}
+Let $P_E$ be the spectral projections of $U$. Since $T^{-1}\sum_{t<T}(\lambda_E/\lambda_{E'})^{t}=\delta_{EE'}$ for eigenvalues $\lambda_E^T=\lambda_{E'}^T$, we have $\bar O=\sum_E P_EOP_E$, so $\|\bar O\|=\max_E\|P_EOP_E\|$. Each $P_EOP_E$ is Hermitian, so its norm is attained as $\max_{\psi\in E}|\braket{\psi|O|\psi}|$, and every unit vector of an eigenspace lies in some eigenbasis.
+\end{proof}
+
+The same computation without the full period gives the identity that drives all our bounds: for every eigenvector pair $U\psi_m=e^{-i\theta_m}\psi_m$, $U\psi_n=e^{-i\theta_n}\psi_n$, every $T$, and $\omega=\theta_n-\theta_m$,
+\begin{equation}\label{eq:twist}
+\braket{\psi_m|O|\psi_n}=\Big\langle\psi_m\Big|\,\frac1T\sum_{t<T}e^{-i\omega t}U^{-t}OU^{t}\,\Big|\psi_n\Big\rangle .
+\end{equation}
+So strong ETH, diagonal and off-diagonal, follows from operator-norm smallness of twisted time averages.
+
+\begin{lemma}[cliques]\label{lem:clique}
+If $Q_1,\dots,Q_m$ are Hermitian unitaries that pairwise anticommute, then $\|\sum_jc_jQ_j\|=\|c\|_2$ for real $c$, and $\|\sum_jc_jQ_j\|\le\sqrt2\,\|c\|_2$ for complex $c$.
+\end{lemma}
+
+\begin{proof}
+For real $c$, $(\sum c_jQ_j)^2=\sum c_j^2$ because the cross terms $c_jc_k\{Q_j,Q_k\}$ vanish. For complex $c=a+ib$, the triangle inequality gives $\|a\|_2+\|b\|_2\le\sqrt2\|c\|_2$.
+\end{proof}
+
+Combining \eqref{eq:twist} with Lemma~\ref{lem:clique}: if a Pauli string $P$ has $m$ evolved copies $U^{-t_j}PU^{t_j}$ that pairwise anticommute, then every matrix element satisfies $|\braket{\psi_m|P|\psi_n}|\le\sqrt{2/m}$.
+
+\section{Qubits}\label{sec:clifford}
+
+Invariant states of translation-invariant Clifford cellular automata were studied by G\"utschow, Uphoff, Werner and Zimbor\'as \cite{GUWZ}, who found invariant stabilizer states for periodic and some period-two automata, and mixing with respect to the trace was characterized by Kapustin and Radamovich \cite{KR}; specific translation-invariant Clifford circuits with non-thermal eigenstates were constructed by Gopalakrishnan and Zakirov \cite{GZ}. The results below hold for every translation-invariant Clifford circuit.
+
+A translation-invariant Clifford circuit with $m$ qubits per cell acts on Pauli strings through a matrix $M\in\mathrm{Sp}_{2m}(\F_2[y^{\pm1}])$, and the commutation of a Pauli string $P_v$ with its evolution is recorded by the sequence $c_v(t):=\omega(v,M^tv)\in\F_2$, where $\omega(u,w)$ is the constant term of $\bar u^{\,T}Jw$ and $\bar u(y)=u(y^{-1})$.
+
+\begin{lemma}[stabilizer lower bound]\label{lem:stab}
+Let $G$ be an abelian group of signed Pauli operators with $-I\notin G$, and let $s(t)=\pm1$ if $U^{-t}PU^{t}\in\pm G$ and $s(t)=0$ otherwise. Then $\|\bar P\|\ge T^{-1}|\sum_{t<T}s(t)|$.
+\end{lemma}
+
+\begin{proof}
+Choose a stabilizer state $S$ whose stabilizer group contains $G$ with signs $+$, with a uniformly random Lagrangian completion and uniformly random signs on a complement of $G$ in it. For $t$ with $U^{-t}PU^{t}\in\pm G$ the expectation in $S$ is $s(t)$; for other $t$ it is either $0$ or a uniformly random sign. Hence $\mathbb E\braket{S|\bar P|S}=T^{-1}\sum_ts(t)$, and some $S$ attains at least this value.
+\end{proof}
+
+\begin{corollary}\label{cor:nocliques}
+Suppose that for some $p\ge1$ the evolved copies $M^{pk}v$, $k\in\Z$, of a nonzero local vector $v$ all commute with $v$, that is $c_v(pk)=0$ for all $k$. Then every family of pairwise anticommuting evolved copies of $P_v$ has at most $p$ members.
+\end{corollary}
+
+\begin{proof}
+If $\{M^{t_i}v\}$ pairwise anticommute then $c_v(t_j-t_i)=1$ for $i\ne j$, so no two $t_i$ are congruent modulo $p$.
+\end{proof}
+
+We now prove that such a pair always exists. Write $R:=\F_2[y^{\pm1}]$ and let $D(s,y):=\det(I-sM)\in R[s]$; note $D(0,y)=1$. For an integer $p=2^J$ let $\Lambda^J$ be the two-variable Cartier operator on $R[s]$ that keeps the monomials $s^{pa}y^{pb}$ and sends them to $s^ay^b$; it is $\F_2$-linear.
+
+\begin{lemma}[Cartier criterion]\label{lem:cartier}
+For $v\in R^{2m}$ put $N_v(s,y):=\bar v^{\,T}J\operatorname{adj}(I-sM)v\in R[s]$ and $Q_v:=N_vD^{p-1}$. Then, as power series in $s$ and for every $j\in\Z$,
+\[
+\sum_{k\ge0}\omega\big(y^{pj}v,M^{pk}v\big)\,s^k=[y^j]\Big(\frac{\Lambda^J(Q_v)}{D(s,y)}\Big),
+\]
+where $[y^j]$ extracts the coefficient of $y^j$. In particular, if $\Lambda^J(Q_v)=0$ then $\omega(y^{pj}v,M^{pk}v)=0$ for all $j\in\Z$ and $k\ge0$.
+\end{lemma}
+
+\begin{proof}
+Since $\omega(y^{pj}v,w)$ is the coefficient of $y^{pj}$ in $\bar v^{\,T}Jw$, we have $\sum_k\omega(y^{pj}v,M^kv)s^k=[y^{pj}]\big(\bar v^{\,T}J(I-sM)^{-1}v\big)=[y^{pj}](N_v/D)$. Let $\Lambda_s$ keep the powers $s^{pa}$ and send them to $s^a$, and define $\Lambda_y$ likewise; then $\sum_k\omega(y^{pj}v,M^{pk}v)s^k=[y^{pj}]\Lambda_s(N_v/D)$. In characteristic $2$ we have $D(s,y)^p=D(s^p,y^p)$, so $N_v/D=Q_v/D(s^p,y^p)$, and since $\Lambda_s(F\cdot G(s^p))=\Lambda_s(F)\,G(s)$ we get $\Lambda_s(N_v/D)=\Lambda_s(Q_v)/D(s,y^p)$. Finally $[y^{pj}]F=[y^j]\Lambda_yF$ for every $F$, and $\Lambda_y(F\cdot G(y^p))=\Lambda_y(F)\,G(y)$, which gives the formula.
+\end{proof}
+
+\begin{theorem}[isotropic sub-orbits exist]\label{thm:CW}
+Every translation-invariant Clifford circuit on qubits admits a nonzero local $v$ and a power of two $p$ such that the $\F_2$-span $\Gamma$ of $\{y^{pj}M^{pk}v:j,k\in\Z\}$ is isotropic. In particular $c_v(pk)=0$ for all $k\in\Z$.
+\end{theorem}
+
+\begin{proof}
+Let $e$ bound the $y$-degrees (in absolute value) of all coefficients of $D$, and $e'$ those of the entries of $\operatorname{adj}(I-sM)$. Fix an integer $n>2(2e+3)$ and consider vectors $v$ supported on $n$ consecutive cells; they form an $\F_2$-space of dimension $2mn$. Choose $p=2^J\ge n+2e'+1$.
+
+For such $v$ the polynomial $Q_v$ has $s$-degree at most $(2m-1)+2m(p-1)=2mp-1$, and $y$-degrees bounded in absolute value by $n+e'+(p-1)e$. Hence $\Lambda^J(Q_v)$ lies in the space $C$ of polynomials of $s$-degree less than $2m$ whose coefficients have $y$-degrees in $[-e-1,e+1]$, and $\dim_{\F_2}C\le 2m(2e+3)$, independently of $v$ and $J$. The map $v\mapsto Q_v$ is quadratic over $\F_2$ in the coordinates of $v$, and $\Lambda^J$ is linear, so the equation $\Lambda^J(Q_v)=0$ consists of at most $\dim C\le2m(2e+3)$ quadratic equations in $2mn$ variables. Since $2mn>2\cdot2m(2e+3)$, the Chevalley--Warning theorem \cite{Chevalley} shows that the number of common zeros is even; as $v=0$ is one, there is a nonzero solution $v$. By Lemma~\ref{lem:cartier}, $\omega(y^{pj}v,M^{pk}v)=0$ for all $j\in\Z$ and $k\ge0$. For $k<0$ we use invariance of $\omega$ under $M$ and under translation, together with its symmetry: $\omega(y^{pj}v,M^{-pk}v)=\omega(M^{pk}y^{pj}v,v)=\omega(v,y^{pj}M^{pk}v)=\omega(y^{-pj}v,M^{pk}v)=0$. Finally, by the same invariance, $\omega(y^{pa}M^{pb}v,y^{pc}M^{pd}v)=\omega(v,y^{p(c-a)}M^{p(d-b)}v)=0$, so $\Gamma$ is isotropic.
+\end{proof}
+
+\begin{theorem}[no uniform cliques]\label{thm:nogo}
+For every translation-invariant Clifford circuit on qubits there is a local Pauli string whose evolved copies have anticommuting cliques of bounded size. In particular the clique mechanism of Section~\ref{sec:tools} cannot give strong ETH for every Pauli string of such a circuit.
+\end{theorem}
+
+\begin{proof}
+Combine Theorem~\ref{thm:CW} with Corollary~\ref{cor:nocliques}.
+\end{proof}
+
+\begin{lemma}[stabilizer states on the chain]\label{lem:chainstab}
+Let $G$ be an abelian group of Hermitian Pauli operators on the infinite chain with $-I\notin G$. Then there is a state $\Phi_G$ on the quasi-local algebra with $\Phi_G(g)=1$ for $g\in G$ and $\Phi_G(Q)=0$ for every Pauli $Q\notin\pm G$.
+\end{lemma}
+
+\begin{proof}
+For a finite interval $\Lambda$ let $G_\Lambda$ be the elements of $G$ supported in $\Lambda$, and put $\rho_\Lambda:=2^{-m|\Lambda|}\sum_{g\in G_\Lambda}g$. Since $G_\Lambda$ is a finite abelian group of commuting involutions not containing $-I$, $|G_\Lambda|^{-1}\sum_{g\in G_\Lambda}g$ is the projection onto their joint $+1$ eigenspace, so $\rho_\Lambda\ge0$; and $\operatorname{tr}\rho_\Lambda=1$ because only the identity has nonzero trace. Taking the partial trace of $\rho_{\Lambda'}$ for $\Lambda'\supset\Lambda$ kills every Pauli not supported in $\Lambda$, so it gives $\rho_\Lambda$. The states $Q\mapsto\operatorname{tr}(\rho_\Lambda Q)$ are therefore consistent and define $\Phi_G$, and the stated values follow from orthogonality of Pauli operators under the trace.
+\end{proof}
+
+\begin{theorem}[failure of unique ergodicity]\label{thm:nonUE}
+Let $\alpha$ be a translation-invariant Clifford circuit on qubits, acting on the quasi-local algebra of the infinite chain, and let $\tau$ be the translation. There is a local Pauli string $P$, a power of two $p$, and a state $\omega$ invariant under $\alpha$ and $\tau^p$ with $\omega(P)\ge1/p$. In particular $\alpha$ is not uniquely ergodic.
+\end{theorem}
+
+\begin{proof}
+Take $v$, $p$ and the isotropic space $\Gamma$ from Theorem~\ref{thm:CW}, and let $H:=\{t\in\Z:M^tv\in\Gamma\}$. Since $\Gamma$ is a module over $\F_2[y^{\pm p},M^{\pm p}]$ generated by $v$, if $M^{t}v\in\Gamma$ then $M^t\Gamma=\F_2[y^{\pm p},M^{\pm p}]M^tv\subset\Gamma$; hence $H$ is a subgroup of $\Z$ containing $p\Z$, and $\Gamma$ is $M^h$-stable for $h\in H$.
+
+Fix $s$ a positive multiple of $p$ and put $P:=P_v\,\tau^s(P_v)$. The two factors commute because $y^sv\in\Gamma$, so $P$ is a Hermitian Pauli string with vector $v':=(1+y^s)v$. Let $G$ be the group generated by $\kappa(P)$ for $\kappa$ in the group generated by $\alpha^h$ ($h\in H$) and $\tau^{p}$. Each generator equals $A\,\tau^s(A)$ with $A=\kappa(P_v)$, a Hermitian Pauli whose vector $a$ lies in $\Gamma$. All these vectors and their $\tau^s$-translates lie in $\Gamma$, which is isotropic, so $G$ is abelian. If a product of generators $\prod_i A_i\tau^s(A_i)$ is a scalar, reorder it as $(\prod_iA_i)\,\tau^s(\prod_iA_i)$, which costs no sign by isotropy; writing $\prod_iA_i=\varepsilon P(a)$ with $a=\sum a_i$, the product is $\varepsilon^2P(a)P(y^sa)$, and it is a scalar only if $(1+y^s)a=0$, that is $a=0$, in which case it equals $\varepsilon^2I=I$. Hence $-I\notin G$.
+
+Let $\Phi:=\Phi_G$ from Lemma~\ref{lem:chainstab}. For $t\in H$ we have $\alpha^t(P)\in G$, so $\Phi(\alpha^tP)=1$. For $t\notin H$, if $\alpha^t(P)\in\pm G$ then its vector $(1+y^s)M^tv$ would equal $(1+y^s)g$ for some $g\in\Gamma$, and since multiplication by $1+y^s$ is injective on Laurent polynomial vectors this would give $M^tv=g\in\Gamma$, a contradiction; so $\Phi(\alpha^tP)=0$. Let $\omega$ be a weak-$*$ limit point of $T^{-1}\sum_{t<T}\Phi\circ\alpha^t$. It is $\alpha$-invariant, it is $\tau^p$-invariant because $\Phi$ is (the group $G$ is $\tau^p$-stable) and $\tau$ commutes with $\alpha$, and $\omega(P)$ is the density of $H$, which is at least $1/p$. Since $P$ is a non-identity Pauli string, $\omega$ is not the trace.
+\end{proof}
+
+\begin{theorem}[eigenvectors on rings]\label{thm:ring}
+Let $v$, $p$ be as in Theorem~\ref{thm:CW}, with $v$ supported on at most $p$ consecutive cells, and put $P:=P_v\,\tau^p(P_v)$. On every ring of $L$ cells with $p\mid L$ and $L\ge2p$, $P$ is a non-identity Pauli string and some joint eigenvector $\psi$ of the Floquet unitary and of $\tau^p$ has $\braket{\psi|P|\psi}\ge1/p$. In particular strong ETH fails for $P$ on rings of $2^a$ cells, $2^a\ge2p$.
+\end{theorem}
+
+\begin{proof}
+On the ring we use $\F_2[y]/(y^L-1)$-vectors and the folded form $\omega_L(a,b)=\sum_i\omega(a,y^{iL}b)$ for lifts $a,b$. Because $p\mid L$, each $\omega(y^{pj}v,y^{iL}M^{pk}v)$ vanishes by Theorem~\ref{thm:CW}, so the ring image $\Gamma_L$ of $\Gamma$ is again isotropic, and it is stable under $y^{p}$ and $M^{p}$. Write $W(x)$ for the Hermitian Pauli string with vector $x$, built from the same single-site convention on every site, so that $\tau^r W(x)=W(y^rx)$, and $W(a)W(b)=\theta(a,b)W(a+b)$ with $\theta(y^ra,y^rb)=\theta(a,b)$. Since $W(a)W(b)\cdot W(b)W(a)=I$ we have $\theta(a,b)\theta(b,a)W(a+b)^2=I$, hence
+\begin{equation}\label{eq:theta}
+\theta(a,b)\,\theta(b,a)=1\qquad\text{for all }a,b.
+\end{equation}
+The vector of $P$ is $(1+y^p)v$; it is nonzero, since an element of the kernel of $1+y^p$ is $p$-periodic and a nonzero $v$ supported on at most $p$ of $L\ge2p$ cells is not.
+
+Let $G$ be generated by $\alpha^{pj}\tau^{pk}(P)$, $j,k\in\Z$. The argument in the proof of Theorem~\ref{thm:nonUE} shows that $G$ is abelian, that $-I\notin G$, and that for each $\gamma\in\Gamma_L$ the element of $G$ with vector $(1+y^p)\gamma$ is $W(\gamma)W(y^p\gamma)$: indeed if $\gamma=\sum_i\gamma_i$ with $\gamma_i=y^{pk_i}M^{pj_i}v$, the product of the corresponding generators $\pm W(\gamma_i)\tau^p(\pm W(\gamma_i))=W(\gamma_i)W(y^p\gamma_i)$ is, after reordering at no cost, $\eta W(\gamma)\cdot\tau^p(\eta W(\gamma))=W(\gamma)W(y^p\gamma)$. Let $\rho$ be the stabilizer state of $G$, $\rho=2^{-mL}\sum_{g\in G}g$; it is $\tau^p$-invariant and $\operatorname{tr}(\rho Q)$ equals $1$ for $Q\in G$, $-1$ for $Q\in-G$, and $0$ otherwise.
+
+We claim $\operatorname{tr}(\rho\,\alpha^tP)\in\{0,1\}$ for every $t$. Suppose $\alpha^tP\in\pm G$. Since $\alpha^t$ commutes with $\tau^p$, $\alpha^tP=A\,\tau^p(A)$ with $A=\alpha^t(P_v)=\sigma W(M^tv)$, $\sigma=\pm1$, so $\alpha^tP=W(M^tv)W(y^pM^tv)$. Its vector $(1+y^p)M^tv$ lies in $(1+y^p)\Gamma_L$, so $M^tv=\gamma+k$ with $\gamma\in\Gamma_L$ and $y^pk=k$. Then $W(\gamma+k)=\theta(\gamma,k)^{-1}W(\gamma)W(k)$ and, using $y^pk=k$ and translation invariance of $\theta$, $W(y^p\gamma+k)=\theta(k,y^p\gamma)^{-1}W(k)W(y^p\gamma)=\theta(k,\gamma)^{-1}W(k)W(y^p\gamma)$. Multiplying and using $W(k)^2=I$ and \eqref{eq:theta},
+\[
+\alpha^tP=\big(\theta(\gamma,k)\theta(k,\gamma)\big)^{-1}W(\gamma)W(y^p\gamma)=W(\gamma)W(y^p\gamma)\in G .
+\]
+So no time contributes $-1$. The times $t\in p\Z$ contribute $+1$. Averaging over a period $\mathcal P$ of the circuit on the ring (which may be taken to be a multiple of $p$), $\operatorname{tr}(\rho\bar P)\ge1/p$, so $\bar P$ has an eigenvalue at least $1/p$. Since $\bar P$ commutes with the Floquet unitary and with $\tau^p$, that eigenspace contains a joint eigenvector $\psi$, and $\braket{\psi|P|\psi}=\braket{\psi|\bar P|\psi}\ge1/p$ by Lemma~\ref{lem:pinch}.
+\end{proof}
+
+\begin{remark}
+The same computation simplifies the proof of Theorem~\ref{thm:nonUE}: on the chain the kernel of $1+y^s$ is zero, so $k=0$ there, but the argument above shows that injectivity was never needed. What it does use is the doubling $P=P_v\tau^p(P_v)$: the sign of $\alpha^t(P)$ relative to $G$ is a product $\theta(\gamma,k)\theta(k,\gamma)$ of a phase and its reverse, which is always $1$.
+\end{remark}
+
+\begin{example}[the Clifford point of kicked Ising]\label{ex:clifford}
+At $J=b=\pi/4$, $h=0$ the kicked Ising circuit $U=\prod_je^{-i\frac\pi4X_j}\prod_je^{-i\frac\pi4Z_jZ_{j+1}}$ is Clifford, and its Heisenberg map is $M=\begin{psmallmatrix}1&1\\y+y^{-1}&1+y+y^{-1}\end{psmallmatrix}$ on vectors $(x\,|\,z)$. Take $v=(0\,|\,1)$, the vector of $Z_0$. A direct check on rings of up to $64$ cells, over a full period of the orbit, shows that $\{y^{2j}M^{2k}v\}$ spans an isotropic space; so the conclusions of Theorems~\ref{thm:nonUE} and~\ref{thm:ring} hold with $p=2$ and $P=Z_0Z_2$. On rings with $4\mid L$ some joint eigenvector of $U$ and $\tau^2$ therefore has $\braket{Z_0Z_2}\ge\frac12$; exact diagonalization at $L=4$ and $L=8$ gives an eigenvector with $\braket{Z_0Z_2}=1$.
+\end{example}
+
+\subsection{Qudits of odd prime dimension}
+Let each cell carry $m$ qudits of odd prime dimension $\ell$, with $\omega_\ell=e^{2\pi i/\ell}$ and Weyl operators $W(x)$, $x\in\F_\ell[y^{\pm1}]^{2m}$, normalized so that
+\[
+W(a)W(b)=\omega_\ell^{\,2^{-1}\omega(a,b)}\,W(a+b),\qquad 2^{-1}=\tfrac{\ell+1}2,
+\]
+where $\omega$ is the (antisymmetric) symplectic form. A translation-invariant Clifford circuit acts by $\alpha(W(a))=\omega_\ell^{f(a)}W(Ma)$ with $M$ symplectic. Comparing $\alpha(W(a))\alpha(W(b))$ with $\alpha(W(a)W(b))$ and using $\omega(Ma,Mb)=\omega(a,b)$ shows that $f$ is additive, and $f(ya)=f(a)$ because $\alpha$ commutes with $\tau$.
+
+\begin{theorem}\label{thm:qudit}
+For every translation-invariant Clifford circuit on qudits of odd prime dimension $\ell$ there are a local Weyl operator $P$ and a power $p$ of $\ell$ such that: the circuit has an invariant state $\omega$, also $\tau^p$-invariant, with $\operatorname{Re}\omega(P)\ge1/p$; and on every ring of $L$ cells with $p\mid L$ and $L\ge2p$, some joint eigenvector $\psi$ of the Floquet unitary and $\tau^p$ has $\operatorname{Re}\braket{\psi|P|\psi}\ge1/p$.
+\end{theorem}
+
+\begin{proof}
+Lemma~\ref{lem:cartier} and Theorem~\ref{thm:CW} hold verbatim over $\F_\ell$ with $p=\ell^J$: the Cartier step uses only $D(s,y)^p=D(s^p,y^p)$, which holds in characteristic $\ell$; the degree count is unchanged; the Chevalley--Warning theorem gives a number of common zeros divisible by $\ell$, hence a nonzero zero; and in the last step antisymmetry of $\omega$ replaces symmetry, which only changes a sign. So we get $v$, supported on at most $p$ cells, with $\Gamma=\operatorname{span}\{y^{pj}M^{pk}v\}$ isotropic.
+
+Put $P:=W(v)\,\tau^p(W(-v))=W(v)W(-y^pv)$; its vector is $(1-y^p)v$. Since $f$ is additive and translation invariant, $\alpha^t(P)=\omega_\ell^{f_t(v)-f_t(y^pv)}W(M^tv)W(-y^pM^tv)=W(x)W(-y^px)$ with $x=M^tv$. Let $G$ be generated by $\alpha^{pj}\tau^{pk}(P)$. All the vectors involved lie in $\Gamma$ or $y^p\Gamma=\Gamma$, which is isotropic, so the cocycle $\omega_\ell^{2^{-1}\omega(\cdot,\cdot)}$ is trivial on them: $G$ is abelian, and its element with vector $(1-y^p)\gamma$, $\gamma\in\Gamma$, is $W(\gamma)W(-y^p\gamma)$. A scalar in $G$ has $(1-y^p)\gamma=0$, so $y^p\gamma=\gamma$ and the element is $W(\gamma)W(-\gamma)=I$. Hence $G$ contains no scalar other than $I$.
+
+Suppose $\alpha^t(P)$ is a scalar multiple of an element of $G$. Then $(1-y^p)x\in(1-y^p)\Gamma$, so $x=\gamma+k$ with $\gamma\in\Gamma$ and $y^pk=k$ (on the chain $k=0$). Now $W(\gamma+k)W(-y^p\gamma-k)=\omega_\ell^{2^{-1}c}\,W((1-y^p)\gamma)$ with
+\[
+c=\omega(\gamma+k,-y^p\gamma-k)=-\omega(\gamma,y^p\gamma)-\omega(\gamma,k)-\omega(k,y^p\gamma)=-\omega(\gamma,k)-\omega(y^{-p}k,\gamma)=0,
+\]
+using isotropy, $\omega(k,k)=0$, translation invariance and $y^{-p}k=k$; and $W(\gamma)W(-y^p\gamma)=W((1-y^p)\gamma)$ for the same reason. So $\alpha^t(P)\in G$ exactly. With $\rho$ the stabilizer state of $G$ (Lemma~\ref{lem:chainstab} on the chain, $\ell^{-mL}\sum_{g\in G}g$ on a ring), $\operatorname{tr}(\rho\,\alpha^tP)\in\{0,1\}$ for every $t$ and equals $1$ for $t\in p\Z$. The two conclusions follow as in Theorems~\ref{thm:nonUE} and~\ref{thm:ring}, applied to the Hermitian observable $\frac12(P+P^{*})$; the vector of $P$ is nonzero on the ring because $v$ is not $p$-periodic.
+\end{proof}
+
+\begin{remark}
+For qubits the same choice $W(v)W(-y^pv)=W(v)W(y^pv)$ is the doubling used above. The difference is that for qubits the cocycle is not a function of $\omega$ alone, which is why Theorem~\ref{thm:ring} argues with the identity \eqref{eq:theta} instead.
+\end{remark}
+
+\subsection{Every dimension}
+\begin{theorem}\label{thm:alld}
+Let $\alpha$ be a translation-invariant Clifford circuit on $\Z^d$, $d\ge1$, with $m$ qudits of prime dimension $\ell$ per cell ($\ell=2$ allowed). Then there are a local Weyl operator $P$ and a power $p$ of $\ell$ such that:
+\begin{enumerate}
+\item the evolved copies of some local Weyl operator have anticommuting (for $\ell=2$) cliques of size at most $p$;
+\item $\alpha$ has an invariant state $\omega$, also invariant under translations by $p\Z^d$, with $\operatorname{Re}\omega(P)\ge1/p$; in particular $\alpha$ is not uniquely ergodic;
+\item on every torus $\prod_{i=1}^d\Z/L_i$ with $p\mid L_i$ for all $i$ and $L_1\ge2p$, some joint eigenvector $\psi$ of the Floquet unitary and the translations by $p$ has $\operatorname{Re}\braket{\psi|P|\psi}\ge1/p$, so strong ETH fails for $P$ along such tori.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Replace $R=\F_\ell[y^{\pm1}]$ by $R_d=\F_\ell[y_1^{\pm1},\dots,y_d^{\pm1}]$ and let $\Lambda_y$ act on each $y_i$. The proof of Lemma~\ref{lem:cartier} uses only that $D(s,y)^p=D(s^p,y^p)$ in characteristic $\ell$ and that $[y^{pj}]F=[y^j]\Lambda_yF$, both of which hold with multi-indices $j\in\Z^d$. In Theorem~\ref{thm:CW}, take $v$ supported in a box of side $n$; then $\Lambda^J(Q_v)$ lies in a space of dimension at most $2m(2e+3)^d$, while $v$ ranges over $\F_\ell^{2mn^d}$, so Chevalley--Warning applies as soon as $n>2(2e+3)$, and $p=\ell^J\ge n+2e'+1$ as before. The invariance arguments in its last step are unchanged. This gives (1) by Corollary~\ref{cor:nocliques}. Lemma~\ref{lem:stab} and Lemma~\ref{lem:chainstab} make no use of the dimension. For (2) and (3) we double along the first coordinate, $P=W(v)\,\tau_1^{p}(W(\mp v))$ (sign $+$ for $\ell=2$): multiplication by $1\pm y_1^{p}$ is injective on $R_d^{2m}$, its kernel on a torus consists of vectors invariant under $y_1^p$, and the sign computations in the proofs of Theorems~\ref{thm:ring} and~\ref{thm:qudit} use only isotropy of $\Gamma$, translation invariance of $\omega$, and $y_1^pk=k$. Finally $v$, supported in a box of side $n<p$, is not $y_1^p$-periodic on a torus with $L_1\ge2p$, so $P\ne I$.
+\end{proof}
+
+\begin{corollary}[scope and size]\label{cor:scope}
+Theorem~\ref{thm:alld} applies to every Clifford circuit that is periodic in space and time on any lattice with a $\Z^d$ translation group: grouping a spatial unit cell into one cell (with $m$ qudits) and one time period into one step makes it translation-invariant. The power $p$ can be taken with
+\[
+p<\ell\,(4e+2e'+9),
+\]
+where $e$ and $e'$ bound, in each coordinate, the degrees of the Laurent coefficients of $\det(I-sM)$ and of the entries of $\operatorname{adj}(I-sM)$; in particular $e,e'\le 2m\,r$ if $M$ has interaction range $r$. So the violation of strong ETH in Theorem~\ref{thm:alld}(3) is at least $1/(\ell\,(4e+2e'+9))$, polynomial in the range.
+\end{corollary}
+
+\begin{proof}
+The first statement is the regrouping described. For the bound, the proof of Theorem~\ref{thm:CW} takes $n=2(2e+3)+1$ and $p$ the least power of $\ell$ with $p\ge n+2e'+1=4e+2e'+8$, so $p<\ell(4e+2e'+9)$. If the entries of $M$ have degrees at most $r$ in each coordinate, the entries of $\operatorname{adj}(I-sM)$ and the coefficients of $\det(I-sM)$, being sums of products of at most $2m$ entries, have degrees at most $2mr$.
+\end{proof}
+
+\begin{example}
+For the Clifford point of the kicked Ising model on the square lattice, $M=\begin{psmallmatrix}1&1\\t&1+t\end{psmallmatrix}$ with $t=y_1+y_1^{-1}+y_2+y_2^{-1}$, the single-site vector $v$ of $Z_0$ already works with $p=2$: on a $16\times16$ torus, over a full period ($16$ steps), every $y^{2j}M^{2k}v$ commutes with $v$. By the argument of Theorem~\ref{thm:ring}, $P=Z_0Z_{(2,0)}$ then has a joint eigenvector with $\braket{P}\ge\frac12$ on that torus.
+\end{example}
+
+\begin{remark}[a family of descent operators]
+Behind the commutation sequences on rings of $2^a$ cells sits an explicit family of Cartier-type descent operators, $K f=(A+y^{-1})\Lambda f+\Lambda(yf)$ on a space of Laurent polynomials, for which we have proved a closed formula for the relevant Fitting projection, an exact readout identity and a collapse lemma at special times, and the unipotent structure of the family's $2$-power members. These results do not bear on the theorems above, and we will present them separately.
+\end{remark}
+
+\section{Strong ETH on rings of size $3^m$, conditionally}\label{sec:tower}
+
+For a single-qubit translation-invariant Clifford circuit the symplectic condition forces $M=y^bM_0$ with $M_0(y)=M_0(y^{-1})$. On a ring with $L$ cells and $L$ odd, the commutation sequence of a local Pauli string decomposes over the cyclotomic cosets $C$ of the $L$-th roots of unity as
+\[
+c(n)=\sum_C\Tr_{K_C/\F_2}\big(a_C\lambda_C^n+b_C\lambda_C^{-n}\big),
+\]
+where $\lambda_C=\zeta_C^b\mu_C$ and $\mu_C^{\pm1}$ are the eigenvalues of $M_0(\zeta_C)$. Because $\mu_C+\mu_C^{-1}$ lies in the real subfield, $\mu_C$ lies in a torus $T'_C$ of order $2^{d_C/2}\pm1$.
+
+Take $L=3^m$. Then $2$ is a primitive root modulo $3^m$, the cosets are the levels $j=0,\dots,m$, and the tori are nested, $T'_j\subset T'_m=:T'$, since $2^{a}\pm1$ divides $2^{3a}\pm1$.
+
+\begin{hypothesis}[H]\label{hyp:H}
+$\operatorname{ord}(\mu_m)\ge|T'|^{5/6+\varepsilon}$ for some fixed $\varepsilon>0$ and all large $m$, and $\mu_j\in\langle\mu_m\rangle$ for $j<m$.
+\end{hypothesis}
+
+\begin{theorem}\label{thm:tower}
+Under Hypothesis~\ref{hyp:H}, for every local Pauli string whose top-level coefficient $(a_m,b_m)$ is nonzero, every eigenvector of the ring circuit in every eigenbasis satisfies $|\braket{P}|\to0$ as $m\to\infty$.
+\end{theorem}
+
+\begin{proof}
+By Lemma~\ref{lem:pinch}, the Lovász-theta bound $\|\bar P\|\le\sqrt{\vartheta(G)/\mathcal P}$ for the anticommutation graph $G$ of the orbit \cite{XSW}, and Hoffman's bound for $\vartheta$ of a Cayley graph \cite{Lovasz}, it suffices to show that $\max_k|F(k)|=o(\mathcal P)$, where $\mathcal P$ is the period of the orbit and $F(k)=\sum_{n\in\Z/\mathcal P}(-1)^{c(n)}e(kn/\mathcal P)$. The factor $\zeta^{bn}$ has period dividing $L$ and the level $j=0$ contributes a sign of period at most $3$; splitting $n$ by residues modulo these periods changes the bound only by a factor $O(L)$. Write $x=\mu_m^n$. Since $T'$ is cyclic and $\mu_j\in\langle\mu_m\rangle\cap T'_j$, each lower-level eigenvalue is a power of the norm $N_j(x)$, where $N_j:T'\to T'_j$ is the norm map, which on the cyclic group $T'$ is the power map onto $T'_j$. Hence $(-1)^{c(n)}e(kn/\mathcal P)$ is, up to the bounded-period factors, of the form $\chi(x)\,\psi(\Tr(a_mx+b_mx^{-1}))\,G(N_{m-1}x)$, with $\chi$ a multiplicative character and $G$ a function on $T'_{m-1}$ of modulus at most $1$. Group the sum over $x\in T'$ by the value $y=N_{m-1}x$. Each group is a sum of $\chi(x)\psi(\Tr(a_mx+b_mx^{-1}))$ over a coset of $\ker N_{m-1}$; expanding the indicator of the coset in multiplicative characters and applying Weil's bound to each twisted Kloosterman sum on the torus gives a bound $C|T'|^{1/2}$ per group. There are $|T'_{m-1}|\asymp|T'|^{1/3}$ groups, so the sum over $T'$ is $O(|T'|^{5/6})$. Restricting from $T'$ to the subgroup $\langle\mu_m\rangle$ of index $\iota$ costs a factor at most $\iota$ by the same character expansion. Hence $|F(k)|=O(L\,\iota\,|T'|^{5/6})$ while $\mathcal P\ge\operatorname{ord}(\mu_m)=|T'|/\iota$. Hypothesis~\ref{hyp:H} gives $\iota\le|T'|^{1/6-\varepsilon}$, and since $L=O(\log|T'|)$ this is $o(\mathcal P)$.
+\end{proof}
+
+\begin{remark}
+In all cases we computed ($m=2,3$ and several circuits) the index $[T':\langle\mu_m\rangle]$ is at most $L$, far smaller than Hypothesis~\ref{hyp:H} requires. Replacing Weil by bounds for exponential sums over multiplicative subgroups in arbitrary finite fields should weaken the exponent $5/6$ to $1/2+\delta$, at the cost of a non-concentration condition on subfields. An unconditional proof would need a power-type lower bound for the multiplicative order of an explicit algebraic element, which is beyond current methods.
+\end{remark}
+
+\section{Open problems}\label{sec:open}
+
+\emph{All observables along all sizes.} Theorem~\ref{thm:alld} gives a non-thermal eigenvector only on tori whose sides are multiples of $p$. On odd rings of qubits the relevant commutation sequences are sums over many cyclotomic cosets, and we do not know whether every translation-invariant Clifford circuit has a non-thermal eigenvector for some local observable along all large rings.
+
+\emph{The order hypothesis.} Remove Hypothesis~\ref{hyp:H}, or weaken it to $\operatorname{ord}(\mu_m)\ge|T'|^{\delta}$. Exponential-sum bounds for multiplicative subgroups should lower the exponent $5/6$ towards $1/2$; the real obstacle is a lower bound for the multiplicative order of an explicit element, of which the best known are of size $\exp(c\sqrt{\log|T'|})$.
+
+\emph{Which observables thermalize.} For a given circuit, classify the local Pauli strings that satisfy strong ETH along rings of $2^a$ cells. The commutation sequence of a string on such rings is $2$-automatic, which makes the question decidable for each pair of circuit and string, but we have no general description.
+
+\section*{Code availability}
+The computations in Example~\ref{ex:clifford}, in the example of Section~\ref{sec:clifford} on the $16\times16$ torus and in the remark after Theorem~\ref{thm:tower} are in \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}.
+
+\section*{Statement on the use of AI}
+The proofs in this paper were developed with Claude (Anthropic), a large language model; the key ideas came mainly from the model. The text was drafted by the model and then revised by the author. The author has checked every argument and can explain each of them.
+
+\begin{thebibliography}{99}
+\bibitem{Tsuji} N.~Tsuji, Strong eigenstate thermalization in Singer-cycle Clifford circuits, arXiv:2611.22391 (2026).
+\bibitem{XSW} Z.-P.~Xu, R.~Schwonnek and A.~Winter, Bounding the joint numerical range of Pauli strings by graph parameters, PRX Quantum (2024); arXiv:2308.00753.
+\bibitem{Chevalley} C.~Chevalley, D\'emonstration d'une hypoth\`ese de M.~Artin, Abh. Math. Sem. Univ. Hamburg \textbf{11} (1935), 73--75; E.~Warning, Bemerkung zur vorstehenden Arbeit von Herrn Chevalley, ibid., 76--83.
+\bibitem{Lovasz} L.~Lov\'asz, On the Shannon capacity of a graph, IEEE Trans. Inform. Theory \textbf{25} (1979), 1--7.
+\bibitem{GUWZ} J.~G\"utschow, S.~Uphoff, R.~F.~Werner and Z.~Zimbor\'as, Time asymptotics and entanglement generation of Clifford quantum cellular automata, J. Math. Phys. \textbf{51} (2010), 015203.
+\bibitem{KR} A.~Kapustin and D.~Radamovich, Chaos and thermalization in Clifford--Floquet dynamics, arXiv:2601.00511 (2026).
+\bibitem{GZ} S.~Gopalakrishnan and B.~Zakirov, Facilitated quantum cellular automata as simple models with nonthermal eigenstates and dynamics, arXiv:1802.07729 (2018).
+\end{thebibliography}
+\end{document}
