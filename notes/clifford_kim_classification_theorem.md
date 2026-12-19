@@ -66,3 +66,12 @@ D=3: 5 of 8 traces fully certified. Open: t = y^-3+y^3 (one cycle), y^-3+1+y^3 (
 within a capped search.
 Note: t = y^m + y^-m has the root lambda = y^m (reducible characteristic polynomial: glider automata); the field lemma and the
 non-thermal construction need a separate treatment there (solitons).
+
+## Uniform lemma for general traces (proved)
+If deg t = D and the base polynomial gamma (beta=0, symmetric) has degree exactly D, then the top coefficient of gamma p_n
+sits at y^{nD} with coefficient 1 (p_n has y-degree (n-1)D with leading coefficient 1), so every (n, nD) is in S:
+a full light-cone line, Fejer certificate, thermal. All certificates found along (1,-D) are of this type.
+Remaining base cycles have degree < D and need Riesz (digit) certificates; for KIM (D=1) only gamma=1, handled by the digit lemma.
+Open example: t = sum_{|i|<=3} y^i, gamma = 1 and gamma = y^-1+y: no certificate in bases 4/8/16, directions q<=24;
+no odd-q or 2-adic obstruction; no root of the characteristic polynomial of low degree; Delsarte LP mass grows
+(6.8, 10.9, 14.8 at windows 6, 12, 18), so most likely thermal with a larger certificate.
