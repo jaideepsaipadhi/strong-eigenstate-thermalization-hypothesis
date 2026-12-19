@@ -20,3 +20,11 @@
 - Lemma twosite: D(k⊗k)D = D·[(k⊗k)D(k⊗k)*]·(k⊗k) = e^{-iπ/4 ZZ} e^{-iπ/4 YY}(k⊗k). OK.
 - Certified example: g_L is a nonzero Laurent polynomial in w with algebraic coefficients, so its zeros are algebraic. e^{-i/3} is transcendental by Lindemann–Weierstrass. OK.
 - Arithmetic: 4T - β^2 = 1 - 81/256 = 175/256; sqrt(175)/16 ÷ 5/4 = sqrt7/4. OK.
+
+## Paper C, older sections
+- Thm CW: q(2e+3)-type count. The y-degrees of Λ^J(Q_v) are at most e + (n+e'-e)/p <= e+1 because p >= n+2e'+1. Chevalley–Warning needs 2mn > 4m(2e+3), which holds since n > 2(2e+3). OK. Same count in d dimensions.
+- Thm nonUE / ring: the sign argument via θ(a,b)θ(b,a) = 1 is correct.
+- Qudits: the cocycle vanishes on the isotropic Γ; c = 0 computation OK.
+- Corollary scope: least power of ℓ that is >= 4e+2e'+8 is < ℓ(4e+2e'+8). OK.
+- ERROR FIXED in Example (kicked Ising, h = 0): the paper said ED gives <Z0Z2> = 1 at L = 4 and 8. Recomputed: 1 at L = 4, 1/sqrt2 at L = 8 (code/robust/clifford_example_check.py). Both are consistent with the theorem's bound 1/2.
+- The 16x16 torus example was not rechecked.
