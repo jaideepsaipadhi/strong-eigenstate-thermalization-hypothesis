@@ -8,7 +8,7 @@
 - Anticommuting copies give Re ω(A α^n A) = 0, so f vanishes on the Riesz support. OK.
 
 ## Paper B
-- Rank-one certificate: residual < 1e-15 at five fields (code/robust/rank1_certificate_check.py). Not symbolic.
+- Rank-one certificate: now proved symbolically. Substituting w = sqrt((1-s)/(1+s)) makes every coefficient a polynomial in u and sqrt2 over Q(w), and all of them check (code/robust/rank1_certificate_symbolic.py). The numerical check is also kept.
 - Scars of bond dimension 2 and 4: U^2 fixes them at L = 4, 6, 8 (code/robust/scar_mps_check.py).
 - Cluster scar: rank one, U^2-invariant, <X0X1> = -1; ring averages -1/2 and 0 (code/robust/cluster_scar_check.py).
 - Removed an unchecked claim that ω(X0X1) = -1/2 for the averaged cluster state.

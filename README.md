@@ -25,7 +25,7 @@ Every numerical or computer-assisted claim in the papers points to a script in `
 | Scars are non-generic for L ≤ 10 | A, Thm 3.38 | `witness.py`, `witnessL.py`, `twostep.py` |
 | Window minimum δ (numerical only) | A, after Thm 3.39 | `window.py` |
 | XYZ product eigenstate | A, Remark 3.44 | `xyz_product_eigenstate_check.py` |
-| Rank-one certificate λ(h) | B, Appendix B | `rank1_certificate_check.py` |
+| Rank-one certificate λ(h) (symbolic proof) | B, Appendix B | `rank1_certificate_symbolic.py`, `rank1_certificate_check.py` |
 | Entangled scars of bond dimension 2 and 4 | B, Thm 3.4, Appendix A | `scar_mps_check.py` |
 | Cluster stabilizer scar at h = π/4 | B, Prop 3.6 | `cluster_scar_check.py` |
 | Idempotent cliques for traces of degree ≤ 5 | C, Thm 4.1 | `idem_all.py` (output `idem_all.out`, `idem_D5.out`) |
@@ -38,7 +38,6 @@ Every numerical or computer-assisted claim in the papers points to a script in `
 - **Z₀ at generic field.** Whether Z₀ thermalizes in the kicked Ising chain at generic h (Paper B, Section 7).
 - **The idempotent-clique conjecture.** It is proved here for traces of degree at most 5 (Paper C, Conjecture 4.2).
 - **Non-genericity for every L.** A rigorous lower bound for the 18-parameter window minimum would prove it for every ring size (Paper A).
-- **Rank-one certificate.** A symbolic proof of the certificate in Paper B.
 
 ## Layout
 
