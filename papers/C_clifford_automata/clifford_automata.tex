@@ -267,7 +267,7 @@ Fix $M$ over $R=\F_\ell[y_1^{\pm1},\dots,y_d^{\pm1}]$ and a Pauli (or Weyl) stri
 The clique lemma gives thermalization as soon as the anticommutation graph of the orbit of $v$ has arbitrarily large cliques. The automaton gives a checkable way to find them. For a word $u$ in the input alphabet let $f_u$ be its transition map on states. Some power $e=f_u^{\,m}$ is idempotent. If the output of $e(z)$ is $1$ for every state $z$ on the orbit of the padding letter, then the numbers whose digit strings are $u^{mj}$, $j\ge1$, followed by padding, form an infinite clique. Anand \cite{AnandDec} proves this in the time direction, for states invariant under the circuit alone. We use it in space-time, with letters that are pairs of digits, one for time and one for space.
 
 \begin{theorem}\label{thm:idem}
-Let $\alpha$ be a single-qubit translation-invariant Clifford circuit on the chain with trace $t\in\F_2[y^{\pm1}]$ of degree $D\le5$, and suppose $t$ is primitive and is not of the form $y^m+y^{-m}$. Then every Pauli string $P$ whose renormalization (as in \cite{classif}) does not reach $(0,0)$ thermalizes: every state invariant under $\alpha$ and the shift gives $P$ the value $0$, and the eigenvector expectations on rings of $2^a$ cells tend to $0$.
+Let $\alpha$ be a single-qubit translation-invariant Clifford circuit on the chain with trace $t\in\F_2[y^{\pm1}]$ of degree $D\le5$, and suppose $t$ is primitive and is not of the form $y^m+y^{-m}$. Then every Pauli string $P$ whose renormalization (as in \cite{classif}) does not reach $(0,0)$ thermalizes: every state on the infinite chain that is invariant under $\alpha$ and the shift gives $P$ the value $0$.
 \end{theorem}
 
 \begin{proof}
