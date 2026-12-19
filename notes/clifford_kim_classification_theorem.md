@@ -109,3 +109,14 @@ automatic sets found.
 - mixed_search.py: level-dependent bases (s-patterns (2,4),(3,5),(2,2,4),...), directions q<=8: none.
 - any_sublattice.py: the open cycle avoids NO sublattice of index <= 24 (all shears), at depth 40 -- so no
   sublattice obstruction of any shape (including 3-torsion); combined with LP growth it is almost surely thermal.
+
+## Structure of the open D=4 cycle (lp_inspect.py, lp_fine.py, two_line.py)
+- Earlier LP masses for D>=2 used a theta-grid too coarse in the space direction (aliasing). With a fine grid and an off-grid
+  check the open cycle still grows: safe masses 6.5, 9.4, 12.1 at windows 6, 10, 14 (KIM Z0, proven thermal: 4.5, 6.5, 7.7).
+- The LP optimum spreads weight over MANY lines ((1,1),(1,3),(2,2),(4,4),(5,7),(6,10),...).
+- Each single line has its own finite-modulus holes: on (1,1) the set misses all multiples of 5 (plus 21,31,42,43,49,...);
+  on (1,3) it misses multiples of 3 (plus others). A set missing qZ on a line supports PD mass at most q there, so NO
+  one-dimensional certificate exists along these lines; the union of lines avoids no sublattice (index <= 24).
+- Two-line interleaved Riesz families (generators B^{i} u, B^{i} v alternating, 12 lines, scale patterns up to (4,4)): none.
+Insight: for D >= 4 the certificate must be genuinely two-dimensional, combining lines whose holes have different moduli
+(a CRT-type construction). Designing it is the open step for the general single-qubit classification.
