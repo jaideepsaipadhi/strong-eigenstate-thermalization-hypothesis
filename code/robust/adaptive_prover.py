@@ -2,15 +2,14 @@
 # (beta = 0, gamma symmetric, so S is invariant under k -> -k and a -> -a separately). Signed 2-adic machine.
 import gen_t as G, itertools, sys
 def prove(C,gam,hs,s,cap=20000):
-    B=2**s; p=len(hs)
+    ss=list(s) if isinstance(s,(list,tuple)) else [s]*len(hs); p=len(hs)
     st0=frozenset((0,-j) for j in gam)
     init=(0,0,0,st0,False); stack=[init]; seen={init}
     def final_value(ck,ca,st):
         # flush with zero digits until carries in {0,-1}
         guard=0
         while ck not in (0,-1) or ca not in (0,-1):
-            for _ in range(s):
-                st=C.step(st,ck&1,ca&1); ck>>=1; ca>>=1
+            st=C.step(st,ck&1,ca&1); ck>>=1; ca>>=1
             guard+=1
             if guard>64: raise RuntimeError
         return sum(C.d(u+ck,w+ca) for u,w in st)%2
@@ -23,9 +22,9 @@ def prove(C,gam,hs,s,cap=20000):
         q,r=hs[i]
         for e in (-1,0,1):
             xk=e*q+ck; xa=e*r+ca; s2=st
-            for b in range(s):
+            for b in range(ss[i]):
                 s2=C.step(s2,(xk>>b)&1,(xa>>b)&1)
-            new=((i+1)%p,xk>>s,xa>>s,s2,nz or e!=0)
+            new=((i+1)%p,xk>>ss[i],xa>>ss[i],s2,nz or e!=0)
             if new not in seen:
                 seen.add(new); stack.append(new)
                 if len(seen)>cap: return None,len(seen)

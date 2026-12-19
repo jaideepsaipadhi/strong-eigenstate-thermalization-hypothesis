@@ -106,3 +106,6 @@ Open cycle t=y^{+-4}+y^{+-3}+y^{+-1}, gamma=y^{+-3}+y^{+-1}: no family with p<=2
 Bergelson-Lesigne "Van der Corput sets in Z^d" is the reference for the Z^2 setting. No off-the-shelf theorem for
 automatic sets found.
 - big_search.py: same open cycle, single direction (q<=16), bases 4..64: none.
+- mixed_search.py: level-dependent bases (s-patterns (2,4),(3,5),(2,2,4),...), directions q<=8: none.
+- any_sublattice.py: the open cycle avoids NO sublattice of index <= 24 (all shears), at depth 40 -- so no
+  sublattice obstruction of any shape (including 3-torsion); combined with LP growth it is almost surely thermal.
