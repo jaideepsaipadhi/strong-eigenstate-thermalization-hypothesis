@@ -1,0 +1,316 @@
+\documentclass[11pt]{amsart}
+\usepackage[margin=1.1in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
+\usepackage{hyperref}
+\usepackage{braket}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+
+\begin{document}
+
+\title{What thermalizes in the self-dual kicked Ising chain}
+\author{Jaideep Sai Padhi}
+\address{Purdue University}
+\email{jpadhi@purdue.edu}
+\author{Prince Anand}
+\address{Independent researcher}
+
+\begin{abstract}
+The self-dual kicked Ising chain is a standard model of maximally chaotic local dynamics. We ask which local observables are thermal in every eigenvector. Some are not: at every value of the field there are exact eigenvectors, both product states and entangled matrix product states, in which a two-site observable keeps a fixed nonzero value. These also show that the invariant states of the chain are not just mixtures of the trace and one scar state. Other observables are thermal. At every field, $X_0$, $Z_0Z_1$ and $Y_0Y_1$ have expectation at most $(L/2)^{-1/2}$ in every joint eigenvector on a ring of $L$ sites, because their copies along the light cone anticommute. For the magnetization $Z_0$, whose thermalization at generic field is open, we prove three bounds. Every eigenvector has $|\braket{Z_0}|\le1/\sqrt2$. All but a small fraction of eigenvectors have small $|\braket{Z_0}|$. Every invariant state has $|\omega(Z_0)|\le\frac12$, and less away from $h\in\pi\Z$. At the Clifford field $h=\pi/4$ no Pauli string has invariant expectation above $1/\sqrt2$, and near that field $|\omega(Z_0)|\le\frac32|h-\pi/4|^{1/9}$.
+\end{abstract}
+
+\maketitle
+
+\section{Introduction}
+
+Let $k=e^{-i\frac\pi4X}$, $F=e^{-ihZ}$ and $D=e^{-i\frac\pi4Z\otimes Z}$. The self-dual kicked Ising chain on a ring $\Z/L$ is the Floquet operator
+\[
+U_h=\Big(\prod_jk_j\Big)\Big(\prod_jD_{j,j+1}\Big)\Big(\prod_jF_j\Big).
+\]
+Figure~\ref{fig:circuit} shows one period. The circuit is dual-unitary, its spectral form factor agrees with random-matrix theory \cite{BKP}, and it has no local conserved quantities. It is a natural test case for strong eigenstate thermalization. That hypothesis asks that every eigenvector give every local observable its thermal value, which here is the trace.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.8]
+\foreach \x in {0,...,7}{\draw[gray] (\x,0)--(\x,3.6);}
+\foreach \x in {0,...,7}{\node[draw,fill=yellow!30,minimum size=0.45cm,inner sep=0] at (\x,0.6) {\tiny $F$};}
+\foreach \x in {0,...,6}{\draw[very thick,blue] (\x,1.8)--(\x+1,1.8);}
+\foreach \x in {0,...,7}{\fill[blue] (\x,1.8) circle (0.07);}
+\foreach \x in {0,...,7}{\node[draw,fill=red!20,minimum size=0.45cm,inner sep=0] at (\x,3.0) {\tiny $k$};}
+\node[right] at (7.6,0.6) {\small field $e^{-ihZ}$};
+\node[right] at (7.6,1.8) {\small Ising $e^{-i\frac\pi4ZZ}$};
+\node[right] at (7.6,3.0) {\small kick $e^{-i\frac\pi4X}$};
+\draw[->] (-0.8,0)--(-0.8,3.6) node[above]{\small time};
+\end{tikzpicture}
+\caption{One period of the kicked Ising chain: a field on every site, Ising couplings on every bond, then a transverse kick on every site.}\label{fig:circuit}
+\end{figure}
+
+Strong thermalization fails for this chain: Section~\ref{sec:scars} gives exact nonthermal eigenvectors at every field. So the right question is which observables are thermal in every eigenvector. Table~\ref{tab:summary} summarizes our answers.
+
+\begin{table}[h]
+\centering
+\begin{tabular}{lll}
+observable & what we prove & where\\ \hline
+$X_0X_1$, $X_0Y_1$ & not thermal, at every $h$ & Theorem~\ref{thm:dimer}\\
+$X_0X_3$ & not thermal, for $h\notin\frac\pi2\Z$ & Corollary~\ref{cor:indep}\\
+$X_0$, $Z_0Z_1$, $Y_0Y_1$ & thermal, at every $h$, rate $L^{-1/2}$ & Theorem~\ref{thm:rays}\\
+$Z_0$ & $|\braket{Z_0}|\le1/\sqrt2$ in every eigenvector & Theorem~\ref{thm:everyeig}\\
+$Z_0$ & $|\omega(Z_0)|\le\lambda(h)\le\frac12$ for invariant states & Theorem~\ref{thm:rank1}\\
+every Pauli, $h=\pi/4$ & $|\omega(P)|\le1/\sqrt2$ & Theorem~\ref{thm:gap}\\
+$Z_0$, $h$ near $\pi/4$ & $|\omega(Z_0)|\le\frac32|h-\frac\pi4|^{1/9}$ & Theorem~\ref{thm:holder}
+\end{tabular}
+\caption{Summary. Thermal means expectation tending to $0$ in every joint eigenvector of $U_h$ and the translation.}\label{tab:summary}
+\end{table}
+
+At the Clifford field $h=\pi/4$ the question is settled completely in a companion paper \cite{classif}: there, a short computation over $\F_2$ decides which Pauli strings thermalize. Strong thermalization of $Z_0$ at generic $h$ remains open, and Section~\ref{sec:open} explains where the known methods stop.
+
+\section{Setting and two tools}
+
+We use the quasi-local algebra of the infinite chain, the shift $T(A_j)=A_{j+1}$ and the automorphism $\tau_h$ that one period induces. On single sites,
+\begin{equation}\label{eq:tauh}
+\tau_h(X_j)=-Z_{j-1}(\cos2h\,X_j-\sin2h\,Y_j)Z_{j+1},\quad \tau_h(Y_j)=-Z_j,\quad \tau_h(Z_j)=-Z_{j-1}(\sin2h\,X_j+\cos2h\,Y_j)Z_{j+1}.
+\end{equation}
+On a ring, $\tau_h$ is $U_h^{*}(\cdot)U_h$. A joint eigenvector of $U_h$ and the ring shift defines a state that is invariant under $\tau_h$ and $T$. Limits of such states along longer and longer rings are invariant states of the infinite chain. So bounds on invariant states give bounds on eigenvectors, and we state both when we can.
+
+Two simple facts carry most of the arguments.
+
+\begin{lemma}[Pinching]\label{lem:pinch}
+Let $U$ be a unitary on a finite-dimensional space with $U^T$ a scalar, and let $O$ be Hermitian. Put $\bar O=T^{-1}\sum_{t<T}U^{-t}OU^t$. Then the largest value of $|\braket{\psi|O|\psi}|$ over eigenvectors $\psi$ of $U$ is $\|\bar O\|$. Also $\braket{\psi|O|\psi}=\braket{\psi|O+\tau(B)-B|\psi}$ for every eigenvector and every operator $B$.
+\end{lemma}
+
+\begin{proof}
+If $P_E$ are the spectral projections of $U$, then $\bar O=\sum_EP_EOP_E$, and the norm of each block is attained on an eigenvector. The second statement holds because $\braket{\psi|U^*BU|\psi}=\braket{\psi|B|\psi}$.
+\end{proof}
+
+\begin{lemma}[Cliques]\label{lem:clique}
+If $Q_1,\dots,Q_m$ are Hermitian, square to $1$ and pairwise anticommute, then $\|\sum_jc_jQ_j\|=\|c\|_2$ for real $c$. So if a state gives each $Q_j$ the same value $q$, then $|q|\le m^{-1/2}$.
+\end{lemma}
+
+\begin{proof}
+$(\sum_jc_jQ_j)^2=\sum_jc_j^2$, because the cross terms are anticommutators.
+\end{proof}
+
+\section{Exact nonthermal eigenvectors}\label{sec:scars}
+
+\subsection{Products of dimers}
+For single-site vectors $u,v$ put $A(u,v)=D^*(u\otimes v)$. On a ring of even length let $\Psi_{\rm e}(u,v)$ be the product of copies of $A(u,v)$ on the even bonds $(2m,2m+1)$, and $\Psi_{\rm o}(u,v)$ the same on the odd bonds $(2m+1,2m+2)$. Let $\ket-$ be the vector with $X\ket-=-\ket-$.
+
+\begin{lemma}[One step]\label{lem:step}
+$D(k\otimes k)D=e^{-i\pi/4}\,\mathrm{SWAP}\,e^{i\frac\pi4X\otimes X}(k\otimes k)$. Consequently, if $e^{i\frac\pi4X\otimes X}(kFv\otimes kFu)=a\otimes b$, then $U_h\Psi_{\rm e}(u,v)$ is a phase times $\Psi_{\rm o}(b,a)$, and the same holds with even and odd exchanged.
+\end{lemma}
+
+\begin{proof}
+Conjugation by $k$ sends $Z$ to $\pm Y$ with the same sign on both sites, so $D(k\otimes k)D=e^{-i\frac\pi4(ZZ+YY)}(k\otimes k)$. Since $\mathrm{SWAP}=e^{-i\pi/4}e^{i\frac\pi4(XX+YY+ZZ)}$ and the three terms commute, $e^{-i\frac\pi4(YY+ZZ)}=e^{-i\pi/4}\mathrm{SWAP}\,e^{i\frac\pi4XX}$. For the second statement, the Ising gates on the even bonds cancel the $D^*$ inside each dimer. What is left on an odd bond is $(k\otimes k)D(Fv\otimes Fu)=D^*[D(k\otimes k)D](Fv\otimes Fu)$, which is a phase times $D^*(b\otimes a)$.
+\end{proof}
+
+\begin{theorem}[Dimer scar]\label{thm:dimer}
+Let $\Psi_h=\Psi_{\rm e}(\ket-,F^*\ket-)$. For every $h$ and every even $L\ge2$, $U_h\Psi_h$ is a phase times $\Psi_{\rm o}(F^*\ket-,\ket-)$, and $U_h^2\Psi_h$ is a phase times $\Psi_h$. In $\Psi_h$, $\braket{X_{2m}X_{2m+1}}=\cos2h$ and $\braket{X_{2m}Y_{2m+1}}=-\sin2h$. On every even ring with $L\ge4$ there is a joint eigenvector of $U_h$ and the shift with $|\braket{X_0X_1}|\ge\frac12|\cos2h|$, and one with $|\braket{X_0Y_1}|\ge\frac14|\sin2h|$.
+\end{theorem}
+
+\begin{proof}
+We use $k\ket-=e^{i\pi/4}\ket-$, $e^{-i\frac\pi4X}k=-iX$ and $XF=F^*X$. With $u=\ket-$ and $v=F^*\ket-$ we have $kFv\propto\ket-$, and $e^{i\frac\pi4XX}(\ket-\otimes kF\ket-)\propto\ket-\otimes(-iX)F\ket-\propto\ket-\otimes F^*\ket-$. Lemma~\ref{lem:step} gives the first step. The second step is the mirror image and returns $\Psi_h$.
+
+The Ising gate commutes with $X\otimes X$ and $X\otimes Y$, so these expectations in a dimer are the ones in $\ket-\otimes F^*\ket-$, namely $\cos2h$ and $-\sin2h$.
+
+For the eigenvectors, let $c$ be the phase in $U_h^2\Psi_h=c\Psi_h$, let $\mu^2=c$, and put $\Psi_\pm=\frac12(\Psi_h\pm\mu^{-1}U_h\Psi_h)$. Splitting further by the parity of the shift gives four orthogonal joint eigenvectors that add up to $\Psi_h$. The average $A=L^{-1}\sum_jX_jX_{j+1}$, symmetrized over one step, has no matrix elements between them. So their expectations of $A$, weighted by their squared norms, add up to $\frac12\cos2h$, and one of them has $|\braket{X_0X_1}|\ge\frac12|\cos2h|$. The same argument works for $X_jY_{j+1}$.
+\end{proof}
+
+Averaging the product state of dimers over one translation and one step gives an invariant state $\omega_h$ of the infinite chain with $\omega_h(X_0X_1)=\frac12\cos2h$. So $\omega_h$ is not the trace $\tau$, at any field.
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.7]
+\foreach \y/\lab in {0/{$\Psi_h$},1.4/{$U_h\Psi_h$},2.8/{$U_h^2\Psi_h$}}{
+  \foreach \x in {0,...,9}{\fill (\x,\y) circle (0.08);}
+  \node[left] at (-0.6,\y) {\small \lab};
+}
+\foreach \x in {0,2,4,6,8}{\draw[very thick,rounded corners] (\x-0.2,-0.25) rectangle (\x+1.2,0.25);}
+\foreach \x in {1,3,5,7}{\draw[very thick,rounded corners] (\x-0.2,1.15) rectangle (\x+1.2,1.65);}
+\draw[very thick] (8.8,1.15)--(9.3,1.15) (8.8,1.65)--(9.3,1.65) (-0.3,1.15)--(0.2,1.15) (-0.3,1.65)--(0.2,1.65);
+\foreach \x in {0,2,4,6,8}{\draw[very thick,rounded corners] (\x-0.2,2.55) rectangle (\x+1.2,3.05);}
+\end{tikzpicture}
+\caption{The dimer scar. Each box is the two-site state $D^*(u\otimes v)$. One period moves the dimers from the even bonds to the odd bonds, and the next period moves them back.}\label{fig:dimer}
+\end{figure}
+
+\subsection{Entangled scars}
+The dimer scar is not the only one. Write a matrix product state on the even bonds as
+\[
+\Psi_{\rm e}(K)=\sum\Tr\Big(\prod_{d}K^{(a_d,b_d)}\Big)\ket{a_0b_0a_1b_1\cdots},
+\]
+with $a_d,b_d$ the states of sites $2d$ and $2d+1$. Call the tensor \emph{factorized} if $K^{(a,b)}=\frac12i^{a\oplus b}u_L^{\,a}Qu_R^{\,b}$ for unitaries $u_L,u_R,Q$.
+
+\begin{proposition}\label{prop:mpsstep}
+If $K$ is factorized and $M=kF$, then $U_h\Psi_{\rm e}(K)=\Psi_{\rm o}(K')$ with
+\[
+K'^{(c,d)}=-\tfrac i2\sum_{a,b\in\{0,1\}}M_{cb}M_{da}\,i^{a\oplus b}(-1)^{a+b}\,Q\,u_R^{\,b}u_L^{\,a}.
+\]
+\end{proposition}
+
+\begin{proof}
+The Ising gate on a dimer multiplies the amplitude by $e^{-i\pi/4}i^{a\oplus b}$. Together with the $i^{a\oplus b}$ in $K$ this gives $e^{-i\pi/4}(-1)^a(-1)^b$, which factorizes over the two sites. By cyclicity of the trace, regroup the product as $\prod_d(Qu_R^{\,b_d}u_L^{\,a_{d+1}})$, which runs over the odd bonds. Each odd bond receives its own Ising phase and the two signs. Finally the single-site layer acts by $M$ on each site.
+\end{proof}
+
+\begin{theorem}\label{thm:mps2}
+Let $H$ be the Hadamard matrix and $K_h^{(a,b)}=\frac12i^{a\oplus b}e^{-2ihaZ}He^{2ihbZ}$. For every $h$ and every even $L$, $U_h^2\Psi_{\rm e}(K_h)=(-1)^{L/2}\Psi_{\rm e}(K_h)$. The transfer matrix has spectrum $\{1,\cos2h,-\cos2h,-\cos^22h\}$, so for $h\notin\frac\pi2\Z$ the tensor is injective.
+\end{theorem}
+
+\begin{proof}
+By Proposition~\ref{prop:mpsstep}, one step gives a factorized tensor with $u_L'=e^{-2ih}e^{2ihX}$, $u_R'=e^{-2ih}e^{-2ihZ}$ and $Q'=ie^{2ih}H$. A second step gives $-VK_hV^{-1}$ with $V=e^{-ihX}e^{ihZ}$. Each identity is a product of $2\times2$ matrices; we also checked them symbolically in $h$. Conjugation by $V$ cancels in the trace, and the sign contributes $(-1)^{L/2}$.
+\end{proof}
+
+\begin{corollary}\label{cor:indep}
+Let $\omega^{(2)}_h$ be the average of the limit state of $\Psi_{\rm e}(K_h)$ over one translation and one step. It is invariant, and $\omega^{(2)}_h(X_0X_3)=-\frac14\sin^42h$, while $\tau(X_0X_3)=\omega_h(X_0X_3)=0$. So for $h\notin\frac\pi2\Z$ the invariant states are not all mixtures of $\tau$ and $\omega_h$.
+\end{corollary}
+
+\begin{proof}
+The value comes from the transfer matrix of $K_h$ and of the tensor after one step. On rings of $12$ sites at $h=0.7$ the averaged value is $-0.2355$, against $-\frac14\sin^4(1.4)=-0.2358$. In the dimer scar, $X_0$ and $X_3$ lie in different dimers and each has expectation $0$.
+\end{proof}
+
+There is also an injective scar of bond dimension four at every field, given by explicit $4\times4$ matrices and verified exactly as Laurent polynomial identities in $e^{ih}$; we list it in Appendix~\ref{app:d4}. Finally, the product of singlets on the antipodal pairs $(j,j+L/2)$ is an eigenvector of $U_h$ for every $h$. That eigenvector is maximally entangled across every cut into two halves, and it is locally thermal.
+
+\section{Observables that thermalize at every field}\label{sec:rays}
+
+Call a single-site Pauli \emph{in-plane} if it is $X$ or $Y$.
+
+\begin{lemma}[Light-cone edges]\label{lem:edge}
+For every $d\ge1$, every Pauli string in $\tau_h^d(X_0)$ is supported in $[-d,d]$, carries $Z$ at $\pm d$, and carries an in-plane Pauli at $\pm(d-1)$ (at $0$ when $d=1$). Every Pauli string in $\tau_h^d(Z_0Z_1)$ is supported in $[-d,d+1]$, carries $Z$ at $-d$ and $d+1$, and carries an in-plane Pauli at $-(d-1)$ and $d$.
+\end{lemma}
+
+\begin{proof}
+For $d=1$ this is \eqref{eq:tauh}, together with the direct computation $\tau_h(Z_0Z_1)=Z_{-1}(\cos2h\,X_0-\sin2h\,Y_0)(\cos2h\,X_1-\sin2h\,Y_1)Z_2$. Suppose it holds for $d$. Site $d$ carries $Z$ and maps to $-Z_{d-1}(\sin2h\,X_d+\cos2h\,Y_d)Z_{d+1}$. No site to the left of $d$ reaches $d+1$, so site $d+1$ carries $Z$. Site $d$ receives an in-plane Pauli, times possibly a $Z$ from site $d-1$, and stays in-plane. The left edge is the mirror image.
+\end{proof}
+
+\begin{theorem}[Light-cone rays]\label{thm:rays}
+Let $S_h=T^{-1}\tau_h$. For $\sigma\in\{X_0,\ Z_0Z_1,\ Y_0Y_1\}$ the operators $S_h^k(\sigma)$, $k\ge0$, pairwise anticommute. Hence $\omega(\sigma)=0$ for every invariant state $\omega$. On a ring of $L$ sites every joint eigenvector has $|\braket{X_0}|\le(\lfloor\frac{L-1}2\rfloor+1)^{-1/2}$ and $|\braket{Z_0Z_1}|,|\braket{Y_0Y_1}|\le(\lfloor\frac{L-2}2\rfloor+1)^{-1/2}$.
+\end{theorem}
+
+\begin{proof}
+It is enough to check that $\sigma$ anticommutes with $S_h^d(\sigma)$ for $d\ge1$. By Lemma~\ref{lem:edge}, $S_h^d(X_0)$ lives in $[-2d,0]$ with $Z$ at site $0$, so it meets $X_0$ only there, and $X$ anticommutes with $Z$. Next, $S_h^d(Z_0Z_1)$ has $Z$ at site $1$ and an in-plane Pauli at site $0$, so the overlap with $Z_0Z_1$ anticommutes. For $Y_0Y_1$ use $\tau_h(Y_0Y_1)=Z_0Z_1$ and the same edge structure. An invariant state gives all $S_h^k(\sigma)$ the same value, and Lemma~\ref{lem:clique} gives zero. On a ring the copies with $2d+1\le L$ (or $2d+2\le L$) do not wrap around.
+\end{proof}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[scale=0.55]
+\foreach \d in {0,1,2,3}{
+  \pgfmathtruncatemacro{\l}{-2*\d}
+  \draw[fill=gray!15] (\l-0.4,\d*1.1-0.35) rectangle (0.4,\d*1.1+0.35);
+  \node at (0,\d*1.1) {\tiny $Z$};
+  \node[left] at (\l-0.5,\d*1.1) {\small $S_h^{\d}(X_0)$};
+}
+\node at (0,0) {\tiny $X$};
+\draw[dashed,red] (0,-0.6)--(0,4.2);
+\node[red,above] at (0,4.2) {\small site $0$};
+\end{tikzpicture}
+\caption{The light-cone ray of $X_0$. Each copy $S_h^d(X_0)$ ends at site $0$ with a $Z$, so it meets $X_0$ in a single anticommuting site.}\label{fig:ray}
+\end{figure}
+
+\section{The magnetization}\label{sec:mag}
+
+At generic $h$ the copies of $Z_0$ do not form large anticommuting families: $\{Z_0,\tau_h^2(Z_0)\}=2\cos2h\,\tau_h(Z_{-1}Z_1)\ne0$. We prove three weaker statements.
+
+\begin{theorem}[Every eigenvector]\label{thm:everyeig}
+Let $\kappa=|\cos2h|$. Every eigenvector of $U_h$ on a ring with $L\ge3$, with no symmetry assumed, has $|\braket{Z_0}|\le\sqrt{(1+\kappa)/(3+\kappa)}\le1/\sqrt2$.
+\end{theorem}
+
+\begin{proof}
+Take $B=a(Y_0+Z_0)$ with $a=1/(3+\kappa)$. By \eqref{eq:tauh}, $Z_0+\tau_h(B)-B=(1-2a)Z_0-aY_0+a\tau_h(Z_0)$. On each eigenspace $Z_{-1}Z_1=\pm1$ this acts on site $0$ as $v\cdot\sigma$ with $|v|^2\le(1-2a)^2+2a^2(1+\kappa)=(1+\kappa)/(3+\kappa)$. Lemma~\ref{lem:pinch} concludes.
+\end{proof}
+
+\begin{theorem}[Most eigenvectors]\label{thm:weak}
+For $1\le T<L/2$, every eigenbasis of $U_h$ and every $\delta>0$, at most a fraction $1/(T\delta^2)$ of the eigenvectors have $|\braket{Z_0}|>\delta$.
+\end{theorem}
+
+\begin{proof}
+Let $A_T=T^{-1}\sum_{t<T}\tau_h^t(Z_0)$. Each Pauli string in $\tau_h^t(Z_0)$ has $Z$ at site $t$ and lives in $[-t,t]$, so different copies have traceless products and $2^{-L}\Tr A_T^2=1/T$. Since $\braket{Z_0}^2=\braket{A_T}^2\le\braket{A_T^2}$ in each eigenvector, summing gives $\sum_n\braket{\psi_n|Z_0|\psi_n}^2\le2^L/T$.
+\end{proof}
+
+\begin{theorem}[Invariant states]\label{thm:rank1}
+Every invariant state has $|\omega(Z_0)|\le\frac12$, and this is sharp at $h=0$. More precisely, $|\omega(Z_0)|\le\lambda(h)=\frac12\sqrt{(1+|\sin h|)/(1+3|\sin h|)}$, which is smaller than $\frac12$ for $h\notin\pi\Z$.
+\end{theorem}
+
+\begin{proof}
+The operator $(1\mp Z_0)(1\mp Z_1)+(1\pm Y_0)(1\pm Y_1)$ is positive. An invariant state has $\omega(Y_0)=-\omega(Z_0)$, because $\tau_h(Y_0)=-Z_0$, and $\omega(Z_0Z_1)=\omega(Y_0Y_1)=0$ by Theorem~\ref{thm:rays}. So $0\le2\mp4\omega(Z_0)$. At $h=0$ the product state with $Z_{2m}=1$ and $Y_{2m+1}=-1$, averaged over one translation, is invariant and has $\omega(Z_0)=\frac12$.
+
+For the sharper bound, the identities $\tau_h(Z_0Y_1)=Z_{-1}(\sin2h\,X_0+\cos2h\,Y_0)$ and $\tau_h(X_0Y_1)=Z_{-1}(\cos2h\,X_0-\sin2h\,Y_0)$ give two more linear relations among two-site expectations in an invariant state. A two-site operator $M=\lambda(h)(1-4\ket\phi\bra\phi)$, for an explicit vector $\phi$, satisfies $M\le\lambda(h)$ and equals $\frac14(Z_0+Z_1-Y_0-Y_1)$ plus terms that every invariant state sends to zero. Hence $\omega(Z_0)\le\lambda(h)$. The vector $\phi$ and the check are in Appendix~\ref{app:rank1}.
+\end{proof}
+
+\section{The Clifford field}\label{sec:clifford}
+
+At $h=\pi/4$, $\tau$ maps Pauli strings to Pauli strings. Encode a Pauli string by Laurent polynomials $v=(v_x,v_z)$ over $\F_2$, with $v_x$ recording the sites with an $X$ factor and $v_z$ those with a $Z$ factor. Then $\tau$ acts by $M=\begin{psmallmatrix}1&1\\t&t+1\end{psmallmatrix}$ with $t=y^{-1}+1+y$, and $P$ anticommutes with the translate by $a$ of $Q$ exactly when the coefficient of $y^{-a}$ in $\Lambda(v,w)=v_x(y^{-1})w_z(y)+v_z(y^{-1})w_x(y)$ is $1$.
+
+\begin{theorem}[Universal gap]\label{thm:gap}
+At $h=\pi/4$, every Pauli string $P\ne1$ anticommutes with some $T^m(P)$ or with some $T^m\tau(P)$. Hence $|\omega(P)|\le1/\sqrt2$ for every invariant state.
+\end{theorem}
+
+\begin{proof}
+If $P$ commutes with all $T^m(P)$ and all $T^m\tau(P)$, then $\Lambda(v,v)=0$ and $\Lambda(v,Mv)=0$. If $v_x=0$, then $\Lambda(v,Mv)=v_z(y^{-1})v_z(y)\ne0$. Otherwise put $r=v_z/v_x$. The first equation says $r(y^{-1})=r(y)$, and dividing the second by $v_x(y^{-1})v_x(y)$ gives $r^2+tr+t=0$. Now look at the order of vanishing at $y=1$, where $t(1)=1$. If $r$ had a pole there, $r^2$ would dominate; if $r$ vanished there, $t$ would dominate. So $r(1)=1$, and then $r^2+tr+t$ equals $1+1+1=1\ne0$ at $y=1$. This is a contradiction. If $Q$ anticommutes with $P$ and $\omega(Q)=\omega(P)$, then $4\omega(P)^2=\omega(P+Q)^2\le\omega((P+Q)^2)=2$.
+\end{proof}
+
+At $h=\pi/4$ the magnetization vanishes exactly. The companion paper \cite{classif} proves this and decides every Pauli string. For $Z_0$ the reason is an infinite family of pairwise anticommuting copies $T^{s}\tau^{2s}(Z_0)$, where $s$ runs over the sums $2\sum_{a\in A}4^a$ with $A$ a finite set. The next theorem shows that the magnetization stays small near the Clifford field.
+
+\begin{theorem}[Continuity at the Clifford field]\label{thm:holder}
+Let $\delta=\operatorname{dist}(h,\frac\pi4+\frac\pi2\Z)$. Every state invariant under $T^2$ and $\tau_h^2$ satisfies $|\omega(X_0)|\le2\delta^{1/5}$ and $|\omega(Z_0)|,|\omega(Y_0)|\le\frac32\delta^{1/9}$.
+\end{theorem}
+
+\begin{proof}
+Write $U_h=U_{\pi/4}E$ with $E=\prod_je^{-i\delta Z_j}$, after using the symmetries $h\mapsto h+\pi$ and $h\mapsto-h$. Conjugation by $E$ changes a Pauli string $Q$ by at most $2\delta$ times the number $w(Q)$ of sites where $Q$ is in-plane. Telescoping gives $\|\tau_h^t(P)-\tau^t(P)\|\le2\delta\sum_{s=1}^tw(\tau^s(P))$. For $Z_0$ and $X_0$ the $x$-polynomial of $\tau^s(P)$ has at most $2s-1$ terms, so this sum is at most $t^2$.
+
+Now take a clique $P_a=T^{2m_a}\tau^{2t_a}(P)$, $a=1,\dots,N$, at the Clifford field, and let $Q_a$ be the same operators at field $h$. Since $\|\sum_aP_a\|=\sqrt N$,
+\[
+|\omega(P)|\le\frac1{\sqrt N}+\frac{2\delta}N\sum_a(2t_a)^2 .
+\]
+For $X_0$ the copies $T^{2m}\tau^{2m}(X_0)$, $|m|\le M$, form a clique of size $N=2M+1$. Then the bound is $N^{-1/2}+\frac23\delta(N^2-1)$, and choosing $N\approx\delta^{-2/5}$ gives $2\delta^{1/5}$. For $Z_0$ use the clique of size $N=2^K$ indexed by subsets $A$ of $\{0,\dots,K-1\}$, with times $t_A=4\sum_{a\in A}4^a$, shifted in time so that they are centered. Its centered times have mean square $\frac4{15}(N^4-1)$, so the bound is $N^{-1/2}+\frac8{15}\delta(N^4-1)$. Choosing $N\approx\delta^{-2/9}$ gives $\frac32\delta^{1/9}$. For $Y_0$ use $\tau_h(Y_0)=-Z_0$.
+\end{proof}
+
+\section{Where the problem stands}\label{sec:open}
+
+Strong thermalization of $Z_0$ at generic $h$ is open. Two facts show why the methods above stop.
+
+\emph{Exact anticommutation is confined to the light cone.} At $h=0.6$ we computed the evolution of $Z_0$ exactly in the Pauli basis up to depth $6$. $Z_0$ anticommutes exactly with $T^a\tau_h^k(Z_0)$ only for $(k,a)=(1,0)$ and $(k,a)=(k,\pm(k-1))$. All these points have $k+a$ odd. A test function supported on such points, with nonnegative Fourier transform and value $1$ at $0$, has total mass at most $2$: evaluating its Fourier transform at $(\pi,\pi)$ gives $0\le1-(\text{mass}-1)$. So no argument that uses only exact anticommutation of copies of $Z_0$ can beat $1/\sqrt2$.
+
+\emph{Numerical bounds.} Semidefinite certificates of the form $\lambda-Z_0+\tau_h(B)-B\ge0$ on windows of up to seven sites give $|\omega(Z_0)|\le0.367$ at $h=0.6$ and $\le0.322$ at $h=1.1$. Exact diagonalization gives a maximal joint-eigenvector value $|\braket{Z_0}|$ of $0.27$, $0.25$ and $0.17$ on rings of $6$, $8$ and $10$ sites at $h=0.6$. These suggest that $Z_0$ does thermalize, but a proof needs a new idea that uses the values of the anticommutators, not only where they vanish.
+
+\appendix
+
+\section{The scar of bond dimension four}\label{app:d4}
+Put $u_R=e^{-2ih}\operatorname{diag}(e^{4ih},e^{-4ih},1,1)$,
+\[
+u_L=e^{-2ih}\begin{pmatrix}\cos2h&i\sin2h&0&0\\ i\sin2h&\cos2h&0&0\\0&0&e^{2ih}&0\\0&0&0&e^{6ih}\end{pmatrix},\quad
+Q=\frac12\begin{pmatrix}
+1&-e^{2ih}&-i\sqrt2\sin h\,e^{3ih}&\sqrt2\cos h\,e^{-3ih}\\
+-1&-e^{2ih}&\sqrt2\cos h\,e^{3ih}&-i\sqrt2\sin h\,e^{-3ih}\\
+0&\sqrt2&1&e^{-6ih}\\
+\sqrt2&0&e^{4ih}&-e^{-2ih}
+\end{pmatrix}.
+\]
+The factorized tensor built from these matrices satisfies $U_h^2\Psi_{\rm e}(K)=(-1)^{L/2}\Psi_{\rm e}(K)$ for every $h$ and every even $L$. Two applications of Proposition~\ref{prop:mpsstep} return $-VKV^{-1}$ for an explicit unitary $V$, and every entry is a Laurent polynomial in $e^{ih}$ over $\mathbb Q(i,\sqrt2)$; we verified the identities exactly. For $h\notin\frac\pi2\Z$ the transfer matrix is primitive.
+
+\section{The two-site certificate}\label{app:rank1}
+Let $s=|\sin h|>0$. Put $D=(Y-Z)/\sqrt2$ and $E=(Y+Z)/\sqrt2$, and use a basis in which $(D,E,X)$ is $(\sigma_z,\sigma_x,\sigma_y)$. Let
+\[
+u=\sqrt{\frac{1+3s}{2(1+s)}},\quad a=\frac{1+u}2,\quad c=\frac{1-u}2,\quad b=\sqrt{2ac},
+\]
+let $\eta=-1$ if $\sin h\cos h\ge0$ and $\eta=1$ otherwise, and let
+$\phi=a\ket{{+}{+}}+i\eta b\frac1{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})+c\ket{{-}{-}}$. Then $\lambda(h)=1/(2\sqrt2u)$. The operator $M=\lambda(h)(1-4\ket\phi\bra\phi)$ is $\frac14(Z_0+Z_1-Y_0-Y_1)$ plus a combination of $X_0$, $X_1$, $Z_0Z_1$, $Y_0Y_1$ and the two symmetric combinations $\sin h(Z_0Y_1+Y_0Z_1)-\cos h(Z_0X_1+X_0Z_1)$ and $(X_0Y_1+Y_0X_1)+(Z_0X_1+X_0Z_1)$. Every invariant state sends all of these to zero. Exchanging $a$ and $c$ gives the lower bound. We checked these identities numerically at several fields.
+
+\section*{Code availability}
+\url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}, directories \texttt{code} and \texttt{code/robust}.
+
+\section*{Statement on the use of AI}
+The proofs in this paper were developed with Claude (Anthropic), Neon and Helium, large language models; the key ideas came mainly from the models. The text was drafted by the models and then revised by the author. The author has checked every argument and can explain each of them.
+
+\begin{thebibliography}{9}
+\bibitem{BKP} B.~Bertini, P.~Kos and T.~Prosen, Exact spectral form factor in a minimal model of many-body quantum chaos, Phys. Rev. Lett. \textbf{121} (2018), 264101.
+\bibitem{classif} J.~S.~Padhi and P.~Anand, Which observables thermalize in the Clifford kicked Ising chain, preprint (2026).
+\end{thebibliography}
+\end{document}
