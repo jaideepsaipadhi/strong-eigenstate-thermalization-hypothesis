@@ -28,3 +28,10 @@
 - Corollary scope: least power of ℓ that is >= 4e+2e'+8 is < ℓ(4e+2e'+8). OK.
 - ERROR FIXED in Example (kicked Ising, h = 0): the paper said ED gives <Z0Z2> = 1 at L = 4 and 8. Recomputed: 1 at L = 4, 1/sqrt2 at L = 8 (code/robust/clifford_example_check.py). Both are consistent with the theorem's bound 1/2.
 - The 16x16 torus example was not rechecked.
+- 16x16 torus example rechecked: no anticommutation on the 2Z x 2Z sublattice for k <= 32 (code/robust/square_lattice_example_check.py).
+
+## Paper A, later sections
+- XYZ remark: the product state is an exact eigenstate at (1.3, 0.4, -0.7, 0.9), L = 8, residual 3e-15 (code/robust/xyz_product_eigenstate_check.py).
+- Thm nolcq: support growth of at most three sites per edge (even, odd, odd, even layers) is correct. The rank numerics were not rerun.
+- Thm anygate and Lemma schmidt: the construction closes as written; the dimension count (4 > 3) is right.
+- Thm local: the reduction to a 9-site window is correct. As the paper says, δ > 0 is only numerical, so "S_L proper for every L" is not proved. The text states this honestly.
