@@ -82,3 +82,9 @@ So all primitive (t not in F2[y^{+-m}], m>1) irreducible traces with D <= 3 are 
 Still open at D=3: t = y^-3+1+y^3 = t_KIM(y^3) (decoupled into 3 interleaved KIM chains; cross-copy cycle gamma = y^-1+y),
 and t = y^-3+y^3 (glider, reducible). Both are degenerate classes to be treated separately.
 Observed certificate bases: 4 (KIM), 16, 64 -- the general digit lemma should predict the base from t.
+
+## D = 4 sweep (t_sweep4.py, t_sweep_D4.out; s_of_t.py)
+Primitive non-glider traces of degree 4: 6 of 12 fully certified (bases <= 64, directions q in {1,2,3,4,6,8}, cap 2500).
+6 traces have open base cycles; none has a low-degree root of the characteristic polynomial, so these look like search
+limits, not obstructions. Certificate bases observed so far: 4, 16, 64; directions vary ((2,-1) for the full traces
+sum_{|i|<=D} y^i with base 64 at D = 3, 4). No formula for the base s(t) yet.
