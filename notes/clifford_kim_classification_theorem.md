@@ -55,5 +55,6 @@ Conclusion: the observable-by-observable classification appears new.
 Doubling identities hold for any trace t (Frobenius), so the renormalization (gamma,beta) -> ((gamma t+beta)_e, beta_e) and
 the Riesz machine work for every t. Base cycles (beta=0, gamma symmetric) were certified thermal for t = y^{-1}+y,
 y^{-1}+1+y, y^{-2}+y^2, y^{-2}+1+y^2. For t = y^{-2}+y^{-1}+y+y^2 and y^{-2}+y^{-1}+1+y+y^2 some base cycles have no Riesz
-family and instead a commuting sub-lattice with ODD time step (7, 8): new obstructions invisible to the 2-power renormalization.
-The general classification must also restrict to odd time steps q (trace of M^q) -- open.
+family in the directions searched. The apparent commuting sub-lattice 7Z x 8Z (probe_t.py, depth 40) is SPURIOUS: anticommuting
+points appear at time 56 (odd_q.py). Odd time steps q give the restricted pair (gamma p_q + beta p_{q-1}, beta) with trace
+T_q = p_{q+1}+p_{q-1}; no odd q <= 63 produced a commuting sub-lattice for these examples. Open: certificates for those base cycles.
