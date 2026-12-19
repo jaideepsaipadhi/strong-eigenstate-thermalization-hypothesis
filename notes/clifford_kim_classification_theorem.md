@@ -88,3 +88,12 @@ Primitive non-glider traces of degree 4: 6 of 12 fully certified (bases <= 64, d
 6 traces have open base cycles; none has a low-degree root of the characteristic polynomial, so these look like search
 limits, not obstructions. Certificate bases observed so far: 4, 16, 64; directions vary ((2,-1) for the full traces
 sum_{|i|<=D} y^i with base 64 at D = 3, 4). No formula for the base s(t) yet.
+
+## Lucas/Frobenius factorization idea: step 1 answered negatively (conj_frob.py)
+Question: is M^2 conjugate to M(y^2) over F2[y^{+-1}]? Both have characteristic polynomial X^2 + t^2 X + 1 (lambda^2 and
+sigma(lambda) are its roots), so they are conjugate over F2(y). Over the ring they are NOT: under the cyclic-module picture
+M^2 acts on R[lambda] by lambda^2, M(y^2) on R[mu] ~ R[lambda^2], and R[lambda] is not a principal R[lambda^2]-module
+(R[lambda^2] = R + t R lambda has conductor t in R[lambda]; their endomorphism rings differ). Search: no invertible N with
+entry supports <= 3 (solution space of N M^2 = M(y^2) N has dimension 10, no unit determinant).
+So exact digit-by-digit factorization fails; the obstruction is precisely the conductor t, which is the factor in
+p_{2m} = t p_m(y^2). Certificates must come from cancellations of the conductor terms across scales -- open.
