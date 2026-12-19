@@ -58,3 +58,11 @@ y^{-1}+1+y, y^{-2}+y^2, y^{-2}+1+y^2. For t = y^{-2}+y^{-1}+y+y^2 and y^{-2}+y^{
 family in the directions searched. The apparent commuting sub-lattice 7Z x 8Z (probe_t.py, depth 40) is SPURIOUS: anticommuting
 points appear at time 56 (odd_q.py). Odd time steps q give the restricted pair (gamma p_q + beta p_{q-1}, beta) with trace
 T_q = p_{q+1}+p_{q-1}; no odd q <= 63 produced a commuting sub-lattice for these examples. Open: certificates for those base cycles.
+
+## General traces, base-cycle certificates (hard_cert.py, t_sweep2.py, t_sweep_D3.out)
+Riesz digit bases 4, 8, 16 allowed (prod (1 + cos 16^i theta) is equally valid).
+D<=2: all base cycles certified for all 6 traces (t=y^-2+y^-1+y+y^2: base 16 along (9,-13); t=y^-2+..+y^2: (4,-7), (3,-4)).
+D=3: 5 of 8 traces fully certified. Open: t = y^-3+y^3 (one cycle), y^-3+1+y^3 (one cycle), y^-3+...+y^3 (two cycles),
+within a capped search.
+Note: t = y^m + y^-m has the root lambda = y^m (reducible characteristic polynomial: glider automata); the field lemma and the
+non-thermal construction need a separate treatment there (solitons).
