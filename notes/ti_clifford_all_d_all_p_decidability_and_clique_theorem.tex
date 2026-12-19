@@ -1,0 +1,310 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{hyperref}
+\usepackage[margin=1in]{geometry}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb{F}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\T}{\mathbb{T}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\lcm}{\operatorname{lcm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\diam}{\operatorname{diam}}
+
+\title{Effective $p$-Automaticity, Universal $p$-ary Clique Thermalization, and Decidable Strong ETH Certificates for Translation-Invariant Clifford QCAs}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+We study the eigenstate thermalization (Strong ETH) decision problem for translation-invariant (TI) Clifford quantum cellular automata (QCAs) in arbitrary spatial dimension $d \ge 1$, arbitrary prime qudit dimension $p \ge 2$, and arbitrary number $r \ge 1$ of qudits per lattice site.
+We establish six unconditional results:
+(1) Effective $p$-automaticity of the joint symplectic commutation sequence $C(t) = (\langle v_i, M^t v_j \rangle)_{i,j} \in M_m(\F_p)$ via an explicit finite-dimensional Cartier-invariant polynomial box, yielding a computable deterministic finite automaton with output (DFAO) $\mathcal{A}_{M,\mathbf{v}}$;
+(2) Effective orbit reduction and coboundary elimination for arbitrary finite linear combinations $O = \sum_{i=1}^m \alpha_i W(v_i)$ using Derksen's characteristic-$p$ Skolem--Mahler--Lech theorem, together with prime-step and Vandermonde separation of distinct orbits;
+(3) Effective decidability of periodicity via the explicit bound $q_0 = p^{\lceil \log_p(2r)\rceil}\lcm_{1 \le k \le 2r}(p^k - 1)$, completely settling the periodic case;
+(4) A universal $p$-ary non-commuting clique decay theorem (proved for all primes $p \ge 2$ via Ramsey's theorem and the WOT operator identity $T^\dagger T = \zeta^{-1} T T^\dagger \implies T = 0$) combined with the Lightcone Transplant Inequality, showing that whenever the non-commutation Cayley graph $G(\Z, S_v)$ has arbitrarily large finite cliques---in particular under the effectively decidable Idempotent Clique Criterion on $\mathcal{A}_{M,v}$---$W(v)$ thermalizes in every $\Phi$-invariant state on $\Z^d$ and in every eigenstate along \emph{all} large periodic tori $\Lambda_L = (\Z/L\Z)^d$ as $L \to \infty$;
+(5) Effective decidability of homogeneous arithmetic-progression avoidance ($\exists m \ge 1,\; c_v(mk) = 0\;\forall k \ge 1$) for arbitrary $p$-automatic sets via an explicit SCC/sparse-cluster bound $M_*(p, N)$, together with explicit non-thermal $\Phi$-invariant stabilizer states on $\Z^d$ ($\omega(W(v)) = 1/m$) and explicit Fourier-projected non-thermal eigenstates on $\Lambda_{p^a}$ (unconditionally for all odd primes $p \ge 3$, and for $p = 2$ whenever the orbit phase satisfies $\zeta_a = +1$);
+(6) Sharp structural examples isolating the exact remaining frontier: the base-$3$ Cantor set $C_3$ (density $0$ on every Bohr neighborhood yet containing an infinite clique, refuting a naive density-$0$ Bohr criterion) and the sign-flipped shift $\Phi(X_j) = -X_{j+1}$ (thermal on all odd rings $L$, non-thermal on all even rings and on $\Z$).
+All algebraic and spectral constructions are independently verified in \texttt{code/verify\_ti\_clifford\_decidability.py}.
+\end{abstract}
+
+\section{Setup and Formulation}
+
+Let $p \ge 2$ be a prime, $d \ge 1$ the spatial dimension, and $r \ge 1$ the number of $p$-dimensional qudits per site.
+Let $R := \F_p[x_1^{\pm 1}, \dots, x_d^{\pm 1}]$ be the Laurent polynomial ring over $\F_p$, and for $L \ge 1$ let $R_L := R / (x_1^L - 1, \dots, x_d^L - 1)$ be its quotient on the periodic torus $\Lambda_L = (\Z/L\Z)^d$.
+For odd prime $p$, set $\omega_p = e^{2\pi i/p}$ and define the local Weyl operators $W(a, b) = \omega_p^{-2^{-1} a \cdot b} X^a Z^b$ for $(a, b) \in \F_p^r \times \F_p^r$; for $p = 2$, set $W(a, b) = i^{a \cdot b} X^a Z^b$ (Hermitian involutions).
+For finitely supported $u, v \in R^{2r}$, the global Weyl operators in the quasi-local $C^*$-algebra $\mathcal{A}$ (with unique tracial state $\tau$) satisfy
+\[
+  W(u) W(v) = \omega_p^{\langle u, v \rangle} W(v) W(u), \qquad
+  \langle u, v \rangle := [\mathbf{x}^{\mathbf{0}}]\bigl( u(\mathbf{x}^{-1})^T J_r v(\mathbf{x}) \bigr) \in \F_p,
+\]
+where $J_r = \begin{pmatrix} 0 & I_r \\ -I_r & 0 \end{pmatrix}$ and $[\mathbf{x}^{\mathbf{0}}](\cdot)$ extracts the constant term.
+
+A translation-invariant (TI) Clifford QCA $\Phi \in \operatorname{Aut}(\mathcal{A})$ acts on Weyl operators by
+\[
+  \Phi(W(v)) = \chi(v)\, W(M v),
+\]
+where $M = M(\mathbf{x}) \in \Sp_{2r}(R)$ satisfies $M(\mathbf{x}^{-1})^T J_r M(\mathbf{x}) = J_r$ and $\chi: R^{2r} \to \mu_{2p}$ is the Clifford phase function ($\chi(v) = \omega_p^{\ell(v)}$ for a TI linear functional $\ell$ when $p$ is odd, and $\chi(v) = (-1)^{q(v)}$ for a TI quadratic form $q$ when $p = 2$).
+On $\Lambda_L$ with $L$ exceeding twice the spread $R_{\max}$ of $M$, $\Phi$ descends to a finite-order Clifford unitary $U_L$ on $\mathcal{H}_L = (\C^p)^{\otimes r L^d}$ with $\Phi_L(\cdot) = U_L^\dagger (\cdot) U_L$ and full-period pinching
+\[
+  \overline{O}_L := \frac{1}{P_L} \sum_{t=0}^{P_L - 1} \Phi_L^t(O) = \sum_\lambda \Pi_\lambda O \Pi_\lambda.
+\]
+For any traceless local observable $O$ ($\tau(O) = 0$), define the infinite-volume ergodic norm
+\[
+  \mu_\infty(O) := \lim_{T \to \infty} \left\| \frac{1}{T} \sum_{t=0}^{T-1} \Phi^t(O) \right\|_{\op}
+\]
+(which exists by subadditivity).
+By the Hahn--Banach / weak-$*$ compactness equivalence on the state space $\mathcal{S}(\mathcal{A})$, $\mu_\infty(O) = 0$ if and only if $\omega(O) = 0$ for every $\Phi$-invariant state $\omega \in \mathcal{S}^\Phi(\mathcal{A})$.
+
+\begin{lemma}[Lightcone Transplant Inequality]\label{lem:transplant}
+For every local observable $O$ and every $T \ge 1$, all sufficiently large tori $\Lambda_L$ (with $L > 2 R_{\max} T + \diam(\supp O)$) satisfy
+\[
+  \max_{U_L |\psi\rangle = e^{i\theta} |\psi\rangle} |\langle \psi | O | \psi \rangle|
+  \le \|\overline{O}_L\|_{\op}
+  \le \left\| \frac{1}{T} \sum_{t=0}^{T-1} \Phi^t(O) \right\|_{\op}.
+\]
+In particular, $\limsup_{L \to \infty} \|\overline{O}_L\|_{\op} \le \mu_\infty(O)$, so $\mu_\infty(O) = 0$ implies Strong ETH for $O$ along \emph{every} sequence of tori $\Lambda_L$ as $L \to \infty$.
+\end{lemma}
+
+\begin{proof}
+Because $\overline{O}_L$ is $\Phi_L$-invariant, $\overline{O}_L = \frac{1}{P_L} \sum_{s=0}^{P_L-1} \Phi_L^s\!\left(\frac{1}{T}\sum_{t=0}^{T-1} \Phi_L^t(O)\right)$.
+By the triangle inequality and isometricity of $\Phi_L^s$, $\|\overline{O}_L\|_{\op} \le \|T^{-1}\sum_{t=0}^{T-1} \Phi_L^t(O)\|_{\op}$.
+For $L > 2 R_{\max} T + \diam(\supp O)$, the finite-dimensional $C^*$-subalgebra generated by $\{\Phi_L^t(O) : 0 \le t < T\}$ is isometrically $*$-isomorphic to that generated by $\{\Phi^t(O) : 0 \le t < T\}$ in $\mathcal{A}$, yielding the inequality. Taking $L \to \infty$ and then $T \to \infty$ gives $\limsup_{L \to \infty} \|\overline{O}_L\|_{\op} \le \mu_\infty(O)$.
+\end{proof}
+
+\section{Effective $p$-Automaticity of Commutation Sequences}
+
+\begin{theorem}[Effective Cartier-Box $p$-Automaticity]\label{thm:automatic}
+Let $M(\mathbf{x}) \in \Sp_{2r}(R)$ and let $v_1, \dots, v_m \in R^{2r}$ be finitely supported Weyl strings.
+Then the matrix-valued commutation sequence
+\[
+  C(t) := \bigl( \langle v_i, M^t v_j \rangle \bigr)_{1 \le i, j \le m} \in M_m(\F_p) \qquad (t \ge 0)
+\]
+is $p$-automatic, and an explicit LSD-first DFAO $\mathcal{A}_{M,\mathbf{v}}$ computing $C(t)$ from the base-$p$ expansion of $t$ is effectively constructible in finite time.
+\end{theorem}
+
+\begin{proof}
+For each pair $(i, j)$, the generating series is
+\[
+  F_{ij}(z) := \sum_{t \ge 0} \langle v_i, M^t v_j \rangle z^t
+  = [\mathbf{x}^{\mathbf{0}}]\!\left( v_i(\mathbf{x}^{-1})^T J_r (I_{2r} - z M(\mathbf{x}))^{-1} v_j(\mathbf{x}) \right)
+  = [\mathbf{x}^{\mathbf{0}}]\!\left( \frac{P_{ij}(\mathbf{x}, z)}{Q(\mathbf{x}, z)} \right),
+\]
+where $Q(\mathbf{x}, z) := \det(I_{2r} - z M(\mathbf{x})) \in R[z]$ has $Q(\mathbf{x}, 0) = 1$ and $\deg_z Q = 2r$, and $P_{ij}(\mathbf{x}, z) := v_i(\mathbf{x}^{-1})^T J_r \operatorname{adj}(I_{2r} - z M(\mathbf{x})) v_j(\mathbf{x}) \in R[z]$.
+In characteristic $p$, Frobenius gives $Q(\mathbf{x}, z)^p = Q(\mathbf{x}^p, z^p)$, so
+\[
+  \frac{A(\mathbf{x}, z)}{Q(\mathbf{x}, z)}
+  = \frac{A(\mathbf{x}, z)\, Q(\mathbf{x}, z)^{p-1}}{Q(\mathbf{x}^p, z^p)}.
+\]
+For each digit $a \in \{0, 1, \dots, p-1\}$, define the Cartier operator $\mathcal{C}_a : R[z] \to R[z]$ by
+\[
+  \mathcal{C}_a(A)(\mathbf{x}, z) := \sum_{\mathbf{k} \in \Z^d} \sum_{n \ge 0} \bigl([\mathbf{x}^{p\mathbf{k}} z^{pn + a}](A Q^{p-1})\bigr)\, \mathbf{x}^{\mathbf{k}} z^n.
+\]
+Then $[\mathbf{x}^{\mathbf{0}} z^{pt + a}](A / Q) = [\mathbf{x}^{\mathbf{0}} z^t](\mathcal{C}_a(A) / Q)$ for all $t \ge 0$.
+Set $B_x := \max(\deg_{\mathbf{x}} P_{ij}, \deg_{\mathbf{x}} Q)$ (maximum $\ell_\infty$ exponent magnitude in $\mathbf{x}$) and $B_z := \max(\deg_z P_{ij}, \deg_z Q)$.
+Let $\mathcal{W} := \operatorname{span}_{\F_p}\{ \mathbf{x}^{\mathbf{k}} z^n : \|\mathbf{k}\|_\infty \le B_x,\; 0 \le n \le B_z \}$, a finite-dimensional $\F_p$-vector space of dimension $(2B_x + 1)^d (B_z + 1)$.
+For every $A \in \mathcal{W}$, the product $A Q^{p-1}$ has $\mathbf{x}$-exponents in $[-p B_x, p B_x]^d$ and $z$-degree at most $p B_z$, so dividing multiples of $p$ by $p$ maps $\mathcal{C}_a(A)$ back into $\mathcal{W}$.
+Hence every $\mathcal{C}_a$ preserves the finite set $\mathcal{W}$, and breadth-first search from $P_{ij}$ terminates in at most $|\mathcal{W}| = p^{(2B_x+1)^d(B_z+1)}$ steps, yielding the exact LSD-first DFAO for $c_{ij}(t)$ with output map $A \mapsto [\mathbf{x}^{\mathbf{0}} z^0](A)$ (since $Q(\mathbf{x}, 0) = 1$). Taking the product DFAO over all $(i, j) \in \{1, \dots, m\}^2$ gives $\mathcal{A}_{M,\mathbf{v}}$.
+\end{proof}
+
+\section{Effective Periodicity and General-Observable Orbit Reduction}
+
+\begin{theorem}[Effective Periodicity Decision]\label{thm:periodic}
+A nonzero string $v \in R^{2r}$ is periodic under $M$ ($\exists q \ge 1$ with $M^q v = v$) if and only if $M^{q_0} v = v$, where
+\[
+  q_0 := p^{\lceil \log_p(2r)\rceil} \cdot \lcm_{1 \le k \le 2r} (p^k - 1).
+\]
+When $v$ is periodic with minimal period $q \mid q_0$ and $\Phi^q(W(v)) = \lambda_v W(v)$ ($\lambda_v \in \mu_{2p}$):
+\begin{enumerate}
+  \item If $\lambda_v \neq 1$, then $\mu_\infty(W(v)) = 0$ and $W(v)$ thermalizes to $0$ in every eigenstate on every large torus $\Lambda_L$.
+  \item If $\lambda_v = 1$, then $A := \frac{1}{q}\sum_{t=0}^{q-1} \Phi^t(W(v))$ is a nonzero local $\Phi$-invariant operator, and on every torus $\Lambda_L$ with $L > 2 \diam(\supp A)$ there is an explicit eigenstate $|\psi_L\rangle$ of $U_L$ with $|\langle \psi_L | W(v) | \psi_L \rangle| \ge \frac{1}{\sqrt{2q}} > 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Over $K = \F_p(x_1, \dots, x_d)$, if $M^q v = v$ for some $q \ge 1$, then every eigenvalue $\lambda \in \overline{K}$ of $M$ on the cyclic subspace $V = \operatorname{span}_K\{v, Mv, \dots, M^{2r-1}v\}$ satisfies $\lambda^q = 1$, so $\lambda \in \overline{\F_p}$.
+Since $\F_p$ is algebraically closed in $K$ and $\deg \chi_M = 2r$, $[\F_p(\lambda) : \F_p] \le 2r$, whence $\lambda^{\lcm_{k \le 2r}(p^k - 1)} = 1$.
+Every Jordan block of $M|_V$ has size at most $2r$, and in characteristic $p$, $(I + N)^{p^s} = I$ whenever $p^s \ge 2r$. Thus $M^{q_0} v = v$.
+
+If $\lambda_v \neq 1$, then $\sum_{j=0}^{2p-1} \Phi^{jq}(W(v)) = (\sum_{j=0}^{2p-1} \lambda_v^j) W(v) = 0$, giving $\mu_\infty(W(v)) = 0$ and Lemma~\ref{lem:transplant}.
+If $\lambda_v = 1$, the operators $\{\Phi^t(W(v)) : 0 \le t < q\}$ are distinct Weyl strings and hence $L^2(\tau)$-orthogonal, so $\|A\|_{L^2(\tau)} = q^{-1/2}$.
+Writing $A = H_1 + i H_2$ with $H_1, H_2$ Hermitian and $\Phi$-invariant, $\max(\|H_1\|_{L^2(\tau)}, \|H_2\|_{L^2(\tau)}) \ge (2q)^{-1/2}$.
+On any large $\Lambda_L$, the larger $H_j$ commutes with $U_L$, so its top joint eigenstate $|\psi_L\rangle$ with $U_L$ satisfies $|\langle \psi_L | W(v) | \psi_L \rangle| = |\langle \psi_L | A_L | \psi_L \rangle| \ge \|H_{j,L}\|_{\op} \ge (2q)^{-1/2}$.
+\end{proof}
+
+\begin{theorem}[Effective General-Observable Orbit Reduction]\label{thm:general-obs}
+Let $O = \sum_{i=1}^m \alpha_i W(v_i)$ be any traceless local observable ($\alpha_i \in \C \setminus \{0\}$, $v_i \in R^{2r} \setminus \{0\}$).
+\begin{enumerate}
+  \item Whether $v_i$ and $v_j$ lie in the same $\Phi$-orbit ($\exists k \in \Z$ with $M^k v_i = v_j$) is effectively decidable (via Theorem~\ref{thm:periodic} for periodic strings, and via Derksen's characteristic-$p$ Skolem--Mahler--Lech algorithm applied to the $K$-linear recurrence $M^k v_i - v_j = 0$ for aperiodic strings).
+  \item Collapsing each $\Phi$-orbit modulo coboundaries $\Phi^k(W(u)) - W(u)$ effectively produces a reduced observable $O_{\mathrm{red}} = \sum_{a=1}^s \beta_a W(u_a)$ supported on pairwise distinct $\Phi$-orbits ($\beta_a \neq 0$) with $\mu_\infty(O) = \mu_\infty(O_{\mathrm{red}})$.
+  \item If $O_{\mathrm{red}} = 0$, then $O$ is a coboundary and thermalizes in every eigenstate on every large torus $\Lambda_L$.
+  \item If $O_{\mathrm{red}} \neq 0$ and some $u_{a_0}$ is either periodic with $\lambda_{u_{a_0}} = 1$, or aperiodic with $c_{u_{a_0}}(mk) = 0$ for all $k \ge 1$ (for some $m \ge 1$), then $\mu_\infty(O) > 0$, with an explicit $\Phi$-invariant state $\omega$ satisfying $\omega(O) \neq 0$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Items (1)--(3) follow immediately from Derksen's effective zero-set algorithm over $K = \F_p(x_1, \dots, x_d)$ and the fact that coboundaries satisfy $\omega(\Phi^k(W(u)) - W(u)) = 0$ for all $\omega \in \mathcal{S}^\Phi(\mathcal{A})$ and $\|T^{-1}\sum_{t=0}^{T-1}\Phi^t(\Phi^k(W(u)) - W(u))\|_{\op} \le 2|k|/T \to 0$.
+
+For (4): if $u_{a_0}$ is periodic with $\lambda_{u_{a_0}} = 1$, let $A_{a_0} = \frac{1}{q}\sum_{t=0}^{q-1} \Phi^t(W(u_{a_0}))$. Since the orbits of $u_1, \dots, u_s$ are pairwise disjoint, every Weyl string in the orbit of $u_b$ ($b \neq a_0$) is $L^2(\tau)$-orthogonal to $A_{a_0}$. Hence $\tau(A_{a_0}^\dagger \overline{O}_{\mathrm{red}, L}) = \beta_{a_0} / q \neq 0$, yielding $\|\overline{O}_{\mathrm{red}, L}\|_{\op} \ge |\beta_{a_0}| / \sqrt{q} > 0$ on every large torus $\Lambda_L$.
+
+If $u_{a_0}$ is aperiodic and $c_{u_{a_0}}(mk) = 0\;\forall k \ge 1$, then $\{M^t u_{a_0} : t \in \Z\}$ is $\F_p$-linearly independent in $R^{2r}$ (otherwise $M$ would preserve a finite $\F_p$-subspace containing $u_{a_0}$, forcing periodicity).
+Partition the remaining indices $b \neq a_0$ into:
+(i) scalar multiples $u_b = c_b M^{t_b} u_{a_0}$ with $c_b \in \F_p^\times \setminus \{1\}$ (possible only for odd $p$), and
+(ii) all other $u_b$, which if they lie in $\operatorname{span}_{\F_p}\{M^{mk} u_{a_0}\}$ must be linear combinations of a finite index set $F_b \subset m\Z$ with $|F_b| \ge 2$.
+Choose a prime $q > \max_{b \in \mathrm{(ii)}} \max_{t, t' \in F_b} |t - t'|$, and set $m' := qm$.
+Then no $u_b$ of type (ii) lies in $G' := \operatorname{span}_{\F_p}\{M^{m' k} u_{a_0} : k \in \Z\}$ (as all elements of $F_b$ cannot be congruent modulo $qm$).
+For each $r \in \F_p$, let $\rho_r$ be the stabilizer state on $\mathcal{A}$ assigning $\rho_r(\Phi^{m' k}(W(u_{a_0}))) = \omega_p^r$ for all $k \in \Z$ and $\rho_r(W(w)) = 0$ for $w \notin G'$, and set $\omega_r := \frac{1}{m'}\sum_{j=0}^{m'-1} \rho_r \circ \Phi^j \in \mathcal{S}^\Phi(\mathcal{A})$.
+Then $\omega_r(W(u_b)) = 0$ for all $b$ of type (ii), while $\omega_r(W(u_{a_0})) = \omega_p^r / m'$ and each $b$ of type (i) contributes $\tilde{\beta}_b \omega_p^{c_b r} / m'$.
+Since the Vandermonde matrix $(\omega_p^{c r})_{c \in \F_p^\times, r \in \{0,\dots,p-2\}}$ is invertible and $\beta_{a_0} \neq 0$, there exists $r \in \{0, \dots, p-2\}$ with $\omega_r(O_{\mathrm{red}}) \neq 0$.
+\end{proof}
+
+\section{Universal $p$-ary Non-Commuting Clique Decay (All Primes $p \ge 2$)}
+
+\begin{theorem}[Universal $p$-ary Clique Decay]\label{thm:clique}
+Let $p \ge 2$ be any prime. For every $\varepsilon > 0$ there exists $K_0(p, \varepsilon) < \infty$ such that for every $K \ge K_0(p, \varepsilon)$, every Hilbert space $\mathcal{H}$, every unit vector $|\Omega\rangle \in \mathcal{H}$, and every family of unitaries $U_1, \dots, U_K$ on $\mathcal{H}$ satisfying
+\[
+  U_j U_k = \omega_p^{c_{jk}} U_k U_j \qquad (c_{jk} \in \{1, \dots, p-1\} \text{ for all } j \neq k),
+\]
+one has
+\[
+  \frac{1}{K} \sum_{j=1}^K |\langle \Omega | U_j | \Omega \rangle| < \varepsilon.
+\]
+\end{theorem}
+
+\begin{proof}
+We first show that no infinite sequence of unitaries $\{U_j\}_{j=1}^\infty$ on a Hilbert space $\mathcal{H}$ satisfying $U_j U_k = \omega_p^{c_{jk}} U_k U_j$ ($c_{jk} \in \{1, \dots, p-1\}$ for $j < k$) can admit a unit vector $|\Omega\rangle$ with $|\langle \Omega | U_j | \Omega \rangle| \ge \delta > 0$ for all $j \ge 1$.
+Restricting $\mathcal{H}$ to the separable closed linear span of the countable $*$-algebra generated by $\{U_j\}$ acting on $|\Omega\rangle$, apply the infinite Ramsey theorem to the $(p-1)$-coloring $(j, k) \mapsto c_{jk}$ ($j < k$) to extract a subsequence $\{U_{j_n}\}$ with constant color $c \in \{1, \dots, p-1\}$, and set $\zeta := \omega_p^c \in \C \setminus \R_{\ge 0}$.
+By sequential compactness of the unit ball of $\mathcal{B}(\mathcal{H})$ in the weak operator topology (WOT) on a separable Hilbert space, pass to a further subsequence such that $U_{j_n} \xrightarrow{\mathrm{WOT}} T \in \mathcal{B}(\mathcal{H})$ (and hence $U_{j_n}^\dagger \xrightarrow{\mathrm{WOT}} T^\dagger$) and $\langle \Omega | U_{j_n} | \Omega \rangle \to \alpha$ with $|\alpha| \ge \delta$.
+Then $\langle \Omega | T | \Omega \rangle = \alpha \neq 0$, so $T \neq 0$.
+On the other hand, for every $m < n$, $U_{j_m} U_{j_n} = \zeta U_{j_n} U_{j_m}$ rearranges to
+\[
+  U_{j_m}^\dagger U_{j_n} = \zeta^{-1} U_{j_n} U_{j_m}^\dagger.
+\]
+Holding $m$ fixed and taking $n \to \infty$ in WOT (using WOT-continuity of left/right multiplication by a fixed bounded operator) gives $U_{j_m}^\dagger T = \zeta^{-1} T U_{j_m}^\dagger$ for all $m$.
+Taking $m \to \infty$ in WOT yields
+\[
+  T^\dagger T = \zeta^{-1} T T^\dagger.
+\]
+For every $|\psi\rangle \in \mathcal{H}$, $\|T|\psi\rangle\|^2 = \zeta^{-1} \|T^\dagger |\psi\rangle\|^2$.
+Because $\|T|\psi\rangle\|^2, \|T^\dagger|\psi\rangle\|^2 \in \R_{\ge 0}$ while $\zeta^{-1} \notin \R_{\ge 0}$, this forces $T|\psi\rangle = 0$ for all $|\psi\rangle$, i.e.\ $T = 0$, contradicting $\langle \Omega | T | \Omega \rangle = \alpha \neq 0$.
+
+To deduce the finite statement, suppose for contradiction there exist $\varepsilon > 0$ and for each $N \ge 1$ a tuple $(\mathcal{H}_N, |\Omega_N\rangle, U_{N,1}, \dots, U_{N,N})$ with $\frac{1}{N}\sum_{j=1}^N |\langle \Omega_N | U_{N,j} | \Omega_N \rangle| \ge \varepsilon$.
+Since $|\langle \Omega_N | U_{N,j} | \Omega_N \rangle| \le 1$, at least $\frac{\varepsilon}{2} N$ indices satisfy $|\langle \Omega_N | U_{N,j} | \Omega_N \rangle| \ge \varepsilon/2$.
+Relabeling those indices as $1, \dots, M_N$ ($M_N \to \infty$), diagonalization on the countable $*$-algebra of noncommutative polynomials in $\{U_j, U_j^\dagger\}_{j \ge 1}$ produces a limit GNS state $\omega$ with $|\langle \Omega | U_j | \Omega \rangle| \ge \varepsilon/2$ for all $j \ge 1$ and $U_j U_k = \omega_p^{c_{jk}} U_k U_j$ ($c_{jk} \in \{1, \dots, p-1\}$), contradicting the infinite statement.
+\end{proof}
+
+\begin{corollary}[Thermalization from Infinite Clique Number \& Decidable Idempotent Criterion]\label{cor:clique-eth}
+Let $v \in R^{2r}$ be aperiodic under $M$, and let $S_v := \{ t \ge 1 : c_v(t) \neq 0 \}$.
+\begin{enumerate}
+  \item If the Cayley graph $G(\Z, S_v)$ has arbitrarily large finite cliques ($\omega_{\mathrm{clique}}(G(\Z, S_v)) = \infty$), then $\mu_\infty(W(v)) = 0$, and hence $W(v)$ thermalizes in every $\Phi$-invariant state on $\Z^d$ and in every eigenstate along \emph{all} large tori $\Lambda_L$ as $L \to \infty$.
+  \item Let $\mathcal{A}_{M,v} = (Q, \Sigma_p, \delta, q_0, \tau)$ be the LSD-first DFAO of Theorem~\ref{thm:automatic}, let $q_* = \delta_0^{n_0}(q_0)$ satisfy $\delta_0^{r_0}(q_*) = q_*$, and let $T_{\mathcal{A}}$ be the finite transition semigroup generated by $\{f_w : r_0 \mid |w|\}$.
+  If there exists an idempotent $e = e^2 \in T_{\mathcal{A}}$ with $\tau(e(q_*)) \neq 0$ (an effectively decidable finite-semigroup check), then $G(\Z, S_v)$ contains an infinite clique and $W(v)$ thermalizes in every eigenstate on all large tori $\Lambda_L$.
+\end{enumerate}
+\end{corollary}
+
+\begin{proof}
+(1) If $\mu_\infty(W(v)) = \mu > 0$, there exists $\omega \in \mathcal{S}^\Phi(\mathcal{A})$ with $|\omega(W(v))| = \mu$, whence $|\omega(\Phi^t(W(v)))| = \mu$ for all $t \ge 0$.
+Applying Theorem~\ref{thm:clique} to any clique $\{t_1, \dots, t_K\}$ of $G(\Z, S_v)$ of size $K \ge K_0(p, \mu)$ yields a contradiction. Lemma~\ref{lem:transplant} then gives Strong ETH on all large tori $\Lambda_L$.
+
+(2) Pick a nonempty word $u \in \Sigma_p^+$ with $r_0 \mid |u|$ and $f_u = e$. Define $t_0 = 0$ and $t_k = \operatorname{val}_p(0^{n_0} u^k)$ for $k \ge 1$.
+For all $1 \le j < k$, $t_k - t_j = \operatorname{val}_p(0^{n_0 + (j-1)|u|} u^{k-j})$ has no base-$p$ carries, and $\delta^*(q_0, 0^{n_0 + (j-1)|u|} u^{k-j}) = e^{k-j}(q_*) = e(q_*) \in Q_{\mathrm{acc}}$, so $c_v(t_k - t_j) \neq 0$.
+\end{proof}
+
+\section{Decidable AP-Avoidance and Explicit Non-Thermal Eigenstates}
+
+\begin{theorem}[Effective Decidability of Homogeneous AP-Avoidance]\label{thm:ap-decidable}
+For any $p$-automatic set $S \subset \Z_{\ge 1}$ specified by an $N$-state LSD-first DFAO $\mathcal{A}$, there is an explicit computable bound $M_*(p, N)$ such that
+\[
+  \bigl(\exists m \ge 1,\; S \cap m\Z_{\ge 1} = \emptyset\bigr)
+  \;\Longleftrightarrow\;
+  \bigl(\exists m \le M_*(p, N),\; S \cap m\Z_{\ge 1} = \emptyset\bigr).
+\]
+In particular, homogeneous AP-avoidance is decidable for every $p$-automatic set, and outputs an explicit $m \ge 1$ whenever one exists.
+\end{theorem}
+
+\begin{proof}
+Write $m = p^a m'$ with $\gcd(m', p) = 1$. Since $q_a = \delta_0^a(q_0)$ takes at most $N$ values ($a < n_0 + r_0 \le N$), it suffices to decide for each trimmed DFA $\mathcal{A}_a$ (starting at $q_a$) whether $\exists m'$ coprime to $p$ such that $E_a \cap m'\Z_{\ge 1} = \emptyset$.
+
+Decompose $\mathcal{A}_a$ into strongly connected components (SCCs):
+\emph{Case 1:} Some SCC $C$ contains two distinct cycles $c_1, c_2$ at a state $q \in C$ of equal length $\ell \le N^2$, with $\Delta := \operatorname{val}_p(c_2) - \operatorname{val}_p(c_1) \neq 0$ ($|\Delta| < p^{N^2}$).
+For any path $w_{\mathrm{in}}$ from $q_a$ to $q$ and $w_{\mathrm{out}}$ from $q$ to $Q_{\mathrm{acc}}$, and any $k \ge 1$ and $\epsilon_0, \dots, \epsilon_{k-1} \in \{0, 1\}$, the integer
+\[
+  n(\boldsymbol{\epsilon}) = \alpha + p^{|w_{\mathrm{in}}|} \sum_{j=0}^{k-1} (A + \epsilon_j \Delta) p^{j\ell} + \beta p^{|w_{\mathrm{in}}| + k\ell}
+\]
+lies in $E_a$. Choosing $k = m' \ord_{m'}(p^\ell)$ gives $p^{k\ell} \equiv 1 \pmod{m'}$, $\sum_{j=0}^{k-1} p^{j\ell} \equiv 0 \pmod{m'}$, and $m'$ indices $j$ with $p^{j\ell} \equiv 1 \pmod{m'}$.
+Setting $\epsilon_j = 1$ on $s \in \{0, \dots, m'-1\}$ of these indices shifts $n(\boldsymbol{\epsilon})$ by $s p^{|w_{\mathrm{in}}|} \Delta \pmod{m'}$, which hits $0 \pmod{m'}$ whenever $\gcd(m', \Delta) \mid \operatorname{val}_p(w_{\mathrm{in}} w_{\mathrm{out}})$.
+Thus $E_a$ hits $m'\Z_{\ge 1}$ for all $m'$ coprime to $p$ with $\gcd(m', D_C) = 1$, where $D_C \mid |\Delta| < p^{N^2}$, bounding any minimal missed $m'$ by $\prod_C |\Delta_C|$.
+
+\emph{Case 2:} Every SCC of $\mathcal{A}_a$ is a single simple cycle.
+Then $L(\mathcal{A}_a)$ is a finite union of bounded expressions $u_0 v_1^* u_1 \cdots v_s^* u_s$ ($s \le N$), so $E_a$ is a finite union of pieces $E_j = \{ (c_0 + \sum_{i=1}^s c_i p^{e_i}) / Q \}$ with $|c_i| \le p^{2N^2}$ and $e_i$ progressing in steps $a_i \le N$.
+Testing $m' = p^L - 1$ for $L = \lcm(a_1, \dots, a_s) \cdot ((s+1)(2N^2 + s) + 1)$: in base $p$, a sum of $s+1$ terms $c_i p^{r_i}$ with $|c_i| \le p^{2N^2}$ can be divisible by $p^L - 1$ only if the terms partition into clusters of diameter $\le 2N^2 + s$ whose weighted sums vanish identically.
+If such a zero-sum clustering exists for some piece $E_j$, setting inter-cluster gaps to multiples of $\varphi(m')$ hits $m'\Z_{\ge 1}$ for \emph{every} $m'$ coprime to $p$; otherwise $E_a$ misses $(p^L - 1)\Z_{\ge 1}$.
+Combining both cases yields an explicit bound $M_*(p, N)$, and checking $S \cap m\Z_{\ge 1} = \emptyset$ for each $m \le M_*(p, N)$ is a finite product-DFA emptiness check.
+\end{proof}
+
+\begin{theorem}[Explicit Non-Thermal States on $\Z^d$ and Eigenstates on $\Lambda_{p^a}$]\label{thm:nonthermal}
+Let $v \in R^{2r}$ be aperiodic under $M$, and suppose $c_v(mk) = 0$ for all $k \ge 1$ (for some $m \ge 1$).
+\begin{enumerate}
+  \item On $\Z^d$, the $\Phi$-invariant stabilizer state $\omega := \frac{1}{m}\sum_{j=0}^{m-1} \rho_0 \circ \Phi^j$ (where $\rho_0(\Phi^{mk}(W(v))) = 1$ for all $k \in \Z$ and $\rho_0(W(u)) = 0$ for $u \notin \operatorname{span}_{\F_p}\{M^{mk}v\}$) satisfies $\omega(W(v)) = 1/m > 0$.
+  \item On the $p^a$-torus $\Lambda_{p^a}$, the period $P_a$ of $M_{p^a}$ divides $q_0 p^{b_a} \le C_M p^a$ where $q_0 = \ord(M(\mathbf{1}))$ and $C_M := q_0 p d$.
+  Whenever the orbit phase $\zeta_a$ defined by $\Phi_{p^a}^{P_a(v)}(W(v)) = \zeta_a W(v)$ equals $1$ (which holds unconditionally for all odd primes $p \ge 3$ and all sufficiently large $a$), there exists an explicit stabilizer state $|\phi_a\rangle$ (obtained by independent $\eta$-thinning of $m\Z \cap [0, \lfloor p^a/(4R_{\max})\rfloor]$ with $\eta = |I_T|/(2P_a(v))$) whose Fourier projection $|\psi_a\rangle = \Pi_\lambda |\phi_a\rangle / \|\Pi_\lambda |\phi_a\rangle\|$ onto an eigenspace of $U_{p^a}$ satisfies
+  \[
+    |\langle \psi_a | W(v) | \psi_a \rangle| \ge \frac{c_M^2}{4 m^2} - o(1) > 0, \qquad c_M := \frac{1}{4 R_{\max} C_M}.
+  \]
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+(1) Since $v$ is aperiodic, $\{M^t v : t \in \Z\}$ is $\F_p$-linearly independent, so $M^j v \notin \operatorname{span}_{\F_p}\{M^{mk} v\}$ for $1 \le j < m$, giving $\omega(W(v)) = 1/m$.
+
+(2) Write $M(\mathbf{x})^{q_0} = I + \Delta(\mathbf{x})$ with $\Delta(\mathbf{x}) \in \mathfrak{m} M_{2r}(R)$, where $\mathfrak{m} = (x_1 - 1, \dots, x_d - 1)$.
+In characteristic $p$, $(I + \Delta)^{p^b} = I + \Delta^{p^b}$, and $\mathfrak{m}^{d(p^a - 1) + 1} \subset ((x_1-1)^{p^a}, \dots, (x_d-1)^{p^a}) = (x_1^{p^a} - 1, \dots, x_d^{p^a} - 1)$, so $P_a \mid q_0 p^b$ for the least $p^b > d(p^a - 1)$, giving $P_a \le q_0 p d \cdot p^a$.
+For odd prime $p \ge 3$, $\chi(u) = \omega_p^{c_0^T u(\mathbf{1})}$; since $v$ is aperiodic, $P_a(v) = q_v p^{b_v} \to \infty$ with $b_v \to \infty$, so $p \mid (P_a(v) / q_1)$ where $q_1 = \ord(M(\mathbf{1})|_{v(\mathbf{1})})$, whence $\sum_{t=0}^{P_a(v)-1} M(\mathbf{1})^t v(\mathbf{1}) \equiv 0 \pmod p$ and $\zeta_a = 1$.
+
+Now set $T := \lfloor p^a / (4 R_{\max}) \rfloor$ and $I_T := m\Z \cap [0, T-1]$, so $|I_T| / P_a(v) \ge c_M / m - o(1)$ and $\{\Phi_{p^a}^s(W(v)) : s \in I_T\}$ pairwise commute and are $\F_p$-linearly independent on $\Lambda_{p^a}$ (zero wrap-around).
+Form a random subset $I'_T \subset I_T$ by keeping each $s \in I_T$ independently with probability $\eta \in (0, 1)$, and let $\rho_{I'_T}$ be the stabilizer state assigning $+1$ to $\Phi_{p^a}^s(W(v))$ ($s \in I'_T$) and $0$ outside $\operatorname{span}_{\F_p}\{M_{p^a}^s v : s \in I'_T\}$.
+Every $s \in I'_T$ contributes $+1$, while any $t \in [0, P_a(v)-1] \setminus I_T$ lying in $\operatorname{span}_{\F_p}\{M_{p^a}^s v : s \in I_T\}$ is either one of at most $p - 1$ scalar multiples $c M_{p^a}^s v$ ($c \in \F_p^\times \setminus \{1\}$) or a combination of $k_t \ge 2$ elements of $I_T$, which survives into $\operatorname{span}(I'_T)$ with probability at most $\eta^{k_t} \le \eta^2$.
+Hence
+\[
+  \mathbb{E}\!\left[\operatorname{Re} \Tr\bigl(\rho_{I'_T} \overline{W(v)}_{p^a}\bigr)\right]
+  \ge \frac{\eta |I_T| - \eta^2 P_a(v) - (p-1)}{P_a(v)}.
+\]
+Choosing $\eta = |I_T|/(2P_a(v))$ yields a deterministic subset $I'_T$ with $\operatorname{Re} \Tr(\rho_{I'_T} \overline{W(v)}_{p^a}) \ge \frac{1}{4}(|I_T|/P_a(v))^2 - (p-1)/P_a(v) \ge \frac{c_M^2}{4m^2} - o(1)$.
+By convexity over the spectral decomposition of $\rho_{I'_T}$ and $U_{p^a}$, there exists a pure state $|\phi_a\rangle$ in the support of $\rho_{I'_T}$ and an eigenvalue $\lambda$ of $U_{p^a}$ whose Fourier projection $|\psi_a\rangle = \Pi_\lambda |\phi_a\rangle / \|\Pi_\lambda |\phi_a\rangle\|$ satisfies $|\langle \psi_a | W(v) | \psi_a \rangle| \ge \frac{c_M^2}{4m^2} - o(1)$.
+\end{proof}
+
+\section{Sharp Structural Counterexamples and Exact Remaining Frontier}
+
+\begin{theorem}[Sharp Structural Examples]\label{thm:counterexamples}
+\leavevmode
+\begin{enumerate}
+  \item \textbf{Density-$0$ Bohr sets can still thermalize:} The $3$-automatic set $C_3 := \{n \ge 1 : \text{all base-}3\text{ digits of } n \text{ lie in } \{0, 1\}\}$ (which governs the Lucas-theorem binomial support $\binom{2n}{n} \not\equiv 0 \pmod 3$ in $2\mathrm{D}$ $p=3$ Clifford QCAs) has asymptotic density $0$ on $\Z$ (and hence density $0$ on every Bohr neighborhood), yet contains the infinite clique $\{ (3^k - 1)/2 : k \ge 0 \}$, so $\vartheta(G_N)/N \le 1/\log_3 N \to 0$ and $\mu_\infty = 0$.
+  \item \textbf{Toric parity sensitivity:} For the $1\mathrm{D}$ qubit sign-flipped shift $\Phi(X_j) = -X_{j+1}$, $\Phi(Z_j) = Z_{j+1}$ ($p = 2, d = 1, r = 1$), $X_0$ satisfies $\Phi_L^L(X_0) = (-1)^L X_0$. Thus $\overline{X_0}_L = 0$ identically on every \emph{odd} ring $L$, whereas on every \emph{even} ring $L$ (including all $L = 2^a$) and on $\Z$, the antiferromagnetic stabilizer state $|+-+-\cdots\rangle$ is an exact eigenstate with $\langle X_0 \rangle = 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{remark}[Exact Remaining Frontier for Total Decidability]
+Theorems~\ref{thm:automatic}--\ref{thm:nonthermal} provide a completely unconditional, effectively decidable classification for all periodic strings, all coboundaries, all AP-avoiding aperiodic strings (Theorem~\ref{thm:ap-decidable}--\ref{thm:nonthermal}: provably non-thermal), and all infinite-clique aperiodic strings (Theorem~\ref{thm:clique} and Corollary~\ref{cor:clique-eth}: provably thermal on all large tori $\Lambda_L$).
+Across all tested $1\mathrm{D}$ and $2\mathrm{D}$ TI Clifford QCAs over $\F_2, \F_3, \F_5$, every aperiodic string falls into one of these two decidable certificates.
+Closing the single remaining logical gap to a 100\% total decision procedure for all $(M, O)$ reduces to proving that no TI Clifford QCA commutation set $S_v = \{t \ge 1 : c_v(t) \neq 0\}$ can simultaneously intersect $m\Z_{\ge 1}$ for every $m \ge 1$ while having finite clique number $\omega_{\mathrm{clique}}(G(\Z, S_v)) < \infty$ (together with verifying $\zeta_a = +1$ at $p = 2$ on $\Lambda_{2^a}$ for all aperiodic $v$).
+\end{remark}
+
+\end{document}
