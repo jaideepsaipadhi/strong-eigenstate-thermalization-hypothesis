@@ -153,3 +153,7 @@ positive-digit sums, which is weaker than the signed Riesz families -- that is w
 - KIM gamma=1: word (0,1)(1,0) -> points (2,1)(4^j-1)/3 (the base-4 digit family).
 - Open D=4 cycle t=y^{+-4}+y^{+-3}+y^{+-1}, gamma=y^{+-3}+y^{+-1}: word (1,1), power 6 -> clique (2^{6j}-1)(1,1).
 - All 21 primitive non-glider traces with D <= 4: every base cycle certified with words of length <= 5.
+- D = 5 (idem_D5.out, automaton cap raised to 60000 states): all 30 primitive non-glider traces certified, words of length
+  <= 5, idempotent powers up to 15. Total: every base cycle of all 51 primitive non-glider traces with D <= 5.
+  The diagonal word (1,1) (cliques (2^{mj}-1)(1,1)) is the most common certificate.
+Conjecture (now the only gap on the thermal side): every base cycle of a primitive, irreducible trace admits an idempotent clique.
