@@ -1,6 +1,7 @@
 # No 2-site-TI local conserved quantity of support <= k for the certified circuit, on the infinite chain.
 # Rank of q -> U^dag Q U - Q tested through random bilinear functionals on a ring of L0 >= k+8 sites.
 import numpy as np, itertools, sys, time
+if len(sys.argv)<2: sys.exit("Usage: python3 lcq_inf.py K   (Paper A, Thm 3.34: K = 1..6)")
 from scipy.linalg import expm
 k=int(sys.argv[1]); L=k+8+((k+8)%2); n=2**L; rng=np.random.default_rng(11)
 X=np.array([[0,1],[1,0]],complex);Y=np.array([[0,-1j],[1j,0]]);Z=np.diag([1.,-1]).astype(complex);I2=np.eye(2,dtype=complex)

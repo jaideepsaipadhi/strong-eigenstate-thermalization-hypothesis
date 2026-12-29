@@ -12,7 +12,7 @@ def U(h,L):
 def mps(Kt,L):
     psi=np.zeros(2**L,complex)
     for bits in itertools.product([0,1],repeat=L):
-        M=np.eye(4)
+        M=np.eye(Kt[0][0].shape[0])
         for d in range(L//2): M=M@Kt[bits[2*d]][bits[2*d+1]]
         psi[int(''.join(map(str,bits)),2)]=np.trace(M)
     return psi

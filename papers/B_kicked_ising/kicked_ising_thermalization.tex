@@ -4,6 +4,8 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,decorations.pathreplacing,positioning}
 \usepackage{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
 \usepackage{braket}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -79,7 +81,10 @@ At the Clifford field $h=\pi/4$ the question is settled completely in a companio
 
 We use the quasi-local algebra of the infinite chain, the shift $T(A_j)=A_{j+1}$ and the automorphism $\tau_h$ that one period induces. On single sites,
 \begin{equation}\label{eq:tauh}
-\tau_h(X_j)=-Z_{j-1}(\cos2h\,X_j-\sin2h\,Y_j)Z_{j+1},\quad \tau_h(Y_j)=-Z_j,\quad \tau_h(Z_j)=-Z_{j-1}(\sin2h\,X_j+\cos2h\,Y_j)Z_{j+1}.
+\begin{gathered}
+\tau_h(X_j)=-Z_{j-1}(\cos2h\,X_j-\sin2h\,Y_j)Z_{j+1},\qquad \tau_h(Y_j)=-Z_j,\\
+\tau_h(Z_j)=-Z_{j-1}(\sin2h\,X_j+\cos2h\,Y_j)Z_{j+1}.
+\end{gathered}
 \end{equation}
 On a ring, $\tau_h$ is $U_h^{*}(\cdot)U_h$. A joint eigenvector of $U_h$ and the ring shift defines a state that is invariant under $\tau_h$ and $T$. Limits of such states along longer and longer rings are invariant states of the infinite chain. So bounds on invariant states give bounds on eigenvectors, and we state both when we can.
 
@@ -295,15 +300,17 @@ Strong thermalization of $Z_0$ at generic $h$ is open. Two facts show why the me
 
 \section{The scar of bond dimension four}\label{app:d4}
 Put $u_R=e^{-2ih}\operatorname{diag}(e^{4ih},e^{-4ih},1,1)$,
+{\small
 \[
 u_L=e^{-2ih}\begin{pmatrix}\cos2h&i\sin2h&0&0\\ i\sin2h&\cos2h&0&0\\0&0&e^{2ih}&0\\0&0&0&e^{6ih}\end{pmatrix},\quad
-Q=\frac12\begin{pmatrix}
+\setlength{\arraycolsep}{3pt}Q=\frac12\begin{pmatrix}
 1&-e^{2ih}&-i\sqrt2\sin h\,e^{3ih}&\sqrt2\cos h\,e^{-3ih}\\
 -1&-e^{2ih}&\sqrt2\cos h\,e^{3ih}&-i\sqrt2\sin h\,e^{-3ih}\\
 0&\sqrt2&1&e^{-6ih}\\
 \sqrt2&0&e^{4ih}&-e^{-2ih}
 \end{pmatrix}.
 \]
+}
 The factorized tensor built from these matrices satisfies $U_h^2\Psi_{\rm e}(K)=(-1)^{L/2}\Psi_{\rm e}(K)$ for every $h$ and every even $L$. Two applications of Proposition~\ref{prop:mpsstep} return $-VKV^{-1}$ for an explicit unitary $V$, and every entry is a Laurent polynomial in $e^{ih}$ over $\mathbb Q(i,\sqrt2)$; we verified the identities exactly. A direct check that $U_h^2$ fixes the state on rings of $4$, $6$ and $8$ sites at $h=0.3$ and $0.9$ is in \texttt{code/robust/scar\_mps\_check.py}. For $h\notin\frac\pi2\Z$ the transfer matrix is primitive.
 
 \section{The two-site certificate}\label{app:rank1}

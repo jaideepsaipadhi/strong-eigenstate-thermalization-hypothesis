@@ -27,7 +27,6 @@ print("max residual",max(np.linalg.norm(M@R[:,k]-E[k]*R[:,k]) for k in range(N))
 def maxs2(v):
     v=v/np.linalg.norm(v); return max(np.linalg.svd(v.reshape(2**c,-1),compute_uv=False)[1] for c in range(1,L))
 print("simple min",min(maxs2(R[:,c[0]]) for c in cl if len(c)==1))
-np.save('/tmp/w6.npy',[0])
 for c in cl:
     if len(c)>1:
         Q,_=np.linalg.qr(R[:,c]); 

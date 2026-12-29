@@ -2,6 +2,8 @@
 \usepackage[margin=1.1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
 \usepackage{tikz}
 \usepackage{braket}
 \usepackage{graphicx}
@@ -221,7 +223,7 @@ For a vector of ratio $r$ write $(n_X,n_Y,n_Z)$ for its Bloch vector; $n_Z=2\ope
 \end{proof}
 
 \begin{remark}
-At $b=0$ the circuit has no kick and the bound is trivially $1$; at $b=0.3$, $h=0.37$ the bound in (2) is $0.890$, and exact diagonalization on $L=10$ finds an eigenvector with $|\braket{Z_0Z_1}|=0.893$ (Figure~\ref{fig:scar}). We checked the dimer eigenvectors and the values in (2) and (3) on rings of $8$ sites at several dozen parameter points. Whether a similar mechanism exists for $J\notin\pm\frac\pi4+\frac\pi2\Z$ is open; a numerical search for dimer eigenvectors of $U^2$ at other couplings found none.
+At $b=0$ the circuit has no kick and the bound is trivially $1$; at $b=0.3$, $h=0.37$ the bound in (2) is $0.890$, and exact diagonalization on $L=10$ finds an eigenvector with $|\braket{Z_0Z_1}|=0.893$ (Figure~\ref{fig:bonds}). We checked the dimer eigenvectors and the values in (2) and (3) on rings of $8$ sites at several dozen parameter points. Whether a similar mechanism exists for $J\notin\pm\frac\pi4+\frac\pi2\Z$ is open; a numerical search for dimer eigenvectors of $U^2$ at other couplings found none.
 \end{remark}
 
 \subsection{Every CZ circuit}
@@ -434,7 +436,11 @@ In $U_1\Psi_{\rm e}(u,v)$ the layer $\Phi$ commutes with the $D^{*}$ inside each
 For all real $\phi$ outside a countable set $Z_{b,h}$, the eigenvalue of $U_2U_1$ on $\Psi_{\rm e}(u,v)$ is simple for every even $L\ge4$. Consequently, for such $\phi$ and every even $L\ge4$, every eigenbasis of $U_2U_1$ contains $\Psi_{\rm e}(u,v)$, in which
 \begin{itemize}
 \item[] $\braket{Z_jZ_{j+1}}=-(4T-\beta_h^2)/(1+T)^2$ for all $j$, and even the single-site values $\braket{Z_{2m}}=-\braket{Z_{2m+1}}=\pm\sqrt{4T-\beta_h^2}/(1+T)$, if $4T>\beta_h^2$, and
-\item[] $\frac12\braket{(XX+YY)_{0,1}+(XX+YY)_{1,2}}=\frac d2$ and $\frac12\braket{(XX-YY)_{0,1}+(XX-YY)_{1,2}}=\frac12\cos2h$, not both zero, if $4T\le\beta_h^2$;
+\item[] if $4T\le\beta_h^2$, the values
+\[
+\tfrac12\braket{(XX+YY)_{0,1}+(XX+YY)_{1,2}}=\tfrac d2,\qquad \tfrac12\braket{(XX-YY)_{0,1}+(XX-YY)_{1,2}}=\tfrac12\cos2h,
+\]
+which are not both zero;
 \end{itemize}
 the infinite-temperature values are $0$. In particular strong ETH fails for $U_2U_1$ in its strictest form: no eigenbasis consists of thermal vectors.
 \end{theorem}
@@ -565,7 +571,7 @@ In brickwork language a dimer scar is a closed orbit of product states under the
 
 \begin{figure}[t]
 \centering\includegraphics[width=\textwidth]{scar_fig.pdf}
-\caption{Bond expectations in a joint eigenbasis of $U_{b,h}$ and the shift (chosen within degenerate eigenspaces to diagonalize the observable), $L=10$. Left: self-dual point, $\braket{X_0X_1}$, with the guaranteed value $\frac12\cos(0.74)\approx0.37$. Right: $b=0.3$, $\braket{Z_0Z_1}$, guaranteed $0.890$. The circled points are the dimer eigenvectors.}\label{fig:scar}
+\caption{Bond expectations in a joint eigenbasis of $U_{b,h}$ and the shift (chosen within degenerate eigenspaces to diagonalize the observable), $L=10$. Left: self-dual point, $\braket{X_0X_1}$, with the guaranteed value $\frac12\cos(0.74)\approx0.37$. Right: $b=0.3$, $\braket{Z_0Z_1}$, guaranteed $0.890$. The circled points are the dimer eigenvectors.}\label{fig:bonds}
 \end{figure}
 
 \subsection{Every two-qubit gate, every lattice}

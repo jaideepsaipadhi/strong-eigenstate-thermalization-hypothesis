@@ -1,6 +1,7 @@
 # Fast injectivity test of Lambda_k: q -> U^dag Q U - Q (2-site TI, range<=k), ring L>=k+6.
 # Functionals: all entries of the vectors (U^dag Q U - Q) b for a few random b.
 import numpy as np, itertools, sys, time
+if len(sys.argv)<3: sys.exit("Usage: python3 lcq_fast.py K L [NB]   (Paper A, Thm 3.34: K = 1..6, L >= K+6 even)")
 from scipy.linalg import expm
 k=int(sys.argv[1]); L=int(sys.argv[2]); nb=int(sys.argv[3]) if len(sys.argv)>3 else 2
 n=2**L; rng=np.random.default_rng(5)

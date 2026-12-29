@@ -30,6 +30,7 @@ def clique(tr,val,L):
 def prim(t):
     D=max(t); return not any(all(e%m==0 for e in t) for m in range(2,D+1))
 if __name__=="__main__":
+    if len(sys.argv)<3: sys.exit("Usage: python3 idem_all.py DMAX LMAX [DMIN]   (Paper C, Thm 4.1: python3 idem_all.py 5 5; output in idem_all.out and idem_D5.out)")
     Dmax=int(sys.argv[1]); L=int(sys.argv[2])
     for D in range(int(sys.argv[3]) if len(sys.argv)>3 else 1,Dmax+1):
         for bits in itertools.product((0,1),repeat=D):

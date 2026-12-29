@@ -4,6 +4,8 @@
 \usepackage{tikz}
 \usetikzlibrary{arrows.meta,positioning,shapes}
 \usepackage{hyperref}
+\usepackage{xurl}
+\setlength{\emergencystretch}{2em}
 \usepackage{braket}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
@@ -185,11 +187,17 @@ Write $d(k,j)$ for the coefficient of $y^j$ in $p_k$. For $k\ge1$, $p_k$ has deg
 
 For (2) put $c(n)=d(2n,n)$, and take $n>0$ by symmetry. Lemma~\ref{lem:double} gives four rules:
 \[
-d(2M,2I)=d(M,I),\quad d(2M,2I+1)=d(M,I)+d(M,I+1),\quad d(2M+1,2I+1)=0,\quad d(2M+1,2I)=d(M+1,I)+d(M,I).
+\begin{gathered}
+d(2M,2I)=d(M,I),\qquad d(2M,2I+1)=d(M,I)+d(M,I+1),\\
+d(2M+1,2I+1)=0,\qquad d(2M+1,2I)=d(M+1,I)+d(M,I).
+\end{gathered}
 \]
 Put $e(i)=d(2i+1,i)$ and $e'(i)=d(2i+1,i+1)$. The rules give $c(2m)=c(m)$, $c(4i+1)=c(i)+e(i)$, $c(4i+3)=c(i+1)+e'(i)$, $e(2l)=e(l)+c(l)$, $e(2l+1)=0$, $e'(2l)=0$ and $e'(2l+1)=c(l+1)+e'(l)$. Now put $F(i)=c(i)+e(i)$ and $G(i)=c(i+1)+e'(i)$. Then
 \[
-F(4N')=F(4N'+1)=F(N'),\quad F(4N'-1)=G(N'-1),\quad G(4N'-1)=G(4N'-2)=G(N'-1),\quad G(4N')=F(N'),
+\begin{gathered}
+F(4N')=F(4N'+1)=F(N'),\qquad F(4N'-1)=G(N'-1),\\
+G(4N'-1)=G(4N'-2)=G(N'-1),\qquad G(4N')=F(N'),
+\end{gathered}
 \]
 with $F(0)=G(0)=1$. Induction on the number of digits gives $F(N)=1$ for every $N\ge0$ with balanced digits, and $G(N-1)=1$ for every such $N\ge1$. A positive $n$ with balanced digits is $4^sn_1$ with $n_1\equiv\pm1\pmod4$. Then $c(n)=c(n_1)$, and $c(n_1)$ is $F((n_1-1)/4)$ or $G((n_1+1)/4-1)$, which is $1$ either way.
 \end{proof}

@@ -1,6 +1,15 @@
-import numpy as np, sys
-sys.path.insert(0,'/tmp')
-exec(open('/tmp/d4.py').read().split('for h in [0.3,0.9]')[0])
+# Paper B, Proposition 3.6: the cluster stabilizer scar at h = pi/4, checked on a ring of 8 sites.
+import numpy as np
+X=np.array([[0,1],[1,0]]);Z=np.diag([1.,-1])
+def U(h,L):
+    k=np.cos(np.pi/4)*np.eye(2)-1j*np.sin(np.pi/4)*X
+    F=np.diag(np.exp(-1j*h*np.array([1,-1])))
+    K=1;Fa=1
+    for j in range(L): K=np.kron(K,k);Fa=np.kron(Fa,F)
+    zs=np.array([[1-2*((n>>(L-1-j))&1) for j in range(L)] for n in range(2**L)])
+    e=sum(zs[:,j]*zs[:,(j+1)%L] for j in range(L))
+    D=np.diag(np.exp(-1j*np.pi/4*e))
+    return K@D@Fa
 I=np.eye(2);Y=np.array([[0,-1j],[1j,0]])
 def op(d,L):
     r=1

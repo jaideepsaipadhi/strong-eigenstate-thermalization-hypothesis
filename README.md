@@ -17,7 +17,7 @@ Run `./build.sh` to rebuild the PDFs. It needs pdflatex with TikZ.
 
 ## Checks of the computational steps
 
-Every numerical or computer-assisted claim in the papers points to a script in `code/robust/`.
+Every numerical or computer-assisted claim in the papers points to a script in `code/robust/`. Each script runs on its own with `python3` (NumPy, SciPy, SymPy, and `stim` for the Clifford witness); the ones that take arguments print the arguments used in the papers when run without them.
 
 | Claim | Paper | Script |
 |---|---|---|
