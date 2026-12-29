@@ -30,6 +30,7 @@ Every numerical or computer-assisted claim in the papers points to a script in `
 | Entangled scars of bond dimension 2 and 4 | B, Thm 3.4, Appendix A | `scar_mps_check.py` |
 | Cluster stabilizer scar at h = π/4 | B, Prop 3.6 | `cluster_scar_check.py` |
 | Idempotent cliques for traces of degree ≤ 5 | C, Thm 4.1 | `idem_all.py` (output `idem_all.out`, `idem_D5.out`) |
+| Full-degree cycles: edge clique, all-or-nothing degree | C, Thm 4.2 | `full_degree_check.py` |
 | Kicked Ising example and square-lattice example | C, Sec 3 | `clifford_example_check.py`, `square_lattice_example_check.py` |
 
 `papers/REFEREE_LOG.md` records the final hostile check of each paper. It lists what was verified, the errors that were fixed, and the steps that still rest on numerics.
@@ -37,7 +38,7 @@ Every numerical or computer-assisted claim in the papers points to a script in `
 ## What is still open
 
 - **Z₀ at generic field.** Whether Z₀ thermalizes in the kicked Ising chain at generic h (Paper B, Section 7).
-- **The idempotent-clique conjecture.** It is proved here for traces of degree at most 5 (Paper C, Conjecture 4.2).
+- **The idempotent-clique conjecture.** It is proved here for traces of degree at most 5, and in every degree for base cycles of full degree (Paper C, Theorem 4.2 and Conjecture 4.3). Open: lower-degree cycles for traces of degree at least 6.
 
 ## Layout
 

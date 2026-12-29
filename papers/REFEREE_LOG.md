@@ -42,3 +42,11 @@
 - Table of the six strings checked on rings 6..30, and stim's conventions checked against dense matrices at L = 6 (error 9e-16) (code/robust/clifford_witness_check.py).
 - Five frame sites in each column of the table, read off by hand. OK.
 - Contradiction: σ(j) = Z is forced by the factors Y, X of S_X(j), S_Y(j) at j; the factor Y of S_Z(j) at j+1 then contradicts σ(j+1) = Z. OK. The same four facts hold at L = 6, 8 (script).
+
+# Update, Dec 29 2026: full-degree cycles (Paper C)
+- New Theorem 4.2: if the renormalization of P ends on a cycle of degree-D polynomials, the copies at n 2^j (1, D) pairwise anticommute, so P thermalizes; holds for every degree D.
+- Proof: deg(gamma p_k) = kD with top coefficient 1; palindromy and p_{-k} = p_k give the negative points. OK.
+- All-or-nothing: deg (t gamma)_ev = D iff deg gamma = D. OK. Checked on all 560 cycles of all traces with D <= 5 (code/robust/full_degree_check.py).
+- Count 2816 of 5401 cycles (primitive, non-glider, D <= 7) are full degree: recomputed.
+- Ring rate: copy at (k,a) decided as on the chain when |a| + |k|D + l < L; clique points have |a| = |k| D <= K 2^j D. OK.
+- The remark on why the edge fails for lower degree (zero coefficient at multiples of the period) was checked numerically on all lower-degree cycles with D <= 6.
