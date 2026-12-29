@@ -6,3 +6,9 @@
 __pycache__/
 *.pyc
 *.pkl
+*.fls
+*.fdb_latexmk
+*.bbl
+*.blg
+# program outputs in code/ are kept
+!code/**/*.out

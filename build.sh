@@ -7,5 +7,5 @@ for d in papers/*/; do
     (cd "$d" && pdflatex -interaction=nonstopmode "$(basename "$f")" >/dev/null && pdflatex -interaction=nonstopmode "$(basename "$f")" >/dev/null)
   done
 done
-rm -f papers/*/*.aux papers/*/*.log papers/*/*.out
+rm -f papers/*/*.aux papers/*/*.log papers/*/*.out papers/*/*.fls papers/*/*.fdb_latexmk
 echo built
