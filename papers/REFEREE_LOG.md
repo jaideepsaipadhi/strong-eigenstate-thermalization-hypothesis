@@ -35,3 +35,10 @@
 - Thm nolcq: support growth of at most three sites per edge (even, odd, odd, even layers) is correct. The rank numerics were not rerun.
 - Thm anygate and Lemma schmidt: the construction closes as written; the dimension count (4 > 3) is right.
 - Thm local: the reduction to a 9-site window is correct. As the paper says, δ > 0 is only numerical, so "S_L proper for every L" is not proved. The text states this honestly.
+
+# Update, Dec 29 2026: non-genericity for every L (Paper A)
+- New Lemma frames and Theorem clifwit: for G = CZ.SWAP and V = SH, no product vector P has MP ∝ P on any even ring L ≥ 6. With the L = 4 certificate this proves S_L proper for every even L. The 18-parameter window minimum is no longer needed (kept as a remark, marked numerical).
+- Lemma frames: two frame sites give sum a_σ^2 <= sum u_t^2 u_t'^2 <= 1; equality forces u_t = u_t' = e_σ0. OK.
+- Table of the six strings checked on rings 6..30, and stim's conventions checked against dense matrices at L = 6 (error 9e-16) (code/robust/clifford_witness_check.py).
+- Five frame sites in each column of the table, read off by hand. OK.
+- Contradiction: σ(j) = Z is forced by the factors Y, X of S_X(j), S_Y(j) at j; the factor Y of S_Z(j) at j+1 then contradicts σ(j+1) = Z. OK. The same four facts hold at L = 6, 8 (script).

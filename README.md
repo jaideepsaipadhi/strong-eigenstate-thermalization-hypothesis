@@ -24,6 +24,7 @@ Every numerical or computer-assisted claim in the papers points to a script in `
 | No conservation laws of range at most 6 | A, Thm 3.34 | `lcq_inf.py`, `lcq_inf2.py`, `lcq_fast.py` |
 | Scars are non-generic for L ≤ 10 | A, Thm 3.38 | `witness.py`, `witnessL.py`, `twostep.py` |
 | Window minimum δ (numerical only) | A, after Thm 3.39 | `window.py` |
+| Clifford witness: no product scar for any even L ≥ 6 | A, Thm 3.41 | `clifford_witness_check.py` |
 | XYZ product eigenstate | A, Remark 3.44 | `xyz_product_eigenstate_check.py` |
 | Rank-one certificate λ(h) (symbolic proof) | B, Appendix B | `rank1_certificate_symbolic.py`, `rank1_certificate_check.py` |
 | Entangled scars of bond dimension 2 and 4 | B, Thm 3.4, Appendix A | `scar_mps_check.py` |
@@ -37,7 +38,6 @@ Every numerical or computer-assisted claim in the papers points to a script in `
 
 - **Z₀ at generic field.** Whether Z₀ thermalizes in the kicked Ising chain at generic h (Paper B, Section 7).
 - **The idempotent-clique conjecture.** It is proved here for traces of degree at most 5 (Paper C, Conjecture 4.2).
-- **Non-genericity for every L.** A rigorous lower bound for the 18-parameter window minimum would prove it for every ring size (Paper A).
 
 ## Layout
 
