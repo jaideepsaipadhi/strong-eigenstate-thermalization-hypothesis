@@ -620,6 +620,9 @@ with $\alpha=(J_x-J_z)\sin\theta\cos\theta$ and $h_z'=h_z/\cos\theta-2(J_x-J_y)$
 \emph{Non-integrability of the strict counterexample.} Theorem~\ref{thm:nolcq} excludes conservation laws of range at most $6$. Extend this to every range. The method of Theorem~\ref{thm:nointeg} uses the one-site translation invariance of $M^{\otimes L}D$ and does not apply directly to the two-step circuit.
 
 
+\section*{Formal verification}
+The following results have been formally verified in Lean~4 (version 4.35.0, with Mathlib) by the second author \cite{lean}: Theorem~\ref{thm:cz}; the statements about rings in Corollary~\ref{cor:scar}; Theorem~\ref{thm:index}; Theorem~\ref{thm:nointeg}; the second statement of Theorem~\ref{thm:canon}, which is stated in Lean for $|b|<\pi/4$ and so covers $T>0$, since replacing $b$ by $b+\pi$ multiplies $U_{b,h}$ by $(-1)^L=1$ on even rings; and Theorem~\ref{thm:certified}. These Lean statements are fixed in a separate file. The check confirms that the proofs establish exactly those statements, that they use no axioms beyond the three standard ones of Lean (propositional extensionality, choice and soundness of quotients), and that they are accepted by two independent proof checkers, the Lean kernel and nanoda. The other results of this paper are not part of the formalization; among them are Corollary~\ref{cor:scarb}, Theorems~\ref{thm:simple}, \ref{thm:nolcq} and~\ref{thm:anygate}, and the non-genericity results, Theorems~\ref{thm:nongeneric} and~\ref{thm:clifwit}.
+
 \section*{Code availability}
 The scripts for the computer-assisted parts of Theorems~\ref{thm:nolcq}, \ref{thm:nongeneric} and~\ref{thm:clifwit} and for all numerical checks are in the repository \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}, in the directory \texttt{code/robust}.
 
@@ -638,6 +641,7 @@ The proofs in this paper were developed with Claude (Anthropic), Neon and Helium
 \bibitem{KTM} J.~Kurmann, H.~Thomas and G.~M\"uller, Antiferromagnetic long-range order in the anisotropic quantum spin chain, Physica A \textbf{112} (1982), 235--255.
 \bibitem{paper4} J.~S.~Padhi and P.~Anand, What thermalizes in the self-dual kicked Ising chain, preprint (2026).
 \bibitem{MMSR} R.~Mondaini, K.~Mallayya, L.~F.~Santos and M.~Rigol, Comment on ``Systematic construction of counterexamples to the eigenstate thermalization hypothesis'', Phys. Rev. Lett. \textbf{121} (2018), 038901.
+\bibitem{lean} P.~Anand, Lean~4 formalization of the main theorems on strong eigenstate thermalization in local and Clifford circuits, \url{https://github.com/princeanand099/eigenstate}, commit \texttt{692baf8} (2026).
 \end{thebibliography}
 
 \end{document}

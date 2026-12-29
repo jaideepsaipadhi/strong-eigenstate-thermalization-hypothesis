@@ -358,6 +358,9 @@ In all cases we computed ($m=2,3$ and several circuits) the index $[T':\langle\m
 
 \emph{Which observables thermalize.} For a given circuit, classify the local Pauli strings that satisfy strong ETH along rings of $2^a$ cells. The commutation sequence of a string on such rings is $2$-automatic, which makes the question decidable for each pair of circuit and string, but we have no general description.
 
+\section*{Formal verification}
+The theorem stated in the introduction has been formally verified in Lean~4 (version 4.35.0, with Mathlib) by the second author \cite{lean}, in the generality stated there: every dimension $d$, every prime $\ell$, cells of any number of sites, and the bound $p<\ell(4e+2e'+9)$. Item~(3) is formalized for qubits, where it is Theorem~\ref{thm:nogo}. This covers Theorems~\ref{thm:nonUE}, \ref{thm:ring} and~\ref{thm:alld} and Corollary~\ref{cor:scope}. These Lean statements are fixed in a separate file. The check confirms that the proofs establish exactly those statements, that they use no axioms beyond the three standard ones of Lean (propositional extensionality, choice and soundness of quotients), and that they are accepted by two independent proof checkers, the Lean kernel and nanoda. Theorems~\ref{thm:idem}, \ref{thm:fulldeg} and~\ref{thm:tower} are not part of the formalization.
+
 \section*{Code availability}
 The computations in Example~\ref{ex:clifford}, in the example of Section~\ref{sec:clifford} on the $16\times16$ torus and in the remark after Theorem~\ref{thm:tower} are in \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}.
 
@@ -374,5 +377,6 @@ The proofs in this paper were developed with Claude (Anthropic), Neon and Helium
 \bibitem{GZ} S.~Gopalakrishnan and B.~Zakirov, Facilitated quantum cellular automata as simple models with nonthermal eigenstates and dynamics, arXiv:1802.07729 (2018).
 \bibitem{AnandDec} P.~Anand, Decidability and cliques for translation-invariant Clifford automata in all dimensions, note in \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis} (2026).
 \bibitem{classif} J.~S.~Padhi and P.~Anand, Which observables thermalize in the Clifford kicked Ising chain, preprint (2026).
+\bibitem{lean} P.~Anand, Lean~4 formalization of the main theorems on strong eigenstate thermalization in local and Clifford circuits, \url{https://github.com/princeanand099/eigenstate}, commit \texttt{692baf8} (2026).
 \end{thebibliography}
 \end{document}

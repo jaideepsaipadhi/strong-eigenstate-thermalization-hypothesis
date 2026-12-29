@@ -252,6 +252,9 @@ All translates have the same sign $s$. A relation built from $m$ translates has 
 
 \emph{Other circuits.} Lemmas~\ref{lem:double} and~\ref{lem:restrict} hold for every single-qubit translation-invariant Clifford circuit, with $t$ replaced by the trace of its matrix. The base cases then depend on $t$. We treat that case in \cite{CliffordPaper}.
 
+\section*{Formal verification}
+Theorem~\ref{thm:main} and Corollary~\ref{cor:ring} have been formally verified in Lean~4 (version 4.35.0, with Mathlib) by the second author \cite{lean}, including the facts that exactly one of the two cases occurs and that $j$ is at most a constant times $\log\ell$. These Lean statements are fixed in a separate file. The check confirms that the proofs establish exactly those statements, that they use no axioms beyond the three standard ones of Lean (propositional extensionality, choice and soundness of quotients), and that they are accepted by two independent proof checkers, the Lean kernel and nanoda.
+
 \section*{Code availability}
 \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}, directory \texttt{code/robust}.
 
@@ -264,5 +267,6 @@ The proofs in this paper were developed with Claude (Anthropic), Neon and Helium
 \bibitem{FRTPM} T.~Farshi, J.~Richter, D.~Toniolo, A.~Pal and L.~Masanes, Absence of localization in two-dimensional Clifford circuits, arXiv:2210.10129.
 \bibitem{KR} A.~Kapustin and D.~Radamovich, Chaos and thermalization in Clifford--Floquet dynamics, arXiv:2601.00511.
 \bibitem{ZFFM} Z.~Zimbor\'as, T.~Farrelly, S.~Farkas and L.~Masanes, Does causal dynamics imply local interactions?, Quantum \textbf{6} (2022), 748.
+\bibitem{lean} P.~Anand, Lean~4 formalization of the main theorems on strong eigenstate thermalization in local and Clifford circuits, \url{https://github.com/princeanand099/eigenstate}, commit \texttt{692baf8} (2026).
 \end{thebibliography}
 \end{document}

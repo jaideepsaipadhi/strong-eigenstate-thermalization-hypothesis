@@ -314,6 +314,9 @@ u=\sqrt{\frac{1+3s}{2(1+s)}},\quad a=\frac{1+u}2,\quad c=\frac{1-u}2,\quad b=\sq
 let $\eta=-1$ if $\sin h\cos h\ge0$ and $\eta=1$ otherwise, and let
 $\phi=a\ket{{+}{+}}+i\eta b\frac1{\sqrt2}(\ket{{+}{-}}+\ket{{-}{+}})+c\ket{{-}{-}}$. Then $\lambda(h)=1/(2\sqrt2u)$. The operator $M=\lambda(h)(1-4\ket\phi\bra\phi)$ is $\frac14(Z_0+Z_1-Y_0-Y_1)$ plus a combination of $X_0$, $X_1$, $Z_0Z_1$, $Y_0Y_1$ and the two symmetric combinations $\sin h(Z_0Y_1+Y_0Z_1)-\cos h(Z_0X_1+X_0Z_1)$ and $(X_0Y_1+Y_0X_1)+(Z_0X_1+X_0Z_1)$. Every invariant state sends all of these to zero. Exchanging $a$ and $c$ gives the lower bound. To prove these identities, substitute $w=\sqrt{(1-s)/(1+s)}\in[0,1)$. Then $\sin h=(1-w^2)/(1+w^2)$ for $\sin h>0$, $|\cos h|=2w/(1+w^2)$, $b=w/2$ and $u^2=1-w^2/2$. So every Pauli coefficient of $uM-u\cdot\frac14(Z_0+Z_1-Y_0-Y_1)$ is a polynomial in $u$ and $\sqrt2$ over $\mathbb Q(w)$, reduced using $u^2=1-w^2/2$. A computer algebra check shows that all coefficients outside the span of the listed operators vanish identically, and that the remaining coefficients are consistent with that span. The check covers both signs of $\cos h$ (\texttt{code/robust/rank1\_certificate\_symbolic.py}). The case $\sin h<0$ follows from the symmetry $h\mapsto-h$. We also checked the identity numerically at five fields (\texttt{code/robust/rank1\_certificate\_check.py}).
 
+\section*{Formal verification}
+The following results have been formally verified in Lean~4 (version 4.35.0, with Mathlib) by the second author \cite{lean}: the bounds on rings in Theorems~\ref{thm:dimer} and~\ref{thm:rays}; Theorem~\ref{thm:everyeig}; Theorem~\ref{thm:rank1}, including the value $\frac12$ at every $h\in\pi\Z$; Theorem~\ref{thm:gap}; and Theorem~\ref{thm:holder}. These Lean statements are fixed in a separate file. The check confirms that the proofs establish exactly those statements, that they use no axioms beyond the three standard ones of Lean (propositional extensionality, choice and soundness of quotients), and that they are accepted by two independent proof checkers, the Lean kernel and nanoda. The other results of this paper, among them the entangled scars, the cluster scar and the scar of bond dimension four, are not part of the formalization.
+
 \section*{Code availability}
 \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis}, directories \texttt{code} and \texttt{code/robust}.
 
@@ -325,5 +328,6 @@ The proofs in this paper were developed with Claude (Anthropic), Neon and Helium
 \bibitem{classif} J.~S.~Padhi and P.~Anand, Which observables thermalize in the Clifford kicked Ising chain, preprint (2026).
 \bibitem{paperA} J.~S.~Padhi and P.~Anand, Strong eigenstate thermalization fails in chaotic local circuits, preprint (2026).
 \bibitem{AnandTower} P.~Anand, An infinite tower of stabilizer scars at $h=\pi/4$, note in \url{https://github.com/jaideepsaipadhi/strong-eigenstate-thermalization-hypothesis} (2026).
+\bibitem{lean} P.~Anand, Lean~4 formalization of the main theorems on strong eigenstate thermalization in local and Clifford circuits, \url{https://github.com/princeanand099/eigenstate}, commit \texttt{692baf8} (2026).
 \end{thebibliography}
 \end{document}
